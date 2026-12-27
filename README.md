@@ -34,6 +34,6 @@ Copy the structure of an existing file in `content/`. Each session lists its les
 
 Verify source pages directly and verify each cited video’s identity, duration and excerpt before adding it. Keep case studies synthetic. Put runnable lab files in `public/labs/` and include the run, expected result, break-and-fix, teardown and cost details in the session.
 
-CI checks schema and instructional gates, Markdown, spelling, generated hyperlinks, public-tree exclusions, known secret patterns and the production build. The Pages workflow deploys only a successful build from the default branch. Configure GitHub Pages to use GitHub Actions.
+CI checks schema and instructional gates, Markdown, spelling, generated hyperlinks, public-tree exclusions, known secret patterns and the production build. The Pages workflow deploys only a successful build from the default branch. Configure GitHub Pages to use GitHub Actions. The nightly merge workflow only accepts a same-repository nightly pull request whose checks are green and whose changed files belong to the named session. It dispatches the Pages deployment after merging.
 
 Tutorial content is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Application and lab code use the MIT license in [LICENSE](./LICENSE).
