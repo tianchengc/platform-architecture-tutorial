@@ -1,0 +1,102 @@
+---
+const { diagram, focus } = Astro.props;
+---
+<figure class="fw-diagram" data-walk aria-label={diagram.title}>
+  <figcaption><strong>{diagram.title}</strong></figcaption>
+  <p class="diagram-alt">{diagram.alt}</p>
+  {focus && <p class="diagram-focus"><strong>Follow this part:</strong> {focus}</p>}
+  <div class="diagram-canvas" role="img" aria-label={diagram.alt} data-chart={diagram.mermaid}></div>
+  <details class="chart-source">
+    <summary>Diagram source</summary>
+    <pre><code>{diagram.mermaid}</code></pre>
+  </details>
+  <div class="walk-controls" hidden>
+    <button type="button" data-back>← Back</button>
+    <span data-position aria-live="polite"></span>
+    <button type="button" data-next>Next →</button>
+  </div>
+  <ol class="walk-steps">
+    {diagram.steps.map((step) => <li data-step data-focus-nodes={step.focusNodes?.join(' ')}><strong>{step.title}</strong><p>{step.detail}</p></li>)}
+  </ol>
+</figure>
+<script>
+  let serial = 0;
+  function mountDiagram(walk: HTMLElement) {
+    if (walk.dataset.active) return;
+    walk.dataset.active = 'yes';
+    const canvas = walk.querySelector<HTMLElement>('[data-chart]')!;
+    const steps = [...walk.querySelectorAll<HTMLElement>('[data-step]')];
+    const back = walk.querySelector<HTMLButtonElement>('[data-back]')!;
+    const next = walk.querySelector<HTMLButtonElement>('[data-next]')!;
+    const position = walk.querySelector<HTMLElement>('[data-position]')!;
+    let index = 0;
+    const highlight = () => {
+      const focus = (steps[index]?.dataset.focusNodes ?? '').split(/\s+/).filter(Boolean);
+      const nodes = [...canvas.querySelectorAll<SVGElement>(
+        'svg g.node, svg [data-et="participant"], svg [data-et="life-line"]'
+      )];
+      // Mermaid prefixes each rendered node ID with the chart ID.
+      const active = nodes.filter((node) => focus.includes(
+        node.getAttribute('data-id') ?? node.id.replace(/^.*?flowchart-/, '').replace(/-\d+$/, '')
+      ));
+      for (const node of nodes) {
+        node.toggleAttribute('data-walk-focus', active.includes(node));
+        node.toggleAttribute('data-walk-muted', active.length > 0 && !active.includes(node));
+      }
+    };
+    const show = () => {
+      steps.forEach((step, number) => {
+        step.hidden = number !== index;
+        if (number === index) step.setAttribute('aria-current', 'step');
+        else step.removeAttribute('aria-current');
+      });
+      const title = steps[index]?.querySelector('strong')?.textContent ?? '';
+      position.textContent = `Step ${index + 1} of ${steps.length} · ${title}`;
+      back.disabled = index === 0;
+      next.disabled = index === steps.length - 1;
+      highlight();
+    };
+    walk.querySelector<HTMLElement>('.walk-controls')!.hidden = false;
+    show();
+    back.addEventListener('click', () => { index -= 1; show(); });
+    next.addEventListener('click', () => { index += 1; show(); });
+    return { canvas, highlight };
+  }
+
+  async function loadDiagrams() {
+    const walks = [...document.querySelectorAll<HTMLElement>('[data-walk]')];
+    if (!walks.length) return;
+    const mounted = walks.map(mountDiagram).filter((item) => item !== undefined);
+    if (!mounted.length) return;
+    const showError = (canvas: HTMLElement) => {
+      canvas.textContent = 'The diagram could not render. Open its source or follow the steps below.';
+      canvas.dataset.renderError = 'true';
+    };
+    try {
+      const { default: mermaid } = await import('mermaid');
+      mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict', flowchart: { htmlLabels: false }, fontFamily: 'system-ui' });
+      for (const { canvas, highlight } of mounted) {
+        try {
+          const { svg } = await mermaid.render(`fieldwork-diagram-${serial++}`, canvas.dataset.chart || '');
+          canvas.innerHTML = svg;
+          highlight();
+        } catch {
+          showError(canvas);
+        }
+      }
+    } catch {
+      mounted.forEach(({ canvas }) => showError(canvas));
+    }
+  }
+  loadDiagrams();
+  document.addEventListener('astro:page-load', loadDiagrams);
+</script>
+<style>
+  .diagram-canvas :global(svg [data-walk-muted]) { opacity: .55; }
+  .diagram-canvas :global(svg [data-walk-focus]) { filter: drop-shadow(0 0 3px #799abb); }
+  .diagram-canvas :global(svg [data-walk-focus] :is(rect, polygon, circle, ellipse, path)),
+  .diagram-canvas :global(svg line[data-walk-focus]) {
+    stroke: #044e87 !important;
+    stroke-width: 3px !important;
+  }
+</style>

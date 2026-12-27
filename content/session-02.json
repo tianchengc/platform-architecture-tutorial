@@ -1,0 +1,1153 @@
+{
+  "number": 2,
+  "title": "Azure landing zone",
+  "description": "Follow a real deployment decision and a private request through a synthetic Azure estate. Then prove whether the workload is ready for handoff.",
+  "objectives": [
+    "Draw the management group, subscription, resource group, and workload boundaries for Alder Public Services.",
+    "Diagnose a failed write by checking role scope, active privileges, and policy evidence.",
+    "Trace a campus request through a shared hub and workload spoke, including name resolution and the return route.",
+    "Design and verify the subscription vending handoff, then repair two independent failures in a local simulation."
+  ],
+  "connection": "Session 1 established who decides, who approves exceptions, and what evidence closes a decision. Here those concepts become Azure scopes, roles, configuration policy, and a verified handoff. Session 3 will turn the handoff recipe into infrastructure as code.",
+  "minutes": [
+    {
+      "label": "Closed-book recall from Session 1",
+      "minutes": 10
+    },
+    {
+      "label": "Six lessons and diagram walkthroughs",
+      "minutes": 35
+    },
+    {
+      "label": "Local lab and short quiz",
+      "minutes": 20
+    },
+    {
+      "label": "Draw and record the teach-back",
+      "minutes": 15
+    },
+    {
+      "label": "Review flashcards and consolidate gaps",
+      "minutes": 10
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "scope-tree",
+      "title": "Follow a guardrail through the Azure scope tree",
+      "alt": "The Alder management group splits into Platform and Workloads. Shared network and monitoring subscriptions sit under Platform. An Internal management group under Workloads applies its baseline to the Records production and test subscriptions. The production subscription contains the app resource group and API.",
+      "mermaid": "flowchart TB\n    root[\"Alder management group\"]\n    platform[\"Platform management group\"]\n    work[\"Workloads management group\"]\n    connect[\"Connectivity subscription<br/>Shared hub\"]\n    ops[\"Management subscription<br/>Monitoring destination\"]\n    internal[\"Internal management group<br/>Internal baseline assigned here\"]\n    prod[\"Records production subscription\"]\n    test[\"Records test subscription\"]\n    app[\"App resource group\"]\n    api[\"Record Lookup API deployment\"]\n    root --> platform & work\n    platform --> connect & ops\n    work --> internal\n    internal -->|\"inherits baseline\"| prod & test\n    prod --> app --> api\n    classDef governs fill:#dfebff,stroke:#396899,color:#162e4a;\n    classDef owns fill:#e0f5ed,stroke:#438878,color:#133d35;\n    classDef evidence fill:#fff1d5,stroke:#a97120,color:#533411;\n    class root,platform,work,internal governs;\n    class connect,ops,prod,test owns;\n    class app,api evidence;",
+      "steps": [
+        {
+          "title": "Place the workload",
+          "detail": "Internal Records production and test each use separate subscriptions. The same Internal parent carries guardrails shared by both.",
+          "focusNodes": [
+            "work",
+            "internal",
+            "prod",
+            "test"
+          ]
+        },
+        {
+          "title": "Trace inheritance",
+          "detail": "The policy assignment at Internal applies to matching descendant resources in both subscriptions. Changing that assignment can affect both environments.",
+          "focusNodes": [
+            "internal",
+            "prod",
+            "test"
+          ]
+        },
+        {
+          "title": "Delegate work locally",
+          "detail": "The application team gets only the role it needs on the production app resource group. Connectivity and monitoring stay with the platform team.",
+          "focusNodes": [
+            "connect",
+            "ops",
+            "app"
+          ]
+        },
+        {
+          "title": "Find a useful boundary",
+          "detail": "Put two independently governed environments in separate subscriptions. Put resources with a shared deployment and deletion lifecycle in the same resource group.",
+          "focusNodes": [
+            "prod",
+            "test",
+            "app",
+            "api"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "write-decision",
+      "title": "Trace an Azure control-plane write",
+      "alt": "A release identity requests an API deployment. Azure role-based access control must permit the action at the target scope. An applicable Deny assignment can still block an otherwise authorized request. Allowed requests move to the resource provider and later readiness checks.",
+      "mermaid": "flowchart LR\n    request[\"Release identity<br/>requests app deployment\"]\n    auth{\"Role permits<br/>write at this scope?\"}\n    policy{\"Applicable Deny<br/>matches request?\"}\n    noRole[\"Access denied<br/>Inspect role and scope\"]\n    denied[\"Policy denied<br/>Inspect assignment and properties\"]\n    provider[\"Resource provider<br/>handles request\"]\n    verify[\"Readiness probes<br/>verify network and evidence\"]\n    request --> auth\n    auth -->|\"no\"| noRole\n    auth -->|\"yes\"| policy\n    policy -->|\"yes\"| denied\n    policy -->|\"no\"| provider --> verify\n    classDef decision fill:#dfebff,stroke:#396899,color:#162e4a;\n    classDef owns fill:#e0f5ed,stroke:#438878,color:#133d35;\n    classDef evidence fill:#fff1d5,stroke:#a97120,color:#533411;\n    class auth,policy decision;\n    class request,provider owns;\n    class noRole,denied,verify evidence;",
+      "steps": [
+        {
+          "title": "Identify the request",
+          "detail": "Check the caller, action and target resource group. Keep the call's error and correlation ID before changing role assignments.",
+          "focusNodes": [
+            "request",
+            "auth"
+          ]
+        },
+        {
+          "title": "Check effective authorization",
+          "detail": "A group assignment at the app resource group can grant a production write without granting access to the shared hub. A human's eligible role needs activation before use.",
+          "focusNodes": [
+            "auth",
+            "noRole"
+          ]
+        },
+        {
+          "title": "Check the resource rule",
+          "detail": "When the role permits a write and an applicable Deny blocks public ingress, a public configuration still fails. Compare the request parameters with the policy assignment at its actual scope.",
+          "focusNodes": [
+            "policy",
+            "denied"
+          ]
+        },
+        {
+          "title": "Measure readiness",
+          "detail": "After a resource provider accepts the deployment, test how it behaves. A correctly scoped deployment is only one piece of evidence.",
+          "focusNodes": [
+            "provider",
+            "verify"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hub-flow",
+      "title": "Trace a request from Alder campus to the Records spoke",
+      "alt": "A campus client sends an HTTPS request through the private-connected Azure hub gateway and shared firewall into the production spoke. A dotted line distinguishes the DNS lookup from the packet path. A test spoke peers with the hub but has no direct route to production in the shown design.",
+      "mermaid": "flowchart LR\n    client[\"Campus client<br/>10.42.1.18\"]\n    subgraph hub[\"Platform team · hub virtual network 10.42.8.0/23\"]\n        gate[\"Hybrid gateway\"]\n        fire[\"Shared firewall\"]\n        resolver[\"Private DNS path\"]\n    end\n    subgraph production[\"Records team · Production spoke 10.42.16.0/24\"]\n        endpoint[\"Private API listener<br/>10.42.16.20:443\"]\n    end\n    test[\"Test spoke<br/>10.42.17.0/24\"]\n    client -.->|\"name lookup\"| resolver\n    client -->|\"HTTPS over hybrid link\"| gate\n    gate -->|\"route to inspection\"| fire\n    fire -->|\"eligible route + allow\"| endpoint\n    endpoint -->|\"return through inspection\"| fire\n    test ---|\"peered with hub\"| hub\n    classDef governs fill:#dfebff,stroke:#396899,color:#162e4a;\n    classDef owns fill:#e0f5ed,stroke:#438878,color:#133d35;\n    classDef evidence fill:#fff1d5,stroke:#a97120,color:#533411;\n    class gate,fire,resolver governs;\n    class client,test owns;\n    class endpoint evidence;",
+      "steps": [
+        {
+          "title": "Resolve the service name",
+          "detail": "The campus resolver follows the designed private DNS path. Confirm it returns 10.42.16.20 for records.alder.example from the same client location.",
+          "focusNodes": [
+            "client",
+            "resolver"
+          ]
+        },
+        {
+          "title": "Trace the forward path",
+          "detail": "The campus client sends HTTPS over the private connection. The gateway and Azure routes lead to the firewall, which must allow the intended source, destination and port.",
+          "focusNodes": [
+            "client",
+            "gate",
+            "fire",
+            "endpoint"
+          ]
+        },
+        {
+          "title": "Trace the return path",
+          "detail": "The API listener responds. Check effective routes on the workload side and the firewall's record of the flow. A stateful inspection path must be designed for the reply as well.",
+          "focusNodes": [
+            "endpoint",
+            "fire",
+            "gate"
+          ]
+        },
+        {
+          "title": "Verify isolation",
+          "detail": "The test spoke's hub peering creates only that peering relationship. Confirm the route and rule design prevents unintended access to production.",
+          "focusNodes": [
+            "test",
+            "fire",
+            "endpoint"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vending-flow",
+      "title": "A subscription is ready when its handoff checks pass",
+      "alt": "The workload team submits a request. The platform validates approved inputs, records the unique request ID, provisions and configures shared dependencies, and runs readiness checks. On a failed check, record and repair the same request. On a pass, send the handoff manifest.",
+      "mermaid": "flowchart LR\n    ask[\"Workload team<br/>request + owner\"]\n    gate{\"Standard profile<br/>and inputs valid?\"}\n    decide[\"Review exception<br/>or correct intake\"]\n    provision[\"Place subscription<br/>apply baseline + wire services\"]\n    checks{\"Readiness<br/>checks pass?\"}\n    repair[\"Hold handoff<br/>repair the same request\"]\n    ready[\"Hand off receipt<br/>ID, owner, tests\"]\n    ask --> gate\n    gate -->|\"no\"| decide\n    gate -->|\"yes\"| provision --> checks\n    checks -->|\"no\"| repair --> provision\n    checks -->|\"yes\"| ready\n    classDef governs fill:#dfebff,stroke:#396899,color:#162e4a;\n    classDef owns fill:#e0f5ed,stroke:#438878,color:#133d35;\n    classDef evidence fill:#fff1d5,stroke:#a97120,color:#533411;\n    class gate,checks governs;\n    class ask,provision,ready owns;\n    class decide,repair evidence;",
+      "steps": [
+        {
+          "title": "Request a profile",
+          "detail": "Record the owner, environment, classification, budget, network need and request ID. Match standard requests to an approved platform product.",
+          "focusNodes": [
+            "ask",
+            "gate",
+            "decide"
+          ]
+        },
+        {
+          "title": "Apply the baseline",
+          "detail": "Place the subscription in the correct management group, apply the required role assignments, reserve a non-overlapping network range and configure the shared service paths.",
+          "focusNodes": [
+            "provision"
+          ]
+        },
+        {
+          "title": "Gather actual evidence",
+          "detail": "Exercise a compliant and a prohibited change, check the name and route from a representative client, and verify that a diagnostic event reaches its intended destination.",
+          "focusNodes": [
+            "provision",
+            "checks"
+          ]
+        },
+        {
+          "title": "Finish the handoff or keep the same request open",
+          "detail": "Return the receipt to the workload owner after the required evidence exists. If a dependency fails, use the saved request identity to repair its existing state.",
+          "focusNodes": [
+            "checks",
+            "repair",
+            "ready"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "4.1.1",
+      "title": "Management groups, subscriptions, and resource groups",
+      "description": "Choose the scope that fits shared governance, ownership, and lifecycle.",
+      "tldr": [
+        "Management groups organize subscriptions under common governance.",
+        "A subscription is a useful boundary for permissions, quotas, usage attribution and operations.",
+        "A resource group packages resources with a common management lifecycle inside one subscription."
+      ],
+      "why": "A misplaced subscription can inherit an unexpected policy or role. A resource group that mixes lifecycles makes cleanup risky because deleting it targets the resources it contains.",
+      "concepts": [
+        {
+          "term": "Management group",
+          "meaning": "A scope above subscriptions for grouping environments by shared governance requirements."
+        },
+        {
+          "term": "Subscription",
+          "meaning": "A logical container with its own scope and service limits. The billing relationship can also be managed at another level."
+        },
+        {
+          "term": "Resource group",
+          "meaning": "A container for related resources inside a subscription. A resource belongs to one resource group at a time."
+        },
+        {
+          "term": "Scope",
+          "meaning": "The part of the hierarchy where an assignment applies. Applicable assignments at ancestors can flow down to descendants."
+        }
+      ],
+      "mechanism": "Start with required controls. Alder assigns its internal workload baseline to the Internal parent, then places Records production and test beneath it. The same controls now apply to both environments, subject to applicability and exclusions. Assign the release team's write role only to the app resource group. Different landing zones can share policy without sharing a deployment team or a deletion boundary.",
+      "diagram": "scope-tree",
+      "diagramFocus": "Trace Internal → Records production → app resource group, then compare Records test and the connectivity subscription.",
+      "tradeoffs": [
+        {
+          "option": "One subscription per environment for Records",
+          "benefit": "Separates production and test administration and quota consumption.",
+          "cost": "Adds subscription setup, reporting, and cross-scope work.",
+          "when": "Production and test have different operational obligations."
+        },
+        {
+          "option": "Shared subscription with separate resource groups",
+          "benefit": "Lower setup effort and simple shared reporting.",
+          "cost": "Subscription-level roles and limits still affect all groups.",
+          "when": "A small group of low-risk applications belongs to one owner and shares platform requirements."
+        },
+        {
+          "option": "New management group for an enduring policy profile",
+          "benefit": "Reuses a consistent baseline across many subscriptions.",
+          "cost": "Adds work for platform owners and expands the potential impact of policy changes.",
+          "when": "A permanent policy difference applies to multiple workloads."
+        }
+      ],
+      "example": "Alder assigns private-access rules to Internal, places records-prod and records-test under that parent, and puts the shared firewall in a Platform connectivity subscription. The Records release group can deploy into the app resource group. The platform team can update the firewall without granting the Records team rights in the connectivity subscription.",
+      "failure": {
+        "scenario": "A subscription move puts records-test under Sandbox. A configuration that should be rejected now succeeds.",
+        "decision": "Which scope and change history do you inspect before modifying the policy definition?",
+        "resolution": "Check the subscription's actual parent, applicable assignments and any exemptions. Check the change record for the move. Return the subscription to its intended parent only after assessing the inherited effects. Re-run one permitted and one prohibited deployment to verify the result."
+      },
+      "explain": "Name each scope, give an example of an assignment that inherits, and explain how you would reduce its reach.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is the practical difference between a subscription and a resource group?",
+          "answer": "A subscription separates broad administration and limits, while a resource group bundles resources with a shared lifecycle within that subscription."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why group subscriptions by governance requirements?",
+          "answer": "Assignment inheritance gives similar subscriptions repeatable controls and reduces duplicated definitions."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Test is unexpectedly blocked by a new internal baseline. Where do you start?",
+          "answer": "Check the assignment on Internal and record the actual policy definition, effect and target property. Compare a passing request before making a change."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Who's affected if you grant the release group access at Internal?",
+          "answer": "The role can apply in descendant subscriptions and resources. Verify the intended scope and move day-to-day deployment rights to the appropriate app group."
+        },
+        {
+          "kind": "Design",
+          "question": "Would you create a management group for one team's organization chart?",
+          "answer": "Only if it represents a durable governance boundary. If the policy is the same, scope role assignments to the team's subscription or resource group instead."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Basic understanding of who owns a service and its environment."
+      ],
+      "checklist": [
+        "Choose a management group by policy.",
+        "Choose subscription boundaries by administration, limits, and environment.",
+        "Group resources by application lifecycle.",
+        "Verify inheritance after a move."
+      ],
+      "references": [
+        "caf",
+        "rbac"
+      ],
+      "exercise": "Run the session lab with the baseline request. Move scope to /alder/sandbox/records-prod, then explain each failed check and restore the original scope."
+    },
+    {
+      "id": "4.1.2",
+      "title": "Azure Policy, roles, and temporary privilege",
+      "description": "Explain permission, configuration compliance and privileged activation with three different pieces of evidence.",
+      "tldr": [
+        "Azure role-based access control grants an identity a set of actions at a scope.",
+        "Azure Policy evaluates applicable requirements for Azure resource configuration and can deny certain requests.",
+        "Privileged Identity Management can require a human to activate eligible access for a limited time under configured conditions."
+      ],
+      "why": "Separating identity, resource rules and elevation makes it easier to fix the actual cause of a failed deployment. Blanket privilege can enlarge the blast radius and leave the root cause in place.",
+      "concepts": [
+        {
+          "term": "Principal",
+          "meaning": "A user, group, service principal or managed identity that can receive Azure permissions."
+        },
+        {
+          "term": "Role assignment",
+          "meaning": "A principal combined with a role definition and an assignment scope."
+        },
+        {
+          "term": "Azure Policy assignment",
+          "meaning": "A policy definition or initiative attached to a scope, with parameters and applicable exclusions or exemptions."
+        },
+        {
+          "term": "Privileged Identity Management (PIM)",
+          "meaning": "Microsoft Entra capability for eligible or time-bound access. An eligible human assignment is activated when needed according to the configured rules."
+        }
+      ],
+      "mechanism": "Read the intended request as principal → action → scope → configuration. Check inherited and direct roles for the required action. If Azure Policy denied a matching write, inspect the assignment and resource properties even if the role is otherwise sufficient. A human can activate an eligible maintenance role as approved, while a deployment workload identity uses only the narrowly scoped actions its automation needs.",
+      "diagram": "write-decision",
+      "diagramFocus": "Walk a deployment that clears authorization and then fails the public-access policy.",
+      "tradeoffs": [
+        {
+          "option": "App-scoped deployment role",
+          "benefit": "Contains pipeline writes to app resources.",
+          "cost": "Platform setup needs separate scoped permissions and coordination.",
+          "when": "A service releases independently into a known scope."
+        },
+        {
+          "option": "Eligible human maintenance role",
+          "benefit": "Reduces standing human privileges and provides activation evidence.",
+          "cost": "Activation can add time and depends on the identity service and configured controls.",
+          "when": "Privileged work is occasional and can follow an operational procedure."
+        },
+        {
+          "option": "Ancestor-level configuration policy",
+          "benefit": "Applies the same rule to matching resources across descendants.",
+          "cost": "An incorrect definition or assignment can disrupt multiple deployments.",
+          "when": "The requirement is shared and passes staged acceptance tests."
+        }
+      ],
+      "example": "A Records managed identity has a custom deployment role on the app resource group. A request to enable public ingress fails against the inherited deny policy. A platform operator uses time-limited activation to investigate the assignment at its own scope. Neither action needs a permanent broad role for the app identity.",
+      "failure": {
+        "scenario": "A maintenance engineer can browse the resource and receives a forbidden operation when updating diagnostic settings.",
+        "decision": "What evidence would separate missing permission from a policy denial?",
+        "resolution": "Capture the exact action, target scope, error and correlation ID. Check current effective permissions, including any inactive eligible assignment. If the error identifies policy denial, examine assignment and matching conditions before changing permissions."
+      },
+      "explain": "Explain whether a caller can make a given request, whether the requested state can exist, and when limited-time elevation is appropriate.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Which three elements make up an Azure role assignment?",
+          "answer": "Principal, role definition, and scope."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does role eligibility mean?",
+          "answer": "The human can activate a role under the configured conditions. Granting eligibility alone does not give it active use."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A release succeeds in test but receives a policy denial in production. What should you compare?",
+          "answer": "Compare actual configuration, applicable policy assignment scopes, effects, parameters and exemptions. Check policy error evidence before changing authorization."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A runtime identity needs to read blob data only. What scope and action matter?",
+          "answer": "Grant the appropriate data role at the narrowest feasible storage scope. A management-plane role to edit resources does not establish the runtime data access needed."
+        },
+        {
+          "kind": "Design",
+          "question": "Give maintenance staff enough access for urgent changes without standing administration.",
+          "answer": "Define the narrow maintenance role with eligible activation, duration and appropriate approval or authentication. Establish emergency access and review activation evidence and actions."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Scope tree in 4.1.1."
+      ],
+      "checklist": [
+        "Name the principal, operation and resource.",
+        "Check the role at the effective scope.",
+        "Check applicable resource policy separately.",
+        "Define an activation and expiry procedure."
+      ],
+      "references": [
+        "rbac",
+        "pim",
+        "policy"
+      ],
+      "exercise": "In the session lab, enable public ingress. Compare the independent role and policy output. Restore the setting and verify the handoff."
+    },
+    {
+      "id": "4.2.1",
+      "title": "The purpose of an Azure landing zone",
+      "description": "Design the environment boundary before the first workload deployment.",
+      "tldr": [
+        "A landing zone is a prepared Azure foundation with defined governance, shared capabilities, and workload ownership.",
+        "Microsoft's Cloud Adoption Framework offers design guidance and reference architectures for building that foundation.",
+        "The smallest viable implementation depends on the workload's obligations and the organization's ability to operate its shared services."
+      ],
+      "why": "Repeatable onboarding avoids every workload inventing a different network, identity model, and evidence process. Start from the decisions that protect the estate and provide an operating model you can maintain.",
+      "concepts": [
+        {
+          "term": "Cloud Adoption Framework (CAF)",
+          "meaning": "Microsoft guidance for adopting cloud technology across strategy, organizational readiness and operations."
+        },
+        {
+          "term": "Platform landing zone",
+          "meaning": "The Azure foundation that provides central governance and shared capabilities where useful."
+        },
+        {
+          "term": "Workload landing zone",
+          "meaning": "The governed environment or environments where a workload team deploys and operates its service. Older material calls this an application landing zone."
+        },
+        {
+          "term": "Readiness criteria",
+          "meaning": "Observable results you require before a team receives a usable environment."
+        }
+      ],
+      "mechanism": "Work backwards from a realistic first request. Decide where environments sit, how the workload team proves identity, how clients connect, where logs arrive, and who recovers the service. Encode common answers in the platform baseline and let workload teams own the resources they operate. Version what is shared so you can pilot changes separately from the workloads' releases.",
+      "diagram": "scope-tree",
+      "diagramFocus": "Identify the centrally operated platform subscriptions and the subscriptions the Records team owns within shared rules.",
+      "tradeoffs": [
+        {
+          "option": "Small foundation with explicit defaults",
+          "benefit": "Gives an early workload clear ownership and repeatable decisions.",
+          "cost": "Some shared capabilities will need later investment.",
+          "when": "A first workload has limited scope and a known growth path."
+        },
+        {
+          "option": "Shared landing-zone platform before broad rollout",
+          "benefit": "Lets multiple teams reuse common networking, governance and monitoring.",
+          "cost": "The platform service becomes an operational dependency and needs a support model.",
+          "when": "Many teams share connectivity or compliance needs."
+        },
+        {
+          "option": "Use a reference implementation and tailor it",
+          "benefit": "Starts from reviewed patterns and accelerates design.",
+          "cost": "Set choices may need deliberate review for cost, ownership and fit.",
+          "when": "The requirements fit much of the pattern and the team can maintain the implementation."
+        }
+      ],
+      "example": "Alder begins with one internal workload and two environments. It creates the smallest shared hub, governed subscriptions and one diagnostics destination needed for private use. It records which capabilities require shared ownership and leaves the Records team responsible for its application release and service health.",
+      "failure": {
+        "scenario": "A demo deploys successfully from a subscription with no accountable owner, no monitoring route and no restoration evidence.",
+        "decision": "Do you accept the demo as a production landing zone? Name the evidence that would change your answer.",
+        "resolution": "Use the demo as proof that code deploys. Hold production handoff until the subscription has an owner and governance, a representative log arrives, and the recovery owner shows the required evidence."
+      },
+      "explain": "Define landing zone in one sentence, draw platform and workload boundaries, then give two pieces of handoff evidence.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is the business reason to prepare a landing zone?",
+          "answer": "It gives teams a common set of trustworthy capabilities and clear operational obligations so each workload can launch within verified guardrails."
+        },
+        {
+          "kind": "Concept",
+          "question": "How should you use a CAF reference architecture?",
+          "answer": "Use it to ask which designs apply and who operates each capability. Tailor the implementation to the workload and organization."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Why can a successful demo be insufficient for production?",
+          "answer": "The demo proves selected application behavior. Production readiness also depends on identity, governance, access paths, logging, and recovery evidence."
+        },
+        {
+          "kind": "Scenario",
+          "question": "One team needs a shared service that the platform cannot support. What is your next decision?",
+          "answer": "Compare local ownership with funding a shared supported capability and document the interface. Confirm who can operate it through a failure."
+        },
+        {
+          "kind": "Design",
+          "question": "What minimal foundation would you require for an internal service?",
+          "answer": "Define an owner, scoped environments and access, private connectivity, mandatory controls, usable monitoring and a recovery path. Add shared services for concrete requirements."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Scope and ownership concepts in 4.1.1."
+      ],
+      "checklist": [
+        "Distinguish the platform from the workload.",
+        "Name the required capabilities.",
+        "Show operational evidence.",
+        "Verify the people who own shared and local services."
+      ],
+      "references": [
+        "caf",
+        "vending"
+      ]
+    },
+    {
+      "id": "4.2.2",
+      "title": "Shared hub and workload spokes",
+      "description": "Read the topology as a set of ownership, routing, and inspection decisions.",
+      "tldr": [
+        "The platform team can operate shared connectivity in a hub virtual network.",
+        "A workload spoke contains application networks and can use approved paths to the hub.",
+        "Every permitted flow still needs correct name resolution, routes, security rules and a return path."
+      ],
+      "why": "The same hub that centralizes connectivity also concentrates incidents. Without an explicit path and ownership boundary, a team can misdiagnose a missing route as an application failure or miss a direct path around inspection.",
+      "concepts": [
+        {
+          "term": "Virtual network (VNet)",
+          "meaning": "An Azure network with its own address space and subnets."
+        },
+        {
+          "term": "Hub and spoke",
+          "meaning": "A topology where workload networks connect to a shared network hosting services such as gateways, DNS and firewalls."
+        },
+        {
+          "term": "Peering",
+          "meaning": "A connection between two VNets. The hub's relationship with each spoke does not by itself grant transit between spokes."
+        },
+        {
+          "term": "User-defined route",
+          "meaning": "A route you configure to select the next hop for specific destination ranges."
+        },
+        {
+          "term": "Stateful firewall",
+          "meaning": "An enforcement point that tracks a connection and needs a compatible forward and return flow."
+        }
+      ],
+      "mechanism": "When a campus client retrieves a record, it resolves the name first, then opens an HTTPS session to the private listener. The diagram assumes the campus-to-spoke route and reply route point through the hub firewall. Peering and gateway settings enable intended connectivity. Route tables and firewall rules steer and allow only the designed traffic. A management group places subscriptions under common rules, while the virtual network and gateway carry packets.",
+      "diagram": "hub-flow",
+      "diagramFocus": "Trace DNS separately from HTTPS. Then follow the reply to the firewall before predicting what test-to-production peering permits.",
+      "tradeoffs": [
+        {
+          "option": "Shared inspected hub",
+          "benefit": "Centralizes hybrid connectivity and admission rules.",
+          "cost": "Shared gateways and firewalls introduce capacity, cost and outage dependencies.",
+          "when": "Many workloads need a common private entry path."
+        },
+        {
+          "option": "Direct approved spoke peering",
+          "benefit": "Can reduce latency and shared firewall processing for an allowed flow.",
+          "cost": "Requires its own access controls and can bypass shared inspection expectations.",
+          "when": "A low-risk, high-volume flow has a specific approval and observable controls."
+        },
+        {
+          "option": "Isolated spoke",
+          "benefit": "Limits network dependencies and unintended reachability.",
+          "cost": "Consumes separate operational effort where private access is later needed.",
+          "when": "A workload can operate without shared network connectivity."
+        }
+      ],
+      "example": "Records production uses 10.42.16.0/24. Records test uses 10.42.17.0/24. A campus test client resolves records.alder.example to 10.42.16.20, starts HTTPS, and reaches production only by the intended inspected route. The platform owner monitors the gateway and firewall, while Records verifies the listener.",
+      "failure": {
+        "scenario": "DNS returns 10.42.16.20 and the hub firewall logs an allowed SYN. The client still receives no response.",
+        "decision": "Which three observations distinguish a blocked return path from an application listener failure?",
+        "resolution": "Check the listener and a capture or workload connection record, the effective return route, and the firewall's flow state. Use matching timestamps and endpoints to identify the first missing event. Keep private DNS settings unchanged unless the lookup evidence changes."
+      },
+      "explain": "Redraw the campus, hub and two spokes. Explain what must be true in both directions and which team owns each checkpoint.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Does membership in an Internal management group connect virtual networks?",
+          "answer": "No. It determines governance inheritance. Connectivity comes from network configuration such as peering, gateways, routes and policy."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why won't both spokes reach each other automatically?",
+          "answer": "Peering establishes connectivity between its endpoints. Transit through a hub requires an intended routing and forwarding design, plus policy."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A client gets a public IP for the private Records name. What do you test first?",
+          "answer": "Check its actual resolver and the expected private answer from that client location. Follow the forwarding and zone integration before broadening firewall rules."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A forward rule allows traffic but the app times out.",
+          "answer": "Verify the listener and return path as well as the outbound selection. A forward allow event only proves part of the flow."
+        },
+        {
+          "kind": "Design",
+          "question": "When might direct peering beat a central inspection path?",
+          "answer": "For a specifically approved, latency-sensitive or high-throughput flow. Quantify delay and processing cost, then verify any required equivalent controls and change ownership."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Platform and workload ownership in 4.2.1.",
+        "Basic private addresses, DNS, and routes."
+      ],
+      "checklist": [
+        "Trace name resolution separately.",
+        "Verify next hops and firewall decisions.",
+        "Trace the return path.",
+        "Verify test and production isolation."
+      ],
+      "references": [
+        "hub",
+        "caf"
+      ],
+      "exercise": "In the lab, preserve the private name answer and set routePresent or responseReceived to false. Compare what the lab tells you with the real Azure evidence you would collect. Reset the probe to pass again."
+    },
+    {
+      "id": "4.2.3",
+      "title": "Subscription vending as a platform service",
+      "description": "Turn a standard workload request into a governed handoff with evidence.",
+      "tldr": [
+        "Subscription vending translates a workload request into a configured subscription and records the result.",
+        "It applies a standard profile, including management group placement, scoped access, networking and operating controls.",
+        "The workload team receives a ready environment after defined verification passes."
+      ],
+      "why": "A fast create API provides little value if the team must still negotiate identity, routes and ownership manually. Vending distinguishes routine requests from decisions requiring review.",
+      "concepts": [
+        {
+          "term": "Intake contract",
+          "meaning": "A small set of required inputs such as owner, classification, budget, environment and networking need."
+        },
+        {
+          "term": "Profile",
+          "meaning": "A versioned bundle of decisions that a team can request through a supported path."
+        },
+        {
+          "term": "Idempotent workflow",
+          "meaning": "Repeating the same request works toward its existing outcome rather than creating duplicates."
+        },
+        {
+          "term": "Handoff receipt",
+          "meaning": "A record of the delivered scope, access, configuration evidence and operations ownership."
+        }
+      ],
+      "mechanism": "Carry one durable request ID from intake through placement, role assignments, address reservation, and validation. Send nonstandard conditions to a proportionate approval path. Persist progress before each handoff step so a retry can detect an existing partial subscription and continue. Prove the expected profile from the actual Azure results before notifying the workload team.",
+      "diagram": "vending-flow",
+      "diagramFocus": "Start with one request ID. Follow a failed check back to repair, and explain how the same request reaches its final handoff.",
+      "tradeoffs": [
+        {
+          "option": "Standard automated path",
+          "benefit": "Makes common requests fast and consistent.",
+          "cost": "Requires versioning, access controls, rollback and workflow ownership.",
+          "when": "Requirements fit a well-tested profile."
+        },
+        {
+          "option": "Human review for exceptions",
+          "benefit": "Keeps risk decisions with the right person.",
+          "cost": "Adds waiting time and can become a queue if used for routine choices.",
+          "when": "A requirement falls outside an approved profile."
+        },
+        {
+          "option": "Manual pilot with the same contract",
+          "benefit": "Proves what should be automated before investing heavily.",
+          "cost": "Requires deliberate evidence capture and is slower to repeat.",
+          "when": "Requirements and responsibilities are still being discovered."
+        }
+      ],
+      "example": "Alder request alder-002 asks for a production internal subscription for the Records team. The platform workflow chooses an Internal scope, reserves 10.42.16.0/24, grants an app-scoped deployment role, and checks network and diagnostics. It records the ready state alongside the scope and verification evidence.",
+      "failure": {
+        "scenario": "The workflow created a subscription, then the connectivity API timed out. The requester sees no ready environment and resubmits.",
+        "decision": "How should the next run distinguish an unknown outcome from a request that needs a fresh subscription?",
+        "resolution": "Look up the original request state and find the Azure resource IDs it recorded or discover the tagged existing resources. Reconcile the peering status before retrying the missing step. If ownership or outcomes are unclear, keep the request on hold and escalate with evidence."
+      },
+      "explain": "Explain the request contract, the profile, the proof of readiness, and what a safe retry does.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does a vending service hand over?",
+          "answer": "A configured and verified subscription with a known owner, a profile, scoped permissions, shared service integration and a handoff receipt."
+        },
+        {
+          "kind": "Concept",
+          "question": "How do you keep replays safe?",
+          "answer": "Persist the same request identifier and associated resource IDs. Reconcile completed work against actual state, then resume missing steps."
+        },
+        {
+          "kind": "Scenario",
+          "question": "One request uses overlapping private ranges.",
+          "answer": "Reject or hold intake before configuring peering. Reserve a non-overlapping range or seek an explicit architecture decision with an alternate routing design."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An unusual internet ingress request is outside the profile.",
+          "answer": "Route it through the declared exception or new-profile process. Capture the accountable decision and scope before provisioning public access."
+        },
+        {
+          "kind": "Design",
+          "question": "What would you measure to tell whether automation helps?",
+          "answer": "Track request-to-ready time, failed verification by reason, and duplicate or orphan rates. Define the measurement window and population before comparing."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Scope tree and landing zone in 4.1.1 and 4.2.1."
+      ],
+      "checklist": [
+        "Version the profile.",
+        "Assign one durable request ID.",
+        "Hold handoff on failed evidence.",
+        "Keep the app team responsible for operating its service."
+      ],
+      "references": [
+        "vending",
+        "caf"
+      ]
+    },
+    {
+      "id": "4.2.4",
+      "title": "Guardrails at provisioning",
+      "description": "Pair preventive controls with evidence that diagnostics, networking, and recovery work.",
+      "tldr": [
+        "Provisioning is an opportunity to apply repeatable policy, network, logging and recovery defaults.",
+        "Preventive policy can block a matching write, while audit or deployment effects provide different mechanisms for finding and remediating gaps.",
+        "Readiness requires receipts from the live paths to the service and its operating controls."
+      ],
+      "why": "The highest-risk gap is often a check marked green without a verified outcome. Deploying a configuration can succeed while the intended diagnostics, connectivity, or recovery mechanism is broken.",
+      "concepts": [
+        {
+          "term": "Guardrail",
+          "meaning": "A centrally maintained restriction or default that reduces risk during routine work."
+        },
+        {
+          "term": "Deny",
+          "meaning": "A policy effect that rejects applicable requests matching the rule."
+        },
+        {
+          "term": "Audit",
+          "meaning": "A policy effect that records noncompliance so it can be reviewed and addressed."
+        },
+        {
+          "term": "Deploy if not exists",
+          "meaning": "A policy effect that can create a required related resource through the assignment identity when the condition is met. Existing resources generally require a remediation task."
+        },
+        {
+          "term": "Recovery evidence",
+          "meaning": "A successful restore exercise against an intended target and recovery objective, recorded with its owner."
+        }
+      ],
+      "mechanism": "Use a matching deny to stop forbidden public configuration at write time. Use a targeted diagnostic assignment or template to set required destinations, then send a sample event and query its receipt. Configure recovery for supported resource types and verify a restored sample separately. Prove expected networking from a representative client, including a client that should be blocked.",
+      "diagram": "vending-flow",
+      "diagramFocus": "Inspect the evidence check before handoff. List a permitted action, a prohibited action, a real log event, and a recovery artifact.",
+      "tradeoffs": [
+        {
+          "option": "Deny immediately for proven prohibited settings",
+          "benefit": "Stops newly requested unsafe state.",
+          "cost": "A false match can block safe deployments and needs a clear support path.",
+          "when": "The rule is clear and validated against representative resource types."
+        },
+        {
+          "option": "Pilot with audit and narrow rollout",
+          "benefit": "Shows actual impact before enforcement.",
+          "cost": "Leaves an interim exposure that requires an owner and deadline.",
+          "when": "You are learning which existing resources match a new baseline."
+        },
+        {
+          "option": "Provision defaults plus independently verify outcomes",
+          "benefit": "Proves the system behavior operators depend on.",
+          "cost": "Adds work for probes, log retention and recovery exercises.",
+          "when": "A new zone must be usable by a production service."
+        }
+      ],
+      "example": "Alder requires private access, logs arriving in the management subscription, and a workload recovery rehearsal. A valid app deployment succeeds, a public mutation is blocked, a synthetic diagnostic event is found at the destination, and the team records a sample restore with time and owner before handoff.",
+      "failure": {
+        "scenario": "A diagnostic-setting template reports success. The monitoring team cannot find the sample application event.",
+        "decision": "What would you inspect before waiving the diagnostic gate?",
+        "resolution": "Confirm the exact resource and supported log category, expected destination, workload emission, ingestion delay and query time range. Isolate routing, identity or permissions if required for that path. Keep the handoff blocked until evidence arrives or an accountable scoped exception is approved."
+      },
+      "explain": "Explain one preventive rule, one detection or remediation mechanism, and one probe that proves an actual operational outcome.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is the distinction between Deny and Audit?",
+          "answer": "Deny blocks an applicable matching write. Audit reports a violation so it can be investigated without blocking that write."
+        },
+        {
+          "kind": "Concept",
+          "question": "Can a successful restore be inferred from backup configuration?",
+          "answer": "A configured backup is necessary evidence about setup. Restore against the intended target and observe behavior to demonstrate recoverability."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A policy-added diagnostic resource is missing on a preexisting workload.",
+          "answer": "Verify applicability and identity permissions, then run an appropriate remediation task and confirm the setting and sample event."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Production denied a legitimate release after a baseline update.",
+          "answer": "Check the exact assignment and matching properties, test the baseline against a representative case, and review whether a scoped time-limited exception or versioned correction is warranted."
+        },
+        {
+          "kind": "Design",
+          "question": "What are your production handoff checks?",
+          "answer": "Verify least-privilege deployment, expected denial, private and prohibited client flows, sample diagnostics at the destination, and recovery evidence with named owners."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Policy and role decisions in 4.1.2.",
+        "The vending flow in 4.2.3."
+      ],
+      "checklist": [
+        "Map each prerequisite to evidence.",
+        "Choose blocking or audit by consequence.",
+        "Check assignment identity and remediation.",
+        "Exercise the restore and retain evidence."
+      ],
+      "references": [
+        "policy",
+        "vending",
+        "caf"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What belongs directly beneath the Internal management group in the Alder design?",
+      "options": [
+        "The Azure firewall rule collection",
+        "The Records production and test subscriptions",
+        "The application logs",
+        "The subnet gateway"
+      ],
+      "correct": 1,
+      "explanation": "The group organizes subscriptions by shared governance requirements. The firewall, logs and network resources are elsewhere in the hierarchy."
+    },
+    {
+      "question": "A pipeline can deploy to the app resource group, but its request for public ingress receives a policy denial. What is the first step?",
+      "options": [
+        "Give the pipeline Owner on the entire tenant",
+        "Enable public access through a ticket",
+        "Inspect the policy error, applicable assignment and actual request properties",
+        "Recreate the subscription"
+      ],
+      "correct": 2,
+      "explanation": "The denial identifies a configuration rule. Confirm which assignment and requested property matched before proposing a scope or configuration change."
+    },
+    {
+      "question": "When does an eligible Azure resource role give a human the privileged permissions?",
+      "options": [
+        "As soon as the user joins the tenant",
+        "As soon as a resource group exists",
+        "Any time the user can read the subscription",
+        "When the user activates it and satisfies configured conditions"
+      ],
+      "correct": 3,
+      "explanation": "Eligibility permits the human to activate the assignment. The active permissions have a defined window under configured controls."
+    },
+    {
+      "question": "Which first design choice belongs to the workload team?",
+      "options": [
+        "Determine the release and recovery checks for Record Lookup",
+        "Decide which tenant-wide privilege all teams receive",
+        "Approve the shared hub firewall changes alone",
+        "Decide centrally where every workload subscription goes"
+      ],
+      "correct": 0,
+      "explanation": "The workload team owns the behavior and recovery of its application, within shared standards and interfaces managed by the platform team."
+    },
+    {
+      "question": "The campus client resolves records.alder.example to 10.42.16.20 and times out. Which observation most directly helps isolate the next failure?",
+      "options": [
+        "Whether the subscription is billed monthly",
+        "Whether the gateway, firewall and workload see the same specific flow in both directions",
+        "Whether all engineers can activate a Contributor role",
+        "Whether the workload name includes its environment"
+      ],
+      "correct": 1,
+      "explanation": "Use the exact source, destination, port and time for a path check. Name resolution already returned the expected private IP for this probe."
+    },
+    {
+      "question": "The test and production spokes each peer with the hub. What additional design decision is required for test to reach production through the hub?",
+      "options": [
+        "Classify the production workload as an application",
+        "Rename the test resource group",
+        "Create and verify the intended forwarding path and access policy",
+        "Move both subscriptions under the same management group"
+      ],
+      "correct": 2,
+      "explanation": "VNet peering does not automatically provide transit between spokes. A deliberate design needs routes, forwarding settings and permitted traffic."
+    },
+    {
+      "question": "Which intake fields are needed to choose the standard profile for Alder's new workload?",
+      "options": [
+        "Browser preferences and repository stars",
+        "Number of diagrams in the request",
+        "Only the request timestamp",
+        "Accountable owner, environment, classification, budget and connectivity needs"
+      ],
+      "correct": 3,
+      "explanation": "These inputs help choose governance placement and network configuration, establish approval needs, and identify who operates the environment."
+    },
+    {
+      "question": "A network step times out after Azure created the subscription. Which retry behavior keeps one request from producing two subscriptions?",
+      "options": [
+        "Reconcile Azure resources with the stored request and resource IDs, then resume missing work",
+        "Generate a new request ID every time",
+        "Treat all timeouts as proof nothing changed",
+        "Repeat subscription creation before checking its status"
+      ],
+      "correct": 0,
+      "explanation": "An unknown outcome requires reconciliation. A durable request ID and recorded resource IDs let the workflow continue safely."
+    },
+    {
+      "question": "You need to discover the blast radius of a new configuration rule before enforcing it. Which rollout yields useful evidence?",
+      "options": [
+        "Grant standing administrative access to all app teams",
+        "Pilot in a narrow scope, observe audit results, and validate representative deployments",
+        "Apply Deny to the tenant root and collect complaints",
+        "Wait for workloads to migrate without the rule"
+      ],
+      "correct": 1,
+      "explanation": "A narrow, monitored pilot surfaces which resources and teams match. Audit coverage must have an owner and a plan to close the interim gap."
+    },
+    {
+      "question": "What is evidence that a workload meets its recovery handoff requirement?",
+      "options": [
+        "The platform can see a backup setting",
+        "The workspace received a normal informational event",
+        "The owner restored a representative sample and recorded the result against the objective",
+        "A subscription was created in the approved region"
+      ],
+      "correct": 2,
+      "explanation": "The restore tests recovery behavior directly. A configuration record can support the evidence but cannot replace the exercise."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Governance hierarchy, broad to narrow?",
+      "back": "Management group → subscription → resource group → resource."
+    },
+    {
+      "front": "Which requirement should drive management-group placement?",
+      "back": "Shared and durable governance needs, such as the policy profile and connectivity classification."
+    },
+    {
+      "front": "Three fields in an Azure role assignment?",
+      "back": "Principal, role definition, and scope."
+    },
+    {
+      "front": "What extra condition applies to eligible human access?",
+      "back": "The human must activate the role under the configured conditions and can use it for the authorized window."
+    },
+    {
+      "front": "A deployment identity can write but a request still fails. Check what?",
+      "back": "Check the exact error and effective policy assignment as well as deployment request and resource-provider state."
+    },
+    {
+      "front": "Platform versus workload landing zone?",
+      "back": "The platform team manages shared governance and capabilities. Workload teams own the environments and resources used to deliver their workload."
+    },
+    {
+      "front": "What does a valid DNS answer establish?",
+      "back": "The querying client received the expected address at that moment. Test connection and the return path separately."
+    },
+    {
+      "front": "Do two peering links through a hub create automatic transit?",
+      "back": "No. Intentional transit uses additional forwarding and route configuration plus access policy."
+    },
+    {
+      "front": "Why record a request ID throughout vending?",
+      "back": "It ties approvals, resources, retries, acceptance checks and handoff to the original request."
+    },
+    {
+      "front": "What changes when a control moves from Audit to Deny?",
+      "back": "Matching applicable writes that would have been recorded can now be blocked. Stage and observe the effect before broad rollout."
+    },
+    {
+      "front": "What turns backup configuration into recovery evidence?",
+      "back": "A representative restore succeeded and met the intended target, objective, and ownership requirements."
+    },
+    {
+      "front": "What evidence confirms diagnostics delivery?",
+      "back": "A specific expected event reaches the approved sink and can be queried by the right operations team."
+    }
+  ],
+  "audio": {
+    "minutes": 13,
+    "sections": [
+      {
+        "title": "The first request",
+        "text": "Imagine you're on the platform team for Alder Public Services. The Records team asks for two Azure environments so it can replace an internal record lookup service. The team needs a safe test area and a production service reachable from campus, using a private name and private address. Operations wants to see diagnostic evidence before it takes the service. The request arrives as a sentence in a ticket. In the next few minutes, we'll turn that sentence into a small architecture, then work through a failed handoff. If you're listening while walking, imagine the drawing before looking at the page later. Start with a vertical tree on your left and a network on your right. The vertical tree shows where an organization applies rules. The network shows where packets travel. They are different views of the same estate. Plot an arrow from Campus to the service only on the network drawing. We'll return to that distinction when diagnosing the failure."
+      },
+      {
+        "title": "Draw the hierarchy",
+        "text": "At the top of the tree, write Alder. Give it two branches. One is Platform and the other is Workloads. Under Platform, imagine one subscription for connectivity and another for management and monitoring. Under Workloads, draw Internal. Then place Records production and Records test below Internal. Production and test are separate subscriptions because their owners want separate operating permissions and room to manage service limits and deployment impact. Under production, draw a resource group for the Record Lookup application. Put the application deployment inside that group. Notice that a resource group fits a lifecycle decision: which resources do I usually deploy, support, and remove together? The subscription boundary describes a larger operating unit, where permissions or quota limits may need to differ. The Internal group is where the platform applies a common baseline to the two subscriptions below it. If you move test into a sandbox group, some inherited rules may change. That is an architecture change even if the test service has not moved to a new IP address. Give yourself ten seconds. Where would you assign a constraint that applies to both Records subscriptions and many future internal workloads? [Pause 10 seconds.] A shared ancestor that represents that governance requirement is a reasonable choice. Confirm the descendants before rollout because the same inheritance that makes assignment simple expands the impact when it is wrong."
+      },
+      {
+        "title": "Follow a deployment request",
+        "text": "Now watch the Records deployment identity try to configure the app. First, identify who's calling, which operation it's requesting, and where it's trying to do it. Azure role-based access control connects the caller to a permitted action at a scope. The build identity should get the deployment rights required inside the app resource group. The team has no reason to edit the shared hub as part of its normal release. The next question concerns the state being requested. Suppose the same build tries to enable public ingress. The principal may be authorized to update the app, and an applicable policy can still deny the request because that property violates the approved profile. Adding broad permission cannot make those resource properties compliant. Inspect the actual error, identify the policy assignment and test a configuration that satisfies it. Human elevation is also separate. An engineer with an eligible maintenance role can activate access under the configured conditions for a set time. Keep the action and scope small, and keep the activation and operation evidence. Here's a pause. The app team can write in test, and production reports that the request was disallowed by policy. Which piece of evidence do you check first? [Pause 10 seconds.] Read the failing request and compare the production assignment, matching conditions and requested properties. Search for the specific error before changing authorization."
+      },
+      {
+        "title": "Trace the service path",
+        "text": "Move to the network drawing. Put Campus on the left, a platform hub in the middle, and the production and test spokes on the right. A spoke is a virtual network with its own address space for workload resources. The shared hub provides the private connection to campus, central name resolution and a firewall. Put the production API listener in the production spoke. Its synthetic address is ten dot forty-two dot sixteen dot twenty. When a campus client requests the service by name, first it asks its configured resolver. The lookup must receive the intended private answer from that network context. Then the client sends HTTPS to that address. The private connection takes traffic to the Azure gateway. The designed route sends it through the firewall. The firewall must allow the intended source, address and destination port. The workload needs a route back through the intended inspection path too. If the test spoke also peers with the hub, the test spoke is not automatically connected to production through it. Transit needs configured forwarding and routes, and access must be permitted. Ask yourself which shared dependency would affect the largest number of apps if it failed. [Pause 10 seconds.] A hub gateway, firewall, or resolver could each have a broad impact. Measure the dependencies that actually serve your workload instead of assuming that a hub guarantees availability."
+      },
+      {
+        "title": "Stop a failed handoff",
+        "text": "It's Thursday in this fictional scenario. Request Alder zero zero two passes policy and application deployment. From campus, the tester receives a connection timeout. Three people propose three changes: expand the firewall rule, stand up another campus connection, or assign the Records team more Azure rights. Those changes would add risk without proving the cause. Start with what you can see. The tester captures the name query and sees the expected private IP address. The hub firewall logs an allowed connection attempt from that client to port four forty-three, and the workload capture shows the attempt arriving. The listener sends its first reply, but the firewall doesn't see it. Where do you inspect next? [Pause 15 seconds.] Look at the effective route for the client address from the workload subnet and at the intended return path. In the exercise, the production spoke route table associated with the application subnet is missing the campus route through the firewall. That missing route is enough to explain what the three observations share. Fix the route association under the approved change process, then repeat the same test from the same client. Look for the return packet at the expected point and run the full application request. Run a check from the test spoke too, since recovery of the approved path says nothing about whether isolation is still in force. The lesson from this outage is to keep the handoff open when actual traffic doesn't match the drawing. Capture the mismatch and put that observation into the standard readiness checks."
+      },
+      {
+        "title": "Use evidence at handoff",
+        "text": "The same principle applies to the subscription itself. Vending is how the platform transforms a valid request into a configured environment. Collect an owner, environment, data classification, budget, and connectivity need. Select a versioned profile with the right management group, required controls and supported network paths. Carry the same request identifier from the intake decision through provisioning and delivery. This gives you somewhere to resume when an operation times out. Imagine the system has already created a subscription, but the peering operation times out. Azure might complete that peering while your client waits. So check the saved identifiers and actual Azure state before retrying. Confirm the right state already exists, or resume the missing part of the same request. Review unusual risk with an accountable decision maker before applying a profile outside its authority. The production handoff can then include a resource scope, a named operating team, proof that a compliant deployment passed and a prohibited deployment was denied, and current connectivity checks. To show diagnostics work, generate a known event and find it at the approved destination. To show recovery works, restore a representative sample and compare what happened with your objective. Resource creation is only one step in each of these paths.\n\nThink of the receipt as a contract between the platform workflow and the person who will run the workload. Give each check an expected result and a place to inspect the observation. For the Records production request, choose the caller that actually deploys the app. Ask it to deploy the allowed configuration in the expected resource group. Record both the scope and the resulting resource state. Then ask the same caller to submit a prohibited public configuration and inspect the actual denial. The negative test matters because an allowed deployment can succeed when the intended deny rule has never applied to this subscription.\n\nNow take the evidence one step further. A policy might have applied correctly at handoff, then a later move could alter the inherited assignments. Record the expected management group and the profile version so a scheduled check can compare today's state with the original receipt. If that check reports a mismatch, the platform owner can investigate a move or assignment change. The workload team can still test the service while that investigation happens. A policy observation and a workload path observation can both be accurate and tell you different things. Keep one timestamp, scope and owner for each so someone returning to the incident can repeat the right check."
+      },
+      {
+        "title": "Say it from memory",
+        "text": "Take a final blank sheet if you have one. Draw the hierarchy and say where a permission and a policy are assigned. Draw the hub and spokes beside it and say what lets a campus packet cross the intended boundary. Then tell the failed handoff story in your own words. Include the first observation that narrowed the fault domain. Follow it with evidence you obtained after the fix. If you only remember one exercise, replay the failed path from the client. Name returned the expected address. The traffic reached the listener. The listener replied. The return packet missed the firewall. Now choose the next observation before reading the answer. [Pause 10 seconds.] The effective return route is a strong check because it connects the location of the missing packet to a controllable configuration. Finish by saying which team should own each decision and artifact. The hub operator owns the shared path. The Records team verifies application behavior and recovery. The platform workflow owns the readiness receipt. Explain that split to a peer as though you were handing over the service tomorrow."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "Record a three- to five-minute closed-book briefing for the Alder platform lead. Redraw the governance scope tree and the campus–hub–production path from memory. Explain why Records production and test receive separate subscriptions, then name who can write to the application and what happens if the deployment asks for public ingress. Describe the difference between human role eligibility and active privilege. Walk request alder-002 from intake to handoff, including one safe retry. In the failure case, private DNS returns the correct address and the workload sends a reply, but the reply misses the firewall. Name the next check, the repair, and the evidence you would require for connectivity, diagnostics and recovery.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Places the management groups, subscriptions, and app resource group correctly (4.1.1), distinguishes role authorization, policy, and activation (4.1.2), and names platform and workload responsibilities (4.2.1)."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Traces name resolution, forward and return routes, and stateful inspection through the hub (4.2.2). Describes durable request identity, configuration and handoff checks in order (4.2.3)."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Explains one cost or shared failure dependency of the hub, and names when to use audit, preventive policy, or remediation. Separates an Azure configuration from proof of logs and recovery (4.2.4)."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Draws both views from memory and explains the Alder failure with the next test, an evidence-based repair, and what must still be verified before handoff."
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "caf",
+      "type": "reading",
+      "title": "What is an Azure landing zone?",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/",
+      "section": "Azure landing zone architecture, Platform landing zone, and Workload landing zone",
+      "minutes": 5,
+      "why": "Compare Microsoft's conceptual hierarchy with the smaller estate in the worked example."
+    },
+    {
+      "id": "rbac",
+      "type": "reading",
+      "title": "What is Azure role-based access control (Azure RBAC)?",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+      "section": "Role assignment, Scope, and How Azure RBAC determines if a user has access to a resource",
+      "minutes": 5,
+      "why": "It shows how a principal, a role, and a scope combine to grant permission."
+    },
+    {
+      "id": "pim",
+      "type": "reading",
+      "title": "Eligible and time-bound role assignments in Azure RBAC",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/pim-integration",
+      "section": "Just-in-time access and PIM policies",
+      "minutes": 4,
+      "why": "Check what changes when a human activates an eligible role and what controls apply."
+    },
+    {
+      "id": "policy",
+      "type": "reading",
+      "title": "Overview of Azure Policy",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+      "section": "Policy evaluation, Remediate non-compliant resources, and Azure Policy and Azure RBAC",
+      "minutes": 6,
+      "why": "Separate the authorization decision, configuration evaluation, and remediation."
+    },
+    {
+      "id": "hub",
+      "type": "reading",
+      "title": "Hub-spoke network topology in Azure",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke",
+      "section": "Spoke network connectivity and Communication through an NVA",
+      "minutes": 6,
+      "why": "See the routes and forwarding settings that turn peering into an intended network path."
+    },
+    {
+      "id": "vending",
+      "type": "reading",
+      "title": "Subscription vending",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/subscription-vending",
+      "section": "How to implement subscription vending, especially Configure networking and Determine subscription placement",
+      "minutes": 5,
+      "why": "Use it to check which information must be captured before a request can become a configured subscription."
+    },
+    {
+      "id": "trainer",
+      "type": "video",
+      "title": "Azure Landing Zones Overview",
+      "publisher": "John Savill's Technical Training",
+      "url": "https://www.youtube.com/watch?v=mluS8ovuBKg&t=1987s",
+      "section": "33:07–36:07, Enterprise-ready architecture (full runtime 44:56)",
+      "minutes": 3,
+      "why": "Watch the hierarchy and shared-service ownership come together in a single drawing. Use the current Cloud Adoption Framework guidance for terminology and implementation."
+    }
+  ],
+  "resourceNote": "The video is an optional conceptual walkthrough. It uses older platform terminology. Use current Microsoft Learn guidance for implementation decisions. The audio transcript is original and can be read by a text-to-speech tool.",
+  "lab": {
+    "title": "Break and repair a landing-zone handoff",
+    "setup": [
+      "Download the simulator and starting request below into the same temporary directory. Open a terminal in that directory with Node.js installed.",
+      "Read the scope, resource-property flags, and probes in request.json. Predict which check would block the handoff if the request selected a different management group."
+    ],
+    "steps": [
+      "Run node landing-zone.mjs request.json. Read the authorization and policy results separately.",
+      "Match each line of the output to a precondition in the vending diagram. Identify the evidence you would collect in a real Azure deployment.",
+      "Run the break/fix drills below. After each fix, rerun the same command and compare the output with your prediction."
+    ],
+    "expected": [
+      "All nine baseline checks pass and the terminal prints Handoff: READY.",
+      "The replay in the same process reports that it reused the request result. A real vending service persists identity and result across runs.",
+      "The evidence matrix distinguishes resource scope, authorization, configuration policy, DNS, route behavior, diagnostics and recovery."
+    ],
+    "breakFix": [
+      "Set candidate.publicIngress to true. Rerun and explain why the authorization check passes while the policy check blocks handoff. Restore false and rerun.",
+      "Set probes.resolvedAddress to 203.0.113.20. Rerun and isolate the failed name evidence even though the route and firewall indicators pass. Restore 10.42.16.20 and verify the full handoff.",
+      "Move scope to /alder/sandbox/records-prod. Predict which scope and authorization checks change and rerun. Restore /alder/workloads/internal/records-prod."
+    ],
+    "teardown": [
+      "Discard your edits or delete only the temporary lab copies. No Azure resources or accounts need cleanup."
+    ],
+    "cost": "This simulation uses only local files and creates no cloud charges. A real Azure firewall, gateway, log destination, or backup service can incur charges. This lab does not validate an actual tenant.",
+    "files": [
+      {
+        "name": "Starting request (JSON)",
+        "path": "labs/session-02/request.json"
+      },
+      {
+        "name": "Local simulator (Node.js)",
+        "path": "labs/session-02/landing-zone.mjs"
+      },
+      {
+        "name": "Lab instructions (Markdown)",
+        "path": "labs/session-02/README.md"
+      }
+    ]
+  }
+}

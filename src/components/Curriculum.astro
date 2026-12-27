@@ -1,0 +1,49 @@
+---
+import curriculum from '../../content/curriculum.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const sessions = Object.values(import.meta.glob('../../content/session-*.json', { eager: true, import: 'default' }));
+const available = new Set(sessions.flatMap(({ nodes }) => nodes.map(({ id }) => id)));
+---
+<p>Mark a topic when you can define it, redraw how it works, defend a trade-off, and demonstrate it. This checklist saves your own marks in this browser.</p>
+<p><output id="checklist-count" aria-live="polite">0</output> / 173 self-checked · {available.size} lessons available</p>
+{curriculum.categories.map((category) => <section>
+  <h2 id={'category-' + category.id}>{category.id}. {category.title}</h2>
+  {category.groups.map((group) => <details id={'group-' + group.id.replaceAll('.', '-')} open={group.items.some(({ id }) => available.has(id))}>
+    <summary>{group.id} {group.title}</summary>
+    <ul class="curriculum-list">
+      {group.items.map((item) => <li>
+        <input type="checkbox" id={'check-' + item.id} data-curriculum={item.id} />
+        <label for={'check-' + item.id}><span class="node-id">{item.id}</span> {item.title}</label>
+        {available.has(item.id)
+          ? <a href={base + '/lessons/' + item.id.replaceAll('.', '-') + '/'}>Open lesson</a>
+          : <span class="availability">Planned</span>}
+      </li>)}
+    </ul>
+  </details>)}
+</section>)}
+<script>
+  const key = 'platform-architecture-curriculum-v1';
+  function mountChecklist() {
+    const output = document.getElementById('checklist-count');
+    if (!output || output.dataset.active) return;
+    output.dataset.active = 'yes';
+    const checks = [...document.querySelectorAll<HTMLInputElement>('input[data-curriculum]')];
+    let saved: string[] = [];
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || '[]');
+      if (Array.isArray(value)) saved = value;
+    } catch {}
+    for (const check of checks) check.checked = saved.includes(check.dataset.curriculum || '');
+    const update = () => {
+      const ids = checks.filter((check) => check.checked).map((check) => check.dataset.curriculum);
+      output.textContent = String(ids.length);
+      try { localStorage.setItem(key, JSON.stringify(ids)); } catch {}
+    };
+    checks.forEach((check) => check.addEventListener('change', update));
+    output.textContent = String(checks.filter((check) => check.checked).length);
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  }
+  mountChecklist();
+  document.addEventListener('astro:page-load', mountChecklist);
+</script>

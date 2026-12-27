@@ -1,0 +1,11 @@
+---
+const { references, resourceNote } = Astro.props;
+---
+<ul class="fw-references">
+  {references.map((source) => <li>
+    <a href={source.url}>{source.title}</a>
+    <p><strong>{source.publisher}</strong> · {source.type === 'video' ? 'Watch' : 'Read'} {source.section} · {source.minutes} min</p>
+    <p>{source.why}</p>
+  </li>)}
+</ul>
+{resourceNote && <p>{resourceNote}</p>}

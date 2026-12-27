@@ -1,0 +1,37 @@
+{
+  "version": "0.2",
+  "language": "en,en-GB",
+  "ignorePaths": [
+    "node_modules",
+    "dist",
+    "package-lock.json"
+  ],
+  "ignoreRegExpList": [
+    "URLs",
+    "/[a-zA-Z]+(?:[A-Z][a-zA-Z]+){1,}/g"
+  ],
+  "words": [
+    "Anki",
+    "Astro",
+    "Alder",
+    "Docusaurus",
+    "Frontmatter",
+    "Gitleaks",
+    "idempotent",
+    "IaC",
+    "Mermaid",
+    "MkDocs",
+    "Pagefind",
+    "prebuild",
+    "RBAC",
+    "Starlight",
+    "teachback",
+    "TSV",
+    "Devoxx",
+    "Dongen",
+    "nonoverlapping",
+    "peerings",
+    "Savill",
+    "tsv"
+  ]
+}

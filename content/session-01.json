@@ -1,0 +1,1194 @@
+{
+  "number": 1,
+  "title": "Architect operating system",
+  "description": "Decide who owns an architecture choice, move a branch service safely and prove when it can go live.",
+  "objectives": [
+    "Route a compliant decision, a cross-team design and an exception to the right roles.",
+    "Draw the current, transition and target state of a branch audit path, including the rollback boundary.",
+    "Draft an architecture decision record and specify evidence that closes a release condition.",
+    "Write a versioned standard and an expiring exception that a team can verify."
+  ],
+  "connection": "Start with the fictional Alder Public Services audit-event migration. Session 2 applies these decision boundaries, controls and evidence requirements to Azure landing zones.",
+  "minutes": [
+    {
+      "label": "Recall and predict: sketch who can approve a change before opening the first diagram",
+      "minutes": 10
+    },
+    {
+      "label": "Learn: read seven nodes and step through the case diagrams",
+      "minutes": 35
+    },
+    {
+      "label": "Apply: complete the tabletop and decision points",
+      "minutes": 20
+    },
+    {
+      "label": "Teach back: redraw and rehearse the four-minute story",
+      "minutes": 15
+    },
+    {
+      "label": "Consolidate: take the quiz and choose difficult flashcards",
+      "minutes": 10
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "decision-authority",
+      "title": "Route the decision to the role that can own it",
+      "alt": "A scope check routes a compliant local decision to the workload lead, a shared-control change to the architecture review board, and any residual risk requiring acceptance to the risk owner. All routes record evidence.",
+      "mermaid": "flowchart LR\n    A[\"Define proposed change\"] --> B{\"Fits local authority?\"}\n    B -->|\"Local and compliant\"| C[\"Workload lead decides\"]\n    B -->|\"Changes shared control\"| D[\"Architecture review board\"]\n    B -->|\"Standard cannot be met\"| E[\"Exception review\"]\n    D -->|\"Risk needs acceptance\"| E\n    E --> F[\"Delegated risk owner decides\"]\n    C --> G[\"Record decision and evidence\"]\n    D -->|\"Design decision\"| G\n    F --> G",
+      "steps": [
+        {
+          "title": "Name the decision",
+          "detail": "Describe the change, affected systems and applicable standard before naming its approver.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Take the team route",
+          "detail": "Alder's workload lead can choose a supported collector client that meets the standard, stays inside the service boundary and leaves shared controls unchanged.",
+          "focusNodes": [
+            "B",
+            "C",
+            "G"
+          ]
+        },
+        {
+          "title": "Take the cross-team route",
+          "detail": "Changing the shared collector's ingestion protocol affects multiple teams. The architecture review board (ARB) evaluates the design. The service owner still owns the migration.",
+          "focusNodes": [
+            "B",
+            "D",
+            "G"
+          ]
+        },
+        {
+          "title": "Take the exception route",
+          "detail": "When a standard cannot be met, a delegated risk owner decides whether to accept what remains after safeguards. Link that signed decision to the record and set an expiry.",
+          "focusNodes": [
+            "E",
+            "F",
+            "G"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "migration-states",
+      "title": "Trace an audit event through three architecture states",
+      "alt": "Today a branch connector sends batches to a local archive. In transition the established production path stays in use while generated events test the central collector. In the target, a branch collector queues and forwards approved records to the central store.",
+      "mermaid": "flowchart TB\n    subgraph BEFORE[\"Current / live\"]\n        B1[\"Branch intake\"] -->|\"30-minute export\"| B2[\"Local audit archive\"]\n    end\n    subgraph TRIAL[\"Transition / one branch\"]\n        P1[\"Production intake\"] -->|\"Unchanged\"| P2[\"Local audit archive\"]\n        P3[\"Synthetic event generator\"] -->|\"Event IDs\"| P4[\"Collector pilot\"]\n        P4 -->|\"Compare source and store\"| P5[\"Central audit store\"]\n    end\n    subgraph AFTER[\"Target / after gates\"]\n        T1[\"Branch intake\"] -->|\"Audit events\"| T2[\"Collector and durable queue\"]\n        T2 -->|\"Send / replay\"| T3[\"Central audit store\"]\n    end\n    B2 -.->|\"Keep rollback path\"| P2\n    P5 -.->|\"Verify arrival and replay\"| T2",
+      "steps": [
+        {
+          "title": "Inventory the real path",
+          "detail": "Measure from when the branch event is emitted to when an operator can find it. Inventory the archive readers and retention obligations.",
+          "focusNodes": [
+            "B1",
+            "B2"
+          ]
+        },
+        {
+          "title": "Run a parallel synthetic probe",
+          "detail": "Keep production on the established archive. Push generated IDs through the candidate path and compare each source ID with the central store.",
+          "focusNodes": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5"
+          ]
+        },
+        {
+          "title": "Test the cutoff",
+          "detail": "Disconnect the collector's network for a controlled interval. Check the alert, queue depth and replay. For a future live cutover, document the time limit for reverting to the old route and how post-cutover writes will be reconciled.",
+          "focusNodes": [
+            "P3",
+            "P4",
+            "P5",
+            "T2"
+          ]
+        },
+        {
+          "title": "Decommission with evidence",
+          "detail": "Retire the legacy exporter only after stable production observation, reconciliation of retained records, accepted support ownership and a signed retention disposition.",
+          "focusNodes": [
+            "B2",
+            "P2",
+            "T1",
+            "T2",
+            "T3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "review-sequence",
+      "title": "Follow a design review from request to release gate",
+      "alt": "The workload lead submits a decision record, the chair routes it, reviewers ask for evidence, and an owner closes an observable condition before cutover.",
+      "mermaid": "sequenceDiagram\n    participant Lead as Workload lead\n    participant Chair as Review chair\n    participant Ops as Platform operations\n    participant Change as Release owner\n    Lead->>Chair: Submit scope, options and provisional evidence\n    Chair->>Ops: Ask who runs the collector and proves recovery\n    Ops-->>Chair: Identify gaps in replay and alert evidence\n    Chair-->>Lead: Conditional design approval with named evidence\n    Lead->>Ops: Rehearse disconnect and replay\n    Ops-->>Change: Confirm matched event IDs and alert\n    Change->>Change: Check all conditions before release",
+      "steps": [
+        {
+          "title": "Frame the decision in the record",
+          "detail": "Ask whether to pilot the platform collector or wait for a connector update. Record both alternatives and what would cause the choice to change.",
+          "focusNodes": [
+            "Lead",
+            "Chair"
+          ]
+        },
+        {
+          "title": "Review the mechanism",
+          "detail": "Operations identifies the missing recovery evidence. An approved shape still needs a practical queue, a working alert and a team that owns the response.",
+          "focusNodes": [
+            "Chair",
+            "Ops"
+          ]
+        },
+        {
+          "title": "Name the condition",
+          "detail": "Require operations to verify all 100 pilot IDs after replay and confirm the alert reaches the correct on-call queue before rollout.",
+          "focusNodes": [
+            "Lead",
+            "Chair",
+            "Ops"
+          ]
+        },
+        {
+          "title": "Record closure",
+          "detail": "Attach the replay result and alert receipt to the condition. The release owner checks closure and independently runs the cutover checks.",
+          "focusNodes": [
+            "Ops",
+            "Change"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standard-lifecycle",
+      "title": "Publish, enforce and improve one measurable standard",
+      "alt": "A standard owner drafts a measurable rule and checks examples. Normal releases follow the rule. A variance routes to a scoped risk decision and expires closed. Results from both paths inform the next version.",
+      "mermaid": "flowchart LR\n    D[\"Draft scope and threshold\"] --> T[\"Test compliant and failing cases\"]\n    T --> V[\"Publish version and owner\"]\n    V --> C{\"Meets release rule?\"}\n    C -->|\"Yes\"| P[\"Release with evidence\"]\n    C -->|\"Variance requested\"| X[\"Check scope and residual risk\"]\n    X -->|\"Eligible and approved\"| E[\"Time-boxed exception\"]\n    X -->|\"Unsafe or unowned\"| H[\"Hold or redesign\"]\n    E -->|\"Expires or closes\"| H\n    E -->|\"Verified remediation\"| P\n    P --> M[\"Review outcomes and update\"]\n    M --> D",
+      "steps": [
+        {
+          "title": "Write a verifiable rule",
+          "detail": "Specify the population, clock boundaries, evidence owner and enforcement point. In Alder, a source timestamp and a search timestamp define event delay.",
+          "focusNodes": [
+            "D",
+            "V"
+          ]
+        },
+        {
+          "title": "Test the rule",
+          "detail": "Use one passing trace, one delayed ID, one missing ID and one duplicate to check whether counting logic can hide gaps.",
+          "focusNodes": [
+            "D",
+            "T",
+            "V"
+          ]
+        },
+        {
+          "title": "Handle a scoped variance",
+          "detail": "The risk owner may authorize a seven-day synthetic pilot using a 15-minute batch. The production threshold stays in force.",
+          "focusNodes": [
+            "C",
+            "X",
+            "E"
+          ]
+        },
+        {
+          "title": "Close or stop",
+          "detail": "Remove the temporary route at expiry unless a fresh decision is made. Use the evidence and exception trends to improve the standard or its supported implementation.",
+          "focusNodes": [
+            "E",
+            "H",
+            "P",
+            "M"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "1.3.1",
+      "title": "Delegated design authority",
+      "description": "Decide what you own and route what you cannot approve.",
+      "tldr": [
+        "Delegated design authority is permission to make a defined class of decisions on behalf of an accountable sponsor.",
+        "The delegation states the affected systems, approved limits and escalation triggers.",
+        "Recording the decision and its evidence lets a later reviewer verify that the approver stayed within that scope."
+      ],
+      "why": "A platform team can deliver quickly when a compliant, reversible change has an obvious owner. An unclear boundary delays routine changes and makes shared-control changes easy to approve by accident.",
+      "concepts": [
+        {
+          "term": "Decision owner",
+          "meaning": "The role authorized to choose an option and answer for the decision."
+        },
+        {
+          "term": "Consulted expert",
+          "meaning": "A specialist who contributes evidence about consequences or controls."
+        },
+        {
+          "term": "Risk owner",
+          "meaning": "A role authorized to accept a specified remaining risk within stated limits."
+        },
+        {
+          "term": "Escalation trigger",
+          "meaning": "A fact that moves the decision outside the original delegation, such as cross-team impact."
+        }
+      ],
+      "mechanism": "Write the proposal as one decision. Compare its scope against the delegation before building. Identify impacts on shared services, standards, cost or risk. Route the decision to the role with authority and ask the affected owners for input. Keep the implementation, decision, and verification responsibilities visible even when one person holds multiple roles.",
+      "diagram": "decision-authority",
+      "diagramFocus": "Follow the local and shared-control branches. What fact makes the approver change?",
+      "tradeoffs": [
+        {
+          "option": "Decide within the workload team",
+          "benefit": "Fast and close to implementation",
+          "cost": "Depends on a clear delegation and reviewable evidence",
+          "when": "A reversible, compliant change affects only the workload"
+        },
+        {
+          "option": "Seek shared design approval",
+          "benefit": "Exposes cross-team dependencies before implementation",
+          "cost": "Adds coordination time",
+          "when": "The change alters a shared service or creates a precedent"
+        },
+        {
+          "option": "Seek a risk decision",
+          "benefit": "Makes residual exposure and ownership visible",
+          "cost": "Requires explicit scope, safeguards and time",
+          "when": "A mandatory standard cannot be met and permits an exception"
+        }
+      ],
+      "example": "Alder Public Services runs a synthetic branch intake service. The workload lead can select a supported audit client for a single branch. Changing the shared collector to accept a new ingestion protocol changes support, monitoring and security assumptions for other workloads, so the decision goes to the architecture review board. Platform operations owns the collector after deployment.",
+      "failure": {
+        "scenario": "The collector supplier emails support for a new ingestion protocol and the workload lead wants to enable it for all tenants that afternoon.",
+        "decision": "Who decides, and what facts do you collect before the decision moves?",
+        "resolution": "Use the cross-team route. Ask platform operations which tenants and dashboards would be affected, how to isolate one pilot, and how to reverse the change. Record who approves and who will verify those facts. The supplier's email is compatibility evidence only."
+      },
+      "explain": "Use one compliant decision and one escalation to explain the authority boundary, the accountable role and the evidence you would retain.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What makes delegated authority different from subject-matter expertise?",
+          "answer": "Delegation grants a defined decision right. Expertise informs the choice and may expose risks or assumptions that change its route."
+        },
+        {
+          "kind": "Concept",
+          "question": "Which ownership roles belong in the record?",
+          "answer": "Record the decider, implementer and evidence verifier. Add the operational owner and risk approver where their responsibilities differ."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A team wants to change a pilot collector setting that is supported and isolated to one test branch. Who can decide?",
+          "answer": "The workload lead can decide if the charter covers that exact setting and the pilot stays compliant. Record its scope and reversal."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A shared collector change adds support duties to a different team. What changes?",
+          "answer": "Consult the receiving team and escalate through the cross-team design route. Confirm ongoing ownership and evidence before relying on the new design."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you delegate routine onboarding while preventing quiet expansion?",
+          "answer": "Define supported options, explicit tenant and environment scope, required evidence, a named approver, shared-control escalation triggers, and periodic review of outcomes."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Basic familiarity with engineering team roles."
+      ],
+      "checklist": [
+        "Name one accountable decider.",
+        "Identify the limits and escalation trigger.",
+        "Assign implementation and verification."
+      ],
+      "references": [
+        "decision-levels",
+        "operating-model",
+        "govern"
+      ]
+    },
+    {
+      "id": "2.1.1",
+      "title": "Current, transition, target and retirement",
+      "description": "Represent a migration as observable states with entry and exit criteria.",
+      "tldr": [
+        "A current-state view describes services, dependencies and ownership as they operate today.",
+        "A transition state shows what coexists while teams test cutover and recovery.",
+        "The target becomes a usable design when it includes operating evidence and conditions for retiring the old path."
+      ],
+      "why": "A target diagram can look healthy while its migration path creates gaps in audit history or leaves an unsupported component running. Explicit states expose where teams need to reconcile, route or back out.",
+      "concepts": [
+        {
+          "term": "Current state",
+          "meaning": "The observed baseline with ownership, dependencies and constraints."
+        },
+        {
+          "term": "Transition state",
+          "meaning": "A temporary topology describing which path handles production, how the new one is verified and how to recover."
+        },
+        {
+          "term": "Target state",
+          "meaning": "The desired steady-state behavior, interfaces and ongoing owners."
+        },
+        {
+          "term": "Retirement evidence",
+          "meaning": "Evidence that a component can be removed while preserving dependent workflows, required records and recovery options."
+        }
+      ],
+      "mechanism": "Inventory the live path and mark what is measured or assumed. For each transition state, identify the write path, source of truth, sequence and rollback limit. Verify the new mechanism against known IDs and induced failures. Cut over only after meeting agreed entry conditions. Retire the legacy path after observing stability, confirming retained data is accessible, closing dependencies and setting the operating owner.",
+      "diagram": "migration-states",
+      "diagramFocus": "Compare what produces real events in each state. Follow both branches in the transition before stepping to target.",
+      "tradeoffs": [
+        {
+          "option": "Parallel synthetic probe",
+          "benefit": "Keeps live intake unchanged and exposes path failures",
+          "cost": "Needs representative data shape and explicit evidence before claiming production behavior",
+          "when": "You can exercise the target collector with generated traffic"
+        },
+        {
+          "option": "Single-branch live cutover after rehearsal",
+          "benefit": "Adds production evidence with a bounded scope",
+          "cost": "Creates temporary split support and requires verified rollback",
+          "when": "The pilot is ready and the branch can revert safely"
+        },
+        {
+          "option": "Cut over all branches together",
+          "benefit": "Avoids a long transition split",
+          "cost": "Reduces recovery time available per branch and expands failure impact",
+          "when": "Dependencies and rehearsal evidence justify the wider change"
+        }
+      ],
+      "example": "Alder's current path exports branch audit events into a local archive every 30 minutes. Keep that live path while generating 100 distinctive event IDs into the new collector and central store. Rehearse a network interruption, count exact IDs after replay, test alert delivery and retain the current archive until its readers and retention owner confirm the retirement criteria.",
+      "failure": {
+        "scenario": "After switching one branch, the dashboard shows no traffic from the old exporter for a day. A records operator still reads a weekly report from the archive.",
+        "decision": "What do you keep, and what evidence would let you retire it later?",
+        "resolution": "Keep the archive reader path until the records owner validates accessible retained data and the weekly report from the replacement path. Distinguish export shutdown from archive deletion. Record the dependency and get signed retirement evidence."
+      },
+      "explain": "Draw the three states and name the write path, a gate and the last safe rollback point.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Which state should you use to locate the current audit source of truth?",
+          "answer": "The current state. Verify it against the live path and known readers before using it as the migration baseline."
+        },
+        {
+          "kind": "Concept",
+          "question": "What belongs in a transition view that might be absent from a target view?",
+          "answer": "Temporary dual paths, routing by branch or cohort, reconciliation, rollback criteria, dependency ownership and exit conditions."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The test can see 100 central events, but only 98 distinct source IDs. Would you proceed?",
+          "answer": "Hold. Two IDs may be missing despite the total count. Reconcile by unique ID and inspect duplicate delivery behavior before closing the condition."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The target accepts records, but the rollback exercise leaves a write gap. What next?",
+          "answer": "Hold cutover. Repair the rollback procedure or require a bounded intake pause and a reconciliation plan, then rehearse again."
+        },
+        {
+          "kind": "Design",
+          "question": "Give three separation points in a decommission plan.",
+          "answer": "Separate no new exports, migration of dependent readers and disposal of retained records. Give each an owner, evidence and a decision date."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Read 1.3.1 or know who owns the design and release."
+      ],
+      "checklist": [
+        "Draw current, transition and target.",
+        "Mark production versus synthetic paths.",
+        "Define rollback and retirement evidence."
+      ],
+      "references": [
+        "migration-readiness",
+        "operating-model"
+      ],
+      "exercise": "Sketch three states for Alder. Add the weekly archive reader and trace what changes for that consumer."
+    },
+    {
+      "id": "2.1.5",
+      "title": "Architecture decision records",
+      "description": "Keep the evidence and consequences of a significant decision discoverable.",
+      "tldr": [
+        "An architecture decision record, or ADR, captures one important choice and the conditions that made it reasonable.",
+        "A useful ADR links requirements, alternatives, evidence, decision ownership and consequences.",
+        "When those conditions change, a linked superseding ADR preserves the original reasoning and explains the new choice."
+      ],
+      "why": "Future owners need to know whether a constraint came from a tested mechanism, an estimate, or an organizational rule. The difference tells them what to recheck when the system changes.",
+      "concepts": [
+        {
+          "term": "Context",
+          "meaning": "The outcome, scope, constraints and evidence available at decision time."
+        },
+        {
+          "term": "Decision driver",
+          "meaning": "A requirement or important trade-off used to compare options."
+        },
+        {
+          "term": "Consequence",
+          "meaning": "An ongoing benefit, cost or requirement created by the chosen option."
+        },
+        {
+          "term": "Superseding record",
+          "meaning": "A new decision that replaces an earlier choice and links back to it."
+        }
+      ],
+      "mechanism": "State the decision as a single question. Compare realistic alternatives using the same criteria and list the evidence behind each result. Record which option was chosen, who decided, both helpful and adverse consequences, and a trigger to revisit. Keep the record alongside the work it governs and link tests, conditions and implementation.",
+      "diagram": "review-sequence",
+      "diagramFocus": "Start on the first message. Which information should travel in the ADR, and which details can stay in linked evidence?",
+      "tradeoffs": [
+        {
+          "option": "One ADR per significant choice",
+          "benefit": "Creates a traceable reasoning history",
+          "cost": "Takes review time and basic record upkeep",
+          "when": "The decision affects quality, dependencies or reversal cost"
+        },
+        {
+          "option": "A short team record for a routine local choice",
+          "benefit": "Keeps trivial detail lightweight",
+          "cost": "Future readers get less context",
+          "when": "Choice is easy to reverse and within established standards"
+        },
+        {
+          "option": "A linked ADR series",
+          "benefit": "Shows how new evidence changed the direction",
+          "cost": "Readers must follow the links",
+          "when": "Later evidence changes a significant earlier choice"
+        }
+      ],
+      "example": "Alder ADR-012 asks whether to pilot the shared audit collector or wait for the legacy patch. The drivers are reliable replay, operator ownership, and time to obtain evidence. The architect accepts the shared collector for one synthetic pilot; operations owns queue monitoring. An unresolved failure to reconcile source IDs after replay forces a new review.",
+      "failure": {
+        "scenario": "An accepted ADR says the collector is suitable. The team later discovers it drops queued records after an outage.",
+        "decision": "How do you record the changed evidence and preserve the basis of the first decision?",
+        "resolution": "Attach the observed replay failure to a proposed superseding ADR. Keep the old rationale readable, mark the new decision as proposed until authorized, and record the scope and rollout implications when accepted."
+      },
+      "explain": "Explain what the ADR decides, why the rejected option lost, what remains costly and what evidence would send it back to review.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is the minimum useful content in a decision record?",
+          "answer": "Capture context, decision and consequences. Include alternatives, evidence, scope and ownership when they explain why this was a defensible architecture choice."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why does an explicit revisit trigger help?",
+          "answer": "It identifies which assumptions matter and gives future owners a concrete signal to reevaluate, such as a failed replay trial or a changed data boundary."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A sponsor picked a vendor six months ago without a written reason. How would you record it now?",
+          "answer": "Write the observed choice and separate verified context from unknown rationale. Review today's constraints and raise a new decision if needed."
+        },
+        {
+          "kind": "Scenario",
+          "question": "During triage, the record says 'fast' but two teams disagree about the meaning. What evidence improves it?",
+          "answer": "Define the specific decision driver and link the measurement, for example event emission to central search with a stated threshold and sample."
+        },
+        {
+          "kind": "Design",
+          "question": "Draft the core of an ADR for the synthetic Alder pilot.",
+          "answer": "Propose a bounded pilot on the shared collector, compare a parallel pilot with waiting for the patch, state replay and ownership evidence, and define the condition that blocks production."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Understand the migration case in 2.1.1."
+      ],
+      "checklist": [
+        "State one decision.",
+        "Compare two credible options.",
+        "Record negative consequences and revisit criteria."
+      ],
+      "references": [
+        "adr-process",
+        "decision-levels",
+        "devoxx-adr"
+      ],
+      "exercise": "Write six lines for ADR-012: context, alternatives, decision, evidence, consequence and revisit trigger."
+    },
+    {
+      "id": "2.2.1",
+      "title": "Governance in practice",
+      "description": "Connect decision rights, standards, evidence and responses to deviations.",
+      "tldr": [
+        "Architecture governance defines who can make a decision, what applies and what they need to prove.",
+        "Repeatable checks provide feedback whenever a team proposes or deploys a change.",
+        "Human review resolves scope, trade-offs and exceptions that need an accountable decision."
+      ],
+      "why": "Teams need consistent controls and enough authority to keep moving. Review every change centrally and the queue grows. Leave thresholds implicit and teams can interpret compliance differently.",
+      "concepts": [
+        {
+          "term": "Governance",
+          "meaning": "The decision rules and accountability system for changes."
+        },
+        {
+          "term": "Standard",
+          "meaning": "A shared testable rule for a defined population."
+        },
+        {
+          "term": "Guardrail",
+          "meaning": "A reusable control or check that prevents or exposes an unsupported change."
+        },
+        {
+          "term": "Evidence",
+          "meaning": "An observation another person can inspect to verify a claim."
+        }
+      ],
+      "mechanism": "Start from a business or risk outcome. Translate it into a testable requirement and assign a control and its owner. Run the check at the point where failure can still prevent release. Record the result by workload and version. Route deviations to the authorized owner and monitor follow-through. Review cycle time, repeat exceptions and control failures to improve the mechanism.",
+      "diagram": "decision-authority",
+      "diagramFocus": "Follow a passing local decision and a variance. Identify the protection common to both paths: a rule that can be checked and evidence that can be found.",
+      "tradeoffs": [
+        {
+          "option": "Automated check on routine work",
+          "benefit": "Fast feedback and consistent evidence",
+          "cost": "May check configuration without proving live behavior",
+          "when": "Rules are unambiguous and can be tested"
+        },
+        {
+          "option": "Evidence review for material decisions",
+          "benefit": "Surfaces cross-team or unusual consequences",
+          "cost": "Consumes reviewer and team time",
+          "when": "Impact extends beyond the normal policy or workload"
+        },
+        {
+          "option": "Layered checks and human review",
+          "benefit": "Pairs automation with operational proof",
+          "cost": "Needs shared semantics and coordinated ownership",
+          "when": "A rule has both structural and behavioral requirements"
+        }
+      ],
+      "example": "Alder defines a pilot threshold: 99 of 100 generated events become searchable within five minutes under normal connectivity, and all 100 unique IDs are present within 15 minutes of restoring connectivity in a separate outage rehearsal. A configured export interval tells reviewers where to look. The synthetic probe and reconciliation show what actually happened.",
+      "failure": {
+        "scenario": "A dashboard calls every branch green whenever a log export schedule exists. The pilot source emits events but operators cannot search for some of them.",
+        "decision": "Would you accept the dashboard, and what additional check would you require?",
+        "resolution": "Keep the configuration signal and add a runtime probe with emitted and searchable timestamps, unique IDs and a known expected set. Assign a verification owner and use the probe result for the rollout gate."
+      },
+      "explain": "Start with one outcome, turn it into a measured requirement, identify the decision owner and say what happens on failure.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is the difference between a standard and a check?",
+          "answer": "A standard states a required outcome and scope. A check gathers evidence about whether a particular implementation meets part or all of that requirement."
+        },
+        {
+          "kind": "Concept",
+          "question": "Where should a preventive control run?",
+          "answer": "At the earliest point with reliable inputs and authority to prevent release. Add runtime verification for behavior only observable after deployment."
+        },
+        {
+          "kind": "Scenario",
+          "question": "All 100 records appear eventually, but 10 missed the five-minute threshold. What passed?",
+          "answer": "Completeness may pass if exact IDs match. Timeliness fails the 99-of-100 pilot threshold. Retain evidence of both properties."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A test branch asks for an alternate path. What information decides how you route it?",
+          "answer": "Determine what standard applies, whether it permits the variance, affected data and services, and who can accept the residual exposure."
+        },
+        {
+          "kind": "Design",
+          "question": "Design one check and one review for audit delivery.",
+          "answer": "Add a timed synthetic probe with ID reconciliation for the routine check. Route changes affecting multiple tenants or exposing a material risk to design review with runtime evidence."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Read 1.3.1 or be familiar with delegation."
+      ],
+      "checklist": [
+        "Trace requirement to check to evidence.",
+        "Name the trigger for human review.",
+        "Make failed evidence actionable."
+      ],
+      "references": [
+        "govern",
+        "operating-model"
+      ]
+    },
+    {
+      "id": "2.2.2",
+      "title": "Architecture review board and conditions",
+      "description": "Run a decision meeting with evidence, an outcome and a verified handoff.",
+      "tldr": [
+        "An architecture review board, or ARB, reviews material choices under an explicit charter.",
+        "A review can approve a design, approve it subject to conditions, return it for more evidence or reject it.",
+        "A release can proceed once its blocking conditions are verified and its separate release checks are satisfied."
+      ],
+      "why": "A well-run review catches unowned dependencies while teams can still change the design. A meeting without a decision, owner and follow-up gives delivery and operations different interpretations of what was approved.",
+      "concepts": [
+        {
+          "term": "Intake",
+          "meaning": "The decision request, scope, affected groups, options and early evidence."
+        },
+        {
+          "term": "Decision condition",
+          "meaning": "An observable requirement to close by a milestone, with an owner and verifier."
+        },
+        {
+          "term": "Go/no-go",
+          "meaning": "The release owner's decision to proceed or hold based on the current evidence."
+        },
+        {
+          "term": "Record of decision",
+          "meaning": "The dated result, authority, conditions and evidence links."
+        }
+      ],
+      "mechanism": "Triage the request against the charter and return an incomplete intake before the meeting. Keep reviewers focused on the actual options, constraints and evidence. Record scope, outcome and rationale. Name each condition's owner, verifier and blocking milestone. Send the outcome to the release owner and close a condition only against evidence at the right scope.",
+      "diagram": "review-sequence",
+      "diagramFocus": "Trace the handoff from the board to operations to release. Point at the message that proves closure.",
+      "tradeoffs": [
+        {
+          "option": "Peer review within a delegated team",
+          "benefit": "Short path for known patterns",
+          "cost": "Requires a reliable escalation threshold",
+          "when": "The decision affects only a compliant workload"
+        },
+        {
+          "option": "Formal review for a shared change",
+          "benefit": "Brings security, platform and consumer teams into the decision",
+          "cost": "Needs bounded intake and decision time",
+          "when": "The proposal changes a shared boundary"
+        },
+        {
+          "option": "Conditional design approval",
+          "benefit": "Lets reversible preparation proceed while evidence is gathered",
+          "cost": "Creates release risk if conditions lack ownership or verification",
+          "when": "The missing evidence can be obtained before the affected milestone"
+        }
+      ],
+      "example": "Alder's board approves the collector design conditionally. Operations must verify that each of 100 synthetic event IDs returns within 15 minutes of restoring connectivity, with no duplicate IDs retained and an alert routed to the on-call queue. The service release owner sees this explicit condition, checks its closure and controls cutover.",
+      "failure": {
+        "scenario": "A board decision says 'approved if logging works.' The delivery calendar marks the review complete and books the live cutover.",
+        "decision": "How do you turn that outcome into a gate a release owner can actually use?",
+        "resolution": "Clarify the required population, measured signal and test failure. Assign operations to run and verify the rehearsal, attach the source-to-store ID comparison and alert receipt, and mark the cutover as blocked until the result is accepted."
+      },
+      "explain": "Describe a board decision, one measurable condition and the evidence and owner that close it.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is the difference between design approval and cutover approval?",
+          "answer": "Design approval accepts a proposed approach for a defined scope. Cutover approval confirms current readiness, closed blocking conditions and readiness to recover."
+        },
+        {
+          "kind": "Concept",
+          "question": "What are the minimum fields for a condition?",
+          "answer": "Name the action or assertion, evidence to prove it, responsible owner, verifier, deadline or blocking milestone, and current state."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The board gets a slide deck with no decision question. What do you do?",
+          "answer": "Return it for a focused decision question, credible options, affected systems and evidence. Reserve reviewer time for a decision they can make."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A reviewer says the replay condition is closed after seeing the config. Is it closed?",
+          "answer": "The config supports the design claim. Close the runtime condition after a controlled interruption and successful ID reconciliation with an alert receipt."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you make reviews proportionate for Alder?",
+          "answer": "Delegate routine compliant changes. Use asynchronous cross-team review for bounded shared impacts and reserve synchronous review for material risks or unresolved disagreements."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Understand the ADR purpose in 2.1.5."
+      ],
+      "checklist": [
+        "Name the decision sought.",
+        "State the scope and outcome.",
+        "Tie every condition to evidence and a gate."
+      ],
+      "references": [
+        "decision-levels",
+        "adr-process",
+        "migration-readiness"
+      ]
+    },
+    {
+      "id": "2.2.4",
+      "title": "Architecture exceptions",
+      "description": "Manage a temporary deviation with a risk owner and a working exit.",
+      "tldr": [
+        "An exception permits a named deviation for a defined scope and period.",
+        "The risk owner decides whether safeguards make the remaining exposure acceptable.",
+        "The exception ends at remediation or expiry, with an action that keeps the temporary path from becoming permanent."
+      ],
+      "why": "Older equipment and delivery deadlines sometimes produce real constraints. A documented exception lets a team handle the constraint and verify its removal. Repeated extensions may reveal a broken standard or a missing supported path.",
+      "concepts": [
+        {
+          "term": "Compensating control",
+          "meaning": "An additional safeguard that reduces some risk created by the deviation."
+        },
+        {
+          "term": "Residual risk",
+          "meaning": "Exposure remaining after safeguards are applied."
+        },
+        {
+          "term": "Expiry action",
+          "meaning": "The action that happens if the deviation has not been removed by its end date."
+        },
+        {
+          "term": "Scope",
+          "meaning": "The precise environments, data, workloads and operations covered."
+        }
+      ],
+      "mechanism": "Identify the standard and its underlying risk. Check whether the requirement is eligible for exception. Limit the request to the smallest scope and shortest useful interval. Prove the safeguards can operate, state residual risk, obtain the authorized decision and record a remediation owner. Enforce expiry and verify closure, or submit a new evidence-backed request before expiry.",
+      "diagram": "standard-lifecycle",
+      "diagramFocus": "Follow the variance branch through risk review, approval and expiry. What moves an expired pilot back into a safe state?",
+      "tradeoffs": [
+        {
+          "option": "Hold until compliant",
+          "benefit": "Full standard applies throughout",
+          "cost": "Delays the experiment and its evidence",
+          "when": "Production obligations cannot be met safely"
+        },
+        {
+          "option": "Allow a bounded synthetic pilot",
+          "benefit": "Tests whether the repair is practical without extending production scope",
+          "cost": "Needs scope enforcement, monitoring and removal",
+          "when": "An authorized owner accepts the remaining synthetic pilot exposure"
+        },
+        {
+          "option": "Redesign for the standard",
+          "benefit": "Removes recurring exception work",
+          "cost": "Requires engineering effort and a new verification cycle",
+          "when": "The same constraint keeps returning"
+        }
+      ],
+      "example": "Alder wants to test a legacy connector with a 15-minute export interval. A delegated risk owner allows one isolated branch lab with generated events for seven days. Daily ID reconciliation and a disconnected production route constrain exposure. Delayed signal visibility in that lab remains accepted. The workload lead runs the replacement test and removes the lab route at expiry.",
+      "failure": {
+        "scenario": "On day six, a stakeholder asks to reuse the lab connector for actual intake because the pilot is still open.",
+        "decision": "Can the pilot exception authorize the change, and what are the next choices?",
+        "resolution": "The current scope includes generated records and a lab only. Keep production on the approved path. If actual intake is necessary, present a new scoped proposal to the authorized decision owner, assess obligations and require applicable production evidence. Disable the temporary lab route at expiry."
+      },
+      "explain": "State the deviation, compensating safeguards, residual risk, approver, expiry action and closure evidence for the Alder pilot.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Who accepts the residual risk?",
+          "answer": "The role authorized for that risk category and scope. An architect can recommend options and report consequences within their charter."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does expiry do operationally?",
+          "answer": "It triggers an owned action such as revoking access or reverting routing. If further time is justified, obtain a new authorized decision before the original expires."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A daily check detects a missing synthetic record. What happens?",
+          "answer": "Follow the exception's stop condition: isolate or stop the pilot, reconcile data and tell the owner. The symptom invalidates protection assumed by the decision until investigated."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A product deadline needs production data in the lab. Can a comment on the existing record expand scope?",
+          "answer": "The existing decision covers synthetic data. Treat the change as a new risk decision with the correct data owner, evidence and enforceable scope."
+        },
+        {
+          "kind": "Design",
+          "question": "Draft a minimum exception entry for Alder.",
+          "answer": "Include the rule and deviation, one lab and synthetic-only scope, reason, daily reconciliation, remaining delay, authorized risk owner, remediation owner, end date and route-removal evidence."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Understand rule, guardrail and evidence from 2.2.1."
+      ],
+      "checklist": [
+        "Name the exact deviation.",
+        "Separate safeguards from residual risk.",
+        "Prove removal at closure."
+      ],
+      "references": [
+        "operating-model",
+        "govern"
+      ]
+    },
+    {
+      "id": "2.2.5",
+      "title": "Standards lifecycle and testable rules",
+      "description": "Write a rule teams can verify, run and update.",
+      "tldr": [
+        "A usable standard states a measurable requirement for a defined scope.",
+        "Its owner publishes a version, tests the compliance examples and supports an implementation path.",
+        "Review results, exceptions and changes in risk inform updates, migration periods and retirement."
+      ],
+      "why": "A vague rule such as 'central logs must be available quickly' sends investigators to different clocks and different counts. Clear scope and sample conditions make compliance evidence comparable.",
+      "concepts": [
+        {
+          "term": "Normative requirement",
+          "meaning": "A statement of what applies and what must be satisfied."
+        },
+        {
+          "term": "Evidence contract",
+          "meaning": "The input, measurement, output and owner needed to support a claim."
+        },
+        {
+          "term": "Version",
+          "meaning": "A named revision that lets teams see which rule applied to a release."
+        },
+        {
+          "term": "Deprecation",
+          "meaning": "A published transition that tells users when to move from an older version and who helps them migrate."
+        }
+      ],
+      "mechanism": "Name the intended outcome, scope and measurable threshold. Publish a recommended implementation and a passing and failing fixture. Define the evidence and exceptions process. Test the rule with actual implementers, then version and publish it with an owner and next review date. During a change, inventory consumers, define the transition window, measure migration and retire the prior rule with evidence.",
+      "diagram": "standard-lifecycle",
+      "diagramFocus": "Trace drafting, fixtures, enforcement and revision. Design a fixture that catches a false pass caused by duplicates.",
+      "tradeoffs": [
+        {
+          "option": "Outcome-based rule",
+          "benefit": "Allows different implementations with comparable evidence",
+          "cost": "Requires a careful definition of measurement and scope",
+          "when": "Teams can meet the same outcome several ways"
+        },
+        {
+          "option": "Prescribed implementation",
+          "benefit": "Reduces variation and accelerates support",
+          "cost": "Can block legitimate alternatives and cause exceptions",
+          "when": "The platform supports one well-understood safe path"
+        },
+        {
+          "option": "Rule plus supported implementation",
+          "benefit": "Combines a common proof with a paved path",
+          "cost": "Owner must keep the rule and implementation in step",
+          "when": "Most workloads can use the common path and some require variation"
+        }
+      ],
+      "example": "Alder issues v1 of a release standard for new production intake paths. Under normal pilot conditions, at least 99 of 100 unique generated events must be searchable within five minutes of source emission. A 10-minute outage rehearsal must alert the correct on-call queue within ten minutes of interruption and reconcile all 100 probe IDs within 15 minutes of restoring connectivity. Platform reliability maintains the probe and reviews the standard quarterly.",
+      "failure": {
+        "scenario": "A standards update reduces the delay threshold, but teams get the rule in chat, the probe still uses the old threshold and nobody knows when enforcement begins.",
+        "decision": "What would you fix before counting a release as compliant with the new standard?",
+        "resolution": "Publish the versioned rule and effective date, update the probe and tests, communicate the migration window, and identify the version in recorded evidence. Route any eligible variance through its explicit process."
+      },
+      "explain": "Replace a vague rule with an observable requirement, then describe ownership from first draft through deprecation.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What makes a standard testable?",
+          "answer": "A known population, observable assertion, measured threshold where useful, evidence format, scope and a verification point."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why attach the standard version to evidence?",
+          "answer": "It tells a future reviewer which rule was tested, especially during a transition when thresholds or scope differ."
+        },
+        {
+          "kind": "Scenario",
+          "question": "All 100 event rows appear in five minutes, but they represent just 98 IDs. Is the test valid?",
+          "answer": "No. Compare a known source set with distinct central IDs and flag missing or duplicate events explicitly."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A newer probe test causes many exceptions for the same supported client. What do you investigate?",
+          "answer": "Check the fixture and rollout version, review actual risk and affected populations, and compare the supported client behavior with the standard. Decide whether to improve the supported path or revise the rule deliberately."
+        },
+        {
+          "kind": "Design",
+          "question": "Design a version-upgrade plan for the rule.",
+          "answer": "Name the owner and review date, add normal and failure fixtures, publish the effective date and migration window, test on one adopter, track consumers and retire the old version only after the transition is verified."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Read 2.2.1 for governance and 2.2.4 for exceptions."
+      ],
+      "checklist": [
+        "State the scope and evidence.",
+        "Exercise passing and failing fixtures.",
+        "Name owner, effective date, review cycle and retirement action."
+      ],
+      "references": [
+        "govern",
+        "operating-model"
+      ],
+      "exercise": "Write v1 in four lines: scope, required behavior, evidence contract and owner. Add a late-but-present fixture and a missing-ID fixture."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Which request can Alder's workload lead approve under the synthetic charter?",
+      "options": [
+        "Change the ingestion protocol shared across tenants.",
+        "Select a supported collector client inside the existing workload boundary.",
+        "Accept a production exception for a different branch."
+      ],
+      "correct": 1,
+      "explanation": "The supported local client fits the workload delegation. Shared protocol changes and residual risk acceptance use different decision routes."
+    },
+    {
+      "question": "Which measurement answers the pilot timeliness requirement?",
+      "options": [
+        "The time between collector installation and the first dashboard login.",
+        "The scheduled interval configured on the exporter.",
+        "Elapsed time from source emission to search availability for each known probe ID."
+      ],
+      "correct": 2,
+      "explanation": "The requirement concerns when operators can find the event. Settings and install time cannot establish end-to-end visibility."
+    },
+    {
+      "question": "Which topology belongs in the initial transition?",
+      "options": [
+        "Production stays on the local archive while generated events exercise the central collector.",
+        "Every branch writes exclusively to the new collector and shares rollback duties informally.",
+        "The local archive is powered off as soon as the target diagram is approved."
+      ],
+      "correct": 0,
+      "explanation": "A parallel synthetic path bounds the failure impact. Release and retirement have their own gates."
+    },
+    {
+      "question": "All 100 rows appear after replay but the set contains 98 unique IDs. What follows?",
+      "options": [
+        "The count proves completeness, so release can proceed.",
+        "Hold release and reconcile missing and duplicate IDs against the source set.",
+        "Increase the probe sample so two duplicates have less effect."
+      ],
+      "correct": 1,
+      "explanation": "Total row count can hide loss and duplicates. The replay gate depends on the expected distinct set and duplicate handling."
+    },
+    {
+      "question": "Which is the clearest topic for one ADR?",
+      "options": [
+        "Which shared buffering path will the audit pilot use, and under what conditions?",
+        "Everything the intake team built this year.",
+        "All project meeting notes."
+      ],
+      "correct": 0,
+      "explanation": "A durable decision record has a specific decision, reasonable alternatives, consequences and a trail to the evidence."
+    },
+    {
+      "question": "Operations finds that the chosen collector loses queued IDs after a network interruption. How do you update an accepted ADR?",
+      "options": [
+        "Rewrite the original reasoning so it describes what you now know.",
+        "Delete the decision and leave the problem in chat.",
+        "Record the failure and propose a linked superseding decision."
+      ],
+      "correct": 2,
+      "explanation": "The old record preserves earlier evidence and rationale. A linked new proposal makes the changed evidence and decision reviewable."
+    },
+    {
+      "question": "Which board condition supports a real release decision?",
+      "options": [
+        "Confirm monitoring looks reasonable.",
+        "Platform operations verifies the 100 expected replay IDs, the required alert and the evidence before cutover.",
+        "Approval pending technical details."
+      ],
+      "correct": 1,
+      "explanation": "The usable condition has a verifier, observable evidence and a blocking milestone."
+    },
+    {
+      "question": "A seven-day exception applies to one isolated branch lab with generated records. A stakeholder asks for live intake data there. Which response fits?",
+      "options": [
+        "Use the lab since the exception has three days left.",
+        "Ask the supplier whether it supports the new dataset.",
+        "Keep live data on the approved path and route the expanded proposal for a new decision."
+      ],
+      "correct": 2,
+      "explanation": "Time remaining does not expand data or workload scope. A new request needs an authorized decision and applicable production safeguards."
+    },
+    {
+      "question": "Which test best catches false compliance before adopting a new audit standard?",
+      "options": [
+        "A sample with a delayed ID, a missing ID and a repeated ID.",
+        "One successful request on a healthy branch.",
+        "A screenshot showing that every configuration field is filled."
+      ],
+      "correct": 0,
+      "explanation": "The fixtures exercise timeliness, completeness and incorrect count logic. Healthy-only testing misses the conditions most likely to mislead reviewers."
+    },
+    {
+      "question": "Which evidence supports retiring Alder's local archive?",
+      "options": [
+        "Zero new writes since cutover.",
+        "Verified retention and reader migration, reconciled records, a stable replacement and named operations ownership.",
+        "The new collector was approved at the design review."
+      ],
+      "correct": 1,
+      "explanation": "Retirement includes consumers and obligations. No new writes and design approval do not establish that readers can still retrieve historical records."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What should make a decision leave team authority?",
+      "back": "An effect beyond the team or charter, a conflict with a standard, or risk outside the team's mandate."
+    },
+    {
+      "front": "What should a transition-state diagram include?",
+      "back": "Coexisting paths, production write ownership, evidence gates, rollback limits and temporary dependencies."
+    },
+    {
+      "front": "What makes an ADR informative six months later?",
+      "back": "State the decision drivers, alternatives, evidence, consequences, owner and revisit trigger."
+    },
+    {
+      "front": "Design approval versus go/no-go?",
+      "back": "The board accepts an approach for a scope. A release owner verifies readiness before execution."
+    },
+    {
+      "front": "How do you prove audit replay completeness?",
+      "back": "Compare unique expected IDs with unique searchable IDs and check duplication after a controlled interruption."
+    },
+    {
+      "front": "What belongs in an exception expiry action?",
+      "back": "An owner, a concrete closure or reversion and evidence that temporary access or routing was removed."
+    },
+    {
+      "front": "What makes a rule enforceable?",
+      "back": "Clear scope, measurable behavior, passing and failing fixtures, an owner, a version and an evidence trail."
+    },
+    {
+      "front": "When does a guardrail merit a second kind of evidence?",
+      "back": "When configuration is observable but the required live behavior depends on a separate system or runtime path."
+    },
+    {
+      "front": "Why keep the old archive after cutover?",
+      "back": "Readers, retention, reconciliation or recovery may still depend on it. Verify those dependencies before retirement."
+    }
+  ],
+  "audio": {
+    "minutes": 13,
+    "sections": [
+      {
+        "title": "Opening | A message delayed in transit",
+        "text": "Imagine that you are advising Alder Public Services, a fictional operator with two branch offices. Each branch takes requests through a small intake application. Every accepted request emits an audit event. The operations team can still retrieve those events from a local archive, but the export runs every thirty minutes. When someone reports a missing request, the support lead has to wait for the batch or ask someone at the branch to reconstruct the trail.\n\nA team proposes putting the events into a shared central audit store. The slide that describes the target is short. It shows one application, one collector and one store. Now ask what is missing. Does the collector merely accept an event, or can an operator find it? What happens if the connection drops after the collector accepts the event? Who owns the queue? Who can authorize another branch to use it? The apparent simplicity of an end-state picture makes these questions easy to miss.\n\nToday we will follow one decision through authority, transition, review and operating evidence. The same workflow can guide a decision about a service dependency or an Azure platform control. The challenge is to carry enough evidence across every handoff that the next person can see what has actually been decided."
+      },
+      {
+        "title": "Scope the decision before looking for a committee",
+        "text": "Start by writing down the particular change. Is the team choosing a supported collector client inside its workload? Or is it enabling a shared protocol for every tenant served by the platform? The first may sit with the local workload lead. The second changes the contract of a service other teams depend on. A board can evaluate that design with the platform service owner, affected teams and security specialists. The workload team still owns migration readiness.\n\nAn authority charter gives people permission to make certain decisions. It names the scope, the limits and where to take a decision that exceeds them. Expertise is another dimension. A supplier can give good evidence about whether an agent supports replay. An operator can identify which alert will page the team. The decision owner considers those inputs and can be asked why the selected option made sense. If an eligible deviation leaves risk after safeguards, an authorized risk owner decides whether to accept that remaining exposure.\n\nHere is your first pause. A platform engineer can configure a collector setting without another administrator. If the setting changes retention for multiple teams, does the engineer's permission to configure it establish decision authority? Say who you would bring in and why. Pause for twenty seconds before continuing.\n\nThe relevant distinction is capability and delegated decision scope. The engineer can implement the change. The shared service and records owners need input, and the proposal goes to the authorized shared decision route. If retention is a mandatory obligation, the group must establish what action is permitted before claiming any exception."
+      },
+      {
+        "title": "Three states and the traffic that connects them",
+        "text": "Now draw the system three times on a sheet of paper. On the left, trace the current flow. Branch intake emits audit events. Its scheduled exporter sends to an archive. A records operator runs a weekly report against the archive. Label the owner of that report and the clock used to measure delay. Those two pieces of evidence make the old path observable.\n\nIn the middle, keep that production arrow. Add a separate event generator that emits one hundred probe events with distinct identifiers. The generator drives the test collector and then the central store. Operators compare the expected identifiers with what they can search for. They can disconnect the pilot link on purpose to see whether the queue holds events, whether an alert reaches the right team, and whether recovery restores the full set. The test can bound a risk and reveal an assumption. It needs a representative environment and conditions before the result can support a release decision.\n\nOn the right, show the proposed live configuration. The branch collector uses a durable queue and forwards events to the common store. The design has new dependencies: the queue can fill, credentials can expire, a store can index slowly, and a service team must respond when those things happen. Draw the place where each observation comes from. A visibility dashboard can read an indexed record while a queue dashboard counts accepted messages earlier in the path. The two dashboards answer different questions.\n\nRollback also deserves an arrow. If the branch reverts routing, records already accepted on the new path may still need reconciliation. Set a deadline while reversion remains feasible and preserve a way to identify an event on both sides. For retirement, check the weekly archive report, the retained history and the service owner's acceptance. A day of zero writes tells you when the old path stopped getting new records. It leaves the stored records and their consumers as separate dependencies."
+      },
+      {
+        "title": "Write down the reason the design can proceed",
+        "text": "Alder compares two options. One team wants to wait for an uplift of the legacy connector. Another team wants to test the shared collector now. Waiting keeps the familiar support path and avoids provisional infrastructure. Its cost is delay and dependence on a release nobody has verified. The shared pilot produces evidence sooner but requires the platform team to own an extra queue and prove the behavior of the replay.\n\nAn architecture decision record captures why a significant choice made sense at the time. Write the question, the constraints that matter, the two credible alternatives and the evidence you have for each. Then record the choice, the authority and its consequences. It might be reasonable to approve the shared collector for one synthetic branch pilot. It is a separate decision to cut over another branch carrying live records. Capture the scope carefully enough that a reader can tell which one you approved.\n\nUse a revisit trigger. If the collector cannot restore the full source ID set after an interruption, reopen the design before it becomes a production dependency. If new evidence changes the decision, write a linked decision that supersedes the old one. Preserve the old record so a reader can see what changed. This approach also gives the next team a model of the failure conditions that matter. A decision log can link to the drawing and the replay report, so you can keep the reasoning short and let the data tell its part of the story."
+      },
+      {
+        "title": "Failure story | A count that passes while events disappear",
+        "text": "On the morning of the rehearsal, the central store lists a hundred rows. The team shares a dashboard screenshot and asks to close the review condition. The test owner looks at the comparison by source identifier. Ninety-eight distinct source identifiers are present. Two arrived twice. Two expected identifiers are missing. The process can fail its audit requirement while a health counter displays the expected total.\n\nPause here. Say which part of the observation is certain, which part is an inference, and what action you would take before rollout. Give yourself twenty seconds.\n\nWe know the row count and the comparison result. We have evidence of missing identifiers at the observation boundary. We still need to inspect the durable queue and forwarding log to distinguish loss at the branch, rejection by the receiver, indexing delay, and a comparison taken too early. If one hundred unique records are a blocking condition, hold the rollout while the owner traces the two missing identifiers. Compare source timestamps, queue acceptance and retry, receipt at the central endpoint, and final search results. Check the duplicate behavior as well. Re-run the exact outage after fixing the failure, keep the expected set, and record arrival, alert and replay evidence.\n\nThis is where an architecture review board can make a decisive contribution. It can approve further lab work while it holds live rollout on an observable condition. The record names what must be shown, who must show it and the point where release cannot proceed. The release owner can read that record and check actual conditions on rollout day. That is a useful handoff from architecture to delivery."
+      },
+      {
+        "title": "Turn the lesson into a rule and make exceptions expire",
+        "text": "Alder turns the requirement into a standard the next team can also use. Under normal pilot connectivity, at least ninety-nine of one hundred unique generated events must be searchable within five minutes from source emission. Separately, the prescribed link interruption must raise the right alert within the measured window, and the complete expected set must be searchable within fifteen minutes of restoring connectivity. An operator needs to know which clocks, sample, test scope and evidence location apply. Give the rule a version and effective date. Test one clean fixture and fixtures that contain delay, omission and duplication. Assign an owner who will update both the rule and the probe.\n\nSome legitimate experiments may need a deviation. Suppose a legacy batch client takes fifteen minutes and a team wants seven days to learn whether a change can fix it. The request is for one isolated branch lab carrying generated events. Daily reconciliation and a disconnected route to production constrain the impact. Delay in the lab remains a known risk, and the authorized risk owner can accept that scope and interval. The workload lead owns the correction. At expiry the lab route is removed and the record includes evidence of the removal. A stakeholder's request to introduce actual intake data changes the terms and needs its own decision.\n\nRepeated exceptions tell the standards owner where to look. A recurring problem may indicate a weak supported implementation, an ambiguous measurement or a requirement that ought to be reconsidered with evidence. A versioned rule gives teams a chance to prepare for changes, and it gives reviewers a way to tell which expectation was in force on a given day."
+      },
+      {
+        "title": "Closed-book rehearsal | Take a decision to the release owner",
+        "text": "Put the notes aside. Sketch the current branch export, the synthetic transition path and the target path. Show who can approve an allowed local choice, who evaluates a change to a shared service and which role decides when a scoped variance carries residual risk. Explain why a hundred searchable rows can conceal an audit gap. Then name who verifies an accepted condition and which observation would make you stop the rollout.\n\nIf you have twenty more seconds, try a final decision. The collector is working, the rehearsals pass, and audit readers still need one weekly report from the old path. What do you move today, what stays available, and who signs off on retirement? A defensible answer can allow the scoped rollout and keep the records dependency open separately. Say what you still need to learn before making any wider commitment.\n\nThe next session will put these same rules into a cloud setting. You will see where subscriptions, policy assignment and identity roles can implement a repeatable decision. For now, keep the decision record and the diagram in view as you write your teach-back. Start with the outcome a person needs, and follow the evidence all the way to the person who can act."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "Close the tabs and redraw the three architecture states from memory. In three to five minutes, brief Alder's service owner. State the decision and its authorized approver, compare the shared pilot with waiting for the patch, and show which path handles real versus generated records. Explain why 100 rows with 98 unique matching IDs fails the release gate. State the evidence and owner that could close the condition. Give one bounded exception and what happens at expiry. End with the trigger that requires a superseding decision record.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Distinguishes decision authority, release authority and risk acceptance. Represents current, transition and target states without assigning production traffic to the synthetic pilot."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Walks from source ID through collector, queue and store. Explains why total rows can hide missing and duplicate records and describes the closure evidence."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Compares two viable options, names the temporary downside and describes scope, expiry and stop or rollback conditions."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Uses the Alder event counts, an observable test, a named role and clear decision outcome. Scores on each criterion can use 0 for omitted or incorrect, 1 for partial and 2 for specific and correct."
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "adr-process",
+      "type": "reading",
+      "title": "Architectural decision record process",
+      "publisher": "AWS Prescriptive Guidance",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html",
+      "section": "ADR contents and ADR review process",
+      "minutes": 5,
+      "why": "See where evidence, review and superseding decisions fit into a working decision log."
+    },
+    {
+      "id": "decision-levels",
+      "type": "reading",
+      "title": "Architectural Decision Record Framework",
+      "publisher": "GOV.UK Government Digital Service",
+      "url": "https://www.gov.uk/government/publications/architectural-decision-record-framework/architectural-decision-record-framework",
+      "section": "Decision levels and escalation criteria",
+      "minutes": 5,
+      "why": "Compare an explicit public example of delegation by impact with the synthetic Alder charter."
+    },
+    {
+      "id": "govern",
+      "type": "reading",
+      "title": "The NIST Cybersecurity Framework (CSF) 2.0",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://doi.org/10.6028/NIST.CSWP.29",
+      "section": "Appendix A, GOVERN, especially Roles, Responsibilities, and Authorities (GV.RR) and Policy (GV.PO)",
+      "minutes": 6,
+      "why": "Connect decision ownership and policy upkeep to recognized cybersecurity governance outcomes."
+    },
+    {
+      "id": "migration-readiness",
+      "type": "reading",
+      "title": "Migration preparation",
+      "publisher": "Microsoft Learn, Cloud Adoption Framework",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migration/preparation-compatibility",
+      "section": "Deployment and recovery procedures, and Migration readiness",
+      "minutes": 6,
+      "why": "Compare the Alder migration gates with the evidence categories in Azure migration guidance."
+    },
+    {
+      "id": "operating-model",
+      "type": "reading",
+      "title": "Planning for Azure adoption",
+      "publisher": "Microsoft Learn, Cloud Adoption Framework",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/plan/azure-adoption-planning",
+      "section": "Operating model and Azure platform responsibilities",
+      "minutes": 6,
+      "why": "See how a shared platform can give workload teams room to decide and keep exceptions visible."
+    },
+    {
+      "id": "devoxx-adr",
+      "type": "video",
+      "title": "[VDBUH2025] Piet Van Dongen - Creating effective and objective architectural decision records (ADRs)",
+      "publisher": "Devoxx",
+      "url": "https://www.youtube.com/watch?v=Akv39MNdR1M",
+      "section": "3:37–9:11, context and requirements through trade-off analysis (full talk about 15 minutes)",
+      "minutes": 6,
+      "why": "Watch the speaker lay out decision criteria and options in an editable, visual comparison."
+    }
+  ],
+  "lab": {
+    "title": "Run a fifteen-minute architecture review tabletop",
+    "setup": [
+      "Open a plain-text editor and draw three boxes for current, pilot and target.",
+      "Use this synthetic case: branch audit exports run every 30 minutes, 100 probe events are expected, the pilot store shows 100 rows, and only 98 distinct IDs match."
+    ],
+    "steps": [
+      "Draft an ADR comparing a single-branch pilot with waiting for the legacy connector patch. Write the decision scope and two consequences.",
+      "Act as the board chair. Determine who can decide and record one blocking condition with an owner, verifier and explicit evidence.",
+      "Act as the release owner. Compare the reported row count with the known expected set and decide whether the cutover is ready.",
+      "Draft an exception for a seven-day synthetic lab and a one-line release standard that makes the test observable."
+    ],
+    "expected": [
+      "The decision approves at most scoped pilot work while the production cutover remains blocked until replay is verified.",
+      "The release record shows a unique-ID comparison, the alert recipient, owner and verifier. The temporary exception has a separate scope, expiry and removal check."
+    ],
+    "breakFix": [
+      "Break the process by changing your check to total rows only. Explain why two duplicates can hide two missing records.",
+      "Restore the expected ID set comparison and add a fixture for delay. Expand the request to live data and show why the existing lab authorization ends at its original scope."
+    ],
+    "teardown": [
+      "Remove practice files you do not want to retain. Store any personal reflection in your own notes."
+    ],
+    "cost": "Paper or a local editor only. No subscription, infrastructure or spend."
+  }
+}

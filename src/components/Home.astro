@@ -1,0 +1,33 @@
+---
+import curriculum from '../../content/curriculum.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const built = new Set(Object.values(import.meta.glob('../../content/session-*.json', { eager: true, import: 'default' })).map(({ number }) => number));
+---
+<div class="fieldwork-home">
+  <div class="hero-grid">
+    <div>
+      <p class="fw-eyebrow">An infrastructure and platform architecture tutorial</p>
+      <h2>Work through the decision before you see the answer.</h2>
+      <p>Trace how enterprise systems behave, explain the trade-offs, and defend a design using evidence.</p>
+      <p class="home-actions">
+        <a class="fw-primary" href={base + '/sessions/1/'}>Start with Session 1 →</a>
+        <a href={base + '/curriculum/'}>Browse the knowledge map</a>
+      </p>
+    </div>
+    <ol class="fieldwork-loop" aria-label="Session learning loop">
+      <li><strong>Trace</strong><span>Follow a decision, deployment, or packet across its boundaries.</span></li>
+      <li><strong>Decide</strong><span>Work a failure scenario and compare options under constraints.</span></li>
+      <li><strong>Teach back</strong><span>Redraw the mechanism and explain what evidence would change your mind.</span></li>
+    </ol>
+  </div>
+  <h2>Fast-track sessions</h2>
+  <ol class="session-index">
+    {curriculum.sessions.map((session) => <li>
+      <span class="session-number">{String(session.number).padStart(2, '0')}</span>
+      {built.has(session.number)
+        ? <a href={base + '/sessions/' + session.number + '/'}>{session.title}</a>
+        : <span>{session.title}</span>}
+      <small>{built.has(session.number) ? 'Available' : 'Planned'}</small>
+    </li>)}
+  </ol>
+</div>

@@ -1,0 +1,89 @@
+---
+import { existsSync } from 'node:fs';
+import Diagram from './Diagram.astro';
+import References from './References.astro';
+const { session } = Astro.props;
+const audioPath = '/audio/session-' + session.number + '.m4a';
+const audioExists = existsSync('public' + audioPath);
+const previousSession = session.number > 1 && existsSync('content/session-' + String(session.number - 1).padStart(2, '0') + '.json');
+const nextSession = existsSync('content/session-' + String(session.number + 1).padStart(2, '0') + '.json');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const minutes = session.minutes.reduce((sum, segment) => sum + segment.minutes, 0);
+const tsv = ['Front\tBack', ...session.flashcards.map(({ front, back }) => [front, back].map((item) => item.replace(/[\t\r\n]+/g, ' ')).join('\t'))].join('\n');
+const cardsUrl = 'data:text/tab-separated-values;charset=utf-8,' + encodeURIComponent(tsv);
+---
+<p class="fw-eyebrow">Fast track · Session {session.number} · About {minutes} minutes</p>
+<p class="lesson-deck">{session.description}</p>
+<p>{session.connection}</p>
+<nav class="session-jump" aria-label="Session sections">
+  <a href="#objectives">Learning path</a><a href="#diagrams">Diagrams</a>
+  <a href="#quiz">Quiz</a>{session.lab && <a href="#lab">Lab</a>}<a href="#teach-back">Teach-back</a>
+</nav>
+<h2 id="objectives">What you will be able to do</h2>
+<ul>{session.objectives.map((objective) => <li>{objective}</li>)}</ul>
+{session.gate && <p class="fw-callout"><strong>Assessment gate:</strong> {session.gate}</p>}
+<div class="time-strip" aria-label={minutes + ' minute study plan'}>
+  {session.minutes.map((part) => <div><strong>{part.minutes} min</strong><span>{part.label}</span></div>)}
+</div>
+<h2 id="lessons">Lessons in order</h2>
+<ol class="session-index">
+  {session.nodes.map((node) => <li><span class="node-id">{node.id}</span><a href={base + '/lessons/' + node.id.replaceAll('.', '-') + '/'}>{node.title}</a><small>{node.readingMinutes} min</small></li>)}
+</ol>
+<h2 id="diagrams">Trace the mechanism</h2>
+{session.diagrams.map((diagram) => <Diagram diagram={diagram} />)}
+{session.lab && <section>
+  <h2 id="lab">Lab · {session.lab.title}</h2>
+  <p class="fw-callout"><strong>Cost and scope:</strong> {session.lab.cost}</p>
+  {[
+    ['Setup', session.lab.setup], ['Steps', session.lab.steps], ['Expected result', session.lab.expected],
+    ['Break it and fix it', session.lab.breakFix], ['Teardown', session.lab.teardown],
+  ].map(([heading, steps]) => <><h3>{heading}</h3><ol>{steps.map((step) => <li>{step}</li>)}</ol></>)}
+  {session.lab.files && <ul>{session.lab.files.map((file) => <li><a href={base + '/' + file.path.replace(/^\//, '')} download>{file.name}</a></li>)}</ul>}
+</section>}
+<h2 id="quiz">Check your understanding</h2>
+<p>Choose an answer to see feedback. Explain your choice before switching options.</p>
+{session.quiz.map((question, number) => <fieldset class="fw-quiz" data-quiz data-correct={question.correct} data-explain={question.explanation}>
+  <legend>{number + 1}. {question.question}</legend>
+  {question.options.map((option, index) => <label><input type="radio" name={'quiz-' + number} value={index} /> <span>{option}</span></label>)}
+  <p class="quiz-feedback" data-feedback aria-live="polite"></p>
+  <noscript><details><summary>Reveal feedback</summary><p>{question.options[question.correct]} · {question.explanation}</p></details></noscript>
+</fieldset>)}
+<h2 id="flashcards">Flashcards</h2>
+<p><a href={cardsUrl} download={'session-' + session.number + '-flashcards.tsv'}>Export flashcards (TSV)</a></p>
+{session.flashcards.map((card) => <details><summary>{card.front}</summary><p>{card.back}</p></details>)}
+<h2 id="audio">Audio script and transcript</h2>
+<p>Approximately {session.audio.minutes} minutes with the recall pauses.</p>
+{audioExists && <audio controls preload="none" src={base + audioPath} aria-label={'Session ' + session.number + ' episode'}></audio>}
+<details><summary>Open episode transcript</summary>
+  {session.audio.sections.map((section) => <><h3>{section.title}</h3>{section.text.split('\n\n').map((part) => <p>{part}</p>)}</>)}
+</details>
+<h2 id="teach-back">Teach back in 3–5 minutes</h2>
+<p class="fw-callout">{session.teachback.prompt}</p>
+<dl class="terms">
+  {session.teachback.criteria.map(({ label, standard }) => <div><dt>{label}</dt><dd>{standard}</dd></div>)}
+</dl>
+<h2 id="references">Watch and read</h2>
+<References references={session.references} resourceNote={session.resourceNote} />
+<nav class="fw-prev-next" aria-label="Session navigation">
+  <a href={previousSession ? base + '/sessions/' + (session.number - 1) + '/' : base + '/curriculum/'}>← {previousSession ? 'Previous session' : 'Curriculum checklist'}</a>
+  <a href={nextSession ? base + '/sessions/' + (session.number + 1) + '/' : base + '/lessons/' + session.nodes[0].id.replaceAll('.', '-') + '/'}>{nextSession ? 'Next session' : 'Return to the first lesson'} →</a>
+</nav>
+<script>
+  function mountQuizzes() {
+    document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
+      if (quiz.dataset.active) return;
+      quiz.dataset.active = 'true';
+      quiz.addEventListener('change', (event) => {
+        const input = event.target;
+        if (!(input instanceof HTMLInputElement)) return;
+        const output = quiz.querySelector<HTMLElement>('[data-feedback]')!;
+        const correct = input.value === quiz.dataset.correct;
+        output.textContent = (correct ? 'Correct. ' : 'Try again. ') + quiz.dataset.explain;
+        output.classList.toggle('passed', correct);
+        output.classList.toggle('retry', !correct);
+      });
+    });
+  }
+  mountQuizzes();
+  document.addEventListener('astro:page-load', mountQuizzes);
+</script>

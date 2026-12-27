@@ -1,0 +1,54 @@
+---
+import Diagram from './Diagram.astro';
+import References from './References.astro';
+const { session, index } = Astro.props;
+const node = session.nodes[index];
+const diagram = session.diagrams.find(({ id }) => id === node.diagram);
+const previous = session.nodes[index - 1];
+const next = session.nodes[index + 1];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<p class="fw-eyebrow">Session {session.number} · Knowledge point {node.id}</p>
+<p class="lesson-deck">{node.description}</p>
+<h2 id="tldr">TL;DR</h2>
+<p class="fw-callout">{node.tldr.join(' ')}</p>
+<h2 id="why">Why it matters</h2>
+<p>{node.why}</p>
+<h2 id="concepts">Core concepts</h2>
+<dl class="terms">
+  {node.concepts.map((entry) => <div><dt>{entry.term}</dt><dd>{entry.meaning}</dd></div>)}
+</dl>
+<h2 id="mechanism">How it works</h2>
+{node.mechanism.split('\n').filter(Boolean).map((line) => <p>{line}</p>)}
+<Diagram diagram={diagram} focus={node.diagramFocus} />
+<h2 id="tradeoffs">Decision and trade-offs</h2>
+<div class="fw-table" tabindex="0" role="region" aria-label="Decision and trade-offs">
+  <table>
+    <thead><tr><th scope="col">Option</th><th scope="col">Benefit</th><th scope="col">Cost or limit</th><th scope="col">When it fits</th></tr></thead>
+    <tbody>{node.tradeoffs.map((choice) => <tr><th scope="row">{choice.option}</th><td>{choice.benefit}</td><td>{choice.cost}</td><td>{choice.when}</td></tr>)}</tbody>
+  </table>
+</div>
+<h2 id="example">Worked example</h2>
+<p>{node.example}</p>
+{node.exercise && <><h2 id="exercise">Apply it</h2><p>{node.exercise}</p></>}
+<h2 id="failure">Failure scenario</h2>
+<p>{node.failure.scenario}</p>
+<p class="fw-callout"><strong>Make a decision:</strong> {node.failure.decision}</p>
+<details><summary>Reveal the resolution</summary><p>{node.failure.resolution}</p></details>
+<h2 id="sixty-seconds">Explain this in 60 seconds</h2>
+<p>{node.explain}</p>
+<h2 id="questions">Review questions</h2>
+{node.questions.map(({ kind, question, answer }) => <div class="fw-question">
+  <p><span class="fw-eyebrow">{kind}</span><br />{question}</p>
+  <details><summary>Reveal model answer</summary><p>{answer}</p></details>
+</div>)}
+<h2 id="checklist">Check your explanation</h2>
+<ul>{node.checklist.map((item) => <li>{item}</li>)}</ul>
+<h2 id="references">References</h2>
+<References references={node.references.map((id) => session.references.find((source) => source.id === id))} />
+<h2 id="lesson-planning">Time and prerequisites</h2>
+<p>{node.readingMinutes} minutes. {node.prerequisites.length ? node.prerequisites.join(' ') : 'Start here.'}</p>
+<nav class="fw-prev-next" aria-label="Lesson navigation">
+  <a href={previous ? base + '/lessons/' + previous.id.replaceAll('.', '-') + '/' : base + '/sessions/' + session.number + '/'}>← {previous?.title ?? 'Session overview'}</a>
+  <a href={next ? base + '/lessons/' + next.id.replaceAll('.', '-') + '/' : base + '/sessions/' + session.number + '/#quiz'}>{next?.title ?? 'Session quiz'} →</a>
+</nav>

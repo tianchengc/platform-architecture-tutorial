@@ -1,0 +1,1842 @@
+{
+  "categories": [
+    {
+      "id": "0",
+      "title": "Professional communication & evidence-based explanation",
+      "priority": "P0",
+      "groups": [
+        {
+          "id": "0.1",
+          "title": "Explaining architecture clearly",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "0.1.1",
+              "title": "The five-part explanation: context/outcome → decision → trade-offs/evidence → result → lessons",
+              "tags": [
+                "S",
+                "P"
+              ]
+            },
+            {
+              "id": "0.1.2",
+              "title": "Ownership language: who decided, who built, who operates — no vague \"we\"",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "0.1.3",
+              "title": "Numbers discipline: baseline, result, unit, period; estimates labelled with assumptions",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "0.1.4",
+              "title": "Stating limits honestly: known, unknown, assumed, and how each will be verified",
+              "tags": [
+                "S",
+                "P"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "0.2",
+          "title": "Handling review questions",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "0.2.1",
+              "title": "Common design-review challenges: \"what did you personally verify?\", \"which evidence changed your view?\", \"what is the smallest safe step?\", \"how will you measure it?\"",
+              "tags": [
+                "P"
+              ]
+            },
+            {
+              "id": "0.2.2",
+              "title": "Recovering from a knowledge gap without bluffing",
+              "tags": [
+                "P"
+              ]
+            },
+            {
+              "id": "0.2.3",
+              "title": "Depth on demand: 30-second, 2-minute, and 5-minute versions of any design explanation",
+              "tags": [
+                "S"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "0.3",
+          "title": "Stakeholder communication",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "0.3.1",
+              "title": "Audiences: executives, product owners, security, operations, delivery partners — what each needs to decide",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "0.3.2",
+              "title": "Decision documents and recommendations leadership can act on",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "0.3.3",
+              "title": "Presenting a target state and roadmap persuasively, without overselling",
+              "tags": [
+                "S"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "title": "Enterprise context & the architect's mandate",
+      "priority": "P0/P1",
+      "groups": [
+        {
+          "id": "1.1",
+          "title": "The regulated enterprise",
+          "priority": "P0/P1",
+          "items": [
+            {
+              "id": "1.1.1",
+              "title": "Why regulated organizations architect differently: defensibility, auditability, risk appetite",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "1.1.2",
+              "title": "Business capability, value streams, and where infrastructure enables or constrains them",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "1.1.3",
+              "title": "Organizational change (mergers, restructuring, new mandates) and its architecture consequences: duplicate estates, standards convergence, integration sequencing",
+              "tags": [
+                "K",
+                "P"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Digital transformation programs",
+          "priority": "P0/P1",
+          "items": [
+            {
+              "id": "1.2.1",
+              "title": "Target state, target data model, and rolling technology roadmaps",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "1.2.2",
+              "title": "Platform enablement vs project delivery: products, consumers, and long-lived ownership",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "1.2.3",
+              "title": "Cloud adoption strategy in enterprise vocabulary: landing zones, guardrails, paved roads",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "The principal architect role",
+          "priority": "P0/P1",
+          "items": [
+            {
+              "id": "1.3.1",
+              "title": "Delegated design authority: scope, limits, and accountability",
+              "tags": [
+                "K",
+                "P"
+              ]
+            },
+            {
+              "id": "1.3.2",
+              "title": "Principal vs senior architect vs engineering manager: ambiguity, scope, influence without line authority",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "1.3.3",
+              "title": "First-90-days logic in a new estate: listen/inventory → standards & guardrails → paved roads → measurable outcomes",
+              "tags": [
+                "K",
+                "P"
+              ]
+            },
+            {
+              "id": "1.3.4",
+              "title": "Career path and competency model for infrastructure/platform architects",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Architecture leadership, design authority & governance",
+      "priority": "P0",
+      "groups": [
+        {
+          "id": "2.1",
+          "title": "Architecture artifacts",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "2.1.1",
+              "title": "Target-state, transition-state, and current-state architecture; decommission plans",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "2.1.2",
+              "title": "Solution blueprint: logical vs physical design, integration patterns",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "2.1.3",
+              "title": "Non-functional requirements: security, resilience, performance, observability, cost — how each is specified testably",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "2.1.4",
+              "title": "Reference architectures, standards, patterns/playbooks, reusable building blocks",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "2.1.5",
+              "title": "Architecture Decision Records (ADRs): context, options, decision, consequences, traceability",
+              "tags": [
+                "K",
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Governance in practice (deepest walk)",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "2.2.1",
+              "title": "What governance actually is: who may decide what, against which standard, with what evidence, and what happens on exception",
+              "tags": [
+                "K",
+                "P"
+              ]
+            },
+            {
+              "id": "2.2.2",
+              "title": "Architecture Review Board (ARB): intake, review, approve/approve-with-conditions/reject, conditions tracking",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "2.2.3",
+              "title": "Design reviews that teams don't route around: proportionate tiers by risk",
+              "tags": [
+                "K",
+                "P"
+              ]
+            },
+            {
+              "id": "2.2.4",
+              "title": "Exceptions: time-boxed, owned, residual-risk accepted by an accountable approver, expiry + remediation path",
+              "tags": [
+                "K",
+                "S"
+              ]
+            },
+            {
+              "id": "2.2.5",
+              "title": "Standards lifecycle: author → owner → review cycle → versioning → deprecation; implementable + testable wording",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "2.2.6",
+              "title": "Communities of Practice (CoPs): alignment and coaching without command authority",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "2.2.7",
+              "title": "Guardrails vs gates: automated policy checks vs human approval queues",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "2.2.8",
+              "title": "Governance of contractor and managed-service teams, illustrated with a synthetic delivery-partner case",
+              "tags": [
+                "S",
+                "P"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Roadmapping & investment input",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "2.3.1",
+              "title": "Sequencing decisions into a roadmap: dependencies, risk, value, cost envelope",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "2.3.2",
+              "title": "Estimates and investment cases leadership can decide on",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "2.3.3",
+              "title": "Technical debt as a governed register, not a complaint list",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Infrastructure foundations: compute, storage, network, hybrid",
+      "priority": "P0/P1",
+      "groups": [
+        {
+          "id": "3.1",
+          "title": "Compute",
+          "priority": "P0/P1",
+          "items": [
+            {
+              "id": "3.1.1",
+              "title": "Virtualization, hypervisors, VM lifecycle; containers vs VMs; when each fits",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "3.1.2",
+              "title": "Compute sizing, performance bottlenecks (CPU/memory/IO), capacity planning",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "3.1.3",
+              "title": "Patching, image management, golden images, immutable vs mutable servers",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Storage",
+          "priority": "P0/P1",
+          "items": [
+            {
+              "id": "3.2.1",
+              "title": "Block/file/object storage; SAN/NAS concepts; tiers and performance classes",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "3.2.2",
+              "title": "Backup vs replication vs snapshot; RPO/RTO mechanics (depth in 6.4)",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "3.2.3",
+              "title": "Storage migration on-prem → Azure: data gravity, cutover windows, validation",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Enterprise networking",
+          "priority": "P0/P1",
+          "items": [
+            {
+              "id": "3.3.1",
+              "title": "LAN/WAN, routing/switching fundamentals, segmentation/VLANs",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "3.3.2",
+              "title": "Hybrid connectivity: VPN vs ExpressRoute; latency, bandwidth, redundancy",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "3.3.3",
+              "title": "DNS, load balancing, firewalls, zero-trust network principles",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "3.3.4",
+              "title": "Network as code and network change risk (blast radius)",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "title": "Hybrid estate realities",
+          "priority": "P0/P1",
+          "items": [
+            {
+              "id": "3.4.1",
+              "title": "Identity across on-prem + cloud (AD → Entra ID), federation, sync failure modes",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "3.4.2",
+              "title": "Workload placement decisions: stay, rehost, replatform, refactor, retire (the migration Rs)",
+              "tags": [
+                "K",
+                "P"
+              ]
+            },
+            {
+              "id": "3.4.3",
+              "title": "Latency/data-residency/sovereignty constraints in regulated enterprises",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.5",
+          "title": "Cisco equipment in the enterprise estate",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "3.5.1",
+              "title": "Device taxonomy and roles: access/distribution/core switching, WAN routing, data-centre fabric, wireless, firewalls, load-balancing and security appliances — what each tier does and how traffic flows between them",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "3.5.2",
+              "title": "Switching families and operating systems: Catalyst (campus, IOS XE) vs Nexus (data centre, NX-OS) vs Meraki (cloud-managed); when each fits and what changes operationally",
+              "tags": [
+                "K",
+                "P"
+              ]
+            },
+            {
+              "id": "3.5.3",
+              "title": "Routing and WAN: ISR/ASR-class routers, SD-WAN concepts, branch-to-data-centre and branch-to-cloud paths, ExpressRoute/VPN termination points",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "3.5.4",
+              "title": "Security appliances: Firepower/ASA-class firewalls, segmentation enforcement points, VPN concentrators, identity-aware policy (ISE-style network access control)",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "3.5.5",
+              "title": "Compute: UCS blade/rack servers, fabric interconnects, service profiles, Intersight-style centralized management; how UCS estates virtualize and connect to storage/network fabrics",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "3.5.6",
+              "title": "Storage networking: MDS-class SAN switches, Fibre Channel vs iSCSI vs NVMe-oF, zoning, multipathing, and how storage traffic shares or separates from LAN traffic",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "3.5.7",
+              "title": "Packet walk: follow one request from laptop join (DHCP/DNS/authentication) through access, distribution, core, firewall, and data-centre fabric to a workload — and the Azure/branch variations",
+              "tags": [
+                "S",
+                "P"
+              ]
+            },
+            {
+              "id": "3.5.8",
+              "title": "Lifecycle and operations: hardware refresh cycles, software version trains, licensing models, support contracts, end-of-life planning, config backup/versioning, and network-as-code for device configuration",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "3.5.9",
+              "title": "Architect-level questions for any device estate: redundancy pairs and failure behaviour, throughput/oversubscription, blast radius of a change, observability (SNMP/streaming telemetry), and migration path to cloud equivalents",
+              "tags": [
+                "K",
+                "P"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Azure platform & landing zone",
+      "priority": "P0",
+      "groups": [
+        {
+          "id": "4.1",
+          "title": "Azure organization & governance primitives",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "4.1.1",
+              "title": "Management groups, subscriptions, resource groups; subscription design by workload/environment",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "4.1.2",
+              "title": "Azure Policy, RBAC, role assignments, least privilege, PIM-style elevation",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "4.1.3",
+              "title": "Tagging, naming standards, cost allocation metadata",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Landing zone",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "4.2.1",
+              "title": "What a landing zone is and why (CAF — Cloud Adoption Framework)",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "4.2.2",
+              "title": "Platform vs application landing zones; hub-and-spoke networking",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "4.2.3",
+              "title": "Subscription vending: self-service, governed-by-default",
+              "tags": [
+                "K",
+                "P"
+              ]
+            },
+            {
+              "id": "4.2.4",
+              "title": "Guardrails embedded at provisioning: policy, network, logging, backup defaults",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "Core Azure services (architect level, not operator trivia)",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "4.3.1",
+              "title": "Compute: VMs, VM scale sets, App Service, AKS — selection trade-offs",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "4.3.2",
+              "title": "Storage: Blob/Files/Disks, redundancy options (LRS/ZRS/GRS), lifecycle tiers",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "4.3.3",
+              "title": "Networking: VNet, NSG, Azure Firewall, Private Link/endpoints, Front Door/App Gateway",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "4.3.4",
+              "title": "Data platform touchpoints: Azure SQL, Cosmos DB basics; when infra architect must involve data architecture",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "4.3.5",
+              "title": "Key Vault, managed identities, secrets handling (never hard-coded)",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "4.3.6",
+              "title": "Azure Monitor, Log Analytics, alerts — observability plumbing (depth 7.3)",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "title": "Migration to Azure",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "4.4.1",
+              "title": "Assessment/discovery, dependency mapping, migration waves",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "4.4.2",
+              "title": "Azure Migrate tooling concepts; replication, test cutover, rollback",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "4.4.3",
+              "title": "Post-migration optimization and decommission of source",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "IaC & platform-engineering operating model",
+      "priority": "P0",
+      "groups": [
+        {
+          "id": "5.1",
+          "title": "Enterprise cloud direction",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "5.1.1",
+              "title": "Mature cloud operating model: full IaC coverage, governed pipelines, drift SLAs, subscription vending, security controls embedded in IaC, request queues → self-service governed-by-default",
+              "tags": [
+                "K",
+                "P"
+              ]
+            },
+            {
+              "id": "5.1.2",
+              "title": "Resilience maturity ladder: manual/unreproducible → standardized IaC pipelines → automated recreation + drift detection → environment-as-code + policy-as-code + push-button regional rebuild",
+              "tags": [
+                "K",
+                "P"
+              ]
+            },
+            {
+              "id": "5.1.3",
+              "title": "IaC as enterprise operating model, not a deployment tool — the differentiator sentence",
+              "tags": [
+                "K",
+                "P"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "IaC fundamentals",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "5.2.1",
+              "title": "Declarative vs imperative; desired state; idempotency",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "5.2.2",
+              "title": "Terraform vs Bicep (and ARM): state model, multi-cloud, Azure-native, team skill, support — a decision framework, not a fan position",
+              "tags": [
+                "K",
+                "P"
+              ]
+            },
+            {
+              "id": "5.2.3",
+              "title": "State: where it lives, locking, security, corruption/recovery, blast radius of state loss",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "5.2.4",
+              "title": "Modules: reusable building blocks, versioning, module registry, paved roads",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "5.2.5",
+              "title": "Environments: dev/test/prod parity, promotion, variables/secrets per environment",
+              "tags": [
+                "K",
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "title": "Pipelines & change control",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "5.3.1",
+              "title": "CI/CD for infrastructure: plan/preview, approval gates, apply, audit trail",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "5.3.2",
+              "title": "Testing IaC: lint, validate, policy checks, what-if/plan review, ephemeral test environments",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "5.3.3",
+              "title": "Policy-as-code: Azure Policy / OPA-style guardrails in the pipeline",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "5.3.4",
+              "title": "Secrets in pipelines: managed identity/OIDC federation, no stored credentials",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5.4",
+          "title": "Drift & day-2 operations",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "5.4.1",
+              "title": "Drift: how it happens (portal edits, emergency fixes), detection cadence, drift SLAs",
+              "tags": [
+                "K",
+                "P"
+              ]
+            },
+            {
+              "id": "5.4.2",
+              "title": "Remediation choices: codify the change, revert it, or exception with expiry",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "5.4.3",
+              "title": "Importing manually created (portal) infrastructure into code",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "5.4.4",
+              "title": "The scenario, cold: \"Azure environment created manually through the portal → fully governed IaC operating model\" — assess → standardize/landing zone → IaC platform → codify/import → governance in pipeline → control drift → paved roads/vending → prove recoverability",
+              "tags": [
+                "K",
+                "P",
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5.5",
+          "title": "Platform engineering & developer experience",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "5.5.1",
+              "title": "Internal platform as product: consumers, golden paths, self-service with guardrails",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "5.5.2",
+              "title": "Measuring platform value: lead time, adoption, toil removed, incidents avoided",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "5.5.3",
+              "title": "Mapping an internal developer-tooling platform onto platform-engineering principles",
+              "tags": [
+                "S"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5.6",
+          "title": "Hands-on labs",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "5.6.1",
+              "title": "Flagship lab: landing-zone slice in Bicep/Terraform with pipeline, policy, drift injection + remediation",
+              "tags": [
+                "A"
+              ]
+            },
+            {
+              "id": "5.6.2",
+              "title": "Failure drills: break state, break policy, break networking; recover and write it up",
+              "tags": [
+                "A"
+              ]
+            },
+            {
+              "id": "5.6.3",
+              "title": "Lab write-ups: obstacle → evidence → verification → reflection",
+              "tags": [
+                "A",
+                "S"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Security, risk, compliance & resilience",
+      "priority": "P0",
+      "groups": [
+        {
+          "id": "6.1",
+          "title": "Security by design",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "6.1.1",
+              "title": "Threat modelling for infrastructure (assets, trust boundaries, attack paths)",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "6.1.2",
+              "title": "Identity as the control plane: RBAC, least privilege, privileged access, access reviews",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "6.1.3",
+              "title": "Encryption in transit/at rest, key management, certificate lifecycle",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "6.1.4",
+              "title": "Segmentation, private networking, egress control",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "6.1.5",
+              "title": "Partnering with cybersecurity: who owns which decision; embedding controls in IaC/standards",
+              "tags": [
+                "K",
+                "P"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "title": "Risk management",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "6.2.1",
+              "title": "Risk register mechanics: likelihood × impact, inherent vs residual risk",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "6.2.2",
+              "title": "Risk acceptance: accountable approver, scope, expiry, compensating controls",
+              "tags": [
+                "K",
+                "S"
+              ]
+            },
+            {
+              "id": "6.2.3",
+              "title": "Supplier resilience risk assessment with measurable criteria",
+              "tags": [
+                "K",
+                "P"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6.3",
+          "title": "Compliance & audit",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "6.3.1",
+              "title": "Mapping requirements → controls → evidence; scoped, accurate attestation claims",
+              "tags": [
+                "K",
+                "P"
+              ]
+            },
+            {
+              "id": "6.3.2",
+              "title": "Audit findings lifecycle: owner, remediation, verification of closure",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "6.3.3",
+              "title": "Regulated-sector control expectations at architect level (defensibility, evidence retention)",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "6.3.4",
+              "title": "Closing a compliance gap without unnecessary process",
+              "tags": [
+                "K",
+                "S"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6.4",
+          "title": "Resilience & recovery",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "6.4.1",
+              "title": "RTO/RPO, availability zones/regions, active-active vs active-passive trade-offs",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "6.4.2",
+              "title": "Backup strategy and restore testing (untested backup = no backup)",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "6.4.3",
+              "title": "DR with IaC: environment recreation, push-button regional rebuild",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "6.4.4",
+              "title": "Failure modes: dependency failure, cascading failure, retry storms, single points of failure",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Delivery lifecycle, migration & operations",
+      "priority": "P0",
+      "groups": [
+        {
+          "id": "7.1",
+          "title": "End-to-end delivery",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "7.1.1",
+              "title": "Discovery → scope/plan → design → implementation → testing → cutover → operations, with clear ownership marked per phase",
+              "tags": [
+                "S",
+                "P"
+              ]
+            },
+            {
+              "id": "7.1.2",
+              "title": "Stakeholder outcomes and acceptance criteria agreed up front",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "7.1.3",
+              "title": "Milestones, dependencies, risks, changing scope — management mechanics",
+              "tags": [
+                "S",
+                "K"
+              ]
+            },
+            {
+              "id": "7.1.4",
+              "title": "Cutover planning: rehearsal, go/no-go criteria, rollback triggers and plan",
+              "tags": [
+                "K",
+                "S"
+              ]
+            },
+            {
+              "id": "7.1.5",
+              "title": "Service acceptance and operational handoff: runbooks, monitoring, support ownership, training",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "7.1.6",
+              "title": "Post-go-live verification: did the outcome actually land?",
+              "tags": [
+                "S"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "7.2",
+          "title": "Migration delivery",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "7.2.1",
+              "title": "Wave planning, pilot workload, lessons loop",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "7.2.2",
+              "title": "Transition states: running old + new, data sync, decommission criteria",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "7.3",
+          "title": "Operations, SRE & observability",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "7.3.1",
+              "title": "SLO/SLA/SLI: definitions, error budgets, what a principal architect sets vs operations runs",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "7.3.2",
+              "title": "Observability: metrics/logs/traces, alert quality, dashboards that answer questions",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "7.3.3",
+              "title": "Incident management: severity, roles, containment, communication cadence",
+              "tags": [
+                "K",
+                "S"
+              ]
+            },
+            {
+              "id": "7.3.4",
+              "title": "Problem management and post-incident review without blame",
+              "tags": [
+                "K",
+                "S"
+              ]
+            },
+            {
+              "id": "7.3.5",
+              "title": "ITIL concepts at stand-out level: change, incident, problem, service levels",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "7.3.6",
+              "title": "Supportability criteria for managed services",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Supplier, procurement, commercial & FinOps",
+      "priority": "P0/P1",
+      "groups": [
+        {
+          "id": "8.1",
+          "title": "Supplier & partner governance",
+          "priority": "P0/P1",
+          "items": [
+            {
+              "id": "8.1.1",
+              "title": "Writing technical requirements for procurements/RFPs that are measurable and testable",
+              "tags": [
+                "K",
+                "A"
+              ]
+            },
+            {
+              "id": "8.1.2",
+              "title": "Reviewing supplier proposals: architecture fit, resilience claims, evidence vs marketing",
+              "tags": [
+                "K",
+                "P"
+              ]
+            },
+            {
+              "id": "8.1.3",
+              "title": "KPI/SLA design, service performance reviews, continuous improvement clauses",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "8.1.4",
+              "title": "Change requests and commercial levers; managing large delivery partners",
+              "tags": [
+                "K",
+                "S"
+              ]
+            },
+            {
+              "id": "8.1.5",
+              "title": "Exit/transition risk: knowledge retention, documentation, lock-in",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "8.2",
+          "title": "FinOps & cost transparency",
+          "priority": "P0/P1",
+          "items": [
+            {
+              "id": "8.2.1",
+              "title": "Cloud cost drivers: compute, storage, egress, idle resources, licensing",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "8.2.2",
+              "title": "Showback vs chargeback; tagging/allocation; stakeholder consumption reviews",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "8.2.3",
+              "title": "Optimization levers: right-sizing, reservations/savings plans, scheduling, tiering",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "8.2.4",
+              "title": "Cost as an NFR in design reviews; unit economics per workload",
+              "tags": [
+                "K",
+                "P"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "title": "Cross-functional problem solving, pressure & influence",
+      "priority": "P0",
+      "groups": [
+        {
+          "id": "9.1",
+          "title": "Ambiguous problem solving",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "9.1.1",
+              "title": "Separating symptoms from causes; framing the problem before the tool",
+              "tags": [
+                "S",
+                "K"
+              ]
+            },
+            {
+              "id": "9.1.2",
+              "title": "Stakeholder lenses: users, operations, security, delivery, supplier — what each sees differently",
+              "tags": [
+                "S",
+                "P"
+              ]
+            },
+            {
+              "id": "9.1.3",
+              "title": "Testing assumptions with evidence; what evidence would change your view",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "9.1.4",
+              "title": "Option comparison against constraints; explicit pragmatic trade-off; smallest safe step",
+              "tags": [
+                "S",
+                "K"
+              ]
+            },
+            {
+              "id": "9.1.5",
+              "title": "Owners, next steps, and measuring whether the problem was actually solved",
+              "tags": [
+                "S"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "9.2",
+          "title": "Under pressure",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "9.2.1",
+              "title": "Stabilize first: impact/safety priority, proportionate containment or rollback",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "9.2.2",
+              "title": "Facts vs assumptions under incomplete information; time-boxed decisions",
+              "tags": [
+                "S",
+                "P"
+              ]
+            },
+            {
+              "id": "9.2.3",
+              "title": "Communicating uncertainty without losing the room; update cadence",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "9.2.4",
+              "title": "Escalation judgment: when, to whom, with what ask",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "9.2.5",
+              "title": "Recovery evidence and follow-up improvement that actually happened",
+              "tags": [
+                "S"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "9.3",
+          "title": "Influence & leadership without authority",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "9.3.1",
+              "title": "Leading through influence, coaching solution teams, CoP leadership",
+              "tags": [
+                "S",
+                "K"
+              ]
+            },
+            {
+              "id": "9.3.2",
+              "title": "Disagreement resolution: dissent heard, decision recorded, commitment after",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "9.3.3",
+              "title": "Capability/talent planning input; knowledge management and enablement",
+              "tags": [
+                "K"
+              ]
+            },
+            {
+              "id": "9.3.4",
+              "title": "Written communication: decision records, investment cases, leadership recommendations",
+              "tags": [
+                "K",
+                "A"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Curiosity, AI & continuous self-improvement",
+      "priority": "P0",
+      "groups": [
+        {
+          "id": "10.1",
+          "title": "Learning method",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "10.1.1",
+              "title": "Identifying what must be learned; documentation, experiments, expert help — used effectively",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "10.1.2",
+              "title": "Proportionate tests: smallest experiment that produces real evidence",
+              "tags": [
+                "S",
+                "A"
+              ]
+            },
+            {
+              "id": "10.1.3",
+              "title": "Failed attempts and changed understanding, told honestly",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "10.1.4",
+              "title": "Adoption decisions: value vs cost/risk; deciding NOT to adopt, with reasons",
+              "tags": [
+                "S",
+                "P"
+              ]
+            },
+            {
+              "id": "10.1.5",
+              "title": "Sharing learning: teaching, playbooks, patterns others reuse",
+              "tags": [
+                "S"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "10.2",
+          "title": "Exploration case studies",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "10.2.1",
+              "title": "IaC/Azure hands-on build (Category 5.6) as the flagship worked example",
+              "tags": [
+                "A",
+                "S"
+              ]
+            },
+            {
+              "id": "10.2.2",
+              "title": "AI/agent tooling and AI fundamentals for platform teams",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "10.2.3",
+              "title": "AI in infrastructure operations: where it helps, where it must not decide (guardrails, human approval)",
+              "tags": [
+                "K",
+                "P"
+              ]
+            },
+            {
+              "id": "10.2.4",
+              "title": "One non-adopted technology with a defensible reason",
+              "tags": [
+                "S"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "10.3",
+          "title": "Self-improvement plan",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "10.3.1",
+              "title": "Skill-gap assessment and a concrete development plan",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "10.3.2",
+              "title": "Certification logic: Azure architecture / FinOps / ITIL — what each would prove, sequencing",
+              "tags": [
+                "K"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Applied practice: case studies, labs & capstone",
+      "priority": "P0",
+      "groups": [
+        {
+          "id": "11.1",
+          "title": "Six core case studies (synthetic, end-to-end)",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "11.1.1",
+              "title": "End-to-end platform delivery: lifecycle, acceptance criteria, rollback, handover, post-go-live verification",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "11.1.2",
+              "title": "Adopting an unfamiliar technology hands-on: first build, obstacle, verification, reflection",
+              "tags": [
+                "S",
+                "A"
+              ]
+            },
+            {
+              "id": "11.1.3",
+              "title": "Cross-functional disagreement: stakeholder lenses, evidence, compromise, measured result",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "11.1.4",
+              "title": "Governance/risk/compliance gap closure: requirement → control → evidence → owner → closure",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "11.1.5",
+              "title": "High-pressure incident or delivery setback: stabilization, facts vs assumptions, owners, recovery, improvement",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "11.1.6",
+              "title": "Curiosity-driven exploration: test a new technology, adopt or deliberately reject it with reasons",
+              "tags": [
+                "S",
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "11.2",
+          "title": "Practitioner portfolio exercises",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "11.2.1",
+              "title": "Writing an architecture decision record from a messy real-world-style brief",
+              "tags": [
+                "A"
+              ]
+            },
+            {
+              "id": "11.2.2",
+              "title": "Drafting a testable technical standard with owners, review cycle, and exception process",
+              "tags": [
+                "A"
+              ]
+            },
+            {
+              "id": "11.2.3",
+              "title": "Building a reference architecture diagram and defending it in a mock design review",
+              "tags": [
+                "A",
+                "P"
+              ]
+            },
+            {
+              "id": "11.2.4",
+              "title": "Producing a migration roadmap with transition states and decommission criteria",
+              "tags": [
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "11.3",
+          "title": "Backup exercises",
+          "priority": "P0",
+          "items": [
+            {
+              "id": "11.3.1",
+              "title": "Approving and refusing an architecture exception, with reasoning",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "11.3.2",
+              "title": "Resolving a supplier/contractor conflict over technical direction",
+              "tags": [
+                "S"
+              ]
+            },
+            {
+              "id": "11.3.3",
+              "title": "A cost-optimization case with before/after unit economics",
+              "tags": [
+                "S"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "number": 1,
+      "title": "Architect operating system",
+      "nodes": [
+        "1.3.1",
+        "2.1.1",
+        "2.1.5",
+        "2.2.1",
+        "2.2.2",
+        "2.2.4",
+        "2.2.5"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Azure landing zone",
+      "nodes": [
+        "4.1.1",
+        "4.1.2",
+        "4.2.1",
+        "4.2.2",
+        "4.2.3",
+        "4.2.4"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "IaC core",
+      "nodes": [
+        "5.1.1",
+        "5.1.2",
+        "5.1.3",
+        "5.2.1",
+        "5.2.2",
+        "5.2.3",
+        "5.2.4"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "IaC operations & drift",
+      "nodes": [
+        "5.3.1",
+        "5.3.2",
+        "5.3.3",
+        "5.3.4",
+        "5.4.1",
+        "5.4.2",
+        "5.4.3",
+        "5.4.4"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Cisco estate & packet walk",
+      "nodes": [
+        "3.5.1",
+        "3.5.2",
+        "3.5.3",
+        "3.5.4",
+        "3.5.7",
+        "3.5.9"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Compute, storage & hybrid",
+      "nodes": [
+        "3.1.1",
+        "3.1.2",
+        "3.1.3",
+        "3.2.1",
+        "3.2.2",
+        "3.2.3",
+        "3.5.5",
+        "3.5.6",
+        "3.4.2",
+        "4.4.1",
+        "4.4.2",
+        "4.4.3"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Security, risk & compliance",
+      "nodes": [
+        "6.1.1",
+        "6.1.2",
+        "6.1.5",
+        "6.2.1",
+        "6.2.2",
+        "6.2.3",
+        "6.3.1",
+        "6.3.4"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Resilience & operations",
+      "nodes": [
+        "6.4.1",
+        "6.4.2",
+        "6.4.3",
+        "6.4.4",
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "7.3.4"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Delivery & migration",
+      "nodes": [
+        "7.1.1",
+        "7.1.2",
+        "7.1.3",
+        "7.1.4",
+        "7.1.5",
+        "7.1.6",
+        "7.2.1",
+        "7.2.2"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Supplier & FinOps",
+      "nodes": [
+        "8.1.1",
+        "8.1.2",
+        "8.1.3",
+        "8.1.4",
+        "8.1.5",
+        "8.2.1",
+        "8.2.2",
+        "8.2.3",
+        "8.2.4"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Problem solving, pressure & influence",
+      "nodes": [
+        "9.1.1",
+        "9.1.2",
+        "9.1.3",
+        "9.1.4",
+        "9.1.5",
+        "9.2.1",
+        "9.2.2",
+        "9.2.3",
+        "9.2.4",
+        "9.2.5",
+        "9.3.1",
+        "9.3.2"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Learning, AI & capstone",
+      "nodes": [
+        "10.1.1",
+        "10.1.2",
+        "10.1.3",
+        "10.1.4",
+        "10.1.5",
+        "10.2.1",
+        "10.2.2",
+        "10.2.3",
+        "10.2.4",
+        "11.1.1",
+        "11.1.2",
+        "11.1.3",
+        "11.1.4",
+        "11.1.5",
+        "11.1.6"
+      ]
+    }
+  ]
+}

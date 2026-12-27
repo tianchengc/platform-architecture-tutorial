@@ -1,0 +1,29 @@
+{
+  "name": "platform-architecture-tutorial",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:pages": "node scripts/prepare.mjs",
+    "dev": "npm run prepare:pages && node scripts/astro.mjs dev",
+    "build": "npm run prepare:pages && node scripts/astro.mjs build",
+    "preview": "node scripts/astro.mjs preview",
+    "check:prebuild": "node scripts/check.mjs && markdownlint-cli2 && cspell lint --no-progress --no-summary 'README.md' 'content/session-*.json'",
+    "check": "npm run check:prebuild && npm run build && node scripts/check-links.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.0",
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.3",
+    "mermaid": "^11.12.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "cspell": "^9.3.0",
+    "markdownlint-cli2": "^0.20.0",
+    "parse5": "^8.0.0"
+  }
+}
