@@ -1,0 +1,543 @@
+{
+  "number": 16,
+  "title": "Architecture roles and first 90 days",
+  "description": "Allocate authority, prioritize early evidence, and build an applied architecture competency plan.",
+  "connection": "Session 15 established mandates and platform adoption. This session addresses how an architect takes responsibility for those choices in an actual organization.",
+  "objectives": [
+    "Separate cross-estate technology direction, solution decisions and people management.",
+    "Sketch a measurable, risk-aware first 90 days.",
+    "Design a short competency plan with evidence and critique."
+  ],
+  "minutes": [
+    {
+      "label": "Recall and study",
+      "minutes": 24
+    },
+    {
+      "label": "Map authority and 90-day plan",
+      "minutes": 30
+    },
+    {
+      "label": "Quiz and explain",
+      "minutes": 15
+    },
+    {
+      "label": "Competency plan",
+      "minutes": 21
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "authority",
+      "title": "Separate scope, decisions and people ownership",
+      "alt": "Principal architect shapes a cross-estate decision with service and engineering owners. A senior architect owns a delegated solution design and an engineering manager owns team capacity and development.",
+      "mermaid": "flowchart TD\n A[\"Accountable sponsor\"] --> P[\"Principal<br/>cross-estate direction\"]\n P --> S[\"Senior architect<br/>solution design\"]\n A --> M[\"Engineering manager<br/>staffing and team development\"]\n S --> E[\"Teams implement and verify\"]\n M --> E\n E --> P",
+      "steps": [
+        {
+          "title": "Find delegated authority",
+          "detail": "A role title describes expected work. Learn who can decide on spend, risk, standards and staffing.",
+          "focusNodes": [
+            "A",
+            "P",
+            "M"
+          ]
+        },
+        {
+          "title": "Make the handoff",
+          "detail": "The senior defines testable options. The manager forecasts capacity. Engineers supply delivery feedback and service evidence.",
+          "focusNodes": [
+            "S",
+            "M",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first90",
+      "title": "Learn, align and verify in the first 90 days",
+      "alt": "Discovery creates a baseline, the team agrees a targeted standard, a supported path is piloted, and the service owner checks whether the outcome moved.",
+      "mermaid": "flowchart LR\n A[\"Days 1–30<br/>observe and baseline\"] --> B[\"Days 31–60<br/>agree one guardrail\"]\n B --> C[\"Days 61–90<br/>pilot and measure\"]\n C --> D[\"Decide next investment\"]\n D --> A",
+      "steps": [
+        {
+          "title": "Listen to blockers",
+          "detail": "Follow one real-looking synthetic journey through the estate with operators, team leads and its service owner.",
+          "focusNodes": [
+            "A"
+          ]
+        },
+        {
+          "title": "Invest in one repeatable improvement",
+          "detail": "Use role and scope agreement, enable a small pilot, then compare comparable outcome measures.",
+          "focusNodes": [
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "1.3.2",
+      "title": "Distinguish principal, senior and manager responsibilities",
+      "description": "Allocate direction, delivery design and people decisions using actual delegated authority.",
+      "tldr": [
+        "A principal typically handles ambiguity and cross-team direction.",
+        "A senior architect commonly leads a bounded solution design and its validation.",
+        "An engineering manager allocates capacity and develops the team, subject to local rules."
+      ],
+      "why": "Project disputes stall when a person with expertise is assumed to control staff, budget or risks they cannot decide.",
+      "mechanism": "Start with the recurring conflict and identify which rights are needed. Locate technology direction with the architecture sponsor, final risk acceptance with the authorized owner, and allocation with engineering leadership. Use a named solution owner for a bounded design. Make the dependency and trade-off clear, invite dissent and escalate time-sensitive choices with options.",
+      "diagram": "authority",
+      "diagramFocus": "Locate staffing, solution design and exception decisions in the diagram.",
+      "example": "Alder has redundant access patterns. The principal proposes an enterprise direction and shared proof; the senior leads the pilot for intake; the engineering manager commits operator time. A delegated risk owner decides whether to retain a temporary gap.",
+      "explain": "Explain the scope and decision rights for each role with one cross-team example.",
+      "references": [
+        "roles",
+        "delivery"
+      ],
+      "concepts": [
+        {
+          "term": "Delegated authority",
+          "meaning": "A clearly assigned right to make a specified decision within defined bounds."
+        },
+        {
+          "term": "Influence without authority",
+          "meaning": "Changing a decision through evidence, options, relationships and explicit escalation."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Principal-led alignment",
+          "benefit": "Advances a shared choice across services",
+          "cost": "Consensus and evidence collection take time",
+          "when": "Common direction affects multiple service teams"
+        },
+        {
+          "option": "Delegated solution design",
+          "benefit": "Closes smaller choices promptly with the builders",
+          "cost": "Can diverge if a boundary or precedent is misread",
+          "when": "Solution fits the published guardrails and risk scope"
+        }
+      ],
+      "failure": {
+        "scenario": "A principal asks an engineering team to add an unplanned cutover this month.",
+        "decision": "What needs to happen before the commitment?",
+        "resolution": "Identify the accountable manager and service owner. Show capacity and risk options, then record their decision and any dependent date."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What commonly distinguishes principal scope?",
+          "answer": "Cross-estate decisions and decreasing ambiguity across teams."
+        },
+        {
+          "kind": "Concept",
+          "question": "Who normally allocates team time?",
+          "answer": "The accountable engineering manager or delegated delivery leader under the local model."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A senior architect finds a service-wide shared control gap. What next?",
+          "answer": "Gather evidence, indicate which boundaries are affected and involve the corresponding cross-estate and risk owners."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Two teams disagree about the standard. Who decides?",
+          "answer": "Consult the documented authority; convene product and engineering owners with options rather than infer it from title."
+        },
+        {
+          "kind": "Design",
+          "question": "How can a principal drive a shared decision while others control staffing?",
+          "answer": "Frame the outcome and options, surface dependencies, invite objections, and ask accountable owners to commit or escalate."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Explain the scope and decision rights for each role with one cross-team example."
+      ]
+    },
+    {
+      "id": "1.3.3",
+      "title": "Plan a first 90 days in a new estate",
+      "description": "Learn how the estate works, agree one path and measure change.",
+      "tldr": [
+        "Begin with people, service boundaries and current evidence.",
+        "Use findings to agree a narrow standard or guardrail.",
+        "Pilot an enabled path and show an outcome before scaling."
+      ],
+      "why": "A team that arrives with a preferred architecture can create a parallel process before diagnosing the work.",
+      "mechanism": "Start with a representative service and listen to service owners, platform engineers, on-call staff, and risk owners. Compare inventories, recent incidents and setup timelines. Publish the gaps you can reproduce. Pick one repeated delay or risk with a measurable outcome, agree a guardrail and operational owner, deliver a small pilot and compare new evidence against baseline.",
+      "diagram": "first90",
+      "diagramFocus": "Follow the dated evidence from observations to the next investment decision.",
+      "example": "Days 1–30: Alder selects intake and measures 10 comparable team requests. Days 31–60: agree approved private resolution and an owning team. Days 61–90: pilot one template, test a denied case, measure comparable readiness time and decide whether to broaden use.",
+      "explain": "Describe the first three milestones with an owner and one decision you would delay pending evidence.",
+      "references": [
+        "discovery",
+        "platform"
+      ],
+      "concepts": [
+        {
+          "term": "Evidence baseline",
+          "meaning": "A recorded reference across a known population and time window."
+        },
+        {
+          "term": "Paved road",
+          "meaning": "A supported workflow with default controls and a defined path for justified deviation."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Discovery and scoped pilot",
+          "benefit": "Bases change on evidence and tests adoption",
+          "cost": "Measuring the baseline and listening take calendar time",
+          "when": "Estate has undocumented constraints and mixed workflows"
+        },
+        {
+          "option": "Apply an existing standard immediately",
+          "benefit": "Can contain a verified urgent exposure",
+          "cost": "Can cause unnecessary outages or local bypass",
+          "when": "Urgent scoped risk and reversible mitigation are established"
+        }
+      ],
+      "failure": {
+        "scenario": "Stakeholders ask for a standard before the inventory is usable.",
+        "decision": "How can you move without false confidence?",
+        "resolution": "Scope a reversible baseline for one known workflow, keep unresolved assumptions visible and agree when review will happen."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What evidence should early discovery include?",
+          "answer": "Real workflows, inventories, recent incidents, constraints, owners and outcomes."
+        },
+        {
+          "kind": "Concept",
+          "question": "What makes a guardrail durable?",
+          "answer": "A named owner, clear use and enforcement point, evidence and exception path."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The first pilot bypasses the normal identity path. What conclusion is safe?",
+          "answer": "Only results for the exercised path; revise the sample before expanding."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A broad rule would break a known critical exception. What do you do?",
+          "answer": "Scope rollout, document the exception and owner, and agree a tested compensating control and expiry."
+        },
+        {
+          "kind": "Design",
+          "question": "What would you report at day 90?",
+          "answer": "Baseline, measured change, limitations, remaining risks, operational ownership and a next investment decision."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Describe the first three milestones with an owner and one decision you would delay pending evidence."
+      ]
+    },
+    {
+      "id": "1.3.4",
+      "title": "Build an architecture competency plan",
+      "description": "Show skills through evidence at the right scope.",
+      "tldr": [
+        "Competency combines technical judgment, decision quality and influence.",
+        "Titles and certifications are limited evidence of applied performance.",
+        "A development plan ties a specific gap to repeated practice and reviewed artifacts."
+      ],
+      "why": "An engineer can master vendor features and still have little practice with cross-team ownership, trade-offs or outcomes.",
+      "mechanism": "Compare target role behaviors with your observed work. Identify technical, leadership and operating gaps. Choose a synthetic or authorized practical task with elapsed time, constraints and a reviewer. Record the design, choice, evidence and what changed after review. Agree how someone at the desired scope would measure progress.",
+      "diagram": "first90",
+      "diagramFocus": "Use a baseline, supported practice and measured feedback as a learning loop.",
+      "example": "Alder’s engineer needs more proof of hybrid troubleshooting and architecture influence. In four weeks they diagram a synthetic path, rehearse two faults, propose two operating choices, and defend a recommendation in front of an operator and reviewer.",
+      "explain": "Choose one target capability, work sample, feedback owner, and result that will show improvement.",
+      "references": [
+        "roles",
+        "platform"
+      ],
+      "concepts": [
+        {
+          "term": "Behavioral evidence",
+          "meaning": "An observable result or artifact that demonstrates a skill in context."
+        },
+        {
+          "term": "Stretch assignment",
+          "meaning": "A bounded responsibility beyond current practice with feedback and safe escalation."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Study and credential",
+          "benefit": "Builds vocabulary and recognizable foundational proof",
+          "cost": "Assessment may omit real operating conflicts and ownership",
+          "when": "A specific knowledge gap or formal prerequisite exists"
+        },
+        {
+          "option": "Demonstrated design ownership",
+          "benefit": "Shows reasoning and results in context",
+          "cost": "Needs safe responsibility, time and high-quality feedback",
+          "when": "A role expects judgment and cross-team trade-offs"
+        }
+      ],
+      "failure": {
+        "scenario": "The engineer finishes an architecture certification and adds it to a career plan. No applied work changes.",
+        "decision": "What completes the demonstration?",
+        "resolution": "Add a relevant design or operations task with a reviewer, pass criteria, feedback and an improvement iteration."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What are examples of competency evidence?",
+          "answer": "Reviewed decision records, designs, rehearsed tests, and outcomes observed under constraints."
+        },
+        {
+          "kind": "Concept",
+          "question": "How does scope change seniority evidence?",
+          "answer": "It changes ambiguity, risk, ownership and cross-team coordination expected in the work."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A candidate lists tools but cannot explain trade-offs. What practice helps?",
+          "answer": "Defend a decision with options, constraints, evidence, a failure mode and feedback."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Access to real infrastructure is unavailable. What can be done?",
+          "answer": "Use a synthetic lab or tabletop with defined mechanisms, observable evidence and scoped constraints."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you create a four-week plan?",
+          "answer": "Select one behavior, baseline it, practice and review a concrete artifact twice, and set an observable decision criterion."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Choose one target capability, work sample, feedback owner, and result that will show improvement."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "roles",
+      "title": "Technical architect",
+      "publisher": "UK Government Digital and Data Profession Capability Framework",
+      "url": "https://understand-digital-data-roles-skills.service.gov.uk/role/technical-architect/",
+      "section": "Role levels and skills",
+      "minutes": 8,
+      "why": "Compare responsibility and competency at several levels.",
+      "type": "reading"
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery manager",
+      "publisher": "UK Government Digital and Data Profession Capability Framework",
+      "url": "https://understand-digital-data-roles-skills.service.gov.uk/role/delivery-manager/",
+      "section": "Role description and responsibilities",
+      "minutes": 7,
+      "why": "Compare delivery facilitation with architectural decisions.",
+      "type": "reading"
+    },
+    {
+      "id": "discovery",
+      "title": "How the discovery phase works",
+      "publisher": "GOV.UK Service Manual",
+      "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works",
+      "section": "What to find out in discovery and when discovery ends",
+      "minutes": 7,
+      "why": "Prioritize findings and decisions before building.",
+      "type": "reading"
+    },
+    {
+      "id": "platform",
+      "title": "Platforms White Paper",
+      "publisher": "CNCF TAG App Delivery",
+      "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+      "section": "Platform as a product and lessons from operating a platform",
+      "minutes": 7,
+      "why": "Connect ownership, reusable paths, adoption and feedback.",
+      "type": "reading"
+    }
+  ],
+  "resourceNote": "Use the role and 90-day maps; the selected public descriptions show sample competencies and operating practices.",
+  "lab": {
+    "title": "Map one decision and a 90-day entry plan",
+    "cost": "Paper or a local document with synthetic people and milestones.",
+    "setup": [
+      "Assume intake is owned by a service team and shared DNS is operated separately.",
+      "Write down an authority for risk, people, the shared standard and the solution."
+    ],
+    "steps": [
+      "Describe a conflict over pilot timing. Write the decision and evidence for the accountable roles.",
+      "Define a day-30 baseline, day-60 guardrail and day-90 measured result.",
+      "Choose a competency gap and a reviewed work sample to close it."
+    ],
+    "expected": [
+      "Authority matches the kind of decision.",
+      "The final milestone has objective evidence and a next investment decision."
+    ],
+    "breakFix": [
+      "An engineering team cannot accept more on-call work. Offer a reduced scope or later window.",
+      "Find that the baseline missed a branch identity path. Record limits and resample."
+    ],
+    "teardown": [
+      "Keep the plan as a study artifact and label role assumptions."
+    ]
+  },
+  "quiz": [
+    {
+      "question": "Who normally assigns engineers to a cutover?",
+      "options": [
+        "The network provider.",
+        "The accountable engineering manager or delegated leader.",
+        "Any principal by title."
+      ],
+      "correct": 1,
+      "explanation": "Technical direction and staffing commonly have different authority."
+    },
+    {
+      "question": "What responsibility usually calls for a principal?",
+      "options": [
+        "Choose a minor local variable name.",
+        "Document one physical port in isolation.",
+        "Align direction across multiple estates and service owners."
+      ],
+      "correct": 2,
+      "explanation": "Principal scope typically spans ambiguous cross-team decisions."
+    },
+    {
+      "question": "What is a good first-month activity?",
+      "options": [
+        "Follow representative service journeys and baseline delays.",
+        "Deploy a preferred platform everywhere.",
+        "Retire inventory that disagrees with the central list."
+      ],
+      "correct": 0,
+      "explanation": "An operating baseline helps prioritize interventions and known gaps."
+    },
+    {
+      "question": "A rule will stop an essential flow. What should the team do?",
+      "options": [
+        "Force the mandate regardless of verification.",
+        "Scope enforcement, agree a bounded exception and verify a compensating control.",
+        "Allow broad permanent exemption."
+      ],
+      "correct": 1,
+      "explanation": "The authorized exception protects the needed path while containing risk."
+    },
+    {
+      "question": "Which is a stronger 90-day outcome?",
+      "options": [
+        "Released three templates.",
+        "Ran a standing meeting.",
+        "Compared time to first controlled deployment across an agreed population."
+      ],
+      "correct": 2,
+      "explanation": "This tests the promised result and can be repeated."
+    },
+    {
+      "question": "What demonstrates a competency gap improved?",
+      "options": [
+        "Completing a course and revising a reviewed design after a real failure drill.",
+        "A role title on its own.",
+        "A list of preferred vendors."
+      ],
+      "correct": 0,
+      "explanation": "Training plus observed application demonstrates a behavior."
+    },
+    {
+      "question": "What should follow a stretch assignment?",
+      "options": [
+        "Move to an unrelated plan.",
+        "A reviewer examines the criteria and next iteration.",
+        "Discard all implementation evidence."
+      ],
+      "correct": 1,
+      "explanation": "Measured feedback makes the assignment useful evidence."
+    },
+    {
+      "question": "A principal wants a staffing change and cannot authorize it. What next?",
+      "options": [
+        "Change the dates alone.",
+        "Send a directive as if authorised.",
+        "Present workload and risk trade-offs to the managers who control capacity."
+      ],
+      "correct": 2,
+      "explanation": "Escalate or influence by addressing the actual authority with evidence."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Where do staffing rights come from?",
+      "back": "Local delegated management authority."
+    },
+    {
+      "front": "What happens in the first 30 days?",
+      "back": "Listen, map ownership and real journeys, collect baseline proof."
+    },
+    {
+      "front": "What warrants a wider rollout?",
+      "back": "Pilot outcome and control evidence with support and decision ownership."
+    },
+    {
+      "front": "What demonstrates competency?",
+      "back": "An observed behavior in a relevant task, with evidence, feedback and learning."
+    },
+    {
+      "front": "How can a stretch task be safe?",
+      "back": "Bound scope, name a coach and escalation, and define pass criteria."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Find the decision owner",
+        "text": "Alder has two recent teams that are each responsible for a portion of branch intake. The platform estate is picking a common way to handle onboarding. One senior architect has a proposed solution design for the intake service. A principal architect sees that other services will inherit the rules. An engineering manager owns the duty rotation and knows the work cannot all happen in the same month. Neither title tells us every authority. The people involved need to know who can decide shared technical direction, who may accept operational risk and who can fund the people assigned to a proposed date. These are separate decisions with evidence. In practice a principal often handles ambiguity and enterprise scope. They try to identify the problem shared across teams, what direction is most viable and when an exception needs escalation. A senior architect often establishes and validates a bounded solution. They draw deployment and operations details so engineering can build and support it. The manager has explicit responsibility for people and allocation, and can help protect a team from conflicting promises. Actual organizations delegate rights differently. A manager can also be a technical decision maker in a particular scope. A principal can be the design authority when that right is assigned. Ask for the decision and role rather than assume from title. Put the responsible sponsor in the diagram when a cross-estate change or risk acceptance is beyond any one team."
+      },
+      {
+        "title": "02:22 · Influence the bounded change",
+        "text": "The intake solution needs identity and branch routing changes. Suppose the principal wants to pilot the desired route before quarter end. They can propose it but the team may be on incident rotation or have a planned change freeze. A workable proposal explains user benefit, why the date matters, what the options cost, and what failure could affect operations. Ask the service owner to confirm acceptance and the engineering manager to choose capacity and timing. Capture any constraints and who verifies evidence. If possible move a small reversible pilot outside the protected window. Give teams a voice in designing the order. Competing opinions about platforms can hide differences in user population, latency and who can support an integration. Test the real points of disagreement, record data provenance and say what would change the decision. When you face a disagreement that crosses control boundaries, show the risk and trade-off to the actual decision authority. Keep the record usable without a meeting recording. Take a twenty second pause and tell the story with three voices. The principal explains scope, the senior describes the decision and test, and the manager commits a realistic operating plan. Add the person accepting residual risk if it remains. If one accountable person fills two roles locally, the evidence and delegated decisions still need to be explicit."
+      },
+      {
+        "title": "04:55 · Build the first 90 days",
+        "text": "When you enter a new estate, draw one user journey with the people able to show it. A support engineer understands local failure modes that are absent from a slide. A service owner can tell you the actual business pain and critical dates. Team leads know current institutions and unofficial tools. The risk and records teams can explain boundaries and approvals. During the first thirty days, collect actual dependent technology and name the owners. Build a baseline with a small representative sample and capture what you could not measure. Do not confuse inventory with a complete understanding of the operating model. During the next thirty days, agree one high-value control or guardrail and assign its owner. Choose a repeated part of onboarding, perhaps private DNS validation. Write what the safe path does, how to test it, and how to handle a justified variation. The final thirty days pilot with a representative set, verify normal and rejected paths, compare baseline to new elapsed time, and document operational support and remaining gaps. Calendar dates alone are not evidence of achievement. If an urgent risk appears in discovery, a temporary focused mitigation may be necessary with the authorised owner. Review it after the emergency so it does not shape every team's workflow without a reason. Pause briefly and write a sentence that starts with the outcome. Replace a milestone like create a standard with a baseline, a measurable result and an accepted owner."
+      },
+      {
+        "title": "07:34 · Use evidence for career development",
+        "text": "Build your development plan the same way. A broad goal like become an infrastructure architect needs a definition of what the next scope expects. Look at a published competency model as an example, then compare the expectations in your actual role. Technical architecture may require cloud, network, identity, and operational decisions, alongside collaboration and clear communication. Ask a reviewer which behaviours they have seen, which examples are missing and what a reasonable bounded stretch assignment would be. Choose a gap such as describing an end-to-end path under failure. Build a synthetic branch route from user through identity, DNS and enforcement to a valid private endpoint. Start with one failure such as using the wrong resolver. Predict how the symptoms differ from an access denial. Rehearse how you would verify the path on the appropriate side. Have an operator review the proposed evidence and an architect challenge the alternatives. Redraw it to address those notes. Note what got clearer and which decision could now be made correctly. A credential can evidence vocabulary and knowledge under its assessment, but it cannot substitute for every demonstration of a delegated decision or operating outcome. You can use a course to close the underlying concepts, then make a work artifact demonstrating application. Use one learning task with a clear evidence target rather than twelve course enrollments."
+      },
+      {
+        "title": "09:53 · Teach it back with one practical example",
+        "text": "Here is an example of an applied improvement plan. In four weeks, the intake engineer will design and explain an approved hybrid service onboarding path. In week one, baseline their first attempt and ask an operator to mark missing verification points. In week two, compare two topology options using support ownership, network path and cost. In week three, inject two independent failures and state what proof distinguishes them. In week four, defend a decision to the senior architect and tell the manager what skill still needs practice. The output includes the first and final diagrams, two short incident notes and one architecture decision record reviewed by somebody familiar with operations. It is possible to realize the planned feature was never the bottleneck. If so, record that observation and revise the proposal to meet the outcome. The same kind of feedback applies to your thirty day check during a new role. Ask whether the work the team wanted is still the right way to improve user outcomes. Describe an owner who kept a decision inside the risk boundary. Give one example of an assumption whose proof would change the rollout path. Then put away the notes and speak for three minutes. Begin with how the teams differ. Move to what the architect does before promising a new estate direction. End with an example of a work sample you could present to support a career decision."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "For Alder, explain in 3–5 minutes who can decide shared guidance, solution design, staffing and risk. Outline the 90-day evidence sequence and propose a four-week work sample to improve one competency.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Distinguish roles and actual local delegation."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Thread listening, baseline, guardrail, pilot and measured feedback together."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Name one staffing or urgent-risk trade-off and demonstrate how influence works."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Use a synthetic service and one measurable competency work sample."
+      }
+    ]
+  }
+}

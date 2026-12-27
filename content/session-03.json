@@ -1,0 +1,1118 @@
+{
+  "number": 3,
+  "title": "IaC core",
+  "description": "Use declarative intent, state, modules and recovery evidence in a governed platform.",
+  "connection": "Session 2 handed off an Azure subscription with its owner and readiness evidence. Here you make that baseline reproducible and decide how to operate its lifecycle.",
+  "objectives": [
+    "Trace a standard subscription request through a reviewed deploy and operational handoff.",
+    "Explain a clean plan, expected update and suspicious create using three inputs.",
+    "Choose a deployment tool and ownership boundary based on verified capabilities.",
+    "Set state, module and recovery controls that can be tested."
+  ],
+  "minutes": [
+    {
+      "label": "Recall the landing-zone scope and evidence receipt",
+      "minutes": 10
+    },
+    {
+      "label": "Learn the seven nodes and preview three diagrams",
+      "minutes": 35
+    },
+    {
+      "label": "Apply the local reconciler and work a recovery decision",
+      "minutes": 20
+    },
+    {
+      "label": "Teach back to an operator who has to own the next change",
+      "minutes": 15
+    },
+    {
+      "label": "Answer the short quiz and prioritize flashcards",
+      "minutes": 10
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "vending-loop",
+      "title": "A request becomes an owned subscription",
+      "alt": "The request goes through approval by policy, a published module, a reviewed change, and handoff evidence. Operational findings return to the platform owner.",
+      "mermaid": "flowchart TB\n A[\"Workload request\"] --> B[\"Check eligibility and route exceptions\"]\n B --> C[\"Pin landing-zone module and inputs\"]\n C --> D[\"Review plan and apply at target scope\"]\n D --> E[\"Verify controls and name service owner\"]\n E --> F[\"Track drift and recovery evidence\"]\n F --> C",
+      "steps": [
+        {
+          "title": "Describe the contract",
+          "detail": "The workload team names its owner, environment, data class and connectivity needs. The platform checks the allowed profile.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Execute the approved path",
+          "detail": "A pinned version generates a predictable review. A privileged identity is available only for the apply step.",
+          "focusNodes": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "title": "Hand over with proof",
+          "detail": "Capture applied versions, scope, diagnostic delivery and a reachability check. Route failures to the platform owner.",
+          "focusNodes": [
+            "E",
+            "F"
+          ]
+        },
+        {
+          "title": "Feed operations back into the product",
+          "detail": "Track where engineers bypass the path or wait for exceptions. Fix the supported interface before measuring adoption again.",
+          "focusNodes": [
+            "F",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recovery-ladder",
+      "title": "Rebuild readiness rises with evidence",
+      "alt": "Manual knowledge becomes a reviewed deployment, then an independent rebuild rehearsal, then a verified service recovery that restores data and dependencies.",
+      "mermaid": "flowchart TB\n A[\"Runbook and inventory\"] --> B[\"Versioned deployment\"]\n B --> C[\"Recreate in isolation\"]\n C --> D[\"Recover data and dependencies\"]\n D --> E[\"Verify service and record recovery time\"]\n E -->|Evidence changes the design| B",
+      "steps": [
+        {
+          "title": "Level 1: discover dependencies",
+          "detail": "Record where identity, names, backups and keys live. A diagram states what is known and what has to be tested.",
+          "focusNodes": [
+            "A"
+          ]
+        },
+        {
+          "title": "Level 2: recreate the shell",
+          "detail": "Run reviewed code into a disposable scope, and inspect the generated network and policy assignments.",
+          "focusNodes": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Level 3: restore the behavior",
+          "detail": "Restore suitable data and dependencies, then verify a client request. An empty replacement platform cannot prove workload recovery.",
+          "focusNodes": [
+            "D",
+            "E"
+          ]
+        },
+        {
+          "title": "Measure the real result",
+          "detail": "Record service-ready time and data age. Compare both with agreed targets and turn the biggest gap into an owned change.",
+          "focusNodes": [
+            "E",
+            "B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intent-state",
+      "title": "A plan needs desired and observed state",
+      "alt": "Terraform configuration describes desired properties. The state maps a logical address to an infrastructure object. The provider reads the current object, then the planner computes the proposed action.",
+      "mermaid": "flowchart TB\n A[\"Desired configuration\"] --> D[\"Compare and propose an action\"]\n B[\"State: address maps to object ID\"] --> C[\"Provider reads live object\"]\n C --> D\n D --> E[\"Review change and apply\"]\n E --> F[\"Update binding and verify service\"]\n F --> B",
+      "steps": [
+        {
+          "title": "Start with intent",
+          "detail": "The module says what the log workspace must be. Plan uses explicit input and stable resource addresses.",
+          "focusNodes": [
+            "A"
+          ]
+        },
+        {
+          "title": "Find the existing object",
+          "detail": "The state binding tells Terraform which object represents a resource. The provider can then read observable properties.",
+          "focusNodes": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Review the difference",
+          "detail": "An out-of-band retention edit produces an update, while a missing binding can produce a proposed create. Those situations deserve different investigation.",
+          "focusNodes": [
+            "D",
+            "E"
+          ]
+        },
+        {
+          "title": "Verify and record",
+          "detail": "After apply, check the next plan and the actual service. The state supports reconciliation. A backup and recovery drill protect this operational dependency.",
+          "focusNodes": [
+            "F",
+            "B"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "5.1.1",
+      "title": "Governed self-service",
+      "description": "Automate ordinary landing-zone requests and keep authority visible.",
+      "tldr": [
+        "Infrastructure as code describes changes in versioned files.",
+        "A self-service path gives teams approved choices, a named owner and an evidence receipt.",
+        "A maturity claim should be measurable in coverage, drift response and recovery."
+      ],
+      "why": "A ticket queue hides inconsistent choices and puts repeated work on specialists. An approved profile can reduce waiting while preserving the boundaries Session 2 introduced.",
+      "concepts": [
+        {
+          "term": "Infrastructure as code (IaC)",
+          "meaning": "Representing intended infrastructure in machine-readable files that can be reviewed and applied."
+        },
+        {
+          "term": "Subscription vending",
+          "meaning": "Provisioning an Azure subscription from an approved request and applying its platform baseline."
+        },
+        {
+          "term": "Drift response objective",
+          "meaning": "The expected time to acknowledge, investigate and resolve a meaningful change outside intent."
+        },
+        {
+          "term": "Evidence receipt",
+          "meaning": "A record of the request, version, target and checks that support handoff."
+        }
+      ],
+      "mechanism": "Offer a small request contract with data class, owner, environment and region. Check eligibility before provisioning. Route a deviation by impact; otherwise pin the module, plan and apply within the approved scope. Check the running service, including diagnostics and authorized routes. Record desired and live boundaries using an inventory denominator, then give untracked resources a named disposition.",
+      "diagram": "vending-loop",
+      "diagramFocus": "Follow the request through the automation boundary and into ownership after handoff.",
+      "tradeoffs": [
+        {
+          "option": "Ticket for every request",
+          "benefit": "Gives humans a place to ask questions",
+          "cost": "Routine requests wait for the same decisions",
+          "when": "Scope or policy is still unsettled"
+        },
+        {
+          "option": "Approved profile",
+          "benefit": "Reusable options allow work within stated constraints",
+          "cost": "Needs maintenance and exception routing",
+          "when": "Ownership and standard inputs are known"
+        },
+        {
+          "option": "Automate all known control-plane changes",
+          "benefit": "Reduces undocumented variation",
+          "cost": "Requires inventory work and controlled emergency paths",
+          "when": "Each owner has a safe way to change and recover the service"
+        }
+      ],
+      "example": "Alder’s Record Lookup test subscription uses an approved internal profile. A runner records owner, baseline version and a diagnostic probe. An unusual request for a new external route goes through design review because the profile only serves private clients.",
+      "failure": {
+        "scenario": "A subscription exists and appears in inventory. Activity logs never arrive at the declared destination, but the team wants the request marked done.",
+        "decision": "What evidence must exist before handoff, and who owns the investigation?",
+        "resolution": "Compare the expected assignment and destination with live diagnostic configuration. Generate a known event and check receipt in the destination. Keep handoff pending and give the platform owner a scoped case to resolve."
+      },
+      "explain": "Walk a standard request and an exception through the same operating model. Include identity, evidence and work after handoff.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is the unit of coverage?",
+          "answer": "Agree an inventory population, then count resources or controls with assigned and executable intent. A count of repositories or successful jobs alone has no meaningful denominator."
+        },
+        {
+          "kind": "Concept",
+          "question": "What remains outside ordinary vending?",
+          "answer": "Scope changes and deviations that exceed the approved profile. They need accountable escalation and documented evidence."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The runner created a subscription but the central logs are silent. Which step failed?",
+          "answer": "Preparation of ownership and provisioning succeeded. The operational receipt is incomplete until the platform team proves delivery."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An emergency operator changed a route outside the code. Does full IaC coverage forbid this?",
+          "answer": "Use authorized emergency access, capture the change and restore or codify it promptly. The inventory and drift record still show the deviation until it is handled."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you tell whether vending is helping?",
+          "answer": "Measure defined request lead time, successful first-use probes, drift response and eligible requests needing manual work. Separate supported requests from approved exceptions."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace the Session 2 landing-zone handoff."
+      ],
+      "checklist": [
+        "Name the request contract.",
+        "Separate creation from evidence.",
+        "Describe drift response and ownership."
+      ],
+      "references": [
+        "cloud-platform-iac",
+        "terraform-intro"
+      ]
+    },
+    {
+      "id": "5.1.2",
+      "title": "Prove the rebuild",
+      "description": "Measure service recovery as the ability to recreate, restore and verify a workload.",
+      "tldr": [
+        "A successful deployment can recreate the infrastructure shell.",
+        "Service recovery also needs data, DNS, identity, keys and a traffic decision.",
+        "An isolated drill proves how much time and data recovery actually cost."
+      ],
+      "why": "An untested backup or pipeline may only look useful until the primary environment is unavailable. A drill exposes shared dependencies and stale access before they delay recovery.",
+      "concepts": [
+        {
+          "term": "Recovery time objective (RTO)",
+          "meaning": "The target time within which the service should be restored after disruption."
+        },
+        {
+          "term": "Recovery point objective (RPO)",
+          "meaning": "The target for how much recent data loss is tolerable, measured relative to disruption."
+        },
+        {
+          "term": "Independent recovery path",
+          "meaning": "A route that can still obtain code, credentials and restore inputs when the primary path fails."
+        }
+      ],
+      "mechanism": "Number the steps that are manual, repeatable in a pipeline, or reproducible without the primary environment. Run a recovery drill in an independent scope. Restore data to a known checkpoint and verify ability to read it. Check identity, policy, connectivity and DNS before opening traffic. Measure from the agreed incident start to usable service, and compare data age with the recovery point target.",
+      "diagram": "recovery-ladder",
+      "diagramFocus": "The last step checks behavior after restoring data and dependencies.",
+      "tradeoffs": [
+        {
+          "option": "Manual documented recovery",
+          "benefit": "Can recover one-off dependencies under pressure",
+          "cost": "Knowledge, permissions and timings may differ by operator",
+          "when": "A contained exercise or emergency fallback"
+        },
+        {
+          "option": "Automated infrastructure recreation",
+          "benefit": "Reduces ordering errors and preserves the change history",
+          "cost": "May still depend on a primary region or an absent backup",
+          "when": "A service is beginning recovery rehearsals"
+        },
+        {
+          "option": "Integrated recovery rehearsal",
+          "benefit": "Proves service, data and ownership together",
+          "cost": "Costs test time and isolated capacity",
+          "when": "Recoverability is a stated service commitment"
+        }
+      ],
+      "example": "In a synthetic drill the rebuilt network is ready at minute 12. The oldest required key is restored at minute 24 and the first authorized request succeeds at minute 37, against a 45-minute RTO. Restored records are 31 minutes old against a 15-minute RPO. The time target passes; the data target fails.",
+      "failure": {
+        "scenario": "A team calls the regional rebuild complete when its deployment job is green. Test callers cannot resolve the private endpoint.",
+        "decision": "Should you report the service as recovered?",
+        "resolution": "Keep recovery open. Verify that the resolver links the correct private zone, that traffic reaches the endpoint, and that an authorized request returns restored data. The platform deployment is only one milestone."
+      },
+      "explain": "Explain why code, backup and an operating probe provide three different kinds of recovery evidence.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does infrastructure recreation prove?",
+          "answer": "It shows that code and its dependencies can reconstruct the declared infrastructure. It does not establish data restoration or working client traffic."
+        },
+        {
+          "kind": "Concept",
+          "question": "How do RTO and RPO differ?",
+          "answer": "RTO is the time to restore usable service. RPO concerns the data checkpoint that was recoverable relative to the incident."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The drill restores service in 37 minutes but restores data aged 31 minutes against an RPO of 15. Did it pass?",
+          "answer": "The recovery time result may pass if its target is 45 minutes. Recovery point failed. Both are needed to establish the service’s agreed claim."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The recovery runner obtains its only credential from the region being restored. What risk is hidden?",
+          "answer": "The recovery mechanism depends on the failed area. Exercise an independent credential path and keep evidence it is appropriately controlled."
+        },
+        {
+          "kind": "Design",
+          "question": "What belongs in a meaningful rehearsal report?",
+          "answer": "Scope, starting conditions, dependency restore order, an authorized client probe, elapsed time, data checkpoint, gaps and owners for corrective work."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace the Session 2 landing-zone handoff."
+      ],
+      "checklist": [
+        "State the clock and data targets.",
+        "Verify the service with a realistic caller.",
+        "Exercise one primary dependency failure."
+      ],
+      "references": [
+        "recovery",
+        "cloud-platform-iac"
+      ]
+    },
+    {
+      "id": "5.1.3",
+      "title": "Infrastructure code as an operating model",
+      "description": "Keep review, execution, support and recovery connected over time.",
+      "tldr": [
+        "A deploy tool can change a resource once.",
+        "An operating model defines who may change it and what proof survives the change.",
+        "Versioned intent only remains useful when routine, emergency and retirement work rejoin the same record."
+      ],
+      "why": "When teams use both repository changes and untracked console actions, reviewers cannot tell which configuration actually governs the workload.",
+      "concepts": [
+        {
+          "term": "Source of intent",
+          "meaning": "The reviewed configuration used by the authorized change process."
+        },
+        {
+          "term": "Accountable service owner",
+          "meaning": "Role responsible for the resource outcome and its operational evidence."
+        },
+        {
+          "term": "Break-glass change",
+          "meaning": "A bounded emergency action under separate authorization that has an after-action reconciliation step."
+        }
+      ],
+      "mechanism": "Ask the platform owner for the canonical repository, targeted environment and apply identity. Link each approved change to a review, execution and operating check. Prevent unnecessary broad writes; allow a separately governed emergency path. During follow-up, record what changed and decide whether to codify or revert it. Remove abandoned resource ownership only after retirement checks.",
+      "diagram": "vending-loop",
+      "diagramFocus": "Use the handoff and feedback steps to locate the owner after provisioning.",
+      "tradeoffs": [
+        {
+          "option": "Run an infrastructure job on demand",
+          "benefit": "Quick initial delivery",
+          "cost": "Leaves ownership and drift handling implicit",
+          "when": "A short-lived experiment"
+        },
+        {
+          "option": "Govern the lifecycle",
+          "benefit": "Gives changes, evidence and recovery consistent ownership",
+          "cost": "Requires path design and maintenance",
+          "when": "An infrastructure service has repeat use and operational commitments"
+        }
+      ],
+      "example": "Alder moves log retention from a platform spreadsheet into reviewed environment inputs. Platform operations subscribes to drift results and keeps a monthly restore receipt. A change record includes which service owner verifies the new behavior.",
+      "failure": {
+        "scenario": "A retention value was changed under emergency approval. The next ordinary apply would silently undo it.",
+        "decision": "Which owner decides what should happen before routine change resumes?",
+        "resolution": "The accountable risk and service owners evaluate the business reason and the current control. Preserve the evidence, then codify the authorized replacement or schedule a verified revert under normal ownership."
+      },
+      "explain": "Contrast a script that deploys an object with the process that can account for it six months later.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "When can a repository claim to be the source of intent?",
+          "answer": "A controlled apply path consumes reviewed files, and authorized deviations are tracked and reconciled against them."
+        },
+        {
+          "kind": "Concept",
+          "question": "What makes emergency operations part of a system?",
+          "answer": "Defined authority, expiry and audit, plus explicit reconciliation after the incident."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The service owner cannot find who applied a configuration. What is missing?",
+          "answer": "The evidence chain linking review to a scoped execution identity and resulting deployment."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The job uses the same identity in test and production. What changes?",
+          "answer": "The shared authority expands the effect of a mistake. Scope identities and approvals by environment."
+        },
+        {
+          "kind": "Design",
+          "question": "Design the handoff for a retention setting.",
+          "answer": "Name the rule owner, agreeing service owner, review evidence, apply scope, monitoring query and how emergencies are reconciled."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace the Session 2 landing-zone handoff."
+      ],
+      "checklist": [
+        "Name who authorizes and executes.",
+        "Connect the current setting to evidence.",
+        "Close the emergency change loop."
+      ],
+      "references": [
+        "cloud-platform-iac",
+        "terraform-intro"
+      ]
+    },
+    {
+      "id": "5.2.1",
+      "title": "Declare the result",
+      "description": "Distinguish intended outcomes from procedures and test reconciliation twice.",
+      "tldr": [
+        "A declarative configuration states the intended properties of a resource.",
+        "An imperative procedure specifies steps, and can also be made idempotent with careful checks.",
+        "A healthy second plan often has no changes when the observed environment satisfies the unchanged intent."
+      ],
+      "why": "A long creation script can succeed once and fail on retry. Reliable automation needs a clear answer when half its work already exists.",
+      "concepts": [
+        {
+          "term": "Desired state",
+          "meaning": "The properties an operator intends to hold."
+        },
+        {
+          "term": "Imperative procedure",
+          "meaning": "An ordered set of actions chosen by its author."
+        },
+        {
+          "term": "Idempotency",
+          "meaning": "For the relevant operation, repeating it under unchanged conditions leaves the same intended outcome."
+        },
+        {
+          "term": "Reconciliation",
+          "meaning": "Comparing expected and observed properties, then calculating changes to close the gap."
+        }
+      ],
+      "mechanism": "Give an object a stable logical name and declare the properties the team owns. Read the live object and compare those properties. Choose a bounded action and verify the result. Run the same reconciliation again. A CLI that checks whether an object already exists can be idempotent, while a declarative deployment can still repeat work when inputs or external behavior change.",
+      "diagram": "intent-state",
+      "diagramFocus": "Separate intent from live observation. Use the next plan to check convergence.",
+      "tradeoffs": [
+        {
+          "option": "Declare managed properties",
+          "benefit": "Planning makes the requested end condition visible to reviewers",
+          "cost": "Providers may treat some changed properties as replacement",
+          "when": "A provider can compare the relevant state"
+        },
+        {
+          "option": "Write ordered operations with preconditions",
+          "benefit": "Controls timing for actions such as draining traffic",
+          "cost": "Must explicitly handle partial completion and retry",
+          "when": "There is an operation sequence a resource declaration cannot express"
+        }
+      ],
+      "example": "Alder declares 30 days of retention on the audit workspace. The live value is 14. The preview shows an update from 14 to 30. With the same input after a successful update and a fresh live read, the preview is a no-op.",
+      "failure": {
+        "scenario": "A resource name is derived from the current timestamp. Every run offers a new object.",
+        "decision": "Which part of the system makes idempotency fail here?",
+        "resolution": "The input changes each time, so the intended name is not stable. Use a stable identity and express any desired rolling resource creation as a deliberate lifecycle change."
+      },
+      "explain": "Contrast the retention declaration with an ordered runbook that drains an endpoint, changes it and restores traffic.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Can imperative automation be idempotent?",
+          "answer": "Yes, when each step safely detects the condition it means to establish and handles the already-satisfied result."
+        },
+        {
+          "kind": "Concept",
+          "question": "Does a no-change plan prove the service is healthy?",
+          "answer": "It shows agreement for evaluated properties. Verify the running workload separately."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The tool encounters an existing resource with no ownership record. What should happen?",
+          "answer": "Stop and identify its owner and lifecycle. Decide whether to adopt it or use a separate object before attempting to create."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A retry unexpectedly wants another resource. What would you compare first?",
+          "answer": "Check changing inputs, resource address or state binding, and whether the previous apply completed."
+        },
+        {
+          "kind": "Design",
+          "question": "Design a convergence check for one setting.",
+          "answer": "Set an explicit input, observe the live value, run the repair and a second preview, then verify an end-to-end signal that uses it."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace the Session 2 landing-zone handoff."
+      ],
+      "checklist": [
+        "Define the property and stable identity.",
+        "Compare live and desired.",
+        "Verify the result before a retry."
+      ],
+      "references": [
+        "terraform-intro",
+        "bicep-overview"
+      ],
+      "exercise": "Run the Session 3 local baseline and drift cases. Predict which plan represents an already converged object."
+    },
+    {
+      "id": "5.2.2",
+      "title": "Choose Terraform or Bicep",
+      "description": "Select an authoring and lifecycle model using ownership, support and evidence.",
+      "tldr": [
+        "Terraform uses providers and a state binding for managed objects.",
+        "Bicep expresses Azure resources and is compiled to an Azure Resource Manager deployment template.",
+        "The choice depends on service boundaries, skills and operating obligations."
+      ],
+      "why": "Picking an authoring syntax also picks how an organization reviews changes and recovers ownership. Two tools writing the same properties can undo each other.",
+      "concepts": [
+        {
+          "term": "Provider",
+          "meaning": "Terraform plug-in used to interact with a supported service."
+        },
+        {
+          "term": "Azure Resource Manager (ARM)",
+          "meaning": "The Azure deployment and management layer that evaluates Azure resources."
+        },
+        {
+          "term": "State backend",
+          "meaning": "Where Terraform persists its mapping and selected attributes."
+        },
+        {
+          "term": "Deployment scope",
+          "meaning": "The tenant, management group, subscription or resource group targeted by an Azure deployment."
+        }
+      ],
+      "mechanism": "List the resource families and owners. Compare provider or Azure API support for the exact features. Decide who owns change previews, least privilege, state and recovery evidence. Bicep uses ARM deployment operations and what-if without an operator-managed Bicep state file. Terraform plans from its resource configuration and state bindings with live provider observations. Give each object and property a single writer or draw an explicit boundary between tools.",
+      "diagram": "intent-state",
+      "diagramFocus": "Treat the state binding in this diagram as Terraform-specific. An ARM deployment targets Azure resources by scope and resource identity.",
+      "tradeoffs": [
+        {
+          "option": "Azure-native Bicep",
+          "benefit": "Uses Azure Resource Manager resource types, modules and deployment scopes",
+          "cost": "Fits Azure control-plane resources and requires separate design for other services",
+          "when": "A team already operates Azure deployments and wants a native authoring path"
+        },
+        {
+          "option": "Terraform with supported providers",
+          "benefit": "Unified planning model across supported services",
+          "cost": "Needs protected state, provider version management and operator expertise",
+          "when": "Workloads span services and the organization can support that lifecycle"
+        },
+        {
+          "option": "Split tools by scope",
+          "benefit": "Lets platform and workload teams apply familiar code independently",
+          "cost": "Needs explicit interface and ownership at boundaries",
+          "when": "One tool owns landing-zone platform resources and another owns workload resources"
+        }
+      ],
+      "example": "Alder’s platform team uses Bicep to provision Azure management structures. Its data team chooses Terraform for a supported Azure service and a supported external service. The interface publishes identifiers; neither tool writes resources owned by the other.",
+      "failure": {
+        "scenario": "A Bicep deployment sets retention to 30. A Terraform plan for the same workspace changes it back to 14.",
+        "decision": "Is the fix to run both tools in an agreed order?",
+        "resolution": "Assign ownership, remove overlapping authority, and verify a clean plan or what-if on both sides. Reordering leaves two conflicting declarations in place."
+      },
+      "explain": "Recommend one tool for a given Azure or multi-service boundary and name its operating cost.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Does Bicep maintain a Terraform-style state file?",
+          "answer": "No. Azure Resource Manager evaluates deployed Azure resources at the specified scope. That still requires a reviewed template and accurate deployment evidence."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does provider coverage mean in a tool decision?",
+          "answer": "Verify that the exact resource type and operations are supported at useful versions. Merely supporting the product brand is insufficient."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An Azure-only platform team has strong Bicep support and no state backend service. Which choice fits?",
+          "answer": "Prefer an Azure-native option unless concrete lifecycle or support needs justify adding a separate Terraform operating model."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Two tools can read a workspace, but both want to change tags. Is that harmless?",
+          "answer": "Shared reads are generally useful. Two writers to the same properties can oscillate. Define property ownership or choose a single owner."
+        },
+        {
+          "kind": "Design",
+          "question": "What evidence should accompany the tool decision?",
+          "answer": "Support for the needed resources and constraints, change preview, credential and state models, scoped ownership and a rollback or recovery rehearsal."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace the Session 2 landing-zone handoff."
+      ],
+      "checklist": [
+        "Know which deployment model evaluates the change.",
+        "Compare exact supported capabilities.",
+        "Assign writes to one owner."
+      ],
+      "references": [
+        "terraform-intro",
+        "terraform-state",
+        "bicep-overview"
+      ]
+    },
+    {
+      "id": "5.2.3",
+      "title": "State is a binding, not the infrastructure",
+      "description": "Protect Terraform state and verify ownership before applying after a state incident.",
+      "tldr": [
+        "Terraform state binds a logical resource address to a remote object and records operational attributes.",
+        "A remote backend can provide controlled sharing and locking if it supports locking.",
+        "When state is lost or stale, stop writes and establish the current binding before applying."
+      ],
+      "why": "A missing binding can cause a create proposal even though the infrastructure still runs. A state file can also contain values that should not be readable outside the team.",
+      "concepts": [
+        {
+          "term": "Resource address",
+          "meaning": "A Terraform identifier for the configured resource instance."
+        },
+        {
+          "term": "Object ID",
+          "meaning": "The provider-specific remote identity recorded in a binding."
+        },
+        {
+          "term": "State locking",
+          "meaning": "A backend capability that helps coordinate operations that could write the same state."
+        },
+        {
+          "term": "State separation",
+          "meaning": "Choosing independent state boundaries to limit access and the scope of a mistake."
+        }
+      ],
+      "mechanism": "Put production state behind restricted access, encryption and version history. Choose a backend with locking where required, and verify the team uses the same backend and scope. If a lock seems stale, establish which job owns it and whether it is still running. Stop conflicting writers before recovery. Compare the last known binding, object IDs and current observations. Restore the right protected snapshot or carefully re-establish missing bindings. Review a fresh plan before any write. Treat plans and state as sensitive even when terminal output redacts values.",
+      "diagram": "intent-state",
+      "diagramFocus": "A missing or wrong binding affects which object the provider reads and what the planner proposes.",
+      "tradeoffs": [
+        {
+          "option": "One shared state",
+          "benefit": "Can simplify coordination for tightly coupled resources",
+          "cost": "Widens credentials and impact of a damaged state",
+          "when": "The components truly share ownership and lifecycle"
+        },
+        {
+          "option": "Separate by environment or ownership",
+          "benefit": "Limits accidental effects and clarifies restore responsibility",
+          "cost": "Interfaces between states need deliberate outputs",
+          "when": "Different teams, permissions or recovery priorities apply"
+        },
+        {
+          "option": "Backend-supported locking",
+          "benefit": "Coordinates writers using the same state",
+          "cost": "Cannot prevent edits from other tools or console operators",
+          "when": "Multiple jobs use a shared backend and scope"
+        }
+      ],
+      "example": "Alder’s build recipe still declares an audit workspace. The backend is accidentally pointed to an empty test state. Production still contains the workspace, but the plan proposes CREATE. The safe action is to identify the intended backend and validate the production ID, without applying the plan.",
+      "failure": {
+        "scenario": "An operator sees an active lock after a timeout and wants to force unlock immediately.",
+        "decision": "What evidence would prove it is safe to intervene?",
+        "resolution": "Check job history and real worker state, match its identifier and scope, and stop further runs. Use the supported recovery path only after confirming no active writer owns the lock. Then validate a fresh plan."
+      },
+      "explain": "Explain why state can be lost while the workload still runs, and how to restore certainty before the next write.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is the minimum relationship state must represent?",
+          "answer": "A resource instance address resolves to its remote object ID, allowing the provider to read and manage the intended object."
+        },
+        {
+          "kind": "Concept",
+          "question": "Does locking prevent portal drift?",
+          "answer": "No. It coordinates operations using that state, not side writes done via another interface."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The live workspace exists but a new plan wants to create it. Which inputs do you inspect?",
+          "answer": "Check the backend key, environment, root configuration, and state binding before considering adoption or apply."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Why does a sensitive output flag not make the state safe to share?",
+          "answer": "Flags can hide values in parts of the UI, but files or plan artifacts can still contain sensitive material. Restrict and protect the artifacts themselves."
+        },
+        {
+          "kind": "Design",
+          "question": "What goes in a recovery runbook?",
+          "answer": "Inventory sources, protected versions, lock owner verification, backend and object ID checks, team ownership, fresh preview and clear criteria to resume."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace the Session 2 landing-zone handoff."
+      ],
+      "checklist": [
+        "Stop writes when binding is uncertain.",
+        "Verify backend, scope and object ID.",
+        "Protect state and rehearse recovery."
+      ],
+      "references": [
+        "terraform-state",
+        "terraform-intro"
+      ],
+      "exercise": "Compare missing-state, wrong-state and locked lab cases. Record what you would verify before each next action."
+    },
+    {
+      "id": "5.2.4",
+      "title": "Version modules as interfaces",
+      "description": "Publish reusable infrastructure with a scoped contract and a safe upgrade path.",
+      "tldr": [
+        "A module groups resources behind documented inputs and outputs.",
+        "Teams should pin a released version, test changes and inspect the results before promotion.",
+        "A breaking module change needs a migration route for its callers."
+      ],
+      "why": "A widely used module amplifies good defaults and hidden assumptions. An unexpected rename or provider change can turn a small parameter update into a replacement.",
+      "concepts": [
+        {
+          "term": "Module interface",
+          "meaning": "The accepted inputs, outputs and behavior that consumers rely on."
+        },
+        {
+          "term": "Module registry",
+          "meaning": "A place to publish and discover reusable modules and versions."
+        },
+        {
+          "term": "Pinning",
+          "meaning": "Selecting a known released module version so changes are deliberate."
+        },
+        {
+          "term": "Consumer migration",
+          "meaning": "A staged move to an updated contract and potentially updated resource addresses."
+        }
+      ],
+      "mechanism": "Start with a repeated pattern, such as private diagnostics, and document input validation and output meanings. Keep environment values in the caller. Verify permitted and rejected cases. Publish a version and describe required provider versions. Consumers pin and select upgrades explicitly. Preview the consumer’s real plan before rollout, and follow the tool’s state-address migration process for any intentional refactor.",
+      "diagram": "vending-loop",
+      "diagramFocus": "The module version belongs to the deployment receipt and changes only after an explicit consumer review.",
+      "tradeoffs": [
+        {
+          "option": "Shared pinned module",
+          "benefit": "Speeds repeatable builds and reduces variation",
+          "cost": "Requires owner, changelog and release cadence",
+          "when": "Several teams need the same baseline"
+        },
+        {
+          "option": "Separate local module",
+          "benefit": "Fits a particular workload without expanding shared API scope",
+          "cost": "Duplicates work if every team solves the same problem",
+          "when": "A supported shared contract would obscure real differences"
+        },
+        {
+          "option": "Small composable modules",
+          "benefit": "Keeps interfaces testable and reduces dependence on one large release",
+          "cost": "Callers must coordinate a few components",
+          "when": "Platform networking, identity or logging needs different rollout rhythms"
+        }
+      ],
+      "example": "Alder publishes private diagnostic defaults in version 1.2. The proposed next major version changes a required destination input and renames a resource address. The pilot consumer reviews its migration instructions and sees whether any unexpected replacement is planned.",
+      "failure": {
+        "scenario": "A maintainer changes the module default and deploys client projects from a moving branch reference. Some consumers receive an unreviewed replacement.",
+        "decision": "What boundary should change before the next upgrade?",
+        "resolution": "Publish immutable release versions and pin consumers. Reproduce the old and new plan in a canary environment, investigate the replacement and document the address migration before promotion."
+      },
+      "explain": "Describe a module’s stable contract and a method for releasing a change that affects existing callers.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why should module inputs stay scoped?",
+          "answer": "A focused input contract makes variants testable and keeps implementation details flexible."
+        },
+        {
+          "kind": "Concept",
+          "question": "What can a version pin establish?",
+          "answer": "It fixes the module release selected by the consumer. The apply still depends on input, provider versions, live state and checks."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A rename creates a delete and a create in the consumer plan. What do you do?",
+          "answer": "Hold the rollout and determine whether it is an unintended address change. For an intentional refactor, use the supported state migration procedure and inspect the result."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A workload needs an unsupported new flag. Should you widen the module immediately?",
+          "answer": "Understand the use case and whether it belongs in the shared interface. A separate, bounded design may be safer than weakening the default for all callers."
+        },
+        {
+          "kind": "Design",
+          "question": "What should a module release include?",
+          "answer": "Version, tested cases, scope, compatible tools, expected plan changes, migration and reversal guidance, and a named support owner."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace the Session 2 landing-zone handoff."
+      ],
+      "checklist": [
+        "Name the input and output contract.",
+        "Pin, test and review the consumer change.",
+        "Give breaking changes a migration path."
+      ],
+      "references": [
+        "terraform-module",
+        "terraform-state",
+        "cloud-platform-iac"
+      ],
+      "exercise": "Copy the local fixture, change the pinned version or a required property, and predict which input would change in a consumer deployment."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Which fact best supports subscription-vending handoff?",
+      "options": [
+        "The request ticket was closed.",
+        "A known event reaches the declared sink under the approved profile and an owner accepts the subscription.",
+        "The desired baseline template passes syntax checks."
+      ],
+      "correct": 1,
+      "explanation": "Handoff includes running evidence and accountability. Ticket and syntax status provide only partial evidence."
+    },
+    {
+      "question": "The regional drill meets RTO and misses RPO. What can you claim?",
+      "options": [
+        "Time recovery target passed, data target failed.",
+        "Overall recovery passed because the network came up.",
+        "Both failed because result is all or nothing."
+      ],
+      "correct": 0,
+      "explanation": "Report the two measured properties separately. The combined recovery objective remains unmet."
+    },
+    {
+      "question": "When is emergency change governance complete?",
+      "options": [
+        "When the incident commander grants access.",
+        "When regular deployment is restarted.",
+        "When authority and outcome are recorded and reviewed intent or live state is reconciled."
+      ],
+      "correct": 2,
+      "explanation": "Authorization permits immediate action. Reconciliation keeps the emergency change from silently persisting or disappearing."
+    },
+    {
+      "question": "An imperative script checks whether a resource already matches the approved value. What property can this support?",
+      "options": [
+        "The second execution cannot fail for any reason.",
+        "Repeating under the same conditions can be idempotent.",
+        "The script cannot touch a live object."
+      ],
+      "correct": 1,
+      "explanation": "Idempotency is a property of the operation and unchanged conditions. It is not reserved for one syntax."
+    },
+    {
+      "question": "Which fact separates Bicep from Terraform’s lifecycle in this case?",
+      "options": [
+        "Bicep deploys through Azure Resource Manager without a separate Bicep state file.",
+        "Bicep can never preview changes.",
+        "Terraform uses no resource mapping if its state backend is remote."
+      ],
+      "correct": 0,
+      "explanation": "Both can preview changes. Terraform keeps bindings in state, while Azure Resource Manager evaluates Bicep deployments at their Azure scope."
+    },
+    {
+      "question": "Terraform wants to create a workspace that visibly exists in Azure. What should happen first?",
+      "options": [
+        "Apply once to fill in the mapping.",
+        "Delete the existing workspace.",
+        "Verify the selected backend, scope and state binding before applying."
+      ],
+      "correct": 2,
+      "explanation": "A create proposal can mean the logical address is unbound or tied to another state. Live existence does not establish ownership."
+    },
+    {
+      "question": "What is the boundary of a state lock?",
+      "options": [
+        "Operations using the same backend and state key.",
+        "Every API and portal session in the subscription.",
+        "Every resource type managed by a provider."
+      ],
+      "correct": 0,
+      "explanation": "A supported backend lock coordinates operations writing one state. Azure or other tools may still change resources independently."
+    },
+    {
+      "question": "A pinned module upgrade proposes replacement of a critical workspace. What is the useful next move?",
+      "options": [
+        "Remove the module pin and rerun.",
+        "Review the address and property changes, then plan any supported migration explicitly.",
+        "Deploy immediately because a pinned upgrade is safe."
+      ],
+      "correct": 1,
+      "explanation": "Pinning selects a version. It does not prove compatibility with each consumer or guarantee resource identity stays stable."
+    },
+    {
+      "question": "Which pair most limits the effect of a production state mistake?",
+      "options": [
+        "One tenant-wide credential and automatic applies.",
+        "An untracked copy of state on each laptop.",
+        "Separate state scopes and identities with versioned recovery."
+      ],
+      "correct": 2,
+      "explanation": "Separation limits what a state or identity can modify. Versioning adds a recovery path."
+    },
+    {
+      "question": "The latest repeat plan is empty. What evidence is still needed before declaring success?",
+      "options": [
+        "A screenshot showing the same module version.",
+        "A realistic client or operating probe that exercises the required behavior.",
+        "A higher number of pipeline runs."
+      ],
+      "correct": 1,
+      "explanation": "Configuration convergence does not guarantee routing, delivery, authorization or other runtime properties."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How do you measure IaC coverage?",
+      "back": "Count the known resource or control population with named ownership and executable intent. Report exceptions explicitly."
+    },
+    {
+      "front": "What completes a vending request?",
+      "back": "Approved scope and baseline, verified service readiness and a named owner."
+    },
+    {
+      "front": "What is RTO?",
+      "back": "Target time to restore usable service after the agreed starting event."
+    },
+    {
+      "front": "What is RPO?",
+      "back": "Tolerated age of recoverable data relative to the disruption."
+    },
+    {
+      "front": "What does idempotency mean?",
+      "back": "Repetition with inputs and relevant conditions unchanged has the same intended effect."
+    },
+    {
+      "front": "What connects a Terraform address to an existing object?",
+      "back": "A state binding recording its provider-specific identity."
+    },
+    {
+      "front": "Who can outrun a state lock?",
+      "back": "A separate state or another interface, such as an authorized portal operator, can still write the remote object."
+    },
+    {
+      "front": "How does Bicep deploy?",
+      "back": "It is compiled to an Azure Resource Manager template, deployed or previewed at an Azure scope."
+    },
+    {
+      "front": "What is a module pin good for?",
+      "back": "Repeatable release selection, with changes reviewed intentionally."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Why the subscription receipt matters",
+        "text": "Alder Public Services has just learned to split responsibilities across a shared Azure platform and its workloads. In this session the Record Lookup team needs a second test environment. One option is to send notes to several engineers and hope they repeat the first build. The other is to describe the permitted choices, test them and run a governed path that regularly verifies the resulting platform. The interesting question is not whether the button makes a subscription. It is whether a team can still explain the subscription six months later, after a policy revision, a runbook exercise and a temporary exception.\n\nStart with an owner and an outcome. An incoming request names who will run the workload. It declares the data class, environment, region and connectivity assumptions. These inputs need a reasonably narrow contract. A profile intended for private clients can reject an external route and send the requester to a named decision process. Repeatable does not mean that the request route can stretch to fit whatever was typed into it. A small approved menu gives ordinary teams an option they can use without waiting for the same decision every time.\n\nThe platform can pin a release of its baseline modules, record the execution scope and inspect a preview. It still has a separate evidence obligation. Run a controlled log event and look for it in the destination. From an allowed location, ask the service to resolve and answer. If a request was rejected, explain why and where the requester can seek a review. If it was accepted, retain the owner and what was verified. That is what makes subscription vending useful beyond creation.\n\nPause for thirty seconds. Someone says the vending tool achieved full coverage because it processed every request that arrived this week. What is the missing denominator? Think about existing resources, changes made under emergency access, and people who routed their work around the system."
+      },
+      {
+        "title": "02:44 · The infrastructure plan is a comparison",
+        "text": "Now focus on one of those baseline properties. Audit data should be retained for thirty days in the test workspace so support can investigate a known class of incidents. A declaration can describe a named workspace and the owned retention setting. After the tool reads a live workspace with fourteen days, it proposes getting from fourteen to thirty. An operator checks the target and applies through the reviewed path. In stable conditions, a repeat preview may be empty because the requested property already matches.\n\nAn imperative workflow uses a different interface. It might read the workspace, take a precaution, update the setting and then verify delivery. It can also be built to handle retry. For example, before updating, it can check whether the property is already thirty and validate whether the previous wait step completed. Choose the style according to which responsibility you need to express. An imperative drain sequence can describe ordering for an action. A declaration makes the wanted property easier to review. The important property is safe convergence or safe repetition under unchanged conditions, not the form of the file.\n\nImagine every request builds the workspace name from the current time. A retry would ask for a new object. The tool may do exactly what the new input says, which is different from the outcome the operator expected. A stable address, an explicit input and a plan that can be explained are part of the design. Even an empty preview only describes the properties the tool knows how to compare. Test that the real service still satisfies the request."
+      },
+      {
+        "title": "04:46 · State, providers and ownership",
+        "text": "Terraform adds an explicit operational dependency to this picture. A resource address such as the team’s declared audit workspace maps to a remote object identity in state. The provider uses that mapping to ask what is live. It need not merely search for any object with a similar display name. That is why a live workspace can remain available when state is damaged, while the next plan becomes unsafe. The actual service and the bookkeeping about the service are different things.\n\nPicture a request starting on the same commit as yesterday. Today it accidentally selects the backend key used by a new environment. The first difference exposed to a reviewer is a proposal to create an audit workspace. Do not fix that by running an apply. Verify which backend and key the job selected. Compare the expected binding with a protected previous version and with the actual object identifier. Work out whether another job is still operating. If a backend lock is present, check the current owner and inspect the job rather than assuming a timeout made it safe to force unlock. State history, access and recovery exercises deserve the same care as code review.\n\nState locking has a boundary. The lock coordinates operations that use that supported backend and state key. A separate tool or a portal change can still modify the remote system, so do not use the presence of the lock to claim the object is protected from all changes. State and saved plans can include values that are absent from the terminal display. Minimize who can read them and keep them in an appropriately protected store.\n\nPause for thirty seconds. A plan wants to recreate a resource that support can prove is online. What information distinguishes the wrong backend from a code refactor or a genuinely absent object?"
+      },
+      {
+        "title": "07:18 · Choose tools and publish a contract",
+        "text": "Alder can work in Azure with Bicep, a language that compiles to an Azure Resource Manager template. Azure evaluates the deployment at its target scope. There is no separate Terraform-style state file for an operator to run and recover. This does not make review optional. An Azure what-if preview supports a design decision, and a workflow still needs the actual rights and runtime evidence. A team with an established Azure-native platform can reasonably favor Bicep.\n\nTerraform uses providers for supported services. A team can benefit from a shared workflow across multiple services, if the needed provider features exist and someone can operate the state, tooling and upgrade process. Do not select the same tool for two teams just to make a slide look consistent. Compare which resource types and API features exist at the versions you can actually support. Explicitly assign who can write each object and each overlapping property. Two tools arguing over tags or retention can undo each other on alternating runs.\n\nA module is more like a versioned interface than a bag of files. State which inputs a consumer can set and what its outputs mean. Put environment-specific values in the consumer. Publish a fixed version, test passing and failing inputs and give a consumer a preview of the impact. A rename to a managed address can lead a planner to treat an old resource as missing from intent and a new resource as absent from state. The fix may be a deliberate migration of the address, rather than replacing working infrastructure.\n\nPause for thirty seconds. A new major module version changes a required input and proposes a replacement. Draw the old and new ownership ranges. What do you require before inviting every workload team to upgrade?"
+      },
+      {
+        "title": "09:48 · Rebuild the service, then close the loop",
+        "text": "Now run the same operating model backwards during a recovery drill. The recovery region has a blank environment. First acquire the code and a scoped recovery identity through a route that survives the primary failure. Next create the required network, baseline policies and service components. Recover the right data and verify permission and name resolution from a realistic client. Measure when that client can use the service. If a deployment job reports green at minute twelve but the client only succeeds at minute thirty-seven, the service was not ready at minute twelve. The recovered data checkpoint tells a separate story. If it is thirty-one minutes behind the interruption and the target is fifteen, report that failure before improving the next rehearsal.\n\nThis shows the difference between a deployment capability and an operating model. A team that controls the entire cycle can explain what was intended, how a change was reviewed, what was different at runtime, who chose the correction, and how the service can be restored. When an urgent action cannot wait for an ordinary review, it still needs recorded authority and a planned return to reviewed intent. Leaving the values to alternate under different tools is not a stable outcome.\n\nPause for thirty seconds, then brief a new workload lead. Follow a private test request from its contract to a reviewed plan, a reliable object binding and an evidence receipt. Say how you would recover if the live service survived a state incident but the next plan proposed a new workspace. Close by naming one result that an end-to-end client can prove that the infrastructure preview cannot."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "In three to five minutes, explain to a platform owner how Alder takes a private test request to a ready, repeatable service. Sketch the desired configuration, provider observation and state binding. Predict what a missing state entry could do to a plan. Compare Terraform and Bicep for one concrete ownership boundary, and describe the two checks that establish a successful recovery rehearsal.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Distinguishes Azure Resource Manager deployment and Terraform binding without claiming either eliminates drift."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Explains the three inputs, state key and lock ownership before any proposed write."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Uses one practical trade-off each for scope, tool choice and module upgrades."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Uses the 30-day retention example and gives measurable time and data recovery checks."
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "cloud-platform-iac",
+      "type": "reading",
+      "title": "Platform automation and DevOps",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/platform-automation-devops",
+      "section": "Design area review and Design area overview",
+      "minutes": 5,
+      "why": "Connect automated provisioning to the ongoing management of a landing zone."
+    },
+    {
+      "id": "recovery",
+      "type": "reading",
+      "title": "Architecture strategies for disaster recovery",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/disaster-recovery",
+      "section": "Definitions, Design recovery-aware architecture and Prepare infrastructure and recovery procedures",
+      "minutes": 5,
+      "why": "Separate the ability to recreate infrastructure from the time and data recovery objectives."
+    },
+    {
+      "id": "terraform-intro",
+      "type": "reading",
+      "title": "What is Terraform?",
+      "publisher": "HashiCorp Developer",
+      "url": "https://developer.hashicorp.com/terraform/intro",
+      "section": "How does Terraform work? and Core Terraform workflow",
+      "minutes": 5,
+      "why": "Trace configuration, plan and apply through a provider rather than treating a tool as a script runner."
+    },
+    {
+      "id": "bicep-overview",
+      "type": "reading",
+      "title": "What is Bicep?",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview",
+      "section": "Why Bicep? and How Bicep works",
+      "minutes": 5,
+      "why": "Check the Azure deployment model and why there is no separate Bicep state file."
+    },
+    {
+      "id": "terraform-state",
+      "type": "reading",
+      "title": "State",
+      "publisher": "HashiCorp Developer",
+      "url": "https://developer.hashicorp.com/terraform/language/state",
+      "section": "State purpose, storage, locking and sensitive data",
+      "minutes": 5,
+      "why": "Identify the mapping Terraform needs before it can calculate a safe change."
+    },
+    {
+      "id": "terraform-module",
+      "type": "reading",
+      "title": "Creating Modules",
+      "publisher": "HashiCorp Developer",
+      "url": "https://developer.hashicorp.com/terraform/language/modules/develop",
+      "section": "Module structure and Refactoring module resources",
+      "minutes": 5,
+      "why": "Treat a module as a contract that other teams consume and upgrade."
+    }
+  ],
+  "lab": {
+    "title": "Reconcile a synthetic workspace without touching Azure",
+    "setup": [
+      "Download the two lab files into a fresh local folder. Use Node.js 20 or newer and a terminal in that folder.",
+      "This is an intentionally small planner model. It uses local JSON fixtures and never contacts an infrastructure provider."
+    ],
+    "steps": [
+      "Run node reconcile.mjs baseline and predict the result for the desired retention of 30 days.",
+      "Run node reconcile.mjs drift and compare desired with observed retention.",
+      "Run node reconcile.mjs missing-state and node reconcile.mjs wrong-state. Explain why reading the visible object by name could target the wrong environment.",
+      "Run node reconcile.mjs locked and state what must be confirmed before lock recovery."
+    ],
+    "expected": [
+      "Baseline prints NO-OP. Drift prints UPDATE of retention from 14 to 30. Missing state prints HOLD because an unbound object needs an ownership decision.",
+      "Wrong state and locked print HOLD with separate reasons. The command never writes state, fixtures or remote objects."
+    ],
+    "breakFix": [
+      "In a copy of the fixture, change the drift case mapping to the different workspace ID. Run the drift case against the copied fixture by passing the path as its second argument. Verify HOLD.",
+      "Restore the drift case mapping and rerun. Confirm that UPDATE names the correct object and earlier retention value."
+    ],
+    "teardown": [
+      "Close the terminal and delete workspace copies or saved plans you no longer want. There are no cloud resources or credentials to remove."
+    ],
+    "cost": "No cloud access or billable components. The lab demonstrates the ownership and comparison model, not Terraform provider behavior.",
+    "files": [
+      {
+        "name": "Local planner",
+        "path": "labs/session-03/reconcile.mjs"
+      },
+      {
+        "name": "Five local fixtures",
+        "path": "labs/session-03/cases.json"
+      }
+    ]
+  },
+  "resourceNote": "Use the stepped diagrams and local lab for a visual walkthrough. No video is assigned because the diagrams and local lab cover the visual examples in this session."
+}

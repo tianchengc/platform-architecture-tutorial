@@ -1,0 +1,1622 @@
+{
+  "number": 6,
+  "title": "Compute, storage & hybrid",
+  "description": "Design a hybrid move from physical compute through storage and network dependencies to a verified cutover and tested recovery.",
+  "connection": "Session 5 followed traffic through the enterprise estate. This session uses those paths to decide where workloads run and how records move before Session 7 evaluates their security and risk.",
+  "objectives": [
+    "Compare VMs and containers and choose a measurable capacity and patching plan.",
+    "Trace compute intent and storage paths across both UCS fabrics.",
+    "Choose compatible storage and calculate what transfer, validation and contingency fit inside a cutover window.",
+    "Explain where a replica, snapshot or backup helps, and set a go or no-go point for the migration."
+  ],
+  "minutes": [
+    {
+      "label": "Retrieval practice",
+      "minutes": 10
+    },
+    {
+      "label": "Twelve short lessons and the diagrams",
+      "minutes": 36
+    },
+    {
+      "label": "Sizing and cutover lab plus scenario work",
+      "minutes": 24
+    },
+    {
+      "label": "Quiz",
+      "minutes": 12
+    },
+    {
+      "label": "Draw and deliver the teach-back",
+      "minutes": 8
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "compute-stack",
+      "title": "Choose the boundary you need to operate",
+      "alt": "An Alder hypervisor hosts a legacy VM with its own guest operating system and a Linux worker VM. The Linux VM runs a container runtime and stateless API containers that use its kernel. Both VMs use host hardware. Records and configuration have a separate managed lifecycle.",
+      "mermaid": "flowchart TB\n    hardware[\"Host hardware · physical CPU, memory and I/O\"]\n    hyper[\"Hypervisor · schedules virtual hardware\"]\n    legacy[\"Legacy VM · vendor guest operating system\"]\n    worker[\"Linux worker VM · guest kernel\"]\n    runtime[\"Container runtime · limits and private process views\"]\n    api[\"API containers · versioned image\"]\n    data[\"Independent records and configuration\"]\n    hardware --> hyper\n    hyper --> legacy & worker\n    worker --> runtime --> api\n    legacy --> data\n    api --> data\n",
+      "steps": [
+        {
+          "title": "Locate the isolation boundary",
+          "detail": "A VM has its own guest kernel on virtual hardware. Containers in the same Linux worker share that worker's kernel.",
+          "focusNodes": [
+            "hyper",
+            "legacy",
+            "worker"
+          ]
+        },
+        {
+          "title": "Find the bottleneck",
+          "detail": "Compare guest and host CPU scheduling with memory pressure and storage queueing. A CPU graph alone can't tell you where request time went.",
+          "focusNodes": [
+            "hardware",
+            "hyper",
+            "worker"
+          ]
+        },
+        {
+          "title": "Replace a service instance",
+          "detail": "Create a worker from the approved image and drain the old one. Leave records outside disposable instances and verify that all clients reconnect.",
+          "focusNodes": [
+            "worker",
+            "runtime",
+            "api",
+            "data"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storage-path",
+      "title": "Trace a disk write, a file open and an object read",
+      "alt": "A host can reach a SAN LUN through two isolated Fibre Channel paths or reach an SMB share or object endpoint over an IP network. Host multipathing selects among paths to the same LUN. A UCS fabric profile connects the server to its intended Ethernet and storage fabrics.",
+      "mermaid": "flowchart TD\n    host[\"Alder UCS server · hypervisor\"]\n    profile[\"Server profile · network and boot intent\"]\n    mpath[\"Host multipathing · one logical disk\"]\n    fa[\"Fibre Channel Fabric A · MDS\"]\n    fb[\"Fibre Channel Fabric B · MDS\"]\n    lun[\"Array volume · LUN\"]\n    ip[\"IP network\"]\n    files[\"SMB or NFS file share\"]\n    object[\"Object endpoint · keyed API\"]\n    profile -.-> host\n    host --> mpath --> fa & fb\n    fa & fb --> lun\n    host --> ip --> files & object\n",
+      "steps": [
+        {
+          "title": "Separate the interfaces",
+          "detail": "Block consumers issue reads and writes to a disk. A file share supplies a shared directory. An object endpoint uses keyed API requests.",
+          "focusNodes": [
+            "lun",
+            "files",
+            "object"
+          ]
+        },
+        {
+          "title": "Apply server intent",
+          "detail": "The profile carries supported identity, boot, network and policy settings. Check how each fabric interconnect connects the host to the upstream network or SAN.",
+          "focusNodes": [
+            "profile",
+            "host",
+            "fa",
+            "fb"
+          ]
+        },
+        {
+          "title": "Prove one-path operation",
+          "detail": "Zoning controls fabric visibility and array mapping controls which LUN is presented. Multipath software uses validated paths to the same logical disk. Disable one approved test path and observe I/O.",
+          "focusNodes": [
+            "mpath",
+            "fa",
+            "fb",
+            "lun"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recovery-evidence",
+      "title": "Match the failure to the recovery mechanism",
+      "alt": "Current service writes feed both a standby through replication and local snapshots. An independently protected backup gives an older recovery point. A restore in isolation verifies that the recovered data can be used.",
+      "mermaid": "flowchart TB\n    origin[\"Records store · primary writes\"]\n    replica[\"Standby replica · current availability\"]\n    snap[\"Storage snapshots · point-in-time views\"]\n    copy[\"Separately protected backup · retention\"]\n    restore[\"Isolated restore · validate usable point\"]\n    route[\"Return service · met objectives or accept deviation\"]\n    origin --> replica & snap & copy\n    replica --> route\n    snap --> restore\n    copy --> restore --> route\n",
+      "steps": [
+        {
+          "title": "Lose a host, keep the latest state",
+          "detail": "Fail over to the replica only after checking lag, readiness and the stopping condition for the old writer.",
+          "focusNodes": [
+            "origin",
+            "replica",
+            "route"
+          ]
+        },
+        {
+          "title": "Lose a clean version, choose an earlier point",
+          "detail": "A destructive change may reach both replicas. Choose a known clean snapshot or separately protected backup based on the failure and retention.",
+          "focusNodes": [
+            "origin",
+            "replica",
+            "snap",
+            "copy"
+          ]
+        },
+        {
+          "title": "Measure the actual outcome",
+          "detail": "Measure data loss against the selected point and elapsed time until the service can work again. Record any gap against the objectives.",
+          "focusNodes": [
+            "copy",
+            "restore",
+            "route"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "migration-wave",
+      "title": "Move a dependency group without losing ownership of writes",
+      "alt": "Discovery identifies dependencies and informs a workload placement decision. Teams seed target data, rehearse in isolation, approve a go or no-go decision, then switch the authoritative writer. A failed pre-commit check keeps writes at source. The team retires source infrastructure after an acceptance window.",
+      "mermaid": "flowchart TB\n    discover[\"Discover dependencies and constraints\"]\n    place{\"Placement and wave approved?\"}\n    seed[\"Seed and sync target data\"]\n    rehearse[\"Rehearse in isolation\"]\n    gate{\"Lag, integrity, identity and SLO pass?\"}\n    hold[\"Hold source authority · record blocker\"]\n    switch[\"Quiesce source · reconcile · switch writes\"]\n    monitor[\"Verify target operations and recovery\"]\n    retire[\"Retire source after acceptance and retention checks\"]\n    discover --> place\n    place -->|Yes| seed --> rehearse --> gate\n    place -->|No| hold\n    gate -->|No| hold\n    gate -->|Yes| switch --> monitor --> retire\n",
+      "steps": [
+        {
+          "title": "Discover the unit of change",
+          "detail": "Map identity, data, DNS and background jobs. Decide which components must move together and which can cross the hybrid link temporarily.",
+          "focusNodes": [
+            "discover",
+            "place"
+          ]
+        },
+        {
+          "title": "Transfer once and rehearse the delta",
+          "detail": "Seed bulk data outside the outage window. Restore or start a test copy on an isolated network and verify it without creating a second writer.",
+          "focusNodes": [
+            "seed",
+            "rehearse"
+          ]
+        },
+        {
+          "title": "Choose a stopping point before someone writes",
+          "detail": "Measure lag and run acceptance checks. Keep the source authoritative on a failed gate. After target writes begin, rollback needs a plan for those writes.",
+          "focusNodes": [
+            "gate",
+            "hold",
+            "switch"
+          ]
+        },
+        {
+          "title": "Close the legacy footprint",
+          "detail": "Prove alerting, restore and ownership at the new site. Check remaining dependencies and retention before removing replication, network rules or hardware.",
+          "focusNodes": [
+            "monitor",
+            "retire"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "3.1.1",
+      "title": "Virtual machines and containers",
+      "description": "Choose where to place isolation, state and lifecycle responsibility.",
+      "tldr": [
+        "A hypervisor presents virtual hardware to each guest operating system.",
+        "A standard container isolates processes while sharing the host kernel.",
+        "The right boundary depends on application compatibility, operational ownership and how state survives replacement."
+      ],
+      "why": "Alder must retain a vendor-supported legacy runtime while improving how it deploys the API. Applying the same packaging to both would transfer different risks to migration day.",
+      "concepts": [
+        {
+          "term": "Hypervisor",
+          "meaning": "Software that allocates physical compute and device capacity to virtual machines."
+        },
+        {
+          "term": "Guest",
+          "meaning": "The operating system that owns the VM’s processes and sees virtual devices."
+        },
+        {
+          "term": "Container image",
+          "meaning": "A versioned filesystem and runtime configuration copied into a container. Persistent records need separate storage."
+        }
+      ],
+      "mechanism": "A hypervisor schedules virtual CPU and memory onto hardware and presents virtual network and disk devices. A container runtime on a Linux worker creates isolated process views and enforces configured limits. Both can scale by replacement, but a VM image includes an operating system while a container image relies on a compatible host kernel. In either model, preserve data separately and rehearse replacement.",
+      "diagram": "compute-stack",
+      "diagramFocus": "Compare Legacy VM with the Linux worker and its containers. Point to the guest kernel in each path.",
+      "tradeoffs": [
+        {
+          "option": "Rehost the legacy VM",
+          "benefit": "Preserves a known OS and installer contract.",
+          "cost": "Guest patches, licenses and drift remain with the team.",
+          "when": "The vendor supports that guest and refactoring would jeopardize the window."
+        },
+        {
+          "option": "Package the stateless API as a container",
+          "benefit": "Makes API instances repeatable and quick to replace.",
+          "cost": "Adds image, runtime and orchestration operations.",
+          "when": "Sessions and records already sit outside API instances."
+        }
+      ],
+      "example": "Keep a hardware-independent vendor runtime in a VM. Run the HTTP workers as replicas of one promoted image and read records from the authorised storage service.",
+      "failure": {
+        "scenario": "A replacement container starts but its record export directory is empty.",
+        "decision": "Was the image promotion wrong, or was the export directory stored in the instance?",
+        "resolution": "Check the old and new volume mounts and the export job receipt. Add durable storage with explicit permissions, and replace another replica to prove the state persists."
+      },
+      "explain": "Draw host, VM guest, container runtime and separate data. Explain what is replaced in each model.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why can a VM run a different guest kernel?",
+          "answer": "The hypervisor supplies virtual hardware that boots the guest operating system."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does a standard Linux container share with sibling containers?",
+          "answer": "It shares the worker kernel. Configured process isolation and limits restrict what each container can see and consume."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A vendor supports only a specific Windows guest. What is your first fit check?",
+          "answer": "Verify the supported OS version, virtual hardware, service dependencies and license before considering repackaging."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Why can removing a container destroy an export?",
+          "answer": "Its writable layer is disposable. Confirm whether the export was stored in a persistent volume or external service."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you migrate two application tiers with different constraints?",
+          "answer": "Keep the supported legacy tier in a VM and pilot the stateless tier in containers. Give each a separate measurable acceptance and fallback plan."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 5 on enterprise network paths"
+      ],
+      "checklist": [
+        "Name the kernel boundary.",
+        "Verify the vendor runtime contract.",
+        "Test external state under replacement."
+      ],
+      "references": [
+        "compute"
+      ]
+    },
+    {
+      "id": "3.1.2",
+      "title": "Sizing from workload evidence",
+      "description": "Find a bottleneck before buying capacity.",
+      "tldr": [
+        "Start with transactions and latency at representative peaks.",
+        "Separate CPU scheduling, memory pressure and input/output saturation.",
+        "Size for both demand and the capacity remaining when a replica is unavailable."
+      ],
+      "why": "A larger VM can leave a storage queue untouched. A sizing change must move the metric that justified it.",
+      "concepts": [
+        {
+          "term": "p95 latency",
+          "meaning": "The value at or below which 95 percent of observations fall over a stated interval."
+        },
+        {
+          "term": "I/O throughput",
+          "meaning": "Bytes transferred per second. Operations per second and latency are separate measures."
+        },
+        {
+          "term": "Headroom",
+          "meaning": "Capacity reserved for growth, transient spikes, maintenance or a failure."
+        }
+      ],
+      "mechanism": "Capture demand, p95 latency and errors over the same time window. Inspect saturation at the tier where latency accumulates. Sustained runnable guest work and host CPU scheduling delay suggest a compute constraint. Paging or allocation failures indicate memory pressure. Compare storage latency, queue depth, operation sizes and host versus storage throughput limits before scaling a disk or VM.",
+      "diagram": "compute-stack",
+      "diagramFocus": "Compare service timing with host scheduling and data access.",
+      "tradeoffs": [
+        {
+          "option": "Scale up a single VM",
+          "benefit": "Can relieve verified memory or single-instance compute limits.",
+          "cost": "Larger failure unit, possible restart, resource and license cost.",
+          "when": "The workload cannot distribute work and a specific resource is saturated."
+        },
+        {
+          "option": "Scale out API replicas",
+          "benefit": "Adds serving capacity and tolerates instance loss when dependencies have capacity.",
+          "cost": "Requires balancing, correct state handling and enough downstream throughput.",
+          "when": "Instances can handle independent work."
+        },
+        {
+          "option": "Tune or increase storage capacity",
+          "benefit": "Can address a measured I/O constraint.",
+          "cost": "May shift bottlenecks and incur storage cost.",
+          "when": "Queueing and latency correlate with throughput or operations limits."
+        }
+      ],
+      "example": "At peak demand of 180 requests per second, three tested replicas do 90 each under the p95 goal. One unavailable replica leaves exactly 180 capacity and no margin. Four leave three available and 270 tested capacity, if the database also copes.",
+      "failure": {
+        "scenario": "p95 doubles while average CPU stays low. Storage queue time rises only on the writer.",
+        "decision": "Do you add a faster CPU or inspect I/O and write batching first?",
+        "resolution": "Inspect operation size and volume caps alongside transaction backlog. Change one candidate factor and rerun the same representative workload. Verify that both latency and errors improve."
+      },
+      "explain": "Explain the per-instance test, worst available capacity, shared dependency and one scaling limit.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Does p95 of 200 ms prove a 200 ms maximum?",
+          "answer": "No. Up to about 5 percent of measured responses can exceed it. State the sampling window and distribution."
+        },
+        {
+          "kind": "Concept",
+          "question": "What is left after one of three 90-request replicas fails?",
+          "answer": "180 requests per second of tested total capacity, before downstream limits."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A guest has low hot-period CPU and keeps paging. What would you inspect?",
+          "answer": "Memory working set, configured limits, page activity and storage delay, then test a memory-focused adjustment."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Disk operations per second stay low, but byte throughput reaches a cap. How can both be true?",
+          "answer": "Large transfers can hit the bandwidth limit with relatively few operations. Examine size and queueing before buying more IOPS."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you approve a cheaper size?",
+          "answer": "Rehearse realistic load, replica loss and recovery on the candidate. Use measured latency, errors and saturation to set the acceptance bound."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "3.1.1 on virtual machines and containers"
+      ],
+      "checklist": [
+        "Measure demand and latency together.",
+        "Name the saturated tier.",
+        "Test replica loss and downstream limits."
+      ],
+      "references": [
+        "compute"
+      ]
+    },
+    {
+      "id": "3.1.3",
+      "title": "Patching, images and replacement",
+      "description": "Choose between patching in place and replacing a versioned instance.",
+      "tldr": [
+        "Patch the operating systems and runtimes for which your team is responsible.",
+        "A golden image captures a reviewed baseline for new deployments.",
+        "Replaceable instances reduce drift when application state and undo paths are designed separately."
+      ],
+      "why": "An approved image can lag an urgent fix, and in-place updates can diverge. The control is the whole release and verification process.",
+      "concepts": [
+        {
+          "term": "Golden image",
+          "meaning": "An approved baseline with owner, version, build inputs and test evidence."
+        },
+        {
+          "term": "In-place patch",
+          "meaning": "A change to the installed system, usually with a reboot or service restart plan."
+        },
+        {
+          "term": "Immutable deployment",
+          "meaning": "Replace instances from a new versioned artifact instead of editing existing instances during normal operations."
+        }
+      ],
+      "mechanism": "Build the baseline, test boot and application health, publish an exact version, and roll out a small group first. For replacement, wait for readiness, direct new work to the candidate, drain old work, and verify remote state. For in-place patching, sequence instances within the availability budget and verify installed versions. Rollback is only safe if old application binaries still work with data and schema changes.",
+      "diagram": "compute-stack",
+      "diagramFocus": "Follow the worker and data boundary to explain what a rolled-back image does not roll back.",
+      "tradeoffs": [
+        {
+          "option": "Patch a legacy guest in place",
+          "benefit": "Preserves licensed local state and vendor procedures.",
+          "cost": "Reboot, variance and rollback complexity.",
+          "when": "Replacement is not yet supported and the vendor has a tested patch method."
+        },
+        {
+          "option": "Replace versioned replicas",
+          "benefit": "Lets operations correlate state with a tested artifact.",
+          "cost": "Requires separate durable state and compatible transitions.",
+          "when": "Instances are reproducible and traffic can be drained."
+        }
+      ],
+      "example": "Alder uses a canary, meaning a small first rollout, on the API. Promotion requires a tested start, request replay, logs and working rollback against the current database schema.",
+      "failure": {
+        "scenario": "The new API image changes the schema and its health check passes. The previous version cannot write to the new schema.",
+        "decision": "Can you use image rollback as the only recovery plan?",
+        "resolution": "No. Use a backwards-compatible expansion then cleanup if feasible. Rehearse data repair or forward recovery, and document the point where rollback requires more than replacing software."
+      },
+      "explain": "State who patches each layer, what promotion checks prove, and when rollback becomes unsafe.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does a golden image prove?",
+          "answer": "It identifies the baseline used at build time. Current runtime version and drift still need inventory and verification."
+        },
+        {
+          "kind": "Concept",
+          "question": "Where should customer records live when instances are replaceable?",
+          "answer": "In durable, protected storage with a lifecycle independent of a single serving instance."
+        },
+        {
+          "kind": "Scenario",
+          "question": "One patched node fails readiness. What limits the impact?",
+          "answer": "Keep the canary out of service, stop rolling forward, inspect operation logs and restore the good pool before trying again."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An emergency patch was applied manually. How do you avoid reintroducing the weakness next week?",
+          "answer": "Record the exception, update and test the baseline image, and reconcile running versions."
+        },
+        {
+          "kind": "Design",
+          "question": "What would you check before restoring a previous release?",
+          "answer": "Compatibility with current data and schema, available capacity, health probes, known version and a verified route back."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "3.1.1 on virtual machines and containers"
+      ],
+      "checklist": [
+        "Assign patch ownership.",
+        "Use versioned artifacts and readiness.",
+        "Prove rollback against current state."
+      ],
+      "references": [
+        "compute"
+      ]
+    },
+    {
+      "id": "3.2.1",
+      "title": "Block, file and object storage",
+      "description": "Match the access interface to how the application reads and writes.",
+      "tldr": [
+        "Block storage presents addressable disk blocks.",
+        "File storage presents a shared directory and file protocol.",
+        "Object storage provides an API to store and retrieve named objects."
+      ],
+      "why": "Changing the interface can break locking, update patterns or recovery even though bytes still fit on the service.",
+      "concepts": [
+        {
+          "term": "Logical unit number (LUN)",
+          "meaning": "A host-visible logical disk identifier presented by a block array."
+        },
+        {
+          "term": "SAN",
+          "meaning": "A storage area network that connects servers to block storage, often using Fibre Channel."
+        },
+        {
+          "term": "NAS",
+          "meaning": "Network-attached storage that serves directories through a file protocol such as SMB or NFS."
+        },
+        {
+          "term": "Object",
+          "meaning": "Stored data and metadata identified by a key rather than a mounted file path."
+        }
+      ],
+      "mechanism": "An OS or database reads blocks from a disk and can format it with its own filesystem. A file client asks the file server to open a path and relies on protocol semantics for concurrent access. An object client uses requests with a key and metadata. Match the interface first, then benchmark operation size, latency, throughput and retrieval cost on an appropriate tier.",
+      "diagram": "storage-path",
+      "diagramFocus": "Trace the LUN path, SMB or NFS path, and object API independently.",
+      "tradeoffs": [
+        {
+          "option": "Managed block disk",
+          "benefit": "Fits guest filesystems and block-oriented databases.",
+          "cost": "Capacity and performance ceilings vary. Mounting one volume in multiple hosts needs a supported clustered design.",
+          "when": "The application expects a verified disk interface."
+        },
+        {
+          "option": "Managed file share",
+          "benefit": "Preserves shared directory access.",
+          "cost": "File protocol, identity and locking require testing.",
+          "when": "Many authorised clients use the same paths."
+        },
+        {
+          "option": "Object storage",
+          "benefit": "Fits keyed downloads, archives and independent object lifecycle.",
+          "cost": "Requires API support. Retrieval latency, requests and tier transitions affect cost.",
+          "when": "The application can use an object API."
+        }
+      ],
+      "example": "Use disks for a Windows guest, an SMB share for existing operator workflows, and object storage for the API’s generated exports. A cold archive tier is for infrequent access after you verify retrieval time against the need.",
+      "failure": {
+        "scenario": "A file-copy job succeeded, but two operators now overwrite one another’s changes.",
+        "decision": "Did the destination preserve the application’s file-locking and share semantics?",
+        "resolution": "Rehearse concurrent edits with real client protocols and identities. Use an appropriate file service when the workflow expects shared file semantics, or change the application to use supported object concurrency controls."
+      },
+      "explain": "Explain what a client asks for on each interface and one failure from choosing the wrong one.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Who usually manages a filesystem on a block device?",
+          "answer": "The guest OS or application manages it. The block interface presents addressable storage, not a shared directory."
+        },
+        {
+          "kind": "Concept",
+          "question": "Is every network storage service a SAN?",
+          "answer": "No. A SAN commonly exposes block storage. NAS presents files and object services expose an API."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Why should archive-tier cost be measured on reads as well as storage?",
+          "answer": "Retrieval, requests, elapsed recovery time and data transfer can dominate when the data is accessed."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Two machines need to modify the same file. What is your first requirement?",
+          "answer": "Specify the supported client protocol, file-locking behavior and identity. Verify concurrent writes under the workload."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you replatform export storage?",
+          "answer": "Test keys, retry behavior, retention and reads with the object API. Keep directory-based consumers on a supported path until they are migrated."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 5 on enterprise network paths"
+      ],
+      "checklist": [
+        "Choose the interface first.",
+        "Test concurrency and identity.",
+        "Validate storage tier with real reads and restores."
+      ],
+      "references": [
+        "storage",
+        "cisco"
+      ]
+    },
+    {
+      "id": "3.2.2",
+      "title": "Restore after loss, corruption or deletion",
+      "description": "Distinguish backups, replicas and snapshots using a recovery timeline.",
+      "tldr": [
+        "Replication maintains a second copy that can reduce interruption.",
+        "A snapshot represents a point in time and may depend on the original storage system.",
+        "A backup establishes retained recovery points that should survive the failures in scope."
+      ],
+      "why": "A mirrored deletion can close two access paths at once. An independent restore proves whether a valid copy exists and how long recovery takes.",
+      "concepts": [
+        {
+          "term": "Recovery point objective (RPO)",
+          "meaning": "The maximum acceptable amount of data loss measured in time for the scenario."
+        },
+        {
+          "term": "Recovery time objective (RTO)",
+          "meaning": "The target elapsed time to restore the required service after disruption."
+        },
+        {
+          "term": "Snapshot dependency",
+          "meaning": "The base data, storage account, region or identity a point-in-time view might still need."
+        }
+      ],
+      "mechanism": "Match the mechanism to the loss. Replication can support failover when a site goes offline, but it can also carry the same corrupt write. A point-in-time snapshot can help undo an error if it predates the loss and survives. Keep protected, independently accessible backups for destructive events. Restore in isolation, reconcile the selected data and exercise login, permissions and transactions before you report recovery.",
+      "diagram": "recovery-evidence",
+      "diagramFocus": "Compare a replica for availability with a verified earlier recovery point.",
+      "tradeoffs": [
+        {
+          "option": "Fail over to a healthy replica",
+          "benefit": "Can restore access quickly with small lag.",
+          "cost": "Mirrored corruption and split-brain need separate controls.",
+          "when": "The standby still contains valid state."
+        },
+        {
+          "option": "Restore a known clean backup",
+          "benefit": "Can recover earlier versions after the live copies are affected.",
+          "cost": "Restore, replay and acceptance can take longer.",
+          "when": "The protected copy and credentials survive the failure."
+        }
+      ],
+      "example": "Alder targets 30 minutes of data loss and two hours to restore service. The clean 08:00 recovery point before an 08:10 destructive change loses ten minutes of activity. An isolated restore takes 95 minutes including checks, meeting both example targets.",
+      "failure": {
+        "scenario": "The latest replica shows the same bad update as the source.",
+        "decision": "Which recovery point and validation would you select without overwriting the last clean copy?",
+        "resolution": "Preserve evidence, select a known clean point, restore on an isolated target, and reconcile valid later transactions if feasible. Record actual recovery time and data loss."
+      },
+      "explain": "Pick a mechanism for site loss and another for shared corruption. Explain how RPO and RTO are measured.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Can replication alone prove recoverability from deletion?",
+          "answer": "No. Deletion can propagate. You need a tested earlier point protected against the same failure."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does 15-minute RPO mean?",
+          "answer": "The service can tolerate at most 15 minutes of data loss for the agreed scenario. It does not promise the restore duration."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A snapshot is tied to the failed array. Is it enough for array-loss recovery?",
+          "answer": "Only if it can be made available independently under that failure. Verify a protected copy and an isolated restore."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A restore finished but the application cannot authenticate. Has service recovery finished?",
+          "answer": "No. Include identity, connectivity and workload validation in the observed time."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you test an RTO for a business process?",
+          "answer": "Start the clock at the agreed event and stop after a representative user action works. Record time separately for detection, restore, routing and acceptance."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "3.2.1 on storage interfaces"
+      ],
+      "checklist": [
+        "State the failure being mitigated.",
+        "Check protection and access independence.",
+        "Measure actual point and service recovery time."
+      ],
+      "references": [
+        "backup"
+      ],
+      "exercise": "Use the recovery worksheet. Set the latest clean recovery point farther back and observe which objective fails. Explain what the tool cannot infer about data usability."
+    },
+    {
+      "id": "3.2.3",
+      "title": "Moving storage within a cutover window",
+      "description": "Seed early, measure the delta and check metadata as well as bytes.",
+      "tldr": [
+        "Bulk copying usually belongs outside the service interruption window.",
+        "The final delta and validation must both fit after writes are quiesced.",
+        "Prove the destination preserves the data and access semantics the workload actually uses."
+      ],
+      "why": "Storage volumes have data gravity: copying, changing dependencies and validating large stores consumes time even when the compute move is quick.",
+      "concepts": [
+        {
+          "term": "Seed",
+          "meaning": "Bulk initial transfer performed ahead of the maintenance window."
+        },
+        {
+          "term": "Delta",
+          "meaning": "Changes since the last consistent copy."
+        },
+        {
+          "term": "Write fence",
+          "meaning": "A controlled stop that prevents unplanned changes after the authoritative copy is frozen."
+        }
+      ],
+      "mechanism": "Inventory the objects and permissions, choose a transfer method, measure effective throughput with protocol overhead, seed, then incrementally copy changes. At cutover fence writes, capture an agreed consistency point and copy the remaining delta. Compare counts and meaningful integrity evidence, and verify permissions, extended metadata and representative reads before changing clients.",
+      "diagram": "migration-wave",
+      "diagramFocus": "Compare Seed with the final gate. Explain what happens when validation takes longer than planned.",
+      "tradeoffs": [
+        {
+          "option": "Online seeding with incremental sync",
+          "benefit": "Can keep a small final delta.",
+          "cost": "Consumes network and source I/O and can chase a fast writer.",
+          "when": "Measured bandwidth and change rate permit convergence."
+        },
+        {
+          "option": "Offline bulk seed plus online delta",
+          "benefit": "Moves a large initial dataset without using the whole source link.",
+          "cost": "Logistics, target ingestion and later deltas still consume time.",
+          "when": "The initial transfer cannot finish over the available circuit in time."
+        }
+      ],
+      "example": "Alder measures 80 MiB/s sustained. A 120 GiB final delta takes about 25.6 minutes. Eighteen more minutes of validation exceed a 40-minute window. Reduce the delta below about 103 GiB just to fit, then leave additional contingency.",
+      "failure": {
+        "scenario": "The byte count matches, but the ACL check fails for an operator account.",
+        "decision": "Can you route that team to the new share?",
+        "resolution": "Keep the source authoritative, inspect protocol and identity mapping and correct the permissions. Rerun representative reads and writes as real roles before switching."
+      },
+      "explain": "Calculate final transfer plus validation time and name two non-byte checks.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What unit conversion is needed for GiB over MiB/s?",
+          "answer": "Multiply GiB by 1,024 to convert to MiB, then divide by sustained MiB/s."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why might daily change rate be more relevant than total size after seeding?",
+          "answer": "The final window depends on unsynced changes and how quickly new writes outpace the sync."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A 40-minute window has 18 minutes allocated to verification. How many transfer minutes remain before contingency?",
+          "answer": "Twenty-two. At 80 MiB/s that is about 103 GiB, before any additional reserve."
+        },
+        {
+          "kind": "Scenario",
+          "question": "How do you test permission parity?",
+          "answer": "Run representative reads and writes with each intended role, including expected denials. Compare source and target behavior."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you transfer when the circuit cannot carry the seed?",
+          "answer": "Evaluate an offline seed and verify chain of custody and residency for the data, then use an online delta and rehearse final reconciliation."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "3.2.2 on recovery and 3.2.3 on transfer"
+      ],
+      "checklist": [
+        "Estimate the window using measured units.",
+        "Fence writes before final sync.",
+        "Verify integrity and permissions."
+      ],
+      "references": [
+        "storage",
+        "migration"
+      ],
+      "exercise": "Change the worksheet delta from 150 GiB to 90 GiB. Compare both calculated durations with the 45-minute total including contingency. Explain why an unverified share still cannot switch."
+    },
+    {
+      "id": "3.5.5",
+      "title": "Cisco UCS compute and server profiles",
+      "description": "Separate a server’s intended configuration from its physical chassis.",
+      "tldr": [
+        "A UCS domain can connect rack or blade servers through fabric interconnects.",
+        "A compatible server profile expresses network, storage and boot intent.",
+        "Moving or recreating a profile has prerequisites and does not move application data by itself."
+      ],
+      "why": "Repeatable host builds matter when restoring compute after a blade or adapter failure. A platform profile can shorten rebuild time while expanding the impact of a mistaken shared setting.",
+      "concepts": [
+        {
+          "term": "Cisco Unified Computing System (UCS)",
+          "meaning": "Cisco’s compute platform including physical servers and their management and connectivity components."
+        },
+        {
+          "term": "Fabric interconnect",
+          "meaning": "A UCS component that aggregates server connections and connects them to supported upstream LAN and storage fabrics."
+        },
+        {
+          "term": "Server profile",
+          "meaning": "A managed bundle of settings such as boot policy, firmware and adapter configuration. Cisco UCS Manager and Intersight use distinct profile workflows."
+        },
+        {
+          "term": "Intersight",
+          "meaning": "A management platform for managing supported infrastructure. It does not carry the workload’s data traffic."
+        }
+      ],
+      "mechanism": "Alder assigns an appropriate model and policies to a compatible rack or blade host. The fabric design exposes virtual Ethernet adapters to the host and, when configured, storage adapters or Ethernet storage paths. The hypervisor uses the presented devices to reach networks and datastores. Reassociation requires compatibility, careful control of assigned identities, and verification that the original host is fenced if it might use the same identities.",
+      "diagram": "storage-path",
+      "diagramFocus": "Start at the UCS server and profile, then follow each upstream data fabric.",
+      "tradeoffs": [
+        {
+          "option": "Central profile templates",
+          "benefit": "Promote reproducible host builds and consistent changes.",
+          "cost": "A bad template can misconfigure many assigned hosts.",
+          "when": "Multiple similar hosts share a lifecycle and canary group."
+        },
+        {
+          "option": "Separate profile or staged exception",
+          "benefit": "Limits the impact of a specialised adapter or boot requirement.",
+          "cost": "Adds operations complexity and can drift if left unowned.",
+          "when": "A particular workload has a justified hardware or support constraint."
+        }
+      ],
+      "example": "Alder replaces a failed compute host with a compatible spare. The operator verifies its profile association, adapter enumeration, both fabrics, datastore visibility and hypervisor cluster admission before it hosts workloads.",
+      "failure": {
+        "scenario": "The new server boots but cannot see a SAN boot LUN.",
+        "decision": "Which profile, upstream fabric and storage presentation evidence do you check before declaring a failed blade?",
+        "resolution": "Check physical and virtual storage adapters, fabric login, zone membership, target presentation and the configured boot path. Verify the other adapter path as well."
+      },
+      "explain": "Explain profile, physical host, fabric interconnect, upstream switch and datastore responsibilities.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What can a server profile automate?",
+          "answer": "Repeatable supported host settings such as boot, adapter, firmware and connectivity policies, subject to platform and template compatibility."
+        },
+        {
+          "kind": "Concept",
+          "question": "Does profile reassignment copy VM data?",
+          "answer": "No. Recover or reconnect the guest disks separately. A profile configures a server."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A new host lacks expected adapters. Where should you look first?",
+          "answer": "Compare supported hardware, associated profile and fabric registration with a known good equivalent."
+        },
+        {
+          "kind": "Scenario",
+          "question": "What is the risk of two hosts using the same assigned initiator identity?",
+          "answer": "They can conflict at the fabric or storage presentation boundary. Fence the original and verify identity uniqueness."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you roll out a fabric policy change?",
+          "answer": "Stage a canary, prove connectivity and path failover, capture a rollback mechanism, and expand only after checking workload operations."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "3.1.1 on virtual machines and containers"
+      ],
+      "checklist": [
+        "Distinguish management from traffic path.",
+        "Verify platform compatibility and identity fencing.",
+        "Check both fabrics after association."
+      ],
+      "references": [
+        "cisco",
+        "compute"
+      ]
+    },
+    {
+      "id": "3.5.6",
+      "title": "Storage fabrics, zoning and multipathing",
+      "description": "Show which component permits a path and which component selects it.",
+      "tldr": [
+        "Fibre Channel SANs carry storage over a fabric.",
+        "Zoning limits fabric reachability while array mapping controls which volumes a host can use.",
+        "Host multipathing consolidates validated paths to one logical device and can fail over if a path is lost."
+      ],
+      "why": "A pretty dual-link diagram is not evidence of independent fabrics or successful I/O after one fails.",
+      "concepts": [
+        {
+          "term": "Fibre Channel",
+          "meaning": "A storage networking family. SCSI over Fibre Channel is common, and supported fabrics can also carry NVMe over Fibre Channel."
+        },
+        {
+          "term": "iSCSI",
+          "meaning": "SCSI block commands transported over TCP/IP, often on segmented or dedicated Ethernet."
+        },
+        {
+          "term": "NVMe over Fabrics (NVMe-oF)",
+          "meaning": "A way to extend NVMe commands across a network. Fibre Channel and supported IP-based transports are distinct choices."
+        },
+        {
+          "term": "Zoning and volume mapping",
+          "meaning": "A fabric control for which initiators and targets interact, and an array control for which logical volumes an initiator sees."
+        }
+      ],
+      "mechanism": "An iSCSI or Fibre Channel initiator reaches a target through a supported path. In a Fibre Channel fabric, Cisco MDS switches can apply zones to member communication. The array still decides whether to expose a LUN to that initiator. The host’s multipath stack recognizes equivalent paths to the same storage device, selects among them according to a supported policy, and switches paths on qualifying failures. Verify each physical and logical path independently.",
+      "diagram": "storage-path",
+      "diagramFocus": "Compare Fabric A with Fabric B. Identify the switch, target and host settings you would inspect.",
+      "tradeoffs": [
+        {
+          "option": "Two independent Fibre Channel fabrics",
+          "benefit": "Isolates storage traffic and can survive loss of either fabric.",
+          "cost": "Dedicated switching, expertise and duplicated failure testing.",
+          "when": "The workload benefits from managed FC and the host and array support it."
+        },
+        {
+          "option": "Segmented IP storage paths",
+          "benefit": "Can reuse managed Ethernet and standard IP operations.",
+          "cost": "Shared congestion, path selection and failure domains require deliberate design.",
+          "when": "The estate can operate the iSCSI or NVMe transport to its performance and isolation targets."
+        }
+      ],
+      "example": "Troubleshoot one path from UCS to an MDS fabric to an array port. Verify its world wide port names, zone activation, array mapping to the host group and host multipath state. Repeat on the other fabric instead of assuming two ports mean independent paths.",
+      "failure": {
+        "scenario": "A maintenance change removes Fabric A, and the datastore becomes inaccessible despite two visible cable runs.",
+        "decision": "What is the shortest evidence chain that distinguishes physical redundancy from a usable second path?",
+        "resolution": "Check Fabric B link and login, zoning, target volume mapping, then multipath state and an approved I/O test. Restore service within the change procedure before investigating shared dependencies."
+      },
+      "explain": "Describe a block write from host through the selected FC path and explain how path failure is handled.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Is an FC zone the same as an array volume mapping?",
+          "answer": "No. Zoning controls fabric membership and reachability. Array mapping controls volume presentation."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does the transport distinction between iSCSI and NVMe over Fabrics let you verify?",
+          "answer": "Which command set, adapter, fabric or IP transport and host or array compatibility the path uses."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The target sees the initiator, but the host sees no LUN. What comes next?",
+          "answer": "Check the array’s host group and volume mapping, path/target compatibility, then device discovery on the host."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Two paths use the same upstream switch. What failure can still take both out?",
+          "answer": "A switch failure or shared power loss can remove both. Verify path diversity, not just port count."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you prove path resilience without risking production unnecessarily?",
+          "answer": "Run approved failover on a representative workload in a suitable window. Verify I/O and recovery timing, then restore and check both paths."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "3.2.1 on storage interfaces"
+      ],
+      "checklist": [
+        "Identify each transport.",
+        "Check zone and array mapping separately.",
+        "Prove path diversity and host behavior."
+      ],
+      "references": [
+        "cisco"
+      ]
+    },
+    {
+      "id": "3.4.2",
+      "title": "Choose where a workload should run",
+      "description": "Make placement decisions against consequences, not slogans.",
+      "tldr": [
+        "Retain keeps a workload where it runs, while retire removes it after dependency checks.",
+        "Rehost moves the runtime, replatform changes the target service, and refactor changes application code.",
+        "The placement decision must satisfy data location, latency, support, recovery and operating constraints."
+      ],
+      "why": "A well-run hybrid estate can intentionally keep selected components on-premises. A change from a file share to an object API may be valuable and still belong in a later wave.",
+      "concepts": [
+        {
+          "term": "Rehost",
+          "meaning": "Move a workload to another host environment with minimal application change."
+        },
+        {
+          "term": "Replatform",
+          "meaning": "Move to a different platform or managed service with targeted adaptation."
+        },
+        {
+          "term": "Refactor",
+          "meaning": "Change application internals to improve the design or exploit platform capabilities."
+        },
+        {
+          "term": "Residency requirement",
+          "meaning": "An approved constraint specifying where particular data and copies may be stored or processed. Check the scope of the actual requirement."
+        }
+      ],
+      "mechanism": "Classify data and verify the allowed locations with the accountable owner. Include backup, replication, caches, diagnostics and support access in the analysis where applicable. Compare latency to consumers and dependencies, vendor support, skills, cost and lifecycle. Retain with a review date if a constraint blocks migration, or choose the smallest viable move first and record when to reconsider.",
+      "diagram": "migration-wave",
+      "diagramFocus": "Before seeding data, compare the placement gate with the actual allowed locations and dependency tests.",
+      "tradeoffs": [
+        {
+          "option": "Retain the dependent legacy store",
+          "benefit": "Avoids a risky interface or residency change today.",
+          "cost": "Leaves hybrid latency and on-premises operation.",
+          "when": "The contract or latency budget cannot be met at a tested target."
+        },
+        {
+          "option": "Rehost with a supported target",
+          "benefit": "Can remove a hardware dependency quickly.",
+          "cost": "Carries patching, licenses and architecture debt.",
+          "when": "The application can boot, connect and recover without material code change."
+        },
+        {
+          "option": "Replatform or refactor selected tiers",
+          "benefit": "Can change ownership and improve deployment or recovery.",
+          "cost": "Adds testing and data compatibility work.",
+          "when": "The value warrants the changes and evidence supports feasibility."
+        }
+      ],
+      "example": "Retain the unsupported local indexing appliance with a review date. Rehost a compatible batch VM. Replatform new export writes to object storage after validating that retention and access meet Alder’s internal requirements. Retire the duplicate daily export job only after checking consumers.",
+      "failure": {
+        "scenario": "A proposed cloud region is approved for primary records, but the chosen backup configuration would replicate to another region.",
+        "decision": "Who decides whether this design satisfies the requirement?",
+        "resolution": "Have the accountable policy or data owner interpret the documented requirement. Verify backups and related telemetry locations for the exact configuration, then redesign or obtain a formal exception before moving data."
+      },
+      "explain": "Choose and defend placement for three tiers. Name an observation that would change each choice.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Does a rehost amount to modernization?",
+          "answer": "It changes the hosting location with little application change. Some debt, operating obligations and costs can move with it."
+        },
+        {
+          "kind": "Concept",
+          "question": "What distinguishes a replatform from a refactor?",
+          "answer": "Replatform is primarily a service or platform change. Refactor changes application internals, which may accompany that move."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A partner confirms the target VM type is unsupported. What is a credible next move?",
+          "answer": "Retain the service with a review date or test a supported alternative. Avoid betting the move on an undocumented compatibility exception."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A private data path is fast but logs include restricted fields. What needs review?",
+          "answer": "Log content, destination, retention, support access and any secondary copies. Verify the applicable policy with the accountable owner."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you prove an old batch job can be retired?",
+          "answer": "Find consumers, rehearse disablement, observe one meaningful cycle, and make a recovery plan before removing dependencies."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "3.2.2 on recovery and 3.2.3 on transfer"
+      ],
+      "checklist": [
+        "Choose within verified constraints.",
+        "Review data copies, not just primary region.",
+        "Record a reassessment trigger."
+      ],
+      "references": [
+        "migration",
+        "storage"
+      ]
+    },
+    {
+      "id": "4.4.1",
+      "title": "Discovery, dependency mapping and waves",
+      "description": "Choose the migration unit based on how services fail together.",
+      "tldr": [
+        "Discovery collects inventory and representative performance.",
+        "Dependency evidence shows which components must move together or keep a verified link across the change.",
+        "A pilot wave exercises tooling and operating boundaries before broader exposure."
+      ],
+      "why": "A missed DNS, identity or scheduled-job dependency can break production even when every discovered VM boots.",
+      "concepts": [
+        {
+          "term": "Inventory",
+          "meaning": "A record of components, owners, versions, locations and support status."
+        },
+        {
+          "term": "Dependency map",
+          "meaning": "Observed and asserted relationships between consumers, services, identities and data."
+        },
+        {
+          "term": "Migration wave",
+          "meaning": "A staged group of changes with dependencies, owners, acceptance and an undo plan."
+        }
+      ],
+      "mechanism": "Use discovery tools and service owners to build an inventory. Observe network flows over representative periods and include batch cycles, shared dependencies and exceptional operations. Treat low traffic as a reason to investigate. Group by data consistency and latency, and decide which flows can cross the hybrid line. Use one lower-risk wave to confirm the playbook.",
+      "diagram": "migration-wave",
+      "diagramFocus": "Trace Discover to Placement. Name one dependency the inventory would miss and how to find it.",
+      "tradeoffs": [
+        {
+          "option": "Move tightly coupled components together",
+          "benefit": "Can preserve short latency and consistency requirements.",
+          "cost": "Creates a larger coordinated change window.",
+          "when": "The connection cannot tolerate a temporary hybrid distance."
+        },
+        {
+          "option": "Split waves with an approved hybrid path",
+          "benefit": "Smaller blast radius with incremental learning.",
+          "cost": "Adds temporary operating and compatibility obligations.",
+          "when": "Measured latency, routing, permissions and support allow temporary separation."
+        }
+      ],
+      "example": "Alder combines the operator share and its authentication check in a wave because their rights must switch together. It first migrates a representative test tier and verifies users, monitoring and rollback, then runs a higher-risk production wave.",
+      "failure": {
+        "scenario": "Two quiet weekend captures show no traffic to a source share. On Monday a reconciliation task fails after the move.",
+        "decision": "How would you change the discovery evidence next time?",
+        "resolution": "Include a full business cycle and scheduled dependencies; corroborate network observations with job schedules, records and owner interviews. Add Monday reconciliation acceptance to the wave."
+      },
+      "explain": "Describe discovery inputs, observed dependencies, a pilot, and the go or no-go evidence.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does a VM inventory fail to show by itself?",
+          "answer": "Which components call one another, which identities they use, and which missed workflows can stop the business."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why observe a full business cycle?",
+          "answer": "Low-frequency jobs, renewals and periodic exports may be critical even when absent from short observations."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A call requires sub-millisecond latency. How does this affect waves?",
+          "answer": "Measure end-to-end behavior; moving its tiers separately may violate the budget. Move together or change the dependency first."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The pilot is a stateless app, and the main risk is data consistency. Is it representative?",
+          "answer": "Only of some operational mechanics. Add a pilot or rehearsal exercising the state, acceptance and rollback concerns."
+        },
+        {
+          "kind": "Design",
+          "question": "What must a wave have before scheduling?",
+          "answer": "Inventory and ownership, dependencies, measured constraints, acceptance checks, a change window, and a defined safe undo boundary."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "3.2.2 on recovery and 3.2.3 on transfer"
+      ],
+      "checklist": [
+        "Observe representative cycles.",
+        "Confirm unobserved dependencies with owners.",
+        "Rehearse the riskiest mechanism."
+      ],
+      "references": [
+        "migration"
+      ]
+    },
+    {
+      "id": "4.4.2",
+      "title": "Azure migration tooling, rehearsal and rollback",
+      "description": "Distinguish an isolated test from a production switch of authority.",
+      "tldr": [
+        "Azure Catalyst is the current Microsoft documentation name for Azure Migrate.",
+        "For supported VMware agentless migration, replicate the workload and test an isolated target before production.",
+        "Define fallback before final migration, especially after the target has accepted writes."
+      ],
+      "why": "Tool readiness shows the replication workflow is ready for a next step. It does not prove that users, workloads, downstream dependencies or recovery can function.",
+      "concepts": [
+        {
+          "term": "Azure Catalyst",
+          "meaning": "Microsoft’s discovery, assessment, planning and migration experience formerly called Azure Migrate."
+        },
+        {
+          "term": "Test migration",
+          "meaning": "An isolated start of a replica or migrated copy before final production migration."
+        },
+        {
+          "term": "Cutover",
+          "meaning": "Switch of production traffic and authority to the target after the acceptance gate."
+        },
+        {
+          "term": "Point of no simple return",
+          "meaning": "The moment target writes must be preserved or reconciled before the old system can be reactivated safely."
+        }
+      ],
+      "mechanism": "Discover and assess the source, provision the supported migration path, seed replication and confirm delta capacity. Run a test migration on an isolated virtual network, exercise application and identity, record checks, and clean up the test resources. Before final cutover, stop writers, reconcile the data, and run the agreed checks. If target writes have started, rollback needs a deliberate reconciliation or recovery plan. The VM migration service does not automatically fail back to on-premises.",
+      "diagram": "migration-wave",
+      "diagramFocus": "Focus on test isolation, the data gate and the switch of write authority.",
+      "tradeoffs": [
+        {
+          "option": "Replicate and rehearse an isolated target",
+          "benefit": "Reduces uncertainty about boot, identity and data.",
+          "cost": "Creates test resources and needs careful isolation and cleanup.",
+          "when": "The source type and target configuration are supported."
+        },
+        {
+          "option": "Delay final migration",
+          "benefit": "Preserves the current source authority and avoids an unsafe switch.",
+          "cost": "Extends dual-operation costs and migration schedules.",
+          "when": "Validation, replication lag or fallback evidence fails."
+        }
+      ],
+      "example": "Alder migrates a supported VMware batch VM for a rehearsal into an isolated Azure network. It performs a dry batch run with outbound integrations disabled, verifies a sample output and leaves source production authority untouched.",
+      "failure": {
+        "scenario": "Final migration to Azure succeeded, and orders were accepted at the target before the source was considered for rollback.",
+        "decision": "Can you turn the old VM back on and redirect writes?",
+        "resolution": "Avoid dual writers. Fence one side, preserve target changes and invoke a rehearsed reconciliation or forward-recovery plan. Record any business decisions about data kept or lost."
+      },
+      "explain": "Name the steps from supported discovery to test, guarded cutover and post-write recovery.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why isolate the test network from production?",
+          "answer": "It reduces conflicts like duplicate hostnames, unintended outbound actions or a second writer using live dependencies."
+        },
+        {
+          "kind": "Concept",
+          "question": "Is a passed readiness assessment the same as a completed migration?",
+          "answer": "No. It evaluates conditions for a migration path. Replication, test and service acceptance still need evidence."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Business checks fail on the test target. What is next?",
+          "answer": "Hold the final move, clean up when appropriate, keep source authority and investigate the failed dependency before repeating the rehearsal."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Why is the point when the target accepts writes special?",
+          "answer": "The source may no longer contain the authoritative dataset. Any fallback must reconcile target changes, not just redirect traffic."
+        },
+        {
+          "kind": "Design",
+          "question": "What belongs in a go or no-go gate?",
+          "answer": "A consistency check, acceptable lag, tested access, workload behavior, assigned decision owner, and a documented staged undo plan."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "3.2.2 on recovery and 3.2.3 on transfer"
+      ],
+      "checklist": [
+        "Verify the supported tool path.",
+        "Isolate and clean up tests.",
+        "Document who can switch writes and when."
+      ],
+      "references": [
+        "driver",
+        "migration",
+        "backup"
+      ]
+    },
+    {
+      "id": "4.4.3",
+      "title": "Optimize and decommission after acceptance",
+      "description": "Prove the migrated service owns the job before removing the old estate.",
+      "tldr": [
+        "Use a hypercare window to observe user behavior, costs and operations.",
+        "Right-size from measured target performance after establishing a baseline.",
+        "Retire the source only after checking dependencies, retention, restore and accountable acceptance."
+      ],
+      "why": "An early cleanup may save visible cost and eliminate the only working recovery or reconciliation path. An indefinite cleanup delay leaves a risky duplicate environment.",
+      "concepts": [
+        {
+          "term": "Hypercare",
+          "meaning": "A bounded period of heightened observation and faster cross-team response after cutover."
+        },
+        {
+          "term": "Operational acceptance",
+          "meaning": "Agreement from accountable owners that the service meets specific checks and responsibilities."
+        },
+        {
+          "term": "Decommission evidence",
+          "meaning": "A record confirming dependent flows, retention, change approvals, inventories and recovery are accounted for."
+        }
+      ],
+      "mechanism": "Compare target load, latency and error distributions with the agreed baseline. Observe at least one meaningful processing cycle. Verify alert routing, backups, restore and access ownership. Check DNS, time-based jobs, management agents and last traffic before stopping legacy replication. Remove old permissions, credentials and infrastructure under the change plan only after the retention and recovery decisions are recorded.",
+      "diagram": "migration-wave",
+      "diagramFocus": "Follow Monitor to Retire. Explain which evidence would block decommission even if the main API works.",
+      "tradeoffs": [
+        {
+          "option": "Bounded parallel retention",
+          "benefit": "Keeps a recovery or reconciliation option while confidence improves.",
+          "cost": "Dual cost, data exposure and risk of the old writer returning.",
+          "when": "The migration plan requires a short acceptance period with strict fencing."
+        },
+        {
+          "option": "Decommission the source",
+          "benefit": "Removes duplicate capacity and obsolete access.",
+          "cost": "Can be irreversible if records or dependencies were missed.",
+          "when": "Acceptance, retention, restore and consumer evidence are complete."
+        }
+      ],
+      "example": "After a full month-end reconciliation and test restore succeed, Alder’s owner signs off. The team revokes stale integration credentials, retires old jobs and replication, and updates inventories and monitoring so operations know what remains.",
+      "failure": {
+        "scenario": "The source VM has no interactive logins, but an old month-end task still queries it.",
+        "decision": "Do you retire at the end of a seven-day monitoring window?",
+        "resolution": "No. Verify or migrate the remaining dependency and observe its successful cycle. Update rollback, retention and owner evidence before removal."
+      },
+      "explain": "Explain the acceptance boundary, the operational metrics and the minimum evidence for retirement.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why does boot success fail to prove operational readiness?",
+          "answer": "It misses transactions and consumers, alert ownership, recovery and security verification."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does right-sizing aim to adjust?",
+          "answer": "Capacity and resource cost based on comparable demand and measured limits, with room for failure and growth."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A large cost reduction follows a size change, but error rates rise. What is your next step?",
+          "answer": "Restore acceptable service or reverse the size change, check resource pressure, and use service metrics alongside cost."
+        },
+        {
+          "kind": "Scenario",
+          "question": "What do you do with source access after the target takes writes?",
+          "answer": "Fence writes, restrict to authorised recovery or reconciliation access and remove credentials once the approved retention window ends."
+        },
+        {
+          "kind": "Design",
+          "question": "What closes a source retirement?",
+          "answer": "Owners confirm dependent activity, retention and tested recoverability, then verify removal and update monitoring, inventory and cost allocation."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "3.2.2 on recovery and 3.2.3 on transfer"
+      ],
+      "checklist": [
+        "Validate full service cycles.",
+        "Prove restore and on-call operation.",
+        "Retire after the owners accept the evidence."
+      ],
+      "references": [
+        "driver",
+        "migration",
+        "compute",
+        "backup"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "A vendor supports a standalone guest OS and a hardware-independent VM. Which is the least risky first move?",
+      "options": [
+        "Refactor to functions",
+        "Rehost a compatible VM and test its dependencies",
+        "Move a writable container layer unchanged",
+        "Replace the database during the same cutover"
+      ],
+      "correct": 1,
+      "explanation": "Transferring a supported guest can keep the runtime contract. Compatibility and the business path still need to be tested."
+    },
+    {
+      "question": "Three replicas each handle 90 verified requests per second. One must be unavailable at a peak of 180. What can you conclude?",
+      "options": [
+        "Capacity stays at 270",
+        "Storage has no influence",
+        "Remaining compute meets the peak with zero tested margin",
+        "A mean CPU reading below 50 percent guarantees headroom"
+      ],
+      "correct": 2,
+      "explanation": "Two available replicas supply 180 at the tested service target. Shared database limits and contingency still matter."
+    },
+    {
+      "question": "The previous API can no longer read the new schema. What action was missing?",
+      "options": [
+        "A compatibility or recovery plan that accounts for changed data",
+        "An extra image tag",
+        "Higher VM CPU",
+        "A weekly chart of patch baselines"
+      ],
+      "correct": 0,
+      "explanation": "Reverting an image does not revert a data change. Test compatibility on each side of the transition."
+    },
+    {
+      "question": "Which interface best fits callers that depend on shared paths and file locking?",
+      "options": [
+        "An object key API with no application change",
+        "A local container image layer",
+        "A raw volume mounted read-write everywhere",
+        "A compatible managed file protocol"
+      ],
+      "correct": 3,
+      "explanation": "A shared file service exposes path and locking semantics. Verify client protocol and identity in a concurrent test."
+    },
+    {
+      "question": "Valid writes end at 08:00 before a destructive change at 08:10. Both live replicas receive the bad change. What next?",
+      "options": [
+        "Fail over to the latest replica",
+        "Restore an independently protected clean point in isolation and validate it",
+        "Treat a healthy replica as a backup",
+        "Delete the old backups so they cannot conflict"
+      ],
+      "correct": 1,
+      "explanation": "A replica protects continuity when it stays valid. The clean recovery point is needed after replicated corruption."
+    },
+    {
+      "question": "The final delta is 120 GiB, throughput is 80 MiB/s, and validation takes 18 minutes. The window is 40 minutes. What is the decision?",
+      "options": [
+        "It fits with margin",
+        "Throughput indicates permissions pass",
+        "No-go. Transfer and validation alone are about 43.6 minutes",
+        "A DNS change reduces the data transfer"
+      ],
+      "correct": 2,
+      "explanation": "120 × 1,024 ÷ 80 ÷ 60 is 25.6 minutes. Validation must fit before an authorised switch."
+    },
+    {
+      "question": "A new host boots from the correct profile but sees no target volume. Which combination narrows the fault?",
+      "options": [
+        "Fabric login, active zones, array mapping and host path state",
+        "CPU sizing and hypervisor image only",
+        "Region and subscription labels",
+        "Central console login and license count"
+      ],
+      "correct": 0,
+      "explanation": "A ready management profile does not prove that the data fabric grants and presents the intended volume."
+    },
+    {
+      "question": "Two FC paths share one upstream switch. What did the diagram overlook?",
+      "options": [
+        "That failover is unnecessary with two host ports",
+        "That the array cannot map a volume twice",
+        "That a snapshot replaces path redundancy",
+        "A common failure point that can remove both paths"
+      ],
+      "correct": 3,
+      "explanation": "Count independent failure paths from host to target, and verify I/O through a deliberate loss of either one."
+    },
+    {
+      "question": "A VMware test migration has not met its acceptance gate. What should happen?",
+      "options": [
+        "Keep source authority, fix the issue and repeat a clean test",
+        "Switch DNS immediately and ask someone to monitor",
+        "Enable two writers until reconciliation",
+        "Complete migration to clean up all replication now"
+      ],
+      "correct": 0,
+      "explanation": "An isolated test is meant to reveal concerns before the switch. Preserve the known source path and repeat verification."
+    },
+    {
+      "question": "Target writes started after cutover. Which fallback is defensible?",
+      "options": [
+        "Power on the old VM and redirect traffic",
+        "Switch write authority only after an evidence-based reconciliation or recovery plan",
+        "Use the original DNS TTL alone",
+        "Assume the migration tool rolls updated state back"
+      ],
+      "correct": 1,
+      "explanation": "Starting the old endpoint may lose newly acknowledged target writes. Fence one writer and preserve or reconcile new data before changing authority."
+    },
+    {
+      "question": "What closes source retirement?",
+      "options": [
+        "The target VM reports boot success",
+        "The old rack is needed by another team",
+        "Business cycle, restore, dependency, ownership and retention evidence",
+        "One host nobody remembers can no longer be pinged"
+      ],
+      "correct": 2,
+      "explanation": "Operational acceptance and retained recovery evidence both matter. Shut down the footprint only after verified dependencies no longer need it."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What differs between a VM and a normal container kernel boundary?",
+      "back": "The VM boots its own guest kernel over virtual hardware. Containers use the host kernel and isolated process views."
+    },
+    {
+      "front": "Why size against surviving replicas?",
+      "back": "A rolling update or failure can reduce capacity during peak demand. Test that remaining capacity still meets the service goal."
+    },
+    {
+      "front": "What rollback gap survives image replacement?",
+      "back": "Database schema, records and external dependencies follow their own lifecycles."
+    },
+    {
+      "front": "When is a file service a better match than an object API?",
+      "back": "When consumers require shared directories, file protocols and locking semantics without architectural changes."
+    },
+    {
+      "front": "What loss scenario needs a protected older recovery point?",
+      "back": "Replicated corruption or deletion affecting the source and standby."
+    },
+    {
+      "front": "How do you calculate transferred minutes from GiB and MiB/s?",
+      "back": "Multiply the GiB by 1,024, divide by throughput, then divide seconds by 60."
+    },
+    {
+      "front": "What moves when a UCS server profile is reassigned?",
+      "back": "Supported server configuration and identities where applicable. The application data does not move with the profile."
+    },
+    {
+      "front": "Who selects among validated paths to the same FC volume?",
+      "back": "Host multipathing under a supported policy, after fabric visibility and array presentation are in place."
+    },
+    {
+      "front": "When should you retain a workload?",
+      "back": "When a verified constraint or weak return on change justifies it. Set an owner, conditions and a review date."
+    },
+    {
+      "front": "What is the relationship between Azure Catalyst and Azure Migrate?",
+      "back": "Microsoft’s current docs say Azure Catalyst is the name formerly known as Azure Migrate. Older materials still use Azure Migrate."
+    },
+    {
+      "front": "What does an isolated test migration protect?",
+      "back": "Source production authority and the surrounding estate from test-host conflicts and unintended side effects."
+    },
+    {
+      "front": "What is the irreversible cutover boundary to plan around?",
+      "back": "The first production writes acknowledged at the target that the old source has not incorporated."
+    },
+    {
+      "front": "What evidence enables decommission?",
+      "back": "Verified business workflows, no remaining unresolved consumers, tested recovery, retention approval and named acceptance."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Use one hybrid case",
+        "text": "Alder Public Services runs a Records operation that staff use at branch offices. The staff call an application programming interface for searches and obtain their daily work from a shared directory. An old batch process updates the index. The case is fictional, but the decisions have the same shape as real infrastructure decisions. The equipment you inherited is only the starting point. Your first question is what service has to remain available, which data can be lost at most, and which parties are allowed to make changes.\n\nImagine three drawings on a whiteboard. On the first, show hosts, operating systems, and processes. On the second, show the paths to storage and where data is copied. On the third, show the phases of migration and who has authority to write. Stepping among those pictures helps prevent a common reasoning mistake. A machine that starts is evidence about compute. A client that completes meaningful work is evidence about the whole application path. A restore that recreates both the data and the service is another kind of evidence.\n\nAt Alder, the application team owns Records behavior, and the infrastructure team owns the hypervisor and storage fabrics. The operations lead owns the go or no-go decision under the approved change. Bring those people together to make the thresholds measurable before debating VM sizes or cloud services. Keep the approved requirements visible throughout the rehearsal."
+      },
+      {
+        "title": "01:40 · Find the compute boundary",
+        "text": "Start with the compute drawing. Put physical CPU and memory on the bottom. A hypervisor schedules virtual machines on that hardware. The legacy process lives inside a virtual machine with its own operating system. Its vendor supports that runtime in a compatible virtual environment, so a rehost may limit change. The API workers can run in containers after their sessions and records live elsewhere. A normal container uses the kernel of its worker and runs with isolated process views and configured limits. A new API image does not boot its own guest kernel in this design. The workers themselves can be virtual machines, so the two boundaries often coexist.\n\nNow move an API instance from one image version to another. Build the image from an approved base, start one candidate, exercise an important user action, inspect logs, then let it take a portion of the work before wider rollout. When you replace the old instance, keep the records and authoritative configuration available separately. Ask where the database schema lives. If the new version changes it in a way the old version cannot read, a rollback of the image leaves the old version unable to work. Rehearse a compatible transition or another recovery action while you can still make a safe choice.\n\nMeasure the workload instead of relying on an average CPU figure. When a request grows slow, compare user latency with CPU scheduling, memory pressure and storage queueing over the same peak. At Alder, one replica handles ninety requests a second under its service target. Can three replicas serve a peak of one hundred eighty while one is unavailable and still have capacity to spare? [Pause 12 seconds.] Two survivors reach the peak exactly. That leaves no tested margin for a spike, and the database might still cap the result. Compare the scarce resource under load and under one failure before reporting a sizing conclusion."
+      },
+      {
+        "title": "04:03 · Trace storage and physical paths",
+        "text": "Now turn to the storage picture. Draw a disk, a shared directory and an object endpoint. The disk addresses blocks and the guest usually puts a filesystem on them. A share exposes file and directory operations with a protocol such as Server Message Block or Network File System. An object client uses requests against data identified by a key. Matching gigabytes tells you little about whether file locks, identity checks or update patterns will work. Treat a change of storage interface as an application decision with a compatibility test.\n\nAlder’s hypervisors run on Cisco Unified Computing System hosts. Follow the configured server profile to the adapters and boot intent, then trace the actual connections through the fabric interconnect and into upstream switching. A profile can prepare a compatible spare with repeatable settings. It does not restore guest disks. A configuration mistake in a shared template can also affect many hosts. Keep a canary and verify both management state and the workload path before scaling a profile change.\n\nA server uses two Fibre Channel fabrics to reach a disk presented by an array. Point to the Cisco MDS switch in each fabric. Zoning restricts fabric reachability, and the array maps the logical disk to its approved initiator. The host multipath software identifies usable paths to that same device and has a policy for choosing among them. Looking at two adapters or two cables is not enough. Ask whether both paths share a switch, an array controller or power. If fabric A fails and the datastore stalls, what would you check? [Pause 12 seconds.] Start on fabric B with link and fabric login. Verify zone and target presentation, then host multipath state. Use approved I/O evidence to distinguish visibility from a path that can actually carry the workload."
+      },
+      {
+        "title": "06:22 · Proof of recovery comes from a restore",
+        "text": "Stay with the storage drawing, but add time. The primary store copies recent writes to a standby. That is useful when a site or host fails and the other copy remains valid. A destructive write can also travel to the standby. Keep an earlier known good point and verify who can use it under the failure you are designing for. A snapshot can be a convenient point-in-time view. Check which base storage, identity and region it depends on. An independently protected backup can cover events that kill both the source and its nearest copy. Its value depends on having a retained, usable point and practicing how to use it.\n\nNow label two objectives. Recovery point objective is how much data you can afford to lose, expressed as time. Recovery time objective is how long the service can be unavailable in the scenario you agreed to. If the last known clean point is at eight o’clock and a destructive change starts ten minutes later, the initial recovered data is ten minutes behind the incident, assuming earlier acknowledged writes are present. The work still includes restoring, reconciling anything that follows, proving identity and network access, then running a real service check. A chart showing replication delay can help you plan. It cannot certify that a replica still contains good data.\n\nPicture an outage where both live copies return the same corrupted value. Which storage mechanisms would you try, and what would convince you that you have recovered? [Pause 12 seconds.] Preserve evidence and restore a known clean copy separately. Compare valid transactions and check the service from an approved client. Record both the observed data loss and the time until the business function works again."
+      },
+      {
+        "title": "08:31 · Switch one writer at a time",
+        "text": "Turn to the migration drawing. Discover whose work relies on the estate. A tool can show VMs or services. The owner must still explain the quiet but important jobs that only run at month end. Watch traffic over a representative period, inspect scheduled tasks and verify identities, data, names and suppliers. For each component decide whether to retain it, stop it, move it with a similar runtime, change its hosting platform or reshape its code. If a location decision says records stay in approved places, first determine which primary and secondary copies, logs and support paths are in scope. Then verify actual service configurations with the data owner before a migration. A general claim that a region is approved does not answer every copy question.\n\nMicrosoft’s current documentation calls the former Azure Migrate service Azure Catalyst. For the supported VMware case, you can replicate an initial image and bring up an isolated test copy from the ongoing replication. Run business checks on that test without letting it publish production transactions. Clean up the temporary resources after rehearsal. A supported migration tool does helpful work, but your runbook owns the decision to move clients and make a new writer authoritative.\n\nEstimate the time budget before the night itself. One hundred twenty gibibytes is about one hundred twenty-two thousand eight hundred eighty mebibytes. At eighty mebibytes per second, moving it takes about twenty-five and a half minutes. Add eighteen minutes to validate the outcome. Does that fit a forty-minute limit? [Pause 10 seconds.] No. That is already more than forty-three minutes before contingency. Seed in advance and reduce the final incremental copy. Measure sustained throughput and verify access, integrity and application behavior. A matching file count does not prove somebody can open the file or recover the service.\n\nConsider the stop point. Before the switch, the source remains authoritative even if final checks fail. After the target accepts writes, the source may no longer match. Booting the old system and pointing users back could lose those acknowledged writes. The runbook needs a rehearsed reconciliation plan or a forward recovery decision. Avoid two writers. Record who can make the decision and why.\n\nAfter the switch, follow a meaningful processing cycle and check monitoring, client behavior, access and recovery. Then measure cost and find any safe right-sizing opportunities. Do not retire a legacy source merely because the new VM responds. The business may have a quiet consumer you have not exercised. End by drawing the device, data and authority paths again. Say which observation would hold the migration and which evidence would let you retire the source. [Pause 16 seconds.]"
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "Give a four-minute briefing to the Alder migration lead. Draw one compute boundary and both block-storage paths. Explain your capacity reserve, choice of storage interface and independent recovery method. Choose which workload tier to retain or move and why. Use the 120 GiB example to make a go or no-go decision, then explain test isolation, the write switch, fallback after new writes and operational acceptance.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Defines VM and container kernel boundaries, storage interfaces, SAN zoning and multipathing, and the distinct roles of a snapshot, replica and backup."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Traces storage and dependency paths with evidence and identifies when the primary writer changes."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Names an operational cost, quantifies one bottleneck or outage-window constraint, and identifies a failure the proposed design cannot recover automatically."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Uses an Alder workload with measured evidence for a placement decision, a tested recovery path and an accountable source-retirement decision."
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "compute",
+      "type": "reading",
+      "title": "Architecture best practices for Azure Virtual Machines and scale sets",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/service-guides/virtual-machines-review",
+      "section": "Reliability strategies and Performance Efficiency checklist",
+      "minutes": 8,
+      "why": "Compare the compute, scale, update and capacity checks with the synthetic service."
+    },
+    {
+      "id": "storage",
+      "type": "reading",
+      "title": "Introduction to Azure Storage",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction",
+      "section": "Azure Storage data services",
+      "minutes": 5,
+      "why": "Match the documented disk, file and blob interfaces with each application requirement."
+    },
+    {
+      "id": "backup",
+      "type": "reading",
+      "title": "Redundancy, replication, and backup",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/reliability/concept-redundancy-replication-backup",
+      "section": "Comparison of redundancy, replication and backup and the recovery discussion",
+      "minutes": 7,
+      "why": "Separate availability from recovery after a shared destructive event."
+    },
+    {
+      "id": "cisco",
+      "type": "reading",
+      "title": "Cisco Intersight Storage Best Practices Configuration Guide",
+      "publisher": "Cisco",
+      "url": "https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/intersight/intersight-best-practice-config-guide.html",
+      "section": "Fibre Channel configuration, example server profiles and storage topology",
+      "minutes": 10,
+      "why": "See how real supported components and profile policies connect hosts to two fabrics."
+    },
+    {
+      "id": "migration",
+      "type": "reading",
+      "title": "About Azure Catalyst",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview",
+      "section": "Assessment and migration tools, supported workload categories",
+      "minutes": 6,
+      "why": "Check Microsoft’s current discovery and migration terminology and choose the tool for the source platform."
+    },
+    {
+      "id": "driver",
+      "type": "reading",
+      "title": "Migrate VMware VMs agentless with the Migration and modernization tool",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/migrate/vmware/tutorial-migrate-vmware",
+      "section": "Run a test migration and Migrate VMs",
+      "minutes": 9,
+      "why": "Compare Azure’s workflow with the isolated test, deliberate cutover and cleanup checks in the case."
+    },
+    {
+      "id": "video",
+      "type": "video",
+      "title": "Assess your Windows and Linux servers for Lift & Shift to Azure VM with Azure Migrate",
+      "publisher": "Microsoft Azure",
+      "url": "https://www.youtube.com/watch?v=QnAYoadYiGY",
+      "section": "Complete 4:42 assessment walkthrough",
+      "minutes": 5,
+      "why": "Watch the workload assessment interface. The video uses the older Azure Migrate product name."
+    }
+  ],
+  "lab": {
+    "title": "Rehearse compute capacity, cutover and recovery locally",
+    "setup": [
+      "Download the worksheet and starting case into the same temporary folder. Open a terminal in that folder with Node.js installed."
+    ],
+    "steps": [
+      "Run node readiness.mjs case.json and compare each estimate with its budget.",
+      "Explain why a passing recovery estimate cannot establish data or application integrity.",
+      "Change cutover.deltaGiB to 90; rerun and explain what changed, then exercise the failure cases."
+    ],
+    "expected": [
+      "The initial 150 GiB delta blocks the 45-minute window. At 90 GiB the transfer, validation and contingency total 42.2 minutes.",
+      "At 180 requests per second the survivors meet the peak, but fail a 10 percent reserve requirement. Raise capacity and rerun.",
+      "The actual 10-minute lost period and 95-minute service recovery meet the example objectives."
+    ],
+    "breakFix": [
+      "Set recovery.cleanPoint to an earlier time and predict how much data is lost.",
+      "Try equal or reversed timeline endpoints and interpret the result. A recovery point cannot be later than disruption."
+    ],
+    "teardown": [
+      "Delete your local copies or restore the JSON. The exercise does not call Azure or change infrastructure."
+    ],
+    "cost": "No cloud charges. The lab calculates from synthetic assumptions and never creates resources.",
+    "files": [
+      {
+        "name": "Alder migration case (JSON)",
+        "path": "labs/session-06/case.json"
+      },
+      {
+        "name": "Readiness worksheet (Node.js)",
+        "path": "labs/session-06/readiness.mjs"
+      }
+    ]
+  }
+}

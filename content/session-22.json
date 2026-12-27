@@ -1,0 +1,537 @@
+{
+  "number": 22,
+  "title": "Azure Monitor: telemetry to response",
+  "description": "Follow one Azure workload signal through collection, query, evaluation, delivery and an on-call response.",
+  "connection": "Session 21 selected Azure workload components. This supplement gives operators the observations needed to prove component behaviour and diagnose a broken alert path.",
+  "minutes": [
+    {
+      "label": "Recall the workload and user journeys",
+      "minutes": 7
+    },
+    {
+      "label": "Trace three diagrams and the underlying collection paths",
+      "minutes": 15
+    },
+    {
+      "label": "Watch the short workflow and listen to the walkthrough",
+      "minutes": 15
+    },
+    {
+      "label": "Run the local evidence lab and map to KQL",
+      "minutes": 27
+    },
+    {
+      "label": "Take the quiz and tune decisions",
+      "minutes": 16
+    },
+    {
+      "label": "Teach back the response",
+      "minutes": 10
+    }
+  ],
+  "objectives": [
+    "Distinguish platform metrics, resource logs, guest monitoring and app traces.",
+    "Follow Azure diagnostic settings, collection rules and instrumented data to their intended stores.",
+    "Read a time-bounded alert result, distinguish missing data from healthy data and verify firing separately from delivery.",
+    "Write a no-page diagnosis and a clear alert owner, alerting cost and retention decision."
+  ],
+  "diagrams": [
+    {
+      "id": "signal-collection",
+      "title": "Follow each telemetry source into the right store",
+      "alt": "Azure exposes supported resource metrics in Metrics. Selected resource log categories can be sent to Log Analytics or other destinations using diagnostic settings. The Azure Monitor Agent uses an associated Data Collection Rule for supported guest signals. Application instrumentation sends request traces and dependency telemetry through a configured Application Insights path.",
+      "mermaid": "flowchart TB\n    resource[\"Azure resource\"]\n    metrics[\"Azure Monitor Metrics · platform measurements\"]\n    diagnostic[\"Resource diagnostic settings · select categories\"]\n    machine[\"Supported VM or hybrid guest source\"]\n    dcr[\"Azure Monitor Agent and associated DCR\"]\n    app[\"Instrumented workload · requests and dependencies\"]\n    insights[\"Application Insights · configured telemetry\"]\n    workspace[\"Log Analytics workspace · tables and retention\"]\n    scope[\"Authorized analysis and alert scope\"]\n    resource --> metrics --> scope\n    resource --> diagnostic --> workspace\n    machine --> dcr --> workspace\n    app --> insights --> workspace --> scope\n",
+      "steps": [
+        {
+          "title": "Separate sources",
+          "detail": "The resource provider, guest OS and application each know different facts. Choose examples that answer a real question.",
+          "focusNodes": [
+            "resource",
+            "machine",
+            "app"
+          ]
+        },
+        {
+          "title": "Follow collection",
+          "detail": "Diagnostic settings select and route provider categories. DCRs configure collection and routing for supported agent and other ingestion paths.",
+          "focusNodes": [
+            "diagnostic",
+            "dcr",
+            "insights"
+          ]
+        },
+        {
+          "title": "Know where analysis happens",
+          "detail": "Use metric views for suitable time series and use the correct query scope and table for logs.",
+          "focusNodes": [
+            "metrics",
+            "workspace",
+            "scope"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-alert-delivery",
+      "title": "Make the alert evaluation explicit",
+      "alt": "Telemetry is scoped to an environment and branch. A rule groups samples in an evaluation window, tests threshold and volume, and fires for a qualifying result. Action routing and delivery are separate checks, and responders verify user impact and follow a runbook.",
+      "mermaid": "flowchart LR\n    source[\"Signals by resource and branch\"]\n    window[\"Rule evaluation window and aggregation\"]\n    condition{\"Threshold and sample volume met?\"}\n    verify[\"Check freshness and data gaps\"]\n    fired[\"Alert instance · time, scope and severity\"]\n    group[\"Action group and applicable processing rules\"]\n    receive[\"Delivery target · on-call or incident platform\"]\n    respond[\"Acknowledge and run scoped checks\"]\n    source --> window --> condition\n    condition -->|Yes| fired --> group --> receive --> respond\n    condition -->|No or sparse| verify\n",
+      "steps": [
+        {
+          "title": "Calculate what the rule sees",
+          "detail": "Use a fixed time window, count observations per branch, then distinguish below threshold from missing observations.",
+          "focusNodes": [
+            "source",
+            "window",
+            "condition",
+            "verify"
+          ]
+        },
+        {
+          "title": "Trace delivery",
+          "detail": "An alert instance may exist before any message was received. Confirm routing, policies and receiver evidence.",
+          "focusNodes": [
+            "fired",
+            "group",
+            "receive"
+          ]
+        },
+        {
+          "title": "Validate operator response",
+          "detail": "Rehearse acknowledgement and escalation with a runbook and customer transaction.",
+          "focusNodes": [
+            "receive",
+            "respond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing-page-path",
+      "title": "Find the first missing piece of evidence",
+      "alt": "Start from a known test event and verify it exists at the source. If it does, find it in the intended store. If the row exists, compare a query result and a rule evaluation. If an alert fired, inspect action routing, suppression and receiver acknowledgement before changing conditions.",
+      "mermaid": "flowchart TB\n    event{\"Did the source emit a known event?\"}\n    checkEmit[\"Check instrumentation or event category\"]\n    row{\"Can the correct reader query the record?\"}\n    collection[\"Check settings, association, destination and delay\"]\n    fire{\"Did the rule evaluate and fire?\"}\n    scope[\"Check evaluation scope, data freshness and threshold\"]\n    delivery{\"Did an allowed recipient confirm receipt?\"}\n    route[\"Check action group, suppression and receiver history\"]\n    runbook[\"Follow runbook and record owner and evidence\"]\n    event -->|No| checkEmit\n    event -->|Yes| row\n    row -->|No| collection\n    row -->|Yes| fire\n    fire -->|No| scope\n    fire -->|Yes| delivery\n    delivery -->|No| route\n    delivery -->|Yes| runbook\n",
+      "steps": [
+        {
+          "title": "Generate a known event",
+          "detail": "Create a representative event with a traceable ID and record expected environment, observer and time.",
+          "focusNodes": [
+            "event",
+            "checkEmit"
+          ]
+        },
+        {
+          "title": "Establish what evaluation could observe",
+          "detail": "Find the signal at its store and compare the query for the actual resource, time and conditions.",
+          "focusNodes": [
+            "row",
+            "collection",
+            "fire",
+            "scope"
+          ]
+        },
+        {
+          "title": "Check delivery and action",
+          "detail": "Distinguish a firing from notification and acknowledgement. Test receiver and follow-up instead of rewriting the threshold.",
+          "focusNodes": [
+            "delivery",
+            "route",
+            "runbook"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "4.3.6",
+      "title": "Trace Azure monitoring from source to response",
+      "description": "Choose the right signal, find it in the right scope, and prove the alert reaches an action.",
+      "tldr": [
+        "A resource metric can describe a platform condition, while provider resource logs, guest observations and instrumented requests answer different questions.",
+        "Verify the selected collection path, where data was written and its freshness independently of the query logic.",
+        "Test rule evaluation separately from action-group routing and receiver acknowledgement. Add a freshness check for missing expected data."
+      ],
+      "why": "A green aggregate or silent inbox can hide impact at one branch. Mapping evidence through collection, evaluation and delivery determines the next safe action.",
+      "concepts": [
+        {
+          "term": "Azure Monitor",
+          "meaning": "Azure’s collection, analysis and response capabilities for supported metrics, logs, traces and events."
+        },
+        {
+          "term": "Log Analytics workspace and tool",
+          "meaning": "The workspace holds scoped Azure Monitor Logs data. The Log Analytics tool queries that data using Kusto Query Language (KQL) or supported simple-mode tooling."
+        },
+        {
+          "term": "Diagnostic setting",
+          "meaning": "A resource-level configuration selecting supported resource telemetry categories and sending them to compatible destinations."
+        },
+        {
+          "term": "Data Collection Rule (DCR)",
+          "meaning": "A definition of data, transformations and destinations used by supported Azure Monitor collection scenarios, including associated Azure Monitor Agent configurations."
+        },
+        {
+          "term": "Action group",
+          "meaning": "A set of configured notifications or actions referenced by eligible alert rules. A fired rule can exist without confirmed receiver delivery."
+        },
+        {
+          "term": "Freshness",
+          "meaning": "How up to date the last observation is for a source that should produce evidence at a known cadence."
+        }
+      ],
+      "mechanism": "For Alder’s Records API, compare a platform metric with request rows by branch and code, and use application traces only when they are instrumented and available. A diagnostic setting routes applicable provider logs separately. Build a three-errors-and-20%-error condition within a five-minute window and monitor for a missing expected branch signal. Verify firing, the applicable action group, suppression rules and acknowledgement as distinct events.",
+      "diagram": "missing-page-path",
+      "diagramFocus": "Start with a known event. Find the earliest yes/no boundary that is unverified, then use the other two diagrams to trace a signal or alert detail.",
+      "tradeoffs": [
+        {
+          "option": "Use a platform metric alert",
+          "benefit": "Good fit for a supported numeric signal with appropriate frequency and scope.",
+          "cost": "Dimensions and provider semantics may lack the app, user or branch context.",
+          "when": "A clearly defined time series answers the question."
+        },
+        {
+          "option": "Use a log search alert",
+          "benefit": "Uses KQL to filter, correlate and aggregate detailed observations.",
+          "cost": "Query design, retention, ingestion timing, volume and permissions matter.",
+          "when": "A symptom depends on specific conditions or custom grouped events."
+        },
+        {
+          "option": "Use a dedicated synthetic or availability check",
+          "benefit": "Observes an expected transaction even when organic traffic is low.",
+          "cost": "Requires representative location, safe data, maintenance and sensible alert sensitivity.",
+          "when": "The team needs a trustworthy absence or user-path signal."
+        }
+      ],
+      "example": "Alder’s East branch returns three errors in five observed requests. West shows four successes and North emits no rows in the window. East fires its rule, but the receiver has no acknowledgement. A correct investigation branches into East notification routing and North signal freshness.",
+      "failure": {
+        "scenario": "The portal shows a firing but the expected engineer never received it.",
+        "decision": "Which layers do you verify before adjusting the alert threshold?",
+        "resolution": "Read alert scope and time, then check the configured action group, applicable processing rules, receiver integration and delivery or acknowledgement history. Separately verify raw telemetry where another group has no samples."
+      },
+      "explain": "Explain the collection-to-action sequence with one scope mistake, one no-data condition, and a known firing that did not reach its responder.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Where do Log Analytics queries normally run?",
+          "answer": "The portal tool queries Azure Monitor Logs using an authorized resource or workspace scope; it is distinct from the workspace that stores log data."
+        },
+        {
+          "kind": "Concept",
+          "question": "How does a resource diagnostic setting differ from an agent DCR?",
+          "answer": "A resource setting routes selected telemetry exposed by that resource. A DCR configures data and destinations for supported collection workflows such as Azure Monitor Agent data."
+        },
+        {
+          "kind": "Scenario",
+          "question": "You generate a test request and see no rows. What should you check?",
+          "answer": "Verify instrumentation or category, actual time and scope, destination, reader permissions, delay and resource identifiers before declaring a service outage."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The rule fired once but a later healthy query returns no matching errors. What can explain it?",
+          "answer": "The query may use a different window, scope, data available at evaluation or dimensions. Align the historical conditions and check actual alert history."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you design a branch availability signal?",
+          "answer": "Start from a representative customer operation, measure errors within a window and reasonable sample floor, add expected-signal freshness, define severity and rehearse delivery and response."
+        }
+      ],
+      "readingMinutes": 10,
+      "prerequisites": [
+        "Sessions 2 and 21 Azure workload patterns",
+        "Session 8 recovery and incident exercises"
+      ],
+      "checklist": [
+        "Identify source, collection method, store and scope.",
+        "Confirm the calculation and actual evaluated window.",
+        "Detect missing expected observations.",
+        "Verify notification and acknowledgement.",
+        "Set collection cost, retention and access ownership."
+      ],
+      "references": [
+        "monitor",
+        "diagnostics",
+        "dcr",
+        "queries",
+        "alerts"
+      ],
+      "exercise": "Run the downloadable synthetic five-minute replay. Locate failure, healthy data and missing evidence on different branches."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Which signal best shows whether staff at one branch complete an actual lookup?",
+      "options": [
+        "Global VM uptime only",
+        "A representative synthetic transaction or instrumented request with branch context",
+        "A build pipeline success badge",
+        "A route table entry"
+      ],
+      "correct": 1,
+      "explanation": "A user-path or instrumented result provides the staff, scope and outcome the decision needs."
+    },
+    {
+      "question": "What usually routes selected resource log categories to a Log Analytics workspace?",
+      "options": [
+        "A stored query without a collection path",
+        "A web app dependency name",
+        "An action group email receiver",
+        "The resource diagnostic setting"
+      ],
+      "correct": 3,
+      "explanation": "The resource diagnostic setting can send supported categories to eligible destinations."
+    },
+    {
+      "question": "What defines selected supported guest telemetry for the Azure Monitor Agent?",
+      "options": [
+        "An associated data collection rule",
+        "A notification index",
+        "A dashboard theme",
+        "The name of the resource group"
+      ],
+      "correct": 0,
+      "explanation": "The Azure Monitor Agent uses associated DCRs for the data collection appropriate to that scenario."
+    },
+    {
+      "question": "Which statement about Log Analytics is accurate?",
+      "options": [
+        "It is the universal receiver for each native metric alert",
+        "It creates application traces without instrumentation",
+        "It provides a way to query authorized log scopes, including data in a workspace",
+        "It is an automatic recovery service"
+      ],
+      "correct": 2,
+      "explanation": "The Log Analytics tool supports querying Azure Monitor Logs using the intended scope."
+    },
+    {
+      "question": "East has five observed requests and three failed. West has four successes. North emits nothing. Which branch should record no data?",
+      "options": [
+        "East only",
+        "North only",
+        "West only",
+        "No branch because the aggregate has samples"
+      ],
+      "correct": 1,
+      "explanation": "Monitoring logic must represent an expected but unsampled group separately instead of reporting zero errors as healthy."
+    },
+    {
+      "question": "A source sends records after the last evaluation missed them. What can you conclude?",
+      "options": [
+        "They must have been included earlier because event time is in range",
+        "The alert is guaranteed to suppress future records",
+        "The query has no scope",
+        "The exact evaluation and ingestion times matter. A later query may see records unavailable at the evaluation."
+      ],
+      "correct": 3,
+      "explanation": "Time windows and ingestion delays mean a later interactive query can return different data."
+    },
+    {
+      "question": "An alert fired and the intended on-call receiver reports no message. What is the next investigation?",
+      "options": [
+        "Review action-group routing, applicable processing rules and receiver delivery evidence",
+        "Widen the query and discard the alert instance",
+        "Add more app replicas",
+        "Change the weekend support schedule before inspecting the alert"
+      ],
+      "correct": 0,
+      "explanation": "The firing demonstrates the condition evaluated. Follow notification and receiver evidence first."
+    },
+    {
+      "question": "A new collector doubles ingest, mostly with duplicate debug events. What should you do?",
+      "options": [
+        "Always retain the events indefinitely",
+        "Disable every operational signal while negotiating price",
+        "Verify source duplication, adjust collection and retention appropriately, and replay needed alert tests",
+        "Remove authorization checks from the shared workspace"
+      ],
+      "correct": 2,
+      "explanation": "Align data volume to the operational evidence you need and preserve required controls and retention."
+    },
+    {
+      "question": "What evidence closes an alert-path rehearsal?",
+      "options": [
+        "An eyewitness says an alert may have happened",
+        "A timed synthetic event traced to the right record, alert and acknowledged receipt with a clear owner",
+        "An action group was named correctly",
+        "A chart screenshot with an unrelated time range"
+      ],
+      "correct": 1,
+      "explanation": "The rehearsal verifies each boundary, including real receiver acknowledgement."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Resource metric or trace?",
+      "back": "A metric aggregates a numerical signal over time. A trace can describe a particular request across instrumented dependencies."
+    },
+    {
+      "front": "What routes selected Azure resource logs?",
+      "back": "An applicable diagnostic setting sends supported resource data categories to chosen destinations."
+    },
+    {
+      "front": "What does an agent DCR contribute?",
+      "back": "Data definitions and destinations for an associated supported collection path, with transformations where relevant."
+    },
+    {
+      "front": "What is the difference between a workspace and Log Analytics?",
+      "back": "The workspace stores logs. The tool queries them at the selected scope."
+    },
+    {
+      "front": "Why use a minimum sample count with percent errors?",
+      "back": "At low volume one error can cause a dramatic fraction. Choose sample requirements deliberately for the service."
+    },
+    {
+      "front": "What does a fired alert prove?",
+      "back": "The configured rule recognized the condition for its evaluated scope, window and signal. It does not demonstrate message delivery."
+    },
+    {
+      "front": "What is a no-data result?",
+      "back": "An expected observation did not appear in the chosen query window and scope. It needs freshness and collection checks."
+    },
+    {
+      "front": "Which costs belong in the design?",
+      "back": "Collection volume, ingestion, retention, alert evaluation and operational effort, with exact service pricing verified when needed."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Draw the facts behind a red light",
+        "text": "Start with Alder’s Records API. Branch staff need to look up authorized records. At one instant western users are successful and eastern users report timeouts. Which evidence can separate the paths? Draw a user transaction measured from each branch, an API result, a dependency observation and a resource health measurement. A platform metric can show service load or behaviour at the Azure resource scope. A diagnostic log can describe a resource event or supported operation. An instrumented request can mention a branch context and link to a dependency span when instrumentation produces it. These signals see different parts of the path. Start with the user symptom and use evidence such as resource load in diagnosis.\n\nAzure Monitor includes ways to collect, store, analyze and respond to telemetry. For supported resources native platform metrics may already be available in Azure Monitor Metrics. When a platform exposes resource log categories, a resource diagnostic setting can select them and send them to compatible destinations such as a Log Analytics workspace. An Azure Monitor Agent can collect supported guest observations under a Data Collection Rule, commonly shortened to D C R. That relationship is a separate configuration from a resource diagnostic setting. Your application can generate requests, dependency telemetry or traces with suitable instrumentation and the configured Application Insights path. A signal does not automatically appear simply because the resource is in Azure. Verify the mechanism and destination for the signal this incident needs.\n\nThink of one question: are staff in the East branch receiving errors when actually looking up a record? Which place could provide branch, outcome and time? [Pause 12 seconds.] An instrumented request or approved synthetic probe that carries those dimensions can help. A whole-service CPU average alone cannot establish whether the failing path reached the app."
+      },
+      {
+        "title": "03:10 · Ask what the rule actually counted",
+        "text": "The Log Analytics workspace holds log data. The Log Analytics tool lets an authorised user examine that data in the relevant scope, including querying with Kusto Query Language, called K Q L. If you open Logs from a particular resource, your default scope can differ from opening it at a workspace. When comparing an alert and an interactive query, use the same relevant resources, time window and dimensions. An apparently empty table may reflect a wrong scope or reader permission rather than a collection outage.\n\nIn the lab there are three expected branches and a five-minute evaluation interval. It begins at 10:00, and a record at exactly 10:05 belongs to the next interval. East has three server errors in five observed requests. West has zero in four. North has no observations. We use both an error volume threshold and a percentage threshold. Three errors and at least twenty percent qualifies. Which branch meets that rule and which deserves a separate freshness investigation? [Pause 12 seconds.] East qualifies. West shows successful observations in the supplied interval. North has no qualifying samples, so check why you expected observations and when the last one arrived. It does not count as a branch with zero errors and good coverage. Give an on-call engineer a freshness or synthetic signal that can surface the absence.\n\nValues change as telemetry arrives. An alert query that ran on schedule may have seen fewer rows than an interactive query you run later. Compare the exact recorded evaluation time and available data against its source timestamps and expected ingestion delay. Suppose you change the query to look back an hour. It can become less sensitive to a short spike, or catch late records with more duplication or delay depending on the evaluation shape. Confirm what business outcome matters before changing thresholds. If low-volume paths still need a strong signal, a reliable synthetic probe can supply one. Avoid describing an estimate as a service guarantee."
+      },
+      {
+        "title": "06:24 · Separate firing from receiving",
+        "text": "Now suppose East meets the threshold and Azure records an alert instance. The engineer’s pager never shows a message. Follow the evaluation diagram from the firing to the actual responder. Check the alert rule references the intended action group and endpoint. Find whether a processing rule suppresses or redirects the expected action by scope and schedule. Confirm how the integration handled the payload and whether it arrived in the receiver’s history. Can the on-call team actually open enough evidence through authorized access to proceed? A path with a fired rule and no acknowledgement is a distinct fault from one with no alert.\n\nThe next time someone says nothing paged, ask which statement they mean. No signal was collected. The signal exists but the rule did not fire. The rule fired but the expected action was not invoked. Or somebody received it and did not acknowledge. These statements suggest different owning teams and different remedies. Changing the collection or threshold can create more noise while leaving the receiver path broken. In a rehearsal generate a known test event with scope and time, find it in the store, find the alert and ask the on-call recipient to confirm through the destination. Record when you sent it, when it became visible, when it fired and who could act.\n\nWhich first evidence do you ask for if the alert is in Azure but not in the incident system? [Pause 13 seconds.] Get the fired instance and its time, rule and resource scope. Compare the configured group, processing rules and delivery evidence in the incident system. If the group supports an appropriate controlled test, use it to separate receiver testing from the rest of the application. Add a full rehearsal later for the source and rule path."
+      },
+      {
+        "title": "09:14 · Design what to keep and hand off",
+        "text": "There is a cost to retaining detailed evidence. Sending every request field to a shared destination can increase billable volume and expose details responders do not need. Start with an investigation or reliability question and choose a minimum useful set of fields and retention. Understand access and retention policies and carefully decide what can be pruned or sampled. If you sample particular application events, check whether the denominator and error observations still support the alert’s use. If two logging routes duplicate the same events, a count can overstate impact. Check the sources before changing the condition. A low-volume branch with weak signals may justify an extra synthetic observation rather than the full verbose log from every process.\n\nGive the collection, workspace and alert rule owners their separate responsibilities. One team can own multiple stages, but each stage must be accountable. Make a runbook small enough to use during the call. Include the user symptom, three scope checks, the appropriate escalation and a handover back to the service owner. Keep volume, timestamps and region assumptions visible. When measuring the time from fault to response, observe detection and delivery separately from acknowledgement and restoration. This helps you decide which mechanism could improve the objective.\n\nIn your handoff give four short sentences. The first describes the transaction and where it is observed. The second shows how the observation gets into the correct store and appears in the intended query. The third explains when the rule fires and how missing evidence is handled. The fourth says who receives and tests it. [Pause 12 seconds.] Someone reading your handoff should be able to trace a failure from one branch, find the first missing observation and ask the right owner to act."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "Explain Alder’s Azure Monitor setup in four minutes. Follow one branch request through its source, collection, query, rule and on-call delivery. Explain the East, West and North replay outcomes, propose a permitted controlled test and identify an operating cost or access decision.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Distinguishes platform metric, diagnostic setting, agent DCR, workspace, Log Analytics tool and action group."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Traces ingestion, evaluation and delivery distinctly with the relevant time window and resource or branch scope."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Compares a metric alert and log query, then states how false signal, missing data, excess collection and delivery failure are handled."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Uses the replay’s three branch outcomes and establishes a verified receipt and named owner for resolution."
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "monitor",
+      "type": "reading",
+      "title": "Azure Monitor overview",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/monitor-azure-monitor",
+      "section": "Monitor applications and resources, Azure Monitor data platform and Respond to issues",
+      "minutes": 8,
+      "why": "Identify which signal type answers which kind of question."
+    },
+    {
+      "id": "diagnostics",
+      "type": "reading",
+      "title": "Diagnostic settings in Azure Monitor",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/diagnostic-settings",
+      "section": "Sources and destination requirements",
+      "minutes": 7,
+      "why": "Verify resource data routes, supported categories and monitoring limitations."
+    },
+    {
+      "id": "dcr",
+      "type": "reading",
+      "title": "Data collection rules in Azure Monitor",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview",
+      "section": "Data collection rule overview and supported scenarios",
+      "minutes": 7,
+      "why": "Distinguish guest-agent association from resource logs and other collection methods."
+    },
+    {
+      "id": "queries",
+      "type": "reading",
+      "title": "Get started with log queries in Azure Monitor Logs",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries",
+      "section": "Specify a time range and Aggregate and group results",
+      "minutes": 8,
+      "why": "Translate the synthetic exercise into a scoped summary query."
+    },
+    {
+      "id": "alerts",
+      "type": "reading",
+      "title": "Overview of Azure Monitor alerts",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview",
+      "section": "Types of alerts, recommended rules and action groups",
+      "minutes": 8,
+      "why": "Follow a firing through evaluations and delivery mechanisms."
+    },
+    {
+      "id": "log-video",
+      "type": "video",
+      "title": "Get Started with Azure Monitor Log Analytics",
+      "publisher": "Microsoft Azure",
+      "url": "https://www.youtube.com/watch?v=VoPs26G0vVM",
+      "section": "Full 1:27 demonstration",
+      "minutes": 2,
+      "why": "See the visual workflow for exploring logs before mapping it to the branch case."
+    }
+  ],
+  "lab": {
+    "title": "Replay a quiet pager and investigate one missing signal",
+    "setup": [
+      "Download the worksheet, event CSV and replay script into one folder. Node.js 18 or later is sufficient for the replay."
+    ],
+    "steps": [
+      "Before running it, predict what the rule will conclude for East, West and North in the fixed five-minute window.",
+      "Run node replay.mjs and compare the scoped counts. Record the first missing evidence for each affected branch.",
+      "Using the workbook, map the local count to KQL and the simulated delivery status to Azure alert and action-group evidence."
+    ],
+    "expected": [
+      "East meets the threshold, West has observed healthy requests, and North has no records in the window.",
+      "The 10:05 East event belongs to a later window; it must not alter these counts.",
+      "East’s simulated fired rule and unacknowledged delivery require separate investigation."
+    ],
+    "breakFix": [
+      "Add a successful North row between 10:00 and 10:05 using the supplied CSV format, run again, and distinguish new evidence from a verified monitoring pipeline."
+    ],
+    "teardown": [
+      "Restore the synthetic sample locally after the change. No Azure resources were created."
+    ],
+    "cost": "Runs locally with synthetic data. Production collection, ingest, retention and alert evaluations can incur charges.",
+    "files": [
+      {
+        "name": "Azure Monitor replay worksheet",
+        "path": "labs/session-22/monitor-workbook.md"
+      },
+      {
+        "name": "Synthetic request events (CSV)",
+        "path": "labs/session-22/requests.csv"
+      },
+      {
+        "name": "Local replay script",
+        "path": "labs/session-22/replay.mjs"
+      }
+    ]
+  }
+}

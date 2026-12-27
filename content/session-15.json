@@ -1,0 +1,842 @@
+{
+  "number": 15,
+  "title": "Enterprise mandate, capability and platform",
+  "description": "Connect public service obligations to capability maps, transition stages and a platform product.",
+  "connection": "The first session established operating decisions and governance artifacts. Here you apply those tools to a service mandate, a merged estate and an adoption roadmap.",
+  "objectives": [
+    "Trace a service obligation to a tested control and an authorized risk decision.",
+    "Show how merger constraints change cutover sequence and the target data model.",
+    "Describe platform ownership and a measurable cloud adoption outcome."
+  ],
+  "minutes": [
+    {
+      "label": "Recall",
+      "minutes": 10
+    },
+    {
+      "label": "Study the lessons and diagrams",
+      "minutes": 32
+    },
+    {
+      "label": "Work the exercise",
+      "minutes": 20
+    },
+    {
+      "label": "Take the quiz",
+      "minutes": 13
+    },
+    {
+      "label": "Teach back and consolidate",
+      "minutes": 15
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "mandate",
+      "title": "Trace mandate to evidence",
+      "alt": "A public intake outcome and risk appetite shape the service capability, controls, evidence and review.",
+      "mermaid": "flowchart LR\n A[\"Public mandate\"] --> B[\"Service capability\"]\n B --> C[\"Risk and constraints\"]\n C --> D[\"Control and owner\"]\n D --> E[\"Evidence and review\"]",
+      "steps": [
+        {
+          "title": "Trace the service",
+          "detail": "Select submission, review or retrieval as an outcome. Draw the teams and infrastructure enabling it.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Make the obligation actionable",
+          "detail": "Translate the applicable risk and data needs into an owner, test and retained evidence.",
+          "focusNodes": [
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "converge",
+      "title": "Move from two estates to a governed target",
+      "alt": "Inventory identifies duplicate services and conditions. A transition uses approved bridges while standards and the roadmap converge toward a verified target.",
+      "mermaid": "flowchart TD\n A[\"Estates A and B\"] --> B[\"Inventory and establish ownership\"]\n B --> C[\"Choose converged target\"]\n C --> D[\"Bounded bridge and work waves\"]\n D --> E[\"Verify adoption and remove old dependency\"]",
+      "steps": [
+        {
+          "title": "Inventory the seams",
+          "detail": "Look for identity, overlapping addresses, retention, supplier and support dependencies.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Move in coherent slices",
+          "detail": "Write a time-bounded bridge and decide what evidence clears it and the old path.",
+          "focusNodes": [
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "title": "Separate platform and workload ownership",
+      "alt": "A platform team operates shared capabilities and guarded templates. Product teams own services and feed outcomes back into platform investment.",
+      "mermaid": "flowchart LR\n A[\"Platform product team\"] --> B[\"Identity, connectivity and templates\"]\n B --> C[\"Workload teams\"]\n C --> D[\"User and operator outcomes\"]\n D --> A",
+      "steps": [
+        {
+          "title": "Provide a supported path",
+          "detail": "The platform team owns reusable guardrails, service quality and upgrade plans.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Track use and outcomes",
+          "detail": "Workload teams retain accountability for their applications and evidence. Feed gaps and lead times back to platform owners.",
+          "focusNodes": [
+            "C",
+            "D"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "1.1.1",
+      "title": "Architect within a regulated mandate",
+      "description": "Translate an applicable obligation into defensible decisions and evidence.",
+      "tldr": [
+        "A regulation, contract or institutional policy can constrain platform choices.",
+        "Risk appetite guides escalation and investment.",
+        "Defensible decisions connect the constraint, implementation, owner and evidence."
+      ],
+      "why": "An isolated audit screenshot can become stale even if the design account sounds persuasive.",
+      "mechanism": "Identify applicable obligations with the accountable teams. Establish what the user or data owner expects you to protect. Decide what to prevent, detect or document, choose the owner, and agree a repeatable test and evidence retention. Record residual risk and obtain an explicit decision from the role with delegated authority.",
+      "diagram": "mandate",
+      "diagramFocus": "Trace one constraint to a control owner and a retained test result.",
+      "example": "Alder’s records owners select an evidence retention requirement for case access. Engineering enables audit events and access restrictions, security checks a synthetic retrieval and denial, and the accountable manager reviews any gap at a dated checkpoint.",
+      "explain": "Name an applicable constraint, describe the test and state who can accept remaining risk.",
+      "references": [
+        "risk"
+      ],
+      "concepts": [
+        {
+          "term": "Risk appetite",
+          "meaning": "The amount and type of risk decision makers are willing to pursue or retain."
+        },
+        {
+          "term": "Evidence lineage",
+          "meaning": "The chain connecting an obligation to control test, date, change and owner."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Prevent unrestricted provisioning",
+          "benefit": "Enforces covered requests at creation",
+          "cost": "Can slow legitimate urgent work and misses paths outside its scope",
+          "when": "A measurable high-risk condition can be denied before creation"
+        },
+        {
+          "option": "Detect and escalate",
+          "benefit": "Supports supervised progress while measuring violations",
+          "cost": "Exposures can persist until detection and remediation",
+          "when": "A bounded delay is within risk appetite and control owners respond"
+        }
+      ],
+      "failure": {
+        "scenario": "The project references generic public-sector standards but gives no data or scope owner.",
+        "decision": "What should the reviewer request?",
+        "resolution": "Identify the applicable requirement with the data and risk owners, record scope and test the control before relying on the claim."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does appetite influence?",
+          "answer": "The organizational boundary for risk taking and escalation."
+        },
+        {
+          "kind": "Concept",
+          "question": "What makes evidence reviewable later?",
+          "answer": "Known test, scope, time, result, storage and ownership."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A policy says all cases are logged but retrieval fails for exports. What is next?",
+          "answer": "Identify the export path and evaluate the control coverage gap with the owner."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An on-call engineer sees a gap. Can they accept it indefinitely?",
+          "answer": "Use delegated authority, expiry, compensating controls and review evidence."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you defend a preventive control over monitoring?",
+          "answer": "Compare impact and evaluation coverage, the permitted exposure delay, emergency handling and a measured test."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Name an applicable constraint, describe the test and state who can accept remaining risk."
+      ]
+    },
+    {
+      "id": "1.1.2",
+      "title": "Trace a capability through infrastructure",
+      "description": "Map the service value stream before optimizing parts of the estate.",
+      "tldr": [
+        "A capability describes what an organization can do.",
+        "A value stream follows steps that produce a meaningful outcome.",
+        "Infrastructure constrains the outcome where dependencies limit security, time, availability or cost."
+      ],
+      "why": "Faster VM creation cannot fix a week of approval waiting or a branch name-resolution failure.",
+      "mechanism": "Start with user demand. Identify service steps, owners and waiting time. Draw dependency edges through identity, connectivity, applications and data. Separate time spent processing from time waiting. Where a bottleneck exists, ask which intervention changes its outcome and how to observe it.",
+      "diagram": "mandate",
+      "diagramFocus": "Draw the connection from a user step to two distinct infrastructure dependencies.",
+      "example": "Alder takes six hours from intake acceptance to downstream availability. The application takes seconds. An export queues until a nightly transfer and one file is rejected silently. Tracking queue time and rejected IDs provides a better investment case than changing the application compute tier.",
+      "explain": "Map an outcome to steps, dependencies, owners, and one measure that would change the decision.",
+      "references": [
+        "delivery",
+        "strategy"
+      ],
+      "concepts": [
+        {
+          "term": "Capability",
+          "meaning": "A repeatable ability such as receiving and reviewing case records."
+        },
+        {
+          "term": "Value stream",
+          "meaning": "The steps and handoffs by which a service produces an outcome."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Service-path improvement",
+          "benefit": "Targets user impact and crosses ownership boundaries",
+          "cost": "Needs evidence and coordination across teams",
+          "when": "A shared journey has a measurable bottleneck"
+        },
+        {
+          "option": "Component optimization",
+          "benefit": "Can quickly relieve a well-isolated limit",
+          "cost": "May leave the critical wait unchanged",
+          "when": "Trace evidence identifies the resource as constraining the outcome"
+        }
+      ],
+      "failure": {
+        "scenario": "A platform team reports provisioning took 5 minutes instead of 10 but total delivery still takes 8 days.",
+        "decision": "What would you measure next?",
+        "resolution": "Find the approval, integration and testing handoffs and compare their wait against active work before expanding provisioning investment."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is a capability?",
+          "answer": "An organizational ability that persists independently of one named tool."
+        },
+        {
+          "kind": "Concept",
+          "question": "What is waiting time?",
+          "answer": "Elapsed time before a step can proceed."
+        },
+        {
+          "kind": "Scenario",
+          "question": "DB response is good but branch users still fail. Next check?",
+          "answer": "Trace DNS, authorization and request results on the branch path."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Where would you measure adoption value?",
+          "answer": "At a consumer outcome such as accepted service changes with evidence, measured in comparable populations."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you decide whether to invest in a shared workflow?",
+          "answer": "Measure lead time and failures at each handoff; compare where changes reduce the total impact."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Map an outcome to steps, dependencies, owners, and one measure that would change the decision."
+      ]
+    },
+    {
+      "id": "1.1.3",
+      "title": "Plan merger and reorganization transitions",
+      "description": "Surface duplicated estates, system owners and integration sequence.",
+      "tldr": [
+        "Mergers change both technical boundaries and who may decide.",
+        "Duplicated names, address ranges and controls must be discovered early.",
+        "Each temporary bridge has an owner, permitted use and expiry."
+      ],
+      "why": "Immediate network or identity integration can widen privileges or create ambiguous routing before teams know the estate.",
+      "mechanism": "Inventory owners, identity trust, connectivity and prefix overlaps, supplier renewal dates, and data retention. Rank integration steps by business dependencies and blast radius. Choose a limited bridge for a specific workflow if justified and assign expiration. Sequence standards convergence in waves after workload and operations tests.",
+      "diagram": "converge",
+      "diagramFocus": "Identify conflict points before allowing broad shared access.",
+      "example": "Alder merges with Briar. Both advertise 10.42.0.0/16 internally. Two attachments services also use distinct directories. Keep paths segmented, identify the exact permitted application exchange, and choose a reviewed application boundary or renumbering wave before extending routing.",
+      "explain": "Show one integration dependency, a viable temporary boundary and the evidence that removes it.",
+      "references": [
+        "strategy",
+        "risk"
+      ],
+      "concepts": [
+        {
+          "term": "Overlap",
+          "meaning": "Two connected environments use identifiers or routes with conflicting meaning."
+        },
+        {
+          "term": "Transition state",
+          "meaning": "An intermediate arrangement with explicit ownership, controls and exit conditions."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Scoped coexistence",
+          "benefit": "Enables one necessary workflow before full convergence",
+          "cost": "Adds identity and network operational complexity",
+          "when": "A constrained business outcome must move early"
+        },
+        {
+          "option": "Converge before connecting",
+          "benefit": "Avoids some ambiguous shared routes and privileges",
+          "cost": "Delays early workflow integration",
+          "when": "Existing estates can remain independent through inventory and migration"
+        }
+      ],
+      "failure": {
+        "scenario": "A previously isolated network advertises the same prefix as the main campus.",
+        "decision": "Should the team peer them to see what works?",
+        "resolution": "Keep routing separated until address and trust conflicts have a chosen resolution. Test forward and return flows for the approved business path."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What can change besides systems after a merger?",
+          "answer": "Decision rights, responsibilities, supplier relationships and regulatory scope."
+        },
+        {
+          "kind": "Concept",
+          "question": "What is a bridge exit criterion?",
+          "answer": "Observed conditions and authority that allow removal by a specified point."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Two internal suffixes resolve differently across estates. First action?",
+          "answer": "Inventory authoritative zones and approve a scoped resolution and conditional forwarding plan before connecting clients."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A support contract expires before standards converge. What options?",
+          "answer": "Change the wave, negotiate limited extension or move a separable service early with tested handoff."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you sequence consolidation?",
+          "answer": "Control shared identity and address conflicts, pilot a bounded service, then group workloads by dependencies and clear documented sunset gates."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Show one integration dependency, a viable temporary boundary and the evidence that removes it."
+      ]
+    },
+    {
+      "id": "1.2.1",
+      "title": "Use a rolling target and roadmap",
+      "description": "Align future topology, data ownership and milestones with evidence.",
+      "tldr": [
+        "A target state describes durable outcomes, boundaries and owners.",
+        "A target data model expresses shared meanings, relationships and authoritative systems.",
+        "A rolling roadmap updates transition increments as new evidence arrives."
+      ],
+      "why": "A permanent target drawing cannot tell operators how mixed old and new estates will behave next month.",
+      "mechanism": "Separate stable principles from date-sensitive milestones. Model key entities, source of truth, retention constraints and synchronization. Draw current, intermediate and target boundaries. Give each increment a dependency and exit evidence. Revalidate assumptions at a scheduled cadence and update sequencing without losing decision history.",
+      "diagram": "converge",
+      "diagramFocus": "Label the entities and owners at each transition stage.",
+      "example": "Alder chooses one case identifier and an auditable owner for each case update. During transition, a legacy system maps old IDs to the canonical key and may still read attachments. A roadmap stage retires the mapping only after lookups, exports and retained artifacts validate across all migrated waves.",
+      "explain": "Describe current, transition, and target states and an evidence milestone for a data or service boundary.",
+      "references": [
+        "strategy",
+        "delivery"
+      ],
+      "concepts": [
+        {
+          "term": "Target operating state",
+          "meaning": "The intended capabilities, ownership, controls and service bounds."
+        },
+        {
+          "term": "Authoritative record",
+          "meaning": "A system or role that owns the update contract for a data object."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Rolling increments",
+          "benefit": "Adapt to measured adoption or constraints",
+          "cost": "Work requires repeatable decision and roadmap updates",
+          "when": "Conditions or dependencies change frequently"
+        },
+        {
+          "option": "Fixed milestone contract",
+          "benefit": "Sets stable accountability for supplier or legal dates",
+          "cost": "May force trade-offs when evidence invalidates assumptions",
+          "when": "External constraints make the date inflexible"
+        }
+      ],
+      "failure": {
+        "scenario": "A milestone reads complete cloud adoption with no older IDs enumerated.",
+        "decision": "What would make the plan better?",
+        "resolution": "Name the capability, the authoritative data changes, dependencies and observable exit tests including retained consumers."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What remains stable in a roadmap?",
+          "answer": "The agreed outcomes and principles until explicitly revised."
+        },
+        {
+          "kind": "Concept",
+          "question": "What should a target data model explain?",
+          "answer": "Entity meaning, relationships, identity and authoritative responsibility."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Target system has duplicate case keys. What changes?",
+          "answer": "Pause the dependent stage and define a validated uniqueness or migration mapping rule."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A supplier milestone moves forward two months. How respond?",
+          "answer": "Reassess dependent stages and propose a bounded alternative or an explicit date/risk trade-off."
+        },
+        {
+          "kind": "Design",
+          "question": "What would make quarterly roadmap reviews effective?",
+          "answer": "Review current evidence and dependencies, re-rank increments, and record decisions with affected owners."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Describe current, transition, and target states and an evidence milestone for a data or service boundary."
+      ]
+    },
+    {
+      "id": "1.2.2",
+      "title": "Design a platform as an enduring product",
+      "description": "Distinguish application delivery from reusable enablement.",
+      "tldr": [
+        "Project delivery changes a scoped workload by a date.",
+        "Platform teams support capabilities used repeatedly by product teams.",
+        "Internal consumer outcomes and ongoing ownership determine platform value."
+      ],
+      "why": "Publishing a template once leaves secure upgrades, issues and feedback with no governing team.",
+      "mechanism": "Interview workload teams on their repeated waits and constraints. Express common journeys as supported interfaces and templates backed by ownership, alerts and escape paths. Measure consumer outcomes and version upgrades. Create feedback and deprecation routes. Workload teams keep responsibility for application behavior and their data.",
+      "diagram": "product",
+      "diagramFocus": "Follow feedback from operators back to an engineering investment.",
+      "example": "Alder offers an approved intake environment with network and audit defaults. The team owns subscription vending and escalation. The intake developers still own application authorization and acceptance. Review monthly time to first approved deployment and no-override success.",
+      "explain": "State the platform contract, workload team boundary, and one metric connecting the product to consumer outcomes.",
+      "references": [
+        "product",
+        "landing"
+      ],
+      "concepts": [
+        {
+          "term": "Internal consumer",
+          "meaning": "A team using a self-service capability to deliver or operate an application."
+        },
+        {
+          "term": "Service contract",
+          "meaning": "A published promise about supported use, interfaces, service level and lifecycle."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Shared enabling product",
+          "benefit": "Reuses safe mechanics and provides predictable entry points",
+          "cost": "Needs a durable team and version management",
+          "when": "Multiple teams repeat a common workflow"
+        },
+        {
+          "option": "One-project implementation",
+          "benefit": "Can move faster for an isolated exceptional workload",
+          "cost": "Repeated one-offs create support variance",
+          "when": "A bounded or unique workload cannot use common service safely"
+        }
+      ],
+      "failure": {
+        "scenario": "A template repository releases a new version but consumers have no upgrade route.",
+        "decision": "What is missing?",
+        "resolution": "Define supported versions, owner, transition, rollback and migration evidence, then capture friction via consumer feedback."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Who is a platform product consumer?",
+          "answer": "A workload team using common deployment or operational capabilities."
+        },
+        {
+          "kind": "Concept",
+          "question": "What should service ownership cover over time?",
+          "answer": "Support, upgrades, service measures, feedback and retirement."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Adoption is high because all teams are required to use the portal. Does this prove value?",
+          "answer": "No. Measure wait time, failure rate, unsupported cases and outcomes for comparable workflows."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A platform template prevents necessary different controls. What next?",
+          "answer": "Assess the underlying need, supported extension or approved exception with a dated owner."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you choose the first platform capability?",
+          "answer": "Prioritize repeated measurable waits and risks, pilot with representative consumers, and measure before and after."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "State the platform contract, workload team boundary, and one metric connecting the product to consumer outcomes."
+      ]
+    },
+    {
+      "id": "1.2.3",
+      "title": "Connect adoption strategy to landing zones",
+      "description": "Turn business drivers into a governed cloud operating model.",
+      "tldr": [
+        "A strategy explains the business outcome and criteria for adopting cloud.",
+        "A landing zone provides a governed foundation for workloads.",
+        "A paved road packages a supported path with defaults and an explicit exception route."
+      ],
+      "why": "Workloads moved first and governed later can create duplicated controls and unexpected shared costs.",
+      "mechanism": "Choose adoption drivers first: agility, facility exit, resilience or other measurable result. Establish the operating model and decision rights. Use landing-zone design areas to allocate shared and workload responsibilities, then implement the smallest useful paved road. Track adoption and workload outcomes and periodically test exceptions.",
+      "diagram": "product",
+      "diagramFocus": "Find the shared capability and show where application-level ownership remains.",
+      "example": "Alder must leave a facility by June. Its first Azure environment requires controlled private connectivity, centralized logging and a tested workload approval path. It pilots a low-impact app and preserves fallback while site and identity dependencies are mapped.",
+      "explain": "Describe one cloud adoption driver, a shared platform control, a workload responsibility, and a measurable result.",
+      "references": [
+        "landing",
+        "strategy",
+        "product"
+      ],
+      "concepts": [
+        {
+          "term": "Platform landing zone",
+          "meaning": "Shared identity, management or connectivity foundation that supports workloads in Azure adoption."
+        },
+        {
+          "term": "Application landing zone",
+          "meaning": "A governed workload environment with delegated responsibility, policies and platform integrations."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Governed workload vending",
+          "benefit": "Repeatable policy, connectivity and evidence",
+          "cost": "Requires shared platform investment and supported variation",
+          "when": "Many teams need the same controls"
+        },
+        {
+          "option": "Small centrally managed environment",
+          "benefit": "Low initial complexity for a narrow bounded need",
+          "cost": "May require redesign as ownership, isolation or scale grows",
+          "when": "Limited scope and evidence that central operations can serve it"
+        }
+      ],
+      "failure": {
+        "scenario": "The cloud program has a subscription count target and no service outcomes.",
+        "decision": "What question would you ask?",
+        "resolution": "Ask which business problem the move improves and name the metric and baseline, before choosing landing zone controls or scale of migration."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does a landing zone provide?",
+          "answer": "A governed foundation with shared or workload environment capabilities and ownership."
+        },
+        {
+          "kind": "Concept",
+          "question": "What makes a path paved?",
+          "answer": "It is documented, supported, repeatable and within an agreed guardrail."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Migration depends on a central egress path. What should be measured?",
+          "answer": "Throughput, availability and policy along the workload’s real path, plus cost and recovery ownership."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A workload needs an alternate control. How do you proceed?",
+          "answer": "Evaluate requirement and risk, choose supported variation or a time-bound authorized exception."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you phase cloud adoption for a fixed facility exit?",
+          "answer": "Define scope, verify foundations, choose representative waves and measure cutover, service outcome and retirement."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Describe one cloud adoption driver, a shared platform control, a workload responsibility, and a measurable result."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "risk",
+      "title": "The NIST Cybersecurity Framework (CSF) 2.0",
+      "publisher": "NIST",
+      "url": "https://www.nist.gov/cyberframework",
+      "section": "CSF 2.0 and Govern",
+      "minutes": 7,
+      "why": "Connect risk governance and roles to the evidence an organization needs.",
+      "type": "reading"
+    },
+    {
+      "id": "strategy",
+      "title": "Strategy for Azure adoption",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/strategy/azure-adoption-strategy",
+      "section": "Business drivers and desired outcomes",
+      "minutes": 8,
+      "why": "Link cloud investment to a rationale and measurable outcomes.",
+      "type": "reading"
+    },
+    {
+      "id": "landing",
+      "title": "What is an Azure landing zone?",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/",
+      "section": "Design areas and platform versus application landing zones",
+      "minutes": 8,
+      "why": "See where common controls and workload responsibilities sit.",
+      "type": "reading"
+    },
+    {
+      "id": "product",
+      "title": "Platforms White Paper",
+      "publisher": "CNCF TAG App Delivery",
+      "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+      "section": "Platform as a product and platform capabilities",
+      "minutes": 8,
+      "why": "Distinguish a lasting product for delivery teams from one project.",
+      "type": "reading"
+    },
+    {
+      "id": "delivery",
+      "title": "Service Manual",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/service-manual",
+      "section": "User research, measuring success, and agile delivery",
+      "minutes": 6,
+      "why": "Map infrastructure decisions back to outcomes users rely on.",
+      "type": "reading"
+    }
+  ],
+  "resourceNote": "Work through the visual case paths, then use the selected public guidance to verify the obligation, platform, and cloud adoption terms.",
+  "lab": {
+    "title": "Write Alder’s first capability and convergence map",
+    "cost": "Use paper or any local diagram tool with the synthetic Alder and Briar facts.",
+    "setup": [
+      "Draw current branch intake and identify the authoritative case key.",
+      "Assume the estates share 10.42.0.0/16 and differ in attachment identity."
+    ],
+    "steps": [
+      "Mark one applicable hypothetical obligation and its test owner.",
+      "Map one temporary bridge with an expiry, paths and access tests.",
+      "Sketch two roadmap milestones and a supported platform contract for the new workload."
+    ],
+    "expected": [
+      "The bridge resolves one business need without broadly merging the ranges.",
+      "The platform service has a named owner and measurable consumer outcome."
+    ],
+    "breakFix": [
+      "Remove approved identity trust and name the bridge check that now blocks a rollout.",
+      "Add a reporting client using old IDs and revise retirement criteria."
+    ],
+    "teardown": [
+      "Keep the synthetic drawing for retrieval practice."
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What makes an audit assertion defensible?",
+      "options": [
+        "A screenshot with no date.",
+        "An applicable obligation, owned test and retained evidence.",
+        "Install the same tool a peer uses."
+      ],
+      "correct": 1,
+      "explanation": "Evidence should establish scope, responsibility, test and observed result."
+    },
+    {
+      "question": "What is a business capability?",
+      "options": [
+        "A repeatable ability such as accepting a case.",
+        "A set of switch serials.",
+        "An annual cloud invoice."
+      ],
+      "correct": 0,
+      "explanation": "A capability describes what the organization can accomplish."
+    },
+    {
+      "question": "A nightly queue delays a 1-second service. Where might the highest impact change be?",
+      "options": [
+        "Horizontal scaling of the quick step.",
+        "Changing switch brands.",
+        "The transfer and rejected files that govern elapsed time."
+      ],
+      "correct": 2,
+      "explanation": "Optimize the step controlling the outcome."
+    },
+    {
+      "question": "Two merged estates announce identical internal prefixes. Which is defensible?",
+      "options": [
+        "Join them immediately.",
+        "Keep paths segregated and design reviewed conflict handling.",
+        "Assume DNS removes routing ambiguity."
+      ],
+      "correct": 1,
+      "explanation": "Routing ambiguity and trust consequences need explicit resolution."
+    },
+    {
+      "question": "What belongs in the target data model?",
+      "options": [
+        "Meaning, relationships and authority for key records.",
+        "Only the largest server size.",
+        "Only the project owner’s title."
+      ],
+      "correct": 0,
+      "explanation": "Stable data semantics and authoritative ownership survive infrastructure changes."
+    },
+    {
+      "question": "What makes a temporary bridge safe to remove?",
+      "options": [
+        "The roadmap quarter ends.",
+        "A new subnet was created.",
+        "Observed exit conditions clear and the named owner authorizes removal."
+      ],
+      "correct": 2,
+      "explanation": "Retirement requires evidence of the missing dependency and applicable obligations."
+    },
+    {
+      "question": "Which is evidence of a platform team’s consumer value?",
+      "options": [
+        "Templates published.",
+        "Median time to first governed deployment fell for comparable teams.",
+        "Budget spent."
+      ],
+      "correct": 1,
+      "explanation": "Compare a consumer outcome with an appropriate population and baseline."
+    },
+    {
+      "question": "Which responsibility remains with workload teams using centrally managed logging?",
+      "options": [
+        "Authorization and correctness of the application.",
+        "Every identity platform integration.",
+        "All oversight of platform upgrades."
+      ],
+      "correct": 0,
+      "explanation": "Shared capabilities support the app; application behavior remains a workload responsibility."
+    },
+    {
+      "question": "Cloud adoption count is rising and case retrieval time is worsening. What should guide priorities?",
+      "options": [
+        "Count more subscriptions.",
+        "Select the most complex landing zone.",
+        "Investigate and measure the intended service outcome and dependencies."
+      ],
+      "correct": 2,
+      "explanation": "Workload count alone does not establish business value."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What distinguishes a constraint from a control?",
+      "back": "A constraint defines what must be respected. A control implements, detects, or verifies behavior under it."
+    },
+    {
+      "front": "What is a value stream?",
+      "back": "The steps and handoffs that produce a service outcome."
+    },
+    {
+      "front": "What does merger discovery inspect?",
+      "back": "Addresses, identity trust, data ownership, suppliers and service dependencies."
+    },
+    {
+      "front": "What is an authoritative source?",
+      "back": "An accountable system or role that owns the update contract for a record."
+    },
+    {
+      "front": "How does a platform operate as a product?",
+      "back": "Listen to consumers, support a contract, own upgrades and measure usage outcomes."
+    },
+    {
+      "front": "What connects adoption investment to strategy?",
+      "back": "An explicit business driver, scope, baseline and outcome."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Follow a request to the mandate",
+        "text": "A branch submits a case. The portal returns a confirmation, and someone later retrieves the case and attachments. Start with that sequence because it gives you a way to inspect architectural claims. The service is part of an organizational mandate, but the mandate is not an infrastructure specification. The data owner and risk team determine which obligations apply and what evidence reviewers may ask for. A platform architect translates those requirements into choices affecting paths, ownership, controlled access and time. Suppose evidence for case access needs to remain retrievable. Ask who owns the event generation, where records are retained, what a useful query returns, and how administrators are prevented from silently reading or modifying records outside their role. A synthetic retrieval and denial builds a proof you can run again. One screenshot can show a control observed once. Add its scope, time, result, configuration or change version and owner so it remains interpretable. There may be an exposure outside of the tested path. Name it, compare it with agreed risk criteria, and share it with the person delegated to decide. Engineers inform the choice and have a role in remediation. The operating mandate and delegated authority tell you who can accept a remaining gap. Pause and pick one control for attachment retrieval. What scope do you claim, and what test would establish it?"
+      },
+      {
+        "title": "02:16 · Locate the delay",
+        "text": "A capability describes what the organization can repeatedly do. Receiving and processing an intake is a capability. A value stream traces a request from submission until a meaningful result reaches someone. Draw the steps and put an owner above each. Mark the active processing time and the separated wait. A server upgrade can reduce a database step from two seconds to half of a second. If a scheduled export waits six hours and a rejected file remains invisible until next day, the service time may barely move. Use a synthetic case ID and compare timestamps at acceptance, transfer, receipt and attachment retrieval. High queue age at a handoff tells you what validation to conduct before spending on compute. Changes can transfer wait or cost to another team. Measure the service outcome, the diagnostic signals and any risk introduced by faster processing. If a capability relies on a public mandate, include the place where access must be verified and the on-call owner for recovery. Now choose a delay that a platform team could safely remove. Outline a before and after measurement for comparable branches and a test that would reveal an unexpected loss of required controls."
+      },
+      {
+        "title": "03:57 · Join estates in controlled waves",
+        "text": "Alder acquires Briar. Both use the same internal address range and have separate assumptions about identity and record custody. There is pressure to join the networks before discovering which branches depend on either range. First inventory ownership, routers, DNS authority, supplier terms and app data. Ask which actual service needs to cross the boundary this month. Connecting two routes with identical destination prefixes can make reachability ambiguous or redirect a path, depending on the routing design. An application exchange with strict authorization may let one necessary flow operate while routing conflict is resolved. Its cost is an additional component, latency and an owner who needs to support and remove it. A cross-estate route can be justified if the addressing, intended access, return path and enforcement are designed and validated. It also changes whose incidents and controls affect both locations. Do not promise a generic merger recipe. Map the dependency, select a pilot that exercises it, and write the date and exit evidence for any bridge. Before moving the next group, verify what the current group proved and what conditions it did not cover. In the exercise, two estates use ten dot forty-two dot zero dot zero slash sixteen. Draw their boundaries. Add one allowed application exchange and name the access, routing and retirement owner."
+      },
+      {
+        "title": "05:54 · Keep the roadmap tied to data",
+        "text": "The target needs a handle on authoritative data. Case identifiers can change form through migration, but the service must be able to locate the right intake record when somebody supplies an older number. Decide how the canonical key is allocated, how a mapping is stored and protected, and which system may update it during coexistence. That is part of the data model. A network drawing needs complementary views for the data and operational ownership because route health will not show whether two records conflict. Make the current path, transition path and target state explicit. A roadmap stage can be as narrow as moving all members of a ready group while retaining older ID lookup until the verified support window closes. Document the current assumption, milestones, cost and dependency. Revisit sequencing when proof changes. For fixed legal, contract or facility deadlines, a new assumption can force an explicit trade-off among budget, scope and risk. A clean-looking target six quarters out cannot answer a responsibility question next week. Pause and describe one old-to-new identifier mapping. Say how you would verify it and what users must be able to do before you retire it."
+      },
+      {
+        "title": "07:53 · Offer a supported path",
+        "text": "The platform team at Alder is asked to eliminate repeat work when engineering teams create an intake environment. Start with the consumers. Ask which handoffs they repeat, where they wait and what workarounds they use. A reusable self-service deployment path might configure a network and an audit destination in a known scope. It needs an owner and an interface that teams can actually use. Record service measures and escalation. Publish upgrade and deprecation details. Some legitimate workloads cannot use the default path, so supply a supported variation or exception with evidence and an authorized expiry. The workload team still owns application permissions, behavior and data. Shared audit shipping establishes one dependency. It cannot decide which person may read which case. Track the time from a ready request to first approved deployment, then examine failure rates and manual exceptions. Seeing more launches may mean adoption or a general change in project volume. Compare like cohorts and include how much work remains outside the system. A good product observation might be that teams consistently establish the same audit requirement with less waiting and fewer gaps. Pause and name one metric, its baseline population and the operational owner for the supported path."
+      },
+      {
+        "title": "09:58 · Apply an adoption strategy",
+        "text": "Alder plans a facility exit by June. Shutting down hosts is one observable milestone, but the goal includes preserving branch intake. Decide which services move, which retire, and what service ownership and retention survive. Map the Azure landing zone areas to these needs. The platform team's responsibilities might include shared connectivity, identity integration, management and baseline policy. Application teams receive governed workload environments and own their own request behavior, data and agreed service checks. A paved road gives them a practical supported way to follow these decisions, including a request and a process for justified deviations. You can start with one representative low-impact application and verify the network route, key access, and log completeness. Expanding later requires a record of what changed in the tests and whether the target delivers the business outcome. For the teach-back, draw the service capability, one applicable control and the evidence chain. Then show the two estates and how the application exchange moves into the future path. Finish with a distinction between the platform contract and the application team's responsibilities. Name one metric that would make you change the roadmap. If you can tell that story in plain language and pick the right owners, the tools will fit into the architecture rather than dictate it."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "In 3–5 minutes, trace a branch intake mandate to a control and evidence. Then draw the earliest usable merger transition, name the authoritative data owner, and explain what the platform team will offer repeatedly.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Distinguish obligation, risk appetite, capability, target data and shared platform responsibility."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Walk from observed flow through integration sequencing, guardrails and measured ownership."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Explain transition exposure, bridge cost, exception authority and one failure to test."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Use the duplicate address example and name one plan-changing outcome measure."
+      }
+    ]
+  }
+}

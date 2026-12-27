@@ -1,0 +1,856 @@
+{
+  "number": 17,
+  "title": "Blueprints, standards and proportionate review",
+  "description": "Make quality constraints testable and route ordinary and exceptional changes through the right decisions.",
+  "connection": "Use the ownership and evidence skills from earlier sessions to define and verify a small body of standards people can actually use.",
+  "objectives": [
+    "Map logical design decisions to deployed paths and measurable acceptance criteria.",
+    "Choose when to use standards, reference designs, playbooks and reusable blocks.",
+    "Classify changes by risk and design healthy review and feedback loops."
+  ],
+  "minutes": [
+    {
+      "label": "Recall",
+      "minutes": 10
+    },
+    {
+      "label": "Study the lessons and diagrams",
+      "minutes": 32
+    },
+    {
+      "label": "Work the exercise",
+      "minutes": 20
+    },
+    {
+      "label": "Take the quiz",
+      "minutes": 13
+    },
+    {
+      "label": "Teach back and consolidate",
+      "minutes": 15
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "blueprint",
+      "title": "Connect functional and deployed views",
+      "alt": "People and integration responsibilities in the logical view map to actual components, trust boundaries and routes in the deployment view.",
+      "mermaid": "flowchart TD\n A[\"User → intake → attachment<br/>logical and trust boundaries\"] --> B[\"Map identities and flows\"]\n B --> C[\"Branch → DNS and enforcement → cloud workloads<br/>deployment view\"]\n C --> E[\"Verify request, denial and recovery paths\"]",
+      "steps": [
+        {
+          "title": "Define the intent",
+          "detail": "Show workflow, data and trust responsibilities before assigning components.",
+          "focusNodes": [
+            "A"
+          ]
+        },
+        {
+          "title": "Trace deployment",
+          "detail": "Map placement and authorization, then confirm routing, dependency behavior and evidence.",
+          "focusNodes": [
+            "B",
+            "C",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patterns",
+      "title": "Publish a pattern with proof and ownership",
+      "alt": "A recurring need becomes a standard, reference architecture and maintained implementation path through feedback and practical validation.",
+      "mermaid": "flowchart LR\n A[\"Recurring consumer need\"] --> B[\"Standard: requirement\"]\n A --> C[\"Reference: worked design\"]\n C --> D[\"Implementation and playbook\"]\n B --> D\n D --> E[\"Evidence and feedback\"]\n E --> B",
+      "steps": [
+        {
+          "title": "Separate what and how",
+          "detail": "Describe the required outcome and applicability in the standard. Show the working option and its assumptions in the reference.",
+          "focusNodes": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Prove and maintain",
+          "detail": "Use a versioned building block or playbook. Check real consumption and update with community feedback.",
+          "focusNodes": [
+            "D",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "title": "Match enforcement to risk",
+      "alt": "A lightweight automated baseline validates routine work, known deviations get an authorized review, and higher-risk changes receive a structured design decision.",
+      "mermaid": "flowchart TD\n A[\"New design or change\"] --> B[\"Collect evidence and classify impact\"]\n B --> C{\"Within tested baseline?\"}\n C -->|yes| D[\"Automated check and record\"]\n C -->|no| E[\"Owner reviews risk and exception\"]\n E --> F[\"Accept with terms or redesign\"]\n F --> G[\"Verify and revisit\"]",
+      "steps": [
+        {
+          "title": "Classify with evidence",
+          "detail": "Use blast radius, state impact, novelty, regulation and reversibility. Agree who can decide.",
+          "focusNodes": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Keep the routine path short",
+          "detail": "Automate stable criteria within their coverage. Send judgment and exception decisions to the delegated reviewer.",
+          "focusNodes": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "2.1.2",
+      "title": "Build logical and physical solution views",
+      "description": "Show what integrates and how the deployed system fulfills it.",
+      "tldr": [
+        "A logical view shows responsibilities, information and trust relationships.",
+        "A physical or deployment view maps these roles to concrete locations and components.",
+        "Integration patterns determine coupling, failure handling and evidence."
+      ],
+      "why": "A single picture can conceal shared failure domains, ambiguous ownership, or an integration that has nowhere to retry.",
+      "mechanism": "Draw users, workflows, interfaces, data and trust boundaries. Choose interaction semantics such as synchronous request, queued handoff or batch. Then map those choices to availability placement, routing, identities, monitoring points and operational owners. Trace one request and one failure across both views and label assumptions.",
+      "diagram": "blueprint",
+      "diagramFocus": "Trace the attachment use case from intent to route and evidence.",
+      "example": "Alder logically accepts a case, stores metadata and transfers a copy for review. In deployment, branch DNS directs a private endpoint through a governed path. A separate worker exports accepted IDs with idempotent handling and measures queue age.",
+      "explain": "Walk one request and one failure through the logical and deployment views, naming who observes each.",
+      "references": [
+        "views",
+        "framework"
+      ],
+      "concepts": [
+        {
+          "term": "Logical view",
+          "meaning": "An abstraction of responsibilities and interactions independent of specific placement."
+        },
+        {
+          "term": "Deployment view",
+          "meaning": "Mapping of software and dependencies onto physical or virtual infrastructure."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Synchronous API",
+          "benefit": "Rapid response and explicit result",
+          "cost": "Caller sees latency and failures in downstream dependencies",
+          "when": "An immediate outcome is required and budgets align"
+        },
+        {
+          "option": "Queued integration",
+          "benefit": "Buffers and decouples processing time",
+          "cost": "Adds delay, retries, reconciliation and duplicate handling",
+          "when": "Work can be accepted before downstream completion"
+        }
+      ],
+      "failure": {
+        "scenario": "The reference diagram says transfer but has no success boundary.",
+        "decision": "What would you ask the author?",
+        "resolution": "Clarify whether acceptance means durable enqueue or completed retrieval, and define data ownership, replay, deduplication and evidence."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is the purpose of a logical view?",
+          "answer": "Clarify responsibilities and relationships at a useful level of abstraction."
+        },
+        {
+          "kind": "Concept",
+          "question": "What changes in a deployment view?",
+          "answer": "Placement, concrete links, enforcement and failure domains become explicit."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Adding a queue hides transfer failures from callers. What evidence helps?",
+          "answer": "Queue age, retries, dead letter handling and reconciliation against accepted IDs."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A logical trust boundary maps to no deployed check. What now?",
+          "answer": "Specify and test the actual enforcement before asserting control."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you select synchronous or queued transfer?",
+          "answer": "Compare time needs, downstream behavior, failure and replay semantics, and verification."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Walk one request and one failure through the logical and deployment views, naming who observes each."
+      ]
+    },
+    {
+      "id": "2.1.3",
+      "title": "Make non-functional requirements testable",
+      "description": "Write measurable quality constraints and distinguish acceptance from aspirations.",
+      "tldr": [
+        "A quality requirement names a scenario and measurable response.",
+        "Use percentiles, allowed errors, time windows and boundaries where appropriate.",
+        "Cost, security, recovery and observability can constrain one another."
+      ],
+      "why": "“Secure and resilient” can mean arbitrary decisions during delivery without a shared test.",
+      "mechanism": "Start from an outcome and define measurement source, population, load, time window and fallbacks. Set clear success, security denial and recovery conditions. For cost include expected load, billing rates or unit economics and bounds. For observability specify what the operator sees, where and within what time. Assign owner and decide how conflicts are handled.",
+      "diagram": "blueprint",
+      "diagramFocus": "Follow the requirement to the client probe, the network boundary and an operational test.",
+      "example": "Alder accepts 500 eligible branch submissions in 30 minutes at p95 under two seconds, retrieves all accepted IDs and denies a test persona absent an allowed role. Alert verification checks that sustained failures reach the on-call contact within five minutes.",
+      "explain": "Write a testable latency, access or recovery requirement with a failure signal and acceptance owner.",
+      "references": [
+        "framework",
+        "objectives"
+      ],
+      "concepts": [
+        {
+          "term": "Quality scenario",
+          "meaning": "The initiating condition, scope and expected measurable behavior."
+        },
+        {
+          "term": "Acceptance threshold",
+          "meaning": "A bounded result and approved measurement rule used to judge a quality claim."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Single default threshold",
+          "benefit": "Easy to teach and automate",
+          "cost": "Can misfit different workload risks",
+          "when": "Many applications share genuine outcome expectations"
+        },
+        {
+          "option": "Risk-tiered thresholds",
+          "benefit": "Spends effort in proportion to business need",
+          "cost": "Requires classification and reevaluation",
+          "when": "Workflows have clearly different impact and objectives"
+        }
+      ],
+      "failure": {
+        "scenario": "A quote promises 99.9% availability with undefined traffic and no measurement point.",
+        "decision": "What is missing?",
+        "resolution": "Specify eligible events, success and allowed omissions, time window, measurement and owner. Clarify whether the number is a target or contractual agreement."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does p95 say?",
+          "answer": "At least about 95% of measured values are at or below the stated percentile value under the chosen calculation."
+        },
+        {
+          "kind": "Concept",
+          "question": "What turns secure into a test?",
+          "answer": "A specified persona and action, policy expectation and observable allow or deny result."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Tests check latency only at the app host. What else?",
+          "answer": "Measure at the user boundary for the defined cohort."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Keeping all logs doubles projected cost. How choose retention?",
+          "answer": "Use applicable obligations and diagnostic needs, tier data appropriately and verify both retrieval and cost."
+        },
+        {
+          "kind": "Design",
+          "question": "Which dimensions are required for a good testable objective?",
+          "answer": "Scenario, scope, workload, target, window, method and accountable owner."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Write a testable latency, access or recovery requirement with a failure signal and acceptance owner."
+      ]
+    },
+    {
+      "id": "2.1.4",
+      "title": "Publish standards, patterns and building blocks",
+      "description": "Choose the artifact that makes a desired decision repeatable.",
+      "tldr": [
+        "A standard specifies an enforceable requirement and where it applies.",
+        "A reference architecture illustrates one coherent solution under stated assumptions.",
+        "Patterns, playbooks and building blocks support repeatable work and response."
+      ],
+      "why": "A diagram labeled mandatory can force teams to guess what to preserve and which technology choices are examples.",
+      "mechanism": "Write outcomes and applicability in the standard with owner, test, review cycle and exception. Publish a reference path showing trade-offs and non-target cases. Provide scoped template or instructions with version and upgrades. Track adopters, failure modes and issues through maintenance feedback. Permit alternatives that meet requirements through approved evidence.",
+      "diagram": "patterns",
+      "diagramFocus": "Follow the same need from requirement to proof, implementation and feedback.",
+      "example": "Alder requires access to intake to be authenticated and observable with one tested non-authorized role. The reference uses a private endpoint and a specific access chain. A second product proves the same external outcome on an approved path using different infrastructure.",
+      "explain": "Choose one requirement and illustrate it as a standard, reference diagram and supported block.",
+      "references": [
+        "framework",
+        "views",
+        "launch"
+      ],
+      "concepts": [
+        {
+          "term": "Pattern",
+          "meaning": "Reusable solution shape for a recurring problem under specific conditions."
+        },
+        {
+          "term": "Playbook",
+          "meaning": "Operational sequence that guides actions and validation."
+        },
+        {
+          "term": "Building block",
+          "meaning": "Versioned component or contract that teams can assemble into solutions."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Outcome-focused standard",
+          "benefit": "Lets teams meet a control with different healthy mechanisms",
+          "cost": "Requires precise tests and reviewer judgment",
+          "when": "Effect matters more than vendor choice"
+        },
+        {
+          "option": "Prescriptive supported building block",
+          "benefit": "Reduces setup and maintenance variance",
+          "cost": "Can constrain reasonable variation or tie choices together",
+          "when": "A recurring workload genuinely benefits from homogeneous implementation"
+        }
+      ],
+      "failure": {
+        "scenario": "Two product teams fork the approved building block to change one interface.",
+        "decision": "What can the platform team do?",
+        "resolution": "Measure the underlying need, add a supported parameter or alternate usage with versioning, and agree an upgrade path for existing forks."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What distinguishes standard and reference architecture?",
+          "answer": "One specifies required outcomes and boundaries; the other illustrates a workable design and assumptions."
+        },
+        {
+          "kind": "Concept",
+          "question": "What should a playbook specify?",
+          "answer": "Trigger, procedure, owner, evidence and result or stop condition."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A template is popular but lacks dependency updates. What is missing?",
+          "answer": "Version ownership, support policy, upgrade path and tests."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A team has another equivalent solution. How assess it?",
+          "answer": "Evaluate the standard’s testable outcomes and boundaries, then approve under the published process."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you prevent standards from becoming stale?",
+          "answer": "Give them owners and checkpoints, collect feedback and test evidence, and version changes with governance."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Choose one requirement and illustrate it as a standard, reference diagram and supported block."
+      ]
+    },
+    {
+      "id": "2.2.3",
+      "title": "Design a proportionate review",
+      "description": "Spend scarce human attention on changes that need judgment.",
+      "tldr": [
+        "Review depth should follow impact, novelty and reversibility.",
+        "Publish a predictable fast path for changes within accepted patterns.",
+        "Use higher-risk review to surface options, authority, evidence and stopping conditions."
+      ],
+      "why": "An opaque review queue can train teams to split work or bypass consultation rather than improve design.",
+      "mechanism": "Classify by affected users, data, shared dependencies, irreversible state changes and new obligations. Allow routine designs to present machine-verifiable evidence. Request written context, diagrams and alternatives for high-risk changes and agree response targets. Provide feedback with rationale and validate outcomes after approval.",
+      "diagram": "review",
+      "diagramFocus": "Classify before choosing automated checks or a full design decision.",
+      "example": "Alder approves standard namespace deployment on lint and planned policy proof. A new shared egress design triggers a staffed review for identity, inspection throughput and failure boundary. Both processes are recorded, with different evidence and authority.",
+      "explain": "Classify a design’s blast radius and explain what evidence and authority it needs.",
+      "references": [
+        "launch",
+        "policy"
+      ],
+      "concepts": [
+        {
+          "term": "Risk tier",
+          "meaning": "Category determining required reviewers, proof and decision authority."
+        },
+        {
+          "term": "Fast path",
+          "meaning": "Known pattern and pre-agreed evidence checked with low coordination cost."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Routine review with proof",
+          "benefit": "Keeps known low-risk work moving",
+          "cost": "Depends on useful tests and correctly scoped classification",
+          "when": "Same controls and failure boundaries are already validated"
+        },
+        {
+          "option": "Structured high-risk review",
+          "benefit": "Surfaces residual risk and cross-team conditions",
+          "cost": "Consumes staffed reviewer time",
+          "when": "Change impairs shared systems, carries exception or changes data ownership"
+        }
+      ],
+      "failure": {
+        "scenario": "A program asks reviewers to classify 16 independent changes to the same gateway as routine.",
+        "decision": "What would be missing from single-change classification?",
+        "resolution": "Assess cumulative and concurrency impact on the common gateway and review at the scope where failure would occur."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What triggers deeper review?",
+          "answer": "Higher impact, shared dependencies, novelty, irreversibility or governance exception."
+        },
+        {
+          "kind": "Concept",
+          "question": "What makes routine review legitimate?",
+          "answer": "Approved scope, relevant coverage, explicit acceptance evidence and history."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Review wait doubles and workarounds increase. What can you do?",
+          "answer": "Measure the bottleneck and simplify evidence for low-risk cases while maintaining escalation."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An emergency needs a bypass. What should be documented?",
+          "answer": "Authority, scope, expiry, compensating measures and review after the event."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you measure review health?",
+          "answer": "Time by risk tier, rework, escalations, outcomes and bypass indicators with agreed goals."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Classify a design’s blast radius and explain what evidence and authority it needs."
+      ]
+    },
+    {
+      "id": "2.2.6",
+      "title": "Use communities of practice to spread evidence",
+      "description": "Align teams through examples and coaching with a path to decision authority.",
+      "tldr": [
+        "A community of practice improves shared work through recurring peer exchange.",
+        "Its members surface patterns, failures and gaps from actual use.",
+        "Formal controls and approvals need the authority assigned to them."
+      ],
+      "why": "A forum without follow-up becomes status reporting or a substitute approval body with unclear accountability.",
+      "mechanism": "Choose a bounded domain and invite teams that operate it. Bring anonymized examples with evidence. Review solutions in office hours or short workshops, distill reusable approaches, and assign actions with owners. Track whether uptake and capability improve. Take formal rule or risk changes through the delegated governance path.",
+      "diagram": "patterns",
+      "diagramFocus": "See how field feedback improves the reference and supported implementation.",
+      "example": "Alder’s platform community notices three teams copying custom resolver rules. It compares diagram and configuration evidence, drafts a supportable pattern, tests it with one branch, and asks the design authority to approve the changed guardrail.",
+      "explain": "Describe how you would turn a recurring issue into a tested pattern and an approved change.",
+      "references": [
+        "communities",
+        "launch"
+      ],
+      "concepts": [
+        {
+          "term": "Community of practice",
+          "meaning": "People who share a domain and improve their practice through recurring collaboration."
+        },
+        {
+          "term": "Feedback loop",
+          "meaning": "A process that captures evidence, assigns action and verifies whether an improvement works."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Open peer coaching",
+          "benefit": "Exposes practical variance and grows expertise",
+          "cost": "Needs facilitator and member time",
+          "when": "Teams share problems and can collaborate safely"
+        },
+        {
+          "option": "Curated decision review",
+          "benefit": "Hardens proposals that should become approved standards",
+          "cost": "Less accessible to routine questions and learning",
+          "when": "A proposal is ready for formal authority"
+        }
+      ],
+      "failure": {
+        "scenario": "The community votes to waive a higher-risk security control for all branches.",
+        "decision": "How should that input be used?",
+        "resolution": "Capture rationale, evidence and proposed scope. Route the change or exception to the delegated control and risk owners."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is a community of practice for?",
+          "answer": "Peer learning and improvement in a shared working domain."
+        },
+        {
+          "kind": "Concept",
+          "question": "What makes feedback actionable?",
+          "answer": "Concrete evidence, action owner, due date and validation."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Attendance drops after three meetings. What next?",
+          "answer": "Ask teams about needs, target specific cases and provide asynchronous artifacts."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The community wants to change a standard. What evidence helps?",
+          "answer": "Recurring use case, observed limitations, a tested alternative, and implications for coverage."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you judge benefit?",
+          "answer": "Observe repeat issue rates, applied patterns, healthy participation and consumer feedback over time."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Describe how you would turn a recurring issue into a tested pattern and an approved change."
+      ]
+    },
+    {
+      "id": "2.2.7",
+      "title": "Distinguish guardrails and human gates",
+      "description": "Choose automation for stable checks and a review for contextual judgment.",
+      "tldr": [
+        "Guardrails steer or enforce allowed behavior continuously where coverage exists.",
+        "A human gate resolves authority or context that rules cannot decide well.",
+        "An exception has scope, expiration and compensating controls."
+      ],
+      "why": "A policy test can be green when it did not evaluate the changed path or when an exemption applied.",
+      "mechanism": "Evaluate whether enforcement can encode the criterion reliably and observe the required scope. Start in assessment mode when impact is uncertain, then apply action modes deliberately. Attach policy results and runtime evidence. Escalate trade-offs, novel patterns or exceptions to the responsible owner. Record time-bound waiver and verify expiry or closure.",
+      "diagram": "review",
+      "diagramFocus": "Trace the branch where machine evidence is sufficient and the branch where a person decides.",
+      "example": "Alder rejects new covered resources with an unapproved exposure property. Existing resources are separately reviewed and remediated. A migration request for a bounded path that matches an exception needs explicit risk approval and expiration; the team verifies actual routing and identity independently.",
+      "explain": "Contrast what the automated check proves with which risk remains for a delegated reviewer.",
+      "references": [
+        "policy",
+        "launch"
+      ],
+      "concepts": [
+        {
+          "term": "Guardrail",
+          "meaning": "Automated or designed constraint that prevents or flags unwanted behavior in a defined scope."
+        },
+        {
+          "term": "Human gate",
+          "meaning": "A required authorized decision at a particular point in the workflow."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Automated baseline",
+          "benefit": "Fast and consistent within evaluated scope",
+          "cost": "Rules may be narrow or miss contextual conditions",
+          "when": "Known conditions with reliable resource evidence"
+        },
+        {
+          "option": "Manual review",
+          "benefit": "Handles risk judgement and authority",
+          "cost": "Adds queueing and consistency risk",
+          "when": "Novel context, conflict or an explicit exception requires a decision"
+        }
+      ],
+      "failure": {
+        "scenario": "The Azure policy summary passes but traffic from an unauthorized branch still reaches the endpoint.",
+        "decision": "What should you check?",
+        "resolution": "Check assignment scope, evaluation timing and exemptions, then inspect actual enforcement and the authorization path with a representative negative request."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does a guardrail provide?",
+          "answer": "A repeatable constraint or signal in its designated scope."
+        },
+        {
+          "kind": "Concept",
+          "question": "What is a human gate for?",
+          "answer": "Judgment, escalation or approval requiring authorized decisions."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Deny policy was added. Does this prove older resources are repaired?",
+          "answer": "Review existing resource effects, compliance evaluation and explicit remediation."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A waiver is expiring and deployment still depends on it. What happens?",
+          "answer": "Follow the expiry enforcement and escalate remediation or justified renewal to the authorized owner before expiry."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you reduce approval queues safely?",
+          "answer": "Automate stable evidence with scoped coverage and reserve predictable human review for exceptions and material risk."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Contrast what the automated check proves with which risk remains for a delegated reviewer."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "views",
+      "title": "Diagrams",
+      "publisher": "C4 model",
+      "url": "https://c4model.com/diagrams",
+      "section": "Static structure and supporting diagrams",
+      "minutes": 6,
+      "why": "Choose a diagram scale suited to the question.",
+      "type": "reading"
+    },
+    {
+      "id": "framework",
+      "title": "Azure Well-Architected Framework",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/",
+      "section": "Pillars and trade-offs",
+      "minutes": 8,
+      "why": "Balance workload quality across reliability, security, cost, operations and performance.",
+      "type": "reading"
+    },
+    {
+      "id": "objectives",
+      "title": "Service Level Objectives",
+      "publisher": "Google SRE",
+      "url": "https://sre.google/sre-book/service-level-objectives/",
+      "section": "Terminology and choosing indicators",
+      "minutes": 8,
+      "why": "Specify service measurements with meaningful targets and populations.",
+      "type": "reading"
+    },
+    {
+      "id": "communities",
+      "title": "Communities",
+      "publisher": "GOV.UK Service Manual",
+      "url": "https://www.gov.uk/service-manual/communities",
+      "section": "Community development and community health",
+      "minutes": 7,
+      "why": "See how communities create sustainable learning and shared practice.",
+      "type": "reading"
+    },
+    {
+      "id": "policy",
+      "title": "What is Azure Policy?",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+      "section": "Azure Policy and Azure RBAC, evaluation and remediation",
+      "minutes": 8,
+      "why": "Separate evaluated resource rules from authorization and approval.",
+      "type": "reading"
+    },
+    {
+      "id": "launch",
+      "title": "Reliable Product Launches at Scale",
+      "publisher": "Google SRE",
+      "url": "https://sre.google/sre-book/reliable-product-launches/",
+      "section": "Launch process and launch checklist",
+      "minutes": 7,
+      "why": "Compare reusable readiness guidance with risk-based coordination.",
+      "type": "reading"
+    }
+  ],
+  "resourceNote": "Use the diagrams for the teaching sequence. The public readings describe modeling, policy mechanics, launch workflows and community operations.",
+  "lab": {
+    "title": "Review a small blueprint with one shared dependency",
+    "cost": "Paper or the visual diagram component. No actual configurations needed.",
+    "setup": [
+      "Draw Alder branch intake plus a reporting queue. Mark the assumption that both services use the same identity provider.",
+      "Assume normal read access must be restricted to authorized staff and tested."
+    ],
+    "steps": [
+      "Produce a simple context view and a deployment view that show the actual enforcement point.",
+      "Write one measurable acceptance test and a negative probe.",
+      "Classify a routine affected service change and a shared identity migration, with evidence required at each.",
+      "Write one standard, a reference option, and an emergency exception expiry."
+    ],
+    "expected": [
+      "The review label matches the actual impact and evidence.",
+      "The design identifies the trust and data boundary and names the observed test result."
+    ],
+    "breakFix": [
+      "The pilot uses a different identity provider from normal branches. Extend the sample.",
+      "Add an explicit exemption and show the manual approval and expiry it needs."
+    ],
+    "teardown": [
+      "Keep a copy of the scope, risk and evidence decisions next to the drawings."
+    ]
+  },
+  "quiz": [
+    {
+      "question": "Which view shows route and isolation placement?",
+      "options": [
+        "Deployment view.",
+        "A project timeline.",
+        "A generic capability map."
+      ],
+      "correct": 0,
+      "explanation": "Deployment places the responsibilities and shows actual boundaries and components."
+    },
+    {
+      "question": "What quality criterion is directly verifiable?",
+      "options": [
+        "The service is ready for the future.",
+        "At least 95% of an agreed representative population completes within two seconds.",
+        "Install strong technology."
+      ],
+      "correct": 1,
+      "explanation": "It describes an outcome, population and response time."
+    },
+    {
+      "question": "What does a standard establish?",
+      "options": [
+        "A named mandatory brand in every case.",
+        "A roadmap quarter only.",
+        "A requirement, scope and evidence expectation."
+      ],
+      "correct": 2,
+      "explanation": "A standard states what must be satisfied and where."
+    },
+    {
+      "question": "When can a familiar pattern still need deeper review?",
+      "options": [
+        "It now changes shared egress for every branch.",
+        "No assumptions or conditions have changed.",
+        "An equivalent low-risk app stays inside its approved boundary."
+      ],
+      "correct": 0,
+      "explanation": "A material change in blast radius raises the review tier."
+    },
+    {
+      "question": "Which outcome fits a community of practice?",
+      "options": [
+        "Approve any unknown exception by vote.",
+        "Compare failure examples and propose an evidence-backed pattern.",
+        "Approve budget on behalf of the sponsor."
+      ],
+      "correct": 1,
+      "explanation": "Peer practice creates input for accountable decision authorities."
+    },
+    {
+      "question": "What does a passed guardrail prove?",
+      "options": [
+        "Every hidden dependency is reliable.",
+        "A formal risk exception was unnecessary.",
+        "The evaluated condition passed in the observed scope under its actual policy."
+      ],
+      "correct": 2,
+      "explanation": "Evaluation coverage and limitations still need to be understood."
+    },
+    {
+      "question": "When is a queued integration especially suitable?",
+      "options": [
+        "A request must complete downstream immediately.",
+        "Work can be accepted before fulfillment and reconciliation is explicit.",
+        "No team will own delivery failures."
+      ],
+      "correct": 1,
+      "explanation": "Queues decouple timing while introducing explicit operational and data responsibilities."
+    },
+    {
+      "question": "A path violates a rule with no approved exception. What should the team do?",
+      "options": [
+        "Escalate a scoped alternative or repair, with proof and named authority.",
+        "Silence the alert permanently.",
+        "Assume the community implicitly approved it."
+      ],
+      "correct": 0,
+      "explanation": "The approved process and risk basis need to be visible."
+    },
+    {
+      "question": "Which launch change should you require a negative case for?",
+      "options": [
+        "An update to a diagram title.",
+        "A new calendar date with no cutover change.",
+        "A new identity boundary deciding which branch roles can read cases."
+      ],
+      "correct": 2,
+      "explanation": "Test actual unauthorized personas across the enforcement boundary."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Logical versus deployment view?",
+      "back": "Responsibilities and flows versus places, concrete components and links."
+    },
+    {
+      "front": "What makes a quality requirement testable?",
+      "back": "Scope, condition, result, method, threshold, window and owner."
+    },
+    {
+      "front": "Standard versus reference design?",
+      "back": "Binding requirement within scope versus a worked option with assumptions."
+    },
+    {
+      "front": "What raises review tier?",
+      "back": "Shared blast radius, impact, novelty, irreversible data or material exception."
+    },
+    {
+      "front": "What can a community do?",
+      "back": "Share evidence, test reusable practices and propose changes to formal owners."
+    },
+    {
+      "front": "What should an exception include?",
+      "back": "Authority, rationale, scope, expiry, compensating control and closure evidence."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Tell the design at two scales",
+        "text": "Start with the question the diagram needs to answer. A branch employee submits a case and later retrieves it. The logical view shows the branch user, intake, attachments and perhaps reporting. Draw trust and data boundaries when they matter to the decision. Use a label that says what an arrow carries and whether the sender waits. In the deployment view map those responsibilities to identity and route decisions, application placement and data stores. Who performs DNS resolution? Where is access truly enforced? What happens to callbacks and scheduled work? The views answer complementary questions. A data flow can depend on the same route as a different service, and a component can cross a logical trust boundary only if it has actual working authorization. In a synchronous integration the user often observes the downstream latency directly. A queued handoff can make the input service responsive even when later processing is slower, at the expense of monitoring backlog and preserving safe retry semantics. A queue success could mean a durable enqueue rather than a finished transfer. Define the contract. Pause and name a late failure in the queued integration. Draw where the operator sees it and where the user sees an outcome. Then choose the diagram most useful for each reader."
+      },
+      {
+        "title": "02:06 · Specify the promised quality",
+        "text": "A stakeholder says the portal must be secure and fast. Do not end with those adjectives when writing acceptance criteria. Turn them into a scenario and result. Build a representative set of five hundred synthetic requests with a known concurrency over thirty minutes. Measure elapsed time where the employee uses the application. If the agreement says the ninety-fifth percentile must stay under two seconds, state the percentile calculation, eligible attempts and handling of timeout. Add an authorization probe for a persona meant to be denied, and a check that an accepted case can be retrieved. Security and performance can conflict if a new inspection path adds latency, but the choice should be visible and testable. Observability requirements can include the exact alert target and how long detection should take under a repeated controlled failure. Cost can refer to estimated monthly charge under volume assumptions or unit price per completed transaction. Reliability includes targets plus controlled failure drills and evidence. Each dimension should tie to the obligation and stakeholder expectations. Compare an all-purpose rule that makes every workload equally complex with risk-tiered requirements that cost time to classify. Pause and invent your own testable requirement for attachment recovery. Specify the clock, successful result, allowed loss, population, approver, and which measurement would trigger further design work."
+      },
+      {
+        "title": "04:25 · Put each decision in the right artifact",
+        "text": "Teams commonly ask for one architecture slide that doubles as material to enforce. That is an opportunity to use several smaller connected artifacts. The standard specifies what must be true, applicability, owner, evidence, review and exception process. The reference architecture gives one complete usable arrangement under stated assumptions. A pattern describes a shaped method for a repeated condition, including when it works and where it costs. A building block gives teams a usable versioned component such as a supported deployment module or workflow. A playbook steps operators through a situation with defined evidence and stop conditions. Alder has a requirement for authenticated attachment retrieval and usable access logs. One reference design illustrates a private endpoint, identity checks, supported resolver and logging path. If another workload architecture can prove the same requirement in its governed context, the standard's real intent is maintained. Document how to prove it and who may decide. Track friction. If teams repeatedly fork the artifact, investigate whether the extension mechanism or operating contract needs to change. Add a controlled option, test use and supply an upgrade path. After a short pause, describe what belongs in the requirement and what belongs in its reference example. Name the event that would make you revise either one."
+      },
+      {
+        "title": "06:41 · Route cases by impact",
+        "text": "A risk-proportionate review helps teams converge safely. Start by agreeing who may classify a change and what makes it consequential. A change to a standard namespace within an existing approved path can pass a known evidence checklist. Connecting every branch to a new shared egress path or changing ownership of a write service is different. Look at the failure domain, blast radius, novelty, security obligations, time to reverse and operational readiness. Pay attention to cumulative risk. Sixteen local changes on one common gateway can behave like a shared change. For a high-risk case ask for the problem, feasible alternatives, evidence, authority, and the stop and recovery conditions. Give teams a predictable review route and response expectations. Observe where the design process creates delays without adding useful evidence. The goal is to spend human time where judgment matters, keep the low-risk path clear and see whether outcomes improve. A committee should not be assumed to accept a risk beyond its mandate. If a proposal depends on such an exception, identify the delegated owner and record the conditions under which it can continue. Pause and classify a change that adds one routine log sink and a second change that redirects every branch through an unfamiliar inspection path. Describe the different proofs and people you would ask for."
+      },
+      {
+        "title": "08:55 · Use automation and people where each can prove its case",
+        "text": "Guardrails give fast and consistent enforcement inside an evaluated boundary. Azure Policy for example evaluates covered resources against assignment definitions. Evaluation timing, effects, exemptions and the shape of resources affect what its results mean. Policy may signal or block some configurations. A report cannot by itself trace a branch client, prove application authorization or repair all existing resources. Separately designed checks and applicable remediation can address those questions. Human gates make decisions with contextual risk, conflicting requirements and authority. Give a reasonable exception strict scope, compensating controls, owner and expiration. Review after use and verify it is closed or authorized again. A community of practice meanwhile can surface actual experience from teams. Invite the operators and consumers and include more than an update from leadership. Compare examples, specific evidence and meaningful options. They may find three people duplicating a resolver path or that a rule pushes teams into less observable changes. Write the improvement in the right artifact and carry governance decisions through the formal workflow. Communities can help with maintenance responsibility and adoption, but an approval needs the role that can accept the risk.  Before drawing conclusions from a passed review, follow the evidence into operations. A branch that can retrieve the synthetic file from a laptop may depend on a DNS fallback that staff machines cannot use. A managed test run should name the relevant resolver, identity and route so other teams can reproduce the path later. If the check fails, separate the owner of the shared dependency from the person accountable for the workflow. Agree who can contain it and who confirms the user outcome. Bring the observed problem back into the pattern repository so the next team starts from the updated evidence. For your teach-back, redraw a logical view and deployment view. Define a measurable constraint, say how it becomes a supported pattern, and classify a good case and an exception using the review flow. Finish with the evidence that shows it worked."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "In 3–5 minutes, draw both views of an intake attachment, write a testable non-functional requirement, and explain how a supported building block and a proportionate review prove it. Include one hypothetical exception.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Differentiate views, artifacts, guardrails and decision authority."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Trace trust, routing, identity, evidence and feedback through the proposed design."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Justify review tier and demonstrate failure proof and exception expiry."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Use a measured Alder acceptance check and one evidence-driven improvement."
+      }
+    ]
+  }
+}

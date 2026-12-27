@@ -1,0 +1,920 @@
+{
+  "number": 19,
+  "title": "Hybrid network and identity foundations",
+  "description": "Follow one branch-to-Azure transaction through VLANs, DNS, WAN routing, inspection, app access and hybrid identity.",
+  "connection": "Use the Cisco estate packet walk, landing-zone scenario and regulated-workload trade-offs to locate the exact evidence a network change needs.",
+  "objectives": [
+    "Trace a first Ethernet frame and packet path to a private endpoint.",
+    "Use routing, DNS, policy, health and identity evidence to narrow down a fault.",
+    "Design a bounded network change and name latency and data-handling verification gates."
+  ],
+  "minutes": [
+    {
+      "label": "Recall",
+      "minutes": 10
+    },
+    {
+      "label": "Study the lessons and diagrams",
+      "minutes": 32
+    },
+    {
+      "label": "Work the exercise",
+      "minutes": 20
+    },
+    {
+      "label": "Take the quiz",
+      "minutes": 13
+    },
+    {
+      "label": "Teach back and consolidate",
+      "minutes": 15
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "hybrid-path",
+      "title": "One branch request takes separate DNS and application paths",
+      "alt": "A branch client asks a resolver for an address, then uses its local gateway and one approved hybrid path to reach a private application.",
+      "mermaid": "flowchart TB\n laptop[\"Branch client<br/>10.11.10.23\"] --> segment[\"Access switch<br/>Staff VLAN\"]\n segment --> gateway[\"Branch gateway<br/>10.11.10.1\"]\n gateway -->|\"DNS query\"| resolver[\"Corporate resolver<br/>10.24.0.53\"]\n gateway --> edge[\"Enterprise WAN edge\"]\n edge -->|\"Preferred path\"| er[\"ExpressRoute private peering\"]\n edge -->|\"Backup path\"| vpn[\"Site-to-site IPsec VPN\"]\n er --> cloud[\"Azure hub + inspection\"]\n vpn --> cloud\n cloud --> app[\"Private application endpoint<br/>10.42.16.20\"]",
+      "steps": [
+        {
+          "title": "Locate the first routing boundary",
+          "detail": "The switch forwards locally by MAC address. The gateway routes toward the next IP hop.",
+          "focusNodes": [
+            "laptop",
+            "segment",
+            "gateway"
+          ]
+        },
+        {
+          "title": "Resolve the private name",
+          "detail": "A DNS response identifies the target IP. Application traffic still needs a route and policy in both directions.",
+          "focusNodes": [
+            "resolver",
+            "gateway"
+          ]
+        },
+        {
+          "title": "Verify both transport paths",
+          "detail": "Observe advertised prefixes, forward/return next hop, stateful inspection and real client traffic.",
+          "focusNodes": [
+            "edge",
+            "er",
+            "vpn",
+            "cloud",
+            "app"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-path",
+      "title": "Identity sync and user sign-in are different paths",
+      "alt": "An on-prem directory synchronises to Entra ID. Sign-in can be cloud-verified or use an on-prem verification dependency, depending on the method.",
+      "mermaid": "flowchart TB\n ad[\"On-prem Active Directory\"] --> sync[\"Identity sync\"]\n sync --> entra[\"Microsoft Entra ID\"]\n user[\"User sign-in request\"] --> entra\n entra -->|\"Cloud verification with PHS\"| resource[\"App validates its token and access rules\"]\n entra -. \"PTA agent or federated identity provider may be required\" .-> dependency[\"On-prem verification path\"]\n dependency -. \"Result or assertion\" .-> entra",
+      "steps": [
+        {
+          "title": "Trace identity data",
+          "detail": "Users and groups flow through sync. Staleness here need not stop every existing user from authenticating.",
+          "focusNodes": [
+            "ad",
+            "sync",
+            "entra"
+          ]
+        },
+        {
+          "title": "Trace the sign-in method",
+          "detail": "PHS is password hash sync and supports cloud password verification. Other selected methods can depend on on-premises services.",
+          "focusNodes": [
+            "user",
+            "entra",
+            "dependency"
+          ]
+        },
+        {
+          "title": "Check successful authentication and access separately",
+          "detail": "A valid identity token still has to meet the app’s policy and access requirements.",
+          "focusNodes": [
+            "resource",
+            "entra"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hybrid-guardrails",
+      "title": "Make a network change within latency and data boundaries",
+      "alt": "A validated inventory limits a pilot. Successful traffic and evidenced data locations gate each production wave.",
+      "mermaid": "flowchart TB\n inventory[\"Inventory, route intent and data flows\"] --> diff[\"Config diff + policy checks\"]\n diff --> canary[\"One permitted site\"]\n canary --> verify{\"Traffic, latency and data handling verified?\"}\n verify -->|\"Yes\"| waves[\"Limited waves + evidence\"]\n verify -->|\"No\"| recovery[\"Stop and restore known state\"]\n recovery --> diff",
+      "steps": [
+        {
+          "title": "Map dependencies",
+          "detail": "List permitted sites, route and ACL effects, and which data copies or operational paths cross a boundary.",
+          "focusNodes": [
+            "inventory",
+            "diff"
+          ]
+        },
+        {
+          "title": "Limit the first impact",
+          "detail": "Use separate approval, validated input and tested recovery for the pilot.",
+          "focusNodes": [
+            "diff",
+            "canary"
+          ]
+        },
+        {
+          "title": "Gate on real outcomes",
+          "detail": "Measure user traffic from the intended location and verify data handling requirements before scaling.",
+          "focusNodes": [
+            "verify",
+            "waves",
+            "recovery"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "3.3.1",
+      "title": "Trace LAN, WAN and routed segments",
+      "description": "Identify the forwarding decision at each boundary in a branch-to-Azure path.",
+      "tldr": [
+        "A VLAN defines a Layer 2 broadcast domain.",
+        "Gateway routing is a Layer 3 boundary.",
+        "Enforcement between segments needs explicit policy."
+      ],
+      "why": "You can localise a failure faster by seeing which device must learn a MAC address and which must know a destination prefix.",
+      "mechanism": "For a remote destination, the client resolves the configured gateway’s Ethernet address with IPv4 ARP and places the remote IP in the packet. The access switch learns and forwards frame addresses within the VLAN. Each router chooses a route and builds the outgoing link-layer frame as appropriate. Explicit controls govern whether traffic crosses routed segments.",
+      "diagram": "hybrid-path",
+      "diagramFocus": "Use the first three nodes to identify the Layer 2 domain and the first routed hop.",
+      "example": "Alder branch client 10.11.10.23/24 sends a packet to 10.42.16.20. Its Ethernet first hop is 10.11.10.1’s MAC, while the packet destination remains 10.42.16.20 in this no-NAT example. The cloud does not learn the client’s LAN MAC through routing.",
+      "explain": "Say which address changes at the next router and which identifies the original destination.",
+      "references": [
+        "campus",
+        "trust"
+      ],
+      "concepts": [
+        {
+          "term": "LAN",
+          "meaning": "Local area network, typically joining nearby endpoints with switching and local routing."
+        },
+        {
+          "term": "WAN",
+          "meaning": "Wide area network, connecting sites or cloud access over longer-distance transport."
+        },
+        {
+          "term": "VLAN",
+          "meaning": "Virtual local area network. A logical Layer 2 segment that can be carried on configured trunks."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Switched VLAN extension",
+          "benefit": "Preserves local address adjacency",
+          "cost": "Spreads the fault and broadcast domain",
+          "when": "Only with a demonstrated adjacency requirement"
+        },
+        {
+          "option": "Routed boundary",
+          "benefit": "Contains Layer 2 failures and enables clear policy",
+          "cost": "Requires address and path design on both sides",
+          "when": "For independently operated sites or trust zones"
+        }
+      ],
+      "failure": {
+        "scenario": "Clients can contact local peers but fail across VLANs after a gateway policy change.",
+        "decision": "Inspect the local gateway and its routes and policy before replacing the access switch.",
+        "resolution": "Verify a permitted cross-VLAN flow and a deliberately denied one from the affected segment."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Which table does a Layer 2 switch consult for a known unicast frame?",
+          "answer": "The learned destination MAC table in the relevant VLAN."
+        },
+        {
+          "kind": "Concept",
+          "question": "Does putting two groups in separate VLANs fully control communication?",
+          "answer": "It separates their Layer 2 domains. Routed policy determines whether they communicate across the boundary."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A remote ping fails but ARP for the gateway succeeds. What next?",
+          "answer": "Look for the proper route, policy and return path. Local gateway resolution alone does not prove end-to-end reachability."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Trunk config omits the staff VLAN. What would you see?",
+          "answer": "The VLAN’s traffic may work locally but fail to cross that trunk. Verify the frame path and trunk state."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you bound guest traffic?",
+          "answer": "Use a dedicated segment, route to an enforcement point and test permitted destinations and denied corporate access."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Say which address changes at the next router and which identifies the original destination."
+      ]
+    },
+    {
+      "id": "3.3.2",
+      "title": "Choose and prove hybrid connectivity",
+      "description": "Evaluate public transport VPN and private connectivity by measured service needs.",
+      "tldr": [
+        "Site-to-site IPsec VPN encrypts across its transport.",
+        "ExpressRoute is private connectivity and is not automatically equivalent to end-to-end encryption.",
+        "Redundancy depends on the failure paths and routes actually exercised."
+      ],
+      "why": "Redundant link icons can hide a single provider, gateway path or common customer failure domain.",
+      "mechanism": "Define eligible network paths, capacity and latency needs and whether encryption is required. Compare measured round-trip latency, jitter, bandwidth and failure behaviour. If using a backup VPN, ensure gateway and prefix support and traffic policies, and test withdrawal in both directions with representative demand. Cloud SKUs and coexistence requirements can change.",
+      "diagram": "hybrid-path",
+      "diagramFocus": "Trace the two paths and identify the common Azure hub and inspection dependencies.",
+      "example": "Synthetic targets for Alder: 30 ms p95 round trip on the primary path and 70 ms on backup, with vital traffic retained during failover. Measure from the branch to the actual application front door. Healthy BGP alone does not prove the inspected return path.",
+      "explain": "Explain what dual connectivity buys and identify one dependency both paths may still share.",
+      "references": [
+        "hybrid",
+        "trust"
+      ],
+      "concepts": [
+        {
+          "term": "ExpressRoute",
+          "meaning": "Microsoft’s dedicated private connectivity service, typically obtained through a connectivity provider or directly under the applicable model."
+        },
+        {
+          "term": "IPsec",
+          "meaning": "Internet Protocol Security, used by site-to-site VPN to protect traffic in transit over the tunnel."
+        },
+        {
+          "term": "BGP",
+          "meaning": "Border Gateway Protocol, used to exchange reachability and participate in routing policies for supported designs."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Site-to-site VPN",
+          "benefit": "Can be fast to provision and provides encrypted tunnel traffic",
+          "cost": "Internet path variation and gateway/tunnel limits",
+          "when": "When measured load and latency fit"
+        },
+        {
+          "option": "ExpressRoute plus recovery path",
+          "benefit": "Private transport and potentially greater predictable capacity",
+          "cost": "Circuit, carrier and architecture cost; encryption requires explicit design where needed",
+          "when": "When measured requirements justify the service and shared dependencies are addressed"
+        }
+      ],
+      "failure": {
+        "scenario": "ExpressRoute route withdrawal fails over outbound traffic, but return packets still use the primary through a stateful policy device.",
+        "decision": "Compare routes and effective next hops both ways. Observe firewall state and capture representative requests.",
+        "resolution": "Update route preferences and inspection design as approved. Retest loss, recovery, return and return to the preferred path with the real service workload."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Does ExpressRoute remove the need for encryption design?",
+          "answer": "No. Choose protection that meets the application’s transit requirements and check the exact service capabilities."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why does jitter matter?",
+          "answer": "Variable delay can affect real-time flows even when average latency is acceptable."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Both paths depend on one enterprise edge router. What does a second link protect?",
+          "answer": "It can help with link loss. A failure of the shared edge can still affect both."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A backup tunnel is up but traffic sticks to the primary. What evidence helps?",
+          "answer": "Observe prefix propagation, longest-prefix matching, route attributes and forwarding, for both ends and address families in scope."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you validate backup capacity?",
+          "answer": "Run representative essential traffic under controlled primary withdrawal and compare end-to-end latency, loss and throughput to its own target."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Explain what dual connectivity buys and identify one dependency both paths may still share."
+      ]
+    },
+    {
+      "id": "3.3.3",
+      "title": "Follow resolution, policy and backend health",
+      "description": "Distinguish DNS naming, load balancing, tunnel reachability and trust decisions.",
+      "tldr": [
+        "DNS returns records for a name.",
+        "Load balancing maps eligible connections or requests to backends.",
+        "Authentication and authorisation must protect the resource even on a private path."
+      ],
+      "why": "A correct DNS result, healthy load balancer or open firewall can each be necessary without being sufficient.",
+      "mechanism": "Check from a real client segment using its configured resolver. Identify the returned address, route and policy to the front end, then check transport, TLS, listener and backend health. Tie identity and device evidence to the intended resource access. Use record timestamps and policy logs instead of guessing from a single proxy signal.",
+      "diagram": "hybrid-path",
+      "diagramFocus": "The DNS query and the application request are separate branches starting from the gateway.",
+      "example": "The corporate resolver returns 10.42.16.20 for records.alder.example. The application front end can still return an error if its configured backend health checks fail or the application rejects identity.",
+      "explain": "Name four evidence checks between a correct DNS reply and a user successfully opening a record.",
+      "references": [
+        "hybrid",
+        "trust"
+      ],
+      "concepts": [
+        {
+          "term": "DNS",
+          "meaning": "Domain Name System. A distributed mechanism for resolving names to records, including IP addresses."
+        },
+        {
+          "term": "Load balancer",
+          "meaning": "An endpoint distributing eligible traffic using configured routing and backend health criteria."
+        },
+        {
+          "term": "Zero trust",
+          "meaning": "Grant resource access according to policy and relevant evidence, without inherent trust from network location alone."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "One shared resolver path",
+          "benefit": "Centralises conditional forwarding and evidence",
+          "cost": "Creates a common failure domain if not made resilient",
+          "when": "When forwarding ownership and reachability are clear"
+        },
+        {
+          "option": "Local caching or redundant resolver nodes",
+          "benefit": "Can improve failure tolerance and latency",
+          "cost": "Adds consistency and failover concerns",
+          "when": "When tested from each active workload or site"
+        }
+      ],
+      "failure": {
+        "scenario": "DNS returns the expected private address and TCP connects but a proxy returns 503.",
+        "decision": "Inspect frontend route matching, probe state and backend availability. Check server response logs.",
+        "resolution": "Verify both backend service and user-level success. A healthy probe alone does not confirm identity or application workflow."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Is DNS a packet-forwarding service for web traffic?",
+          "answer": "No. It returns information clients can use to choose the destination for a separate connection."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does a load-balancer probe prove?",
+          "answer": "Only the tested backend behavior from its observation point at that time."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The corporate resolver gives a public address and another resolver gives private. Next check?",
+          "answer": "Check client resolver selection, conditional forwarding, zone links and cached records before changing the WAN."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Private path works and the app returns 403. Where next?",
+          "answer": "Inspect application entitlement, token claims and policy decisions, using request IDs where available."
+        },
+        {
+          "kind": "Design",
+          "question": "What does a resource-centric control add to subnet filtering?",
+          "answer": "Identity and context checks scoped to meaningful access, alongside network containment and observability."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Name four evidence checks between a correct DNS reply and a user successfully opening a record."
+      ]
+    },
+    {
+      "id": "3.3.4",
+      "title": "Bound blast radius in network as code",
+      "description": "Treat rendered device changes as reviewed, observed deployments.",
+      "tldr": [
+        "Keep desired intent versioned.",
+        "Check device-specific rendering and scope before a test wave.",
+        "Verify reachability, policy and telemetry after change."
+      ],
+      "why": "Automation multiplies the effect of both correct intent and a bad default.",
+      "mechanism": "Version source, inventory and templates, validate vendor syntax and map expected diffs by device. Verify permissions and out-of-band access. Capture protected backups and dry-run where supported. Deploy by reviewed scope, prove expected positive and negative flows, and stop on mismatches. An emergency change should be reconciled to intent.",
+      "diagram": "hybrid-guardrails",
+      "diagramFocus": "Follow rendered diff → pilot → verification. A clean parser alone never opens the next wave.",
+      "example": "The rendered ACL change for B01 should allow the corporate resolver and preserve the isolated guest boundary. A selector set to all sites would widen impact. Compare expected device count and diff, run a B01 pilot and test both allowed and rejected flows.",
+      "explain": "Explain why a successful config command does not prove correct packet forwarding.",
+      "references": [
+        "config",
+        "campus"
+      ],
+      "concepts": [
+        {
+          "term": "Desired state",
+          "meaning": "Reviewed representation of intended configuration and policy."
+        },
+        {
+          "term": "Drift",
+          "meaning": "Difference between actual state and intended configuration or operating constraints."
+        },
+        {
+          "term": "Blast radius",
+          "meaning": "The set of devices, segments or users that a failed change can affect."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Manual one-device change",
+          "benefit": "Easy to reason about one immediate action",
+          "cost": "Harder to repeat and drift may follow",
+          "when": "Emergency or initial diagnosis under change control"
+        },
+        {
+          "option": "Staged automation",
+          "benefit": "Repeatable with versioned intent and smaller controlled waves",
+          "cost": "Requires reliable inventory, tooling and fallback",
+          "when": "Recurring estate work with measurable boundaries"
+        }
+      ],
+      "failure": {
+        "scenario": "The network automation reports success but drops branch telemetry and users stop resolving records.",
+        "decision": "Stop the rollout. Use a separate management path and restore the verified version for the pilot.",
+        "resolution": "Inspect the render and inventory, reproduce both positive and negative tests and resume only after approval."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "How can diff checks limit target scope?",
+          "answer": "Compare the generated device list and changed lines against expected inventory and policy before applying."
+        },
+        {
+          "kind": "Concept",
+          "question": "Does a backed-up configuration substitute for management access?",
+          "answer": "No. You need an achievable recovery path and a restore-compatible state."
+        },
+        {
+          "kind": "Scenario",
+          "question": "What should happen after an emergency manual change?",
+          "answer": "Document the event and reconcile the approved outcome to source or revert it after safe recovery."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Why test a denied flow too?",
+          "answer": "A change can restore reachability while unintentionally widening access."
+        },
+        {
+          "kind": "Design",
+          "question": "Design a canary gate for ACL changes.",
+          "answer": "Name one site, baseline, allowed and denied probes, observation period, device health, stop and recovery action."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Explain why a successful config command does not prove correct packet forwarding."
+      ]
+    },
+    {
+      "id": "3.4.1",
+      "title": "Trace hybrid identity without confusing sync and sign-in",
+      "description": "Separate change propagation, password verification and app permissions.",
+      "tldr": [
+        "Directory synchronisation propagates state.",
+        "Sign-in dependency depends on the authentication method.",
+        "A successful login still needs resource authorisation."
+      ],
+      "why": "Repairing the wrong identity path can lengthen a branch or cloud sign-in incident.",
+      "mechanism": "Identify the sync engine and current authentication method. If only new changes are missing, inspect connector health, scope, object errors and propagation status. If sign-in fails, trace cloud logs and the appropriate password validation path. Pass-through authentication can use on-premises agents, and federated sign-in depends on its identity provider. Examine resource-side access separately.",
+      "diagram": "identity-path",
+      "diagramFocus": "Compare the top directory flow to the verification and resource branches. Work out which failure can break only one.",
+      "example": "New Alder employee Sam appears in Active Directory but no cloud account is available after normal propagation time. Existing employees using cloud password verification still sign in. Compare sync health and the new object’s scope and errors before blaming the sign-in path.",
+      "explain": "Name the different evidence you would collect for a stale user object and a service-wide sign-in failure.",
+      "references": [
+        "identity",
+        "trust"
+      ],
+      "concepts": [
+        {
+          "term": "Active Directory",
+          "meaning": "An on-premises directory that can provide domain identity and authentication."
+        },
+        {
+          "term": "Password hash synchronisation",
+          "meaning": "A derived password hash is synchronised to Entra ID for applicable cloud authentication."
+        },
+        {
+          "term": "Federation",
+          "meaning": "A relying identity service uses assertions or tokens from a trusted identity provider under configured rules."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Cloud verification with password hash sync",
+          "benefit": "Can reduce on-prem validation dependency during cloud sign-in",
+          "cost": "New directory and password changes depend on synchronisation",
+          "when": "When security and workload requirements permit"
+        },
+        {
+          "option": "Pass-through or federation",
+          "benefit": "Supports selected on-prem validation or identity capabilities",
+          "cost": "Adds agent or identity-provider availability and operational dependencies",
+          "when": "When requirements justify the extra dependency"
+        }
+      ],
+      "failure": {
+        "scenario": "Existing and new users cannot sign in while their mapped cloud objects are visible.",
+        "decision": "Identify configured authentication mode and check its verification health, then inspect the sign-in logs and app policy evidence.",
+        "resolution": "Recover or fail over the supported identity path under procedure and confirm scope, token and user access with test accounts."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Can a sync outage leave existing sign-ins working?",
+          "answer": "Yes, depending on the configured method and prior sync state. Recent directory changes may still be missing."
+        },
+        {
+          "kind": "Concept",
+          "question": "Does pass-through authentication verify passwords solely in the cloud?",
+          "answer": "For its password path it depends on configured on-premises agents that validate credentials against Active Directory."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Cloud identity logs show successful authentication and the app returns access denied. Next?",
+          "answer": "Check assignment, mapped groups or application authorisation and correlate the request."
+        },
+        {
+          "kind": "Scenario",
+          "question": "After a branch WAN failure, some federated users cannot authenticate. What should you check?",
+          "answer": "Trace reachability and health for the federation service and its dependencies. Confirm other modes and existing tokens before broad conclusions."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you rehearse identity recovery?",
+          "answer": "Exercise controlled failure of sync and the configured authentication path independently, using test users and measured log and resource outcomes."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Name the different evidence you would collect for a stale user object and a service-wide sign-in failure."
+      ]
+    },
+    {
+      "id": "3.4.3",
+      "title": "Design for latency, residency and authority",
+      "description": "Balance real measurements against documented data and operating boundaries.",
+      "tldr": [
+        "Measure representative user-to-service latency.",
+        "Map each data copy and transfer in scope.",
+        "Have the responsible owner verify service and jurisdiction requirements."
+      ],
+      "why": "A local primary endpoint can coexist with out-of-scope diagnostic processing, replication or privileged access.",
+      "mechanism": "Translate approved constraints into data-class, service and location requirements. Inventory primary data, replication, backups, telemetry, identity layers and support access. Verify service-specific behaviours, contractual scope and permitted recovery sites with accountable owners. Test representative client latency and recovery from all supported sites before claiming the design meets the targets.",
+      "diagram": "hybrid-guardrails",
+      "diagramFocus": "At the verification gate, attach measured latency and evidence of where each relevant data class is handled.",
+      "example": "Alder’s synthetic constraint requires record payloads and backups to stay inside approved locations. Logging may include record identifiers, so classify telemetry too. Measure p95 user-to-service latency across both approved connectivity paths and require the policy owner to verify permitted backup and diagnostics handling.",
+      "explain": "Map three copies of the record and explain where latency and approved handling need separate evidence.",
+      "references": [
+        "residency",
+        "hybrid"
+      ],
+      "concepts": [
+        {
+          "term": "Data residency",
+          "meaning": "Where data is stored or processed, within the locations and scope of a specific requirement."
+        },
+        {
+          "term": "Data sovereignty",
+          "meaning": "How legal or jurisdictional authority applies to data and its handling."
+        },
+        {
+          "term": "Round-trip latency",
+          "meaning": "Elapsed time for a request-sized measurement to go to a destination and for a response to return."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Local processing and recovery",
+          "benefit": "May meet strict geography and latency constraints",
+          "cost": "Fewer independent regions or features may be available",
+          "when": "When required by approved constraints and tested recovery is supportable"
+        },
+        {
+          "option": "Approved multi-region service",
+          "benefit": "Can reduce geographical outage concentration",
+          "cost": "More data movement, replication and handling obligations",
+          "when": "When the designated owners confirm both locations and services meet required terms"
+        }
+      ],
+      "failure": {
+        "scenario": "The application is in an approved geography, but a newly enabled telemetry export sends record fields to a different endpoint.",
+        "decision": "Identify data class and target, activate the agreed mitigation and consult the responsible privacy and security owners.",
+        "resolution": "Remove or sanitise the payload as authorised, demonstrate the final flow and add checks to the deployment gate."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Is choosing an Azure region the complete residency check?",
+          "answer": "No. Verify the exact service’s storage, processing and support patterns, backups, telemetry and terms for the data in scope."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does a p95 of 30 ms say?",
+          "answer": "About 95% of the measured observations are at or below 30 ms under that defined workload and measurement period."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Backup recovery in a second location improves availability but breaches the synthetic boundary. What next?",
+          "answer": "Hold that design, compare permitted alternatives and seek an approved decision based on constraints and actual recovery outcomes."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Can fast DNS make the application itself fast?",
+          "answer": "No. Resolution delay and application connection, backend and transfer delays are distinct observations."
+        },
+        {
+          "kind": "Design",
+          "question": "What evidence belongs in a hybrid residency decision?",
+          "answer": "A data-flow inventory, provider service-specific documentation and owner validation, plus latency, recovery and audit evidence from the proposed design."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Map three copies of the record and explain where latency and approved handling need separate evidence."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "campus",
+      "title": "Cisco Cloud Campus LAN Design Guide",
+      "publisher": "Cisco",
+      "url": "https://www.cisco.com/c/en/us/solutions/collateral/enterprise/design-zone-campus/cloud-campus-lan-design-guide.html",
+      "section": "Campus Wired LAN Design and Campus LAN architecture",
+      "minutes": 6,
+      "why": "Shows enterprise placement of access, distribution and core functions.",
+      "type": "reading"
+    },
+    {
+      "id": "hybrid",
+      "title": "Connect an on-premises network to Azure",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hybrid-connectivity-options",
+      "section": "Architecture and design considerations",
+      "minutes": 6,
+      "why": "Compares site-to-site VPN, ExpressRoute and using VPN for a failover path.",
+      "type": "reading"
+    },
+    {
+      "id": "trust",
+      "title": "Zero Trust Architecture",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "section": "Abstract and zero trust architecture overview",
+      "minutes": 5,
+      "why": "Defines why network location alone cannot establish trust and motivates resource-centric controls.",
+      "type": "reading"
+    },
+    {
+      "id": "config",
+      "title": "Cisco IOS configuration module",
+      "publisher": "Ansible documentation",
+      "url": "https://docs.ansible.com/projects/ansible/latest/collections/cisco/ios/ios_config_module.html",
+      "section": "Parameters: backup, diff_against and match; Examples",
+      "minutes": 5,
+      "why": "Grounds configuration backup and diff practices in an implementation example.",
+      "type": "reading"
+    },
+    {
+      "id": "identity",
+      "title": "Choose the right authentication method for Microsoft Entra hybrid identity",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/choose-ad-authn",
+      "section": "Comparison of methods and authentication dependency diagrams",
+      "minutes": 6,
+      "why": "Distinguishes cloud sign-in with password hash sync, pass-through authentication and federation.",
+      "type": "reading"
+    },
+    {
+      "id": "residency",
+      "title": "Data residency in Azure",
+      "publisher": "Microsoft Azure",
+      "url": "https://azure.microsoft.com/en-us/explore/global-infrastructure/data-residency/",
+      "section": "Data residency and data location information for selected Azure services",
+      "minutes": 5,
+      "why": "Shows why service-specific handling must be verified in addition to the region choice.",
+      "type": "reading"
+    }
+  ],
+  "resourceNote": "The guided diagrams and audio describe the same branch and synthetic app, including what to look for during failure.",
+  "lab": {
+    "title": "Diagnose a branch-to-Azure transaction from observations",
+    "cost": "No devices, tenant or paid software. Work entirely from invented observations.",
+    "setup": [
+      "Use staff client 10.11.10.23, gateway 10.11.10.1, resolver 10.24.0.53 and private app 10.42.16.20. Draw the default path and backup."
+    ],
+    "steps": [
+      "Mark the first Ethernet and IP destination for the application connection, and draw the separate DNS query.",
+      "Consider a case where the correct DNS response reaches the client. Primary route withdrawal is in effect. The VPN sees the outbound application SYN, but ingress inspection at the on-prem edge sees no return SYN-ACK. Choose the next check.",
+      "After restoring transport, consider Sam’s cloud account absent while other users remain signed in. Name the identity observation needed."
+    ],
+    "expected": [
+      "The first Ethernet destination is the gateway MAC. The packet destination is 10.42.16.20.",
+      "Find the earliest point missing the return traffic. Inspect cloud effective routes, inspection state, backend/listener status and return path selection. A healthy tunnel does not locate the failure alone.",
+      "Check configuration for the sync scope, last successful sync and object-level errors before assuming there is a sign-in failure."
+    ],
+    "breakFix": [
+      "Change the synthetic lookup so the resolver returns a public address. Reorder your observations and explain what to check before testing backup routing."
+    ],
+    "teardown": [
+      "Keep your annotated trace and the next observation for each symptom. No external resources were involved."
+    ]
+  },
+  "quiz": [
+    {
+      "question": "Which address is the destination of the client’s first Ethernet frame to 10.42.16.20?",
+      "options": [
+        "The remote server MAC",
+        "The default gateway MAC",
+        "The corporate DNS resolver MAC"
+      ],
+      "correct": 1,
+      "explanation": "The IPv4 destination is remote. Within the branch Ethernet segment, the next hop is the gateway."
+    },
+    {
+      "question": "Which boundary performs inter-VLAN routing?",
+      "options": [
+        "A Layer 3 interface or router",
+        "A DNS conditional forwarder",
+        "The endpoint’s local ARP cache"
+      ],
+      "correct": 0,
+      "explanation": "Switching within a VLAN and routing between IP subnets are distinct functions."
+    },
+    {
+      "question": "What proves the Azure backup path works?",
+      "options": [
+        "A provider status label",
+        "A configured tunnel and peering diagram",
+        "Representative traffic both ways under primary withdrawal"
+      ],
+      "correct": 2,
+      "explanation": "Test path preferences, policy, inspection state and capacity in the failure case."
+    },
+    {
+      "question": "An ExpressRoute connection is private. What must be assessed separately?",
+      "options": [
+        "Whether the enterprise can measure time",
+        "Encryption requirements and actual supported protection options",
+        "Whether DNS can return a record"
+      ],
+      "correct": 1,
+      "explanation": "Private connectivity should not be treated as automatic end-to-end encryption."
+    },
+    {
+      "question": "Why might a reachable front end still return 503?",
+      "options": [
+        "The gateway must ARP for the remote host",
+        "BGP can only carry public addresses",
+        "Backend health or application routing can fail"
+      ],
+      "correct": 2,
+      "explanation": "Check which component returned the error and inspect its routing and backend state."
+    },
+    {
+      "question": "What is the strongest automation gate?",
+      "options": [
+        "A reviewed device-specific diff plus representative permitted and denied flows",
+        "A deployment command returned zero",
+        "An unchanged CLI banner"
+      ],
+      "correct": 0,
+      "explanation": "Approval needs render validation and observed behavior within the tested fault radius."
+    },
+    {
+      "question": "Which evidence fits an existing user login succeeding while a new user is absent?",
+      "options": [
+        "An application stateful firewall log only",
+        "Hybrid identity synchronisation scope and errors",
+        "A leased interface address"
+      ],
+      "correct": 1,
+      "explanation": "Separate propagation of a new cloud object from verification for an already-synchronised identity."
+    },
+    {
+      "question": "Which factor is needed in addition to region selection?",
+      "options": [
+        "A cloud marketing label",
+        "Multiple active routing neighbours",
+        "Service-specific handling for relevant data copies and approved operational paths"
+      ],
+      "correct": 2,
+      "explanation": "Classify backups, logs, support and service data handling before claims about residency or sovereignty."
+    },
+    {
+      "question": "What does resource-centric access mean on a private segment?",
+      "options": [
+        "Validate identity and meaningful app policy even when reachability succeeds",
+        "Make an allow decision solely from location",
+        "Grant all users access when the resolver answers"
+      ],
+      "correct": 0,
+      "explanation": "A private route is useful for containment, but the resource still makes an access decision."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Frame to the first hop",
+      "back": "Ethernet destination is the gateway MAC, while the remote server IP is the packet destination in the no-NAT example."
+    },
+    {
+      "front": "VLAN boundary",
+      "back": "An Ethernet broadcast boundary; routed policy governs communication between VLANs."
+    },
+    {
+      "front": "ExpressRoute and encryption",
+      "back": "Private transport does not remove the need to decide and prove transit encryption."
+    },
+    {
+      "front": "Fallback evidence",
+      "back": "Observed route and policy state plus successful representative application traffic in both directions."
+    },
+    {
+      "front": "Successful DNS resolution",
+      "back": "Evidence that an answer arrived; a separate application connection and identity decision still follow."
+    },
+    {
+      "front": "Network change pilot",
+      "back": "One representative scope with known baselines, observations and a tested recovery path."
+    },
+    {
+      "front": "Sync and authentication",
+      "back": "Directory state propagation and current verification are different paths with mode-specific dependencies."
+    },
+    {
+      "front": "Residency evidence",
+      "back": "Service-specific handling by data class across normal, backup and operational paths."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · The question to ask at a failed branch",
+        "text": "Picture an Alder Records branch employee opening a private application. The page fails. Their local workstation has address ten dot eleven dot ten dot twenty-three and lives in a staff virtual local area network. The question is what has actually succeeded. A healthy Wi-Fi or Ethernet indicator only says something about the first link. A correct Domain Name System response says something about naming. Successful authentication says something about identity. You will trace these mechanisms independently. This is a synthetic topology with just enough detail to turn a broad complaint into observations. Open the hybrid path diagram, and follow the staff endpoint to its gateway, to the corporate resolver and then toward Azure. Along the way, keep track of one crucial distinction: an Ethernet frame is forwarded to a next hop within its local link, while the packet’s IP destination identifies the remote service unless a mechanism such as address translation changes it."
+      },
+      {
+        "title": "01:09 · Draw the first frame and the routed path",
+        "text": "The endpoint is ten dot eleven dot ten dot twenty-three with a twenty-four-bit prefix. Its intended application address is ten dot forty-two dot sixteen dot twenty. The endpoint recognizes that the destination is remote. It resolves the configured gateway at ten dot eleven dot ten dot one through Address Resolution Protocol. The resulting frame uses the gateway's Ethernet address. The router makes an IP forwarding decision and prepares a frame for its own next link. A branch switch operates within the relevant local layer-two segment, whose broadcast domain is the VLAN. Two groups in separate VLANs can still communicate if a router connects them and permits it. Prove isolation at the enforcement point. [Pause for 10 seconds.] If gateway address resolution succeeds, which claims can you make? You know something responded on the local link. You still need the route, policy and return path to speak for the remote connection."
+      },
+      {
+        "title": "02:25 · Preferred and fallback transport",
+        "text": "In the diagram, traffic can leave via private ExpressRoute connectivity or a site-to-site VPN. The VPN uses IPsec to protect tunnel traffic. ExpressRoute provides private connectivity. An explicit transit protection requirement calls for a separate verification of which encryption mechanism is supported and how far its protection extends. The application’s transaction latency still depends on the physical route, last mile, packet processing and load. Compare measured latency and throughput at the application boundary, including the backup. Two transport lines can share one enterprise edge router, a cloud gateway path or a firewall. Investigate route advertisements on both sides during withdrawal. Do the necessary prefixes still move? Is return traffic using the same inspection path where required? Route control-plane status is evidence about routing. Follow it with the actual endpoint test. [Pause for 10 seconds.] You can see the outbound path use VPN, but the return still tries the primary. What would you inspect before changing a load balancer? Look at effective routes and policy state at both sides."
+      },
+      {
+        "title": "03:56 · Naming and identity are separate observations",
+        "text": "The address reply for records dot alder dot example is ten dot forty-two dot sixteen dot twenty. What comes next? A new connection from the branch client takes the selected route and reaches the application listener. A load balancer chooses a backend using its configured routing and health policy. A listener can be reachable while its backend is unavailable. The app can also reject access after a successful TLS connection. Walk this path from the user and record exact results. Look for application logs or request correlation evidence when identity and transport point in different directions. Zero trust means you protect access to a resource using appropriate policy, identity and context. You do not infer entitlement solely from a private address. Localising an issue requires one check at each boundary. For the corporate resolver, check the returned address from the affected branch. For the app, verify both the intended successful request and a deliberate denied test case."
+      },
+      {
+        "title": "05:08 · The directory copy and the sign-in event",
+        "text": "Open the identity diagram. In the top row, the on-premises directory synchronises users and groups to Microsoft Entra ID. In the lower path, someone asks to sign in. If the design uses password hash synchronisation, cloud verification can work for an already-synchronised user when the sync service is offline. New objects or password changes may not propagate then. Pass-through authentication and federated sign-in can introduce on-premise verification or identity-provider dependencies. Inspect the chosen mode for the affected user and workload. As an architect, demonstrate what an outage looks like in both examples. If Sam's account is missing while existing users can reach the app, inspect sync scope, last activity and object errors. If many existing users with visible accounts fail at verification, look at cloud sign-in logs and dependencies for the configured mode. [Pause for 10 seconds.] Describe one observation that would send you to the application team after identity succeeds. An access denial tied to a valid sign-in may point to the application’s assignment or policy."
+      },
+      {
+        "title": "06:37 · Change one site and prove the handling boundaries",
+        "text": "Now imagine changing the corporate resolver firewall policy at every branch. A render command can generate valid configurations for all devices and still remove the wrong permission. Use versioned inventory and approved intent to list the actual target devices. Verify the diff against the planned action. Keep an achievable recovery path distinct from the affected data path and make one site a pilot. The proof includes an allowed query and a denied flow, as well as telemetry and management reachability. Before deciding where this application can run, enumerate primary records, replicas, backup copies and logs. Look for identifiers in telemetry. Find the support and administrative paths and have the responsible owners verify service-specific handling and location requirements. Measure actual user latency by location and failure mode. Meeting the latency target on one path does not establish the data boundary. Having an approved region does not establish usable round-trip time for the branch. Ask a second reviewer to identify each step that can change the latency distribution. A backup path might have adequate throughput over five minutes and still delay calls over the business timeout when traffic bursts. Conversely, a lower latency path can fail your policy if it uses a data processing service outside the approved boundary. Put these scenarios next to each other in the design review. If the fallback meets essential traffic targets with narrowed capacity, state which jobs pause and who authorises that operating mode."
+      },
+      {
+        "title": "08:42 · Explain the broken service and the next decision",
+        "text": "End with a three-part explanation. First state the observed client symptom and show the first branch-to-cloud path on the diagram. Next, identify evidence for resolution, routing, policy, application or identity at the earliest failing checkpoint. Say what the next observation would prove. Finally explain which fallback you would exercise and which user latency or data handling requirement would constrain it. [Pause for 20 seconds.] Tell the story as if to the person running the change bridge. Give one precise path, avoid general claims about a provider service, and name the measurement that allows the change to continue. If you can explain why every observed signal is necessary but limited, you can diagnose the estate without needing each product name to memorise the flow."
+      },
+      {
+        "title": "09:58 · Applied checkpoint",
+        "text": "Put the whole path together in a control exercise. At the synthetic branch, the DNS name returns the correct private address. During the preferred path failure, you see the first outbound packet on the backup tunnel. The far side receives it, but the listener never receives the request. At this point you have narrowing evidence, not a universal diagnosis. Inspect the cloud path from the gateway toward the inspected endpoint with relevant subnet and security evidence. If the listener does receive the request and responds, your next question is different. Check the actual return path and the place where a stateful device expects to see both directions. In a real case you would collect only authorised traffic observations and follow change controls. Now propose how to test this failure on paper. Include one positive control from an unaffected source path and one observation that distinguishes a route failure from a service rejection. If the service returns a status code, record which component generated it.\n\nPoint to the first confirmed boundary in the diagram, then mark the furthest unknown hop. In one sentence, state the next evidence that would change your conclusion. [Pause for 45 seconds.]"
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "Explain a branch app outage, then propose a reversible change and its evidence gates for traffic, authentication, latency and data handling.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Distinguish frame, packet and client DNS result."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Trace the return path and the selected authentication mode."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "State the cost or limit of a backup mechanism and the approved data boundary."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Use customer-side measurements and one concrete stop or rollback trigger."
+      }
+    ]
+  }
+}

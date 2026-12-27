@@ -1,33 +1,61 @@
 ---
-import curriculum from '../../content/curriculum.json';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const built = new Set(Object.values(import.meta.glob('../../content/session-*.json', { eager: true, import: 'default' })).map(({ number }) => number));
+import DecisionPlate from './DecisionPlate.astro';
+import StudyList from './StudyList.astro';
+import { getCatalog } from '../lib/catalog.mjs';
+import { curriculumSlug, lessonSlug, sessionSlug, siteHref } from '../lib/routes.mjs';
+
+const { curriculum, topics, available, availableByNumber, lessonIds } = getCatalog();
+const base = import.meta.env.BASE_URL;
+const pathHref = siteHref(base, curriculumSlug);
+const menuEntry = (session) => ({
+  marker: String(session.number).padStart(2, '0'),
+  title: session.title,
+  href: siteHref(base, sessionSlug(session.number)),
+  meta: `${session.minutes.reduce((sum, part) => sum + part.minutes, 0)} min`,
+});
+const publishedEntries = available.map(menuEntry);
+const plannedCore = curriculum.sessions.filter(({ number }) => !availableByNumber.has(number));
+const coreEntries = available.filter(({ number }) => number <= curriculum.sessions.length).map(menuEntry);
+const depthEntries = available.filter(({ number }) => number > curriculum.sessions.length).map(menuEntry);
 ---
 <div class="fieldwork-home">
-  <div class="hero-grid">
-    <div>
-      <p class="fw-eyebrow">An infrastructure and platform architecture tutorial</p>
-      <h2>Work through the decision before you see the answer.</h2>
-      <p>Trace how enterprise systems behave, explain the trade-offs, and defend a design using evidence.</p>
-      <p class="home-actions">
-        <a class="fw-primary" href={base + '/sessions/1/'}>Start with Session 1 →</a>
-        <a href={base + '/curriculum/'}>Browse the knowledge map</a>
-      </p>
+  <section class="fieldwork-hero" aria-labelledby="_top">
+    <div class="hero-copy">
+      <p class="field-kicker">An engineering field guide</p>
+      <h1 id="_top">Learn to design infrastructure you can defend.</h1>
+      <p class="body-intro">Follow a system through a worked design decision. Trace the request, test what fails, then explain the design in your own words.</p>
+      {publishedEntries[0] && <p class="hero-start"><a class="fw-primary" href={publishedEntries[0].href}>Start Session {available[0].number} <span aria-hidden="true">→</span></a><span>{publishedEntries[0].meta} · No account required</span></p>}
     </div>
-    <ol class="fieldwork-loop" aria-label="Session learning loop">
-      <li><strong>Trace</strong><span>Follow a decision, deployment, or packet across its boundaries.</span></li>
-      <li><strong>Decide</strong><span>Work a failure scenario and compare options under constraints.</span></li>
-      <li><strong>Teach back</strong><span>Redraw the mechanism and explain what evidence would change your mind.</span></li>
+    {lessonIds.has('1.3.1') && <DecisionPlate href={siteHref(base, lessonSlug('1.3.1'))} />}
+  </section>
+  <section class="fieldwork-index" aria-labelledby="sessions">
+    <div class="fieldwork-section-header">
+      <div>
+        <p class="field-kicker">Study in sequence</p>
+        <h2 id="sessions">Study sessions</h2>
+        <p>{available.length} {available.length === 1 ? 'session' : 'sessions'} available across {lessonIds.size} of {topics.length} curriculum topics.</p>
+      </div>
+      <a href={pathHref}>Browse the knowledge map</a>
+    </div>
+    <StudyList entries={coreEntries} />
+    {plannedCore.length > 0 && <details>
+      <summary>View the rest of the fast track</summary>
+      <StudyList entries={plannedCore.map(({ number, title }) => ({ marker: String(number).padStart(2, '0'), title, meta: 'Planned' }))} />
+    </details>}
+    {depthEntries.length > 0 && <>
+      <h3>Explore topics in depth</h3>
+      <StudyList entries={depthEntries} />
+    </>}
+  </section>
+  <section class="fieldwork-method" aria-labelledby="fieldwork-method-title">
+    <div>
+      <p class="field-kicker">How to study</p>
+      <h2 id="fieldwork-method-title">Follow the system.<br />Defend your decision.</h2>
+    </div>
+    <ol class="fieldwork-loop" role="list">
+      <li><strong>Trace</strong><span>Follow a packet, deployment, or decision across its boundaries.</span></li>
+      <li><strong>Decide</strong><span>Choose a response to a failure before you reveal the worked answer.</span></li>
+      <li><strong>Teach back</strong><span>Redraw the mechanism and name the evidence that would change your mind.</span></li>
     </ol>
-  </div>
-  <h2>Fast-track sessions</h2>
-  <ol class="session-index">
-    {curriculum.sessions.map((session) => <li>
-      <span class="session-number">{String(session.number).padStart(2, '0')}</span>
-      {built.has(session.number)
-        ? <a href={base + '/sessions/' + session.number + '/'}>{session.title}</a>
-        : <span>{session.title}</span>}
-      <small>{built.has(session.number) ? 'Available' : 'Planned'}</small>
-    </li>)}
-  </ol>
+  </section>
 </div>

@@ -1,0 +1,1260 @@
+{
+  "number": 4,
+  "title": "IaC operations and drift",
+  "description": "Operate infrastructure changes safely and adopt manually created Azure resources in stages.",
+  "connection": "Session 3 gives you desired configuration, state and a module contract. Here you put them in a review path, detect divergence and transfer ownership without unintended production changes.",
+  "objectives": [
+    "Explain how a plan, authorization check, policy decision and runtime probe establish different facts.",
+    "Design a scoped release process using short-lived job identities.",
+    "Classify drift and choose codification, reversion or a governed exception.",
+    "Plan a bounded adoption wave and pass the first teach-back gate."
+  ],
+  "minutes": [
+    {
+      "label": "Recall the intent, live object and binding diagram",
+      "minutes": 10
+    },
+    {
+      "label": "Learn the eight nodes and read the decision flows",
+      "minutes": 35
+    },
+    {
+      "label": "Apply the local release and adoption decision cases",
+      "minutes": 20
+    },
+    {
+      "label": "Redraw and rehearse the Gate 4 teach-back",
+      "minutes": 15
+    },
+    {
+      "label": "Complete the quiz and review weak points",
+      "minutes": 10
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "delivery-gates",
+      "title": "Promote one reviewed infrastructure change",
+      "alt": "Checks turn a configuration proposal into a reviewed plan. The approved apply must use the intended revision and scope, then record runtime evidence.",
+      "mermaid": "flowchart TB\n C[\"Commit and pinned dependencies\"] --> V[\"Static checks and test cases\"]\n V --> P[\"Scoped preview and policy\"]\n P --> A[\"Approve revision, proposed effects and scope\"]\n A -->|Current evidence| D[\"Privileged apply\"]\n A -->|Stale evidence| P\n D --> E[\"Verify runtime and record receipt\"]\n E --> R[\"Detect, investigate and reconcile drift\"]",
+      "steps": [
+        {
+          "title": "Validate before touching live state",
+          "detail": "Parse inputs and run repeatable tests. A syntax check does not exercise names, roles, routes or service delivery.",
+          "focusNodes": [
+            "C",
+            "V"
+          ]
+        },
+        {
+          "title": "Preview the actual environment",
+          "detail": "Inspect the proposed actions, target scope and unknown values. A replacement requires different review from an in-place update.",
+          "focusNodes": [
+            "V",
+            "P",
+            "A"
+          ]
+        },
+        {
+          "title": "Bind approval to execution",
+          "detail": "Tie reviewer authorization to the reviewed plan or preview inputs. If state or inputs have changed, stop and review a fresh preview.",
+          "focusNodes": [
+            "A",
+            "P",
+            "D"
+          ]
+        },
+        {
+          "title": "Check the running outcome",
+          "detail": "A clean repeat plan and a runtime evidence receipt answer distinct questions. Keep monitoring after the first handoff.",
+          "focusNodes": [
+            "D",
+            "E",
+            "R"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-boundary",
+      "title": "The runner receives a scoped identity only when it needs it",
+      "alt": "The identity provider trusts a configured issuer, audience and subject. The scoped Azure role assignment still controls which operations an accepted workflow may perform.",
+      "mermaid": "flowchart TB\n J[\"Protected deployment job\"] --> T[\"Short-lived workflow assertion\"]\n T --> I[\"Identity provider checks issuer, audience and subject\"]\n I -->|Accepted| E[\"Azure access token\"]\n I -->|Rejected| S[\"No token. Fix trust scope.\"]\n E --> R[\"Azure role at the target scope\"]\n R --> A[\"Policy and resource API checks\"]",
+      "steps": [
+        {
+          "title": "Start at a protected job",
+          "detail": "Deployment approval and repository rules decide when the job may request the identity assertion.",
+          "focusNodes": [
+            "J",
+            "T"
+          ]
+        },
+        {
+          "title": "Match the trust rules",
+          "detail": "The identity provider checks the configured issuer, audience and subject. A job outside the intended context should be refused.",
+          "focusNodes": [
+            "T",
+            "I",
+            "S"
+          ]
+        },
+        {
+          "title": "Apply Azure authorization",
+          "detail": "A successfully exchanged token identifies the principal. Its Azure roles limit the intended writes, and policy still applies.",
+          "focusNodes": [
+            "E",
+            "R",
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drift-decisions",
+      "title": "Compare evidence before choosing a drift response",
+      "alt": "An observation can reflect a legitimate emergency edit, an unauthorized deviation, a changed resource binding or a failed read. Investigate before deciding to keep, revert or temporarily accept it.",
+      "mermaid": "flowchart TB\n O[\"Read live settings and event evidence\"] --> K{\"Scope and binding established?\"}\n K -->|No| H[\"Hold writes and investigate\"]\n K -->|Yes| D{\"Decide intended behavior\"}\n D -->|Keep approved change| C[\"Codify and review\"]\n D -->|Return to baseline| R[\"Plan a tested revert\"]\n D -->|Need limited time| E[\"Request eligible scoped exception\"]\n C --> V[\"Retest and track remaining gap\"]\n R --> V\n E --> V",
+      "steps": [
+        {
+          "title": "Establish what you observed",
+          "detail": "Record the affected property, scope, time and read status. A failed provider read is a blind spot, not an empty diff.",
+          "focusNodes": [
+            "O",
+            "K",
+            "H"
+          ]
+        },
+        {
+          "title": "Choose from the cause",
+          "detail": "Find the actor and reason where evidence permits. Choose approved intent, a safe reversal or a valid exception with expiry.",
+          "focusNodes": [
+            "D",
+            "C",
+            "R",
+            "E"
+          ]
+        },
+        {
+          "title": "Close with independent evidence",
+          "detail": "Confirm live state, clean or explained preview and a relevant workload behavior. Give any continuing exception a deadline and owner.",
+          "focusNodes": [
+            "C",
+            "R",
+            "E",
+            "V"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adoption-waves",
+      "title": "Adopt the current environment in waves",
+      "alt": "Inventory comes before ownership transfer. Standards and the safe delivery path come before binding. One import-only wave proves adoption before larger changes.",
+      "mermaid": "flowchart TB\n A[\"Inventory IDs, owners and dependencies\"] --> B[\"Choose target landing zone and owners\"]\n B --> C[\"Set up scoped pipeline and guardrails\"]\n C --> D[\"Pilot one existing resource binding\"]\n D --> E[\"Inspect plan and verify no unintended action\"]\n E --> F[\"Adopt wave and reconcile drift\"]\n F --> G[\"Offer supported self-service and rehearse recovery\"]",
+      "steps": [
+        {
+          "title": "Discover before touching",
+          "detail": "Identify what is already present and which groups rely on it. Save scoped observations to support cutover and recovery.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Build the path first",
+          "detail": "Choose who can plan, who can apply, what is enforced and what evidence closes a release.",
+          "focusNodes": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Adopt one low-impact resource",
+          "detail": "Bind one known object ID to one address. Align configuration and examine the proposed actions before accepting ownership.",
+          "focusNodes": [
+            "D",
+            "E"
+          ]
+        },
+        {
+          "title": "Grow from evidence",
+          "detail": "Track coverage and time to detect drift. Keep unsupported items visible, improve the paved path and rehearse recovery.",
+          "focusNodes": [
+            "F",
+            "G"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "5.3.1",
+      "title": "Preview, approve, apply and verify",
+      "description": "Tie each privileged change to one reviewed proposal and target scope.",
+      "tldr": [
+        "Reviewers need the exact proposed actions and the scope those actions affect.",
+        "A saved Terraform plan can be applied as that plan when appropriate; Azure what-if is a preview of deployment inputs.",
+        "Freshness checks keep approval tied to the change actually sent."
+      ],
+      "why": "A green repository review says little if the operator subsequently applies another commit, new parameters or a different state key.",
+      "concepts": [
+        {
+          "term": "Continuous integration and delivery (CI/CD)",
+          "meaning": "A repeatable process for checking and promoting proposed changes."
+        },
+        {
+          "term": "Change preview",
+          "meaning": "A tool-generated view of likely resource actions for the selected inputs and target."
+        },
+        {
+          "term": "Apply receipt",
+          "meaning": "Record of who approved and executed, the evaluated scope, revisions, actions and verification results."
+        }
+      ],
+      "mechanism": "Fix the revision, versions, inputs and intended environment. Run static checks and the appropriate preview. Protect the output because a plan can contain sensitive values. Require a targeted reviewer for production changes. Use an apply job with only the required rights. In Terraform use the approved saved plan when the workflow supports it and reject a stale plan. For Bicep capture what-if against the same template, parameters and scope and re-check if they change. Verify the service and log the result.",
+      "diagram": "delivery-gates",
+      "diagramFocus": "Track the exact proposal and why it is sent back to preview when evidence goes stale.",
+      "tradeoffs": [
+        {
+          "option": "Apply approved Terraform plan",
+          "benefit": "Review and execution refer to one executable artifact",
+          "cost": "Artifact must be protected and can become stale",
+          "when": "A production Terraform change needs a clear evidence chain"
+        },
+        {
+          "option": "Bind Azure preview to inputs",
+          "benefit": "Preserves exactly what reviewers evaluated",
+          "cost": "What-if is a prediction rather than an executable approval artifact",
+          "when": "Bicep and ARM deployments have stable template and parameter revisions"
+        }
+      ],
+      "example": "Alder reviews a retention update in test, then obtains separate authorization for the production scope. The evidence includes version, target, expected update, reviewer, execution ID and a log delivery check.",
+      "failure": {
+        "scenario": "The live state changes after review, and a new plan now includes replacing the workspace.",
+        "decision": "What closes the gap between the approved and current change?",
+        "resolution": "Stop. Find why the action changed, preserve the earlier evidence, and obtain approval for a new proposal in the right scope. Use a canary or a separate recovery plan if replacement is intended."
+      },
+      "explain": "Explain to an auditor how to trace one release from approved inputs to runtime evidence.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does a preview predict?",
+          "answer": "Actions the engine currently expects for observed resources and selected inputs. Unknown properties and external changes can still alter the eventual outcome."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why record the state key?",
+          "answer": "The same source can manage multiple environments. Reviewers must know which binding set and deployment area are being changed."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Someone republishes module content after review. Is approval still usable?",
+          "answer": "Review the changed module and plan again. The earlier approval only covered the original revision."
+        },
+        {
+          "kind": "Scenario",
+          "question": "What-if shows that a critical external resource is ignored. Can you assume it is unchanged?",
+          "answer": "No. Review the limitation and verify the external resource separately before accepting the change."
+        },
+        {
+          "kind": "Design",
+          "question": "What forms a release audit trail?",
+          "answer": "Capture the request, revision, checksum or version evidence for inputs, target, approval, execution ID, critical actions and service verification."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace the Session 2 landing-zone handoff."
+      ],
+      "checklist": [
+        "Record exact inputs and target.",
+        "Stop if approval is stale.",
+        "Prove the operational result."
+      ],
+      "references": [
+        "plan",
+        "what-if"
+      ],
+      "exercise": "Use the local release exercise to compare a current approval with a stale plan."
+    },
+    {
+      "id": "5.3.2",
+      "title": "Test intent and behavior separately",
+      "description": "Choose the earliest test that can establish a property, then exercise the real dependency.",
+      "tldr": [
+        "Static checks find syntax and shape problems quickly.",
+        "Plan checks and fixture tests evaluate proposed behavior under selected inputs.",
+        "Some claims need a disposable environment and a real probe."
+      ],
+      "why": "A pipeline that treats all green steps as the same misses the gap between code validity and operational success.",
+      "concepts": [
+        {
+          "term": "Lint",
+          "meaning": "Check readability and known bad patterns before execution."
+        },
+        {
+          "term": "Validation",
+          "meaning": "Check configuration structure and selected requirements before deployment."
+        },
+        {
+          "term": "Runtime smoke test",
+          "meaning": "A short realistic probe of a deployed workload or dependency."
+        },
+        {
+          "term": "Disposable environment",
+          "meaning": "A controlled deployment scope intended for realistic tests and tracked cleanup."
+        }
+      ],
+      "mechanism": "Run format, lint and validation on changes. Test positive, negative and boundary inputs on components. Preview against the intended scope, then evaluate destructive actions and policy. When the result depends on an external service, run a narrowly scoped disposable test and record behavior plus teardown. Terraform tests can run plans or applies depending on test configuration. Applies may create real objects and charges, so apply quota, scope and cleanup controls.",
+      "diagram": "delivery-gates",
+      "diagramFocus": "Trace each claim from fast validation to the staged deployment and the operating probe.",
+      "tradeoffs": [
+        {
+          "option": "Static checks",
+          "benefit": "Fast and cheap on every change",
+          "cost": "Cannot prove live permissions or routes",
+          "when": "Input is changed frequently"
+        },
+        {
+          "option": "Disposable apply and probe",
+          "benefit": "Exercises provider behavior and integration",
+          "cost": "Costs time, scope and cleanup",
+          "when": "A claim depends on actual service behavior"
+        },
+        {
+          "option": "Canary with production checks",
+          "benefit": "Discloses dependency differences before wider impact",
+          "cost": "Can affect real traffic and needs explicit release control",
+          "when": "A test scope cannot reproduce important constraints"
+        }
+      ],
+      "example": "Alder tests its workspace module against allowed retention ranges. A separate test deploy verifies an authorized client resolves the private service name and receives a response. It finds a stale DNS link that the module linter never evaluates.",
+      "failure": {
+        "scenario": "A planned diagnostic route passes lint, validation and policy checks, but no event reaches the sink after apply.",
+        "decision": "Which test would have exposed this earlier?",
+        "resolution": "Deploy into a limited test scope and produce a uniquely marked event. Verify receipt at the actual destination and measure the expected delay. Keep the static checks for the different faults they catch."
+      },
+      "explain": "Explain where to test a malformed input, a destructive plan and a service that does not receive events.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Can validation prove the requested changes are safe?",
+          "answer": "No. It may validate configuration shape. The plan and operational evidence answer separate questions."
+        },
+        {
+          "kind": "Concept",
+          "question": "Can Terraform tests create real resources?",
+          "answer": "Yes, based on the test run mode and provider configuration. Control scope, resources and cleanup."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A mocked plan succeeds but the real role assignment is denied. Why?",
+          "answer": "A mock cannot establish the effective cloud permissions. Verify the deployment identity within a constrained test scope."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A test environment was abandoned after failure. What should the pipeline do?",
+          "answer": "Record created objects, attempt cleanup under its authority, flag unresolved items and set an owner and expiry."
+        },
+        {
+          "kind": "Design",
+          "question": "Design coverage for a private endpoint change.",
+          "answer": "Check the input rules, preview scope and resources affected, then deploy in isolation and test allowed DNS and TCP or application traffic from the expected client path."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace the Session 2 landing-zone handoff."
+      ],
+      "checklist": [
+        "Map every critical claim to a test.",
+        "Include a negative case.",
+        "Track teardown of real fixtures."
+      ],
+      "references": [
+        "terraform-tests",
+        "plan",
+        "what-if"
+      ],
+      "exercise": "Use the approve and verify stages in the local lab to identify tests that do and do not observe runtime behavior."
+    },
+    {
+      "id": "5.3.3",
+      "title": "Turn standards into enforcement",
+      "description": "Use pipeline checks for fast feedback and resource-side policy for the governed scope.",
+      "tldr": [
+        "Policy as code expresses reviewable rules over machine-readable inputs.",
+        "A pipeline evaluator and Azure Policy have different inputs and enforcement points.",
+        "Test rule behavior and give exceptions a limited scope, owner and expiry."
+      ],
+      "why": "A rule in a central document is hard to enforce unless decision makers can see what it actually inspects and where it can act.",
+      "concepts": [
+        {
+          "term": "Policy as code",
+          "meaning": "Versioning policy logic and tests so changes can be reviewed and reproduced."
+        },
+        {
+          "term": "Plan evaluator",
+          "meaning": "A check that evaluates proposed changes before privileged execution."
+        },
+        {
+          "term": "Azure Policy assignment",
+          "meaning": "Applying a policy definition or group of definitions at an Azure scope with selected parameters."
+        },
+        {
+          "term": "Deny effect",
+          "meaning": "Blocking applicable requests that violate a rule at enforcement time."
+        }
+      ],
+      "mechanism": "Translate a standard into testable examples at the desired level. Evaluate planned configuration before apply for fast feedback. OPA-style evaluators can check a structured representation passed from a pipeline. Decide what to do with missing or unknown facts before approving a sensitive change. At the Azure scope, use Azure Policy assignments to assess or enforce supported properties. An audit result does not enforce a deny, and a deny assignment does not automatically repair existing resources. Track exemptions separately and verify when they close.",
+      "diagram": "delivery-gates",
+      "diagramFocus": "Compare the policy decision during preview with enforcement when the Azure request is made.",
+      "tradeoffs": [
+        {
+          "option": "Pipeline check",
+          "benefit": "Provides immediate context and helps a requester fix their change",
+          "cost": "Does not cover a request that bypasses that pipeline",
+          "when": "A planned property is available as data"
+        },
+        {
+          "option": "Azure Policy at the right scope",
+          "benefit": "Can assess existing resources and enforce applicable API changes",
+          "cost": "Effects, supported properties and remediation have distinct prerequisites",
+          "when": "Platform governance needs coverage beyond one repository"
+        },
+        {
+          "option": "Deploy with audit before deny",
+          "benefit": "Shows affected resources and reduces surprise when enforcement begins",
+          "cost": "Leaves a gap until deny or separate controls are enabled",
+          "when": "The rule and scope need evidence before preventive rollout"
+        }
+      ],
+      "example": "Alder rejects a proposal that enables public access on a workspace intended for private clients. The pre-apply check gives a specific reason, while the Azure assignment covers eligible changes at the workload scope. An inventory check still finds an older noncompliant object, which gets its own remediation decision.",
+      "failure": {
+        "scenario": "A pipeline tests a private-access flag and passes. A separate approved tool changes a live object at a different Azure scope.",
+        "decision": "What would prove the standard covers the affected object?",
+        "resolution": "Check the effective assignment, parameters and exclusions at that scope. Verify which effect applies and observe the result in compliance evidence. Tighten scope or assign a supported rule where necessary."
+      },
+      "explain": "Explain how organizational policy, pipeline evaluation and provider enforcement cooperate.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Does Azure Policy replace Azure role-based access control?",
+          "answer": "No. Role-based access control grants actions to a principal. Policy evaluates conditions and effects for resources or requests."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why test unknown preview values?",
+          "answer": "A missing value can make a rule falsely pass. Define whether to block or ask for manual evidence for important properties."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Existing resources show noncompliance after a deny assignment. Is the assignment broken?",
+          "answer": "Not necessarily. Deny can block applicable requests without rewriting existing resources. Verify compliance evaluation and choose remediation."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A preview passes an evaluator, but apply is denied. What should you inspect?",
+          "answer": "Compare the actual request, effective Azure assignment and scope with the policy version and values the pipeline evaluated."
+        },
+        {
+          "kind": "Design",
+          "question": "Design a public-access control with one exception.",
+          "answer": "Test valid, invalid and unknown planned values. Enforce supported cases at the target scope, record a limited approved exception with expiry and verify removal."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace the Session 2 landing-zone handoff."
+      ],
+      "checklist": [
+        "Name what the rule reads.",
+        "Name the enforcement scope and effect.",
+        "Test failure and exception closure."
+      ],
+      "references": [
+        "azure-policy",
+        "plan"
+      ],
+      "exercise": "Run the public-access lab case and explain why plan and provider checks serve different purposes."
+    },
+    {
+      "id": "5.3.4",
+      "title": "Use short-lived workload identity",
+      "description": "Grant the deployment job only the identity and scope it needs.",
+      "tldr": [
+        "OpenID Connect federation can exchange an approved workflow assertion for a short-lived Azure access token.",
+        "Trust configuration limits which workflows or environments can assume the identity.",
+        "Azure roles and policy still govern actions after identity is accepted."
+      ],
+      "why": "A reusable client credential can be used long after the job ends. An overly broad federated identity can still make large changes during the lifetime of its token.",
+      "concepts": [
+        {
+          "term": "OpenID Connect (OIDC)",
+          "meaning": "A standard used to present identity assertions from a trusted issuer."
+        },
+        {
+          "term": "Federated identity credential",
+          "meaning": "An Azure trust configuration matching issuer, audience and subject for a workload."
+        },
+        {
+          "term": "Azure role assignment",
+          "meaning": "Permission granted to a principal at a resource or parent scope."
+        },
+        {
+          "term": "Protected environment",
+          "meaning": "A deployment context where workflow execution can be limited by branch and approval rules."
+        }
+      ],
+      "mechanism": "Create a dedicated Microsoft Entra application or supported user-assigned managed identity for the deploy scope. Match the trusted issuer, audience and subject for the intended CI context. In GitHub Actions, grant token-request permission only to the deployment job that needs it and enforce protected environment rules. Assign a scope-limited Azure role separately. Separate planning and production apply rights where practical. Store identifiers as configuration and keep plan artifacts and runtime secret access protected.",
+      "diagram": "identity-boundary",
+      "diagramFocus": "Follow the trust match and Azure authorization as different decisions.",
+      "tradeoffs": [
+        {
+          "option": "Federation with separate apply identity",
+          "benefit": "Avoids a reusable Azure client secret in the workflow",
+          "cost": "Trust, role scope and workflow protections still need management",
+          "when": "CI can issue assertions and the Azure identity accepts the intended subject"
+        },
+        {
+          "option": "Hosted runtime managed identity",
+          "benefit": "Azure can supply a token to supported assigned compute",
+          "cost": "Only suitable where the runner and assignment model support it",
+          "when": "A controlled Azure-hosted worker can use a scoped identity"
+        },
+        {
+          "option": "Time-limited legacy credential",
+          "benefit": "May work around a service that lacks federation",
+          "cost": "Needs storage, rotation, monitoring and an exit plan",
+          "when": "A governed exception with minimal privilege is required"
+        }
+      ],
+      "example": "Alder’s public contributor validation does not request an Azure token. Its protected production apply job requests an assertion limited to the approved environment. The deployment identity receives resource-specific writes and no authority to assign roles.",
+      "failure": {
+        "scenario": "An identity exchange succeeds, but a resource update returns authorization denied.",
+        "decision": "Which two decisions should you inspect separately?",
+        "resolution": "Inspect whether the accepted identity is the intended principal. Then check its Azure role assignment and effective scope, along with applicable policy and the denied operation. Token exchange alone does not prove authorization."
+      },
+      "explain": "Trace how a trusted job obtains identity, and explain what prevents it from writing to an unrelated subscription.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does the issuer, audience and subject match establish?",
+          "answer": "The assertion came from the expected issuer, is intended for the audience and identifies the configured workload context. Authorization remains separate."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why separate plan from apply identity?",
+          "answer": "A review job needs fewer permissions than a production writer. Distinct identities reduce what an ordinary code review can change."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A protected job authenticates but cannot update a workspace. What do you inspect?",
+          "answer": "Check the principal and scopes, permitted Azure operations and effective policy. Avoid broadening permissions until the missing action is understood."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A new environment does not match the configured subject. Should you expand trust to all branches?",
+          "answer": "No. Create an appropriate narrow trust entry and protection rules for the specific approved environment."
+        },
+        {
+          "kind": "Design",
+          "question": "Design a safe boundary for test and production.",
+          "answer": "Use distinct identities, tightly matched contexts, job-level token permissions and scope-limited roles. Apply production protections and verify both intended access and rejected out-of-scope operations."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace the Session 2 landing-zone handoff."
+      ],
+      "checklist": [
+        "Match the intended job context.",
+        "Separate trust from permission.",
+        "Give production only scoped apply rights."
+      ],
+      "references": [
+        "azure-oidc",
+        "azure-policy"
+      ]
+    },
+    {
+      "id": "5.4.1",
+      "title": "Observe and prioritize drift",
+      "description": "Find differences in managed settings and separate incidents from blind spots.",
+      "tldr": [
+        "Drift is a live behavior or setting that differs from the reviewed intent for a managed object.",
+        "Detection relies on successful reads, inventory evidence and a known comparison baseline.",
+        "Define who investigates a meaningful difference and how soon."
+      ],
+      "why": "A drift report can reveal a dangerous edit or merely a mismatch in ownership. A missed read can leave a critical configuration invisible while dashboards look healthy.",
+      "concepts": [
+        {
+          "term": "Drift",
+          "meaning": "Divergence from the approved desired state or an agreed runtime expectation."
+        },
+        {
+          "term": "Detection cadence",
+          "meaning": "How often scoped checks read and compare the environment."
+        },
+        {
+          "term": "Drift service objective",
+          "meaning": "A target for detection, acknowledgement or resolution of defined drift classes."
+        },
+        {
+          "term": "Unknown observation",
+          "meaning": "A condition where the read or comparison is incomplete."
+        }
+      ],
+      "mechanism": "Read scoped inventory and watch control-plane change evidence. Compare known managed properties with the desired profile. Separate pending reviewed changes and refresh-only observations from real deviations. In a Terraform automation using detailed exit codes, 0 means no changes, 2 means a nonempty plan, and 1 means an error. Classify plan content before treating it as drift. Do not treat errors as clean. Monitor completion of checks as well as findings and assign an owner when results are missing.",
+      "diagram": "drift-decisions",
+      "diagramFocus": "Use the first branch when the resource identity or read method is in doubt.",
+      "tradeoffs": [
+        {
+          "option": "Periodic preview",
+          "benefit": "Repeatable comparison with versioned input",
+          "cost": "May not detect changes until the next run, and provider errors can create gaps",
+          "when": "Live reads can be scoped and scheduled"
+        },
+        {
+          "option": "Event evidence plus scoped follow-up",
+          "benefit": "Reduces time to notice high-risk writes",
+          "cost": "Event coverage and properties vary; events alone do not establish state",
+          "when": "Critical settings require quicker response"
+        },
+        {
+          "option": "Automatic revert for selected low-risk controls",
+          "benefit": "Reduces exposure time",
+          "cost": "Can fight an incident response or another writer",
+          "when": "The policy and emergency rules explicitly support this treatment"
+        }
+      ],
+      "example": "Alder’s private-access profile expected disabled public access. A successful read shows it enabled. The operator correlates the activity record, determines the change was an incident action and opens a scoped review. A failed read on another workspace becomes a separate task instead of zero drift.",
+      "failure": {
+        "scenario": "A dashboard reports zero differences, but half the subscriptions now deny the read role.",
+        "decision": "What should the status say?",
+        "resolution": "Mark the affected scope unknown. Record the read error and owner, restore minimum read coverage, and verify a successful comparison before claiming no drift."
+      },
+      "explain": "Explain how to detect a meaningful deviation and how to report a blind spot.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Does any nonempty plan prove out-of-band drift?",
+          "answer": "No. A plan can also reflect pending intentional configuration changes. Compare live and desired baselines and identify provenance."
+        },
+        {
+          "kind": "Concept",
+          "question": "Which change evidence completes a drift finding?",
+          "answer": "Identify the object, scoped property, expected and observed values, time and source. Actor or reason may require additional logs."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A nightly plan exits 1. What does that tell you?",
+          "answer": "The command errored. It does not establish a clean result. Diagnose or escalate the observation gap."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An exception is active and explains drift. Should it disappear from monitoring?",
+          "answer": "No. Track the exception and expiry even when the current deviation is authorized."
+        },
+        {
+          "kind": "Design",
+          "question": "Set an appropriate high-risk drift service objective.",
+          "answer": "Define check cadence, coverage denominator, alert ownership, response time and closure evidence. Treat failed observations separately."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace the Session 2 landing-zone handoff."
+      ],
+      "checklist": [
+        "Classify real divergence and failed reads.",
+        "Choose an owner and response objective.",
+        "Check approved exceptions at expiry."
+      ],
+      "references": [
+        "plan",
+        "azure-policy"
+      ]
+    },
+    {
+      "id": "5.4.2",
+      "title": "Codify, revert or record an exception",
+      "description": "Choose how to close each deviation with evidence and an accountable decision.",
+      "tldr": [
+        "First establish the cause and expected behavior.",
+        "Codify a legitimate change, plan a reversible return to intent, or request an eligible exception.",
+        "A response remains incomplete until live behavior and evidence agree."
+      ],
+      "why": "Blindly applying the last code can undo incident containment. Blindly accepting what is live can turn a temporary breach into the standard.",
+      "concepts": [
+        {
+          "term": "Codify",
+          "meaning": "Change versioned intent to represent an authorized live behavior."
+        },
+        {
+          "term": "Revert",
+          "meaning": "Return the live behavior to approved intent using a checked operation."
+        },
+        {
+          "term": "Exception expiry",
+          "meaning": "A deadline after which the allowed deviation stops or needs a fresh authorized decision."
+        }
+      ],
+      "mechanism": "Preserve observed settings, recent change events and the current operating impact. Ask the service owner whether the approved intent remains right. For codification, update the reviewed input or rule and validate a new plan. For reversion, check dependencies and confirm the scope before applying. If neither is safe immediately, record an eligible scoped exception with controls, an owner and a closure action. Verify the deciding property and runtime outcome before closing the finding.",
+      "diagram": "drift-decisions",
+      "diagramFocus": "Compare the three possible responses after the desired behavior has been agreed.",
+      "tradeoffs": [
+        {
+          "option": "Codify approved improvement",
+          "benefit": "Keeps a useful finding in the normal workflow",
+          "cost": "Can legitimize a bad change if approval is shallow",
+          "when": "The evidence supports new intent and the authorized owner accepts it"
+        },
+        {
+          "option": "Revert to the baseline",
+          "benefit": "Restores reviewed behavior",
+          "cost": "May undo a useful incident mitigation or affect dependencies",
+          "when": "The existing intent remains correct and recovery is safe"
+        },
+        {
+          "option": "Set an eligible exception",
+          "benefit": "Preserves control and accountability during a short transition",
+          "cost": "Leaves known exposure that must be monitored and closed",
+          "when": "Immediate correction would create greater risk and an authorized exception is possible"
+        }
+      ],
+      "example": "Alder’s operator increased diagnostic retention to preserve incident evidence. The intended duration still needs an accountable decision. If the new duration is authorized, the team updates the module input and checks the plan. If it was needed only for evidence capture, they agree a protected export and time-bound return to standard.",
+      "failure": {
+        "scenario": "A teammate applies a refresh-only plan and says the issue is resolved because state now records the new value.",
+        "decision": "What still needs a decision?",
+        "resolution": "Refresh-only reconciles Terraform’s recorded observations. It does not change the desired configuration or authorize the behavior. Decide whether to codify, revert or record an exception and verify the result independently."
+      },
+      "explain": "Explain why knowing what changed is different from agreeing that it should stay.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "When should you codify a live change?",
+          "answer": "When the decision owner approves the new behavior after reviewing evidence, impact and relevant standards."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does a refresh-only apply do?",
+          "answer": "It can update Terraform state and root outputs to match observed remote changes. It does not make the live resource match configuration."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An emergency change protects an ongoing incident. Is the oldest reviewed commit the immediate answer?",
+          "answer": "No. Validate whether reverting would reopen harm, then agree the expected behavior and timing with the incident and service owners."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An exception expires and the old workaround is still active. What should happen?",
+          "answer": "Follow the documented expiry action or escalate immediately to the accountable owner. Do not silently extend the permission."
+        },
+        {
+          "kind": "Design",
+          "question": "Write a clear closure criterion for a reverted setting.",
+          "answer": "Verify the intended property at its declared scope and a relevant application or audit outcome, capture the approvals and record when tracking may be closed."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace the Session 2 landing-zone handoff."
+      ],
+      "checklist": [
+        "Preserve evidence before applying.",
+        "Decide desired behavior explicitly.",
+        "Close with live verification."
+      ],
+      "references": [
+        "plan",
+        "azure-policy"
+      ]
+    },
+    {
+      "id": "5.4.3",
+      "title": "Adopt an existing resource carefully",
+      "description": "Bind one known object to one managed address before making behavior changes.",
+      "tldr": [
+        "Terraform import establishes a binding between an existing object and the configured resource address.",
+        "Import does not prove that your configuration accurately describes the existing object.",
+        "Review an adoption preview for unintended changes before treating it as safe."
+      ],
+      "why": "A large import with guessed defaults can hide destructive replacements beneath hundreds of otherwise harmless changes.",
+      "concepts": [
+        {
+          "term": "Import block",
+          "meaning": "Terraform configuration describing a proposed association between an existing object and a resource address."
+        },
+        {
+          "term": "Import-only goal",
+          "meaning": "A first adoption step intended to establish the binding without changing operating behavior."
+        },
+        {
+          "term": "Duplicate ownership",
+          "meaning": "Two state addresses or two automation systems attempting to manage the same physical object."
+        }
+      ],
+      "mechanism": "Inventory stable provider identifiers, resource settings, dependencies and owners. Select one resource and choose its intended address and backend. Confirm no other state already owns it. Write equivalent configuration or use supported generation as a starting point, then review and refine it. Preview the import and inspect any extra actions. Separate behavior changes into another reviewed release. After verifying the binding, follow with a clean or explicitly understood plan and an operating check.",
+      "diagram": "adoption-waves",
+      "diagramFocus": "Focus on the one-object pilot and review the plan before the program adopts a wider wave.",
+      "tradeoffs": [
+        {
+          "option": "One resource at a time",
+          "benefit": "Easy to check identity and local impact",
+          "cost": "Takes more coordination across many objects",
+          "when": "The estate has unknown dependencies or sensitive resources"
+        },
+        {
+          "option": "Small related adoption wave",
+          "benefit": "Limits context switching while retaining a reviewable boundary",
+          "cost": "Needs accurate inventory and a rollback route for the mapping",
+          "when": "Related resources are owned by one service team"
+        },
+        {
+          "option": "Rebuild after validated migration",
+          "benefit": "Can sidestep unsupported imports or accidental legacy choices",
+          "cost": "Requires a cutover, backup and migration strategy",
+          "when": "Existing infrastructure cannot be adopted safely in place"
+        }
+      ],
+      "example": "Alder’s team maps its manually created audit workspace to the intended module address. A plan shows import plus a tag change the team did not agree to. They align the declared tags with live values, review the import-only result and plan the tag change separately.",
+      "failure": {
+        "scenario": "An operator wants to import the same workspace address into a new state while a different team still owns it through another state.",
+        "decision": "What must happen before adoption can continue?",
+        "resolution": "Stop and agree on the surviving owner, mapping and handoff. Confirm other writers are stopped and use a reviewed state transfer or release of ownership, then verify the destination plan."
+      },
+      "explain": "Describe how you adopt one manually created object without unexpectedly modifying its workload.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What changes when Terraform imports an existing object?",
+          "answer": "A managed address becomes associated with that object in state. Configuration mismatch can still create proposed changes."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does a generated configuration provide?",
+          "answer": "A starting draft of resource configuration where supported. A reviewer still owns intent, sensitive values, versioning and plan validation."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The import plan also includes a replacement. What next?",
+          "answer": "Hold and identify which setting or address caused replacement. Align the adoption baseline or plan a separate authorized migration."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The same provider ID appears in two states. Why pause?",
+          "answer": "Both states may write, update or delete the same object based on different intent. Establish one lifecycle owner before continuing."
+        },
+        {
+          "kind": "Design",
+          "question": "Design an import-only acceptance check.",
+          "answer": "Verify object ID and scope, destination binding, absence of unexpected create, delete or replace actions, and an independently checked operating signal."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace the Session 2 landing-zone handoff."
+      ],
+      "checklist": [
+        "Match the correct ID and scope.",
+        "Establish one writer.",
+        "Review plan and workload behavior separately."
+      ],
+      "references": [
+        "import",
+        "plan"
+      ],
+      "exercise": "Run the import and import-mismatch scenarios. Describe the significance of any proposed update along with the association."
+    },
+    {
+      "id": "5.4.4",
+      "title": "Move a portal-built estate into IaC",
+      "description": "Stage discovery, governance, adoption, drift management and recovery as one program.",
+      "tldr": [
+        "Start by finding what is live, who owns it and what obligations it carries.",
+        "Build standards and an evidence path before adopting in small, reversible waves.",
+        "Finish with clear drift response, a usable self-service path and demonstrated recoverability."
+      ],
+      "why": "A bulk deployment may change healthy production while leaving the hardest sources of drift, ownership and incident risk untouched.",
+      "concepts": [
+        {
+          "term": "Discovery inventory",
+          "meaning": "A scoped map of live identifiers, behavior, dependencies and owners."
+        },
+        {
+          "term": "Adoption wave",
+          "meaning": "A related group of objects moved under versioned intent with bounded change and explicit acceptance."
+        },
+        {
+          "term": "Coverage indicator",
+          "meaning": "The fraction of a known population with managed intent or an explicit documented disposition."
+        },
+        {
+          "term": "Paved road",
+          "meaning": "A supported, repeatable way for teams to request and operate a common platform pattern."
+        }
+      ],
+      "mechanism": "Inventory production and unknowns before seeking automated writes. Agree the target landing-zone and governance boundaries, including security, policy and baseline settings. Establish an audited pipeline and scoped identities. Pilot a simple resource with import or Bicep ownership as appropriate. Review its preview against actual behavior. Adopt by dependency and owner, then detect drift, offer a paved road, and rehearse recreation, restore and technical handoff. Use percent covered with a known denominator and a dated list of exclusions.",
+      "diagram": "adoption-waves",
+      "diagramFocus": "Follow the sequence from discovery to ongoing operations and service recovery.",
+      "tradeoffs": [
+        {
+          "option": "Pilot plus incremental waves",
+          "benefit": "Surfaces real dependencies with smaller impact",
+          "cost": "Needs a period where legacy and adopted areas coexist",
+          "when": "Resource owners and changes can be bounded"
+        },
+        {
+          "option": "Rebuild in a parallel landing zone",
+          "benefit": "Separates new baselines from legacy properties",
+          "cost": "Costs capacity and needs verified migration and rollback",
+          "when": "Existing resources cannot be adopted safely or their shape conflicts with requirements"
+        },
+        {
+          "option": "Broad freeze and rapid adoption",
+          "benefit": "Reduces unexpected concurrent writes during a compact window",
+          "cost": "Creates an outage or change backlog and enlarges a failed cutover",
+          "when": "Dependencies and timing are well established and approval is explicit"
+        }
+      ],
+      "example": "Alder inventories 24 portal-created objects across Record Lookup test and production. It splits them into four waves by dependency and ownership, first adopting a test log workspace with import-only evidence. The next waves adopt private network interfaces only after route checks and a rollback rehearsal. The team targets no unowned drift alerts and measures recovery with a real lookup.",
+      "failure": {
+        "scenario": "A sponsor asks to report that the estate is now governed after 20 of 24 objects have been entered in code.",
+        "decision": "What should your update say?",
+        "resolution": "Report 20 configured out of 24 in inventory and distinguish which have approved ownership, clean or understood previews and operating evidence. Give the other four a named disposition and an owner. A governed claim includes incident and recovery controls."
+      },
+      "explain": "Present an adoption plan that works if your first preview shows three unexpected replacements.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why front-load inventory and ownership?",
+          "answer": "Change decisions need live IDs, dependencies and authority. Missing ownership can turn import into a conflicting write."
+        },
+        {
+          "kind": "Concept",
+          "question": "What makes a paved road relevant after adoption?",
+          "answer": "New work then enters an approved path with default controls. Without it, the manual estate can grow again."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A proposed phase changes private DNS for all workloads. Should it be grouped with dozens of harmless imports?",
+          "answer": "No. Separate traffic-affecting behavior into its own approved change with impact, verification and rollback."
+        },
+        {
+          "kind": "Scenario",
+          "question": "How should you report a region rebuild that never restored data?",
+          "answer": "Record infrastructure recreation as a milestone. Keep recoverability unproven until restore and client behavior are verified."
+        },
+        {
+          "kind": "Design",
+          "question": "What are your acceptance gates for the whole program?",
+          "answer": "Known inventory and owners, safe pilot, each wave’s reviewed changes and runtime probes, measured drift coverage and tested recovery. Include explicit unresolved items."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace the Session 2 landing-zone handoff."
+      ],
+      "checklist": [
+        "Inventory live IDs and owners.",
+        "Adopt in bounded reviewable waves.",
+        "Measure drift and prove recovery."
+      ],
+      "references": [
+        "import",
+        "azure-policy",
+        "what-if",
+        "plan"
+      ],
+      "exercise": "Use the local drift and import cases to propose a wave order and what proof should close each wave."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "A production review saw a plan against a different state key. What should the release owner do?",
+      "options": [
+        "Use the existing approval because the repository commit is unchanged.",
+        "Generate and review the actual target preview before applying.",
+        "Inspect the target only after deployment."
+      ],
+      "correct": 1,
+      "explanation": "The approval needs to cover the scope and identity used by the change, not merely its source revision."
+    },
+    {
+      "question": "What can an Azure what-if result of Ignore mean for a change review?",
+      "options": [
+        "An ignored or unexpanded area needs independent investigation if the change depends on it.",
+        "The tool applied no changes and verified service delivery.",
+        "The resource can never change."
+      ],
+      "correct": 0,
+      "explanation": "Preview expansion and prediction are limited. The output does not establish every resource’s fate or operating state."
+    },
+    {
+      "question": "Which test proves a diagnostic sink actually receives selected events?",
+      "options": [
+        "Formatting the infrastructure code.",
+        "Checking that the naming prefix is compliant.",
+        "Running a known event through a real scoped deployment and finding it at the destination."
+      ],
+      "correct": 2,
+      "explanation": "Runtime receipts establish behavior. Static checks and fixtures establish different properties."
+    },
+    {
+      "question": "A pipeline evaluator permits a change, and Azure Policy denies the actual request. Where should you look?",
+      "options": [
+        "The effective Azure assignment, request fields and scope, then compare with pipeline assumptions.",
+        "Delete the state file to clear the deny.",
+        "Reissue the same credential."
+      ],
+      "correct": 0,
+      "explanation": "The pipeline’s inputs and the cloud policy enforcement layer can see different facts and scopes."
+    },
+    {
+      "question": "An OIDC exchange returns a token. What still decides whether the job may modify production?",
+      "options": [
+        "The lifetime of the token by itself.",
+        "The Azure role assignment, scope and applicable policy.",
+        "The presence of the repository name in a log."
+      ],
+      "correct": 1,
+      "explanation": "Federated trust establishes the identity. Resource operations still require authorization and applicable policy compliance."
+    },
+    {
+      "question": "The scheduled Terraform plan with detailed exit codes exits 1. What should monitoring show?",
+      "options": [
+        "A successful check with zero changes.",
+        "A verified out-of-band change.",
+        "An observation error requiring follow-up."
+      ],
+      "correct": 2,
+      "explanation": "An error does not establish a clean baseline. Exit 2 is a nonempty plan, which still needs interpretation."
+    },
+    {
+      "question": "During an incident an operator temporarily disables a safeguard to isolate a different fault. What first?",
+      "options": [
+        "Preserve evidence and assess whether changing it now would harm incident containment.",
+        "Apply the last commit immediately.",
+        "Remove the item from inventory."
+      ],
+      "correct": 0,
+      "explanation": "Choose a risk-aware response after discovering cause and intended behavior. A compliant-looking plan can undo needed incident actions."
+    },
+    {
+      "question": "A refresh-only apply updates Terraform’s records. Does that close drift reconciliation?",
+      "options": [
+        "Yes, because state is now the source of business approval.",
+        "No, the team still has to decide whether to keep, revert or temporarily accept the behavior.",
+        "Yes, an approved configuration is updated on every refresh."
+      ],
+      "correct": 1,
+      "explanation": "Updating observations is separate from adopting the new behavior or changing the object."
+    },
+    {
+      "question": "An import preview proposes a workspace replacement as well as establishing the binding. What fits an import-only wave?",
+      "options": [
+        "Run it because an import itself never creates anything.",
+        "Move the binding to two backends for backup.",
+        "Hold, identify the cause and align adoption configuration before a separate behavior change."
+      ],
+      "correct": 2,
+      "explanation": "An import can appear alongside planned changes. Review the complete set of actions."
+    },
+    {
+      "question": "Why provision a supported self-service path after adoption?",
+      "options": [
+        "It preserves private ownership of secrets by removing all logs.",
+        "It gives new requests an ordinary governed path and prevents the manual estate from growing again.",
+        "It replaces the need to test recovery."
+      ],
+      "correct": 1,
+      "explanation": "The migration earns lasting value when new and changed work stays on the approved path."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What ties apply to its approval?",
+      "back": "Reviewed source, pinned dependencies, inputs, state and target scope, proposed actions and reviewer authorization."
+    },
+    {
+      "front": "What does a runtime receipt add?",
+      "back": "Evidence that the running workload actually exhibits the required behavior."
+    },
+    {
+      "front": "Which layer owns an Azure request denial?",
+      "back": "Azure Policy can deny applicable noncompliant requests. Azure roles separately govern whether the principal can request the action."
+    },
+    {
+      "front": "What decides which workflow may obtain an Azure token?",
+      "back": "The federated trust conditions and applicable workflow and environment protections."
+    },
+    {
+      "front": "What does Terraform detailed exit code 2 mean?",
+      "back": "The plan is not empty. Inspect actions and provenance before calling it drift."
+    },
+    {
+      "front": "What is the fastest safe answer to an unverified deviation?",
+      "back": "Hold relevant writes, preserve observed evidence and determine scope, reason and owner."
+    },
+    {
+      "front": "What is imported?",
+      "back": "The binding from a known existing object to a managed resource address."
+    },
+    {
+      "front": "How do you avoid two writers after import?",
+      "back": "Prove which state or deployment process owns the object, stop competing writers and verify the destination plan."
+    },
+    {
+      "front": "What keeps a portal-built estate from regrowing?",
+      "back": "Governed vending, approved defaults, coverage monitoring and an explicit emergency reconciliation path."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · When a reviewed plan stops being current",
+        "text": "Alder Public Services has a pipeline and an approved configuration, but it still has manual infrastructure. The Record Lookup service already depends on a log workspace, private DNS and a small network path. Those components have real consumers. A proposal to move them under infrastructure as code should preserve intended behavior and make the next change easier to verify. It should not introduce a replacement just because the repository has never seen the object.\n\nStart with one production release on paper. The workload team submits the exact commit, configuration inputs, pinned module versions and required scope. A validation job checks syntax and examples. A preview job uses the intended environment and makes the effect visible. Does it propose an in-place setting change, a new object or a destructive replacement? Which values are unknown? A gate that records only the type of tool and the build number cannot answer questions about the actual proposal.\n\nTerraform can save a planned operation for a controlled later apply. A saved plan can contain sensitive material and it can become stale. Protect it and recheck the target and state before applying. Azure Resource Manager what-if provides a prediction, not the file ARM executes as a saved plan. Retain the reviewed template, parameter set and scope, and recheck the preview if those inputs or relevant facts change. Unknown or ignored portions are reasons to seek evidence, particularly when traffic or security is affected.\n\nPause for thirty seconds. A reviewer approved an update. Before the apply job starts, a new preview proposes replacing a workspace. Explain which evidence you would preserve and when you would request fresh approval."
+      },
+      {
+        "title": "02:24 · Identity and governance act at different points",
+        "text": "Imagine the plan step catches a private-access flag changing before the workload can become reachable from a new path. That is useful fast feedback. The platform owner can test a policy rule against complete, invalid and incomplete planned inputs. A pipeline evaluator can read a structured representation of the plan to do that. It sees that particular planned artifact. A separate Azure Policy assignment can assess or prevent applicable changes over a defined governance scope. An audit result does not prevent a deployment. A deny effect may prevent a supported violating request but it does not automatically make every previously created object compliant. Report old resources and exceptions as part of remediation.\n\nNow think about who can send a deployment request at all. A production job requests a short-lived assertion for its approved context. The identity platform tests the configured issuer, audience and subject. GitHub Actions deploy jobs can obtain this kind of identity through OpenID Connect federation, with the issuer’s context and the deploy environment’s rules aligned. After accepting the assertion, Azure establishes the principal. Its role assignment still decides whether the requested action is permitted at the target subscription or resource group. A token exchange result and a permission check are different decisions. Also test what happens when an unapproved workflow or a request at a different scope is attempted in your approved test environment.\n\nPause for thirty seconds. The policy check passes before deployment, but the provider denies the write. List a difference in property input, assigned scope or effect that could make both observations true."
+      },
+      {
+        "title": "04:46 · A useful drift finding has a readable history",
+        "text": "A nightly comparison says a setting is different. Before choosing an action, check whether the read succeeded and identify the bound object. A nonempty Terraform plan can reflect a deliberate pending change, a remote edit, a changed provider default or a mismatch in what the team thought it owned. Scope the result. Look at the current approved commit, the live activity record and any recent exception. If the read failed, tell the service owner that coverage is unknown. Do not make the dashboard green by treating the failed comparison as empty.\n\nSuppose Alder’s incident operator increases retention for one workspace. The previous standard said thirty days. The new observation says sixty. That difference might represent a sensible decision to preserve records. It might exceed the permitted policy. It could also be a short-lived action that must end before a cost limit or another obligation is affected. Record the source of the observation and determine why the setting changed. Seek the relevant service and policy decision before issuing the next apply.\n\nThe plan can produce three useful paths. Codify an authorized improvement by changing the reviewed input, then verify that the plan describes the intended result. Revert an unwanted change only after you understand the dependencies and can verify the outcome. When a correction must wait and a deviation is allowed, use a scoped exception with a named owner, an expiry action and an observable safeguard. Do not confuse a refreshed record with closure. A refresh-only apply can update recorded Terraform state to match what it sees, but it does not change the approved input or establish the authority for a change.\n\nPause for thirty seconds. A colleague says the drift is gone because the state now shows sixty days. Explain the separate state, intent and policy decisions still necessary."
+      },
+      {
+        "title": "07:19 · Adopt a real object without inventing ownership",
+        "text": "Next, consider the object that predates the script: the laptop operator originally created the audit workspace in the portal. It already receives events from several branches. The team inventories its stable provider identifier, scope, exact settings and owner. Check whether another state or process already manages it. Record what should happen to that old authority during the transfer. Teams cannot simply name the same object in multiple states and assume those states will coordinate.\n\nChoose a bounded pilot. Write a configuration that matches its relevant settings and associate the existing identifier with the intended managed address using a supported Terraform import path. A configuration generation capability, where supported, can provide draft data, but someone must still choose the real intent and review it. The preview can include an association and other changes at the same time. If a default value adds a retention update or tries to replace the object, investigate the diff rather than treating it as a harmless part of import. Split behavior changes into a separate release. When the state binding is established, prove that the provider’s identifier is the existing object and that the service remains usable.\n\nIn Azure, the Bicep path is different. There is not a Terraform state binding to import for Bicep. A team may write matching declarations and use Azure Resource Manager delivery at the intended scope. A Bicep reference marked existing can express a dependency without declaring that object’s full managed configuration. Whichever authoring approach you use, assign one authoritative writer and avoid accidental deletes or property changes.\n\nPause for thirty seconds. The first import preview unexpectedly proposes replacing the audit workspace. Identify one configuration cause, one ownership cause and the evidence that would let you continue."
+      },
+      {
+        "title": "09:53 · Practice explaining the whole adoption program",
+        "text": "The pilot is only one supporting fact. A reliable program discovers the environment, identifies recorded and hidden owners, chooses standards and establishes a usable platform and pipeline before routine changes are automated. It adopts related objects by dependency and impact. It keeps exceptions visible and tests application behavior along the way. Once common requests have an approved self-service option, normal demand can flow through the established controls. An operator using emergency authority still has to bring the change back into reviewed intent or close the exception.\n\nAlder has twenty-four existing objects in its first inventory. Twenty might be described in code, but that only tells us how many have been written down. Go one level deeper. How many have established ownership and a verified configuration? Which four are handled by another system or remain unknown? What does the region test prove if no data was restored? Look for evidence that flows to both the business and the next operator. A practical report makes the limits visible and names the next decision.\n\nFor the gate, pause for thirty seconds and draw the staged movement. Start with the live estate and name a single low-risk adoption candidate. Describe who reviews the preview and who may execute it. Give an example of a reasonable drift decision and a result that can change it. Close with recovery evidence from the perspective of one authorized client. If you cannot explain how the service continues during import or what you will do after an unexpected replacement proposal, go back to the diagram and redraw the boundary before resubmitting the teach-back."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "In three to five minutes, explain how Alder brings a portal-created Azure estate into governed infrastructure as code. Sketch one preview-to-apply path and one small import wave. Name the reason an approved plan becomes stale and how identity and policy affect the apply. Choose a response to an emergency retention edit and state what recovery evidence proves the service works.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Distinguishes plan, provider authorization, policy, binding and observed service behavior."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Sequences discovery, reviewed path, bounded adoption, drift handling and verification."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Names how to stop after a destructive plan, a stale approval or unknown observation."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Uses a concrete object and a checkable identity, scope and runtime result."
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "plan",
+      "type": "reading",
+      "title": "terraform plan command reference",
+      "publisher": "HashiCorp Developer",
+      "url": "https://developer.hashicorp.com/terraform/cli/commands/plan",
+      "section": "Usage, planning modes, and the detailed exit code option",
+      "minutes": 5,
+      "why": "Distinguish a saved executable plan, an ordinary comparison and a refresh-only observation."
+    },
+    {
+      "id": "import",
+      "type": "reading",
+      "title": "Import resources overview",
+      "publisher": "HashiCorp Developer",
+      "url": "https://developer.hashicorp.com/terraform/language/import",
+      "section": "Workflow and resources Terraform can import",
+      "minutes": 5,
+      "why": "Understand the difference between binding an existing object and later enabling configuration changes."
+    },
+    {
+      "id": "azure-policy",
+      "type": "reading",
+      "title": "What is Azure Policy?",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+      "section": "Overview and how Azure Policy differs from Azure RBAC",
+      "minutes": 5,
+      "why": "Compare checks done before deployment with enforcement and assessment at the Azure scope."
+    },
+    {
+      "id": "azure-oidc",
+      "type": "reading",
+      "title": "Use the Azure Login action with OpenID Connect",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/developer/github/connect-from-azure-openid-connect",
+      "section": "Prerequisites and set up Azure Login with OpenID Connect",
+      "minutes": 5,
+      "why": "Connect the federated trust configuration to the separate Azure role assignment."
+    },
+    {
+      "id": "what-if",
+      "type": "reading",
+      "title": "ARM template deployment what-if operation",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deploy-what-if",
+      "section": "Required permissions and what-if limits",
+      "minutes": 5,
+      "why": "Review what a live preview can establish and what must be tested after deployment."
+    },
+    {
+      "id": "terraform-tests",
+      "type": "reading",
+      "title": "Tests",
+      "publisher": "HashiCorp Developer",
+      "url": "https://developer.hashicorp.com/terraform/language/tests",
+      "section": "Test syntax, test modes and cleanup",
+      "minutes": 5,
+      "why": "Choose appropriately between plan-oriented tests and tests that create infrastructure."
+    }
+  ],
+  "lab": {
+    "title": "Review a release, drift event and adoption decision",
+    "setup": [
+      "Download the script and JSON cases into a fresh local folder. Use Node.js 20 or newer.",
+      "All workflow, approval, policy and provider inputs are synthetic. The program prints decisions and never writes files or calls Azure."
+    ],
+    "steps": [
+      "Run node release.mjs ready, then node release.mjs stale. Compare the decision for the same revision under different observed state.",
+      "Run node release.mjs public-access and node release.mjs wrong-scope. Explain the difference between an unsafe property and a mismatched identity.",
+      "Run node release.mjs drift and node release.mjs observation-error. Explain which input supports a real drift finding.",
+      "Run node release.mjs import and node release.mjs import-mismatch. Match the expected and proposed effects before deciding to adopt."
+    ],
+    "expected": [
+      "Ready prints PASS as a simulated release decision. Stale, public-access and wrong-scope print HOLD with specific reasons.",
+      "Drift prints REVIEW because an owner must select a response. Observation-error prints UNKNOWN because scope was not read.",
+      "Import prints PASS when the proposal only binds an existing object. Import-mismatch prints HOLD because the extra update was not part of adoption."
+    ],
+    "breakFix": [
+      "Copy cases.json. In the ready case, change observed stateVersion to a different value. Run node release.mjs ready with the copied file as its second argument. Predict the result first.",
+      "Restore the expected stateVersion and rerun. Add a separate review step to your written release plan that would detect a stale approval."
+    ],
+    "teardown": [
+      "Delete local case copies or output captures you no longer need. No cloud resources or credentials were created."
+    ],
+    "cost": "A read-only Node simulation. No Azure subscription, credentials, network calls or cloud charges.",
+    "files": [
+      {
+        "name": "Local release simulator",
+        "path": "labs/session-04/release.mjs"
+      },
+      {
+        "name": "Eight release decisions",
+        "path": "labs/session-04/cases.json"
+      }
+    ]
+  },
+  "resourceNote": "Use the stepped diagrams and local lab for a visual walkthrough. No video is assigned because the diagrams and local lab cover the visual examples in this session.",
+  "gate": "Gate 4. Explain the portal-to-IaC mechanism from inventory through recovery, trace one scoped release and one import-only decision, and classify a drift response. Pass at 6/8 or higher across accuracy, mechanism, trade-offs and concrete evidence, with no dimension at zero. If ownership, authority or the next safe action is unclear, repeat the corresponding decision exercise before advancing."
+}

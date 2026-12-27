@@ -1,5 +1,7 @@
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { loadCatalog } from '../src/lib/catalog.mjs';
+import { lessonSlug, sessionSlug } from '../src/lib/routes.mjs';
 
 const root = 'src/content/docs';
 const generated = [path.join(root, 'sessions'), path.join(root, 'lessons')];
@@ -14,14 +16,13 @@ function writePage(filename, heading, description, body, template) {
   writeFileSync(path.join(root, filename), page);
 }
 
-const entries = readdirSync('content').filter((file) => /^session-\d+\.json$/.test(file)).sort();
-for (const filename of entries) {
-  const session = JSON.parse(readFileSync('content/' + filename, 'utf8'));
+for (const session of loadCatalog().available) {
+  const { filename } = session;
   const dataImport = `import session from '../../../../content/${filename}';`;
-  writePage(`sessions/${session.number}.mdx`, `Session ${session.number} · ${session.title}`, session.description,
+  writePage(`${sessionSlug(session.number)}.mdx`, `Session ${session.number} · ${session.title}`, session.description,
     `import Session from '../../../components/Session.astro';\n${dataImport}\n\n<Session session={session} />`, 'doc');
   session.nodes.forEach((node, index) => {
-    writePage(`lessons/${node.id.replaceAll('.', '-')}.mdx`, `${node.id} · ${node.title}`, node.description,
+    writePage(`${lessonSlug(node.id)}.mdx`, `${node.id} · ${node.title}`, node.description,
       `import Lesson from '../../../components/Lesson.astro';\n${dataImport}\n\n<Lesson session={session} index={${index}} />`, 'doc');
   });
 }

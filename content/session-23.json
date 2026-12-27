@@ -1,0 +1,988 @@
+{
+  "number": 23,
+  "title": "IaC & platform-engineering operating model",
+  "description": "Build a usable platform path, measure its outcomes, and exercise a local private landing-zone slice through controlled Terraform and synthetic failure drills.",
+  "connection": "Extends Sessions 3 and 4 with consumer and promotion design. Session 24 turns one drill into an architecture-quality operations write-up.",
+  "objectives": [
+    "Choose reproducible environment controls and an honest consumer-facing platform contract.",
+    "Measure adoption and usable handoff without overstating attribution.",
+    "Run a local landing-zone preview and policy, state, and networking fault checks with separate recovery evidence."
+  ],
+  "minutes": [
+    {
+      "label": "Diagrams and lessons",
+      "minutes": 25
+    },
+    {
+      "label": "Listen and pause for recall",
+      "minutes": 13
+    },
+    {
+      "label": "Terraform and fixture lab",
+      "minutes": 35
+    },
+    {
+      "label": "Quiz and flashcards",
+      "minutes": 12
+    },
+    {
+      "label": "Teach-back",
+      "minutes": 5
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "promotion",
+      "title": "Promote intent across scoped environments",
+      "alt": "Development validation, staged behaviour and target previews use the same release intent and distinct execution scope.",
+      "mermaid": "flowchart LR\nA[\"Versioned module and policy\"] --> B[\"Dev validate\"]\nB --> C[\"Test private workflow\"]\nC --> D[\"Prod scoped preview\"]\nD --> E[\"Approve and apply\"]\nE --> F[\"Observe and own\"]\nG[\"Per-environment inputs and identity\"] --> B\nG --> C\nG --> D",
+      "steps": [
+        {
+          "title": "Retain one release identity",
+          "detail": "Validate the version of source and policy intended for promotion.",
+          "focusNodes": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Preview each target separately",
+          "detail": "Use distinct addresses, identity and state. Review the actual intended environment and actions.",
+          "focusNodes": [
+            "C",
+            "D",
+            "G"
+          ]
+        },
+        {
+          "title": "Decide and observe",
+          "detail": "Apply only eligible changes and run outcome checks in that scope.",
+          "focusNodes": [
+            "D",
+            "E",
+            "F"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "title": "A self-service request becomes usable",
+      "alt": "A supported workflow provisions and hands off a usable workload. Feedback informs the next iteration.",
+      "mermaid": "flowchart LR\nA[\"Workload request\"] --> B[\"Supported contract\"]\nB --> C[\"Guarded provisioning\"]\nC --> D[\"Verified handoff\"]\nD --> E[\"Consumer feedback\"]\nE --> B\nC --> X[\"Reviewed exception\"]",
+      "steps": [
+        {
+          "title": "Start with a consumer job",
+          "detail": "Ask which environment, ownership and readiness a workload team needs.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Automate checks and preserve a review path",
+          "detail": "Apply the baseline to eligible requests. Justified differences go to an accountable exception owner.",
+          "focusNodes": [
+            "B",
+            "C",
+            "X"
+          ]
+        },
+        {
+          "title": "Finish at usable handoff",
+          "detail": "Verify readiness and track consumer feedback, support work, and adoption.",
+          "focusNodes": [
+            "D",
+            "E",
+            "B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "measure",
+      "title": "Measure usable outcomes and guards",
+      "alt": "Compare an eligible cohort, completion dates, operator effort and control evidence.",
+      "mermaid": "flowchart TB\nA[\"Eligible request cohort\"] --> B[\"Adoption denominator\"]\nA --> C[\"Request to usable handoff\"]\nA --> D[\"Toil and control evidence\"]\nB --> E[\"Compare matching segments\"]\nC --> E\nD --> E\nE --> F[\"Adjust product and measure again\"]",
+      "steps": [
+        {
+          "title": "Define eligibility",
+          "detail": "Disclose requests outside supported scope. Count uses against eligible requests.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Follow meaningful events",
+          "detail": "Measure verified handoff, distinguish operator effort from elapsed time, and inspect gate blocks.",
+          "focusNodes": [
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "title": "Preserve comparability",
+          "detail": "Reuse metric definitions across periods and inspect differences in request mix or staffing.",
+          "focusNodes": [
+            "E",
+            "F"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drill",
+      "title": "Find the first boundary that diverges",
+      "alt": "The pipeline checks binding and policy. Observation catches runtime drift and guides a scoped recovery.",
+      "mermaid": "flowchart LR\nA[\"Versioned desired slice\"] --> B[\"State and approval\"]\nB --> C[\"Plan policy\"]\nC --> D[\"Private workflow observation\"]\nB -->|Wrong binding| X[\"Hold with state owner\"]\nC -->|Public access| Y[\"Reject proposal\"]\nD -->|Wrong private link| Z[\"Review drift\"]\nX --> W[\"Verify after scoped action\"]\nY --> W\nZ --> W",
+      "steps": [
+        {
+          "title": "Identify the right object",
+          "detail": "A mismatched binding stops the flow even with healthy observed workload behaviour.",
+          "focusNodes": [
+            "A",
+            "B",
+            "X"
+          ]
+        },
+        {
+          "title": "Catch a prohibited proposal",
+          "detail": "Return a proposed public setting to delivery before it can be applied.",
+          "focusNodes": [
+            "C",
+            "Y"
+          ]
+        },
+        {
+          "title": "Observe reality independently",
+          "detail": "A wrong runtime link can coexist with valid code. Review a scoped change and repeat the original check.",
+          "focusNodes": [
+            "D",
+            "Z",
+            "W"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "5.2.5",
+      "title": "Promote release intent across environments",
+      "description": "Distinguish reusable configuration and policy from isolated target inputs, identities and state across development, test and production.",
+      "tldr": [
+        "Promote a version of module and policy.",
+        "Preview and authorize against the actual target.",
+        "Apply the same control intent with separately scoped execution."
+      ],
+      "why": "Copying credentials or reusing a saved plan across environments collapses isolation and undermines what was approved.",
+      "concepts": [
+        {
+          "term": "Environment parity",
+          "meaning": "Similarity in controls and behaviour with documented intentional differences."
+        },
+        {
+          "term": "Promotion",
+          "meaning": "Advancing verified release intent to a target and planning in its context."
+        },
+        {
+          "term": "Environment input",
+          "meaning": "An address, boundary, region, identity or value that varies by scope."
+        }
+      ],
+      "mechanism": "Pin implementation versions and test the same private access intent in each target. Give each environment distinct state access and deployment identity. Express address and capacity differences as controlled inputs. Resolve secrets using authorized runtime access and protect plan/state artifacts. Review the fresh preview for the actual target.",
+      "diagram": "promotion",
+      "diagramFocus": "Follow versioned source through tests and production planning, with separately scoped inputs and credentials.",
+      "tradeoffs": [
+        {
+          "option": "Smaller staging environment with matching controls",
+          "benefit": "Lower cost while exercising private workflow and release controls",
+          "cost": "May omit production load or topology",
+          "when": "For workflow and policy verification"
+        },
+        {
+          "option": "Higher-fidelity staging",
+          "benefit": "Exercises closer topology and traffic assumptions",
+          "cost": "Adds maintenance, data restrictions, and cost",
+          "when": "When behaviour depends on scale or dependencies"
+        }
+      ],
+      "example": "Alder promotes slice-v4. Production has distinct addresses and service identity and a fresh plan that references its own state binding. The verified test path informs the design without proving production performance.",
+      "failure": {
+        "scenario": "The deployment job picks up a dev saved plan when targeting prod.",
+        "decision": "Hold and verify scope, plan origin, credential and state. Generate and review a fresh production plan.",
+        "resolution": "Approval then refers to the intended production actions."
+      },
+      "explain": "Name what must stay common and what must stay isolated before describing the next release step.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What moves between environments?",
+          "answer": "Versioned configuration, module, policy, or tested release intent. A saved plan depends on a specific target and inputs."
+        },
+        {
+          "kind": "Concept",
+          "question": "What is parity with an intentional difference?",
+          "answer": "The same privacy or identity design with separately scoped identities, addresses or capacity."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Test uses smaller capacity. Which evidence applies?",
+          "answer": "The mechanism and workflow under those limits. Sizing and performance need separate representative evidence."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A secret appears in a saved plan. How do you respond?",
+          "answer": "Limit artifact access, assess exposure and possible rotation, and fix handling and retention."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you make promotion traceable?",
+          "answer": "Store target, release version, state context, policy version, decision and post-apply check with each release."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Recall Session 3 module and ownership boundaries and Session 4 release and drift controls."
+      ],
+      "checklist": [
+        "Separate intent and target plan.",
+        "Isolate state and runtime credentials.",
+        "Say where test evidence stops."
+      ],
+      "references": [
+        "azure",
+        "plan",
+        "state"
+      ],
+      "exercise": "Name one intentional per-environment difference and one shared control check."
+    },
+    {
+      "id": "5.5.1",
+      "title": "Design a supported path as an internal product",
+      "description": "Define a usable request-to-handoff path around a workload team’s job and preserve ownership and exception routes.",
+      "tldr": [
+        "Begin with a consumer job.",
+        "Give a request, verification, output and owner.",
+        "Balance defaults with review for eligible exceptions."
+      ],
+      "why": "A portal can reduce clicks and still leave teams blocked by missing access and support. Product design follows the whole job.",
+      "concepts": [
+        {
+          "term": "Platform contract",
+          "meaning": "Supported request, output, readiness evidence and owners consumers can rely on."
+        },
+        {
+          "term": "Golden path",
+          "meaning": "An opinionated supported route for common work, with required guardrails."
+        },
+        {
+          "term": "Exception route",
+          "meaning": "An accountable review for cases outside the supported path."
+        }
+      ],
+      "mechanism": "Ask a workload team what a ready test environment means. Standardize ownership, inputs, private network checks, and status. Ship an accessible handoff with response roles, expectations and service retirement steps. Use consumer feedback to improve the common path.",
+      "diagram": "product",
+      "diagramFocus": "Read the request from supported product contract to workload ownership and feedback.",
+      "tradeoffs": [
+        {
+          "option": "Self-service guarded workflow",
+          "benefit": "Speeds common compliant requests and captures evidence",
+          "cost": "Templates and support need ongoing maintenance",
+          "when": "For repeated understood needs"
+        },
+        {
+          "option": "Operator-assisted request",
+          "benefit": "Can handle unusual legitimate needs",
+          "cost": "Introduces queue time and variation",
+          "when": "When complexity or low volume warrants inspection"
+        }
+      ],
+      "example": "Alder accepts team owner, target and data tier. Its supported workflow verifies the private path, returns the environment and its limits, and identifies response ownership.",
+      "failure": {
+        "scenario": "A new portal creates environments, but engineering needs another ticket to connect.",
+        "decision": "Map the missing activity and add a defined usable handoff with measurement.",
+        "resolution": "The product plan addresses a validated user need instead of reporting form submissions as outcomes."
+      },
+      "explain": "Name the customer, common job, default, guard, exception and support route.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "How is a golden path more than a template?",
+          "answer": "It provides supported intake, checks, ready output, ownership, feedback, and lifecycle treatment."
+        },
+        {
+          "kind": "Concept",
+          "question": "When is an exception a product signal?",
+          "answer": "When repeated legitimate cases expose an impractical default or gap in common support."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A request crosses a policy boundary. What can self-service do?",
+          "answer": "Explain the guard, offer an eligible option if available, and route any exception to the designated authority."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An endpoint exists, but a team cannot reach it from the expected scope. Is handoff complete?",
+          "answer": "If readiness includes usable access, keep it open and verify the precise caller and path."
+        },
+        {
+          "kind": "Design",
+          "question": "What does a minimal product contract contain?",
+          "answer": "Eligible consumer and input, permitted scopes, verified readiness, outputs, owners and how operations and retirement work."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Recall Session 3 module and ownership boundaries and Session 4 release and drift controls."
+      ],
+      "checklist": [
+        "Identify consumer and job.",
+        "Verify ready outcome.",
+        "Name support and exception owners."
+      ],
+      "references": [
+        "cncf",
+        "azure"
+      ],
+      "exercise": "Sketch an intake and handoff for the Alder test slice."
+    },
+    {
+      "id": "5.5.2",
+      "title": "Measure platform value at usable handoff",
+      "description": "Design measures that separate use, consumer results, operator effort and compliance.",
+      "tldr": [
+        "Count eligible requests and completed uses.",
+        "Measure completion and recurring operator work separately.",
+        "Treat a blocked unsafe proposal as evidence of a control action."
+      ],
+      "why": "Rising portal usage and fewer tickets can mask support requests shifted elsewhere or unmeasured blocked workloads.",
+      "concepts": [
+        {
+          "term": "Adoption",
+          "meaning": "Use within the eligible population, with a denominator and period."
+        },
+        {
+          "term": "Platform lead time",
+          "meaning": "Here, elapsed accepted request to verified usable handoff."
+        },
+        {
+          "term": "Toil measure",
+          "meaning": "Observed or estimated recurring active operator effort per request or period."
+        }
+      ],
+      "mechanism": "Compare a month with 4 uses out of 10 eligible requests to another with 7 out of 10. Show numerator, denominator, comparability and period. Pair with elapsed handoff and its variation, active help and guard actions. Keep changes in staffing and request mix visible before attributing movement to a platform feature.",
+      "diagram": "measure",
+      "diagramFocus": "Follow denominator, elapsed outcome, and supporting guard before drawing a conclusion.",
+      "tradeoffs": [
+        {
+          "option": "Handoff and effort metrics",
+          "benefit": "Reflect actual consumer and operator jobs",
+          "cost": "Depend on consistent eligibility and timestamps",
+          "when": "For platform product improvements"
+        },
+        {
+          "option": "Software delivery metrics",
+          "benefit": "Show broader service delivery outcomes",
+          "cost": "Can move for reasons unrelated to the platform",
+          "when": "For longer-term contextual evidence"
+        }
+      ],
+      "example": "Observed active operator time fell from 25 to 14 minutes for a sampled standard request type. State effort timing conditions and count separately any access requests redirected outside the platform.",
+      "failure": {
+        "scenario": "A report calls nine gate blocks nine avoided incidents.",
+        "decision": "State nine observed blocks, audit the policy reason, and keep counterfactual incident reduction open.",
+        "resolution": "Leadership gets a measured indicator and can compare it with outcome and incident evidence."
+      },
+      "explain": "Give the unit, period, counts, and a limitation before drawing a conclusion.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "How does request lead time differ from DORA change lead time?",
+          "answer": "The metrics use different events. This request starts at acceptance and ends at usable handoff. DORA change lead time concerns code commit through deployment."
+        },
+        {
+          "kind": "Concept",
+          "question": "How would you define eligible adoption?",
+          "answer": "Count supported requests completed on the platform over all requests satisfying the eligibility rule in that period."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Only successful requests are measured. What is missing?",
+          "answer": "Abandonment, stalled requests and failures. Count exclusions and unresolved age before claiming improvement."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Does one blocked policy proposal establish an incident avoided?",
+          "answer": "It shows a control acted. Evidence of what would otherwise happen is needed to support a causal claim."
+        },
+        {
+          "kind": "Design",
+          "question": "What measures guard against speed-only incentives?",
+          "answer": "Pair handoff time with support load, controls, eligibility coverage, user feedback and failure evidence."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Recall Session 3 module and ownership boundaries and Session 4 release and drift controls."
+      ],
+      "checklist": [
+        "Define count, denominator and period.",
+        "Use usable handoff as the finish event.",
+        "Qualify attribution and blocked events."
+      ],
+      "references": [
+        "cncf",
+        "dora"
+      ],
+      "exercise": "Draft monthly adoption, median handoff and support measures, with a comparable-sample rule."
+    },
+    {
+      "id": "5.5.3",
+      "title": "Map developer tooling onto a platform",
+      "description": "Trace a synthetic catalog and pipeline through consumer experience, authorization, verification, and operation.",
+      "tldr": [
+        "Start from a consumer job and owned capability.",
+        "Separate the interface, control plane and system of record.",
+        "Show the handoff and collect evidence before claiming value."
+      ],
+      "why": "A catalog can improve discovery without providing an approved, verified way to create and run a workload.",
+      "concepts": [
+        {
+          "term": "Service catalog",
+          "meaning": "Discoverable information about supported capabilities, owners and requests."
+        },
+        {
+          "term": "Orchestration",
+          "meaning": "A controlled sequence that authorizes, provisions and verifies work."
+        },
+        {
+          "term": "System of record",
+          "meaning": "An authoritative place for a specific record such as ownership or deployed bindings."
+        }
+      ],
+      "mechanism": "Alder’s catalog shows service ownership. A request workflow takes scope and a pipeline checks policy and permissions. A readiness test verifies access. Map each step to a responsible owner and distinguish the UI’s task acceptance from the operator’s proven handoff.",
+      "diagram": "product",
+      "diagramFocus": "Map the catalog, pipeline, and support handoff to capabilities and owners.",
+      "tradeoffs": [
+        {
+          "option": "Integrate familiar tools",
+          "benefit": "Preserves known ownership and reduces migration",
+          "cost": "Needs stable handoff contracts and evidence",
+          "when": "With well-understood catalog, pipeline and support boundaries"
+        },
+        {
+          "option": "Unify interfaces",
+          "benefit": "Can simplify common consumer entry points",
+          "cost": "Can increase migration and still leave ownership gaps",
+          "when": "When fragmentation is a measured obstacle"
+        }
+      ],
+      "example": "The catalog displays the target and owner. The scoped pipeline holds deployment permission, and a readiness check confirms access. Label each step rather than calling the catalog itself a provisioning platform.",
+      "failure": {
+        "scenario": "A success banner appears before provisioning checks run.",
+        "decision": "Separate accepted, provisioning, verified, and failed statuses with next actions.",
+        "resolution": "The consumer gets accurate state and knows who to contact at each boundary."
+      },
+      "explain": "Explain who starts the workflow, where the control is enforced, and how the consumer knows the service is ready.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "How does an inventory differ from provisioning?",
+          "answer": "Inventory records or displays facts. Provisioning requests and governs change using explicit authority."
+        },
+        {
+          "kind": "Concept",
+          "question": "Where should deployment ownership be recorded?",
+          "answer": "In a controlled system tied to resource identity, state and audited change, rather than inferred from a UI label."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A portal promises readiness before a private check. Which metric is biased?",
+          "answer": "Any completion metric using the premature banner as its end point. Track a verified outcome and failures."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A vendor offers a replacement catalog. What matters?",
+          "answer": "Consumer outcomes, integration, scope boundaries, maintenance cost, migration and evidence retention."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you explain a tool contribution honestly?",
+          "answer": "Name the capability, consumer, control and operating handoff, as well as observed outcome and open evidence."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Recall Session 3 module and ownership boundaries and Session 4 release and drift controls."
+      ],
+      "checklist": [
+        "Map interface, enforcement, evidence and ownership.",
+        "Claim the scope that shipped.",
+        "Measure the consumer outcome."
+      ],
+      "references": [
+        "azure",
+        "cncf"
+      ],
+      "exercise": "Map five Alder tooling capabilities and a missing readiness step."
+    },
+    {
+      "id": "5.6.1",
+      "title": "Run a private landing-zone slice",
+      "description": "Use real local Terraform for a small declarative slice and a separate runnable harness for modeling approval, drift and recovery.",
+      "tldr": [
+        "Declare and validate a private workload shape.",
+        "Check saved plan policy and independent modeled runtime.",
+        "Separate local tool evidence from Azure API behaviour."
+      ],
+      "why": "The exercise works through release control while keeping all execution out of real cloud systems.",
+      "concepts": [
+        {
+          "term": "Landing-zone slice",
+          "meaning": "A narrow repeatable infrastructure capability with explicit security and ownership requirements."
+        },
+        {
+          "term": "Saved plan",
+          "meaning": "A Terraform artifact carrying intended operations for a particular configuration and state."
+        },
+        {
+          "term": "Synthetic workflow",
+          "meaning": "A local check representing a runtime signal, with limited production inference."
+        }
+      ],
+      "mechanism": "The HCL uses the built-in terraform_data resource. It reads the JSON model and enforces explicit privacy and expected namespace linkage. Initialize, validate, save a plan and feed its JSON to the Node gate. Optionally apply the approved plan to local state. Separate fixtures model an observed private link, preserving a distinction between desired configuration and runtime drift.",
+      "diagram": "drill",
+      "diagramFocus": "Trace desired configuration to a preview, independent gate, and later private workflow observation.",
+      "tradeoffs": [
+        {
+          "option": "Local Terraform with a built-in resource",
+          "benefit": "Exercises real validation, planning and state without Azure credentials",
+          "cost": "Service policy and networking outcomes are modeled",
+          "when": "For safe release reasoning practice"
+        },
+        {
+          "option": "Approved cloud staging slice",
+          "benefit": "Exercises provider code and real service behaviour",
+          "cost": "Needs credentials, approval, spend control and teardown",
+          "when": "When validating the actual Azure architecture"
+        }
+      ],
+      "example": "Alder declares a private namespace linked to the expected network with public access explicitly disabled. The plan matches. A runtime fixture later has a different link and missing answer, so the lab detects a drift symptom despite valid code.",
+      "failure": {
+        "scenario": "A passing local plan is cited as proof that Azure DNS works.",
+        "decision": "Record precisely what Terraform and the Node fixture exercised, and describe a separately authorized future private-source test.",
+        "resolution": "The release notes carry useful local proof without claiming a cloud deployment."
+      },
+      "explain": "Explain the difference between declared intent, the actual preview, state and attached runtime evidence.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Which commands exercise real Terraform?",
+          "answer": "Local initialization and validation, plan visibility, an optional local apply and the resulting local state."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does the separate plan gate check?",
+          "answer": "The expected modeled resource, in-scope declaration, eligible actions, and private linkage and exposure values."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Why can runtime disagree with approved source?",
+          "answer": "Observed configuration or other dependencies can change out of band and desired code can remain unchanged."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Should a malformed or unsupported JSON plan pass?",
+          "answer": "Hold and inspect the format, intended object and lifecycle actions before relying on the plan."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you test a real Azure equivalent safely?",
+          "answer": "Use an approved limited staging scope, dedicated permissions and state, real network and policy evidence, budget and verified teardown."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Recall Session 3 module and ownership boundaries and Session 4 release and drift controls."
+      ],
+      "checklist": [
+        "Inspect the plan and verify tier boundaries.",
+        "Keep source and runtime evidence separate.",
+        "Describe what the tool exercised."
+      ],
+      "references": [
+        "plan",
+        "data",
+        "azure"
+      ],
+      "exercise": "Run the local pipeline and record the baseline and one held scenario."
+    },
+    {
+      "id": "5.6.2",
+      "title": "Recover by evidence boundary",
+      "description": "Inject independent state, policy and networking faults, then choose and verify the recovery for each.",
+      "tldr": [
+        "Hold a mismatched binding before applying.",
+        "Reject a prohibited proposal before rollout.",
+        "Verify the private runtime path after scoped drift restoration."
+      ],
+      "why": "State, policy and networking can cause related symptoms but require distinct checks and owners.",
+      "concepts": [
+        {
+          "term": "State binding fault",
+          "meaning": "The recorded address refers to an incorrect or unverified object."
+        },
+        {
+          "term": "Policy fault",
+          "meaning": "A proposed value violates a mandatory deployment condition."
+        },
+        {
+          "term": "Networking drift",
+          "meaning": "Observed network configuration or behaviour differs from approved intent."
+        }
+      ],
+      "mechanism": "For state, stop and compare the intended object and authorized snapshot before simulating single-owner restoration. For policy, revise the blocked proposal and make a fresh reviewed plan. For runtime drift, compare private link and expected address and simulate a scoped approved restore. Repeat the original failing assertion on the same fixture after the action.",
+      "diagram": "drill",
+      "diagramFocus": "Find the earliest evidence divergence and rerun the original check after recovery.",
+      "tradeoffs": [
+        {
+          "option": "Ownership hold",
+          "benefit": "Prevents unintended duplicate or destructive change",
+          "cost": "Requires independent identity evidence and owner",
+          "when": "When binding or freshness is invalid"
+        },
+        {
+          "option": "Scoped runtime recovery",
+          "benefit": "Returns one affected path to the private baseline",
+          "cost": "Requires checks for other changes and impacted callers",
+          "when": "When runtime is the first verified divergence"
+        }
+      ],
+      "example": "The network fixture reports DRIFT at runtime. The recovery mode restores the modeled link and expected address and passes the same observation. No actual DNS query or Terraform state rewrite occurs in this simulation.",
+      "failure": {
+        "scenario": "An operator proposes changing state because the name lookup fails.",
+        "decision": "Check whether the binding is intact and gather runtime observations. Assign the networking action to its owner if the fault is in the link.",
+        "resolution": "The response preserves ownership and acts where the evidence changed."
+      },
+      "explain": "Name first divergent boundary, cautious action, owner and acceptance evidence.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does fixing a state binding establish?",
+          "answer": "It restores ownership association. It does not demonstrate the service works."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why does a corrected proposal need a fresh review?",
+          "answer": "A different input can produce different planned actions. Earlier approval applies to its own plan and state."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The plan passes and expected DNS answer is missing. What comes first?",
+          "answer": "Obtain the failed resolution result at the intended source and check private linkage or forwarding, keeping plan proof separate."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Should the lab repair replace a production state runbook?",
+          "answer": "No. Production recovery needs trusted backups, authority, serialization, independent identity and supported procedures."
+        },
+        {
+          "kind": "Design",
+          "question": "What makes before and after useful?",
+          "answer": "Repeat the same failed check, record scope and any concurrent changes, and verify healthy controls stayed healthy."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Recall Session 3 module and ownership boundaries and Session 4 release and drift controls."
+      ],
+      "checklist": [
+        "Run each fixture independently.",
+        "Name the divergent boundary and owner.",
+        "Re-run evidence after the scoped action."
+      ],
+      "references": [
+        "state",
+        "plan",
+        "azure"
+      ],
+      "exercise": "Record before, action and after output from policy, state and network drills."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Which artifact should move from staging into a new production preview?",
+      "options": [
+        "The same saved staging plan",
+        "The release’s versioned configuration and policy",
+        "The same credential and state location",
+        "Only a screenshot of successful apply"
+      ],
+      "correct": 1,
+      "explanation": "Same intent can be reviewed against distinct target state, scope, and identity."
+    },
+    {
+      "question": "What is a platform product outcome?",
+      "options": [
+        "A request page went live",
+        "A private blueprint contains three data fields",
+        "A template was checked into source",
+        "An eligible consumer receives a verified usable environment with an owner"
+      ],
+      "correct": 3,
+      "explanation": "Usability and handoff explain whether the platform accomplished the consumer job."
+    },
+    {
+      "question": "Which adoption measure has a meaningful denominator?",
+      "options": [
+        "7 completed eligible requests using the platform out of 10 eligible requests that month",
+        "7 portal opens",
+        "7 template downloads",
+        "7 people attending a demo"
+      ],
+      "correct": 0,
+      "explanation": "The eligible cohort and time window make adoption interpretable."
+    },
+    {
+      "question": "What does 9 gate blocks indicate?",
+      "options": [
+        "9 production incidents avoided",
+        "9 users took no risk",
+        "9 observed blocked proposals, which need further analysis for impact",
+        "9 deployment recoveries"
+      ],
+      "correct": 2,
+      "explanation": "The observation proves gate action. An incident avoidance claim needs more evidence."
+    },
+    {
+      "question": "What part of the lab is real Terraform?",
+      "options": [
+        "Azure Private DNS operation",
+        "The built-in resource, preview, plan JSON and local state lifecycle",
+        "The control-plane production state provider",
+        "A remote DNS probe"
+      ],
+      "correct": 1,
+      "explanation": "The local Terraform commands run against the built-in resource. Cloud behaviours are synthetic."
+    },
+    {
+      "question": "Which condition can stop the exercise at the state boundary?",
+      "options": [
+        "The recorded object ID differs from the independently modeled observation",
+        "The runtime observer returns the expected address",
+        "The current serial matches approval",
+        "The intended source version is present"
+      ],
+      "correct": 0,
+      "explanation": "An unverified binding makes the plan’s target unsafe to assume."
+    },
+    {
+      "question": "The private proposal passes. Which check finds a changed observed link?",
+      "options": [
+        "Checking revision only",
+        "Reviewing the expected HCL again",
+        "Increasing environment quotas",
+        "Repeating the independent modeled workflow from its source"
+      ],
+      "correct": 3,
+      "explanation": "Runtime trust comes from separate observation rather than confidence in desired configuration alone."
+    },
+    {
+      "question": "What applies to remediation after a policy block?",
+      "options": [
+        "Reuse approval for the rejected public proposal",
+        "Correct approved intent and review a fresh plan before apply",
+        "Skip review because the corrected option is private",
+        "Undo state history to fit the proposal"
+      ],
+      "correct": 1,
+      "explanation": "A changed input can alter actions, requiring current scope and evidence."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What needs to remain isolated across environments?",
+      "back": "Execution credentials, state and target approval. Promote the tested source and controls."
+    },
+    {
+      "front": "What completes a platform request?",
+      "back": "A verified useful output with producer and consumer ownership."
+    },
+    {
+      "front": "How do you measure adoption?",
+      "back": "Eligible self-service completions over the eligible population in a specific time period."
+    },
+    {
+      "front": "Why keep throughput and platform lead time separate?",
+      "back": "They describe different event boundaries and outcomes. Compare consistent definitions."
+    },
+    {
+      "front": "What does Terraform plan evidence tell you?",
+      "back": "Intended target actions and context for a configuration and state, subject to provider and preview limits."
+    },
+    {
+      "front": "Which three failure boundaries does the drill teach?",
+      "back": "Unverified ownership, prohibited proposal and out-of-band private workflow drift."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Promote intent across environments",
+        "text": "Start with an Alder workload team. It needs a stage environment that can reach Record Lookup privately, with a clear owner and a route to production. In Session 3 we discussed module composition, and Session 4 added a release decision, a drift model and a way to prove recovery. Today you will put a small version of that process through a real local Terraform preview and separate simulated failure checks. Terraform is an infrastructure-as-code tool. The versioned configuration describes an intended outcome. The tool previews actions in a workspace, and state maps configuration addresses to particular objects. The sample HCL, which means HashiCorp Configuration Language, has only a built-in data resource and creates no Azure infrastructure.\n\nLook at the promotion diagram. A common mistake is to assume that because you promote the same source you can also promote a saved plan. A saved plan belongs to a configuration and a specific state and variable context. The dev, test and production targets should each use the right inputs, identity and state. The versions of source and policy can remain consistent, which supports parity in how you apply control. Smaller staging might exercise the same private route and review sequence while supporting less load. Record that difference because the evidence transfers to the mechanism more directly than to production saturation. Pause for twenty seconds and name one shared intent and three target-specific inputs you would use."
+      },
+      {
+        "title": "02:35 · A platform product has a consumer outcome",
+        "text": "Now ask what the team wants. A workload engineer probably wants a usable environment with clear access, connected dependencies and minimal recurring handoffs. A portal that accepts a request but leaves the engineer opening three more tickets may improve navigation without delivering that outcome. Follow the product diagram. Define a supported contract and its eligible consumers. Take only the necessary data. Run checks through a pipeline that has its own scoped authority. Give the team a reason when a request falls outside the golden path, and an exception route where changes can be reviewed. A golden path is a well-supported default for common work. It has a ready gate, ownership and a way for teams to tell you what it missed.\n\nA directory is useful for finding service owners. A request workflow is useful for asking for an environment. The authorized pipeline is useful for applying an eligible change. The system of record should tell engineers who is responsible for ownership and binding. Each role can use a different tool. If they have thin contracts and measurable handoffs, the workflow can still feel unified. In this case the user should see accepted, being provisioned, and ready only when their expected private connection has been verified. They need an operations contact and a documented way to retire the environment once it is no longer needed. Ask yourself where the scope check and on-call responsibility would live."
+      },
+      {
+        "title": "04:49 · Measure use and value in context",
+        "text": "Look at the measurement diagram. Suppose ten requests were eligible last month. Four used the supported path and reached handoff. This month seven of ten did. You have a useful adoption observation for those cohorts. Check eligibility rules, differences in request type and sample period before drawing a stronger inference. Next include request lead time. In our example it is elapsed time from accepted request to the evidence of a usable handoff. Record unresolved age and failure rates so you do not improve a median by ignoring abandoned requests. Also measure active recurring operator effort. A short wait on paper could conceal time spent in direct messages or during an escalation.\n\nDORA software delivery metrics can give additional context about changes, deployments and recovery for a service. A platform request has different start and end events. Keep the names and denominators distinct. Imagine nine proposals hit the pipeline policy guard. The fact that the guard acted can be measured. Causal avoided incident claims require more evidence about exposure, what the user would have done and whether the proposal would actually have been applied. Give measured blocks, test acceptance, outcome data and a limitation. Pause and state what you would measure if leadership only asked for faster lead time. Include one guard that protects users or operators."
+      },
+      {
+        "title": "07:17 · Run the slice and separate proofs",
+        "text": "In the lab there are three companion files. A small JSON document declares the model of a private namespace, virtual network, expected address and public access setting. The Terraform file turns that document into one instance of the built-in terraform_data resource. There is no cloud provider. You can format, initialize and validate it using an installed Terraform CLI, the command-line interface. You can save a plan, render the plan as JSON, run the exercise gate, and optionally apply the plan in a disposable directory. The plan can capture actual tool mechanics like the declared input and actions in the saved preview. Compare the next preview after local apply to see that the modeled state matches the intent. Then dispose of your local exercise artifacts. Only reuse state and plan files for the scratch practice that produced them.\n\nSeparate verification sources. The Node harness provides independent scenario fixtures for observed runtime and stored identity. It does not resolve DNS or change Terraform state. DNS is the Domain Name System. A private answer in an approved environment comes through a name resolution path scoped to its clients. In the fixture, valid desired configuration and a passing policy gate can coexist with an observed link to another network and a missing expected private answer. If you ran a real Azure deployment later under approval, you would need provider credentials, protected backend state, policy results and a real test of name, connection and identity from the intended network."
+      },
+      {
+        "title": "09:41 · Diagnose and prove recovery",
+        "text": "Try the three faults. First the state case reports a binding that names another synthetic object. Hold. Compare the observed intended object, current state identity and trusted snapshot before you make a change. The recovery mode restores a known synthetic binding without any production instructions. Next the policy case offers public access. The initial decision is rejection. The provider-free Terraform precondition also rejects a public access override, so an invalid plan cannot become a valid local artifact. A corrected proposal needs its own reviewed preview. Finally the network case moves the observed private link out of contract. Read the runtime check and confirm why a successful source and policy result would not catch it. The scoped modeled restore repairs the link and repeats the same check.\n\nFor your answer, show the location of the first divergence, the owner who must act, and one undesired action avoided by the hold. Describe what the before and after outputs prove. Show what else you would verify in a real deployment and how you would limit harm while investigating. Keep a timed record of one exercise and save the relevant output text. That record feeds Session 24. The goal is an explanation someone else could act on with the same certainty you actually have. Pause now, choose a failure, and give your three-minute technical handoff."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "Give a 3–5 minute brief on how a workload goes from request to verified usable handoff. Describe per-environment promotion, one measurement, the code and observed boundary in the lab, and how each injected fault stopped or reversed.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Be accurate about the distinct jobs of plan, state, fixture, and Azure runtime checks."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Trace the platform request through check, approval and ownership, then name each injected divergence."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Explain parity costs, exception route and small blast-radius remedies."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Use a specific fixture output and a bounded platform measurement."
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "azure",
+      "type": "reading",
+      "title": "Platform automation and DevOps design area",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/platform-automation-devops",
+      "section": "Development strategy and Security considerations",
+      "minutes": 5,
+      "why": "Connect repeatable provisioning to operations and workload ownership."
+    },
+    {
+      "id": "state",
+      "type": "reading",
+      "title": "State",
+      "publisher": "HashiCorp Developer",
+      "url": "https://developer.hashicorp.com/terraform/language/state",
+      "section": "Storing State and Inspection and Modification",
+      "minutes": 5,
+      "why": "Distinguish Terraform object bindings from observed behaviour and protect plan/state material."
+    },
+    {
+      "id": "plan",
+      "type": "reading",
+      "title": "terraform plan command reference",
+      "publisher": "HashiCorp Developer",
+      "url": "https://developer.hashicorp.com/terraform/cli/commands/plan",
+      "section": "Usage and Planning Modes",
+      "minutes": 5,
+      "why": "Inspect planned actions and compare normal and refresh-only modes."
+    },
+    {
+      "id": "data",
+      "type": "reading",
+      "title": "terraform_data resource reference",
+      "publisher": "HashiCorp Developer",
+      "url": "https://developer.hashicorp.com/terraform/language/resources/terraform-data",
+      "section": "Attributes and Examples",
+      "minutes": 5,
+      "why": "Use a built-in resource with a resource lifecycle and no cloud provider."
+    },
+    {
+      "id": "cncf",
+      "type": "reading",
+      "title": "CNCF Platforms White Paper",
+      "publisher": "CNCF TAG App Delivery",
+      "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+      "section": "Attributes of successful platforms and How to measure the success of platforms",
+      "minutes": 5,
+      "why": "Treat the platform as a product for consumers with adoption and outcomes."
+    },
+    {
+      "id": "dora",
+      "type": "reading",
+      "title": "DORA’s software delivery performance metrics",
+      "publisher": "DORA",
+      "url": "https://dora.dev/guides/dora-metrics/",
+      "section": "Throughput and instability",
+      "minutes": 5,
+      "why": "Keep software delivery metrics scoped to the service and measurement definition."
+    }
+  ],
+  "lab": {
+    "title": "Run a local landing-zone slice and failure drills",
+    "goal": "Execute a real local Terraform preview and independent fixture-based state, security policy, and private network recovery.",
+    "setup": [
+      "Download exercise.mjs, cases.json and main.tf to a new disposable directory. Use Node.js 18+ for the fixture runs. Use Terraform 1.4+ for the tool path if installed.",
+      "The tool path uses the built-in terraform_data resource only. Do not run these commands from any directory with other Terraform configuration or local state. No Azure account or cloud deployment is used."
+    ],
+    "steps": [
+      "Run node exercise.mjs baseline and record PASS.",
+      "Run terraform fmt -check, terraform init -input=false, and terraform validate in the disposable local directory.",
+      "Run terraform plan -input=false -out=alder.plan, then terraform show -json alder.plan > alder-plan.json and node exercise.mjs plan alder-plan.json. Inspect resource_changes for the single built-in resource.",
+      "Optional local apply: terraform apply alder.plan, then terraform plan -detailed-exitcode. Exit code 0 means no planned changes. This writes only local Terraform state. The plan JSON command and gate are the evidence for preview approval.",
+      "Run node exercise.mjs state, node exercise.mjs policy, and node exercise.mjs network separately. Expect each fault to stop with exit code 2. Explain the first wrong boundary before adding --recover to each command.",
+      "Run terraform plan -input=false -var=public_access_override=true and observe the native precondition reject the proposal. For an additional release-control condition run node exercise.mjs stale and replay with --recover.",
+      "Capture the initial good outcome, each fault’s specific evidence, and each recovered verification result. Mark where proof came from an actual Terraform command or a synthetic fixture."
+    ],
+    "expected": [
+      "With Terraform installed, the saved plan passes the Node policy and may optionally apply only one local data resource. No Azure object is created.",
+      "The state and policy simulations HOLD. The network one reports DRIFT. Each --recover run produces PASS after a different modeled action.",
+      "The public override errors in Terraform before an eligible plan is produced. The stale simulation requires a new review at the present model serial."
+    ],
+    "breakFix": [
+      "State: the simulated binding points to an unexpected object. Stop before making changes and compare trusted evidence.",
+      "Policy: the proposal enables public access. Reject it and simulate new approval after correction.",
+      "Networking: the observed link and address differ. Keep the desired private path and simulate the scoped restore.",
+      "Runtime evidence remains synthetic even after a passing real Terraform plan and apply for the built-in resource."
+    ],
+    "teardown": [
+      "If you ran the optional local apply, use terraform destroy within this same disposable directory to clear the single local resource. Inspect its summary first when prompted.",
+      "Keep only selected synthetic output for the write-up. Remove your exercise directory, plan JSON and local state using your file manager when finished."
+    ],
+    "cost": "Free. Node fixture path is offline. Terraform only needs an installed CLI, and initialization uses its built-in provider rather than downloading a cloud provider.",
+    "files": [
+      {
+        "name": "main.tf",
+        "path": "/labs/session-23/main.tf"
+      },
+      {
+        "name": "cases.json",
+        "path": "/labs/session-23/cases.json"
+      },
+      {
+        "name": "exercise.mjs",
+        "path": "/labs/session-23/exercise.mjs"
+      }
+    ]
+  },
+  "resourceNote": "Use the stepped diagrams and local lab for a visual walkthrough. No video is assigned because the diagrams and local lab cover the visual examples in this session."
+}

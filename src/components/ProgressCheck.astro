@@ -1,0 +1,55 @@
+---
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+<input type="checkbox" id={'check-' + id} data-curriculum={id} />
+<label for={'check-' + id}><slot /></label>
+<script>
+  const key = 'platform-architecture-curriculum-v1';
+
+  function savedTopics(): Set<string> {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || '[]');
+      if (Array.isArray(value)) return new Set(value.filter((id) => typeof id === 'string'));
+    } catch {}
+    return new Set();
+  }
+
+  let topics = savedTopics();
+  function showTopics() {
+    const checks = [...document.querySelectorAll<HTMLInputElement>('input[data-curriculum]')];
+    for (const check of checks) check.checked = topics.has(check.dataset.curriculum || '');
+    const total = document.getElementById('checklist-count');
+    if (total) total.textContent = String(checks.filter((check) => check.checked).length);
+  }
+
+  document.addEventListener('change', (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement) || !target.dataset.curriculum) return;
+    const id = target.dataset.curriculum;
+    if (target.checked) topics.add(id);
+    else topics.delete(id);
+    try { localStorage.setItem(key, JSON.stringify([...topics])); } catch {
+      const status = document.querySelector('[data-progress-storage]');
+      if (status) status.textContent = 'Your browser blocked storage. These checks will reset when you leave.';
+    }
+    showTopics();
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key !== key && event.key !== null) return;
+    topics = savedTopics();
+    showTopics();
+  });
+  document.addEventListener('astro:page-load', () => {
+    topics = savedTopics();
+    showTopics();
+  });
+  window.addEventListener('pageshow', () => {
+    topics = savedTopics();
+    showTopics();
+  });
+  showTopics();
+</script>

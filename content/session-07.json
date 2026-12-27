@@ -1,0 +1,1217 @@
+{
+  "number": 7,
+  "title": "Security, risk & compliance",
+  "description": "Model a trust boundary, enforce least privilege, and make a scoped risk or compliance claim from evidence you can repeat.",
+  "connection": "Session 6 ended at a verified hybrid handoff. This session asks who may access or change the resulting service, what remains exposed, and which records support a decision. Session 8 tests recovery from a failure.",
+  "objectives": [
+    "Identify a concrete threat at a data path and at a supplier support path.",
+    "Separate permissions and configuration policy, then design an allowed and a denied check.",
+    "Write an actionable risk entry and explain when a supplier assurance claim is insufficient.",
+    "Close a finding or recommend a bounded exception with scoped evidence and an accountable owner."
+  ],
+  "minutes": [
+    {
+      "label": "Recall before reading",
+      "minutes": 10
+    },
+    {
+      "label": "Eight topic pages and walkthroughs",
+      "minutes": 32
+    },
+    {
+      "label": "Evidence worksheet and risk decision",
+      "minutes": 18
+    },
+    {
+      "label": "Short quiz",
+      "minutes": 12
+    },
+    {
+      "label": "Teach back from your diagram",
+      "minutes": 18
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "trust-crossings",
+      "title": "Mark the boundaries before naming the threats",
+      "alt": "Alder staff authenticate with an identity provider and send requests into an application boundary. The API uses its own workload identity to read records. A separate supplier support path reaches diagnostics through temporary, scoped access. Both application reads and support access generate audit evidence.",
+      "mermaid": "flowchart TB\n    staff[\"Branch caseworker\"]\n    login[\"Identity provider · staff session\"]\n    api[\"Records API · enforces record scope\"]\n    data[\"Records store · restricted data\"]\n    vendor[\"Supplier support operator\"]\n    privileged[\"Privileged access flow · limited scope and time\"]\n    logs[\"Diagnostics · approved fields\"]\n    trail[\"Central audit evidence · identity, action, target\"]\n    staff --> login --> api --> data\n    vendor --> privileged --> logs\n    api -.-> trail\n    logs -.-> trail\n",
+      "steps": [
+        {
+          "title": "Start with a useful asset",
+          "detail": "Name confidential records and the ability to change their history. Classify their business impact and draw how authorised staff use them.",
+          "focusNodes": [
+            "staff",
+            "api",
+            "data"
+          ]
+        },
+        {
+          "title": "Check the crossing",
+          "detail": "A valid staff session identifies the caller. The service must still authorize the requested record and use its own narrowly scoped data access.",
+          "focusNodes": [
+            "staff",
+            "login",
+            "api",
+            "data"
+          ]
+        },
+        {
+          "title": "Check the support path separately",
+          "detail": "Temporary support must expose only approved diagnostics, and every sensitive read needs attributable evidence. Review the scope that would be lost if the vendor account were compromised.",
+          "focusNodes": [
+            "vendor",
+            "privileged",
+            "logs",
+            "trail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-control",
+      "title": "Check what the caller can do, then prove what happened",
+      "alt": "Identity claims can be used to establish a staff or workload identity. The next decision evaluates the operation and scope. An administrator must also satisfy scoped elevation requirements. Resource policy can deny a configuration even if the role grants permission. Test allowed and denied requests and record what took place.",
+      "mermaid": "flowchart TB\n    subject[\"Human or workload identity\"]\n    authn[\"Authenticate · verify identity and context\"]\n    just{\"Admin elevation needed?\"}\n    activate[\"Activate eligible role · approval and expiry\"]\n    authz{\"Role and scope permit action?\"}\n    policy{\"Configuration permitted by policy?\"}\n    refuse[\"Deny · identify the controlling layer\"]\n    operation[\"Authorised operation\"]\n    evidence[\"Audit event · review and remove excess access\"]\n    subject --> authn --> just\n    just -->|Yes| activate --> authz\n    just -->|No| authz\n    authz -->|No| refuse\n    authz -->|Yes| policy\n    policy -->|No| refuse\n    policy -->|Yes| operation --> evidence\n",
+      "steps": [
+        {
+          "title": "Name the expected principal",
+          "detail": "Give people individually attributable identities and separate deployment identity from runtime identity. Authentication establishes the identity for the next authorization check.",
+          "focusNodes": [
+            "subject",
+            "authn"
+          ]
+        },
+        {
+          "title": "Match action, scope and duration",
+          "detail": "Use narrow role assignments. An eligible privileged human activates access under configured conditions. Authentication and elevation do not override policy.",
+          "focusNodes": [
+            "just",
+            "activate",
+            "authz",
+            "policy"
+          ]
+        },
+        {
+          "title": "Review real use",
+          "detail": "Verify that allowed and denied requests behave as expected. Review role assignments and group membership with owners. Remove unneeded access and preserve the evidence.",
+          "focusNodes": [
+            "refuse",
+            "operation",
+            "evidence"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "risk-decision",
+      "title": "Assess the remaining risk before a decision to accept it",
+      "alt": "A specific threat event and consequence form a risk statement. The team estimates likelihood and consequence before controls, validates protection and estimates residual risk. A delegated risk owner accepts documented residual risk for a bounded scope or asks for treatment. Controls and conditions are checked at expiry.",
+      "mermaid": "flowchart TB\n    describe[\"Threat event and business consequence\"]\n    baseline[\"Inherent estimate · assumptions stated\"]\n    control[\"Controls and independent evidence\"]\n    residual[\"Residual estimate · remaining exposure\"]\n    decision{\"Within delegated risk authority?\"}\n    treat[\"Reduce, avoid, share or escalate\"]\n    accept[\"Document owner, exact scope and expiry\"]\n    review[\"Review signals, expiry and fallback\"]\n    describe --> baseline --> control --> residual --> decision\n    decision -->|No| treat --> control\n    decision -->|Yes| accept --> review\n",
+      "steps": [
+        {
+          "title": "Phrase a decision-ready risk",
+          "detail": "Describe who or what could act, the precondition and the service consequence. Record how certain you are rather than quoting a score by itself.",
+          "focusNodes": [
+            "describe",
+            "baseline"
+          ]
+        },
+        {
+          "title": "Prove the controls affect the scenario",
+          "detail": "Look for tested restrictions, recoverability and current supplier evidence. Keep the remaining risk and assumptions explicit.",
+          "focusNodes": [
+            "control",
+            "residual"
+          ]
+        },
+        {
+          "title": "Give the decision an owner and an end",
+          "detail": "The approver needs authority over that scope. Any temporary exception has restrictions, expiry, a review owner and a way to end safely.",
+          "focusNodes": [
+            "decision",
+            "accept",
+            "review",
+            "treat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evidence-loop",
+      "title": "Trace one control claim back to evidence",
+      "alt": "A requirement is translated to a control objective and implementation. A scoped acceptance test produces a dated evidence record. A gap becomes an owner, fix, retest and closure, or is routed to the defined exception process when appropriate.",
+      "mermaid": "flowchart LR\n    requirement[\"Requirement · who, what, where, period\"]\n    control[\"Control · owner and implementation\"]\n    test[\"Test · include expected denial\"]\n    obs[\"Evidence · target, time, result\"]\n    close{\"Evidence supports scoped claim?\"}\n    finding[\"Open finding · owner, risk and due date\"]\n    repair[\"Correct cause · rerun and verify\"]\n    statement[\"State limited conclusion\"]\n    requirement --> control --> test --> obs --> close\n    close -->|Yes| statement\n    close -->|No| finding --> repair --> test\n",
+      "steps": [
+        {
+          "title": "Make the requirement testable",
+          "detail": "Define which services, identities, environments and review window the requirement covers. Name what a passing control actually does.",
+          "focusNodes": [
+            "requirement",
+            "control"
+          ]
+        },
+        {
+          "title": "Exercise what might fail",
+          "detail": "Run a permitted example and a prohibited example against the scope. Correlate deployment or policy state with a timed runtime observation where required.",
+          "focusNodes": [
+            "test",
+            "obs"
+          ]
+        },
+        {
+          "title": "Close only with a supported statement",
+          "detail": "A failed outcome remains a finding until evidence supports closure or the authorised exception route is recorded. Give reviewers enough detail to reproduce the conclusion.",
+          "focusNodes": [
+            "close",
+            "finding",
+            "repair",
+            "statement"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "6.1.1",
+      "title": "Threat modelling for infrastructure",
+      "description": "Trace a path from trust boundary to business consequence.",
+      "tldr": [
+        "Threat modeling starts with assets and expected data flows.",
+        "A trust boundary marks a change in who or what can be trusted for an action.",
+        "A threat scenario connects a precondition, unwanted event and impact to a control and a way of checking it."
+      ],
+      "why": "A network drawing alone can hide a second supplier or job path. Threat modeling makes the alternate path visible before the team designs enforcement.",
+      "concepts": [
+        {
+          "term": "Asset",
+          "meaning": "Data, access or service capability whose loss has a consequence."
+        },
+        {
+          "term": "Trust boundary",
+          "meaning": "A crossing where the trusted principal, allowed action or administrative owner changes."
+        },
+        {
+          "term": "Threat scenario",
+          "meaning": "An actor or event exploits an exposure and creates a concrete consequence."
+        },
+        {
+          "term": "Control evidence",
+          "meaning": "An observation that supports a specific claim about a protection under defined conditions."
+        }
+      ],
+      "mechanism": "Diagram staff, support, workload and data paths, including control-plane operations. Mark every place where credentials or inputs change trust. Ask what could be read, altered, denied or misattributed at each edge. Prioritise credible consequences with the owners. Translate mitigations into small checks and revisit the model when the path or dependency changes.",
+      "diagram": "trust-crossings",
+      "diagramFocus": "Compare the request boundary at the API with the separately managed supplier path to logs.",
+      "tradeoffs": [
+        {
+          "option": "Model data and control paths together",
+          "benefit": "Exposes administration and real workload access in the same review.",
+          "cost": "Larger drawing may need layers to stay readable.",
+          "when": "An identity or change can cross both paths."
+        },
+        {
+          "option": "Model one critical flow first",
+          "benefit": "Gets ownership and a usable threat exercise quickly.",
+          "cost": "May miss indirect paths if the scope is not labelled.",
+          "when": "The team can expand after reviewing the highest-impact use case."
+        }
+      ],
+      "example": "Alder wants staff to search only assigned cases. An authenticated search with a separately permitted record identifier is the allowed path. Check that the same caller receives a denial for a record outside the assignment, and confirm that the data access is attributable.",
+      "failure": {
+        "scenario": "A design protects the staff login, but supplier diagnostics include full record content.",
+        "decision": "Which trust boundary and control verification are missing?",
+        "resolution": "Add the support boundary and remove restricted fields from logs. Replay a representative event, then confirm that a support account can read the approved fields without reading record content."
+      },
+      "explain": "Redraw the normal access and support flows and identify one distinct control and test at each crossing.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is a trust boundary?",
+          "answer": "It is the place where trust assumptions, authority or ownership change, so an explicit verification is needed."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why record data and control flows?",
+          "answer": "An administrator or automation identity may change access or expose data without using the normal application path."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A service accepts a user login but any valid user can read any record. Which test failed?",
+          "answer": "Object authorization needs a denied request for a record outside that user’s permitted set. Authentication alone only identifies the caller."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A new job sends exports to a supplier. What is the first model change?",
+          "answer": "Add the new principal, destination, data class and crossing, then check the contract, access and audit evidence."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you keep the model current?",
+          "answer": "Assign owners and trigger a focused update when a role, data class, path or significant failure mode changes."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 6 on hybrid dependencies and operational acceptance"
+      ],
+      "checklist": [
+        "Name assets and impact.",
+        "Draw both trust paths.",
+        "Create one allowed and one denied test."
+      ],
+      "references": [
+        "threat",
+        "identity"
+      ]
+    },
+    {
+      "id": "6.1.2",
+      "title": "Identity as the control plane",
+      "description": "Constrain who can act, which operation they can use and where.",
+      "tldr": [
+        "Authentication establishes identity.",
+        "Role-based access control authorizes named actions at a scope.",
+        "Privileged activation and access reviews limit how long exceptional human access lasts and how long obsolete access remains."
+      ],
+      "why": "Anyone who can change roles, networking or deployment can change the security behavior of an entire service. Privilege governance needs evidence beyond a login log.",
+      "concepts": [
+        {
+          "term": "RBAC",
+          "meaning": "Role-based access control grants access based on a role definition, principal and scope."
+        },
+        {
+          "term": "Least privilege",
+          "meaning": "Grant only the actions and scope needed for a defined task."
+        },
+        {
+          "term": "Privileged activation",
+          "meaning": "A time-limited step that can apply approval and authentication checks before eligible privileges become active."
+        },
+        {
+          "term": "Access review",
+          "meaning": "An owner periodically verifies whether assigned access is still justified and confirms any removals."
+        }
+      ],
+      "mechanism": "Inventory distinct staff, deployment, runtime and emergency identities. Grant narrow scopes and avoid broad inherited rights when possible. Keep privileged maintenance eligibility separate from active access. Log activation and actions. For recurring access reviews, compare entitlement with current responsibility and review scope, and follow through on removing access. Test a forbidden access and a permitted use with the expected identity.",
+      "diagram": "identity-control",
+      "diagramFocus": "Trace an operator and a deployment identity separately to the expected action.",
+      "tradeoffs": [
+        {
+          "option": "Scoped automated identity",
+          "benefit": "Provides stable ownership and auditable service actions.",
+          "cost": "Needs careful role design and rotation or lifecycle management for applicable credentials.",
+          "when": "A repeatable pipeline or service needs limited operations."
+        },
+        {
+          "option": "Eligible privileged human access",
+          "benefit": "Reduces standing privilege and improves attribution.",
+          "cost": "Adds activation time and support requirements.",
+          "when": "Maintenance is occasional and an emergency procedure is available."
+        }
+      ],
+      "example": "Alder grants the release identity permission to deploy the API resource group. The running API gets a separate scoped data read role. Security reviews both assignments and includes a negative test that the release identity cannot read production records.",
+      "failure": {
+        "scenario": "A supplier leaves the project but still belongs to a group with eligible maintenance access.",
+        "decision": "Is checking the last sign-in sufficient evidence of removal?",
+        "resolution": "No. End eligibility and group membership where applicable, account for tokens and active sessions under the documented procedure, and verify a subsequent access check and owner receipt."
+      },
+      "explain": "Name the principal, role, scope, duration and review evidence for a maintenance request.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "How do authentication and authorization differ?",
+          "answer": "Authentication verifies identity. Authorization decides whether the identified principal can perform the action at the relevant scope."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does eligible access provide?",
+          "answer": "The ability to request activation under configured controls. The role permissions become active only under the allowed conditions and time window."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The API can deploy and read production records under one identity. What would you change?",
+          "answer": "Separate deployment from runtime access and test each required operation and expected denial."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An access review shows stale names, but a team fears removing them. What evidence helps?",
+          "answer": "Confirm scope, current duties and recent usage with owners; stage removals and verify recovery and emergency procedures."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you design emergency access?",
+          "answer": "Keep it controlled and observable, verify that it can be used when ordinary access fails, and review or revoke access used for an incident."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Azure roles and policy in 4.1.2"
+      ],
+      "checklist": [
+        "Separate acting identities.",
+        "Check inherited scopes and active privileges.",
+        "Verify removals and emergency access."
+      ],
+      "references": [
+        "identity"
+      ]
+    },
+    {
+      "id": "6.1.5",
+      "title": "Turn security decisions into infrastructure controls",
+      "description": "Clarify who decides, who builds and who verifies.",
+      "tldr": [
+        "The security owner and workload owner agree on the required outcome and acceptable residual exposure.",
+        "A platform team can encode repeatable checks and defaults in infrastructure as code.",
+        "A security control has a decision owner, implementation owner and evidence that the deployed path behaves as intended."
+      ],
+      "why": "An approval chat does not enforce a resource policy. A successful deployment also does not decide whether an exception exceeds the risk an owner may accept.",
+      "concepts": [
+        {
+          "term": "Standard owner",
+          "meaning": "The operating role that maintains and interprets the reusable control requirement."
+        },
+        {
+          "term": "Infrastructure as code",
+          "meaning": "Versioned definitions used to build and change environments reproducibly."
+        },
+        {
+          "term": "Policy as code",
+          "meaning": "Versioned rules and assignments that evaluate or restrict applicable state or requests."
+        },
+        {
+          "term": "Compensating control",
+          "meaning": "A protection that reduces the relevant exposure while a specified requirement is not met."
+        }
+      ],
+      "mechanism": "Agree on the threat scenario and applicable standard, then choose the enforcement point with platform and security teams. Put a testable rule in version control, stage audit coverage, run a permitted and a prohibited deployment, and verify behavior at runtime when it matters. Have the workload owner implement application checks and the named authority decide exceptions. Write down when a policy cannot evaluate application or runtime behavior.",
+      "diagram": "evidence-loop",
+      "diagramFocus": "Follow a requirement from owner through deployment check and operational evidence.",
+      "tradeoffs": [
+        {
+          "option": "Prevent a forbidden infrastructure change",
+          "benefit": "Protects represented resource settings at deployment time.",
+          "cost": "False matches or unsupported resource properties need careful rollout and review.",
+          "when": "The desired boundary can be evaluated and tested on applicable resources."
+        },
+        {
+          "option": "Test the runtime behavior",
+          "benefit": "Shows a specific observable security or service result.",
+          "cost": "Needs representative identities, conditions and data; a single sample cannot prove broad coverage.",
+          "when": "The control depends on identities, network or code at runtime."
+        }
+      ],
+      "example": "Alder denies supported configurations that expose the Records endpoint publicly. A private build must pass from the release identity, a public mutation must fail, and only approved branch traffic should complete a live request. The platform owns the rule. The service owner tests record authorization separately.",
+      "failure": {
+        "scenario": "A new Azure resource type is absent from the current policy rule and is needed for a service launch.",
+        "decision": "Who decides how to cover the gap and when to hold the launch?",
+        "resolution": "The policy owner checks applicability and the platform owner selects an available enforcement pattern. The workload owner provides evidence; route residual risk to the authorised approver only when policy permits an exception."
+      },
+      "explain": "Explain one control from standard to actual deployment and runtime verification, including who may sign an exception.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What belongs in policy as code?",
+          "answer": "Version-controlled rules and assignments for outcomes the policy engine can actually evaluate, linked to owners and tests."
+        },
+        {
+          "kind": "Concept",
+          "question": "Does a policy check for private network exposure prove case-level authorization?",
+          "answer": "No. Application authorization must separately verify that a caller can act on the requested record."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Audit finds many unplanned matches before enforcement. What should change?",
+          "answer": "Inspect applicability and expected exclusions, narrow the scope or fix resources, then test a permitted and prohibited case before rollout."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Who observes the on-call evidence when a control fails?",
+          "answer": "A named operational owner monitors the signal and drives remediation. The risk authority decides acceptance when authorized."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you handle a control both platform and security teams claim to own?",
+          "answer": "Record who owns requirements, who operates enforcement, who verifies evidence and who can accept exceptions. Resolve gaps before deployment."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 6 on hybrid dependencies and operational acceptance"
+      ],
+      "checklist": [
+        "Name owners for requirement, implementation and evidence.",
+        "Test permitted and denied paths.",
+        "Distinguish resource policy from runtime behavior."
+      ],
+      "references": [
+        "policy",
+        "threat",
+        "assessment"
+      ]
+    },
+    {
+      "id": "6.2.1",
+      "title": "Keep a risk register that leads to action",
+      "description": "Use likelihood and impact to reason about exposure.",
+      "tldr": [
+        "Describe a threat event and its business effect before estimating risk.",
+        "Inherent risk describes the defined uncontrolled baseline, while residual risk remains after considered controls.",
+        "Likelihood and impact scores organise judgments. They do not by themselves supply a probability or a financial forecast."
+      ],
+      "why": "A high score that fails to name an event, accountable owner or evidence needed for a decision is hard to act on.",
+      "concepts": [
+        {
+          "term": "Risk statement",
+          "meaning": "A concise description of cause or condition, event and consequence."
+        },
+        {
+          "term": "Likelihood and impact",
+          "meaning": "Estimates of how plausible an event is and how severe the resulting harm would be in the assessment context."
+        },
+        {
+          "term": "Inherent and residual risk",
+          "meaning": "A comparison of a defined baseline before considered controls and the exposure remaining after their effect."
+        },
+        {
+          "term": "Risk treatment",
+          "meaning": "A response such as reducing, avoiding, sharing or accepting risk within assigned authority."
+        }
+      ],
+      "mechanism": "Write the scenario and the exposure window, then choose impact and likelihood criteria agreed by the organisation. Record assumptions and uncertainty. Name existing controls and collect evidence to support any reduced score. Assign an owner, next action and review date. When using an ordinal matrix, state the organisation’s labels and use them for prioritisation, not mathematical precision.",
+      "diagram": "risk-decision",
+      "diagramFocus": "Compare the proposed baseline to evidence supporting the remaining risk.",
+      "tradeoffs": [
+        {
+          "option": "Ordinal risk matrix",
+          "benefit": "Helps teams triage using a common scale.",
+          "cost": "Labels and thresholds are subjective and can hide differences within a band.",
+          "when": "The organisation needs a simple consistent prioritisation rule."
+        },
+        {
+          "option": "Scenario ranges with explicit assumptions",
+          "benefit": "Shows how uncertain duration and impact affect a decision.",
+          "cost": "Requires more data and regular refresh.",
+          "when": "An investment or acceptance depends on significant uncertainty."
+        }
+      ],
+      "example": "Alder records the risk that a stale supplier entitlement exposes restricted diagnostics after contract handoff. Its illustrative matrix rates likelihood 4 and impact 4 before controls. A tightly scoped role and one passing removal exercise support a lower likelihood estimate of 2. Impact stays 4 if the path fails.",
+      "failure": {
+        "scenario": "The register says “Azure risk high” and gives no owner or event.",
+        "decision": "What would you ask before authorising a funding or acceptance decision?",
+        "resolution": "Ask which actor or event, which resource, which assumption and which consequence. Write the action, owner and way to observe whether the proposed control works."
+      },
+      "explain": "Turn a vague concern into a scenario, baseline, residual exposure and decision owner.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does inherent risk mean in this worksheet?",
+          "answer": "The estimate for the stated scenario before the specific controls considered in this assessment. State the baseline explicitly."
+        },
+        {
+          "kind": "Concept",
+          "question": "Does likelihood 4 on a five-point scale mean an 80 percent event probability?",
+          "answer": "No. An ordinal label ranks judgments within defined criteria. It does not specify a probability unless the scale was explicitly calibrated to one."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A new control reduces exploitability but would not reduce the resulting data exposure. Which dimension is most likely to change?",
+          "answer": "Likelihood may fall if the control works. Impact conditional on the event can stay unchanged."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A vendor reports fewer incidents but coverage of the monitoring system is unknown. What should be recorded?",
+          "answer": "Treat the improvement as uncertain, record the evidence coverage gap and request defined observations."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you make two teams comparable in the risk register?",
+          "answer": "Use a common scenario format, observation window and criteria, then surface assumptions and collect scoped evidence before prioritising."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 6 on hybrid dependencies and operational acceptance"
+      ],
+      "checklist": [
+        "Write an event and consequence.",
+        "Separate likelihood from conditional impact.",
+        "Assign action, owner and review."
+      ],
+      "references": [
+        "risk",
+        "assessment"
+      ]
+    },
+    {
+      "id": "6.2.2",
+      "title": "Accept a bounded risk with an expiry",
+      "description": "Document who can accept the residual exposure and how the exception ends.",
+      "tldr": [
+        "A risk exception limits who, what, where and when it covers.",
+        "An accountable approver accepts the residual exposure only within delegated authority.",
+        "The expiry needs a follow-up, monitoring and a safe fallback."
+      ],
+      "why": "An exception that silently renews or applies to a much wider scope can replace the baseline by accident.",
+      "concepts": [
+        {
+          "term": "Residual exposure",
+          "meaning": "What remains possible after the controls that will actually be in force."
+        },
+        {
+          "term": "Compensating control",
+          "meaning": "A protection that reduces part of the relevant risk during an exception."
+        },
+        {
+          "term": "Risk authority",
+          "meaning": "The organisational role delegated to approve a specified amount and type of exposure."
+        },
+        {
+          "term": "Expiry action",
+          "meaning": "The action taken when the exception ends, such as disabling access after validating an alternate support path."
+        }
+      ],
+      "mechanism": "Define the exact requirement, scope, time, reason and alternatives. Gather evidence about the compensating controls, name the owner and review the remaining risk against delegated limits. Escalate when the approver lacks authority or the baseline cannot be waived. Implement time-bound controls, watch for conditions that invalidate the decision, and record a tested exit before expiry.",
+      "diagram": "risk-decision",
+      "diagramFocus": "Follow residual risk to the authority check, then to the expiry and monitoring decision.",
+      "tradeoffs": [
+        {
+          "option": "Decline and redesign",
+          "benefit": "Keeps the baseline and avoids taking the residual exposure.",
+          "cost": "Can delay delivery or require a smaller service scope.",
+          "when": "The impact is outside tolerance or the protection is unproven."
+        },
+        {
+          "option": "Approve a bounded exception",
+          "benefit": "Can support a necessary temporary operation while remediation proceeds.",
+          "cost": "Requires monitoring and escalation if conditions fail; risk remains.",
+          "when": "The authority can make the decision, alternatives are considered and the end is credible."
+        }
+      ],
+      "example": "Alder keeps a managed supplier read route for diagnostics for 14 days while migrating the integration. Only sanitised logs are accessible within the approved scope. The service owner tests denial of restricted data, the access owner configures the end time, and the risk authority approves the specific residual risk.",
+      "failure": {
+        "scenario": "At expiry the replacement is unready and the supplier asks to “keep it open until later.”",
+        "decision": "What changes have to be demonstrated before any new decision?",
+        "resolution": "Check the original expiry terms and enforce the safe fallback unless a newly scoped and authorised decision approves fresh conditions. Revalidate evidence and record an identified date and accountable owner."
+      },
+      "explain": "Explain an exception through requirement, scope, evidence, authority, expiry and what happens if replacement slips.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What makes residual risk different from a mitigation plan?",
+          "answer": "It is the exposure remaining after protections that actually apply. A plan for a future control is not evidence that the risk has already fallen."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why have both an implementation owner and a risk approver?",
+          "answer": "One moves the work and verifies controls. The other has authority to accept the resulting exposure."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A permitted supplier route now exposes a new log field. Is the prior acceptance sufficient?",
+          "answer": "Recheck the approved scope and conditions. Remove or limit the new exposure and seek a fresh decision if it falls outside the existing terms."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Monitoring stops on day three of a time-bound exception. What would you do?",
+          "answer": "Apply the pre-agreed hold or disable action, fix monitoring and reassess whether the original conditions still apply."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you design an exit that can be verified?",
+          "answer": "Choose an exact replacement or restriction, define an expected allowed and denied behavior, assign follow-up and enforce the expiry."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 6 on hybrid dependencies and operational acceptance"
+      ],
+      "checklist": [
+        "Confirm delegated authority.",
+        "Show tested compensating controls.",
+        "Choose an enforceable expiry action."
+      ],
+      "references": [
+        "risk",
+        "assessment"
+      ]
+    },
+    {
+      "id": "6.2.3",
+      "title": "Assess supplier resilience with measurable criteria",
+      "description": "Ask which dependency can fail and what evidence shows it can recover.",
+      "tldr": [
+        "Supplier resilience depends on the actual service and dependency chain.",
+        "A contract threshold is a target. Evidence must match the service, failure scenario and recency you need.",
+        "An exit plan protects the customer when a provider or dependency cannot recover within tolerance."
+      ],
+      "why": "Alder might depend on an export service to complete record recovery. A broad uptime number does not show that a representative export can be restored within the business target.",
+      "concepts": [
+        {
+          "term": "Service scope",
+          "meaning": "The specific service, region, tier, integrations and subcontractors covered by an assertion or test."
+        },
+        {
+          "term": "Resilience evidence",
+          "meaning": "Observations from recovery exercises, real incidents or service measurements in an identified scope."
+        },
+        {
+          "term": "Exit test",
+          "meaning": "A practical check that data, keys and interfaces can be transferred or replaced within defined constraints."
+        }
+      ],
+      "mechanism": "Define the business service and separate its availability from the supplier’s availability claim. Ask who operates upstream dependencies and how notice, recovery and customer participation work. Review scoped reports and confirm controls left to the customer. Where justified, test export and restore with the actual data format and security boundaries. Record assumptions, alternative routes and owner.",
+      "diagram": "risk-decision",
+      "diagramFocus": "Compare supplier controls and exit observations with residual risk from an upstream failure.",
+      "tradeoffs": [
+        {
+          "option": "Use current scoped independent evidence",
+          "benefit": "Can reduce repeat work and reveal broad control coverage.",
+          "cost": "May exclude the relevant tier, period, customer control or subservice provider.",
+          "when": "The scope and exceptions are understood and adequate for the decision."
+        },
+        {
+          "option": "Run a joint failure or exit exercise",
+          "benefit": "Tests the actual interface, ownership and elapsed recovery.",
+          "cost": "Needs time, sample data and operational coordination.",
+          "when": "The service is critical or a report leaves a material uncertainty."
+        }
+      ],
+      "example": "Alder needs a representative export and restore within four business hours for a synthetic batch interface. The supplier provides an export test for the used service tier and involvement of the upstream operator. Alder independently tests that the export works without the production credentials being permanently shared.",
+      "failure": {
+        "scenario": "The supplier offers a 99.99 percent uptime statement, but no recovery test for Alder’s data path.",
+        "decision": "Can you accept the four-hour recovery objective from that statement?",
+        "resolution": "No. Check service scope and planned versus observed downtime definitions. Ask for actual recovery data and run or agree a scoped test. Record the remaining uncertainty before any risk decision."
+      },
+      "explain": "Distinguish the contractual measure, actual resilience test, who owns recovery, and a real exit path.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is the difference between supplier uptime and workload recovery?",
+          "answer": "The first reports availability within the supplier’s boundaries and definition. The second measures when the customer’s business operation works again."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why identify subcontractors and upstream dependencies?",
+          "answer": "An upstream provider can share a failure point or be excluded from the evidence being reviewed."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An export takes one hour, but records cannot be reopened. Did the exit test pass?",
+          "answer": "No. Verify format, integrity, identities, keys and usable re-import or alternative service."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A report covers the vendor’s primary region only. How should you use it?",
+          "answer": "Use it for the primary region claims and seek separate evidence for the scenario and region outside that scope."
+        },
+        {
+          "kind": "Design",
+          "question": "Which supplier threshold would you add for an important service?",
+          "answer": "Name a representative recovery or export success condition, a time window, an owner and test evidence that includes customer responsibilities."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 6 on hybrid dependencies and operational acceptance"
+      ],
+      "checklist": [
+        "Match tier, region, service and period.",
+        "Test restoration, not export alone.",
+        "Name exit and notification owners."
+      ],
+      "references": [
+        "supplier",
+        "assessment",
+        "risk"
+      ]
+    },
+    {
+      "id": "6.3.1",
+      "title": "Link requirements to controls and evidence",
+      "description": "State exactly what a test supports.",
+      "tldr": [
+        "A requirement defines a desired outcome and where it applies.",
+        "A control implements the outcome and needs an owner.",
+        "Evidence limits the strength and scope of an attestation."
+      ],
+      "why": "A green screenshot can prove a setting on one day. It may not prove enforcement in all environments, during all weeks, or for all relevant actors.",
+      "concepts": [
+        {
+          "term": "Requirement",
+          "meaning": "A documented obligation or internal decision the assessment is checking."
+        },
+        {
+          "term": "Control objective",
+          "meaning": "The outcome that should be achieved, such as denying unauthorised access to records."
+        },
+        {
+          "term": "Evidence scope",
+          "meaning": "The identities, objects, interfaces, time period and exceptions actually covered by an observation."
+        },
+        {
+          "term": "Attestation",
+          "meaning": "A statement by an accountable party. Its conclusion must match the available scope and evidence."
+        }
+      ],
+      "mechanism": "Map each requirement to one or more controls and owners. Select design evidence, operating evidence or both appropriate to the claim. Use scoped inspection, interviews and tests. Retain reproducible details such as time, identity, action, source and result. Record negative tests and exceptions, and state the definition of any sampling window.",
+      "diagram": "evidence-loop",
+      "diagramFocus": "Read the requirement and expected denial before viewing the observation.",
+      "tradeoffs": [
+        {
+          "option": "Configuration evidence",
+          "benefit": "Can show policy or role assignment and intended scope.",
+          "cost": "Does not alone show that real requests or exceptions followed the design.",
+          "when": "You are verifying the presence and version of a control."
+        },
+        {
+          "option": "Runtime sampling and replay tests",
+          "benefit": "Can show observable behavior and repeatability for the sample.",
+          "cost": "Sample coverage and time limits constrain the claim.",
+          "when": "You need to evaluate how the control operates."
+        }
+      ],
+      "example": "Alder’s internal requirement limits support diagnostics to authorised roles. The reviewer verifies the policy version, logs testing two scoped roles, and records dated successes and denials for both production instances. The conclusion identifies the tested service and date.",
+      "failure": {
+        "scenario": "A clean staging screenshot is attached to a production attestation request.",
+        "decision": "What can you truthfully state from the available evidence?",
+        "resolution": "State what was observed in staging and what remains unknown for production. Obtain production configuration and suitable test evidence or mark the claim incomplete."
+      },
+      "explain": "State one requirement, the control it maps to, a passing and failing test, and the precise conclusion.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "How is a requirement different from evidence?",
+          "answer": "A requirement is what should happen. Evidence records what was observed, implemented or tested in a particular scope."
+        },
+        {
+          "kind": "Concept",
+          "question": "Can the review conclude every production request was denied from one negative case?",
+          "answer": "No. It can report the observation and its scope, and needs additional sampling or logs for a wider conclusion."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A screenshot omits resource identity and time. What would improve it?",
+          "answer": "Capture environment and resource, user, observation time, exact result and enough context for another reviewer to reproduce it."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A control works today but the question covers last quarter. What should be checked?",
+          "answer": "Evidence of operation or monitoring from the actual period, including detected deviations and coverage limitations."
+        },
+        {
+          "kind": "Design",
+          "question": "What is a minimal attestation for a sampled access test?",
+          "answer": "Name the scope, observed identities, date or period, the expected negative and positive cases and any gaps. Avoid claims beyond the evidence."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 6 on hybrid dependencies and operational acceptance"
+      ],
+      "checklist": [
+        "Trace each requirement.",
+        "Keep timestamps and identities.",
+        "Align the claim with evidence scope."
+      ],
+      "references": [
+        "assessment",
+        "policy"
+      ]
+    },
+    {
+      "id": "6.3.4",
+      "title": "Close a compliance gap with the smallest effective change",
+      "description": "Fix the actual cause and preserve a usable evidence trail.",
+      "tldr": [
+        "A gap means observed evidence does not support a specific requirement.",
+        "Correction should address the root exposure and be proportionate to the risk.",
+        "Closure follows a targeted retest and owner acceptance, independently when policy requires it."
+      ],
+      "why": "New committees and repeated paperwork can spend effort without changing exposure. A focused fix and repeatable check can close the gap without adding friction to routine work.",
+      "concepts": [
+        {
+          "term": "Finding",
+          "meaning": "An evidence-backed discrepancy between the requirement and observed state."
+        },
+        {
+          "term": "Containment",
+          "meaning": "An interim action that reduces exposure while the lasting correction is built."
+        },
+        {
+          "term": "Closure evidence",
+          "meaning": "A follow-up observation showing the fix works within the defined scope, with any remaining risks recorded."
+        }
+      ],
+      "mechanism": "Confirm the observation and criteria with the control owner. Name the affected services and choose containment if exposure is active. Find why it happened and choose a fix that addresses the recurring cause, such as preventing future bad configurations or automatically reporting missed evidence. Retest success and denial paths. Record closure, owner and any future monitoring. Escalate when risk or authority demands it.",
+      "diagram": "evidence-loop",
+      "diagramFocus": "Start from the failed observation and connect the smallest repair to a fresh test.",
+      "tradeoffs": [
+        {
+          "option": "Fix the affected resource",
+          "benefit": "Can quickly contain a single confirmed problem.",
+          "cost": "May recur if the baseline or provisioning workflow stays broken.",
+          "when": "The issue is urgent and the owner can safely change the affected scope."
+        },
+        {
+          "option": "Correct the shared baseline or workflow",
+          "benefit": "Prevents or exposes recurrence across new changes.",
+          "cost": "Wider rollout needs care and can interact with existing scope.",
+          "when": "The same cause affects multiple resources or keeps recurring."
+        }
+      ],
+      "example": "Alder finds new workload deployments omit forwarding a protected audit event. It corrects the relevant profile template, reconfigures the two affected targets, generates synthetic events and verifies queryable evidence. The service owner closes only the named finding and sets a health alert for the signal.",
+      "failure": {
+        "scenario": "A ticket marks the policy gap done after merging template code. The affected deployed workloads were never remediated.",
+        "decision": "What would you require before closure?",
+        "resolution": "Run the correction for the affected workloads, verify the targeted runtime evidence, and check that a new test deployment gets the baseline. Sign off on those findings and remaining exceptions only."
+      },
+      "explain": "Describe a gap, one containment action, the lasting fix, and the test that would let an accountable owner close it.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is the difference between action complete and finding closed?",
+          "answer": "An action may have shipped. Closure means evidence supports correction for the affected scope and the responsible party approves it."
+        },
+        {
+          "kind": "Concept",
+          "question": "When can containment be enough?",
+          "answer": "When it safely limits interim harm. Durable closure needs the baseline requirement met or a separate, properly authorised exception."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A fix repairs one workload while the template still creates noncompliant ones. What next?",
+          "answer": "Correct the baseline or raise a separate tracked cause, then test both affected and new workloads."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Retest fails because the allowed path no longer works after the fix. Should it still be closed?",
+          "answer": "No. Confirm required permitted behavior as well as the prohibited behavior; repair or roll back safely."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you avoid extra process for a recurring low-risk gap?",
+          "answer": "Automate a precise control and evidence check, have an owner review failures, and reserve escalation for material or unresolvable gaps."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 6 on hybrid dependencies and operational acceptance"
+      ],
+      "checklist": [
+        "Write the specific discrepancy.",
+        "Contain and fix the recurring cause.",
+        "Retest positive and negative outcomes."
+      ],
+      "references": [
+        "assessment",
+        "policy",
+        "risk"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "A signed-in operator sees someone else’s assigned record. Which trust check is missing?",
+      "options": [
+        "Role assignment for the release pipeline",
+        "Application authorization on the requested record",
+        "A broader token lifetime",
+        "A second public entry point"
+      ],
+      "correct": 1,
+      "explanation": "A valid login identifies the operator. The application must separately authorize the specific record."
+    },
+    {
+      "question": "Which pairing keeps deployment and runtime authority bounded?",
+      "options": [
+        "One subscription-level Contributor for both",
+        "A supplier’s human admin identity for both",
+        "A release identity for deployment and a separate scoped runtime data identity",
+        "A temporary role with no records of activation"
+      ],
+      "correct": 2,
+      "explanation": "Separate principals and scopes, then test permitted and denied actions with each."
+    },
+    {
+      "question": "A resource policy denies public ingress. What else proves approved branch users can still reach the app?",
+      "options": [
+        "An application request from an approved branch test identity",
+        "A branch name in the policy file",
+        "The presence of a release approval",
+        "A deny record for the public request only"
+      ],
+      "correct": 0,
+      "explanation": "A deployment policy can prove a prohibited mutation failed. A representative application call proves the selected intended path works."
+    },
+    {
+      "question": "What does a likelihood score of 4 out of 5 mean on Alder’s ordinal scale?",
+      "options": [
+        "The incident probability is 80 percent",
+        "All risks with score 4 are economically equivalent",
+        "The impact is four times that of score 1",
+        "The scenario is in a higher defined likelihood band, subject to its assumptions"
+      ],
+      "correct": 3,
+      "explanation": "Ordinal bands order judgements. They are not calibrated probabilities."
+    },
+    {
+      "question": "Which exception record is sufficient for review?",
+      "options": [
+        "Supplier access until the replacement is ready",
+        "A scoped two-week exception with authority, verified restrictions and a tested exit",
+        "A change ticket with no owner",
+        "A general waiver of access requirements for the tenant"
+      ],
+      "correct": 1,
+      "explanation": "A temporary decision needs authority, limited scope, controls, expiry, monitoring and fallback."
+    },
+    {
+      "question": "A backup supplier publishes uptime for a different service tier. What follows?",
+      "options": [
+        "Use it as proof of the Records restore target",
+        "Trade the contractual data portability test for the uptime percentage",
+        "Use it only for the described scope and obtain representative restore or exit evidence",
+        "Treat the tier distinction as irrelevant after a contract is signed"
+      ],
+      "correct": 2,
+      "explanation": "Scope and tested workload recovery are material. Uptime from a different tier cannot support the required conclusion."
+    },
+    {
+      "question": "Which evidence supports a production access claim?",
+      "options": [
+        "An approved production-scope policy and dated allowed and denied tests with the intended callers",
+        "An unlabeled screenshot of a supported feature",
+        "A passing staging test as the only observation",
+        "A current diagram with no observations"
+      ],
+      "correct": 0,
+      "explanation": "Trace the policy and runtime claim to caller, environment, action, time and result."
+    },
+    {
+      "question": "A corrective template merged, but production test events still never arrive. What is the finding state?",
+      "options": [
+        "Closed once the platform owner approves the change",
+        "Closed because the code review is independent",
+        "Converted to general risk with no owner",
+        "Open while the affected estate remains unverified"
+      ],
+      "correct": 3,
+      "explanation": "Repository state alone cannot show the correction took effect. Fix and retest the targeted production path."
+    },
+    {
+      "question": "A time-bound compensation relies on log monitoring. At day three the signals disappear. What do you do?",
+      "options": [
+        "Leave access until expiry regardless of conditions",
+        "Apply the agreed fallback and reassess the exception using current evidence",
+        "Add more support users to troubleshoot",
+        "Call the original decision proof of continued compliance"
+      ],
+      "correct": 1,
+      "explanation": "An observed loss of a required control can invalidate acceptance. Use the pre-agreed fallback and review the exposure."
+    },
+    {
+      "question": "What is the smallest credible action on a recurring missed provisioning control?",
+      "options": [
+        "Add a new approval to all unrelated projects",
+        "Close each ticket after notifying an owner",
+        "Fix the shared cause, repair affected instances and rerun scoped tests",
+        "Move the evidence to another folder"
+      ],
+      "correct": 2,
+      "explanation": "Address how the failure recurs, then confirm both existing and newly provisioned instances meet the control."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What changes at a trust boundary?",
+      "back": "The authority, input or owning party the next component can depend on. The crossing needs a specific verification."
+    },
+    {
+      "front": "Does authentication imply access to the requested record?",
+      "back": "No. The application must check authorization for the caller, action and object."
+    },
+    {
+      "front": "What separates a release identity and a runtime identity?",
+      "back": "Different operations, scopes and accountability. A pipeline role should not gain data access just because it can deploy."
+    },
+    {
+      "front": "When is a policy change ready for broader enforcement?",
+      "back": "When a representative permitted deployment works, a prohibited one fails, and applicability, ownership and failure behavior are understood."
+    },
+    {
+      "front": "What should every risk statement describe?",
+      "back": "Precondition, unwanted event and business consequence. Give it a scope, owner and next action."
+    },
+    {
+      "front": "What do inherent and residual risk compare?",
+      "back": "A defined baseline before considered controls and the exposure remaining after controls that are actually in place."
+    },
+    {
+      "front": "Which evidence makes a temporary exception reviewable?",
+      "back": "An authorised approver, exact scope, tested compensating controls, expiry, monitoring and a safe exit."
+    },
+    {
+      "front": "What does a strong supplier exit check exercise?",
+      "back": "Readable export, integrity, identity and keys, data transfer or re-import, elapsed time and ownership."
+    },
+    {
+      "front": "How do you describe a scoped control observation?",
+      "back": "State when, where, who, which action, the expected result and the actual result. Note limits."
+    },
+    {
+      "front": "When is a finding closed?",
+      "back": "After the cause and affected scope have been corrected or separately accepted, with targeted retest and owner approval."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Start with the paths and the evidence",
+        "text": "Imagine the Alder Records team has just completed its hybrid rehearsal. Staff can open the application from an approved branch. The team has restored a representative copy and measured the time it takes. The next question is which parts of that working service are safe to operate under its stated requirements. That is a different claim from saying that the overall estate is compliant or that nobody could misuse it.\n\nPut staff, the records application, and its data store on your first drawing. Add identity services and the separate supplier support path. Give each arrow a purpose. Staff submit a search, the application reads specific records with its own identity, and the supplier should see only operational diagnostics during approved maintenance. Now circle places where the trusted identity, allowed action or administrative owner changes. Ask what happens when a valid identity requests the wrong record or when the support path exposes a field the contract does not allow. Do this before picking a mitigation. It is easier to test a concrete scenario than to defend a vague statement that the network is secure.\n\nPick a likely boundary, say the application decision about which record belongs to a branch, and say what you would test. [Pause 12 seconds.] A valid staff session should read a record in its own set, fail to read a record assigned elsewhere, and leave an event you can attribute. It takes both positive and negative evidence to tell whether the rule works and whether you accidentally broke the normal path."
+      },
+      {
+        "title": "02:03 · Make identity specific",
+        "text": "Follow one request through the boundary. Authentication establishes who is calling. Authorization asks whether that principal can take the action on that resource. A staff member can sign in successfully and still have no rights to a named record. A deployment automation identity can update an allowed resource without having permission to query production records. Keep those identities and roles distinct so a mistake in one boundary does not trivially become a mistake in the other.\n\nFor maintenance that needs elevated human access, give the appropriate person eligibility at the smallest scope and require configured activation conditions. Some activation flows can require approval, authentication or a short window. Review group membership, direct and inherited assignments, and continuing need. Eligibility and active elevation are different. During offboarding, find assignments and active access where applicable, follow your procedure for session and token handling, then verify actual denial. A list of last sign-in times does not tell you the permissions that might become available after activation.\n\nA requirement may also specify allowable configuration. The release identity can possess the right to update the app and still receive a policy denial when it asks for a configuration that does not meet the approved rules. Trace the operation, scope, assigned role and exact policy result. Try again with a representative allowed request. An infrastructure policy that checks the presence of a private setting cannot establish that the application checks branch membership on every record request. The two claims need different controls and observations."
+      },
+      {
+        "title": "04:05 · Turn a concern into a decision",
+        "text": "Suppose the diagnostics integration will take two extra weeks to replace. The supplier asks for continued access. Write the risk as a scenario. An operator with stale access after handoff could read restricted diagnostics and expose records beyond the intended support scope. Now name what you know and what you are assuming. Alder’s ordinal scale gives the unmitigated likelihood and impact scores of four. An approved narrow role and an independent removal test may support a lower likelihood estimate. If access still occurs, the consequence might stay the same. Neither score was a statistical forecast. Use the register to determine what decision and evidence you need.\n\nWhat evidence would justify reducing the residual risk rating? [Pause 12 seconds.] An allowed read proves the operator can do the support job. A denied read of restricted fields, a verified expiration at a known time and evidence collected by someone responsible can support a narrower conclusion. If monitoring is required and stops, the temporary decision needs a fallback. The original acceptance cannot make that condition true again. Restrict access under the agreed procedure and get the control back before assuming the same risk assessment still applies.\n\nAn accountable approver must have authority over that risk. Record a named operational owner, exact scope, controls, monitoring, expiry and a safe exit. When an exposure crosses authority or violates a requirement without a waiver route, redesign or escalate. When the expiry comes and the replacement slips, a fresh decision needs fresh evidence and a defined end. A ticket with a future task is not proof that the mitigation already works."
+      },
+      {
+        "title": "06:20 · Ask a supplier for the test you need",
+        "text": "The archive supplier publishes a broad availability commitment. The question from Alder’s service owner is more specific. Can the team export and restore a representative set of records in four business hours, with the correct format and restricted access, if the relevant dependency fails? Look at the scope of the vendor evidence. Which service and tier were involved? Which regions, period and upstream operators? Which actions are customer responsibilities? Does the report describe the same incident or exercise as your acceptance target?\n\nAn independent report can be useful when it actually covers the path. A controlled joint or customer-run test can resolve an uncertainty the report leaves open. For the exit test, measure how long it takes to retrieve the export and prove it can be validated and consumed. Verify what happens to permissions and necessary keys. Record evidence with the accountable owner. A completed export with unreadable or inaccessible records fails the business recovery path even if the provider can show that its interface responded.\n\nConsider a vendor exercises its current primary region but says nothing about the location you use. What do you conclude? [Pause 14 seconds.] State that the report supports the tested scope. For your location, obtain additional evidence or record the uncertainty, compensating controls and action owner. This is not a reason to invent a universal requirement for every supplier. Choose the observation that matters to the actual service."
+      },
+      {
+        "title": "08:25 · Close the loop with a reproducible result",
+        "text": "Now put one control on its own drawing. Write the requirement using the exact services, roles and period. Name the owner and the expected control behavior. Design a check that associates an action with an observation. For a support diagnostics rule, inspect the deployed rule and scope. Test a permitted account seeing approved fields and an unapproved account being denied. Record the identities, observation time and intended result. If you only tested the current production path today, don't claim the result for every deployment last quarter. Collect evidence for that period and disclose the limits of sampling.\n\nWhen you prepare the evidence for someone else, imagine they have only five minutes to decide whether they can reproduce the observation. A link to an unlabeled capture can send them to the wrong tenant, age out with an expiring session, or mix information about several customers. Store only the evidence you need, under the agreed access and retention controls. Mark which environment, date, test identity and event you used. If a screenshot contains a secret or customer record, use an approved redacted extract or a synthetic replay rather than distributing it. Record who performed the test and who confirmed the result. For a high-impact finding, a second person or independent signal can reduce the chance that the same mistake shaped both the fix and the verification. A time-boxed low-risk control can use a proportionate check when your organisation allows it. The judgement is not about maximising paperwork. It is about producing the smallest repeatable observation that lets the responsible person make a decision.\n\nAlder finds two new workload instances stop forwarding the relevant audit event. First confirm the requirement and affected resources. If there is active exposure, contain it. Trace the cause. If the shared provisioning profile omitted an assignment, fix that profile and repair the existing deployments. Generate a sample event and confirm its receipt from each affected path. Check a new deployment too, so the same defect returns visibly if a later change introduces it. The team can close the specific finding when verification and ownership are recorded. You don't need a new broad approval for every change, provided the targeted check is reproducible and the authority boundary is clear.\n\nSuppose the code reviewer approves the correction but the production events still do not arrive. What is your conclusion? [Pause 12 seconds.] The code decision is one piece of evidence. The deployed behavior remains unverified and can remain a finding. Keep the failed test visible, investigate whether deployment or runtime emission is missing, and rerun using the same expected event. For the final teach-back give three sentences. Here is what we require. Here is what we tested. Here is what the evidence supports and what remains open. Then show who owns the next decision."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "Give a four-minute briefing to Alder’s workload lead. Draw the staff path and supplier support path with their trust boundaries. Explain a scoped role and a configured policy, and give a permitted and denied test. Write the supplier support risk as an event and consequence, name the exposure remaining, and recommend a decision with authority and expiry. Map one finding to a requirement, correction, retest and precise closure statement.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Distinguishes authentication, authorization, eligible access, resource policy, inherent and residual exposure, and a requirement from an observation."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Traces at least two trust crossings, names the scope and owner of the controls, and explains how a real request creates evidence."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Compares a bounded exception with a redesign or hold, rates uncertainty in supplier evidence, and describes what happens at expiry or when the protection fails."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Uses a concrete permitted and denied test, a supplier recovery or exit measure, and a narrowly scoped finding conclusion."
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "threat",
+      "type": "reading",
+      "title": "Architecture strategies for securing a development lifecycle",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/security/secure-development-lifecycle",
+      "section": "Threat modeling and secure design",
+      "minutes": 7,
+      "why": "Translate trust boundaries and threat scenarios into design decisions and tests."
+    },
+    {
+      "id": "identity",
+      "type": "reading",
+      "title": "Architecture strategies for identity and access management",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/security/identity-access",
+      "section": "Provide role-based authorization, Protect critical impact accounts, and Maintain an audit trail",
+      "minutes": 8,
+      "why": "Compare the guidance for scoped identities, privilege and lifecycle evidence with the Alder case."
+    },
+    {
+      "id": "policy",
+      "type": "reading",
+      "title": "Design Azure Policy as Code workflows",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/policy-as-code",
+      "section": "Policy as Code workflow and testing",
+      "minutes": 7,
+      "why": "See how policy definitions, assignments, tests and remediation fit a versioned deployment."
+    },
+    {
+      "id": "risk",
+      "type": "reading",
+      "title": "Guide for Conducting Risk Assessments, SP 800-30 Rev. 1",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+      "section": "Chapter 3, Conducting the Risk Assessment",
+      "minutes": 9,
+      "why": "Compare a stated threat event, likelihood and impact with the evidence for Alder’s risk estimate."
+    },
+    {
+      "id": "supplier",
+      "type": "reading",
+      "title": "Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations, SP 800-161 Rev. 1",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final",
+      "section": "Supply chain risk assessment and supplier due diligence",
+      "minutes": 9,
+      "why": "Use scope, dependencies and verification to assess supplier evidence."
+    },
+    {
+      "id": "assessment",
+      "type": "reading",
+      "title": "Assessing Security and Privacy Controls in Information Systems and Organizations, SP 800-53A Rev. 5",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+      "section": "Assessment methodology, including examine, interview and test",
+      "minutes": 8,
+      "why": "Compare types of assessment evidence and phrase a conclusion that matches the work actually performed."
+    },
+    {
+      "id": "video",
+      "type": "video",
+      "title": "STRIDE Threat Modeling using Microsoft Threat Modeling Tool",
+      "publisher": "Z. Cliffe Schreuders",
+      "url": "https://www.youtube.com/watch?v=Wry2get_RRc",
+      "section": "Full 12:26 tool demonstration",
+      "minutes": 13,
+      "why": "Watch a real diagram become a list of threat scenarios, then apply the same practice to Alder. The tool interface may differ today."
+    }
+  ],
+  "lab": {
+    "title": "Review the evidence and decide whether an exception is supportable",
+    "setup": [
+      "Open the downloadable Alder evidence sheet as plain text or Markdown. No account is required."
+    ],
+    "steps": [
+      "Start with the requirement, then map each supplied observation to a specific scope and claim.",
+      "Use the example risk scale to record inherent and remaining exposure and identify uncertainty.",
+      "Write one precise finding, a minimal correction and a bounded decision recommendation. Compare the worked answer after your attempt."
+    ],
+    "expected": [
+      "The supplier test covers staging, which cannot establish the production claim.",
+      "The four-hour restore requirement still needs an end-to-end production-equivalent observation.",
+      "If production evidence and an authorised, testable scope cannot be supplied, hold the requested access and choose an approved alternative."
+    ],
+    "breakFix": [
+      "Pretend the exception has expired while the replacement is unready. Describe the safe fallback and what new evidence would support a fresh decision."
+    ],
+    "teardown": [
+      "Delete or retain your annotated local copy. The exercise does not connect to any system or data."
+    ],
+    "cost": "No cloud spend or external services. The evidence and approvals are synthetic.",
+    "files": [
+      {
+        "name": "Alder evidence worksheet (Markdown)",
+        "path": "labs/session-07/evidence-worksheet.md"
+      }
+    ]
+  }
+}

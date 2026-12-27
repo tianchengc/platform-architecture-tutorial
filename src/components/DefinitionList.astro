@@ -1,0 +1,9 @@
+---
+interface Props {
+  entries: { term: string; meaning: string }[];
+}
+const { entries } = Astro.props;
+---
+<dl class="terms">
+  {entries.map(({ term, meaning }) => <div><dt>{term}</dt><dd>{meaning}</dd></div>)}
+</dl>

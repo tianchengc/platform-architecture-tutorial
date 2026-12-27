@@ -1,0 +1,408 @@
+{
+  "number": 30,
+  "title": "Cost optimization capstone",
+  "description": "Decide whether a right-sizing pilot creates sustainable value while maintaining service quality.",
+  "connection": "Revisit Supplier & FinOps and the design trade-offs from the capstone. Finish with a synthetic recommendation a finance, service and operations audience can inspect.",
+  "objectives": [
+    "Calculate and explain observed and demand-normalized cost per completed case.",
+    "Restore omitted shared cost and make a go or hold decision with quality evidence.",
+    "Compare a reversible size change, commitment and demand reduction."
+  ],
+  "minutes": [
+    {
+      "label": "Recall and read",
+      "minutes": 20
+    },
+    {
+      "label": "Run the calculation and compare options",
+      "minutes": 30
+    },
+    {
+      "label": "Quiz and checks",
+      "minutes": 15
+    },
+    {
+      "label": "One-page recommendation and teach-back",
+      "minutes": 25
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "unit-flow",
+      "title": "Measure a defensible cost per completed case",
+      "alt": "Allocate fixed, variable and shared costs to an agreed window. Count unique completed cases in the same window and compare on the same boundaries.",
+      "mermaid": "flowchart LR\n A[\"Monthly fixed cost\"] --> N[\"Allocated monthly cost\"]\n B[\"Variable cost\"] --> N\n C[\"Shared dependencies\"] --> N\n D[\"Unique completed cases\"] --> R[\"Cost per completed case\"]\n N --> R\n R --> V[\"Normalize demand and compare\"]",
+      "steps": [
+        {
+          "title": "Build the numerator",
+          "detail": "Select the interval, exclusions and allocation method. Include required shared services and identify one-time costs.",
+          "focusNodes": [
+            "A",
+            "B",
+            "C",
+            "N"
+          ]
+        },
+        {
+          "title": "Build the denominator",
+          "detail": "Count successful, unique completed case IDs on the same reporting basis. Keep attempts and failures as service signals.",
+          "focusNodes": [
+            "D",
+            "R"
+          ]
+        },
+        {
+          "title": "Normalize the opportunity",
+          "detail": "Use a common demand mix and service envelope. Keep the actual and normalized values visible.",
+          "focusNodes": [
+            "V"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Check guardrails before taking the savings",
+      "alt": "The baseline and right-sized option are compared at common demand. Quality evidence determines whether the option can expand or needs revision.",
+      "mermaid": "flowchart TD\n A[\"Baseline at observed demand<br/>$5,400 ÷ 180,000 = $0.0300\"] --> C[\"Compare 200,000 cases<br/>$5,600 vs $4,700\"]\n B[\"Candidate at observed demand<br/>$4,700 ÷ 200,000 = $0.0235\"] --> C\n C --> D{\"Tail latency and reliability pass?\"}\n D -->|pass| E[\"Stage adoption and remeasure\"]\n D -->|fail| F[\"Hold, reduce scope or revise\"]",
+      "steps": [
+        {
+          "title": "Separate actual and normalized",
+          "detail": "Actual cost per case falls by about 21.7%. At fixed 200,000-case demand the forecast cost gap is $900.",
+          "focusNodes": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Decide using the service envelope",
+          "detail": "If peak p95 sits above 500 milliseconds, the pilot is held. Verify a revision under representative traffic.",
+          "focusNodes": [
+            "D",
+            "E",
+            "F"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "11.3.3",
+      "title": "Defend a before-and-after cost optimization",
+      "description": "Compare demand, allocation and service quality before recommending which infrastructure changes to scale.",
+      "tldr": [
+        "Cost per completed case uses matched and consistently allocated cost and workload windows.",
+        "Normalize demand before crediting a savings mechanism.",
+        "Observe reliability and tail latency before expanding an optimization."
+      ],
+      "why": "A lower bill can come from fewer successful cases, shifted dependency costs or volume effects. A cost improvement should survive those checks and an operating review.",
+      "mechanism": "Set a boundary that includes compute, database, monitoring, networking and attributable shared support when needed. Review billing exports using the same accounting interval and a documented shared allocation method. Count authorized unique case completions as the denominator and keep demand attempts, failures and pending work visible. Model each alternative at comparable volume and load shape. Price transition and exit separately. Pilot one reversible change and use quality and cost evidence to decide.",
+      "diagram": "unit-flow",
+      "diagramFocus": "Compare actual unit costs, reconcile the fixed-volume forecast, and attach a service-quality decision.",
+      "example": "Baseline: $3,600 fixed plus $0.010 per successful case. At 180,000 unique completions this totals $5,400, or $0.0300 each. Candidate: $3,100 fixed plus $0.008 per case. At 200,000 cases it totals $4,700, or $0.0235 each. The observed unit cost fell about 21.7%. At a common 200,000-case volume the baseline model totals $5,600, so the modeled recurring gap is $900 a month. A $1,800 one-time rollout gives a modeled two-month simple payback if conditions hold. Compare real allocation, peaks and quality before approving.",
+      "explain": "Show the numerator, denominator, normalization and service guardrail. Explain what result changes the decision.",
+      "references": [
+        "unit",
+        "usage",
+        "azure",
+        "slo"
+      ],
+      "concepts": [
+        {
+          "term": "Unit cost",
+          "meaning": "Allocated cost in the reporting window divided by eligible, unique completed outcomes."
+        },
+        {
+          "term": "Volume normalization",
+          "meaning": "Re-estimating comparable options at the same demand and mix using explicitly stated assumptions."
+        },
+        {
+          "term": "Guardrail",
+          "meaning": "A condition such as p95 latency or successful retrieval that must remain within its approved target."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Rightsize capacity with an observed floor",
+          "benefit": "Lowers unused steady capacity and may retain variable elasticity",
+          "cost": "Can worsen peak latency, queue age or availability",
+          "when": "Representative replay and a reversible scaling plan meet thresholds"
+        },
+        {
+          "option": "Commit to expected steady usage",
+          "benefit": "Can reduce effective rates for eligible usage",
+          "cost": "A fixed commitment can remain under low demand or platform change",
+          "when": "Historical usage covers the commitment at conservative demand"
+        },
+        {
+          "option": "Treat high cost as a demand-shaping problem",
+          "benefit": "Eliminates avoidable work such as repeated exports or duplicated instances",
+          "cost": "Requires an application and operating change",
+          "when": "Trace evidence identifies unnecessary work and owners can verify the result"
+        }
+      ],
+      "failure": {
+        "scenario": "Reconciliation finds $300 of monthly shared egress allocable only to the candidate and peak replay p95 is 560 ms versus a 500 ms maximum.",
+        "decision": "Would you expand the pilot?",
+        "resolution": "Hold because the performance guardrail failed. Include the egress: adjusted monthly cost $5,000, unit cost $0.0250, normalized savings $600 and modeled three-month simple payback. Test a revised capacity floor or another option under appropriate load."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is the denominator?",
+          "answer": "Unique completed case records in the aligned cost period, using explicit eligibility and reconciliation."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why show actual and normalized costs?",
+          "answer": "Actual cost describes observed operation. Normalized cost isolates the modelled effect at matched demand and scope."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Baseline cost at 200,000 cases is what?",
+          "answer": "$3,600 plus 200,000 × $0.010 = $5,600."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Adding $300 shared egress reduces monthly savings to what?",
+          "answer": "$900 minus $300 = $600; adjusted candidate cost $5,000."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you decide whether the lower unit price warrants wider rollout?",
+          "answer": "Verify consistent allocations and workload assumptions, measure throughput and service guardrails at representative load, account for one-time and exit costs, then expand only if conditions pass."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Show the numerator, denominator, normalization and service guardrail. Explain what result changes the decision."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "unit",
+      "title": "Unit Economics",
+      "publisher": "FinOps Foundation",
+      "url": "https://www.finops.org/framework/capabilities/unit-economics/",
+      "section": "Definition, measures and maturity assessment",
+      "minutes": 8,
+      "why": "Select business units and trace useful allocation boundaries.",
+      "type": "reading"
+    },
+    {
+      "id": "usage",
+      "title": "Usage Optimization",
+      "publisher": "FinOps Foundation",
+      "url": "https://www.finops.org/framework/capabilities/usage-optimization/",
+      "section": "Rightsizing, demand and architecture choices",
+      "minutes": 7,
+      "why": "Compare reducing consumption with changing the price of what remains.",
+      "type": "reading"
+    },
+    {
+      "id": "azure",
+      "title": "Azure Well-Architected Framework cost optimization",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/",
+      "section": "Principles, trade-offs and checklist",
+      "minutes": 8,
+      "why": "Balance workload cost and value under relevant constraints.",
+      "type": "reading"
+    },
+    {
+      "id": "slo",
+      "title": "Implementing SLOs",
+      "publisher": "Google SRE Workbook",
+      "url": "https://sre.google/workbook/implementing-slos/",
+      "section": "Choosing appropriate indicators and using objectives",
+      "minutes": 7,
+      "why": "Use service health criteria to constrain the optimization.",
+      "type": "reading"
+    }
+  ],
+  "resourceNote": "Use the worked decision and public FinOps and reliability references to check each calculation and approval condition.",
+  "lab": {
+    "title": "Write a one-page synthetic savings recommendation",
+    "cost": "Paper or a spreadsheet. Use the synthetic monthly numbers and do not deploy anything.",
+    "setup": [
+      "Create columns for observed baseline, observed candidate, and matched 200,000-case baseline and candidate.",
+      "List fixed, variable, shared and one-time change cost, plus completed cases and p95."
+    ],
+    "steps": [
+      "Compute $0.0300 and $0.0235 observed rates, then compare $5,600 and $4,700 under matched demand.",
+      "Add $300 shared egress to the candidate and recalculate unit cost, normalized savings and simple payback for $1,800.",
+      "Record a hold because 560 ms misses the 500 ms criterion. Write two revision choices and a representative retest."
+    ],
+    "expected": [
+      "Adjusted cost $5,000, $0.0250 per case, $600 normalized gap and three months simple payback given fixed assumptions.",
+      "Hold expansion pending latency proof. A decision memo explains the owner, evidence and change timing."
+    ],
+    "breakFix": [
+      "Assume 10% of apparent completions are client retries. Reconcile them by stable case ID before revising unit costs.",
+      "Assign the $300 cost to both environments if new evidence shows both use the dependency. Recompute the comparison and document the allocation."
+    ],
+    "teardown": [
+      "Store the calculation with its sensitivity and operating decision. All inputs are synthetic."
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What is the baseline observed unit cost?",
+      "options": [
+        "$0.0030",
+        "$0.0300",
+        "$0.3000"
+      ],
+      "correct": 1,
+      "explanation": "Divide $5,400 by 180,000 completed cases."
+    },
+    {
+      "question": "What is the initial candidate observed unit cost?",
+      "options": [
+        "$0.0235",
+        "$0.2350",
+        "$0.0200"
+      ],
+      "correct": 0,
+      "explanation": "Divide $4,700 by 200,000 completed cases."
+    },
+    {
+      "question": "What comparison isolates the forecast cost gap at equal demand?",
+      "options": [
+        "$5,400 versus $4,700 regardless of demand.",
+        "Compare web requests with completed cases.",
+        "$5,600 versus $4,700 at 200,000 cases and matched scope."
+      ],
+      "correct": 2,
+      "explanation": "Using the same denominator yields the modeled $900 monthly gap."
+    },
+    {
+      "question": "Which is a suitable denominator for this case?",
+      "options": [
+        "All client retries.",
+        "Unique successful case completions in the same month.",
+        "Only cases with screenshots."
+      ],
+      "correct": 1,
+      "explanation": "Use outcomes with consistent eligibility and preserve separate failure metrics."
+    },
+    {
+      "question": "What happens after adding $300 shared egress?",
+      "options": [
+        "Candidate costs $5,000 and the gap is $600.",
+        "The candidate cost declines to $4,400.",
+        "The loss is $300 at any demand."
+      ],
+      "correct": 0,
+      "explanation": "The adjustment is added to candidate cost at the stated demand."
+    },
+    {
+      "question": "What is simple payback after adjustment on $1,800 rollout cost?",
+      "options": [
+        "Two months.",
+        "Six months.",
+        "Three months if the $600 monthly gap holds."
+      ],
+      "correct": 2,
+      "explanation": "Divide one-time cost by modeled recurring benefit."
+    },
+    {
+      "question": "p95 is 560 ms; the limit is 500 ms. What decision?",
+      "options": [
+        "Proceed because normalized cost fell.",
+        "Hold and retest a revised scope or capacity.",
+        "Raise the service limit without agreement."
+      ],
+      "correct": 1,
+      "explanation": "The quality guardrail is binding for the approval."
+    },
+    {
+      "question": "Why compare commitment with usage changes?",
+      "options": [
+        "Price reductions and demand reductions have different risks and interaction.",
+        "Commitments always improve reliability.",
+        "Only one can affect cost."
+      ],
+      "correct": 0,
+      "explanation": "Right-size and demand-shape first where reasonable, and model commitment utilization and exposure."
+    },
+    {
+      "question": "Which evidence allows safe expansion?",
+      "options": [
+        "The invoice alone is lower.",
+        "The contract term is longer.",
+        "A normalized accounting comparison, representative service checks, known owner, and staged reversal conditions."
+      ],
+      "correct": 2,
+      "explanation": "Combine economic improvement, preserved quality and operational control."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is the case denominator?",
+      "back": "Unique completed eligible cases aligned to the cost month."
+    },
+    {
+      "front": "Actual baseline and candidate unit costs?",
+      "back": "$0.0300 and $0.0235 per case, before the shared egress correction."
+    },
+    {
+      "front": "Matched 200,000-case baseline cost?",
+      "back": "$5,600."
+    },
+    {
+      "front": "Adjusted savings and payback?",
+      "back": "$600 per month and three months simple payback contingent on assumptions."
+    },
+    {
+      "front": "What blocks expansion?",
+      "back": "560 ms p95 exceeds the 500 ms approved maximum."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Start with the outcome",
+        "text": "Alder has a support and intake service that has run through several small migrations. Finance sees the monthly infrastructure bill move from five thousand four hundred dollars to four thousand seven hundred dollars. The service team hears the new platform must be cheaper. An architect's first job is to make the comparison legible. Start with the value being delivered. A case submitted three times after a browser retry is one outcome if only one final case is completed. Count unique, eligible completed cases. Preserve counts of attempts, errors, incomplete cases and duplicates elsewhere for operating signals. Reconcile those counts with the application and business definition, and use the same time boundary as the cost accounting. Imagine you choose a calendar month but the shared network allocates costs a week late. Document the reconciliation window and whether numbers are estimates. Define cost scope. Compute, storage, database, monitoring, network egress and attributable operator support may all matter over time. Use a repeatable, documented rule to allocate important shared services and ask how much a reasonable alternate allocation changes the conclusion. A direct charge belongs to the accountable workload. For a shared service, use a measurable driver if it fairly approximates consumption, or report the unresolved attribution and show the effect with a sensitivity range. Also separate recurring cost from one-time change work. Pause and say which synthetic case counts as a completed outcome and which cost boundary you would propose for the decision."
+      },
+      {
+        "title": "02:41 · Calculate observed and matched scenarios",
+        "text": "In the baseline, fixed costs are three thousand six hundred dollars a month and variable costs are one cent per completed case under the model. One hundred eighty thousand cases add one thousand eight hundred dollars. Total cost is five thousand four hundred dollars and unit cost is three cents. In the candidate, fixed allocation is three thousand one hundred dollars and variable cost is eight tenths of a cent per completed case. At two hundred thousand cases, that means one thousand six hundred variable and four thousand seven hundred total. Divide by two hundred thousand, and you have two point three five cents per case. The observed difference is zero point six five cents per case. Dividing that by the baseline three cents gives about twenty-one point seven percent reduction. This answers an observed unit cost question with different volumes. To compare the design itself, use the same two hundred thousand cases in both models. The old design would cost five thousand six hundred dollars under the simplified model, so the modeled recurring difference is nine hundred dollars per month. We have said “would” because the model assumes the same mix of activity, charge boundaries and fixed costs. Compare when a workload crosses a tier or requires added capacity at peak. A two hundred thousand case month is meaningful only if the peaks and exposure used for testing are representative. Pause briefly. Calculate the baseline at two hundred thousand cases and explain why the raw bill gap of seven hundred dollars is not the normalized forecast gap of nine hundred."
+      },
+      {
+        "title": "05:18 · Reconcile a missed charge",
+        "text": "The finance and cloud networking owners find three hundred dollars of monthly shared egress attributed to the candidate. Add it to the scope. The adjusted total is five thousand dollars and the adjusted unit cost is two point five cents. Compare with the common-demand baseline five thousand six hundred dollars. Normalized savings are six hundred a month. An assumed one-time investment of eighteen hundred dollars reaches simple payback after three months if the gap remains. This is a simplified milestone. It omits discounting, uncertain demand mix and other changing costs. It also assumes billing attribution, support responsibilities and risk can be maintained. Real capacity changes might produce step changes. These are reasons to model scenarios openly and verify the predicted savings, not to abandon the comparison. If the traffic falls, right-sizing capacity can have a different effect than a commitment floor. A commitment may reduce eligible rates while leaving charges for unused purchase obligations. Compare the rate option on a conservative volume and add a plan for changes or expiration. Likewise some work can simply be eliminated. If every branch repeats the same export even when nothing changed, changing application scheduling or deduplication may reduce actual demand. That requires the service owner to verify timing, audit records and correctness. Do not treat lower case throughput as saved money if it means some users are left waiting. Pause and name which mechanism changes quantity versus effective rate, and state what data would make you use each."
+      },
+      {
+        "title": "08:00 · Keep the decision reversible",
+        "text": "The pilot gets a worse peak tail. The agreed ninety-fifth-percentile limit is five hundred milliseconds. The observed representative peak has a result of five hundred sixty. Supporting evidence shows case completions remain accurate, but a latency guardrail has failed. Hold expansion and diagnose the cause. The fixed capacity floor may be too small, autoscaling may arrive after the peak, or a shared dependency may now govern the wait. Use comparable application measurements and time windows. Inspect affected population and trace spans and test a revised configuration as a small cohort. A modest savings reduction may be worthwhile to recover agreed service quality. Confirm queue age, authorization and failure handling separately. Design the staged rollout so reverting a capacity change is operationally authorized and tested. Monitor unit economics and service health together, and review any new shared costs. Think through one sensitivity before you finish. If the same three hundred dollar egress cost applied to both the baseline and candidate, the matched baseline would rise to five thousand nine hundred and the candidate would stay at five thousand. The difference would be nine hundred again. That conclusion follows from the new allocation facts, not from ignoring a cost. If the apparent two hundred thousand completions include duplicate client retries, reconcile them against stable identifiers before changing metrics. They might contribute to real infrastructure usage while still counting once as business value. A charge might track bytes or server tasks, so the true variable cost per completion can increase as retries rise. Do not reuse a linear model blindly after a workload shape changes. Look at financial signals and operational events in the same window, and re-estimate the match if the case mix or service boundary changes. Record the revised model, the source of the adjustment, and the period that the result describes. Pause for fifteen seconds and explain which claim you would retract if the new denominator proved unreliable. You could leave the scope and invoices visible while withholding the unit estimate and normalized recommendation until the counts are reconciled. The sponsor needs a specific recommendation, location of evidence and check-in date. For a final exercise, explain this case in three minutes. Start with a meaningful outcome and its counting rule. Show the observed cost, normalized forecast and adjusted shared charge. State clearly why the pilot is held and describe an alternative with different cost and risk. Finish by explaining who will decide and what future test result would reopen the rollout. If you can do that, you have grounded the finance question in infrastructure choices the service owner and operator can act on."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "In 3–5 minutes, brief Alder’s sponsor. Draw cost inputs and complete-case count. Compute both actual units, the fixed-demand gap, adjusted payback, and the response to the 560 ms p95 result.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Correct numerator, denominator, unit values and arithmetic."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Show how common-demand modeling and the egress adjustment change the decision basis."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Explain latency hold, one competing optimization and a reversible next step."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Use the full numeric case and state one observable test and decision owner."
+      }
+    ]
+  }
+}

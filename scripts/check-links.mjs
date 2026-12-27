@@ -2,56 +2,106 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'parse5';
 
+const output = path.resolve('dist');
 const base = (process.env.TUTORIAL_BASE || '/').replace(/\/$/, '');
 const origin = new URL(process.env.TUTORIAL_SITE || 'http://localhost:4321').origin;
 const pages = new Map();
 const cache = new Map();
+
 function recordHtml(directory) {
-  for (const item of fs.readdirSync(directory, { withFileTypes: true })) {
-    const filename = path.join(directory, item.name);
-    if (item.isDirectory()) recordHtml(filename);
-    if (item.isFile() && filename.endsWith('.html')) {
-      const id = base + '/' + path.relative('dist', filename).replace(/index\.html$/, '');
-      pages.set(id, filename);
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const filename = path.join(directory, entry.name);
+    if (entry.isDirectory()) recordHtml(filename);
+    if (entry.isFile() && filename.endsWith('.html')) {
+      const relative = path.relative(output, filename).split(path.sep).map(encodeURIComponent).join('/');
+      pages.set(base + '/' + relative.replace(/(^|\/)index\.html$/, '$1'), filename);
     }
   }
 }
+
+function sourceCandidates(value) {
+  // Commas inside URLs (including data URIs) are part of the URL. The
+  // whitespace after a URL starts its optional width or density descriptor.
+  const candidates = [];
+  let remaining = value.trim();
+  while (remaining) {
+    const token = remaining.match(/^[^\s]+/)?.[0] ?? '';
+    const url = token.replace(/,+$/, '');
+    if (url) candidates.push(url);
+    remaining = remaining.slice(token.length).trimStart();
+    if (url === token) {
+      const separator = remaining.indexOf(',');
+      remaining = separator === -1 ? '' : remaining.slice(separator + 1).trimStart();
+    }
+  }
+  return candidates;
+}
+
 function scan(filename) {
   if (cache.has(filename)) return cache.get(filename);
-  const result = { ids: new Set(), urls: [] };
+  const result = { ids: new Set(), links: [] };
   function visit(node) {
-    for (const { name, value } of node.attrs ?? []) {
-      if (name === 'id') result.ids.add(value);
-      if ((name === 'href' || name === 'src') && !(filename.endsWith('/404.html') && node.attrs.some(({name, value}) => name === 'rel' && value === 'canonical'))) result.urls.push(value);
+    const attributes = new Map((node.attrs ?? []).map(({ name, value }) => [name, value]));
+    if (attributes.has('id')) result.ids.add(attributes.get('id'));
+    if (node.tagName === 'a' && attributes.has('name')) result.ids.add(attributes.get('name'));
+    for (const attribute of ['href', 'src', 'poster', 'srcset', 'imagesrcset']) {
+      if (!attributes.has(attribute)) continue;
+      if (filename === path.join(output, '404.html') && attributes.get('rel') === 'canonical') continue;
+      const value = attributes.get(attribute);
+      const targets = attribute.endsWith('srcset') ? sourceCandidates(value) : [value];
+      for (const target of targets) {
+        result.links.push({ target, attribute, tag: node.tagName, download: attributes.has('download') });
+      }
     }
     for (const child of node.childNodes ?? []) visit(child);
   }
-  visit(parse(fs.readFileSync(filename, 'utf8')));
+  visit(parse(fs.readFileSync(filename, 'utf8'), { scriptingEnabled: false }));
   cache.set(filename, result);
   return result;
 }
 
-recordHtml('dist');
-let checked = 0;
-const failures = new Set();
-for (const [route, filename] of pages) {
-  for (const href of scan(filename).urls) {
-    const url = new URL(href, origin + route);
-    if (url.origin !== origin) continue;
-    checked++;
+function outputFile(pathname) {
+  const relative = path.resolve(output, '.' + pathname.slice(base.length));
+  if (relative !== output && !relative.startsWith(output + path.sep)) return;
+  return [path.join(relative, 'index.html'), relative].find((filename) => fs.statSync(filename, { throwIfNoEntry: false })?.isFile());
+}
+
+function validate(route, link) {
+  const { target, attribute, tag, download } = link;
+  let url;
+  try {
+    if (!target.trim()) return 'empty URL';
+    url = new URL(target, origin + route);
+    if (['mailto:', 'tel:'].includes(url.protocol) && tag === 'a' && attribute === 'href') return;
+    if (url.protocol === 'data:' && ((tag === 'a' && download) || /^data:(image|audio|video)\//i.test(target))) return;
+    if (!['http:', 'https:'].includes(url.protocol)) return 'unsupported URL protocol';
+    if (url.origin !== origin) return;
     const clean = decodeURIComponent(url.pathname);
-    if (base && clean !== base && !clean.startsWith(base + '/')) {
-      failures.add(`${route}: ${href} escapes the Pages base path`);
-      continue;
-    }
-    const local = 'dist' + clean.slice(base.length);
-    const target = [path.join(local, 'index.html'), local].find((item) => fs.existsSync(item) && fs.statSync(item).isFile());
-    if (!target || (url.hash && target.endsWith('.html') && !scan(target).ids.has(decodeURIComponent(url.hash.slice(1))))) {
-      failures.add(`${route}: broken link ${href}`);
-    }
+    if (base && clean !== base && !clean.startsWith(base + '/')) return 'escapes the Pages base path';
+    const file = outputFile(clean);
+    if (!file) return 'target file does not exist';
+    if (url.hash && file.endsWith('.html') && !scan(file).ids.has(decodeURIComponent(url.hash.slice(1)))) return 'target anchor does not exist';
+    return null;
+  } catch (error) {
+    if (error instanceof TypeError || error instanceof URIError) return 'malformed URL';
+    throw error;
   }
 }
+
+recordHtml(output);
+const failures = new Set();
+let checked = 0;
+for (const [route, filename] of pages) {
+  for (const link of scan(filename).links) {
+    const issue = validate(route, link);
+    if (issue) failures.add(`${route}: ${link.attribute}="${link.target}" — ${issue}`);
+    if (issue === null) checked++;
+  }
+}
+if (!pages.size) failures.add('No HTML pages found in the build output.');
 if (failures.size) {
   console.error([...failures].join('\n'));
   process.exitCode = 1;
-} else console.log(`Checked ${checked} internal references across ${pages.size} HTML pages.`);
+} else {
+  console.log(`Checked ${checked} internal references across ${pages.size} HTML pages.`);
+}

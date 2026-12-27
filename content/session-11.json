@@ -1,0 +1,1574 @@
+{
+  "number": 11,
+  "title": "Problem solving, pressure & influence",
+  "description": "Work through a synthetic branch incident, from ambiguous symptoms and decision pressure to durable follow-up and influence.",
+  "connection": "Use the workload, governance, and rollout practices from earlier sessions. Session 12 asks you to combine these methods in a larger design and incident exercise.",
+  "objectives": [
+    "Frame an ambiguous user impact and design a test that distinguishes two explanations.",
+    "Choose a proportional containment, assign decision authority, and communicate a timed next action.",
+    "Separate service recovery from improvement evidence and record dissent with a revisit trigger."
+  ],
+  "minutes": [
+    {
+      "label": "Walkthroughs and node lessons",
+      "minutes": 35
+    },
+    {
+      "label": "Listen and pause for recall",
+      "minutes": 13
+    },
+    {
+      "label": "Incident tabletop",
+      "minutes": 22
+    },
+    {
+      "label": "Quiz and flashcards",
+      "minutes": 15
+    },
+    {
+      "label": "Teach-back",
+      "minutes": 5
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "frame",
+      "title": "Where the request stops",
+      "alt": "A branch lookup depends on name resolution, then application connection. A second branch provides a matched comparison.",
+      "mermaid": "flowchart LR\nA[\"East lookup\"] --> B[\"East recursive DNS\"]\nB --> C[\"Private name resolver\"]\nC --> D[\"Private endpoint\"]\nE[\"West control\"] --> F[\"West recursive DNS\"]\nF --> C\nD --> G[\"Records app\"]",
+      "steps": [
+        {
+          "title": "Describe the lost task",
+          "detail": "Start with the user request and observed timeout. Leave the faulty component open.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Compare like for like",
+          "detail": "The same test name works in West. Shared services might still behave differently by source, so compare the two paths.",
+          "focusNodes": [
+            "B",
+            "F",
+            "C"
+          ]
+        },
+        {
+          "title": "Test the next boundary",
+          "detail": "A permitted synthetic probe preserving the application hostname and certificate check narrows the tested path. Compare resolver logs or timing before attributing the failure.",
+          "focusNodes": [
+            "B",
+            "C",
+            "D",
+            "G"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choices",
+      "title": "Choose a reversible containment",
+      "alt": "Impact signals and hard constraints lead to a controlled rollback, a hold, or targeted escalation.",
+      "mermaid": "flowchart LR\nA[\"Impact and security bounds\"] --> B{\"Rollback verified?\"}\nB -->|Yes| C[\"Revert East only\"]\nB -->|No| D[\"Pause expansion\"]\nD --> E[\"Escalate for authority\"]\nC --> F[\"Recheck by name\"]\nF --> G{\"Meets recovery guard?\"}\nG -->|Yes| H[\"Monitor and hand off\"]\nG -->|No| E",
+      "steps": [
+        {
+          "title": "Protect essential boundaries",
+          "detail": "Stop the next rollout wave. Keep private resolution and access controls within the approved path.",
+          "focusNodes": [
+            "A",
+            "B",
+            "D"
+          ]
+        },
+        {
+          "title": "Limit new change",
+          "detail": "Check the signed last-known-good config and the current dependency before a scoped rollback. If either check is unresolved, hold expansion and bring in the authorized owner.",
+          "focusNodes": [
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "title": "Verify or stop",
+          "detail": "Run the named workflow and private-answer check. Keep monitoring when it passes. Escalate if recovery evidence does not meet the guard.",
+          "focusNodes": [
+            "F",
+            "G",
+            "H",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "command",
+      "title": "Coordinate without pooling authority",
+      "alt": "A commander coordinates an operations lead, communication lead, and specialist. The log records timestamps, evidence, and decisions.",
+      "mermaid": "flowchart TB\nA[\"Incident lead\"] --> B[\"Operations lead\"]\nA --> C[\"Communications lead\"]\nB --> D[\"Resolver specialist\"]\nB --> L[\"Time-stamped log\"]\nC --> L\nC --> U[\"User and stakeholder update\"]\nD --> L",
+      "steps": [
+        {
+          "title": "Give recovery work a single lead",
+          "detail": "The incident lead sets priority and decision timing. The operations lead executes or delegates a single change at a time.",
+          "focusNodes": [
+            "A",
+            "B",
+            "D"
+          ]
+        },
+        {
+          "title": "Keep the evidence view current",
+          "detail": "Write measured observations and hypotheses as distinct entries. Attach windows and source.",
+          "focusNodes": [
+            "B",
+            "D",
+            "L"
+          ]
+        },
+        {
+          "title": "Publish the next decision time",
+          "detail": "Give the scope, current action, and next update time even when there is no estimated recovery time.",
+          "focusNodes": [
+            "A",
+            "C",
+            "U",
+            "L"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow",
+      "title": "Close the follow-up with evidence",
+      "alt": "Dissent and options feed a decision. A named follow-up owner exercises the new guard and records the result.",
+      "mermaid": "flowchart LR\nA[\"Team evidence\"] --> B[\"Options and dissent\"]\nB --> C[\"Decision owner\"]\nC --> D[\"Action owner and date\"]\nD --> E[\"Exercise detection and recovery\"]\nE --> F[\"Evidence and closure\"]\nE -->|Guard misses| D",
+      "steps": [
+        {
+          "title": "Put disagreement on the record",
+          "detail": "Capture the conditions behind a legitimate dissent and which constraints the owner applies.",
+          "focusNodes": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Hand off a measurable action",
+          "detail": "The owner implements an East-path canary with a rollback signal and a date for a staged exercise.",
+          "focusNodes": [
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "title": "Verify adoption and effect",
+          "detail": "Attach a run or exercise log. If the guard did not trigger or creates repeated false alerts, adjust and exercise again.",
+          "focusNodes": [
+            "D",
+            "E",
+            "F"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "9.1.1",
+      "title": "Frame the lost user task",
+      "description": "After a forwarding change, East staff see Record Lookup time out. Build an incident statement that an investigator can test before choosing a service to repair.",
+      "tldr": [
+        "Describe the failed task and scope.",
+        "Put a count and window beside the symptom.",
+        "Treat the suspected cause as a hypothesis."
+      ],
+      "why": "A tool-first diagnosis can cause a second outage if it pushes an unnecessary application restart while the resolver path remains impaired.",
+      "concepts": [
+        {
+          "term": "Symptom",
+          "meaning": "A measured departure from expected behaviour, such as failed lookups."
+        },
+        {
+          "term": "Cause hypothesis",
+          "meaning": "An explanation with a test that could raise or lower confidence."
+        },
+        {
+          "term": "Scope",
+          "meaning": "The affected population, service operation, and time window."
+        }
+      ],
+      "mechanism": "Compare 60 synthetic lookups on each branch over the same 10-minute window. Define a valid lookup as a correct private answer followed by an authenticated synthetic application result. Split a failed workflow into name, connection, and response evidence. The change timeline suggests a resolver link worth testing.",
+      "diagram": "frame",
+      "diagramFocus": "Read the affected East request alongside the West comparison, then locate the earliest failed task stage.",
+      "tradeoffs": [
+        {
+          "option": "User-task framing",
+          "benefit": "Expresses severity and scope in a way teams can share",
+          "cost": "Requires a representative check",
+          "when": "Early in an ambiguous incident"
+        },
+        {
+          "option": "Component symptom framing",
+          "benefit": "Gives a precise starting point for a specialist",
+          "cost": "Can omit other users or failure modes",
+          "when": "After a boundary has been implicated"
+        }
+      ],
+      "example": "At 09:10, 18 of 60 East lookups timed out versus 1 of 60 West on the same route test. East failures coincided with name-resolution timeouts. Mark the changed forwarding configuration under investigation.",
+      "failure": {
+        "scenario": "An operator declares the Records app down from a browser message.",
+        "decision": "Write which task failed, where, when, and how often. Assign a separate hypothesis line.",
+        "resolution": "The incident record distinguishes user impact from resolver attribution, allowing a tighter check."
+      },
+      "explain": "In a briefing, give the affected task, comparator, window, and planned discriminator in that order.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "How is a cause hypothesis different from a symptom?",
+          "answer": "A symptom is observed, while a cause hypothesis proposes a mechanism that could explain the observation."
+        },
+        {
+          "kind": "Concept",
+          "question": "What makes a scope statement actionable?",
+          "answer": "It identifies the affected population, operation, period, magnitude, and source enough to sample again."
+        },
+        {
+          "kind": "Scenario",
+          "question": "East had 18 of 60 failures and West 1 of 60. What can you conclude?",
+          "answer": "The sampled East workflow had more failures in that window. The figures do not prove the blast radius or root cause."
+        },
+        {
+          "kind": "Scenario",
+          "question": "What would distinguish a failed DNS lookup from an application-generated 503?",
+          "answer": "Inspect client or resolver output and response evidence. A 503 requires receiving an HTTP response, while a name-resolution timeout can stop the attempt earlier."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you measure impact if only application logs exist?",
+          "answer": "Add or reuse a synthetic client check and compare affected and control paths. Report that application logs omit attempts that never connected."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace a user request through DNS to an application. Read the case brief in the lab."
+      ],
+      "checklist": [
+        "Name the user action.",
+        "Record numerator, denominator, and time.",
+        "List a testable hypothesis."
+      ],
+      "references": [
+        "troubleshooting",
+        "incident"
+      ],
+      "exercise": "Write one sentence with scope and one sentence beginning “Hypothesis.”"
+    },
+    {
+      "id": "9.1.2",
+      "title": "Use five stakeholder lenses",
+      "description": "Collect what users, operations, security, delivery, and a resolver supplier can each add before a decision.",
+      "tldr": [
+        "Ask one question of each group.",
+        "Carry security boundaries into option screening.",
+        "Assign a decision owner across the evidence."
+      ],
+      "why": "Troubleshooting looks different to someone blocked from processing a record, someone watching service health, and someone authorized to approve a configuration change.",
+      "concepts": [
+        {
+          "term": "Stakeholder lens",
+          "meaning": "A group’s exposure, evidence, and authority in a decision."
+        },
+        {
+          "term": "Hard constraint",
+          "meaning": "A condition that disqualifies a proposed action, such as preserving approved private access."
+        },
+        {
+          "term": "Evidence request",
+          "meaning": "A named observation someone can realistically supply by an agreed time."
+        }
+      ],
+      "mechanism": "Ask users for affected task and tolerable alternatives. Ask operations for path checks and current config. Ask security which workaround boundaries apply. Ask delivery for the change and reversal path. Ask the supplier for product diagnostics and a supported query scoped to the affected path. Record provenance and availability.",
+      "diagram": "command",
+      "diagramFocus": "Follow specialist evidence into the incident log and user impact into the communications role.",
+      "tradeoffs": [
+        {
+          "option": "Small incident cell",
+          "benefit": "Fast coordination across the necessary owners",
+          "cost": "May initially miss less visible user impact",
+          "when": "During active disruption"
+        },
+        {
+          "option": "Broader option workshop",
+          "benefit": "Collects adoption and supplier constraints before a permanent choice",
+          "cost": "Takes time and can blur roles",
+          "when": "After stabilization"
+        }
+      ],
+      "example": "The East supervisor supplies an impact count, operations shares resolver timeouts, security rules out a public network workaround, delivery confirms rollback scope, and the supplier confirms which forwarded-query counters to collect.",
+      "failure": {
+        "scenario": "Two teams report that their dashboards are green and assume the problem is over.",
+        "decision": "Compare their measurement points to the end-to-end workflow. Ask a branch user and an operator for corroborating data.",
+        "resolution": "A synthetic lookup reveals that the dashboards observed healthy components while East names still timed out."
+      },
+      "explain": "Explain what each group knows, what each can authorize, and which constraint changes the decision.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why does a green dashboard not settle a stakeholder disagreement?",
+          "answer": "It reflects the checks and populations it observes. Another team can see failure on an unmeasured boundary."
+        },
+        {
+          "kind": "Concept",
+          "question": "Which supplier evidence is most useful in this case?",
+          "answer": "Version-supported diagnostic counters or logs for the affected resolver and interval, with guidance on how to interpret them."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Users ask to bypass private access during the outage. What do you do?",
+          "answer": "Acknowledge the impact, explain that the proposal crosses the approved control boundary, and seek a bounded approved path or alternative process."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Delivery calls the change low risk while operations sees sharp timeouts. What do you compare?",
+          "answer": "Compare the design assumption and tested population with actual data by source, timestamp, and config boundary."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you collect lenses quickly during the first ten minutes?",
+          "answer": "Give one owner the decision. Ask named contacts for one observation or constraint each, with a common time window and a deadline."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace a user request through DNS to an application. Read the case brief in the lab."
+      ],
+      "checklist": [
+        "List who is affected and who can authorize.",
+        "Translate disagreements into evidence requests.",
+        "Record constraints before ranking options."
+      ],
+      "references": [
+        "incident",
+        "governance"
+      ],
+      "exercise": "Make a five-row table with one question, source, and constraint per group."
+    },
+    {
+      "id": "9.1.3",
+      "title": "Test what would change your view",
+      "description": "Propose competing explanations for the failed workflow and give each a distinguishing observation before you gather more logs.",
+      "tldr": [
+        "State an expected observation for each hypothesis.",
+        "Use a matched control and an isolated path test.",
+        "Record contradictory evidence with the same care as supporting evidence."
+      ],
+      "why": "A diagnosis becomes more dependable when it makes predictions that differ from plausible alternatives.",
+      "concepts": [
+        {
+          "term": "Discriminator",
+          "meaning": "Evidence with meaningfully different expected outcomes under two competing explanations."
+        },
+        {
+          "term": "Comparator",
+          "meaning": "A population or run that shares relevant conditions while differing at a boundary being investigated."
+        },
+        {
+          "term": "Confounder",
+          "meaning": "Another difference that could explain the observations, such as a different target address or client identity."
+        }
+      ],
+      "mechanism": "If East recursive DNS fails for the private name while West can resolve it, investigate where their paths differ. If an approved East synthetic probe succeeds with a recorded private target, while preserving the application hostname, TLS validation, and identity, the tested application path remains viable. Compare upstream logs and cache status before narrowing to a specific resolver.",
+      "diagram": "frame",
+      "diagramFocus": "Compare the branch resolver paths and the separately checked application boundary.",
+      "tradeoffs": [
+        {
+          "option": "Passive timeline",
+          "benefit": "Quick and low impact",
+          "cost": "Can confuse correlation with causation",
+          "when": "To prioritize which tests to run"
+        },
+        {
+          "option": "Controlled synthetic comparison",
+          "benefit": "Provides stronger boundary evidence",
+          "cost": "Requires equivalent identity, targets, and timing",
+          "when": "For a consequential attribution or rollback decision"
+        }
+      ],
+      "example": "The East forwarder reports upstream timeouts. An approved pinned-target probe succeeds. An upstream query log for the East source and matching times would help distinguish a forwarding-path issue from an upstream refusal or absence.",
+      "failure": {
+        "scenario": "Investigators use a bare IP address in a browser and get a certificate error.",
+        "decision": "Preserve the hostname and certificate verification in an approved probe or use an existing synthetic check with that behaviour.",
+        "resolution": "The resulting control check tests the intended application path and leaves documented gaps about other clients and sites."
+      },
+      "explain": "Use “I expected this, I observed this, and this different result would send me down another path.”",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What makes a useful falsifier?",
+          "answer": "It is an observation inconsistent with the proposed mechanism under the stated test conditions."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why is one successful control attempt weak evidence for the whole service?",
+          "answer": "A single request samples limited time, identity, backend selection, and network path."
+        },
+        {
+          "kind": "Scenario",
+          "question": "East resolves the expected private address during a repeated failure. Which earlier view weakens?",
+          "answer": "Confidence that resolution alone explains that failure drops. Check connection and authenticated application response at the same time."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A revert restores East service. What is still unknown?",
+          "answer": "A scoped change was useful. The detailed mechanism and potential coincident recovery of upstream dependencies can remain unresolved."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you distinguish a routing or firewall difference from an upstream resolver problem?",
+          "answer": "Compare observations at both ends, match source and target, and check a documented control path and permitted query. Preserve what each observation can prove."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace a user request through DNS to an application. Read the case brief in the lab."
+      ],
+      "checklist": [
+        "Name a competing explanation.",
+        "Say which outcome would change your view.",
+        "Record any comparator mismatch."
+      ],
+      "references": [
+        "troubleshooting",
+        "analysis"
+      ],
+      "exercise": "Write predictions for resolver-path failure and application failure before reading the lab evidence card."
+    },
+    {
+      "id": "9.1.4",
+      "title": "Select the smallest safe step",
+      "description": "Select a bounded action based on constraints, reversibility, and the value of the evidence it collects.",
+      "tldr": [
+        "Reject options that breach a hard constraint.",
+        "Compare time, scope, and reversal path.",
+        "Define abort criteria before changing production."
+      ],
+      "why": "A narrowly reversible action limits potential harm while preserving time to consider a durable improvement.",
+      "concepts": [
+        {
+          "term": "Reversibility",
+          "meaning": "Ability to return within an acceptable time to a verified safe state."
+        },
+        {
+          "term": "Blast radius",
+          "meaning": "The population or components a decision can affect."
+        },
+        {
+          "term": "Stop condition",
+          "meaning": "An observable threshold that pauses, reverses, or escalates an action."
+        }
+      ],
+      "mechanism": "Pause expansion first. Compare a scoped, authorized rollback, a short hold with diagnostics, and a region-wide reset. Check rollback config, dependencies, owner, and verification. Choose the scoped rollback if verified. Write the action and abort signal into the timeline, then preserve the lower-impact comparator.",
+      "diagram": "choices",
+      "diagramFocus": "Screen security constraints and rollback prerequisites before comparing a hold with an East-only change.",
+      "tradeoffs": [
+        {
+          "option": "East-only rollback",
+          "benefit": "Targeted restoration with a direct verification path",
+          "cost": "Requires current proof that the previous config is valid",
+          "when": "When the rollback and authorization are verified"
+        },
+        {
+          "option": "Pause and collect",
+          "benefit": "Avoids a blind change and limits rollout expansion",
+          "cost": "Existing East impact continues",
+          "when": "When the rollback dependency or authority is unresolved"
+        },
+        {
+          "option": "Reset both branches",
+          "benefit": "Restores symmetry in intended config",
+          "cost": "Expands disruption and removes useful comparison",
+          "when": "Only with evidence of wider impact and authorized need"
+        }
+      ],
+      "example": "Rollback only the approved East forwarding block. If application checks still fail or the response ceases to be the expected private address, stop and escalate to the incident lead.",
+      "failure": {
+        "scenario": "An engineer offers to switch both branches to a public resolver in one command.",
+        "decision": "Screen the option against private access and data boundaries and choose between the eligible scoped options.",
+        "resolution": "The incident team preserves the private path while reducing scope and obtaining recovery evidence."
+      },
+      "explain": "Lead with the constraint, range of options, scoped choice, reversal path, and success condition.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What qualifies a constraint as hard?",
+          "answer": "An option failing it is ineligible regardless of its score elsewhere."
+        },
+        {
+          "kind": "Concept",
+          "question": "How does a stop condition differ from a success threshold?",
+          "answer": "A stop condition triggers immediate action, while the success threshold is the criterion for maintaining or advancing the change."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The signed old config points to a retired endpoint. Should an East rollback proceed?",
+          "answer": "Hold that rollback and pause expansion. Escalate to the owner for a validated alternate target or recovery route."
+        },
+        {
+          "kind": "Scenario",
+          "question": "What benefit comes from leaving West unchanged?",
+          "answer": "It avoids expanding the blast radius and preserves a comparator while East recovery is tested."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you rank eligible options quickly?",
+          "answer": "Compare bounded impact, time to relief, confidence in prerequisites, cost of reversal, and the next observation under each option."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace a user request through DNS to an application. Read the case brief in the lab."
+      ],
+      "checklist": [
+        "Screen constraints.",
+        "Name holder of change authority.",
+        "Record verification steps and explicit abort signal."
+      ],
+      "references": [
+        "analysis",
+        "incident"
+      ],
+      "exercise": "Compare three eligible or rejected options and defend one choice to a skeptical operations lead."
+    },
+    {
+      "id": "9.1.5",
+      "title": "Assign ownership and prove the outcome",
+      "description": "Give accountability to measurable recovery and improvement tasks, with separate acceptance criteria for each.",
+      "tldr": [
+        "Name a single accountable role for each action.",
+        "Measure the user workflow after the change.",
+        "Set a durable follow-up and an evidence check."
+      ],
+      "why": "An incident can restore service while leaving the original gap in detection or the rollout control in place.",
+      "concepts": [
+        {
+          "term": "Outcome owner",
+          "meaning": "The person or role accountable for seeing a result through and raising a blocker."
+        },
+        {
+          "term": "Leading signal",
+          "meaning": "An observation that warns of degradation, such as a synthetic timeout count."
+        },
+        {
+          "term": "Acceptance evidence",
+          "meaning": "The agreed artifact or metric that proves a commitment was carried out and worked."
+        }
+      ],
+      "mechanism": "Give the network operator 10 minutes to execute the approved rollback and attach the config check. Give the operations lead ownership of recovery verification against the synthetic threshold. Give the resolver service owner a due date and stage test for an East-path canary. Put the result and next review in the incident record.",
+      "diagram": "follow",
+      "diagramFocus": "Follow the decision into two measurable owners and a documented closure result.",
+      "tradeoffs": [
+        {
+          "option": "Component task closure",
+          "benefit": "Fast proof that a step completed",
+          "cost": "Can miss failed user outcomes",
+          "when": "For a repair operation within a larger incident"
+        },
+        {
+          "option": "Outcome-based closure",
+          "benefit": "Validates restoration and accountability",
+          "cost": "Needs agreed sample and window",
+          "when": "For incident recovery and follow-up acceptance"
+        }
+      ],
+      "example": "A sample recovery guard is at most 1 timeout in 60 East attempts and the expected private DNS answer and authenticated application result across sampled successful requests. Compare a matched West check and require two consecutive comparable 10-minute windows.",
+      "failure": {
+        "scenario": "The ticket closes at “rollback applied” while callers still report trouble.",
+        "decision": "Reopen operational confirmation and assign a workflow check owner with a deadline.",
+        "resolution": "The owner either posts qualifying measurements or escalates the gap with the failed stage."
+      },
+      "explain": "Distinguish “I applied the change,” “we observed recovery,” and “the action owner demonstrated the improvement.”",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is a useful accountability statement?",
+          "answer": "It names one owner, deliverable, due time, evidence location, and escalation if blocked."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why include a stable window?",
+          "answer": "It reduces the risk of closing on a transient success and fixes when observers will verify."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The sample meets the timeout guard but sometimes returns an unexpected address. Is it recovered?",
+          "answer": "No. The private-answer and application criteria are part of the gate. Escalate the security or resolver discrepancy."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A dashboard link exists for the follow-up but nothing was exercised. What remains?",
+          "answer": "An owner needs to run a scoped failure exercise and verify expected detection and operator behaviour."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you state the limits of coverage from a test?",
+          "answer": "State the sampled populations, identities, timing, and untested cases, and add representative checks before widening the claim."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace a user request through DNS to an application. Read the case brief in the lab."
+      ],
+      "checklist": [
+        "Separate change completion and recovery.",
+        "Attach evidence and a verification window.",
+        "Set owner and due date for improvement."
+      ],
+      "references": [
+        "postmortem",
+        "incident"
+      ],
+      "exercise": "Write two closure lines. One for incident recovery and one for the canary action."
+    },
+    {
+      "id": "9.2.1",
+      "title": "Contain risk before deeper diagnosis",
+      "description": "Choose proportionate actions by weighing current user impact, potential spread, and the safety of reversal.",
+      "tldr": [
+        "Limit spread while you validate recovery options.",
+        "Keep approved access controls in force.",
+        "Collect enough evidence to justify action and preserve later learning."
+      ],
+      "why": "Fast containment reduces affected demand. A rushed reversal with stale assumptions can compound the problem.",
+      "concepts": [
+        {
+          "term": "Containment",
+          "meaning": "An action that reduces ongoing impact or prevents expansion."
+        },
+        {
+          "term": "Rollback",
+          "meaning": "Restoration of an earlier configuration whose safety has been checked in current conditions."
+        },
+        {
+          "term": "Mitigation",
+          "meaning": "An action that reduces impact while the underlying problem may remain."
+        }
+      ],
+      "mechanism": "Freeze promotion to West. Establish an incident lead and confirm the approved East rollback and the intended endpoint are still valid. Capture the changed setting and counters if doing so does not delay critical containment. Permit the authorized operator to revert the East block and check the guard.",
+      "diagram": "choices",
+      "diagramFocus": "Start at containment and follow the narrow approved rollback into the recovery guard.",
+      "tradeoffs": [
+        {
+          "option": "Freeze expansion",
+          "benefit": "Stops a known path for impact to spread",
+          "cost": "Provides no immediate relief to already affected users",
+          "when": "When exposure can grow before diagnosis"
+        },
+        {
+          "option": "Scoped rollback",
+          "benefit": "May quickly restore service",
+          "cost": "Can undo a useful change or rely on obsolete dependencies",
+          "when": "When configuration and dependencies verify"
+        },
+        {
+          "option": "Wait for full causal proof",
+          "benefit": "Can preserve experimental evidence",
+          "cost": "Prolongs user impact during investigation",
+          "when": "When change risk is greater and impact stays bounded"
+        }
+      ],
+      "example": "The next change is scheduled for 09:20. The lead pauses it at 09:12 and makes a 09:17 decision after confirming the previous private resolver target is healthy and approved.",
+      "failure": {
+        "scenario": "A lead asks for a site-wide reset while the team investigates a forwarding timeout isolated to East.",
+        "decision": "Freeze spread and select the narrowest authorized action expected to help with verified reversal evidence.",
+        "resolution": "East stabilizes without changing the healthy comparison path, and the broader mechanism is investigated later."
+      },
+      "explain": "Describe the current impact and the smallest action that controls its growth. Say which prerequisites must hold for the rollback.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why can mitigation precede a final root-cause finding?",
+          "answer": "A validated, bounded action can reduce harm based on sufficient evidence while deeper mechanisms remain under investigation."
+        },
+        {
+          "kind": "Concept",
+          "question": "What must a rollback prove before execution?",
+          "answer": "It targets the current failing boundary, prior state still complies, dependencies still exist, an owner can execute it, and recovery can be checked."
+        },
+        {
+          "kind": "Scenario",
+          "question": "What do you do if the previous resolver target was disabled during the change?",
+          "answer": "Keep expansion paused and seek a validated alternative from the resolver owner. Treat reversal as unavailable until repaired or verified."
+        },
+        {
+          "kind": "Scenario",
+          "question": "When is preserving diagnostic evidence worth delaying a change?",
+          "answer": "When user and safety risk allow a bounded delay and missing evidence would affect a consequential choice. Set a time limit."
+        },
+        {
+          "kind": "Design",
+          "question": "Design an abort rule for an East rollback.",
+          "answer": "Stop on unexpected DNS answer, loss of the expected private path, or continued timeout beyond the agreed observation limit. Escalate with the evidence."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace a user request through DNS to an application. Read the case brief in the lab."
+      ],
+      "checklist": [
+        "Freeze risky propagation.",
+        "Verify reversal prerequisites.",
+        "Name a safe guard and check immediately."
+      ],
+      "references": [
+        "incident",
+        "troubleshooting"
+      ],
+      "exercise": "Decide what to do in the first five minutes before the rollback is known to be safe."
+    },
+    {
+      "id": "9.2.2",
+      "title": "Decide inside a time box",
+      "description": "Keep a live decision log that makes both uncertainty and the next point of action visible.",
+      "tldr": [
+        "Label observations and assumptions explicitly.",
+        "Attach a deadline and owner to the discriminator.",
+        "Define the default action when the deadline arrives."
+      ],
+      "why": "Incomplete information is normal in an incident. An explicit default keeps the team from slipping into an unbounded wait.",
+      "concepts": [
+        {
+          "term": "Observation",
+          "meaning": "A timed report with a source and measurement or directly verified setting."
+        },
+        {
+          "term": "Assumption",
+          "meaning": "A working premise still lacking verification."
+        },
+        {
+          "term": "Decision time box",
+          "meaning": "A deadline with named authority and a fallback if evidence has not arrived."
+        }
+      ],
+      "mechanism": "At 09:12, the incident lead separates “East DNS timeouts observed” from “new target unreachable.” Ask the resolver specialist for a matching check by 09:17. Record “hold rollout and escalate to the resolver owner” as the fallback if rollback validity is still uncertain. Update the log when new information arrives.",
+      "diagram": "command",
+      "diagramFocus": "Use the incident lead, specialist, and log to locate authority, evidence, and timing.",
+      "tradeoffs": [
+        {
+          "option": "Fixed time box",
+          "benefit": "Prevents ongoing impact from being ignored",
+          "cost": "May require action with open questions",
+          "when": "When planned decision risk rises with wait time"
+        },
+        {
+          "option": "Early decision when guard trips",
+          "benefit": "Speeds response to worsening harm",
+          "cost": "Can overreact to unreliable signals",
+          "when": "When the trigger and owner are agreed ahead"
+        }
+      ],
+      "example": "The specialist cannot confirm the previous target by the deadline. The lead activates the fallback and records an explicit escalation request while keeping the rollout stopped.",
+      "failure": {
+        "scenario": "A change ticket is treated as proof that an endpoint still exists.",
+        "decision": "Mark the ticket as historical evidence. Compare with live approved health and ownership evidence before changing config.",
+        "resolution": "The record shows which fact was observed and why a missing one deferred the rollback."
+      },
+      "explain": "Read out the observation, the open question, the deciding owner, and the fallback time.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What turns a suspicion into an observation?",
+          "answer": "Direct evidence for the claim from a named source with scope and time. An explanation can remain a separate hypothesis."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why choose the default action before the time box closes?",
+          "answer": "It reduces delay and improvisation under pressure and gives everyone a shared threshold."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A supplier provides evidence at 09:18 after a 09:17 decision. Do you discard it?",
+          "answer": "Record it, evaluate whether it changes the decision, and update the record with the new timestamp and rationale."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The issue starts spreading at 09:14. Must you wait until 09:17?",
+          "answer": "Use the previously agreed early-action trigger or reconvene the lead immediately because the impact changed."
+        },
+        {
+          "kind": "Design",
+          "question": "How can your log show changing confidence?",
+          "answer": "Keep timestamped entries and explicitly supersede earlier views with evidence supporting the change."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace a user request through DNS to an application. Read the case brief in the lab."
+      ],
+      "checklist": [
+        "Label observations and hypotheses.",
+        "Set a deadline and named owner.",
+        "Record a safe fallback and early trigger."
+      ],
+      "references": [
+        "incident",
+        "analysis"
+      ],
+      "exercise": "Write a four-line decision log with a condition and deadline."
+    },
+    {
+      "id": "9.2.3",
+      "title": "Communicate uncertainty on a cadence",
+      "description": "Create a compact incident update with user impact, current action, explicit uncertainty, and an agreed next update.",
+      "tldr": [
+        "Use timestamps and measured scope.",
+        "Separate service state from diagnosis.",
+        "Give a next update time even if recovery time is unknown."
+      ],
+      "why": "People need a reliable basis for escalation and workarounds. A speculative recovery time becomes a commitment they may plan around.",
+      "concepts": [
+        {
+          "term": "Update cadence",
+          "meaning": "An agreed interval or schedule for public or internal incident messages."
+        },
+        {
+          "term": "Confidence language",
+          "meaning": "Words that distinguish measured evidence from an unverified explanation."
+        },
+        {
+          "term": "Action message",
+          "meaning": "An instruction about what the audience should do until the next update."
+        }
+      ],
+      "mechanism": "The communications lead pulls time-stamped facts from the log. Draft external-facing messages in terms of the impaired task and safe workaround, and internal messages with roles, test evidence, and decision timing. Include an early-update trigger if scope or the recommendation changes materially.",
+      "diagram": "command",
+      "diagramFocus": "Trace the evidence from its timestamped source to a user update and its next promised time.",
+      "tradeoffs": [
+        {
+          "option": "Scheduled updates",
+          "benefit": "Reduces repeated status requests and aligns stakeholders",
+          "cost": "Consumes time during a tight response",
+          "when": "When impact lasts beyond initial response"
+        },
+        {
+          "option": "Event-driven alerts",
+          "benefit": "Get major changes to people quickly",
+          "cost": "Silence can be mistaken for recovery",
+          "when": "As a complement to a scheduled cadence"
+        }
+      ],
+      "example": "09:15 Toronto. Some East users cannot complete Record Lookup. Operations paused expansion and is checking the private resolver path. Recovery time is still unknown. Use the approved manual intake for urgent work. Next update at 09:25 or earlier if scope changes.",
+      "failure": {
+        "scenario": "A first update says “resolved in five minutes” because a change took five minutes in staging.",
+        "decision": "Replace the estimate with the next evidence milestone and the next update time.",
+        "resolution": "Stakeholders can act without treating a change execution estimate as a recovery guarantee."
+      },
+      "explain": "Write for the reader who needs one decision now. Share evidence and unknowns without burying the action.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What four details belong in a short update?",
+          "answer": "Time and measured impact, action in progress, material uncertainty or safe user instruction, and next update time."
+        },
+        {
+          "kind": "Concept",
+          "question": "When does a recovery estimate merit sharing?",
+          "answer": "When its inputs and scope are credible, with a stated uncertainty and a way to update it as evidence changes."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Nothing material changed since the last update. What should you send?",
+          "answer": "A timely update stating the same measured scope if still current, the check underway, and the next update time."
+        },
+        {
+          "kind": "Scenario",
+          "question": "People report that West is now affected. How does the cadence change?",
+          "answer": "Review the evidence urgently and publish an early scope update with any changed user guidance, then confirm the next cadence."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you protect personal data in a broad update?",
+          "answer": "Report aggregated effect and concise instructions. Keep details and case identifiers in the permitted incident record."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace a user request through DNS to an application. Read the case brief in the lab."
+      ],
+      "checklist": [
+        "Give user effect in plain language.",
+        "Label material unknowns.",
+        "Commit to the next update time."
+      ],
+      "references": [
+        "incident",
+        "governance"
+      ],
+      "exercise": "Draft initial, no-change, and recovery updates in no more than five lines each."
+    },
+    {
+      "id": "9.2.4",
+      "title": "Escalate with a bounded ask",
+      "description": "Identify when the person in the room lacks an authority, capability, or decision needed by the response deadline.",
+      "tldr": [
+        "Escalate as soon as the dependency is material.",
+        "Route to the role with the needed authority or expertise.",
+        "Specify ask, evidence, deadline, and fallback."
+      ],
+      "why": "A generic request for help leaves an expert guessing what to do and can cause overlapping production changes.",
+      "concepts": [
+        {
+          "term": "Escalation trigger",
+          "meaning": "An observed condition requiring additional authority, coordination, or expertise."
+        },
+        {
+          "term": "Decision authority",
+          "meaning": "The role authorized to approve the relevant intervention or risk."
+        },
+        {
+          "term": "Bounded ask",
+          "meaning": "A specific output or action linked to a deadline and impact."
+        }
+      ],
+      "mechanism": "Route missing rollback validation to the on-call resolver owner. Route a requested policy exception to the authority listed in the approved incident playbook. Send scope, evidence, constraints, exact ask, decision time, and present fallback. Require receipt or escalate through the designated backup.",
+      "diagram": "command",
+      "diagramFocus": "Identify where the operations lead needs a resolver specialist and where the decision must go next.",
+      "tradeoffs": [
+        {
+          "option": "Technical escalation",
+          "benefit": "Brings specialist evidence and supported diagnostics",
+          "cost": "Can overload specialists without a focused question",
+          "when": "When the next check needs expertise or access"
+        },
+        {
+          "option": "Authority escalation",
+          "benefit": "Settles a decision the incident team cannot authorize",
+          "cost": "May add response time and documentation",
+          "when": "When action crosses delegated control or accepted risk"
+        }
+      ],
+      "example": "“East has 18 timeouts in 60 checks since 09:00. Please validate previous private resolver target and approve or reject East-only rollback by 09:17. Expansion is paused. Evidence is in the incident log.”",
+      "failure": {
+        "scenario": "Operations posts “anyone help with DNS?” in a broad channel.",
+        "decision": "Send a named owner the check, approved boundaries, expected output, and time. Publish where the result must be logged.",
+        "resolution": "Specialists can answer decisively while operational work remains coordinated."
+      },
+      "explain": "Give the escalation recipient enough information to make one decision without taking over the entire incident.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "When is it appropriate to escalate before a deadline?",
+          "answer": "When a required authority or capability is missing and delay threatens the response objective or allows spread."
+        },
+        {
+          "kind": "Concept",
+          "question": "How does an information escalation differ from a change authorization?",
+          "answer": "Information escalation asks for evidence, while authorization changes who can approve an intervention."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The resolver owner is unreachable. What is the next step?",
+          "answer": "Use the designated secondary or incident escalation route while keeping the safe hold and recording the remaining blocker."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A director requests public-path bypass. Who can assess it?",
+          "answer": "Use the risk or security authority in the runbook. A leadership request alone does not establish delegated control approval."
+        },
+        {
+          "kind": "Design",
+          "question": "What would you include in a supplier escalation?",
+          "answer": "Version and supported context where permitted, timestamps, affected scope, scoped diagnostic output, and a question with a deadline and next contact."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace a user request through DNS to an application. Read the case brief in the lab."
+      ],
+      "checklist": [
+        "Choose the role that can answer or authorize.",
+        "Give evidence, ask, deadline, and fallback.",
+        "Record receipt and outcome."
+      ],
+      "references": [
+        "incident",
+        "governance"
+      ],
+      "exercise": "Write a request to the resolver owner and a separate plain-language briefing for leadership."
+    },
+    {
+      "id": "9.2.5",
+      "title": "Prove recovery and improvement separately",
+      "description": "Show both that the user can work again and that a specific detector or release change reduces a recurring failure mode.",
+      "tldr": [
+        "Verify the end-to-end task in the affected path.",
+        "Record what remained untested.",
+        "Exercise the follow-up guard and measure its result."
+      ],
+      "why": "A recovery statement earns trust when it is tied to the intended workflow. A prevention statement earns trust when it is demonstrated under a known condition.",
+      "concepts": [
+        {
+          "term": "Restoration evidence",
+          "meaning": "A fresh measurement that the affected workflow meets its agreed acceptable state."
+        },
+        {
+          "term": "Follow-up evidence",
+          "meaning": "A later measurement showing a particular improvement was implemented and exercises as intended."
+        },
+        {
+          "term": "Near miss",
+          "meaning": "An event where a warning or control caught a condition before measured user impact spread."
+        }
+      ],
+      "mechanism": "Validate East and West with agreed samples. Track rollback to successful checks under the same metrics. Later exercise the rollout pause in a synthetic environment and confirm the canary signal reaches the responsible operator. Keep the exercise count and approximate lag separate from the operational incident window.",
+      "diagram": "follow",
+      "diagramFocus": "Walk from the action owner to the evidence of the staged test and back if the guard misses.",
+      "tradeoffs": [
+        {
+          "option": "Incident scorecard",
+          "benefit": "Gives a closure basis for user recovery",
+          "cost": "May not cover long-term risk",
+          "when": "Immediately after mitigation"
+        },
+        {
+          "option": "Staged follow-up drill",
+          "benefit": "Tests detection and response safely",
+          "cost": "May differ from real demand and failure modes",
+          "when": "Before attesting that a new control can handle this case"
+        }
+      ],
+      "example": "Within the two comparable 10-minute windows, East timeouts were 1 of 60 and then 0 of 60 with expected private answers. A later staged forwarding fault paused promotion after two consecutive synthetic failures. Record both evidence sets and their limits.",
+      "failure": {
+        "scenario": "The improvement card says “monitoring added” with no exercise output.",
+        "decision": "Ask the owner to induce a scoped failure safely and collect trigger time, recipient, action, and reset evidence.",
+        "resolution": "Closure uses a demonstrated effect and keeps residual production unknowns visible."
+      },
+      "explain": "State baseline, recovery sample, improvement trial and its limits in separate sentences.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why might there be two completion dates?",
+          "answer": "Service recovery and durable detection or process improvement are separate mechanisms with different evidence."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does a staging exercise prove?",
+          "answer": "It proves what happened within those staged assumptions and test conditions. Generalization requires representative evidence."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Client attempts pass once just after rollback. What can you tell users?",
+          "answer": "Report initial successful checks and continued monitoring before confirmed recovery under the agreed guard."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The canary detects failure but sends no message to the on-call owner. Is the action closed?",
+          "answer": "No. Detection alone misses the response handoff. Fix and retest notification and ownership."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you measure benefit from one follow-up drill?",
+          "answer": "Report detection or pause latency in that drill with its fault conditions. Collect repeated drills or operational observations before stating a reliable benefit."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace a user request through DNS to an application. Read the case brief in the lab."
+      ],
+      "checklist": [
+        "Compare comparable workflow measurements.",
+        "Link staged evidence separately.",
+        "Verify the action and recipient."
+      ],
+      "references": [
+        "postmortem",
+        "troubleshooting"
+      ],
+      "exercise": "Write a recovery closure and later a follow-up closure for the same synthetic incident."
+    },
+    {
+      "id": "9.3.1",
+      "title": "Lead through influence and coaching",
+      "description": "Use a scoped coaching exercise and a community of practice to spread a measurable investigation habit across teams.",
+      "tldr": [
+        "Invite the delivery team to propose its own safe trial.",
+        "Teach the reasoning through an observable check.",
+        "Measure adoption and effect before asking more teams to copy it."
+      ],
+      "why": "Architecture guidance often works through influence. A jointly tried practice can outlast a meeting reminder when teams see why it fits.",
+      "concepts": [
+        {
+          "term": "Community of practice",
+          "meaning": "A group of peers who share and improve a technical practice."
+        },
+        {
+          "term": "Coaching question",
+          "meaning": "A prompt that helps someone reason toward an observable result and choose a next action."
+        },
+        {
+          "term": "Adoption signal",
+          "meaning": "An observable indication that another team applied a practice where it was relevant."
+        }
+      ],
+      "mechanism": "Start with the delivery team’s goal of safer release. Invite operations to show how an application check missed branch DNS. Ask the team to propose a scoped synthetic canary. Try it once and discuss what it missed. Bring the artifact and before/after evidence to a community session and ask peers to adapt the checks.",
+      "diagram": "follow",
+      "diagramFocus": "Follow a team’s trial through exercises and follow-up evidence that peers can reuse.",
+      "tradeoffs": [
+        {
+          "option": "Peer coaching",
+          "benefit": "Builds judgement and alignment",
+          "cost": "Needs time and repeated examples",
+          "when": "When teams own their release details"
+        },
+        {
+          "option": "Mandatory minimum guard",
+          "benefit": "Creates a consistent decision boundary",
+          "cost": "May need policy authority and exceptions",
+          "when": "When hazards justify common minimum controls"
+        }
+      ],
+      "example": "An architect has no operational authority. They help delivery improve a release runbook, invite operations to test it and write a five-minute exercise for the community. Adoption is measured in the next two applicable releases.",
+      "failure": {
+        "scenario": "A community meeting ends with agreement to “follow best practice” but the next release lacks an East path check.",
+        "decision": "Ask a volunteer team to own a trial with a date and a success criterion. Show the evidence and feed improvements into the runbook.",
+        "resolution": "The practice becomes an artifact and a visible action teams can reuse."
+      },
+      "explain": "Explain how the proposed control helps the team’s goal and which decision remains with its owner.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What makes coaching different from taking over?",
+          "answer": "The coach exposes a reasoning step and supports practice while the delivery owner retains the work and decisions."
+        },
+        {
+          "kind": "Concept",
+          "question": "What kind of adoption signal is stronger than meeting attendance?",
+          "answer": "Evidence that an applicable release recorded a canary result and acted on its guard."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The team says the supplied check is slow. How do you respond?",
+          "answer": "Ask where the delay occurs, agree a representative time box, and try a test whose signals preserve the safety objective."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A team cannot start the same check because its endpoints use a different design. What is transferable?",
+          "answer": "The objective, evidence quality, and rollout gate. The mechanism can vary with architecture and ownership."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you design a useful community session?",
+          "answer": "Bring one real structure with synthetic details, provide a bounded problem, collect alternative solutions, and leave with an owner and adoption check."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace a user request through DNS to an application. Read the case brief in the lab."
+      ],
+      "checklist": [
+        "Listen for the team’s outcome.",
+        "Agree a reversible trial.",
+        "Capture adoption evidence and give ownership back."
+      ],
+      "references": [
+        "governance",
+        "postmortem"
+      ],
+      "exercise": "Write a coaching prompt for a team reluctant to add an East-path gate."
+    },
+    {
+      "id": "9.3.2",
+      "title": "Resolve dissent through a recorded decision",
+      "description": "Give legitimate dissent time to be understood, then record the accountable choice, resulting actions, and revisit trigger.",
+      "tldr": [
+        "Restate each position before deciding.",
+        "Record dissent evidence and decision authority.",
+        "Commit to the chosen action and its reopening rules."
+      ],
+      "why": "Unrecorded dissent can cause teams to revisit an old debate or quietly execute different plans.",
+      "concepts": [
+        {
+          "term": "Dissent",
+          "meaning": "A reasoned concern or alternate option with a prediction worth capturing."
+        },
+        {
+          "term": "Decision record",
+          "meaning": "A durable account of the choice, context, alternatives, and consequences."
+        },
+        {
+          "term": "Revisit trigger",
+          "meaning": "A specified observation or event that reopens the choice."
+        }
+      ],
+      "mechanism": "One operations team favours a tighter canary while delivery is concerned about release latency. The owner asks each group which failure or delay it expects. Compare options against private-access and timing bounds. Date the decision, link evidence, record remaining objections, and set an owner, trial period, and trigger to revisit.",
+      "diagram": "follow",
+      "diagramFocus": "Find the accountable choice after dissent and track the agreed trigger into later review.",
+      "tradeoffs": [
+        {
+          "option": "Consensus after discussion",
+          "benefit": "Can improve adoption when positions converge",
+          "cost": "May delay action through a wide meeting",
+          "when": "When policy time and impact allow broader agreement"
+        },
+        {
+          "option": "Owner decides after consultation",
+          "benefit": "Gives clarity and allows timely action",
+          "cost": "Needs transparent rationale and escalation boundaries",
+          "when": "When accountability and a deadline are defined"
+        }
+      ],
+      "example": "The owner chooses two consecutive checks on affected paths. The delivery objection is recorded with a ten-minute release-delay trigger, reviewed after two applicable staged release exercises.",
+      "failure": {
+        "scenario": "A participant disagrees after the decision and suppresses a guard during rollout.",
+        "decision": "Clarify the present decision and the authorized exception process. Invite a reopening proposal based on the agreed trigger and preserve the safety boundary.",
+        "resolution": "Teams follow one approved decision while retaining a way to respond to new evidence."
+      },
+      "explain": "Show the losing option fairly, which constraint decided the result, who owns it, and what will trigger review.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why write down an objection after choosing?",
+          "answer": "It records the risk or prediction that could matter later and helps future builders see why an option was set aside."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does commitment after a decision mean?",
+          "answer": "Implement the approved choice within your role and use the agreed escalation or revisit route when new evidence appears."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The trial exceeds its release-delay threshold twice. What is next?",
+          "answer": "Bring the measured result and alternatives to the decision owner, revisit the choice, and continue approved controls until a new decision."
+        },
+        {
+          "kind": "Scenario",
+          "question": "What if a team’s dissent concerns an unresolved safety breach?",
+          "answer": "Use the established authority or escalation route. Routine commitment does not bypass agreed safety stops."
+        },
+        {
+          "kind": "Design",
+          "question": "Design a short record for the canary choice.",
+          "answer": "Include date, decision owner, problem and pressure, alternatives with trade-offs, chosen action, objection, action owners, evidence, and reopen trigger."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Trace a user request through DNS to an application. Read the case brief in the lab."
+      ],
+      "checklist": [
+        "Record the dissent and authority.",
+        "Capture the owner and commitments.",
+        "Name a measurable trigger to review."
+      ],
+      "references": [
+        "adr",
+        "analysis",
+        "governance"
+      ],
+      "exercise": "Write an agreement with one unresolved concern and a credible revisit trigger."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What can 18 timeouts in 60 East attempts versus 1 in 60 West establish?",
+      "options": [
+        "The exact broken forwarding rule",
+        "The East sample had more failures in this window",
+        "A 30 percent failure rate for every user",
+        "A complete application outage"
+      ],
+      "correct": 1,
+      "explanation": "A comparator scopes the observation. Attribution and wider impact need further evidence."
+    },
+    {
+      "question": "The application dashboard is green, but East users report failure. What is your next check?",
+      "options": [
+        "End-to-end name and application check from East with a matched control",
+        "Skip DNS because a major dashboard is green",
+        "Restart the app before collecting evidence",
+        "Switch both branches to public DNS"
+      ],
+      "correct": 0,
+      "explanation": "An application dashboard can miss attempts that fail before they arrive."
+    },
+    {
+      "question": "What is the strongest test for whether a DNS failure explains the sampled result?",
+      "options": [
+        "A browser request to a bare IP with validation disabled",
+        "A chart of package versions",
+        "An approved synthetic comparison preserving hostname, certificate verification, target, and identity",
+        "A random query from a different network"
+      ],
+      "correct": 2,
+      "explanation": "Control the other boundaries so observed differences can inform diagnosis. Keep certificate checks intact."
+    },
+    {
+      "question": "Which containment is proportionate if the East rollback is confirmed valid and authorized?",
+      "options": [
+        "Restart both branches simultaneously",
+        "Expand the new config so reports are consistent",
+        "Change the DNS suffix at all clients",
+        "Pause expansion and revert only the approved East setting"
+      ],
+      "correct": 3,
+      "explanation": "Scope the intervention and retain a control path for verification."
+    },
+    {
+      "question": "A promised rollback validation misses the decision deadline. What happens?",
+      "options": [
+        "Apply the last known config without checking",
+        "State the evidence gap, hold expansion, and use the pre-agreed escalation",
+        "Wait for as long as it takes and omit the status",
+        "Cancel the incident and open a regular ticket"
+      ],
+      "correct": 1,
+      "explanation": "A time box needs an explicit default and a named decision owner."
+    },
+    {
+      "question": "Which update is usable by users?",
+      "options": [
+        "“No ETA. No news.”",
+        "“Likely end-to-end resolver substrate mismatch.”",
+        "“Some East lookups fail, use approved manual intake for urgent work, next update 09:25.”",
+        "“All service will return after the config command.”"
+      ],
+      "correct": 2,
+      "explanation": "User effect, safe action, and next update time are concrete even when the diagnosis is open."
+    },
+    {
+      "question": "Which escalation request can the resolver owner act on?",
+      "options": [
+        "“Validate the former target and approve or reject East-only reversal by 09:17, while expansion stays paused.”",
+        "“Can someone check DNS?”",
+        "“Please take over the whole incident.”",
+        "“The app is broken.”"
+      ],
+      "correct": 0,
+      "explanation": "The specialist has a bounded decision, deadline, and current fallback."
+    },
+    {
+      "question": "East workflow checks now pass within the agreed guard. What evidence is needed to close a deferred canary action?",
+      "options": [
+        "Repeat the same recovery announcement",
+        "The staged trigger, alert recipient, owner action, and reset results",
+        "A copy of the original change ticket",
+        "A note saying monitoring was added"
+      ],
+      "correct": 1,
+      "explanation": "A later staged exercise confirms a specific control and the human handoff within its test scope."
+    },
+    {
+      "question": "What makes a coaching trial useful?",
+      "options": [
+        "The architect operates every subsequent rollout",
+        "The most popular team runs a presentation",
+        "The community agrees the technique is modern",
+        "A team owns applying the check in a scoped release and brings its result"
+      ],
+      "correct": 3,
+      "explanation": "Shared practice develops through application and observed effect."
+    },
+    {
+      "question": "When should a recorded dispute about canary delay reopen?",
+      "options": [
+        "Whenever a new architect joins",
+        "When a previously agreed timing or coverage trigger is met or a material safety issue emerges",
+        "Only after the original participants leave",
+        "After every successful change"
+      ],
+      "correct": 1,
+      "explanation": "A revisit trigger turns dissent into a clear review commitment and safety escalation remains available."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "First sentence of an incident frame?",
+      "back": "State the affected task, population, window, and magnitude."
+    },
+    {
+      "front": "What makes evidence a discriminator?",
+      "back": "Competing explanations predict different observations under the test conditions."
+    },
+    {
+      "front": "Why compare stakeholder constraints first?",
+      "back": "A hard access or safety constraint rules out an option before ranking."
+    },
+    {
+      "front": "What should a small safe step specify?",
+      "back": "Bounded impact, required authority, reversible conditions, evidence, and an abort signal."
+    },
+    {
+      "front": "When is an action complete?",
+      "back": "When the named owner attaches the evidence agreed for that action."
+    },
+    {
+      "front": "What should happen before a risky next rollout wave?",
+      "back": "Pause expansion while deciding how to mitigate the current affected scope."
+    },
+    {
+      "front": "What does a time box need?",
+      "back": "Deadline, decision authority, evidence request, and safe fallback."
+    },
+    {
+      "front": "Recovery time is unknown. What can you promise?",
+      "back": "An agreed next update time and conditions for an early update."
+    },
+    {
+      "front": "What makes escalation actionable?",
+      "back": "The recipient with the required capability, an exact ask, scope, time limit, and fallback."
+    },
+    {
+      "front": "What separates restoration and improvement?",
+      "back": "One shows the workflow met the guard. The other exercises an intervention against a defined scenario."
+    },
+    {
+      "front": "What is evidence of a practice spreading?",
+      "back": "A peer team uses it in applicable work and returns an observation."
+    },
+    {
+      "front": "How do you preserve dissent after deciding?",
+      "back": "Capture the concern, decision authority, current commitment, and measurable revisit trigger."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · A user task before a tool",
+        "text": "Picture a staff member at Alder Public Services opening Record Lookup. The workstation is on the East branch network. Today, the page hangs. At the West branch, a colleague reports the same task is working. The Records application dashboard shows a healthy pool. What is the first sentence you want in the incident log? Pause for fifteen seconds and say it out loud.\n\nA useful sentence might describe the failed workflow and sample. From nine to nine ten, eighteen of sixty synthetic lookup attempts timed out at East, compared with one of sixty at West. Those are measurements on two synthetic paths. They tell you which comparison to pursue. They do not identify the failed component or give a complete count of affected people. There is also a recent change to the East DNS forwarding configuration. Keep the timing of that change in the log, with a separate line for the hypothesis.\n\nLook at the first diagram. DNS is the Domain Name System. The lookup first needs the approved private answer for the application name. The client then connects with the application hostname and checks its identity, before using a synthetic authenticated workflow. The same private application can look healthy from elsewhere while the user request never reaches it. Ask yourself which stage the application dashboard actually sees."
+      },
+      {
+        "title": "02:04 · Evidence, constraints, and options",
+        "text": "Use the branch comparison to narrow the next experiment. Imagine East name requests time out while West requests finish for the same private name and similar window. An approved East synthetic check uses the expected private target while preserving the hostname, authentication checks, and certificate validation. It succeeds during the sample. That would make a general Records application outage less likely for the tested path. It would raise the value of reviewing forwarder and upstream query evidence. Even there, be careful. A changed local setting, a route difference, or a resolver-side refusal can yield superficially similar results. Which observation could discriminate between those? Pause for twenty seconds, then look at the diagram again.\n\nDifferent people will tell you about different costs. Users know which records tasks are stalled. Operations can see query and workflow evidence. Security knows the approved access boundary. Delivery can check exactly what changed, and a supplier may know which diagnostics have meaning on that version. Ask each person for the relevant observation or constraint. For the next five minutes, the incident decision owner needs enough evidence to choose a containment, while the team keeps collecting information.\n\nCompare a pause on expansion, an East-only rollback, and replacing DNS broadly. A pause prevents exposure of more users but leaves East symptoms. A verified, authorized East rollback may restore service, provided the previous target is still valid. A broad change would expand scope and destroy a useful comparator. A public-resolver option falls outside the approved private-access boundary in this exercise. An eligibility check is different from giving it a low score. Your action can be a pause followed by a scoped rollback if checks come back."
+      },
+      {
+        "title": "04:46 · Coordinate when the room is busy",
+        "text": "Picture the time at nine twelve. The next rollout wave is scheduled for nine twenty. Pause it now. Ask for verification of the last-known-good resolver configuration and its live dependency by nine seventeen. If that proof arrives and authorization is in place, one operator makes the scoped East change. If verification is still missing, hold the rollout and ask the resolver service owner to make a decision or produce a validated recovery path. Identify who can authorize the action. Time-boxing is a decision with a fallback, and the practical value comes from remembering to execute that fallback.\n\nLook at the coordination diagram. The incident lead manages priorities and decisions. The operations lead coordinates changes and evidence. The communications lead maintains an understandable rhythm for stakeholders. In a small incident one person can cover multiple roles, but explicitly assign each responsibility. Multiple independent config writers can invalidate the experiment and multiply risk. Keep one timestamped record so the specialist’s observations can change the next decision rather than disappear in private chat.\n\nHere is a status update to practice. Some East staff cannot complete Record Lookup. We paused rollout expansion while operations verifies the private resolver path. Recovery time is unknown. Use the approved manual intake for urgent work. The next update is at nine twenty-five Toronto time, or sooner if scope changes. It uses a time people can plan around. It gives users something they can do. It gives the operations team time to respond without inventing an estimate. Pause and try the same message for your own service with an approved fallback and a timed next update."
+      },
+      {
+        "title": "07:20 · Restore, verify, and close the loop",
+        "text": "Imagine a validated East rollback is applied. A command exit status proves very little about user experience. Agree on the actual checks before declaring recovery. For our example, two comparable sample windows must each have no more than one East timeout in sixty attempts, and successful samples must use the expected private answer and authenticated Records workflow. West helps us see whether the recovery is local or the monitoring conditions changed. We have not measured every branch, identity, or user device. Include that boundary in the handoff.\n\nRecovery and long-term improvement are different commitments. The service owner may add a branch-path synthetic check to the next promotion, with an explicit trigger, alarm recipient, and operator action. In a staged exercise, inject a synthetic failure through the check and record how long the rollout took to pause, who received the event, and whether the system reset as expected. If an alert fires but reaches nobody, follow-up work remains open. If the staged exercise succeeds, you have a verified result for that test, not a guaranteed time for the next incident. Repeat a test or obtain representative operational evidence before you make a broad claim.\n\nThe last diagram connects evidence to ownership. The architecture owner may be accountable for the decision, delivery may implement the guard, and operations may respond to it. Record one accountable action owner for each outcome. Give each owner the evidence needed to show completion. A label like “monitoring added” obscures the user task and the expected improvement."
+      },
+      {
+        "title": "09:45 · Influence and teach it back",
+        "text": "Now imagine delivery worries that two consecutive checks slow release, while operations worries that a single check misses intermittent failures. Meet the concern before resolving it. Ask each team to say which uncomfortable outcome it predicts and how to observe it. Compare the options against the hard private access requirement and available rollout time. The accountable owner can choose a two-check trial and revisit it if release delay crosses ten minutes in the specified trials. Capture the alternative and the predicted downside. If the guard reveals a material safety issue sooner, escalate through the agreed authority.\n\nInfluence can be as simple as inviting a delivery engineer to design the synthetic check and an operations engineer to assess the guard. Give the community of practice an exercise it can repeat on other services: compare the user workflow with the health signal, locate a blind spot, and define an owner and stop criterion. A meeting attendance count tells you little about adoption. A release record showing the check ran and the team knew what to do gives you stronger evidence. Encourage other teams to preserve that reasoning and adapt the actual check to their design.\n\nClose with a three-minute explanation. State the symptom and alternate cause. Name one check that would change your mind. Give the smallest safe containment, one escalation, and the next update time. Finish with separate ways to prove recovery and improvement, plus the decision owner who can reopen the trade-off. Pause here and give your answer without reading. Go back to one diagram if you get stuck, then try it again with the fictional incident lead asking for your next decision."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "In 3–5 minutes, brief the incident lead on the East lookup problem. Give a falsifiable diagnosis, containment and rollback guard, escalation and update times, recovery evidence, and one owned improvement with a rehearsal or revisit trigger.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Keep scope, assumptions, and measured evidence separate. Retain the approved private path."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Trace the difference between name resolution and application response. Tie mitigation to a check and accountable owner."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Name hard constraints, a credible second option, likely cost, and an abort or escalation trigger."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Use the provided observations. Distinguish the two recovery samples from the staged follow-up exercise."
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "troubleshooting",
+      "type": "reading",
+      "title": "Effective Troubleshooting",
+      "publisher": "Google Site Reliability Engineering",
+      "url": "https://sre.google/sre-book/effective-troubleshooting/",
+      "section": "In Theory",
+      "minutes": 5,
+      "why": "Distinguish observing a symptom from testing a model of the failing path."
+    },
+    {
+      "id": "incident",
+      "type": "reading",
+      "title": "Managing Incidents",
+      "publisher": "Google Site Reliability Engineering",
+      "url": "https://sre.google/sre-book/managing-incidents/",
+      "section": "Elements of Incident Response",
+      "minutes": 5,
+      "why": "See how command, operational work, and communication remain coordinated."
+    },
+    {
+      "id": "postmortem",
+      "type": "reading",
+      "title": "Postmortem Culture: Learning from Failure",
+      "publisher": "Google Site Reliability Engineering",
+      "url": "https://sre.google/sre-book/postmortem-culture/",
+      "section": "Create a Postmortem",
+      "minutes": 5,
+      "why": "Separate learning and follow-up from blame and the initial recovery declaration."
+    },
+    {
+      "id": "adr",
+      "type": "reading",
+      "title": "Maintain an architecture decision record",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record",
+      "section": "Elements of an ADR",
+      "minutes": 5,
+      "why": "Capture context, options, decision, and consequences in a durable record."
+    },
+    {
+      "id": "analysis",
+      "type": "reading",
+      "title": "Decision Analysis",
+      "publisher": "NASA Systems Engineering Handbook",
+      "url": "https://www.nasa.gov/reference/6-8-decision-analysis/",
+      "section": "6.8.1 Process Description",
+      "minutes": 5,
+      "why": "Compare alternatives against constraints and expose assumptions and uncertainty."
+    },
+    {
+      "id": "governance",
+      "type": "reading",
+      "title": "Governance principles for agile service delivery",
+      "publisher": "GOV.UK Service Manual",
+      "url": "https://www.gov.uk/service-manual/agile-delivery/governance-principles-for-agile-service-delivery",
+      "section": "Make decisions when you need to and at the right level",
+      "minutes": 5,
+      "why": "Connect delegated decision authority and escalation during delivery."
+    }
+  ],
+  "lab": {
+    "title": "Alder branch incident tabletop",
+    "goal": "Produce a dry-run incident decision log, two status updates, and separate recovery and improvement checks.",
+    "setup": [
+      "Use paper or a local text editor. No network probes or cloud access are required.",
+      "Brief at 09:10 Toronto time. East had 18 timeouts in 60 synthetic workflows in the last 10 minutes. West had 1 in 60. East failed samples reported name-resolution timeouts. A forwarding change reached East at 09:00. West is scheduled for 09:20.",
+      "Evidence card. A permitted synthetic East application probe preserving the hostname, certificate verification, identity, and expected private target succeeded twice. East resolver logs show upstream timeouts. The detailed upstream cause remains open."
+    ],
+    "steps": [
+      "1. Draft an impact frame from the brief and two hypotheses. State which test could distinguish them. Identify the five stakeholder constraints or evidence requests.",
+      "2. Draft a 09:12 decision log. Pause the next rollout, compare scoped rollback against holding for evidence, and appoint a decision owner. Set 09:17 as the first decision deadline.",
+      "3. First branch. At 09:16 operations confirms the previous private target and rollback configuration are valid, and the authorized owner approves. Write the reversible decision and what would stop it.",
+      "4. Second branch. Replay the decision assuming the former target cannot be verified by 09:17. Write the named escalation ask and a user-facing 09:15 update that applies to either branch.",
+      "5. Recovery evidence for branch one. In consecutive 10-minute windows East had 1 and 0 timeouts in 60 attempts each. Successful samples had the expected private answer and authenticated result. West had 0 and 1 in 60. State what you can close.",
+      "6. Add a due date, accountable owner, and staged follow-up guard. Record a release-delay concern and a concrete revisit trigger."
+    ],
+    "expected": [
+      "A scoped rollback requires verification and authority. Both otherwise keep the next wave paused and escalate for a validated alternative.",
+      "A useful 09:15 update gives affected work, present action, any approved user instruction, and next time. It avoids speculative cause and recovery promises.",
+      "The provided recovery evidence meets the example guard for sampled checks. Close restoration evidence and leave the canary action open until successfully exercised."
+    ],
+    "breakFix": [
+      "Break the guard by replacing the expected private answer with an unexpected endpoint while keeping the timeout count at zero. Mark recovery unresolved and escalate the access boundary.",
+      "In the follow-up drill, assume the detector fires but nobody receives it. Fix notification ownership and re-run before closing the action."
+    ],
+    "teardown": [
+      "Save the incident log or delete your local practice notes. The tabletop creates no infrastructure and needs no external teardown."
+    ],
+    "cost": "Free. Local tabletop, no cloud account or downloads."
+  },
+  "resourceNote": "Use the stepped diagrams and local lab for a visual walkthrough. No video is assigned because the diagrams and local lab cover the visual examples in this session."
+}

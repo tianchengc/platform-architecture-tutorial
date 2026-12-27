@@ -1,0 +1,673 @@
+{
+  "number": 18,
+  "title": "Govern partners, roadmaps and investment",
+  "description": "Use a branch upgrade to define decision rights, dependency gates, spend scenarios and debt closure.",
+  "connection": "The supplier work established measurable commitments. Here you decide who may change production and how to earn each wave of investment.",
+  "objectives": [
+    "Assign operating and approval responsibility for a supplier-led branch pilot.",
+    "Sequence dependencies, costs and gates into a reviewable roadmap.",
+    "Link a debt item to measured impact, repayment and an explicit closure check."
+  ],
+  "minutes": [
+    {
+      "label": "Recall",
+      "minutes": 10
+    },
+    {
+      "label": "Study the lessons and diagrams",
+      "minutes": 32
+    },
+    {
+      "label": "Work the exercise",
+      "minutes": 20
+    },
+    {
+      "label": "Take the quiz",
+      "minutes": 13
+    },
+    {
+      "label": "Teach back and consolidate",
+      "minutes": 15
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "delivery-boundary",
+      "title": "Delegate execution while keeping accountability",
+      "alt": "A service owner approves policy, a partner proposes and executes reviewed change, and an independent operator verifies results.",
+      "mermaid": "flowchart TB\n owner[\"Retained service owner<br/>Policy, risk and release decision\"] --> proposal[\"Partner<br/>Proposal, tested change and rollback\"]\n proposal --> review[\"Technical peer + authorised approver\"]\n review --> pilot[\"Partner runs approved pilot\"]\n pilot --> observe[\"Service operator observes and stops if required\"]\n observe --> owner",
+      "steps": [
+        {
+          "title": "Set the decision rights",
+          "detail": "Name the person with authority for material production risk and the operator with authority to stop.",
+          "focusNodes": [
+            "owner",
+            "observe"
+          ]
+        },
+        {
+          "title": "Accept a reviewed change",
+          "detail": "Constrain the partner’s access and require the expected diff, initial checks, follow-up checks and rollback.",
+          "focusNodes": [
+            "proposal",
+            "review"
+          ]
+        },
+        {
+          "title": "Verify outcomes",
+          "detail": "Retain local telemetry to verify first-user traffic and compare the observed blast radius with the approved change.",
+          "focusNodes": [
+            "pilot",
+            "observe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roadmap-evidence",
+      "title": "Move through a dependency-aware roadmap",
+      "alt": "A baseline supports a pilot decision. Rollout is gated by a decision owner and a deferred debt register feeds review.",
+      "mermaid": "flowchart TB\n baseline[\"Baseline + comparable options\"] --> deps[\"Prerequisites and risk constraints\"]\n deps --> trial[\"Pilot + cost update\"]\n trial --> gate{\"Release gate\"}\n gate -->|\"Pass\"| waves[\"Waves with stop thresholds\"]\n gate -->|\"Hold\"| fix[\"Fund a fix or change scope\"]\n fix --> trial\n waves --> debt[\"Track deferred debt + expiry\"]\n debt -. \"Reassess evidence\" .-> baseline",
+      "steps": [
+        {
+          "title": "Set the baseline",
+          "detail": "Compare a hold/maintain option with a staged investment over the same period.",
+          "focusNodes": [
+            "baseline",
+            "deps"
+          ]
+        },
+        {
+          "title": "Buy evidence before rollout",
+          "detail": "Pilot validates supportability, rollback and process at a known blast radius.",
+          "focusNodes": [
+            "trial",
+            "gate"
+          ]
+        },
+        {
+          "title": "Keep debt visible",
+          "detail": "An owned debt entry has recurring impact, repayment cost, trigger and verification check.",
+          "focusNodes": [
+            "waves",
+            "debt"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "2.2.8",
+      "title": "Govern a retained service with a delivery partner",
+      "description": "Assign decision rights and verify partner work through evidence.",
+      "tldr": [
+        "Delegate execution under named approvals.",
+        "Keep independent operational visibility and stop authority.",
+        "Tie handover and access removal to verifiable handoff."
+      ],
+      "why": "A partner can deliver changes while the service owner remains accountable for impact, exception acceptance and continuity.",
+      "mechanism": "Split the roles for proposing, reviewing, approving, executing and observing change. Use identities with time-bound access and a recorded work order. Material changes need an authorisation path. Run review and escalation against service evidence, maintain customer-held artefacts and practise handover while both operators are available.",
+      "diagram": "delivery-boundary",
+      "diagramFocus": "Follow the approval and evidence loop from the service owner to the pilot and back.",
+      "example": "Alder’s partner Cedar Delivery proposes refreshing three branches. The owner permits read-only initial checks and an approved pilot at branch B01. The partner executes. Alder sees endpoint evidence and can pause further branches if session setup fails.",
+      "explain": "Name who can propose, approve, run and stop the change. Point to where the real user evidence comes from.",
+      "references": [
+        "sourcing",
+        "plan"
+      ],
+      "concepts": [
+        {
+          "term": "Retained service owner",
+          "meaning": "The internal role accountable for the service outcome, authorising material risk or delegating within an agreed boundary."
+        },
+        {
+          "term": "Managed service",
+          "meaning": "A supplier-operated service with contracted objectives and execution responsibilities."
+        },
+        {
+          "term": "Acceptance boundary",
+          "meaning": "Where independent observations decide whether delivery is good enough to proceed."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Retained approval for every change",
+          "benefit": "High direct oversight",
+          "cost": "Queues routine work and may delay repair",
+          "when": "For unusual changes or early supplier mobilisation"
+        },
+        {
+          "option": "Delegated standard-change catalogue",
+          "benefit": "Faster repeatable execution",
+          "cost": "Needs explicit boundaries, monitoring and review",
+          "when": "For low-risk repeatable actions with verified recovery"
+        }
+      ],
+      "failure": {
+        "scenario": "A subcontractor asks for persistent global admin rights during the first branch test.",
+        "decision": "Keep the pilot scoped, identify named operators and use approved time-limited access and independent evidence.",
+        "resolution": "Record the declined scope request, assign an access owner, verify expiry and confirm the next change starts at a single branch."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Can a supplier be responsible for executing and the customer accountable for the result?",
+          "answer": "Yes. Separate execution responsibility from the authority accepting service outcomes and risk."
+        },
+        {
+          "kind": "Concept",
+          "question": "What is a standard-change catalogue?",
+          "answer": "A defined set of low-risk previously authorised procedures with bounded conditions, owners and evidence."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Supplier monitoring is green but your branches report login failures. Which evidence controls rollout?",
+          "answer": "Use the agreed local user evidence and stop threshold. Supplier measurements help diagnose the discrepancy."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A subcontractor leaves the engagement mid-wave. What evidence do you need?",
+          "answer": "Remove their identities and access, transfer open work and validate a replacement operator can reproduce the procedure."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you let a supplier move quickly without approving every deployment?",
+          "answer": "Preapprove reversible, low-risk change under scope limits, audit it, and route exceptions to named retained authority."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Name who can propose, approve, run and stop the change. Point to where the real user evidence comes from."
+      ]
+    },
+    {
+      "id": "2.3.1",
+      "title": "Sequence decisions into an investable roadmap",
+      "description": "Order the work using real dependencies, evidence, risk and value.",
+      "tldr": [
+        "Separate what must happen first from what can run in parallel.",
+        "Place a yes-or-no decision at the next material commitment.",
+        "Keep capacity and funding visible."
+      ],
+      "why": "A calendar becomes expensive when it sends a contractor into a rollout before support, connectivity or rollback is ready.",
+      "mechanism": "Start with outcomes and list options. Identify hard dependencies, order irreversible commitments after evidence, and parallelise reversible preparation where capacity allows. Choose a representative pilot, define operational gates and map each wave to funded staff, support and a rollback window.",
+      "diagram": "roadmap-evidence",
+      "diagramFocus": "Start at the prerequisite and pilot nodes. The decision milestone controls which wave can launch.",
+      "example": "Alder can inventory branches and confirm commercial terms in parallel. Out-of-band access and independent monitoring are hard prerequisites for the router pilot. Funding for the remaining branches is released only after the pilot completes initial checks, rollback and successful client traffic.",
+      "explain": "Sketch a three-wave roadmap and explain which checks are hard gates and why.",
+      "references": [
+        "plan",
+        "case"
+      ],
+      "concepts": [
+        {
+          "term": "Dependency",
+          "meaning": "A prerequisite capability, asset, decision or condition needed to proceed."
+        },
+        {
+          "term": "Decision gate",
+          "meaning": "A point where an accountable owner uses defined evidence to proceed, change scope or stop."
+        },
+        {
+          "term": "Cost envelope",
+          "meaning": "An agreed spending boundary, including assumptions and any contingency."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Date-led sequencing",
+          "benefit": "Coordinates vendors and calendar deadlines",
+          "cost": "Can obscure hard dependencies",
+          "when": "When preconditions are known and tracked independently"
+        },
+        {
+          "option": "Evidence-gated sequencing",
+          "benefit": "Reduces scaled exposure to surprises",
+          "cost": "Makes dates conditional on readiness evidence",
+          "when": "When production risk or unproven dependencies dominate"
+        }
+      ],
+      "failure": {
+        "scenario": "The calendar says countrywide deployment next week, but remote rollback still needs the path being changed.",
+        "decision": "Hold rollout, fix or prove a separate recovery path, and communicate the decision owner and schedule effect.",
+        "resolution": "Repeat the pilot with the original path unavailable before opening another wave."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What makes a dependency hard?",
+          "answer": "Proceeding without it makes the next action impossible or unacceptably risky."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why choose a representative pilot over the biggest site?",
+          "answer": "Representative evidence can cover the important mechanisms with a smaller rollback radius."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A circuit delivery date slips two weeks. What can still proceed?",
+          "answer": "Advance safe parallel work such as inventory and return-path scenarios while protecting the dependent pilot gate."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Who owns the go decision after a pilot?",
+          "answer": "The named accountable decision owner uses technical and service evidence within delegated authority."
+        },
+        {
+          "kind": "Design",
+          "question": "What should a leadership roadmap show?",
+          "answer": "Outcomes, sequence, critical dependencies, effort or cost envelope, decisions and who owns each gate."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Sketch a three-wave roadmap and explain which checks are hard gates and why."
+      ]
+    },
+    {
+      "id": "2.3.2",
+      "title": "Estimate options leaders can decide on",
+      "description": "Compare realistic options, total cost and uncertainty over the same horizon.",
+      "tldr": [
+        "Include a maintain-current baseline.",
+        "Separate one-time, recurring and uncertain items.",
+        "Ask for a concrete decision, amount and next evidence point."
+      ],
+      "why": "An exact-looking number can hide the actual commercial exposure and miss staff capacity or parallel-run cost.",
+      "mechanism": "Estimate work packages and recurring operations using ranges and evidence. Keep commonly shared costs or benefits comparable. State inclusion and exclusion of overlap, contingency and optional work. Compare a few demand and delay scenarios, and request a specific funding and scope decision with an expiration or evidence point.",
+      "diagram": "roadmap-evidence",
+      "diagramFocus": "The baseline and pilot update are what make a range decision-ready.",
+      "example": "Synthetic three-year without discounting options: maintain current at $25k initial and $50k/year = $175k. Phased refresh at $70k initial and $34k/year = $172k, including planned overlap in initial cost. An additional $15k of overlap makes refresh $187k. Refresh also removes an unsupported device exposure. Request a $15k pilot tranche included within the $70k estimate.",
+      "explain": "In one minute, give a decision request and name the assumption most likely to reverse the cost-only ranking.",
+      "references": [
+        "case",
+        "plan"
+      ],
+      "concepts": [
+        {
+          "term": "Investment case",
+          "meaning": "A decision document comparing outcomes, options, economics, feasibility and execution risks."
+        },
+        {
+          "term": "Sensitivity analysis",
+          "meaning": "Changing important assumptions to see whether the option ranking or funding requirement changes."
+        },
+        {
+          "term": "Three-year cost",
+          "meaning": "The scoped sum or discounted value over an explicitly defined three-year horizon, calculated consistently for all options."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Point estimate with bounded scope",
+          "benefit": "Simple to communicate and fund",
+          "cost": "Hides variation if assumptions drift",
+          "when": "When quantities and rates are known"
+        },
+        {
+          "option": "Range with explicit drivers",
+          "benefit": "Shows uncertainties leadership can investigate",
+          "cost": "Needs scenario discipline and explanation",
+          "when": "When suppliers, volumes or migration duration vary"
+        }
+      ],
+      "failure": {
+        "scenario": "A deck recommends refresh because year-one spend is lower after excluding support.",
+        "decision": "Reconcile a common cost boundary and check assumptions for overlap, training, licensing and retained staff.",
+        "resolution": "Present the ranking with and without the extra overlap and separately show risk reduction that is not monetised."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why include the maintain-current option?",
+          "answer": "It is a comparison baseline that exposes the cost and risk of deferring investment."
+        },
+        {
+          "kind": "Concept",
+          "question": "How does sensitivity differ from contingency?",
+          "answer": "Sensitivity asks what changes if a driver moves. Contingency provides allowance for stated uncertainty or risk."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Does the $15k pilot make refresh $187k by itself?",
+          "answer": "No. The pilot tranche is already included within the $70k initial estimate. $187k is the case with additional overlap."
+        },
+        {
+          "kind": "Scenario",
+          "question": "What can you claim about a $3k base-case difference?",
+          "answer": "It is smaller than the tested overlap uncertainty. Other decision criteria and better evidence matter."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you present an option with high benefit uncertainty?",
+          "answer": "Show the estimate range and key assumptions, separate non-monetised outcomes and propose bounded validation before committing funds."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "In one minute, give a decision request and name the assumption most likely to reverse the cost-only ranking."
+      ]
+    },
+    {
+      "id": "2.3.3",
+      "title": "Govern technical debt with evidence",
+      "description": "Prioritise identifiable debt with cost, trigger and a verified exit rule.",
+      "tldr": [
+        "Record the compromised artefact and recurring impact.",
+        "Make accept, mitigate and retire accountable decisions.",
+        "Close only after removing or accepting the evidenced exposure."
+      ],
+      "why": "A list of vague frustrations leaves no owner to decide whether the team should invest in repayment.",
+      "mechanism": "Describe the affected config or service, cause and business impact. Estimate observed ongoing interest and expected repayment effort separately. Identify related roadmaps and risks, prioritise based on impact and choose owned mitigation or repayment with a review trigger. Run a verification check before changing status.",
+      "diagram": "roadmap-evidence",
+      "diagramFocus": "At the debt node, feed measured operational friction into the next roadmap decision.",
+      "example": "Alder’s 24 legacy branch ACLs need manual customer exemption edits. Last quarter this consumed nine engineering hours. Replacing the pattern takes an estimated 25 hours plus validation. The network owner records a review upon the third deviation or before the next wave, and closes only after rendered rules and probes agree.",
+      "explain": "Describe the evidence that makes a debt entry worth putting on a roadmap.",
+      "references": [
+        "debt",
+        "plan"
+      ],
+      "concepts": [
+        {
+          "term": "Debt item",
+          "meaning": "A traceable technical compromise that increases future effort, risk or cost compared with an alternative."
+        },
+        {
+          "term": "Principal",
+          "meaning": "The estimated work or spend to address the item."
+        },
+        {
+          "term": "Interest",
+          "meaning": "The repeated cost, delay or exposure created while the compromise remains."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Accept temporarily",
+          "benefit": "Protects near-term delivery capacity",
+          "cost": "Interest and risk continue",
+          "when": "When exposure is bounded and expiry is explicit"
+        },
+        {
+          "option": "Pay down during a planned wave",
+          "benefit": "Can reuse access, maintenance and validation",
+          "cost": "Competes for the wave’s capacity and enlarges scope",
+          "when": "When dependency and benefit justify the combined change"
+        }
+      ],
+      "failure": {
+        "scenario": "A quarter passes and the entry still says “legacy network needs cleanup.”",
+        "decision": "Link each concrete item to inventory, incident or versioned config, with a decision owner and repayment trigger.",
+        "resolution": "Track lower manual effort and confirm traffic protection after the change. Keep unresolved exceptions visible."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What turns an engineering complaint into a debt item?",
+          "answer": "Traceability to an artefact, consequences over time, actionable repayment and accountable review."
+        },
+        {
+          "kind": "Concept",
+          "question": "How do principal and interest differ?",
+          "answer": "Principal is repayment effort. Interest is incremental burden or exposure while debt remains."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Is nine hours in a quarter enough to rank the item?",
+          "answer": "It is useful evidence. Compare fault risk, future edits, dependencies and range of repayment effort too."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A fix reduces work but temporarily widens access. Close?",
+          "answer": "Retain or reclassify the item until security evidence and approval support the new state."
+        },
+        {
+          "kind": "Design",
+          "question": "What fields make a register decision-ready?",
+          "answer": "Artefact, observation, cost/risk, principal range, owner, chosen action, review trigger and closure evidence."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Describe the evidence that makes a debt entry worth putting on a roadmap."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "sourcing",
+      "title": "The Sourcing Playbook",
+      "publisher": "UK Cabinet Office",
+      "url": "https://www.gov.uk/government/publications/the-sourcing-and-consultancy-playbooks/the-sourcing-playbook-html",
+      "section": "Mobilisation; Effective contract management; Preparing for exit",
+      "minutes": 6,
+      "why": "Connects delivery partner responsibilities, operating oversight and transition readiness.",
+      "type": "reading"
+    },
+    {
+      "id": "case",
+      "title": "Guidance on developing business cases for projects and programmes",
+      "publisher": "HM Treasury",
+      "url": "https://www.gov.uk/government/publications/guidance-on-developing-business-cases/guidance-on-developing-business-cases-for-projects-and-programmes",
+      "section": "The Five Case Model; The options framework; Sensitivity analysis",
+      "minutes": 6,
+      "why": "Provides a public example of building proportionate, comparable investment decisions.",
+      "type": "reading"
+    },
+    {
+      "id": "plan",
+      "title": "Planning for Azure adoption",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/plan/azure-adoption-planning",
+      "section": "Operating model; Responsibilities; Financial planning",
+      "minutes": 5,
+      "why": "Shows concrete platform team ownership and decision inputs during an adoption plan.",
+      "type": "reading"
+    },
+    {
+      "id": "debt",
+      "title": "Managing Technical Debt: Identify Technical Debt Items",
+      "publisher": "Carnegie Mellon Software Engineering Institute",
+      "url": "https://www.sei.cmu.edu/library/managing-technical-debt-identify-technical-debt-items/",
+      "section": "Overview",
+      "minutes": 4,
+      "why": "Explains building an inventory of identifiable items and recording their long-term consequences.",
+      "type": "reading"
+    }
+  ],
+  "resourceNote": "Use the audio walkthrough to rehearse an investment decision against the same branch scenario used in the diagrams.",
+  "lab": {
+    "title": "Govern a 24-branch refresh",
+    "cost": "No paid tools or accounts. Use paper, notes or a calculator.",
+    "setup": [
+      "Copy the base and refresh cost assumptions from the worked lesson. Split the estate into one pilot, a limited second wave and the rest."
+    ],
+    "steps": [
+      "Draw the approval and stop authority for work executed by a delivery partner.",
+      "Assign one hard gate and one observation to each wave, and sequence account preparation and inventory.",
+      "Calculate the three-year totals and the extra-overlap case. Request the pilot amount separate from remaining commitment.",
+      "Write one technical-debt entry for the ACL exceptions with principal, observed interest, owner and closure evidence."
+    ],
+    "expected": [
+      "The team keeps a controlled fallback if customer traffic fails. Commission a later wave only when pilot verification passes.",
+      "Base totals are $175k and $172k. Refresh becomes $187k with additional overlap. The pilot is part of the refresh total."
+    ],
+    "breakFix": [
+      "Give the delivery partner a fictional link-level “green” while login fails and identify the stop decision from the operational evidence."
+    ],
+    "teardown": [
+      "Retain your decision request and the debt entry. No cloud resources were created."
+    ]
+  },
+  "quiz": [
+    {
+      "question": "Which role holds accountability for accepting material production risk in the case?",
+      "options": [
+        "The billing meter owner",
+        "The retained service owner",
+        "Any partner with admin access"
+      ],
+      "correct": 1,
+      "explanation": "Delivery execution and risk ownership are separate named roles."
+    },
+    {
+      "question": "A supplier needs routing access for one branch pilot. Which scope fits?",
+      "options": [
+        "Named scoped access for the approved window",
+        "Permanent estate-wide admin",
+        "A shared account without an audit trail"
+      ],
+      "correct": 0,
+      "explanation": "Constrain duration, identity and devices to the approved execution scope."
+    },
+    {
+      "question": "Which branch readiness task is a hard gate in the case?",
+      "options": [
+        "Writing the post-program announcement",
+        "Buying future contracts for all sites",
+        "Proving out-of-band recovery before traffic changes"
+      ],
+      "correct": 2,
+      "explanation": "Recovery cannot depend solely on the path at risk."
+    },
+    {
+      "question": "If an authorised pilot misses the agreed stop threshold, what follows?",
+      "options": [
+        "Proceed to learn from more branches",
+        "Pause or reverse while investigating evidence",
+        "Ask the partner to remove evidence from the report"
+      ],
+      "correct": 1,
+      "explanation": "A stop threshold must drive actual action before impact spreads."
+    },
+    {
+      "question": "What is the maintain-current base-case cost?",
+      "options": [
+        "$175k",
+        "$172k",
+        "$150k"
+      ],
+      "correct": 0,
+      "explanation": "$25k + 3 × $50k = $175k."
+    },
+    {
+      "question": "Why test $15k of extra overlap?",
+      "options": [
+        "Because it proves every cost element",
+        "Because the refresh is legally required",
+        "Because it reverses the cost-only ranking"
+      ],
+      "correct": 2,
+      "explanation": "Refresh moves from $172k to $187k, above the $175k maintain baseline."
+    },
+    {
+      "question": "Which is recurring interest on the ACL debt?",
+      "options": [
+        "The estimated 25-hour replacement effort",
+        "Nine hours spent on repeated exceptions last quarter",
+        "The number of quotes received"
+      ],
+      "correct": 1,
+      "explanation": "Interest is the repeated extra effort or burden while the compromise persists."
+    },
+    {
+      "question": "When should the manual ACL debt close?",
+      "options": [
+        "When the partner submits a change order",
+        "As soon as a process document is published",
+        "When the implemented checks and traffic probes show the replaced behaviour works"
+      ],
+      "correct": 2,
+      "explanation": "Retirement needs evidence that the actual exposure was addressed."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Retained owner",
+      "back": "Accepts risks and service outcomes on the customer side."
+    },
+    {
+      "front": "Standard change",
+      "back": "Previously authorised repeatable low-risk action within stated scope and evidence requirements."
+    },
+    {
+      "front": "Hard dependency",
+      "back": "A prerequisite that must hold to proceed safely or technically."
+    },
+    {
+      "front": "Decision gate",
+      "back": "An evidence test for a named approval, pause or stop decision."
+    },
+    {
+      "front": "Sensitivity",
+      "back": "What happens to options as a material assumption changes."
+    },
+    {
+      "front": "Debt principal and interest",
+      "back": "Repayment cost versus ongoing associated burden or exposure."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · A service owner and a delivery partner",
+        "text": "Alder Records is planning a synthetic branch refresh. Its internal network team owns the outcome. Its fictional delivery partner, Cedar Delivery, knows the device fleet and will propose and execute a production change. The work sounds straightforward until three questions appear: who can authorise exposure to new production failures, what happens when the partner's signal and the customer's signal disagree, and what do we need to know before funding the rest of the rollout? This is the practical side of architecture governance. Start with the first diagram. As the service owner, you can delegate operating work. You still need to name the people authorised to accept risk, decide scope and stop a failed rollout. Avoid using a responsibility table with a single shared cell that says both teams own everything. The ambiguity will appear again when a real failure reaches that approval boundary."
+      },
+      {
+        "title": "01:07 · Observability and authority during the pilot",
+        "text": "Alder grants the partner named, time-limited access for one branch. The proposed procedure includes expected routing changes, a list of network paths that could change, initial check commands and an expected recovery method. A technical reviewer inspects the change. The designated change approver records the expected impact. When the partner runs the approved procedure, the service team observes real client journey probes and has authority to pause rollout. That separation matters even when the partner is competent. Their dashboard might show a healthy control plane while customers cannot sign in through a branch resolver. Make the outcome visible independently and specify which signal triggers immediate rollback or inspection. At the review, ask whether the scope proved too broad, whether support escalations worked and whether each party can locate the final artefacts. [Pause for 10 seconds.] Explain which actor can stop the change when the customer-side signal drops and which record should tell that actor how to do it."
+      },
+      {
+        "title": "02:33 · Sequence what the estate actually depends on",
+        "text": "Now follow the roadmap diagram. Two things can happen immediately: inventory the current branches and review the support and pricing assumptions. They can run in parallel if the teams have capacity. The pilot has a harder dependency. It requires a tested recovery path that remains available when the production path changes. Remote rollback across the same link you might break is insufficient by itself. Prove a separate path, a device-local timed rollback where supported, or documented staffed local recovery with acceptable delay. Then choose a representative branch site with a manageable user impact. Test representative traffic, operational work and observations. Decide who can stop the pilot and who authorises sending the team to the next branches. The pilot is a decision milestone. A scheduled date is useful for staffing; the proof tells you whether the team can safely proceed. If readiness slips, tell leadership which funding, scope or date decision is now affected."
+      },
+      {
+        "title": "03:49 · What the investment actually buys",
+        "text": "Compare three-year synthetic, without discounting totals. Keeping the current estate needs a twenty-five thousand dollar initial payment and fifty thousand a year. That totals one hundred seventy-five thousand. A phased refresh needs seventy thousand initially and thirty-four thousand a year. This totals one hundred seventy-two thousand, including expected overlap during the move. Say why the three thousand difference is sensitive. If circuit delays add fifteen thousand in additional parallel-run cost, the refresh case is one hundred eighty-seven thousand. Its cost-only ranking reverses, although different benefits and risks can still justify a refresh. A failing or unsupported device exposure is relevant even if we lack a credible way to price it. Keep that exposure visible rather than manufacturing savings or counting the same benefit twice. Ask leadership to approve a fifteen thousand dollar pilot tranche already included within the seventy thousand. State what evidence will matter when they return to the rest of the funding decision."
+      },
+      {
+        "title": "05:07 · How to revise estimates when evidence changes",
+        "text": "When someone gives you one precise estimate, ask what assumptions are embedded in it. Which rates are secured? Which quantities have been confirmed in inventory? Which labour is available at the dates shown? Does operations need expense in the months when both old and new equipment are active? Which training has already been funded? A base case should compare consistent time horizons and cost scope. Set a conservative scenario for the few drivers that can actually change the decision, and record who will refresh each driver. Avoid double counting the pilot by adding it once to the total and again as if it were new money. Present the options with one decision and an expiry or next evidence datum. Wait for evidence before committing the cost of all branches. [Pause for 15 seconds.] If the pilot succeeds but overlap doubles, which information would you put in front of leadership before the next approval? You need a refreshed total, the cause of the delay and the measured reliability or support benefit that could justify it."
+      },
+      {
+        "title": "06:36 · Put debt on the same page",
+        "text": "As the pilot closes, evaluate deferred technical debt. In our case twenty-four legacy branch access-control lists use manual exception edits. Last quarter that consumed nine engineering hours. Replacing the pattern takes an estimated twenty-five hours plus validation. The nine hours describe recorded recurring friction. The twenty-five hours and validation are the estimated repayment effort. Annualising the nine hours without checking seasonality, demand or risk would be a forecast assumption. A responsible owner records the associated security exposure, the affected configurations and the review trigger. A mitigation might add independent diff checking before the next rollout. Retirement requires an implemented source of intent and checks for both authorised and denied traffic. If the team accepts the debt temporarily, keep the temporary approval and expiry visible. This gives leadership a small number of decisions about risk and capacity. It also links operational outcomes back to the investment plan instead of filing a repository of complaints. A new hire should be able to check the repository and find exactly which configuration and incident evidence the debt refers to. If the fix is deferred again, ask the owner to note why and show the trade-off at the next review. If work is combined with the refresh, verify the extra scope does not invalidate the pilot observations or the same operator’s capacity."
+      },
+      {
+        "title": "08:22 · Rehearse the decision",
+        "text": "Use the diagrams to build a brief that a service owner could decide on. Speak in this order. State why the branch refresh matters. Name who controls material production risk and how the pilot is observed. Set two prerequisites and the criterion to release a subsequent wave. Compare both costs and name the overlap sensitivity. Name one debt item with a concrete close condition. End with what you need today and what you will return with. [Pause for 20 seconds.] Evaluate your answer against three checks. Can someone point to the evidence that changes the go decision? Can someone explain why a change to the estimate affects the recommendation? Can someone pick up the deferred work because it is linked to the artefact and an owner? Add the decision date, then try explaining the plan in language the sponsor, network operator and delivery partner can each use."
+      },
+      {
+        "title": "09:47 · Applied checkpoint",
+        "text": "Try a concrete roadmap conflict. The supplier has ten open maintenance windows and wants to book the first six now. The access team has enough capacity to verify independent management at three sites this week. In a date-led plan, booking all six can look like momentum. In an evidence-gated plan, the three validated sites are ready to be considered for the first bounded wave after the pilot passes. Place tentative holds on the other windows if the commercial arrangement permits, and state the real decision needed when verification is ready. Leadership should hear which critical path is staffing or access, how much parallel work can continue and which dependency controls the date. Avoid hiding binding purchases in tentative commitments. Now imagine a supplier proposes removing staff from the support overlap to reduce the initial spend. Compare the saved amount to the risk of losing experienced operators before the handover. Require a receiving operator to demonstrate the runbook before releasing the overlap.\n\nDraw two parallel lanes on paper, marking one reversible preparation activity and one commitment that depends on the approval gate. Explain which decision remains with Alder and which task its delivery partner can finish under existing authority. [Pause for 45 seconds.]"
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "Ask leadership to approve a pilot tranche, then explain the investment sensitivity, the production stop rule and one governed debt item.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Distinguish delivery permission, risk acceptance and independent verification."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Link prerequisites to the next funded decision and name the evidence owner."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Explain the delay sensitivity and make the condition for renewed approval concrete."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Calculate a valid scenario and give a closure test for the stated debt."
+      }
+    ]
+  }
+}

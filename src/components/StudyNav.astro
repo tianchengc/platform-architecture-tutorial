@@ -1,0 +1,15 @@
+---
+interface Props {
+  label: string;
+  previous: { href: string; title: string };
+  next?: { href: string; title: string };
+  endNote?: string;
+}
+
+const { label, previous, next, endNote } = Astro.props;
+---
+<nav class="fw-prev-next" aria-label={label}>
+  <a href={previous.href}><span aria-hidden="true">← </span>{previous.title}</a>
+  {next && <a href={next.href}>{next.title}<span aria-hidden="true"> →</span></a>}
+  {endNote && <span>{endNote}</span>}
+</nav>

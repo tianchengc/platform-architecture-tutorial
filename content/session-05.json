@@ -1,0 +1,1168 @@
+{
+  "number": 5,
+  "title": "Cisco estate and packet walk",
+  "description": "Follow a synthetic enterprise service from campus or branch access through a data centre fabric or Azure hub, then use the packet evidence to make a design decision.",
+  "objectives": [
+    "Place campus, branch, security, data centre and cloud functions on one normal and one degraded service path.",
+    "Explain how switching and routing decide the next hop and how they differ from access admission, DNS and application authorization.",
+    "Diagnose a return-state failure and document a measured rollout and rollback decision."
+  ],
+  "connection": "Apply the Azure hub-and-spoke model from Session 2 and the change evidence discipline from Session 4 to a request you can draw and test.",
+  "minutes": [
+    {
+      "label": "Recall the Azure path and change checkpoints",
+      "minutes": 10
+    },
+    {
+      "label": "Six lessons and focused diagram walkthroughs",
+      "minutes": 37
+    },
+    {
+      "label": "Local packet walk lab",
+      "minutes": 15
+    },
+    {
+      "label": "Scenario quiz",
+      "minutes": 10
+    },
+    {
+      "label": "Redraw and record a teach-back",
+      "minutes": 13
+    },
+    {
+      "label": "Consolidate with flashcards",
+      "minutes": 5
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "estate-roles",
+      "title": "From campus access to a data centre listener",
+      "alt": "A wired laptop and a wireless access point attach to campus access. The distribution gateway routes through the core and data centre firewall. A border leaf and spine lead to the workload leaf and service front end.",
+      "mermaid": "flowchart TB\n  wired[\"Wired laptop\"] --> access[\"Campus access switch\"]\n  wifi[\"Wireless client\"] --> ap[\"Access point\"]\n  ap --> access\n  access --> dist[\"Distribution gateway\"]\n  dist --> core[\"Campus core\"]\n  core --> fw[\"DC firewall\"]\n  fw --> border[\"Fabric border leaf\"]\n  border --> spine[\"Fabric spine\"]\n  spine --> leaf[\"Workload leaf\"]\n  leaf --> vip[\"Service front end\"]",
+      "steps": [
+        {
+          "title": "Attach at the access layer",
+          "detail": "A wired endpoint attaches directly. A wireless design puts an access point and its chosen data forwarding mode between the station and campus. This drawing uses local forwarding.",
+          "focusNodes": [
+            "wired",
+            "wifi",
+            "ap",
+            "access"
+          ]
+        },
+        {
+          "title": "Find the routed boundary",
+          "detail": "Here the distribution gateway ends the client VLAN and routes toward the core. In a routed-access design that gateway could be at access instead.",
+          "focusNodes": [
+            "access",
+            "dist",
+            "core"
+          ]
+        },
+        {
+          "title": "Apply inter-zone policy",
+          "detail": "The core provides reachability to the firewall. Admission at a campus port does not authorize a production application flow.",
+          "focusNodes": [
+            "core",
+            "fw",
+            "border"
+          ]
+        },
+        {
+          "title": "Reach the load-balancing front end",
+          "detail": "The border leaf connects external routing to the fabric. The spine connects leaf switches. The workload leaf attaches the service segment, and a front end can select a healthy backend.",
+          "focusNodes": [
+            "border",
+            "spine",
+            "leaf",
+            "vip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wan-variants",
+      "title": "Where branch and cloud paths terminate",
+      "alt": "The branch can use an SD-WAN overlay to the data centre edge or a separate site-to-site encrypted tunnel to Azure VPN Gateway. The campus uses its customer edge and a provider ExpressRoute circuit to reach the Azure ExpressRoute gateway. Both Azure paths meet the workload inspection policy.",
+      "mermaid": "flowchart TB\n  branch[\"Branch WAN edge\"]\n  branch -->|\"SD-WAN overlay\"| dc[\"DC WAN edge\"]\n  dc --> dc-service[\"DC firewall and service\"]\n  branch -->|\"Site-to-site IPsec\"| vpn[\"Azure VPN Gateway\"]\n  campus[\"Campus customer edge\"] -->|\"ExpressRoute via provider and Microsoft edge\"| er[\"Azure ExpressRoute gateway\"]\n  vpn --> hub[\"Azure hub inspection\"]\n  er --> hub\n  hub --> spoke[\"Production spoke listener\"]",
+      "steps": [
+        {
+          "title": "Find the data centre overlay peer",
+          "detail": "The branch edge sends an inner packet in an overlay tunnel over the chosen transport. The data centre WAN edge terminates that overlay, then routes toward the inspection boundary.",
+          "focusNodes": [
+            "branch",
+            "dc",
+            "dc-service"
+          ]
+        },
+        {
+          "title": "Trace the branch VPN alternative",
+          "detail": "In this separate option the branch VPN device establishes a site-to-site tunnel to Azure VPN Gateway. The path does not require a visit to the data centre.",
+          "focusNodes": [
+            "branch",
+            "vpn",
+            "hub"
+          ]
+        },
+        {
+          "title": "Trace the campus circuit option",
+          "detail": "In the provider model shown, the customer edge reaches Microsoft edge over a provider circuit. The ExpressRoute gateway connects the private routing domain to the Azure hub.",
+          "focusNodes": [
+            "campus",
+            "er",
+            "hub"
+          ]
+        },
+        {
+          "title": "Check what is shared",
+          "detail": "Both Azure gateway paths still need an effective route, DNS answer and explicit firewall policy to the listener. Shared inspection or name infrastructure can remain a single failure domain.",
+          "focusNodes": [
+            "er",
+            "vpn",
+            "hub",
+            "spoke"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-state",
+      "title": "Admission, packet policy and connection state",
+      "alt": "The endpoint exchanges EAP over LAN with the switch. A separate RADIUS conversation brings a policy decision from ISE. An admitted endpoint still passes a routed firewall. A dashed return alternative reaches a firewall without the original state.",
+      "mermaid": "flowchart TB\n  host[\"Endpoint\"] -->|\"EAP over LAN\"| sw[\"Access switch\"]\n  sw -.->|\"RADIUS request\"| ise[\"Identity Services Engine\"]\n  ise -.->|\"Policy result\"| sw\n  sw -->|\"Admitted Ethernet traffic\"| gw[\"Campus gateway\"]\n  gw -->|\"New TCP session\"| fwa[\"Firewall A owns connection\"]\n  fwa --> app[\"Records listener\"]\n  app -->|\"Intended return\"| fwa\n  app -.->|\"Wrong return path\"| fwb[\"Firewall B lacks state\"]",
+      "steps": [
+        {
+          "title": "Separate the two conversations",
+          "detail": "The endpoint and switch exchange EAP over LAN during wired 802.1X. The switch uses RADIUS to reach its configured authentication service, which is the separate dotted path here.",
+          "focusNodes": [
+            "host",
+            "sw",
+            "ise"
+          ]
+        },
+        {
+          "title": "Apply network admission",
+          "detail": "ISE returns a result. The switch applies the configured authorization policy, for example assigning a VLAN or access rule. The enforcement point for this decision is the access switch.",
+          "focusNodes": [
+            "ise",
+            "sw",
+            "gw"
+          ]
+        },
+        {
+          "title": "Open a stateful flow",
+          "detail": "The firewall sees the new connection attempt between client and the approved listener. When allowed, it keeps state for the flow.",
+          "focusNodes": [
+            "gw",
+            "fwa",
+            "app"
+          ]
+        },
+        {
+          "title": "Prove return-state ownership",
+          "detail": "The solid return arrow goes to the firewall that owns state. The dashed alternative can fail when the two firewalls do not share the needed state.",
+          "focusNodes": [
+            "app",
+            "fwa",
+            "fwb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ipv4-walk",
+      "title": "Six observations for the Records request",
+      "alt": "After a permitted closed-mode join, a laptop gets an IPv4 lease and resolves the service name. The laptop resolves its gateway MAC locally, the gateway makes an IP routing decision, and policy and a listener complete the forward and return paths.",
+      "mermaid": "flowchart TB\n  join[\"Port authorized\"]\n  lease[\"Lease, gateway and resolver\"]\n  dns[\"Service name resolves to IP\"]\n  arp[\"Local next-hop neighbor\"]\n  frame[\"First Ethernet frame carries the service IP\"]\n  route[\"Most specific destination route\"]\n  receive[\"Firewall, fabric and listener\"]\n  reply[\"Reply through intended state\"]\n  join --> lease\n  lease --> dns\n  lease --> arp\n  arp -.->|\"Can be needed to reach the resolver\"| dns\n  dns --> frame\n  arp --> frame\n  frame --> route --> receive --> reply",
+      "steps": [
+        {
+          "title": "Check identity and lease",
+          "detail": "In the closed-mode example the port admits ordinary traffic after policy grants it. Then verify the IPv4 address, prefix, default gateway and resolver. A restricted pre-authentication mode can behave differently.",
+          "focusNodes": [
+            "join",
+            "lease"
+          ]
+        },
+        {
+          "title": "Find the intended address",
+          "detail": "Query the resolver actually configured on the source network. An answer can be valid syntax but wrong for the intended private service. To reach an off-subnet resolver the host may already have resolved its gateway MAC.",
+          "focusNodes": [
+            "lease",
+            "dns",
+            "arp"
+          ]
+        },
+        {
+          "title": "Read the first frame and the route",
+          "detail": "The frame targets the next-hop MAC, while the enclosed packet targets the application IP. At the gateway, inspect the longest matching allowed forwarding entry and the selected egress.",
+          "focusNodes": [
+            "arp",
+            "frame",
+            "route"
+          ]
+        },
+        {
+          "title": "Follow the reply too",
+          "detail": "Find evidence that the firewall admitted the connection, the workload received it and the reply crossed the intended stateful boundary. One forward allow record is incomplete evidence.",
+          "focusNodes": [
+            "route",
+            "receive",
+            "reply"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "3.5.1",
+      "title": "Device roles from campus access to a workload",
+      "description": "Use the forwarding path to identify where a client attaches, where routing begins, where policy is enforced and which device delivers traffic to the application.",
+      "tldr": [
+        "Access gives wired endpoints and access points a place to attach.",
+        "Distribution and core organize campus routing, while the data centre fabric connects external traffic to workload networks.",
+        "A firewall decides which paths can be used, and a load balancer selects a backend after traffic reaches its front end."
+      ],
+      "why": "Hardware often combines roles. Naming the function first helps you trace ownership without guessing from the badge on the device or assuming all packets pass every box.",
+      "concepts": [
+        {
+          "term": "Access switch and access point",
+          "meaning": "Edge attachment for wired Ethernet and wireless clients. In some wireless designs an access point tunnels client data to a controller or gateway."
+        },
+        {
+          "term": "Distribution",
+          "meaning": "Aggregation of access blocks and often the first routed or policy boundary. In a routed-access design, the client gateway can be at access."
+        },
+        {
+          "term": "Core and WAN edge",
+          "meaning": "The core connects campus blocks and external paths. A WAN edge connects the site to remote locations, providers or tunnels."
+        },
+        {
+          "term": "Fabric border, leaf and spine",
+          "meaning": "The border connects the fabric to external networks, workload leaves attach endpoints and spines connect leaves."
+        },
+        {
+          "term": "Firewall and load balancer",
+          "meaning": "The firewall enforces flow policy. The load balancer exposes a front end and chooses a healthy backend under its configured health criteria."
+        }
+      ],
+      "mechanism": "Start with the first place an endpoint can send a frame. A campus access switch can learn the endpoint's source MAC address in a VLAN, which is a logical Ethernet segment. When that endpoint wants to reach an off-subnet destination, it sends the frame to its local gateway. In Alder's design, the gateway is at distribution. The core selects the next routed segment toward the data centre.\n\nA path into the data centre crosses an inspection point selected by architecture and routing. The border leaf connects the external routed network to the fabric. A spine can carry the fabric path between the border and workload leaf. At the selected service front end, an application proxy can accept one connection and make another to a backend. A simpler load balancer can use other delivery and translation modes. Establish which mode the design uses before interpreting packet captures.",
+      "diagram": "estate-roles",
+      "diagramFocus": "Follow the wired laptop to the service front end. Then relocate the first gateway to access on paper and identify which ownership questions change.",
+      "tradeoffs": [
+        {
+          "option": "Collapsed core and distribution",
+          "benefit": "Fewer devices and operational boundaries.",
+          "cost": "A combined change or failure may affect multiple functions.",
+          "when": "A smaller campus with tested capacity and failover."
+        },
+        {
+          "option": "Separate access, distribution and core",
+          "benefit": "Clear aggregation blocks and options to limit local failures.",
+          "cost": "More links, route policy and operations to maintain.",
+          "when": "A larger campus with multiple buildings or distinct change domains."
+        },
+        {
+          "option": "Routed access",
+          "benefit": "Limits Layer 2 extension and brings Layer 3 convergence closer to endpoints.",
+          "cost": "Mobility or VLAN extension requirements need another design.",
+          "when": "Access blocks can operate as separate routed subnets."
+        }
+      ],
+      "example": "At Alder, laptop 10.10.10.23 reaches the Records DC front end at 10.40.16.20. Its first frame goes to the distribution gateway at 10.10.10.1. The expected intranet path then crosses the campus core and DC firewall, enters a border leaf, and takes a fabric path to the workload leaf. The firewall rule admits TCP 443 from staff networks. The front end can still reject a connection or have all backends unhealthy.",
+      "exercise": "On the diagram, label the owner and one verification output for each boundary. Include a switch MAC table, route output, firewall connection log and service listener evidence.",
+      "failure": {
+        "scenario": "Alder's staff can reach the Records front end, but it returns a gateway error. The campus core and firewall can see a live TCP connection.",
+        "decision": "Do you change the campus uplinks or move the investigation to the listener and backends?",
+        "resolution": "Verify the listener and backend health first. A TCP connection to a front end establishes reachability to that front end. It says little about its next connection to a backend, so check the second leg and health criteria before changing campus routing."
+      },
+      "explain": "Describe the job of each role in order for the wired client and name one boundary whose location can differ in a real estate.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What changes when the access switch becomes the first-hop router?",
+          "answer": "It still provides port attachment, but locally routes traffic onward. The client gateway and the boundary where the Ethernet header is replaced move to access."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does a spine do in this fabric?",
+          "answer": "It provides paths between leaf switches. Some physical designs add other tiers, but it is generally the transit tier of the illustrated leaf-spine fabric."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A wireless client is on the expected network, but no client data appears on the access point's local uplink capture. What would you check?",
+          "answer": "Confirm the wireless forwarding mode and the capture location. A tunneled design can carry client data inside a tunnel before breakout at a controller or gateway."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A front end answers TCP, but its backend pool is unhealthy. Which observations separate the two legs?",
+          "answer": "Take the front-end connection result and the load balancer's backend connection, health and routing evidence separately. The first connection cannot establish the health of the second path."
+        },
+        {
+          "kind": "Design",
+          "question": "When would you choose a collapsed core?",
+          "answer": "Use it when the campus scale and fault boundaries permit shared aggregation. Validate uplink and device failure capacity, assign ownership for both roles, and test that a maintenance event fits the service recovery budget."
+        }
+      ],
+      "readingMinutes": 6,
+      "prerequisites": [
+        "Recognize Ethernet frames and the IPv4 default gateway."
+      ],
+      "checklist": [
+        "Trace access, gateway, core, firewall and workload front end.",
+        "Mark each boundary with an owner and usable evidence.",
+        "Name a design in which the pictured role is placed differently."
+      ],
+      "references": [
+        "campus",
+        "nx-os",
+        "packet-video"
+      ]
+    },
+    {
+      "id": "3.5.2",
+      "title": "Choose switching families and operating models by role",
+      "description": "Compare typical Cisco Catalyst, Nexus and Meraki fits, then decide using the failure, management and operational requirements of the specific site.",
+      "tldr": [
+        "Catalyst and IOS XE are common in enterprise campus switching.",
+        "Nexus and NX-OS are a common data centre switching combination.",
+        "Meraki offers cloud-managed switching, and some Catalyst models also support dashboard management or monitoring."
+      ],
+      "why": "A migration often replaces operating habits as well as hardware. Compare support for local control, cloud access, authentication, feature parity, staged changes and evidence before agreeing to a fleet-wide choice.",
+      "concepts": [
+        {
+          "term": "Cisco Catalyst",
+          "meaning": "An enterprise switching portfolio often used for campus and branch. Cisco IOS XE is common on supported enterprise Catalyst platforms."
+        },
+        {
+          "term": "Cisco Nexus and NX-OS",
+          "meaning": "A data centre switching portfolio and network operating system. Validate the required fabric mode and feature support for the specific platform."
+        },
+        {
+          "term": "Cisco Meraki Dashboard",
+          "meaning": "A cloud management surface used by Meraki switches and supported Catalyst operating modes. Cloud management is separate from the physical path of user traffic."
+        },
+        {
+          "term": "Stock-keeping unit (SKU)",
+          "meaning": "A specific purchasable model or edition. Capabilities, optics, management modes, licenses and support dates can differ even within one named family."
+        }
+      ],
+      "mechanism": "List what the device must do in the data plane, then list how the team will configure, monitor and recover it. A campus access role may need endpoint power and port admission. A data centre leaf may need fabric scale, predictable throughput and a particular overlay. An operating model defines who can change or diagnose those features under normal and degraded conditions.\n\nDecide whether cloud-managed, cloud-monitored or locally managed operation meets the requirements. For dashboard options, verify management reachability and behavior under loss of that path. Observe local forwarding, new configuration availability, authentication and alerts separately. Avoid treating a dashboard status as proof about any one of them. For any procurement decision, check the exact model, software release, licensing and lifecycle in current vendor documentation.",
+      "diagram": "estate-roles",
+      "diagramFocus": "Pick access and fabric leaf as two different places in the diagram. For each, list three device requirements and one management failure to rehearse.",
+      "tradeoffs": [
+        {
+          "option": "Campus Catalyst with local operations",
+          "benefit": "Operations team can use its established configuration and recovery process for supported models.",
+          "cost": "The team owns software staging and local management availability.",
+          "when": "Campuses needing detailed local control and an experienced on-call team."
+        },
+        {
+          "option": "Data centre Nexus fabric",
+          "benefit": "Purpose fits scale and connectivity demands of a leaf-spine network.",
+          "cost": "Fabric design and operating skills add complexity.",
+          "when": "Workload fabrics with explicit routing, capacity and redundancy requirements."
+        },
+        {
+          "option": "Meraki dashboard-managed switching",
+          "benefit": "Central inventory and management across many locations.",
+          "cost": "Provisioning, visibility and configuration updates depend on management-plane behavior and licensing.",
+          "when": "Branch fleets with repeatable designs and verified disconnected operations."
+        }
+      ],
+      "example": "Alder pilots a common switch pattern at two small branches and tests a Nexus leaf pattern separately in the data centre. The branch checklist requires ports for phones and access points, wired access policy and fast replacement. The data centre checklist requires known fabric capacities and deterministic change verification. Both pilots record the supported feature release and how to reach the device during management loss.",
+      "exercise": "Write two requirements for the campus access switch and two for a fabric leaf. For each, specify an acceptance test instead of choosing a model name.",
+      "failure": {
+        "scenario": "A pilot branch shows the dashboard is unreachable while a cached local flow still passes. Another team assumes it is safe to remove all local recovery access.",
+        "decision": "Would you remove the local recovery path before the next maintenance window?",
+        "resolution": "Keep it until the team demonstrates what is available during isolation: existing and new client admission, forwarding, configuration, device replacement and observability. Document verified behavior for the exact mode and release and identify which recovery steps need dashboard access."
+      },
+      "explain": "Explain which operating questions change when the campus fleet shifts to dashboard management while the data centre remains on NX-OS.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Can a common Ethernet or IP standard make IOS XE and NX-OS configurations interchangeable?",
+          "answer": "No. Devices can interoperate across standard protocols, while command syntax, model support and operational workflows remain platform and release specific."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why does cloud-managed switching not imply cloud forwarding of all user traffic?",
+          "answer": "The management plane configures and observes devices. Local switching and routing can still happen onsite. Validate any feature that specifically tunnels or proxies user traffic."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The branch help desk loses dashboard access. What is a better question than 'Is the network down?'",
+          "answer": "Ask which existing and newly created client flows fail. Compare local switch status and endpoint tests with dashboard and controller reachability, since each observes a different plane."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Two model variants share the family name. How do you sign off their replacement?",
+          "answer": "Check port and power budget, supported software and optics, required features and licenses, lifecycle, and backward interoperation. Rehearse the migration and measure the important behaviors under failure."
+        },
+        {
+          "kind": "Design",
+          "question": "Could a simpler branch switch be preferable to the data centre model?",
+          "answer": "Yes. If a branch needs fewer ports, straightforward admission and an easy replacement model, specialized fabric features may add cost and skills for no service benefit. Prove the branch acceptance tests."
+        }
+      ],
+      "readingMinutes": 6,
+      "prerequisites": [
+        "Read the access, distribution, core and fabric role definitions."
+      ],
+      "checklist": [
+        "Separate forwarding, control and management requirements.",
+        "Verify current device and software support at the specific model level.",
+        "Run a disconnected management test with observable results."
+      ],
+      "references": [
+        "campus",
+        "nx-os"
+      ]
+    },
+    {
+      "id": "3.5.3",
+      "title": "Choose and trace a branch WAN or Azure connection",
+      "description": "Locate the transport, tunnel and routing endpoints for an SD-WAN overlay, a site-to-site VPN and ExpressRoute private peering.",
+      "tldr": [
+        "The underlay carries packets between WAN edges, and an overlay selects service paths across it.",
+        "A site-to-site VPN can terminate at Azure VPN Gateway, while ExpressRoute private peering uses the circuit and Microsoft edge before the Azure virtual network gateway in the illustrated model.",
+        "Path redundancy matters only when the links and the service dependencies actually survive the stated failure."
+      ],
+      "why": "A link light, a learned route and a working service measure different things. Drawing ownership at both ends makes future failover and firewall problems tractable.",
+      "concepts": [
+        {
+          "term": "WAN edge",
+          "meaning": "The customer device or virtual router at the edge of a site. An estate may include legacy ISR- or ASR-class Cisco devices. Verify whether a particular model and release supports the intended WAN role."
+        },
+        {
+          "term": "Underlay and overlay",
+          "meaning": "The underlying transports give edges connectivity. A software-defined wide area network (SD-WAN) overlay uses logical tunnels and policies to carry site-to-site service traffic over those transports."
+        },
+        {
+          "term": "Site-to-site VPN",
+          "meaning": "A virtual private network provides network-to-network encrypted transport in this design. In the example one endpoint is the branch edge and the other is Azure VPN Gateway."
+        },
+        {
+          "term": "ExpressRoute private peering",
+          "meaning": "A private routing connection into Microsoft over a circuit. A private circuit alone does not imply encryption of all application traffic."
+        },
+        {
+          "term": "Border Gateway Protocol (BGP)",
+          "meaning": "A routing protocol that exchanges reachable prefixes and attributes. Exchange and route preference must be verified in both directions."
+        }
+      ],
+      "mechanism": "A branch edge can send an inner application packet across a logical overlay tunnel. For that to work, the underlay must reach the remote edge and the overlay needs an eligible service route and live data path. Controllers can coordinate policy and routes. The WAN edges forward user traffic across the selected path. A public link can answer a probe while the overlay service route is absent or in the wrong routing context.\n\nA direct branch-to-Azure tunnel is a different choice. In the illustrated option, compatible customer equipment establishes a site-to-site tunnel with Azure VPN Gateway. In the campus ExpressRoute option, a provider circuit reaches the Microsoft edge and private peering exchanges approved network prefixes. The Azure ExpressRoute gateway connects that circuit path to the virtual network. Direct transit, a provider design and vendor virtual appliances have different endpoint ownership. Confirm the exact architecture before incident response.",
+      "diagram": "wan-variants",
+      "diagramFocus": "Compare the branch-to-DC overlay, branch-to-Azure VPN and campus-to-Azure ExpressRoute path. For each, point to its handoff and name the policy that still needs verification.",
+      "tradeoffs": [
+        {
+          "option": "Branch SD-WAN through a regional edge",
+          "benefit": "Multiple transports and consistent regional control can improve path options.",
+          "cost": "Requires policy, edge and control-plane operations plus a regional dependency.",
+          "when": "Many branches sharing traffic priorities and operational standards."
+        },
+        {
+          "option": "Direct site-to-site VPN to Azure",
+          "benefit": "Can provide a straightforward encrypted path over available internet transport.",
+          "cost": "Quality and throughput depend on the chosen internet path, edge, gateway and sizing.",
+          "when": "Sites whose workloads tolerate the measured path."
+        },
+        {
+          "option": "ExpressRoute private peering",
+          "benefit": "Dedicated circuit connectivity and a defined provider handoff.",
+          "cost": "Provisioning, cost and path diversity need coordination and do not automatically solve encryption or firewall policy.",
+          "when": "Sustained or sensitive traffic with a demonstrated circuit need."
+        }
+      ],
+      "example": "During a migration Alder keeps branch-to-DC Records on its overlay. Campus traffic for the new Records Azure listener uses ExpressRoute via the customer and Microsoft edges. A small branch pilot reaches the same private listener over a separate Azure VPN gateway. Operations records one expected forward route and one return route for each scenario. It tests latency, loss, path preference and application response on the surviving path after removing each intended transport in the pilot.",
+      "exercise": "Draw two transport-underlay links under one branch overlay. Then redraw the upward connection for direct VPN and ExpressRoute and mark every service owner and handoff.",
+      "failure": {
+        "scenario": "The broadband line and the site-to-site tunnel both show as up. The branch cannot open the private Records listener after a routing policy change.",
+        "decision": "Should operations declare a healthy WAN, change tunnel settings, or check selected routes and policy at both ends?",
+        "resolution": "Check the branch forwarding table and Azure effective route for the source and destination prefixes, then inspect VPN and firewall flow evidence. An established tunnel confirms endpoint connectivity for the tunnel, but it can carry no usable route or no allowed service flow."
+      },
+      "explain": "Describe the same branch request over the data centre overlay and the Azure VPN alternative, then explain what ExpressRoute changes for the campus path.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "How can the underlay be healthy when the overlay is broken?",
+          "answer": "The edges can reach each other across the transport while tunnel state, overlay policy or a service route is missing. Verify each plane independently."
+        },
+        {
+          "kind": "Concept",
+          "question": "Where does the illustrated Azure site-to-site tunnel terminate?",
+          "answer": "At the compatible network device on the branch side and Azure VPN Gateway on the Azure side. Traffic can still traverse inspection and routing inside Azure after decapsulation."
+        },
+        {
+          "kind": "Scenario",
+          "question": "ExpressRoute BGP is up, but a return flow uses the VPN. What do you compare?",
+          "answer": "Compare the learned prefixes and selected return route, including longest prefix and any routing preferences. Prove that the surviving path reaches the expected firewall state."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Two branch transports share a building entry. What failure does this reveal?",
+          "answer": "A cut at the shared entry could kill both. Verify diversity at circuits, edge power, carriers and relevant regional handoffs, then rehearse the outage assumption."
+        },
+        {
+          "kind": "Design",
+          "question": "When might routing cloud traffic through a data centre be justified?",
+          "answer": "Central economic or inspection requirements might justify it if extra distance and dependence fit the service target. Compare the direct and data centre paths with measured failure capacity and enforce equivalent policies where needed."
+        }
+      ],
+      "readingMinutes": 6,
+      "prerequisites": [
+        "Recall Azure hub inspection and spoke routing from Session 2."
+      ],
+      "checklist": [
+        "Label underlay, overlay and each logical endpoint.",
+        "Record routes and paths in both directions.",
+        "State the service acceptance check beyond link and tunnel health."
+      ],
+      "references": [
+        "wan-design",
+        "hybrid"
+      ]
+    },
+    {
+      "id": "3.5.4",
+      "title": "Separate network admission, segmentation and VPN enforcement",
+      "description": "Distinguish where ISE-assisted access is granted, where a stateful firewall sees a workload flow, and where an encrypted tunnel ends.",
+      "tldr": [
+        "The access switch can enforce an authorization result returned by Cisco ISE.",
+        "A stateful firewall admits or denies a flow at a routed boundary and maintains connection state.",
+        "A VPN gateway can terminate a tunnel, after which the traffic still needs the intended routes and policy."
+      ],
+      "why": "An access decision, a firewall permit and an application identity decision can all succeed or fail independently. A boundary diagram should say what each one proves.",
+      "concepts": [
+        {
+          "term": "Cisco Identity Services Engine (ISE)",
+          "meaning": "An example authentication and policy decision service. The network access device applies the authorization result supported by its configuration."
+        },
+        {
+          "term": "802.1X and RADIUS",
+          "meaning": "802.1X provides port-based access control. A wired endpoint exchanges the Extensible Authentication Protocol (EAP) over the local network with the switch. The switch usually carries this exchange to a remote authentication service using RADIUS."
+        },
+        {
+          "term": "Stateful firewall",
+          "meaning": "An enforcement point that tracks permitted connections and can drop unexpected traffic. ASA and Firewall Threat Defense are different Cisco software options; verify implementation details on the installed platform."
+        },
+        {
+          "term": "VPN concentrator",
+          "meaning": "A physical, virtual or managed service that terminates tunnels. Its tunnel endpoints, route ownership and allowed traffic need explicit design."
+        },
+        {
+          "term": "Routing symmetry",
+          "meaning": "For stateful inspection, both directions must reach a device or group with the necessary state. A supported active or clustered architecture can share state, and exact behavior needs testing."
+        }
+      ],
+      "mechanism": "During wired access admission, the switch is the authenticator. It exchanges EAP over LAN with the endpoint and, in this design, uses RADIUS with ISE. The result can select a VLAN or access control list. The access device enforces it; ISE does not sit on the application forwarding path. Network admission answers whether the device can use a permitted network segment, while workload authorization answers what an authenticated user can do inside the application.\n\nStateful inspection later checks a new flow against policy and can match its replies to recorded connection state. If return traffic uses another independent firewall, that device can drop it despite a successful forward allow. VPN termination is another boundary. A firewall or a dedicated gateway can perform it, but encrypted transport does not replace inter-zone rules or application authentication after the tunnel endpoint.",
+      "diagram": "identity-state",
+      "diagramFocus": "Start with the dotted side conversation to ISE, then trace the admitted client to the firewall and test the asymmetric return alternative.",
+      "tradeoffs": [
+        {
+          "option": "Access-layer admission",
+          "benefit": "Controls network access close to the endpoint and limits unauthenticated access.",
+          "cost": "Requires compatible clients, policy availability and careful exceptions for devices with different capabilities.",
+          "when": "Managed wired endpoints with an explicit fallback policy."
+        },
+        {
+          "option": "Central stateful inspection",
+          "benefit": "Consistent policy and common evidence at key routed transitions.",
+          "cost": "Shared capacity and route symmetry become important failure dependencies.",
+          "when": "Well-defined trust zones and an operated central control point."
+        },
+        {
+          "option": "Distributed enforcement plus workload authorization",
+          "benefit": "Contains some failures and narrows policy toward the resource.",
+          "cost": "Policy consistency, coverage and operational complexity require proof.",
+          "when": "Multiple sites or workload groups with meaningful local boundaries."
+        }
+      ],
+      "example": "An Alder contractor connects in a restricted network role. The switch records the authorization result after consulting ISE. The routed firewall permits the full staff client network to the private Records listener but denies the contractor route by design. The help desk explains why successful admission and correct DNS are compatible with the firewall deny. If contractor access is a requirement, the owner first decides a scoped service and identity policy.",
+      "exercise": "For a remote maintenance client, label the tunnel endpoint, route boundary, firewall rule and application account check. Mark which system owns each decision and where logs join by timestamp and flow.",
+      "failure": {
+        "scenario": "After a route change, firewall A logs allowed new TCP connections. The server sees those requests and replies, yet the client times out. Firewall B records packets without state.",
+        "decision": "Should you request a wider permit rule or restore the intended return path first?",
+        "resolution": "Restore or verify a supported stateful return path. The evidence shows authorization of the new connection on A and missing state on B. Demonstrate the same source and destination pair can complete a new and established flow without weakening inspection."
+      },
+      "explain": "Explain one access admission failure, one firewall state failure and one application authorization failure without mixing up their enforcement points.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Does an ISE allow mean that the workload's firewall or application must allow the user?",
+          "answer": "No. The switch applies a network authorization outcome. Workload routing, firewall policy and application-level permissions are separate gates."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why does a new flow through firewall A need usable state on its return path?",
+          "answer": "The firewall remembers the first accepted connection. A reply arriving at an independent device that lacks the connection can look unsolicited and be discarded."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An endpoint lands in the wrong VLAN after successful authentication. Which record do you start with?",
+          "answer": "Inspect the applied authorization result on the access device and compare it with the matching ISE policy result. Then check that the assigned VLAN and addressing policy exist at that site."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A VPN shows an encrypted tunnel but the internal service is blocked. Where does inspection begin?",
+          "answer": "Check the effective route and policy after the tunnel terminator and follow the return route. Tunnel establishment proves the encrypted transport is up, not that a particular service can be reached."
+        },
+        {
+          "kind": "Design",
+          "question": "What would you require before replacing two firewalls with an active cluster design?",
+          "answer": "Demonstrate state handling during failure and maintenance, both traffic directions, expected NAT behavior if translation applies, retained security policy and capacity under the loss case."
+        }
+      ],
+      "readingMinutes": 6,
+      "prerequisites": [
+        "Know where access switching and inter-segment routing occur."
+      ],
+      "checklist": [
+        "Separate policy decision and enforcement roles.",
+        "Verify inspection in both directions.",
+        "Name the state, route and application evidence for an allowed flow."
+      ],
+      "references": [
+        "identity",
+        "firewall",
+        "hybrid"
+      ]
+    },
+    {
+      "id": "3.5.7",
+      "title": "Walk a private Records request from laptop to listener",
+      "description": "Follow IPv4 addressing, name resolution, local neighbor discovery, forwarding, inspection and application response, then change the path for a branch or Azure destination.",
+      "tldr": [
+        "An admitted host needs a valid lease or static configuration and the correct service address.",
+        "A name lookup returns an IP address, while ARP resolves the next hop on a local IPv4 Ethernet link.",
+        "Follow the request and reply through the intended physical or logical route to prove the service."
+      ],
+      "why": "A single failed browser request can originate in port admission, DHCP, DNS, Ethernet, route policy, firewall state or the backend. Observing the earliest unproven boundary gives a focused next action.",
+      "concepts": [
+        {
+          "term": "Dynamic Host Configuration Protocol (DHCP)",
+          "meaning": "A service that can lease an IPv4 address and provide a subnet mask, gateway and resolver configuration. A relay can carry requests from a client subnet to a remote server."
+        },
+        {
+          "term": "Domain Name System (DNS)",
+          "meaning": "A lookup system. In this case the resolver returns the expected private IPv4 address for a service name."
+        },
+        {
+          "term": "Address Resolution Protocol (ARP)",
+          "meaning": "Local IPv4 Ethernet resolution from a directly reachable next-hop IP address to a MAC address. IPv6 uses Neighbor Discovery."
+        },
+        {
+          "term": "Forwarding and route preference",
+          "meaning": "Routers choose the most specific matching entry from the relevant installed forwarding routes. Equal specificity and the route installed depend on platform routing decisions."
+        },
+        {
+          "term": "TCP and TLS",
+          "meaning": "A Transmission Control Protocol connection starts with a handshake. An HTTPS request also needs successful negotiation of Transport Layer Security and the expected application response."
+        }
+      ],
+      "mechanism": "The managed laptop joins a closed-mode wired port in Alder's campus. After the access switch applies its authorization, the laptop can request its configuration. A distribution gateway relays DHCP when the server is on a different subnet. The resulting lease supplies 10.10.10.23/24, gateway 10.10.10.1 and resolver 10.24.0.53. Other access designs allow a restricted set of traffic before 802.1X completes, so this order is a property of this example.\n\nFor this DC test, records-dc.alder.example resolves to 10.40.16.20. Since the destination is off subnet, the laptop needs an Ethernet destination for its gateway. ARP resolves 10.10.10.1 locally. An off-subnet DNS request can require that same ARP step earlier, and a current neighbor entry can avoid a fresh exchange. For the application packet, the frame destination is the gateway MAC and the enclosed IPv4 destination is still 10.40.16.20. At a normal routed hop the device decrements the IP time to live and builds a new link frame. The endpoint IPs normally remain until a network address translation, proxy or tunnel introduces another layer or connection.\n\nOn the expected DC path, the distribution gateway selects the route toward the core, and traffic crosses the DC firewall and fabric toward a service front end. The reply must complete the listener, routing and state checks. For the Azure variant, the intended private DNS answer is 10.42.16.20, the route leads to the selected ExpressRoute or VPN endpoint and traffic reaches the production spoke through the hub inspection path. For a branch-to-DC variant, the branch and DC WAN edges provide the overlay leg. In every case distinguish an observed device output from a path inferred from the drawing.",
+      "diagram": "ipv4-walk",
+      "diagramFocus": "At each step, say what the observation rules in and what it cannot prove. Then take the same test case over one branch or Azure path.",
+      "tradeoffs": [
+        {
+          "option": "Trace from the endpoint outward",
+          "benefit": "Fast isolation of join, address, resolver and local neighbor problems.",
+          "cost": "Endpoint evidence alone cannot prove the far-side response path.",
+          "when": "Failures limited to one device, role or location."
+        },
+        {
+          "option": "Trace between matched boundary observations",
+          "benefit": "Correlates transport path, firewall state and receiver evidence.",
+          "cost": "Needs agreement on timestamps, flow identity and access to logs or a lawful capture point.",
+          "when": "Several users are affected or a recent routing change is suspected."
+        },
+        {
+          "option": "Run a real application probe",
+          "benefit": "Proves the listener, TLS and outcome the user actually needs.",
+          "cost": "A failed probe alone has weak diagnosis and a probe may exercise only one path.",
+          "when": "Acceptance and recovery checks with a scoped test from each relevant segment."
+        }
+      ],
+      "example": "Run the campus-to-DC simulator baseline. It prints the leased data, the approved DNS answer, a gateway MAC and the selected prefix. A display of the first frame contains both 02:00:00:10:00:01 and 10.40.16.20. The first value identifies the next Ethernet receiver. The second identifies the end destination for IP routing in this no-translation path. A successful run records expected return state separately.",
+      "exercise": "In the lab, compare campus-dc, branch-dc, campus-azure and branch-azure. Then break one layer at a time and name the first failed boundary before looking at the program output.",
+      "failure": {
+        "scenario": "Alder's campus laptop resolves the approved private IP for Records after a change. The access switch learns the correct client MAC and the laptop resolves its gateway. The selected forwarding entry is the generic 10.0.0.0/8 transit route instead of the expected /24.",
+        "decision": "Do you clear DNS caches, change access membership, or investigate what happened to the specific route?",
+        "resolution": "Check the installed route and the intended source of the specific route. The DNS, VLAN and neighbor evidence already passed for this observation. Compare what the gateway learned, what policy accepted, and what it installed. Then test the original HTTPS request and its return after recovery."
+      },
+      "explain": "Without reading, sketch the local link, first router, firewall and listener. Describe exactly which IP and MAC the first Ethernet frame targets, and what would differ for an on-link peer.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does ARP resolve for an off-subnet IPv4 service?",
+          "answer": "The sender resolves the local gateway or next-hop address to a MAC on that Ethernet segment. DNS may have supplied the distant service IP, which is not the ARP target."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why can ARP precede the DNS exchange in a packet capture?",
+          "answer": "An off-subnet resolver also needs a routed path. If the local gateway neighbor is absent, the host resolves it before sending its DNS query. A cache can also remove either exchange from a particular capture."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The resolved address and route look correct, but the first hop has no matching neighbor entry. What do you test?",
+          "answer": "Inspect the local VLAN, link and gateway access. Compare the expected gateway IP with the local ARP request and response. No usable neighbor can prevent the packet from even reaching a later firewall."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The server sees the SYN and replies, but the laptop never sees the SYN-ACK. What's the next evidence?",
+          "answer": "Correlate the reply through the reverse forwarding path and firewall state, including translation if used. Then compare captures at a receiving endpoint and an inspection point with matching timestamps."
+        },
+        {
+          "kind": "Design",
+          "question": "What would an acceptance test cover during DC-to-Azure transition?",
+          "answer": "Test the DNS answer, forward and return route, policy and actual HTTPS response from each required campus and branch segment. Include intended failover paths and targeted blocked traffic. Record an owner and rollback threshold for each deviation."
+        }
+      ],
+      "readingMinutes": 7,
+      "prerequisites": [
+        "Know the path roles, network admission design and Azure gateway alternatives."
+      ],
+      "checklist": [
+        "Explain what each lookup returns and where it operates.",
+        "Trace one path in both directions with a named failure boundary.",
+        "Name the actual application request that proves recovery."
+      ],
+      "references": [
+        "campus",
+        "identity",
+        "firewall",
+        "hybrid",
+        "packet-video"
+      ]
+    },
+    {
+      "id": "3.5.9",
+      "title": "Ask architecture questions that expose failure boundaries",
+      "description": "Turn claims about redundancy, oversubscription, observability and cloud migration into checks with specific failure cases and measurable impact.",
+      "tldr": [
+        "Redundant boxes can still share power, fiber, software, state or people.",
+        "Measure peak and degraded-path load against the capacity that remains after a loss.",
+        "A cloud equivalent earns its label by meeting the same forwarding, policy and operational tests."
+      ],
+      "why": "An inventory lists parts. To approve change or migrate a service, the architect needs the failure the design can survive, the evidence that shows it, the affected users and the rollback trigger.",
+      "concepts": [
+        {
+          "term": "Failure domain",
+          "meaning": "A set of components that can fail together because they share a dependency."
+        },
+        {
+          "term": "Blast radius",
+          "meaning": "The users, segments, services or regions that can be affected by a fault or a specific change."
+        },
+        {
+          "term": "Oversubscription",
+          "meaning": "An offered access capacity or assumed peak divided by shared onward capacity. State which numerator and failure case you use."
+        },
+        {
+          "term": "Simple Network Management Protocol (SNMP)",
+          "meaning": "A management protocol that can collect device counters and status. A long polling interval may miss short queue spikes."
+        },
+        {
+          "term": "Streaming telemetry",
+          "meaning": "Measurements exported from devices at configured cadences or on change. More granular data helps, but collection coverage, storage, time alignment and interpretation still matter."
+        }
+      ],
+      "mechanism": "Draw the path and adjacent failure domains with enough detail to name the thing you can remove. Record normal conditions and one credible degraded condition, then verify what remains. Calculate nominal and surviving capacity for each shared hop and independently measure actual load, burst patterns, queue drops, packet loss and service response. Verify hash-based traffic distribution and per-flow constraints before treating parallel links as one bulk pool for a single flow.\n\nFor a routing, security policy or management change, identify which locations and service classes might be affected. Stage to a small cohort, lock down rollback steps and collect pre- and post-change observations. Interface counters and telemetry show different aspects of behavior. Compare them with route and policy state and a probe from the same segment. For a cloud migration, map equivalent policy, DNS, capacity and operations responsibilities, not just device names. Test disruption on the target path and plan a decision to revert based on a time limit and observable service degradation.",
+      "diagram": "wan-variants",
+      "diagramFocus": "Circle observations needed at the branch edge, provider handoff and hub inspection layer. Mark which failure would remove both supposedly redundant paths.",
+      "tradeoffs": [
+        {
+          "option": "Centralize inspection or shared routing",
+          "benefit": "One operational team and policy point can simplify enforcement.",
+          "cost": "A capacity shortage, control error or maintenance event may affect many sites.",
+          "when": "Shared service is sized and tested for degraded operation."
+        },
+        {
+          "option": "Distribute by failure domain",
+          "benefit": "A well-bounded change or fault can affect fewer sites.",
+          "cost": "Replicated policy, management and state need verification across sites.",
+          "when": "Estate scale or outage tolerance warrants independent sections."
+        },
+        {
+          "option": "Migrate with a parallel test path",
+          "benefit": "Compare real service and failure evidence before committing traffic.",
+          "cost": "Temporary cost, duplicate routing choices and rollback obligations.",
+          "when": "Complex workloads can be moved in small cohorts with definite exit criteria."
+        }
+      ],
+      "example": "Alder considers eight 10 Gbps access links behind two 25 Gbps uplinks. The nominal access-to-uplink line-rate ratio is 80/50, or 1.6:1, under ideal use of both. With one uplink down it becomes 80/25, or 3.2:1. A measured busy period of 30 Gbps could exceed the surviving link by 5 Gbps even if it fits normal operation. The team verifies how traffic shares links and looks for queue loss and client request latency during a controlled failure test. The ratio alone predicts neither flow placement nor observed loss.",
+      "exercise": "Write a four-line readiness decision for migrating one branch cohort to Azure. Include a measured success criterion, a shared failure assumption, a named owner and a rollback threshold.",
+      "failure": {
+        "scenario": "A pilot dashboard reports low average utilization and all paths green. At month end, some HTTPS requests time out during backup bursts after one uplink goes down.",
+        "decision": "Do you keep the prior acceptance result or measure a different condition before expanding the rollout?",
+        "resolution": "Pause expansion and replay the degraded-load case within a safe test scope. Compare queue drop counters and short-interval load from the surviving link, confirm the flow's actual path and run customer-relevant probes. Revise capacity, scheduling or service priorities and rerun against the measured acceptance target."
+      },
+      "explain": "Use the ratio example and name one shared fate, one useful evidence source and one rollback trigger in a migration review.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why is diverse hardware not the same as diverse service paths?",
+          "answer": "Both devices may share a power feed, management control, building entrance or state dependency. Prove independence for the specific failure being considered."
+        },
+        {
+          "kind": "Concept",
+          "question": "What is the one-uplink-loss line-rate ratio in the example?",
+          "answer": "The access line-rate sum stays 80 Gbps and shared capacity drops to 25 Gbps, so the ratio is 3.2:1. Use measured offered load and queue evidence to assess actual risk."
+        },
+        {
+          "kind": "Scenario",
+          "question": "SNMP utilization looks fine, but a short policy burst hurts service. What should you collect?",
+          "answer": "Short-interval per-interface and queue telemetry, relevant drops and service latency measurements aligned with the change. A long average can hide a burst."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The new hub path passes a test from a campus but a branch is isolated. Is it ready for a branch rollout?",
+          "answer": "No. Test each intended source segment, accepted and rejected flows, reply routing and the degraded path. Use the existing pilot result only for its measured scope."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you make the rollback gate objective?",
+          "answer": "Specify which cohort is affected, a target loss or failure rate over a defined sample window, a clear decision owner and a timed restore procedure. Recheck both routing and a real service probe after rollback."
+        }
+      ],
+      "readingMinutes": 6,
+      "prerequisites": [
+        "Read the route, firewall and hybrid path mechanisms earlier in this session."
+      ],
+      "checklist": [
+        "Name the exact loss event and shared dependencies.",
+        "Calculate or measure surviving capacity with appropriate scope.",
+        "Tie a change decision to a service test, owner and rollback trigger."
+      ],
+      "references": [
+        "campus",
+        "nx-os",
+        "wan-design",
+        "hybrid",
+        "firewall"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "In the depicted campus topology, which role first routes traffic out of the client VLAN?",
+      "options": [
+        "Campus access point",
+        "Campus distribution gateway",
+        "Data centre fabric spine",
+        "Records front end"
+      ],
+      "correct": 1,
+      "explanation": "The distribution gateway owns the client subnet in this design. In a routed-access campus that role can move closer to the endpoint."
+    },
+    {
+      "question": "Which statement makes a reliable Cisco switching choice?",
+      "options": [
+        "A family name guarantees all features across releases.",
+        "Use data centre switches on every port to reduce failure domains.",
+        "Dashboard reachability determines all user forwarding.",
+        "Specify the role and test the exact model, software and management mode."
+      ],
+      "correct": 3,
+      "explanation": "Roles, feature requirements and operational evidence drive the choice. Product names and management capabilities can overlap and change."
+    },
+    {
+      "question": "A branch underlay can reach a remote edge. What still needs verification?",
+      "options": [
+        "The overlay tunnel and service route, plus the workload return path.",
+        "Only whether the provider edge has carrier.",
+        "The endpoint must use the remote listener's MAC.",
+        "Nothing if it is a dedicated carrier link."
+      ],
+      "correct": 0,
+      "explanation": "The underlay carries transport traffic. Overlay health, selected service routes and workload reachability still need separate observations."
+    },
+    {
+      "question": "In the direct branch-to-Azure VPN example, where is the Azure tunnel endpoint?",
+      "options": [
+        "The Azure application listener",
+        "The campus core switch",
+        "Azure VPN Gateway",
+        "A data centre workload leaf"
+      ],
+      "correct": 2,
+      "explanation": "The example network-to-network tunnel ends at the branch VPN device and Azure VPN Gateway. Azure routes and policy still apply after it terminates."
+    },
+    {
+      "question": "What can an 802.1X success establish in this design?",
+      "options": [
+        "Authorization inside the application.",
+        "A network role applied at the access edge when policy succeeds.",
+        "End-to-end HTTPS success.",
+        "A guarantee of a service firewall permit."
+      ],
+      "correct": 1,
+      "explanation": "The access switch enforces network admission. Application authorization, routing and firewall policy are independent."
+    },
+    {
+      "question": "An IPv4 laptop sends to a private listener on a different subnet. Which addresses go in its first Ethernet frame and IP packet?",
+      "options": [
+        "Frame to the DNS resolver MAC, packet to the gateway IP.",
+        "Frame and packet both target the private listener directly.",
+        "Frame to the remote firewall MAC, packet to the local DNS server.",
+        "Frame destination is the local gateway MAC, packet destination is the listener IP."
+      ],
+      "correct": 3,
+      "explanation": "Ethernet delivery identifies a receiver on the local segment. The IP destination still identifies the service across the routed network."
+    },
+    {
+      "question": "The expected /24 route is missing and the router chooses a matching /8. What is the most direct next investigation?",
+      "options": [
+        "Check the expected route advertisement and its import or installation policy.",
+        "Clear every host's DNS cache.",
+        "Replace the access points.",
+        "Disable stateful inspection."
+      ],
+      "correct": 0,
+      "explanation": "That output shows a routing decision. Compare the source, policy and installed route for the more specific path and then verify the service."
+    },
+    {
+      "question": "The firewall passes a new connection on A. The reply reaches independent device B and is dropped. Which change best fits the evidence?",
+      "options": [
+        "Enable access on all application ports.",
+        "Choose a different DNS name.",
+        "Restore the intended return path or verify supported state sharing.",
+        "Move DHCP to the data centre fabric."
+      ],
+      "correct": 2,
+      "explanation": "The problem is return connection state, not absence of a forward permit. Preserve inspection while correcting routing or state ownership."
+    },
+    {
+      "question": "Eight 10 Gbps access links share two 25 Gbps uplinks. What is the line-rate ratio after one uplink fails?",
+      "options": [
+        "0.625:1",
+        "1.6:1",
+        "2:1",
+        "3.2:1"
+      ],
+      "correct": 3,
+      "explanation": "Nominal access capacity is 80 Gbps and surviving uplink capacity is 25 Gbps. This bound needs measured demand, path distribution and service tests."
+    },
+    {
+      "question": "Which evidence best supports expanding a branch migration pilot?",
+      "options": [
+        "A successful application response plus route, DNS and firewall evidence for required cohorts during normal and degraded operation.",
+        "A green management dashboard only.",
+        "A working campus probe without any branch testing.",
+        "The public SKU naming matches the device list."
+      ],
+      "correct": 0,
+      "explanation": "The acceptance evidence must cover actual service paths, required source segments and the failure conditions the migration promises to survive."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Which job belongs to a campus access switch?",
+      "back": "Attach endpoints to the intended network and enforce supported port policy. It can also route if designed as routed access."
+    },
+    {
+      "front": "What does an ISE response enable?",
+      "back": "An access policy result for the enforcing network device. It does not by itself admit the application flow."
+    },
+    {
+      "front": "What differs between a forwarding and management plane?",
+      "back": "Forwarding moves traffic. Management configures and observes the devices that forward it."
+    },
+    {
+      "front": "What evidence proves overlay function beyond an up circuit?",
+      "back": "An eligible service route and data packet delivery through the expected tunnel, followed by the application response."
+    },
+    {
+      "front": "Where does the example branch-to-Azure VPN end?",
+      "back": "On customer VPN equipment and Azure VPN Gateway. The hub still applies effective routes and policy."
+    },
+    {
+      "front": "What can DHCP supply in an IPv4 lease?",
+      "back": "A client address and network parameters such as subnet mask, default gateway and resolver."
+    },
+    {
+      "front": "What is the ARP target for an off-subnet IPv4 listener?",
+      "back": "A directly reachable gateway or next hop on the sender's Ethernet segment."
+    },
+    {
+      "front": "Which address remains the destination of an ordinary routed IP packet?",
+      "back": "The service IP normally remains. The Ethernet destination changes at each routed link; NAT, tunnels and proxies need separate interpretation."
+    },
+    {
+      "front": "What makes asymmetric return traffic fail at a firewall?",
+      "back": "A different independent firewall may not have matching state for the flow created on the first device."
+    },
+    {
+      "front": "What is a credible diversity claim?",
+      "back": "The surviving path and its shared dependencies have been checked against a named failure and measured with the service workload."
+    },
+    {
+      "front": "How do you assess oversubscription during failure?",
+      "back": "Use offered demand and surviving capacity, then observe flow placement, queue drops and service latency under the stated condition."
+    },
+    {
+      "front": "How does a cloud migration acceptance gate work?",
+      "back": "Test the exact source cohorts, name resolution, routing and return path, inspection and application response with defined failure and rollback thresholds."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Start with the failed Records request",
+        "text": "Imagine your first morning at Alder with a ticket that simply says, \"Records doesn't work from the branch.\" The laptop has a Wi-Fi icon, and the branch dashboard is green. Neither observation tells you where the request stopped. A useful packet walk begins by naming the actual request. You need the client and its network role, the service name, the intended IP address, the protocol and port, and what counts as a successful result. Here the permitted user opens an HTTPS endpoint and gets the expected Records response. A network ping is useful extra evidence, but it cannot stand in for that response.\n\nCreate two blank lines on paper, one for the path toward the service, and one for the reply. Above the first line write the access decision, the lease, and the service address. For each observation later, ask which device provided it and what it means. You are building a case from the trace rather than accepting the diagram as a measurement. In a real estate, record a shared time window and an approved identifier for the flow, then use the smallest capture scope that can answer the question.\n\n[Pause for 10 seconds.] Say the exact request and what would prove it succeeded, without relying on a status colour."
+      },
+      {
+        "title": "01:32 · Understand the equipment before comparing models",
+        "text": "At the campus edge a wired client attaches to a switch port, and a wireless client attaches through an access point. In the classroom diagram the wireless traffic is forwarded locally. An estate that tunnels wireless traffic can present a different point for policy and captures. Ask where frames break out before you ask which switch learns the client. Alder puts its wired client gateway in the distribution layer. The distribution aggregates access switches and handles the routed boundary for the staff segment. The campus core provides fast paths between those blocks and other zones. At a small site, one logical pair or device can perform multiple roles. A routed access design can also move the gateway to the edge.\n\nAfter the core, the policy point admits an approved flow toward the data centre. The fabric border has external routing connections. A spine provides paths between leaf switches, and the leaf on the service side attaches the workload network. A front end might proxy a connection to a backend or balance it in another way. If TCP reaches a front end, prove its backend behavior separately rather than assuming your client packet continued unchanged.\n\nThis is why a family name is the wrong starting point for a bill of materials. Catalyst with IOS XE is a common campus combination. Nexus with NX-OS is a common data centre combination. Meraki offers cloud-managed switching, and certain Catalyst models can participate in dashboard management or monitoring. What matters is the selected model and software, handling of local traffic, the way operators change the configuration, the features they can verify and what they can do during a management interruption. Product details and support dates change. Verify them when you make the decision."
+      },
+      {
+        "title": "03:32 · Join, name, neighbor, route",
+        "text": "Now follow a laptop in Alder's fictional closed-mode wired campus. The laptop and the switch exchange authentication messages over the local link. The switch consults the identity policy service over RADIUS, then applies the assigned network role. This is one explicit policy design. A different access policy can permit a limited set of traffic while authentication is pending, so a lease can be observed in another order. Check the actual port policy and timestamps. Successful port authentication can grant access to the assigned network. It does not authorize an application account or make a later security rule permit a flow.\n\nThe laptop gets a lease in the staff network. Read the address, subnet mask, default gateway and configured resolver. If the server is beyond a routed boundary, a configured gateway or relay can carry the DHCP exchange to it. The resolver then supplies an address for the requested service. A reply from DNS is a useful observation, but you must compare the answer with what this network is supposed to receive. The production name can be designed to return a different address from a public resolver or a different network location.\n\nThe app address is outside the client subnet. The laptop sends the first app frame toward its gateway and needs that local recipient's MAC address. ARP resolves the gateway's IPv4 address on this Ethernet link. The service IP is the destination carried in the packet inside the frame. The resolver can be off subnet too, so the gateway neighbor may already be in the cache before the DNS exchange. On each ordinary routed hop on Ethernet, look for a new link header. The time-to-live field changes, while the destination IP normally stays the same until a defined translation, proxy or tunnel behavior changes what you are observing.\n\nA router looks up the destination in its installed forwarding table. A more specific subnet entry is preferred to a matching broad transit route. If the specific entry is missing, the broader entry may be perfectly valid for other traffic and wrong for this service. You should ask what happened to that specific piece of reachability, not clear name caches in a hurry.\n\n[Pause for 10 seconds.] For an off-subnet application, name the first frame's destination MAC and the enclosed packet's destination IP."
+      },
+      {
+        "title": "06:16 · Change the path without changing the method",
+        "text": "In the campus to data centre case, once the distribution gateway has selected its route, the illustrated traffic moves through the core, inspection and the data centre fabric. Trace the customer-facing connection, and check both the service listener and any operation the front end makes toward a backend. Keep the request and reply visible in your notes.\n\nNow move the user to a branch. An underlay such as broadband or private carrier transport gives WAN edges a way to reach each other. An SD-WAN overlay tunnel carries the service packet above it. A controller can distribute policy and reachability, but the WAN edges forward the user packets. A healthy broadband path can coexist with a missing overlay route or unavailable tunnel. For the data centre case identify the branch edge, chosen path, data centre edge and the route to the firewall after the tunnel ends. In an incident, verify underlay status, overlay state and the intended service flow as separate observations.\n\nFor Azure you may choose a direct encrypted site-to-site connection from a branch device to Azure VPN Gateway. A campus with a provider-delivered ExpressRoute circuit has a different handoff. The customer edge and Microsoft edge participate in private routing over the circuit, and the ExpressRoute gateway connects to the virtual network. A private circuit is not a promise of encryption for every flow. Decide separately what encryption the service needs. The hub still needs a route and inspection policy, and the workload network still needs the private route back. Each extra technology adds another owner and another measurement boundary.\n\n[Pause for 8 seconds.] Explain what an underlay being up, a tunnel being established, and a Records request succeeding each prove."
+      },
+      {
+        "title": "08:18 · A reply arrives at the wrong firewall",
+        "text": "Consider a failure drill. A beta branch is moved onto a new WAN path. The laptop resolves the expected private address, the first next hop is reachable, and the firewall logs show that a new connection was admitted. The workload sees the request arrive and attempts to reply. At the client, there is still only a timeout. It is tempting to add a wider permit because the user sees a network failure. But the available evidence already includes a forward permit.\n\nCompare the reply at the workload, the selected reverse route and the device that received the returning packets. In the drill the reply goes to an independent firewall that did not see the new connection. It has no matching connection entry. The path is routed, but the state required to admit the reply is missing. On platforms and designs that synchronize the required state, a different physical unit may be valid. Verify actual state ownership rather than inferring it from the number of boxes. The corrective decision here is to restore the intended reverse routing, or validate an explicitly supported stateful design. Re-run the original service probe after repair and record that unrelated sources remain denied.\n\nWhen you try the local lab, select an asymmetric return fault. It prints the expected and observed state owner. This is a simulation, so your professional exercise is to say which real routing and policy observations would replace each printed line."
+      },
+      {
+        "title": "09:53 · Turn the trace into an architecture decision",
+        "text": "Finally, take the same method into an architecture review. You want a dual-link design. Two links can still share a duct, power circuit, upstream router, operator or policy change. Draw the failure you promise to survive and identify the resource that remains. Alder measures eight ten gigabit access links sharing two twenty-five gigabit uplinks. When both onward links are available the line-rate ratio is eighty divided by fifty. With one link gone it becomes eighty divided by twenty-five. Those are bounds, not throughput guarantees for an actual application. Traffic placement can be uneven and individual flows do not necessarily use both links. Measure actual peaks, short-lived queues and client response on the surviving path.\n\nPick complementary observations. Interface polls tell you about errors and traffic totals. Streaming telemetry can provide shorter-interval queue or flow observations where the equipment and collector support them. A routing table tells you which path is selected, and a firewall connection log tells you what the device saw and decided. The real application probe tests the outcome. Align the records in time and avoid changing more than one variable in a pilot failure drill.\n\nFor a cloud move, compare the old and new mechanisms instead of mapping box labels. Ask what owns each route, which participants can reach DNS, where inspection happens, who can see the log and what event would make the operator revert. Define a scoped pilot, including an expected denied flow and a healthy allowed flow from each segment. Test a credible loss case and record the effect on actual service. This is the practical conclusion of a packet walk: a change decision should rest on named observations and a way to return to a verified condition.\n\n[Pause for 10 seconds.] Name one shared fate, one measured test, and one condition that stops your rollout."
+      }
+    ]
+  },
+  "lab": {
+    "title": "Break and repair one private Records request",
+    "setup": [
+      "Download the simulator below and open a terminal with Node.js 22 or later. The script runs entirely on your device.",
+      "Sketch the four possible paths. Mark where each tunnel, circuit or inspection boundary belongs before running the examples."
+    ],
+    "steps": [
+      "Run node packet-walk.mjs campus-dc. Compare the approved service address, gateway neighbor, first frame and matched route.",
+      "Run node packet-walk.mjs branch-dc, node packet-walk.mjs campus-azure, and node packet-walk.mjs branch-azure. Compare only the boundaries that move.",
+      "Use the drills below, predict the stopping boundary, and say which real output would replace the printed observation."
+    ],
+    "expected": [
+      "Each baseline finishes with PASS and exits successfully. The first frame goes to a local gateway MAC while the inner IP packet targets the private listener.",
+      "The data centre route points toward the DC front end. The Azure route uses either ExpressRoute or VPN, then the hub inspection path."
+    ],
+    "breakFix": [
+      "Run node packet-walk.mjs campus-dc join-denied, then try dns-wrong and neighbor-missing separately. Explain why the evidence stops at different boundaries.",
+      "Run node packet-walk.mjs campus-azure specific-route-missing. Identify the broader route that matches after the more specific route is removed.",
+      "Run node packet-walk.mjs branch-dc policy-deny, and node packet-walk.mjs branch-azure asymmetric-return. Distinguish the forward rule from return-state ownership.",
+      "Remove the fault argument and rerun the same case. Compare which observation changed and where you would verify it in a real pilot."
+    ],
+    "teardown": [
+      "Delete the downloaded files if desired. The simulator creates no state, configuration or infrastructure."
+    ],
+    "cost": "No cloud resources, external connections or device changes. The script simulates observable forwarding boundaries and does not emulate Cisco or Azure software.",
+    "files": [
+      {
+        "name": "Packet walk simulator (Node.js)",
+        "path": "labs/session-05/packet-walk.mjs"
+      },
+      {
+        "name": "Lab instructions (Markdown)",
+        "path": "labs/session-05/README.md"
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "In 3–5 minutes redraw the campus-to-DC Records request from memory and label the access policy conversation, resolver, gateway, firewall and workload fabric. Explain the IP and Ethernet destinations on the first link, then move the caller to the branch or the service to Azure and name the changed handoffs. Diagnose the lost reply using paired observations. Finish with one degraded-capacity or shared-fate test and a concrete rollback criterion.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Distinguish admission, address assignment, naming, local neighbor resolution, routing, firewall state and application success. Use the correct tunnel or circuit endpoint for the chosen variation."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Trace the same synthetic flow in both directions and say which addresses and route choices change at an ordinary routed hop or overlay edge."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Explain one risk of the chosen topology or management model, the surviving capacity or shared dependency, and what would trigger rollback."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Name a source and service, a measured expectation, and two observations that isolate the earliest failing boundary, with an owner for each."
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "campus",
+      "title": "Cisco Cloud Campus LAN Design Guide (CVD)",
+      "publisher": "Cisco",
+      "url": "https://www.cisco.com/c/en/us/solutions/collateral/enterprise/design-zone-campus/cloud-campus-lan-design-guide.html",
+      "section": "Overview, Cloud management and monitoring for Cisco Catalyst, and Logical architecture",
+      "minutes": 11,
+      "why": "Compare campus layering with the management model. The design guide's supported devices and features reflect its publication date.",
+      "type": "reading"
+    },
+    {
+      "id": "nx-os",
+      "title": "Cisco NX-OS Software Data Sheet",
+      "publisher": "Cisco",
+      "url": "https://www.cisco.com/c/en/us/products/collateral/ios-nx-os-software/nx-os-software/data_sheet_c78-652063.html",
+      "section": "Product overview and Architectural flexibility",
+      "minutes": 6,
+      "why": "Connect the data centre switching role to NX-OS capabilities and learn which facts need platform and release verification.",
+      "type": "reading"
+    },
+    {
+      "id": "wan-design",
+      "title": "Cisco Catalyst SD-WAN Design Guide",
+      "publisher": "Cisco",
+      "url": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html",
+      "section": "Architecture and Components, Underlay vs Overlay Routing, and Path Quality",
+      "minutes": 12,
+      "why": "See what WAN edges and controllers do, and why transport reachability alone leaves overlay forwarding unproven.",
+      "type": "reading"
+    },
+    {
+      "id": "hybrid",
+      "title": "Connect an on-premises network to Azure",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hybrid-connectivity-options",
+      "section": "Azure VPN Gateway connectivity, Azure ExpressRoute connectivity, and Reliability",
+      "minutes": 10,
+      "why": "Identify where each path terminates and which reliability dependencies belong to the customer, provider and Azure.",
+      "type": "reading"
+    },
+    {
+      "id": "firewall",
+      "title": "Connection Settings",
+      "publisher": "Cisco Secure Firewall ASA configuration guide",
+      "url": "https://www.cisco.com/c/en/us/td/docs/security/asa/asa924/asdm724/firewall/asdm-724-firewall-config/conns-connlimits.html",
+      "section": "The asymmetrical routing problem and Traffic inspection and fast path operation",
+      "minutes": 6,
+      "why": "See how a firewall learns connection state and why an alternate return firewall can drop replies.",
+      "type": "reading"
+    },
+    {
+      "id": "identity",
+      "title": "ISE Secure Wired Access Prescriptive Deployment Guide",
+      "publisher": "Cisco Community Security Knowledge Base",
+      "url": "https://community.cisco.com/t5/security-knowledge-base/ise-secure-wired-access-prescriptive-deployment-guide/ta-p/3641515",
+      "section": "Low-Impact Mode and Deploying 802.1X for High Security (Closed Mode)",
+      "minutes": 9,
+      "why": "Compare the traffic available before authentication under different wired access policies. Use as a conceptual deployment guide.",
+      "type": "reading"
+    },
+    {
+      "id": "packet-video",
+      "title": "Packet Traveling - How Packets Move Through a Network",
+      "publisher": "Practical Networking",
+      "url": "https://www.youtube.com/watch?v=rYodcvhh7b8&t=103s",
+      "section": "1:43–11:18, ARP tables, MAC address tables and routing tables through the forward packet walk",
+      "minutes": 10,
+      "why": "Watch the speaker separate local neighbor resolution, switch forwarding and router next-hop selection.",
+      "type": "video"
+    }
+  ],
+  "resourceNote": "Use the linked video for packet-level practice. Vendor families and protocol concepts are stable examples, but exact SKU capabilities, licenses, lifecycle dates, cloud gateway limits and supported designs need release-specific verification before procurement or implementation."
+}

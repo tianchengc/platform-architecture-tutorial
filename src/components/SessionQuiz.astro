@@ -1,0 +1,43 @@
+---
+interface Props {
+  questions: { question: string; options: string[]; correct: number; explanation: string }[];
+}
+const { questions } = Astro.props;
+---
+<h2 id="quiz">Check your understanding</h2>
+<p>Choose an answer for feedback. After a missed question, you can retry or reveal the explanation.</p>
+{questions.map((question, number) => <fieldset class="fw-quiz" data-quiz data-correct={question.correct}>
+  <legend>{number + 1}. {question.question}</legend>
+  {question.options.map((option, index) => <label><input type="radio" name={'quiz-' + number} value={index} /> <span>{option}</span></label>)}
+  <p class="quiz-feedback" data-feedback role="status"></p>
+  <details data-explanation>
+    <summary>Reveal answer and explanation</summary>
+    <div data-pagefind-ignore>
+      <p><strong>Answer:</strong> {question.options[question.correct]}</p>
+      <p>{question.explanation}</p>
+    </div>
+  </details>
+</fieldset>)}
+<script>
+  function mountQuizzes() {
+    document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
+      if (quiz.dataset.active) return;
+      quiz.dataset.active = 'true';
+      const output = quiz.querySelector<HTMLElement>('[data-feedback]');
+      const disclosure = quiz.querySelector<HTMLDetailsElement>('[data-explanation]');
+      if (!output || !disclosure) return;
+      const answer = () => {
+        const selected = quiz.querySelector<HTMLInputElement>('input:checked');
+        if (!selected) return;
+        const correct = selected.value === quiz.dataset.correct;
+        output.textContent = correct ? 'Correct.' : 'Incorrect. Try another option or reveal the explanation.';
+        output.classList.toggle('retry', !correct);
+        if (correct) disclosure.open = true;
+      };
+      quiz.addEventListener('change', answer);
+      answer();
+    });
+  }
+  mountQuizzes();
+  document.addEventListener('astro:page-load', mountQuizzes);
+</script>

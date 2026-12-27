@@ -1,7 +1,7 @@
 {
   "number": 2,
   "title": "Azure landing zone",
-  "description": "Follow a real deployment decision and a private request through a synthetic Azure estate. Then prove whether the workload is ready for handoff.",
+  "description": "Follow a deployment decision and a private service request through a synthetic Azure estate. Then prove whether the workload is ready for handoff.",
   "objectives": [
     "Draw the management group, subscription, resource group, and workload boundaries for Alder Public Services.",
     "Diagnose a failed write by checking role scope, active privileges, and policy evidence.",
@@ -50,7 +50,7 @@
         },
         {
           "title": "Trace inheritance",
-          "detail": "The policy assignment at Internal applies to matching descendant resources in both subscriptions. Changing that assignment can affect both environments.",
+          "detail": "The policy assignment at Internal evaluates matching descendants in both subscriptions, subject to exclusions and exemptions. Changing it can affect both environments.",
           "focusNodes": [
             "internal",
             "prod",
@@ -121,8 +121,8 @@
     {
       "id": "hub-flow",
       "title": "Trace a request from Alder campus to the Records spoke",
-      "alt": "A campus client sends an HTTPS request through the private-connected Azure hub gateway and shared firewall into the production spoke. A dotted line distinguishes the DNS lookup from the packet path. A test spoke peers with the hub but has no direct route to production in the shown design.",
-      "mermaid": "flowchart TB\n    client[\"Campus client<br/>10.42.1.18\"]\n    subgraph hub[\"Platform hub · 10.42.8.0/23\"]\n        gate[\"Hybrid gateway\"]\n        fire[\"Shared firewall\"]\n        resolver[\"Private DNS path\"]\n    end\n    subgraph production[\"Production spoke · 10.42.16.0/24\"]\n        endpoint[\"Private API listener<br/>10.42.16.20:443\"]\n    end\n    test[\"Test spoke<br/>10.42.17.0/24\"]\n    client -.->|\"name lookup\"| resolver\n    client -->|\"HTTPS via campus link\"| gate\n    gate -->|\"route to inspection\"| fire\n    fire -->|\"allowed HTTPS\"| endpoint\n    endpoint -->|\"inspected return\"| fire\n    test ---|\"peered with hub\"| hub\n    classDef governs fill:#dfebff,stroke:#396899,color:#162e4a;\n    classDef owns fill:#e0f5ed,stroke:#438878,color:#133d35;\n    classDef evidence fill:#fff1d5,stroke:#a97120,color:#533411;\n    class gate,fire,resolver governs;\n    class client,test owns;\n    class endpoint evidence;",
+      "alt": "The campus client and the production listener exchange HTTPS through the Azure hub gateway and shared firewall in both directions. A dotted line distinguishes the DNS lookup from the packet path. A test spoke peers with the hub but has no direct route to production in the shown design.",
+      "mermaid": "flowchart TB\n    client[\"Campus client<br/>10.42.1.18\"]\n    subgraph hub[\"Platform hub · 10.42.8.0/23\"]\n        gate[\"Hybrid gateway\"]\n        fire[\"Shared firewall\"]\n        resolver[\"Private DNS path\"]\n    end\n    subgraph production[\"Production spoke · 10.42.16.0/24\"]\n        endpoint[\"Private API listener<br/>10.42.16.20:443\"]\n    end\n    test[\"Test spoke<br/>10.42.17.0/24\"]\n    client -.->|\"name lookup\"| resolver\n    client <-->|\"HTTPS over private link\"| gate\n    gate <-->|\"routes steer both directions\"| fire\n    fire <-->|\"permitted HTTPS\"| endpoint\n    test ---|\"peered with hub\"| hub\n    classDef governs fill:#dfebff,stroke:#396899,color:#162e4a;\n    classDef owns fill:#e0f5ed,stroke:#438878,color:#133d35;\n    classDef evidence fill:#fff1d5,stroke:#a97120,color:#533411;\n    class gate,fire,resolver governs;\n    class client,test owns;\n    class endpoint evidence;",
       "steps": [
         {
           "title": "Resolve the service name",
@@ -144,7 +144,7 @@
         },
         {
           "title": "Trace the return path",
-          "detail": "The API listener responds. Check effective routes on the workload side and the firewall's record of the flow. A stateful inspection path must be designed for the reply as well.",
+          "detail": "The API listener responds through the firewall and gateway. Check the workload's effective route to the campus prefix and the firewall's record of the reply. The return route must preserve the stateful inspection path.",
           "focusNodes": [
             "endpoint",
             "fire",
@@ -226,7 +226,7 @@
         },
         {
           "term": "Resource group",
-          "meaning": "A container for related resources inside a subscription. A resource belongs to one resource group at a time."
+          "meaning": "A container for related resources inside a subscription. A resource deployed at resource-group scope belongs to one group at a time. Some resources, such as management-group policy assignments, are deployed at a broader scope."
         },
         {
           "term": "Scope",
@@ -515,7 +515,7 @@
       "tldr": [
         "The platform team can operate shared connectivity in a hub virtual network.",
         "A workload spoke contains application networks and can use approved paths to the hub.",
-        "Every permitted flow still needs correct name resolution, routes, security rules and a return path."
+        "A permitted connection still needs working routes, security rules, and a return path. A client connecting by name also needs the intended DNS answer."
       ],
       "why": "The same hub that centralizes connectivity also concentrates incidents. Without an explicit path and ownership boundary, a team can misdiagnose a missing route as an application failure or miss a direct path around inspection.",
       "concepts": [
@@ -537,10 +537,10 @@
         },
         {
           "term": "Stateful firewall",
-          "meaning": "An enforcement point that tracks a connection and needs a compatible forward and return flow."
+          "meaning": "An enforcement point that tracks each connection. Design the forward and return paths so the firewall can inspect both directions of that connection."
         }
       ],
-      "mechanism": "When a campus client retrieves a record, it resolves the name first, then opens an HTTPS session to the private listener. The diagram assumes the campus-to-spoke route and reply route point through the hub firewall. Peering and gateway settings enable intended connectivity. Route tables and firewall rules steer and allow only the designed traffic. A management group places subscriptions under common rules, while the virtual network and gateway carry packets.",
+      "mechanism": "When a campus client retrieves a record, it resolves the name first, then opens an HTTPS session to the private listener. In this design, a route on the hub gateway subnet sends the production spoke prefix to the hub firewall. The application subnet sends the campus prefix back through that same firewall. Verify effective routes because a learned route can take precedence over a broader route. Peering and gateway transit provide connectivity. Firewall rules determine which flows may cross the inspection point. A management group places subscriptions under common rules, while the virtual network and gateway carry packets.",
       "diagram": "hub-flow",
       "diagramFocus": "Trace DNS separately from HTTPS. Then follow the reply to the firewall before predicting what test-to-production peering permits.",
       "tradeoffs": [
@@ -739,7 +739,7 @@
         },
         {
           "term": "Deploy if not exists",
-          "meaning": "A policy effect that can create a required related resource through the assignment identity when the condition is met. Existing resources generally require a remediation task."
+          "meaning": "A policy effect that can deploy a required related resource when its existence check fails. The policy assignment's managed identity performs the deployment and needs the appropriate permissions. Existing noncompliant resources require a remediation task."
         },
         {
           "term": "Recovery evidence",
@@ -752,7 +752,7 @@
       "tradeoffs": [
         {
           "option": "Deny immediately for proven prohibited settings",
-          "benefit": "Stops newly requested unsafe state.",
+          "benefit": "Stops matching writes from creating or updating resources into a prohibited state. Existing noncompliance still needs a separate remediation plan.",
           "cost": "A false match can block safe deployments and needs a clear support path.",
           "when": "The rule is clear and validated against representative resource types."
         },
@@ -831,15 +831,15 @@
         "The subnet gateway"
       ],
       "correct": 1,
-      "explanation": "The group organizes subscriptions by shared governance requirements. The firewall, logs and network resources are elsewhere in the hierarchy."
+      "explanation": "The group organizes subscriptions by shared governance requirements. The firewall belongs to a platform connectivity subscription, the monitoring destination belongs to a platform management subscription, and the application resources belong to resource groups within the workload subscriptions."
     },
     {
       "question": "A pipeline can deploy to the app resource group, but its request for public ingress receives a policy denial. What is the first step?",
       "options": [
-        "Give the pipeline Owner on the entire tenant",
-        "Enable public access through a ticket",
+        "Grant the pipeline a broader role at subscription scope",
+        "Submit an exception before checking which condition matched",
         "Inspect the policy error, applicable assignment and actual request properties",
-        "Recreate the subscription"
+        "Rerun the same deployment with an elevated identity"
       ],
       "correct": 2,
       "explanation": "The denial identifies a configuration rule. Confirm which assignment and requested property matched before proposing a scope or configuration change."
@@ -869,10 +869,10 @@
     {
       "question": "The campus client resolves records.alder.example to 10.42.16.20 and times out. Which observation most directly helps isolate the next failure?",
       "options": [
-        "Whether the subscription is billed monthly",
+        "Whether the client can resolve the private name on a second resolver",
         "Whether the gateway, firewall and workload see the same specific flow in both directions",
-        "Whether all engineers can activate a Contributor role",
-        "Whether the workload name includes its environment"
+        "Whether the pipeline has permission to update the spoke route table",
+        "Whether the gateway reports the private connection is up"
       ],
       "correct": 1,
       "explanation": "Use the exact source, destination, port and time for a path check. Name resolution already returned the expected private IP for this probe."
@@ -891,9 +891,9 @@
     {
       "question": "Which intake fields are needed to choose the standard profile for Alder's new workload?",
       "options": [
-        "Browser preferences and repository stars",
-        "Number of diagrams in the request",
-        "Only the request timestamp",
+        "Owner, environment and preferred Azure region only",
+        "Budget and subnet size only",
+        "Environment and requester identity only",
         "Accountable owner, environment, classification, budget and connectivity needs"
       ],
       "correct": 3,
@@ -1117,19 +1117,19 @@
       "Read the scope, resource-property flags, and probes in request.json. Predict which check would block the handoff if the request selected a different management group."
     ],
     "steps": [
-      "Run node landing-zone.mjs request.json. Read the authorization and policy results separately.",
+      "Run node landing-zone.mjs request.json. Read the authorization and policy results separately. The script checks a simulated app-scoped role and prefilled evidence values.",
       "Match each line of the output to a precondition in the vending diagram. Identify the evidence you would collect in a real Azure deployment.",
       "Run the break/fix drills below. After each fix, rerun the same command and compare the output with your prediction."
     ],
     "expected": [
       "All nine baseline checks pass and the terminal prints Handoff: READY.",
       "The replay in the same process reports that it reused the request result. A real vending service persists identity and result across runs.",
-      "The evidence matrix distinguishes resource scope, authorization, configuration policy, DNS, route behavior, diagnostics and recovery."
+      "The evidence matrix distinguishes scope, authorization, resource policy, DNS, the route and reply, diagnostic-event receipt, and restore verification. The address check compares the request against a reserved example range."
     ],
     "breakFix": [
       "Set candidate.publicIngress to true. Rerun and explain why the authorization check passes while the policy check blocks handoff. Restore false and rerun.",
       "Set probes.resolvedAddress to 203.0.113.20. Rerun and isolate the failed name evidence even though the route and firewall indicators pass. Restore 10.42.16.20 and verify the full handoff.",
-      "Move scope to /alder/sandbox/records-prod. Predict which scope and authorization checks change and rerun. Restore /alder/workloads/internal/records-prod."
+      "Move scope to /alder/sandbox/records-prod. Predict which scope and authorization checks change and rerun. Restore /alder/workloads/internal/records-prod. For additional practice, try a read-only deploymentPrincipal of records-auditor or set probes.diagnosticEventReceived to false."
     ],
     "teardown": [
       "Discard your edits or delete only the temporary lab copies. No Azure resources or accounts need cleanup."

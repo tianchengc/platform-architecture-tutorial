@@ -1,0 +1,1045 @@
+{
+  "number": 21,
+  "title": "Azure workload building blocks",
+  "description": "Select Azure service boundaries, identity, network paths and storage by following the synthetic Alder Records workload.",
+  "connection": "Session 2 established landing-zone governance. This supplement selects workload components inside it. Session 22 traces Azure monitoring from source through response.",
+  "minutes": [
+    {
+      "label": "Recall ownership and recovery",
+      "minutes": 6
+    },
+    {
+      "label": "Study four diagrams and six service decisions",
+      "minutes": 26
+    },
+    {
+      "label": "Read official comparisons and product notes",
+      "minutes": 14
+    },
+    {
+      "label": "Complete the synthetic selection lab",
+      "minutes": 26
+    },
+    {
+      "label": "Check quiz and teach back the design",
+      "minutes": 18
+    }
+  ],
+  "objectives": [
+    "Choose managed compute from explicit OS and support requirements.",
+    "Match object, file, block and database choices to access patterns and independently select recovery controls.",
+    "Draw public HTTP, private hybrid and approved service-to-service paths.",
+    "Prove permission and reachability for a runtime managed identity and distinguish cost metadata from access control."
+  ],
+  "diagrams": [
+    {
+      "id": "hosting-choices",
+      "title": "Map ownership and hosting to the workload",
+      "alt": "Alder first records workload, environment, owner and cost centre. A truly required operating system driver points to virtual machines. Repeated equivalent VMs can use a scale set. A standard web API fits App Service. Access to Kubernetes APIs and an owned operator model can justify AKS.",
+      "mermaid": "flowchart TB\n    input[\"Workload, owner, environment and cost centre\"]\n    os{\"Requires operating-system control?\"}\n    vm[\"VM · custom driver or OS dependency\"]\n    set[\"VM scale set · repeatable guest image\"]\n    k8s{\"Requires Kubernetes API and operators?\"}\n    aks[\"AKS · team operates workloads and node lifecycle\"]\n    app[\"App Service · supported web or HTTP API\"]\n    input --> os\n    os -->|Yes| vm --> set\n    os -->|No| k8s\n    k8s -->|Yes| aks\n    k8s -->|No, standard web workload| app\n",
+      "steps": [
+        {
+          "title": "Name the owner and purpose",
+          "detail": "Use tags for actionable ownership and billing grouping, then identify operating constraints.",
+          "focusNodes": [
+            "input",
+            "os"
+          ]
+        },
+        {
+          "title": "Choose guest control only if needed",
+          "detail": "A scale set helps manage a group, while guest operating-system policy and state handling remain your responsibility.",
+          "focusNodes": [
+            "vm",
+            "set"
+          ]
+        },
+        {
+          "title": "Test managed hosting against workload needs",
+          "detail": "Compare supported web hosting to Kubernetes API and operational needs. Consider other managed options for non-web tasks.",
+          "focusNodes": [
+            "k8s",
+            "aks",
+            "app"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storage-data-decisions",
+      "title": "Select the interface and failure domain",
+      "alt": "Four access patterns lead to object storage for documents, a file share for a mounted path, managed disks for VM block devices, and a transactional data store for structured writes and queries. SQL and Cosmos DB fit distinct access patterns. Storage redundancy is selected separately against zonal or regional failure.",
+      "mermaid": "flowchart LR\n    field[\"Dominant read and write pattern\"]\n    url[\"Blob · object via API\"]\n    file[\"Files · mounted file-share protocol\"]\n    block[\"Managed Disk · attached block device\"]\n    db[\"Database · structured queries and transactions\"]\n    red[\"Storage option · check zone, region and restore\"]\n    sql[\"SQL · relational model and integrity\"]\n    cosmos[\"Cosmos DB for NoSQL · planned partition key\"]\n    field --> url\n    field --> file\n    field --> block\n    field --> db\n    url --> red\n    file --> red\n    block --> red\n    db --> sql\n    db --> cosmos\n",
+      "steps": [
+        {
+          "title": "Distinguish the data interface",
+          "detail": "Start with how the client reads and writes. Verify supported tiers and service-specific performance.",
+          "focusNodes": [
+            "field",
+            "url",
+            "file",
+            "block"
+          ]
+        },
+        {
+          "title": "Trace the expected fault",
+          "detail": "Separate requirements for a local or zoning failure, a regional recovery and a specific point-in-time restore.",
+          "focusNodes": [
+            "red"
+          ]
+        },
+        {
+          "title": "Choose a database after modeling access",
+          "detail": "Test cross-record constraints in SQL and partition distribution, query cost and consistency if considering Cosmos DB.",
+          "focusNodes": [
+            "db",
+            "sql",
+            "cosmos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "public-private-http",
+      "title": "Separate HTTP delivery, inspection and private reachability",
+      "alt": "Untrusted web traffic reaches a public site through Azure Front Door. Branch staff reaches a private application through hybrid routing and internal Application Gateway. The app uses private DNS and an approved private endpoint to access its database. Network security groups limit applicable flows. Selected destinations use Azure Firewall over explicit routes.",
+      "mermaid": "flowchart TB\n    external[\"Public resident browser\"]\n    edge[\"Azure Front Door · global edge\"]\n    site[\"Public status site · separate origin\"]\n    branch[\"Staff branch · hybrid private route\"]\n    gw[\"Application Gateway · private regional HTTP listener\"]\n    app[\"Records API · app identity and authorization\"]\n    dns[\"Private DNS · resolves DB name to private IP\"]\n    endpoint[\"Private endpoint · private IP in VNet\"]\n    db[\"Private service resource · data permissions\"]\n    nsg[\"NSG · applicable subnet or interface policy\"]\n    firewall[\"Azure Firewall · selected inspection routes\"]\n    external --> edge --> site\n    branch --> gw --> app --> endpoint --> db\n    app -. name lookup .-> dns\n    dns -. IP answer guides app .-> endpoint\n    nsg -. filters assigned flows .-> gw\n    app -. controlled egress example .-> firewall\n",
+      "steps": [
+        {
+          "title": "Draw two delivery decisions",
+          "detail": "Global public status and branch-only internal Records are separate paths with different exposure.",
+          "focusNodes": [
+            "external",
+            "edge",
+            "site",
+            "branch",
+            "gw"
+          ]
+        },
+        {
+          "title": "Name the next hop and control",
+          "detail": "An NSG is a distributed stateful filter. Traffic reaches a firewall only on the configured path.",
+          "focusNodes": [
+            "nsg",
+            "gw",
+            "app",
+            "firewall"
+          ]
+        },
+        {
+          "title": "Check private resolution and the service",
+          "detail": "Resolve from representative callers, verify the endpoint connection, then test permitted and denied application or data requests.",
+          "focusNodes": [
+            "app",
+            "dns",
+            "endpoint",
+            "db"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "secret-read-path",
+      "title": "Separate identity, credential use and network access",
+      "alt": "A compute workload requests a token for its managed identity from Microsoft Entra. It also needs a network path and permissions at the target. It accesses an Entra-capable dependency directly or retrieves a legacy credential from Key Vault under a narrowly scoped secret-reader role when necessary.",
+      "mermaid": "flowchart TB\n    app[\"Alder Records API\"]\n    mi[\"Managed identity · Microsoft Entra token\"]\n    direct[\"Entra-capable service · resource authorization\"]\n    vault[\"Key Vault · secret permission and reachable endpoint\"]\n    old[\"Legacy service · uses a rotated credential\"]\n    tests[\"Verify workload reads intended secret and denied path fails\"]\n    app --> mi\n    mi -->|Token supported| direct\n    mi -->|Legacy credential needed| vault --> old\n    vault -. scoped evidence .-> tests\n",
+      "steps": [
+        {
+          "title": "Prefer service identity where supported",
+          "detail": "Use the appropriate token audience and scope permissions to the action and resource.",
+          "focusNodes": [
+            "app",
+            "mi",
+            "direct"
+          ]
+        },
+        {
+          "title": "Separate private path from permissions",
+          "detail": "A successful DNS and TCP test cannot prove vault data permissions. Test each expectation under the runtime identity.",
+          "focusNodes": [
+            "mi",
+            "vault",
+            "tests"
+          ]
+        },
+        {
+          "title": "Exercise credential rotation",
+          "detail": "Change the secret with a known rotation strategy. Observe which version the application actually uses.",
+          "focusNodes": [
+            "vault",
+            "old",
+            "tests"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "4.1.3",
+      "title": "Use names and tags to operate resources",
+      "description": "Separate stable resource identifiers from metadata and check how metadata reaches billing.",
+      "tldr": [
+        "Use resource names for stable identifiers and tag keys for changing ownership and environment metadata.",
+        "Standardize values such as workload, owner, environment and cost centre through provisioning.",
+        "Validate actual billing exports and allocate any shared or line that cannot be tagged separately using an explicit rule."
+      ],
+      "why": "Incomplete cost metadata obscures accountability even when the platform operates normally.",
+      "concepts": [
+        {
+          "term": "Azure resource name",
+          "meaning": "A service-specific identifier with format, scope and rename constraints that depend on resource type."
+        },
+        {
+          "term": "Tag",
+          "meaning": "A key-value label on supported Azure resources and scopes, useful for organization and cost grouping."
+        },
+        {
+          "term": "Cost Management tag inheritance",
+          "meaning": "A billing configuration that can add eligible parent metadata to usage records. It does not change the underlying resource tags."
+        }
+      ],
+      "mechanism": "Alder applies versioned owner, environment and costCentre values in its deployment template. Finance samples actual cost lines. The reporting owner uses an agreed split to allocate the shared network gateway while leaving unsupported lines visible.",
+      "diagram": "hosting-choices",
+      "diagramFocus": "At the input, show which metadata a service owner needs before hosting is chosen.",
+      "tradeoffs": [
+        {
+          "option": "Tag workload resources individually",
+          "benefit": "Provides more granular operational groupings.",
+          "cost": "Coverage varies by resource and cost type; enforcement needs pipeline or policy.",
+          "when": "Resources have distinct owners or expense categories."
+        },
+        {
+          "option": "Introduce supported billing inheritance",
+          "benefit": "Fills relevant usage metadata from a subscription or group where configured and supported.",
+          "cost": "Does not change resource configuration and eligibility depends on scope and billing data.",
+          "when": "Most spending shares a parent allocation, with tested exceptions."
+        }
+      ],
+      "example": "The tagging rule rejects values outside the approved environment list, but an existing resource uses a deprecated owner label until the team remediates it.",
+      "failure": {
+        "scenario": "A resource group has a cost tag but individual bills still show unallocated charges.",
+        "decision": "How do you investigate?",
+        "resolution": "Check the line item’s resource identifier, tag and usage metadata, configured inheritance and ingestion window, then test the allocation path with finance."
+      },
+      "explain": "Explain where names, tags and billing rules are separately applied and observed.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why not put the owner in every name?",
+          "answer": "Owners can change, and resource names may be difficult or impossible to change without replacement."
+        },
+        {
+          "kind": "Concept",
+          "question": "Do Azure resources automatically inherit resource group tags?",
+          "answer": "Resource tags are not automatically inherited. Some costs can inherit tags in eligible billing configuration. Policy and automation can copy actual tags where appropriate."
+        },
+        {
+          "kind": "Scenario",
+          "question": "One unallocated item comes from a shared firewall. What is the next check?",
+          "answer": "Identify who benefits from it and compare an agreed allocation rule with the actual usage line and owner."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A tag contains an account token. What should happen?",
+          "answer": "Treat it as exposed, follow the credential handling process and replace the tag with harmless metadata."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you prove a tagging design works?",
+          "answer": "Sample compliant and older deployments, compare inventory with cost export, record uncovered lines and assign remediation."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 2 Azure landing zones and access boundaries",
+        "Sessions 6–7 protection, recovery, identity and controls"
+      ],
+      "checklist": [
+        "Avoid sensitive tag values.",
+        "Test billing output.",
+        "Define how shared costs are assigned."
+      ],
+      "references": [
+        "tags"
+      ]
+    },
+    {
+      "id": "4.3.1",
+      "title": "Choose a compute operating model",
+      "description": "Match control, scaling and operational responsibility to the seven-day support model.",
+      "tldr": [
+        "Use a VM when guest OS capabilities matter and consider scale sets for a deliberately repeatable group.",
+        "Use App Service for compatible web apps or APIs when managed hosting meets deployment and network needs.",
+        "Use AKS when Kubernetes APIs and orchestration needs justify platform and workload operations."
+      ],
+      "why": "The cheapest-looking host can be the most expensive to run when it shifts patching, upgrades and on-call work to the wrong team.",
+      "concepts": [
+        {
+          "term": "Virtual machine scale set",
+          "meaning": "Azure capability for managing a group of VMs, with choices for orchestration, rollout and scale."
+        },
+        {
+          "term": "App Service",
+          "meaning": "Managed hosting for supported web apps and APIs. Your team still owns application code, data and deployment configuration."
+        },
+        {
+          "term": "Azure Kubernetes Service",
+          "meaning": "Managed Kubernetes control plane; your team retains important responsibilities for nodes, configuration, security, workloads and supported upgrades."
+        }
+      ],
+      "mechanism": "Alder places a supported stateless Records HTTP API in App Service after confirming networking and scaling. A legacy importer with a specialised kernel driver remains on VMs. A scale set is considered when the workload can tolerate replacement and externalize required job state.",
+      "diagram": "hosting-choices",
+      "diagramFocus": "Trace why the OS branch differs from the scaling or Kubernetes questions.",
+      "tradeoffs": [
+        {
+          "option": "Use managed web application hosting",
+          "benefit": "Avoids managing guest operating systems and standardizes serving the API.",
+          "cost": "Plan capabilities, configuration and workload limits still matter.",
+          "when": "The service fits compatible runtimes, deployment and required network integrations."
+        },
+        {
+          "option": "Choose VM or scale set",
+          "benefit": "Provides guest control and a repeatable grouping option.",
+          "cost": "Own the OS, image, resilience and maintenance behavior.",
+          "when": "An unavoidable guest dependency or repeatable VM workload requires it."
+        },
+        {
+          "option": "Run an AKS cluster",
+          "benefit": "Provides Kubernetes APIs and workload orchestration.",
+          "cost": "Adds cluster operations, policies, networking and upgrade responsibilities.",
+          "when": "Existing staffing and architectural requirements justify operating Kubernetes."
+        }
+      ],
+      "example": "The team tests terminating one importer instance during a synthetic job before treating multiple VMs as resilient.",
+      "failure": {
+        "scenario": "App Service is returning high latency as load rises.",
+        "decision": "What should you verify before switching to Kubernetes?",
+        "resolution": "Measure app dependencies, plan saturation, scale behavior and state placement. Evaluate whether the actual bottleneck or ownership model changes with a move."
+      },
+      "explain": "Recommend one compute option and name the next smaller option you considered, the failure mechanism and operational owner.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why does a scale set not replace an application availability design?",
+          "answer": "It manages instances. Load balancing, zone selections, dependency resilience and state handling need design and verification."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does Kubernetes orchestration buy you?",
+          "answer": "A declarative way to run, schedule, restart and roll out workloads using the Kubernetes APIs and models."
+        },
+        {
+          "kind": "Scenario",
+          "question": "You must install a host kernel module. Which alternative starts the evaluation?",
+          "answer": "An Azure VM that supports the required guest configuration, with maintenance and licensing explicitly owned."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A containerized web API needs no Kubernetes APIs. What do you assess?",
+          "answer": "Managed web or container hosting options that satisfy the service requirements with simpler operations."
+        },
+        {
+          "kind": "Design",
+          "question": "What is a meaningful hosting proof?",
+          "answer": "A representative release, failure and restore under target load, with the support team able to own what remains."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 2 Azure landing zones and access boundaries",
+        "Sessions 6–7 protection, recovery, identity and controls"
+      ],
+      "checklist": [
+        "Name the OS dependency.",
+        "Check workload state.",
+        "Identify scale, patch and response owners."
+      ],
+      "references": [
+        "compute"
+      ]
+    },
+    {
+      "id": "4.3.2",
+      "title": "Match storage interface and redundancy to the data",
+      "description": "Separate how the client accesses bytes from how a supported service retains and replicates them.",
+      "tldr": [
+        "Use Blob for objects, Azure Files for supported network file-share access, and managed disks for VM block storage.",
+        "Compare locally redundant, zone-redundant and geo-redundant configurations using supported options for the selected service.",
+        "Plan retention, deletion recovery and archive restoration separately from replication."
+      ],
+      "why": "A copy survives some infrastructure failures, while recoverability still depends on tier, history, access and restore speed.",
+      "concepts": [
+        {
+          "term": "LRS",
+          "meaning": "Locally redundant storage copies data within a single physical location in the primary region for supported Azure Storage accounts."
+        },
+        {
+          "term": "ZRS",
+          "meaning": "Zone-redundant storage synchronously places copies across availability zones in the primary region for supported settings."
+        },
+        {
+          "term": "GRS",
+          "meaning": "Geo-redundant storage adds asynchronous replication to a secondary region for supported account types. Geo access and failover behavior depend on the selection."
+        }
+      ],
+      "mechanism": "Alder stores long-lived scanned documents as blobs, uses Azure Files for the legacy importer’s necessary shared path and puts VM guest volumes on managed disks. It rehearses a representative blob retrieval and records the location and age of its recoverable copy.",
+      "diagram": "storage-data-decisions",
+      "diagramFocus": "At Storage option, identify which failures the chosen storage service and tier address and which need an independent restore path.",
+      "tradeoffs": [
+        {
+          "option": "Use Blob for objects and select an access tier",
+          "benefit": "Fits API-driven access and enables lifecycle choices.",
+          "cost": "Lower storage charges can involve retrieval fees, delays and minimum durations depending on the tier.",
+          "when": "Documents or exports are fetched individually and access frequency is understood."
+        },
+        {
+          "option": "Use Azure Files or Managed Disks as needed",
+          "benefit": "Fits a network-mounted share or attached block-device interface.",
+          "cost": "Feature, latency, redundancy and tier choices differ from Blob.",
+          "when": "Existing clients require the corresponding access pattern."
+        },
+        {
+          "option": "Replicate across zones or regions where supported",
+          "benefit": "Addresses specific infrastructure fault domains.",
+          "cost": "Raises cost and may introduce failover operations, lag and regional placement constraints.",
+          "when": "Measured recovery objectives and permitted locations justify it."
+        }
+      ],
+      "example": "Alder measures archival retrieval against the stated one-hour recovery target rather than assuming low-cost storage is immediately available.",
+      "failure": {
+        "scenario": "The storage team proposes GRS as the only recovery measure against accidental deletion.",
+        "decision": "What evidence and alternatives are needed?",
+        "resolution": "Replication can carry deletions or corrupt writes. Retain suitable versions or backups with a distinct recovery pathway and test a point-in-time restoration."
+      },
+      "explain": "Compare three data interfaces and name one retention control independent of live redundancy.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What client access distinguishes a managed disk from a blob?",
+          "answer": "The VM addresses blocks on a device. A blob client uses an object API."
+        },
+        {
+          "kind": "Concept",
+          "question": "Can a region-redundant account always expose the secondary for active reads?",
+          "answer": "No. Secondary read availability depends on the supported read-access configuration and service characteristics."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Can you store a zone-redundant Blob account’s archival data in Archive regardless of account settings?",
+          "answer": "Check the service’s current redundancy and tier compatibility. The documented Blob Archive tier does not support ZRS, GZRS or RA-GZRS."
+        },
+        {
+          "kind": "Scenario",
+          "question": "One sensitive workload cannot leave its approved region. What happens to geo choices?",
+          "answer": "Verify the replication destination against the approved data locations and choose an eligible alternative if those purposes conflict."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you compare two redundancy choices?",
+          "answer": "List fault domains, service support, data lags, failover and restore mechanics, operating responsibilities and actual costs."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 2 Azure landing zones and access boundaries",
+        "Sessions 6–7 protection, recovery, identity and controls"
+      ],
+      "checklist": [
+        "Verify service and tier compatibility.",
+        "Declare acceptable data locations.",
+        "Measure a representative restore."
+      ],
+      "references": [
+        "redundancy",
+        "datastore"
+      ]
+    },
+    {
+      "id": "4.3.3",
+      "title": "Place Azure network controls on the correct path",
+      "description": "Follow public web, branch-private application and selected egress flows independently.",
+      "tldr": [
+        "Use a virtual network and subnets as the Azure private network scope. Apply NSGs to filter appropriate subnet or interface traffic.",
+        "Use a firewall on explicitly routed paths and choose a delivery service according to public global or regional application requirements.",
+        "A private endpoint exposes a supported service through a VNet IP. Check DNS resolution, route, service approval, public exposure and identity separately."
+      ],
+      "why": "A connection can fail because it never reached the control or because a control intentionally rejected it. Placement determines the right evidence.",
+      "concepts": [
+        {
+          "term": "Network security group",
+          "meaning": "A stateful filter for supported network flows, based on transport parameters such as protocol, source, destination and port."
+        },
+        {
+          "term": "Azure Firewall",
+          "meaning": "A managed network firewall for routed flows, with network and application rules depending on configuration."
+        },
+        {
+          "term": "Application Gateway and Front Door",
+          "meaning": "Application Gateway is regional web application delivery in a VNet. Front Door provides global edge delivery for web traffic."
+        },
+        {
+          "term": "Private endpoint",
+          "meaning": "A private IP attachment in a VNet for a specific Private Link-enabled resource, service and supported component such as Blob or File."
+        }
+      ],
+      "mechanism": "Alder publishes a separate public status page using Front Door while the Records API remains available to staff through private hybrid connectivity and a regional private HTTP listener. The API reaches its database using the supported private endpoint and authenticated data access.",
+      "diagram": "public-private-http",
+      "diagramFocus": "Trace the user request to the app and the app’s separate query and connection to the database.",
+      "tradeoffs": [
+        {
+          "option": "Use a regional private Application Gateway",
+          "benefit": "Provides private HTTP termination, routing and health checks where configured.",
+          "cost": "Needs gateway configuration, capacity and a reachable VNet path.",
+          "when": "Branch staff require an internal application endpoint."
+        },
+        {
+          "option": "Use Azure Front Door for global HTTP ingress",
+          "benefit": "Routes users at the edge and can apply web controls based on configuration.",
+          "cost": "Public audience, supported origin configuration and billing must be deliberate.",
+          "when": "A public multi-region web path warrants global delivery."
+        },
+        {
+          "option": "Centralize routed inspection with Azure Firewall",
+          "benefit": "Provides a shared place to enforce selected egress policies and collect evidence.",
+          "cost": "Requires explicit routing, ownership and capacity design.",
+          "when": "Common inspected egress paths have clear governance requirements."
+        }
+      ],
+      "example": "One branch resolves the database name to a public address while the private path otherwise works. The team corrects DNS in scope before altering the database firewall.",
+      "failure": {
+        "scenario": "The application VNet can reach a database private endpoint, but the branch sees a public answer.",
+        "decision": "Which check comes first?",
+        "resolution": "Check the branch resolver, private-zone linking or forwarding and the effective answer before debugging TCP, service permission or endpoint state."
+      },
+      "explain": "Explain where each Azure control sits and which test will see its effect.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Can an NSG perform web application inspection?",
+          "answer": "NSGs filter defined network traffic characteristics. An application gateway with an appropriate web policy can enforce HTTP-layer checks."
+        },
+        {
+          "kind": "Concept",
+          "question": "Does a private endpoint grant data access?",
+          "answer": "No. It provides private reachability. Data authorization is independent and public exposure follows resource settings."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The firewall has the required allow rule but no traffic log. What do you check?",
+          "answer": "The route, source and inspection path, plus whether logging is enabled appropriately, before concluding the rule is wrong."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Is global availability necessary for an internal branch API?",
+          "answer": "Assess regional resilience, hybrid availability and customer requirements. A regional private design can meet the use case with less complexity."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you validate network segmentation?",
+          "answer": "Use expected permitted and denied callers, verify effective DNS and route, then compare traffic and application decisions against the design."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 2 Azure landing zones and access boundaries",
+        "Sessions 6–7 protection, recovery, identity and controls"
+      ],
+      "checklist": [
+        "Trace DNS and packets separately.",
+        "Verify which rules the packet reaches.",
+        "Test authorization independently."
+      ],
+      "references": [
+        "app-delivery"
+      ]
+    },
+    {
+      "id": "4.3.4",
+      "title": "Select SQL or Cosmos DB by access pattern",
+      "description": "Protect data invariants first, then check query distribution, consistency and operating cost.",
+      "tldr": [
+        "Azure SQL Database fits relational schemas, joins and transactional integrity needs.",
+        "Azure Cosmos DB for NoSQL fits document access patterns where a good partition key, consistency choice and request-unit consumption are understood.",
+        "Record which read must see which write, test skew and check failover from the application."
+      ],
+      "why": "Changing the storage model does not remove the application’s responsibilities for invariants, recovery and authorization.",
+      "concepts": [
+        {
+          "term": "Relational integrity",
+          "meaning": "Structured relationships and constraints checked as part of the database model."
+        },
+        {
+          "term": "Logical partition",
+          "meaning": "In Cosmos DB for NoSQL, a set of items with the same selected partition-key value. Multi-item transactions using the relevant facilities are scoped to one logical partition."
+        },
+        {
+          "term": "Consistency",
+          "meaning": "Rules for what a reader may see after recent writes. Choose deliberately against latency, ordering and application expectations."
+        }
+      ],
+      "mechanism": "Alder keeps authoritative approvals in Azure SQL Database because an approval and its decision record must update together under relational constraints. A branch read model might fit Cosmos DB for NoSQL only if representative query patterns and load support its partition and consistency choices.",
+      "diagram": "storage-data-decisions",
+      "diagramFocus": "At Database, state which cross-record updates must succeed together and which reads could use a derived model.",
+      "tradeoffs": [
+        {
+          "option": "Use Azure SQL for authoritative approvals",
+          "benefit": "Supports relational modeling, integrity constraints and transactions for the workload.",
+          "cost": "You still own schema design, indexes, query quality and data access.",
+          "when": "Relations and cross-entity invariants are the hard requirement."
+        },
+        {
+          "option": "Use Cosmos DB for NoSQL where document access fits",
+          "benefit": "Offers partition-based horizontal scaling and selectable consistency.",
+          "cost": "Bad partition choices can concentrate traffic, cross-partition queries have costs and transactional scope needs application design.",
+          "when": "Measured access patterns align with partition keys and data consistency expectations."
+        }
+      ],
+      "example": "Alder tests a skewed case where the largest branch produces most reads and tracks latency and request-unit consumption per representative pattern.",
+      "failure": {
+        "scenario": "A pilot document store slows even though overall usage seems acceptable.",
+        "decision": "What additional evidence do you get?",
+        "resolution": "Look at key distribution, hot partitions, throttling, cross-partition queries and data size with representative requests before changing service tiers."
+      },
+      "explain": "Describe one invariant and one query that could select different primary and derived stores.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why choose a relational database for the approvals ledger?",
+          "answer": "Its relationships and in-transaction checks match the supplied integrity and update semantics."
+        },
+        {
+          "kind": "Concept",
+          "question": "What problem can a hot partition cause?",
+          "answer": "Work concentrates disproportionately under one key and can exhaust the capacity available to serve that subset."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A staff member must see their own new write in later reads. What do you examine?",
+          "answer": "The applicable read consistency or session semantics including how requests carry session context, then test from the real app."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A team wants to turn every request into an unbounded search across the document store. What would you do?",
+          "answer": "Benchmark cost and latency, evaluate indexing and query shapes, and consider a dedicated search or relational read model."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you justify introducing two data stores?",
+          "answer": "Show a measured need one store cannot meet efficiently, then prove synchronization, fallback, ownership and bounded staleness."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 2 Azure landing zones and access boundaries",
+        "Sessions 6–7 protection, recovery, identity and controls"
+      ],
+      "checklist": [
+        "State consistency and transaction needs.",
+        "Measure query shape and skew.",
+        "Rehearse app-level recovery."
+      ],
+      "references": [
+        "datastore"
+      ]
+    },
+    {
+      "id": "4.3.5",
+      "title": "Read secrets with workload identity and precise permissions",
+      "description": "Separate application identity, target authorization, network path and credential rotation.",
+      "tldr": [
+        "Use managed identity for supported service authentication and limit its target privileges.",
+        "For a legacy secret, grant the application narrow Key Vault data-plane read access and verify private or approved network reachability.",
+        "Prove rotation under the application’s actual lookup, caching and version behavior."
+      ],
+      "why": "A successful deploy and a valid token do not establish the production runtime can get the necessary credential.",
+      "concepts": [
+        {
+          "term": "Managed identity",
+          "meaning": "An Azure workload identity with token acquisition that avoids embedding service credentials in application code."
+        },
+        {
+          "term": "Data-plane authorization",
+          "meaning": "Permission to use data such as reading secrets, separate from authorization to create or manage the vault resource."
+        },
+        {
+          "term": "Key Vault reference",
+          "meaning": "A supported app setting syntax allowing a hosting platform to resolve a vault secret on the application’s behalf."
+        }
+      ],
+      "mechanism": "Alder authorizes the API identity to access its database directly where Microsoft Entra authentication fits. For a legacy importer password, the runtime identity can read the intended vault secret. A different pipeline identity has deployment rights and no appointed secret read role.",
+      "diagram": "secret-read-path",
+      "diagramFocus": "Trace token, vault access and the legacy password as three distinct interactions.",
+      "tradeoffs": [
+        {
+          "option": "Use managed identity directly",
+          "benefit": "Avoids distributing a standing password for supported services.",
+          "cost": "Needs correct identity scope, token audience and service support.",
+          "when": "The target can authorize the caller by identity."
+        },
+        {
+          "option": "Use Key Vault to retrieve a legacy secret",
+          "benefit": "Keeps the credential separate from source and deploy artifacts.",
+          "cost": "Still needs rotation, target acceptance, network reachability, scoped authorization and audit.",
+          "when": "The dependency requires a key or password."
+        }
+      ],
+      "example": "One application fails after rotation because a version was pinned. Another keeps an old runtime value until its documented refresh behavior takes effect. Alder tests positive access, negative access and real dependency calls during rotation.",
+      "failure": {
+        "scenario": "A pipeline run succeeded, but the app receives a vault authorization error.",
+        "decision": "What do you check first?",
+        "resolution": "Confirm the App Service runtime identity, vault permission model, exact data-plane permission and caller evidence, then confirm required networking and DNS."
+      },
+      "explain": "Explain how the network path, principal and secret version each affect the observed result.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Does enabling a system-assigned identity grant access to Key Vault?",
+          "answer": "No. Configure a relevant data-plane role or access policy under the vault’s configured model."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why avoid assigning secret reads to the release identity?",
+          "answer": "It does not need data access to deploy a scoped change, and independent scopes reduce exposure."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A private vault endpoint resolves correctly but the application receives an authorization failure. What comes next?",
+          "answer": "Check actual caller identity and the scoped role or policy, with vault log or service evidence to distinguish access from network blocks."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Rotation added a newer secret version but the app sees the old one. What can explain it?",
+          "answer": "A pinned version, configured caching or refresh, a wrong vault, or the dependent service not accepting the new credential."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you validate secrets in production safely?",
+          "answer": "Use the runtime identity and a controlled legitimate operation. Compare intended allowed and denied calls and avoid displaying credential values."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 2 Azure landing zones and access boundaries",
+        "Sessions 6–7 protection, recovery, identity and controls"
+      ],
+      "checklist": [
+        "Prefer identity-based access where supported.",
+        "Separate deploy and workload privileges.",
+        "Exercise real rotation and revoke behavior."
+      ],
+      "references": [
+        "keyvault"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "The finance export misses a tag present on the resource group. What comes first?",
+      "options": [
+        "Rename every workload asset",
+        "Check actual resource tags, billing inheritance and the affected usage lines",
+        "Assign the billing reader access to all data",
+        "Use the resource group display name as a guaranteed cost centre"
+      ],
+      "correct": 1,
+      "explanation": "Azure resource tags and eligible inherited billing metadata are different mechanisms."
+    },
+    {
+      "question": "The importer needs a custom kernel driver. Which hosting candidate comes first?",
+      "options": [
+        "App Service",
+        "Azure Blob Storage",
+        "AKS chosen solely because the workload has a container",
+        "An Azure VM with supported guest control, with a scale set considered if replacement is safe"
+      ],
+      "correct": 3,
+      "explanation": "A guest OS requirement changes the hosting model and operational ownership."
+    },
+    {
+      "question": "Which is the primary hosting choice for a compatible stateless web app without a Kubernetes API need?",
+      "options": [
+        "Start with managed web hosting and check required network, rollout and scale properties",
+        "Choose AKS whenever code is containerized",
+        "Use a shared file mount as the serving model",
+        "Choose a standalone VM and assume no maintenance is required"
+      ],
+      "correct": 0,
+      "explanation": "A supported managed host can meet standard HTTP requirements with lower guest responsibilities."
+    },
+    {
+      "question": "The importer needs an SMB file share. What is the closest Azure interface?",
+      "options": [
+        "Cosmos DB for NoSQL",
+        "Azure Blob Storage treated as a POSIX disk",
+        "Azure Files with an eligible configuration",
+        "VM managed disk attached as a multi-client network share"
+      ],
+      "correct": 2,
+      "explanation": "Azure Files offers network file sharing; Blob and managed disks use different access models."
+    },
+    {
+      "question": "What control addresses deleted documents when the live copy replicates promptly?",
+      "options": [
+        "External DNS failover",
+        "An appropriate retained version or backup and a tested restore",
+        "A second replica with the same logical history only",
+        "An increased VM count"
+      ],
+      "correct": 1,
+      "explanation": "Replicas improve availability for specific failures. They do not guarantee independent historical recovery."
+    },
+    {
+      "question": "Which path fits an internal branch-only HTTP endpoint?",
+      "options": [
+        "Global public Front Door per branch without private design",
+        "A public object URL used as the API address",
+        "An NSG alone, because it provides application routing",
+        "A private regional HTTP listener reached through authorized hybrid connectivity"
+      ],
+      "correct": 3,
+      "explanation": "Private branch reachability and regional HTTP routing address this workload requirement."
+    },
+    {
+      "question": "A private endpoint exists, yet the API uses a public answer for the database. What should be tested?",
+      "options": [
+        "DNS answers and forwarding from the actual API path, plus endpoint and public-access settings",
+        "Whether a different code editor is installed",
+        "Whether the key has been rotated first",
+        "Whether finance labels include the provider account"
+      ],
+      "correct": 0,
+      "explanation": "Private endpoint setup and name resolution are distinct. Validate the runtime client’s answer and reachability."
+    },
+    {
+      "question": "Which store first fits a cross-entity approval invariant?",
+      "options": [
+        "A cold blob access tier",
+        "A managed disk with no database",
+        "Azure SQL Database with a tested relational transaction",
+        "Cosmos DB chosen before modeling partition scope"
+      ],
+      "correct": 2,
+      "explanation": "Relational constraints and transaction semantics directly fit the example."
+    },
+    {
+      "question": "What would show a likely Cosmos DB partition-key problem?",
+      "options": [
+        "One high-traffic key disproportionately throttles representative requests",
+        "A resource name has an undocumented abbreviation",
+        "Every user shares an email domain",
+        "The document has an optional property"
+      ],
+      "correct": 0,
+      "explanation": "Skew can concentrate traffic for a key while aggregate capacity appears sufficient."
+    },
+    {
+      "question": "Application deployment succeeds but a Key Vault reference fails. What is the best next check?",
+      "options": [
+        "Give the release script permanent secret read access",
+        "Validate runtime identity, vault data permission, DNS and network reachability under that workload",
+        "Copy the secret value into the repository for reproducibility",
+        "Use the original version forever to remove authorization needs"
+      ],
+      "correct": 1,
+      "explanation": "Deployment and runtime identities have distinct privileges and paths."
+    },
+    {
+      "question": "Which combination can demonstrate rotation works?",
+      "options": [
+        "An acknowledgement that a new version exists",
+        "One screenshot of the cloud deployment history",
+        "Creating a resource lock on the vault",
+        "A controlled runtime call using the intended new version and a planned overlap or recovery check"
+      ],
+      "correct": 3,
+      "explanation": "Rotation succeeds when both the actual consumer and dependent service accept the new credential within the expected window."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Name, tag or billing rule?",
+      "back": "A name identifies a resource. Tags describe it. A billing rule groups or allocates costs that appear in usage data."
+    },
+    {
+      "front": "When choose a VM over App Service?",
+      "back": "When genuinely necessary guest OS control, integration or workload constraints matter more than managed hosting."
+    },
+    {
+      "front": "What does a scale set own?",
+      "back": "Group lifecycle capabilities such as scaling and rollout. Guest image and application correctness remain in the design."
+    },
+    {
+      "front": "Blob versus Azure Files versus managed disks?",
+      "back": "Object API, network file share and block storage attached to a VM."
+    },
+    {
+      "front": "Why verify redundancy by service and tier?",
+      "back": "LRS, ZRS, GRS and related configurations have different compatibility, fault coverage and failure behavior."
+    },
+    {
+      "front": "Why keep a separate restore plan with replicated data?",
+      "back": "A valid but undesirable change can propagate. Historical recovery needs a readable point in time or other retained copy."
+    },
+    {
+      "front": "What is the NSG versus Azure Firewall distinction?",
+      "back": "Distributed stateful transport filtering on assigned scopes versus configured routed inspection and network or application policies."
+    },
+    {
+      "front": "Front Door versus Application Gateway?",
+      "back": "Global HTTP edge versus regional HTTP delivery in a VNet. Choose exposure, origin and controls explicitly."
+    },
+    {
+      "front": "What does Private Link establish?",
+      "back": "A private access path to a supported resource. Validate DNS, service access and public configuration independently."
+    },
+    {
+      "front": "How do SQL and Cosmos DB differ here?",
+      "back": "Relational invariants and joins versus partition-shaped document access, declared consistency and throughput budget."
+    },
+    {
+      "front": "What does managed identity actually remove?",
+      "back": "The need to embed credentials for supported service authentication. Target authorization and reachability remain."
+    },
+    {
+      "front": "How do you validate a vault secret rotation?",
+      "back": "Confirm workload account, live version and expected behavior of the consuming dependency without disclosing secret material."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Begin with people, workloads and interfaces",
+        "text": "Draw Alder’s Records service as four components. There is a staff web API, a legacy file importer, a document store and an approvals database. The public status page lives separately. Before naming Azure products, draw the read and write patterns and mark who supports each component. Give the workload a stable naming convention and tag metadata for owner, environment and cost centre. Names identify resources with service-specific requirements. Tags express facts that are likely to change. Both choices belong in provisioning, with an approved set of values and an owner for repairing old deployments.\n\nNow sketch how a cost line becomes owned work. A subscription or resource group has useful parent metadata, but a child resource does not automatically receive its tags. Some billing configurations can copy tags into eligible usage records. They still do not change the tag on the resource. Sample a report and reconcile several real line types in a legitimate project, or use the Alder synthetic sample. A shared gateway can be correctly tagged as platform infrastructure and still require deliberate allocation among workloads. Choose the split and record the uncovered items. Which of those three mechanisms owns the shared gateway cost decision? [Pause 12 seconds.] Finance, together with responsible platform and workload owners, chooses it. The resource label provides an input."
+      },
+      {
+        "title": "02:12 · Choose which team operates which layer",
+        "text": "The importer has a required kernel driver, so begin evaluating a virtual machine. A VM gives guest control, and the operating system, image, updates and process recovery are now design responsibilities. If the same importer can run on interchangeable VMs without losing in-flight work, test a scale set, which helps manage a group of virtual machines. Move necessary job state out, identify how duplicate work is avoided and observe what happens when one worker disappears. Scaling a set of unhealthy processes does not fix an external dependency.\n\nThe Records API is a compatible web application. First examine a managed app host such as App Service. Check supported runtime, identity, routing, regional requirements and rollout behavior. The team owns its code, design, configuration and data, while the hosting platform handles layers of infrastructure underneath. If the workload genuinely needs Kubernetes APIs or scheduling capabilities, Azure Kubernetes Service may fit. The managed control plane does not operate all workload and node processes for you. Work through a supported upgrade, access controls, ingress, failure handling and on-call training. A simpler managed container option might serve a container without exposing Kubernetes APIs. Ask what concrete constraint any extra layer solves.\n\nSuppose the steady web host proves slow during a response spike. Name a test you can run before changing compute. [Pause 12 seconds.] Measure where the time is spent, whether the app workers saturate, whether the database or storage path is slower, and what scaling actually does to throughput. If the dependency limits throughput, packaging code in a different manner may not create capacity."
+      },
+      {
+        "title": "04:51 · Design the data paths for failure and correctness",
+        "text": "Start with a scanned document accessed by HTTP. Blob storage fits an object interface. A comparable legacy path mounted with a supported file protocol uses Azure Files. A VM that needs a guest block device uses a managed disk. The three interfaces differ in caching, limits, backup and redundancy. Use the service component itself to evaluate performance. Then choose which failure you need to survive. Locally redundant storage stays within a physical location in the primary region. Zone-redundant Azure Storage copies across zones in that region. Geo-redundant storage adds asynchronous replication to another region for supported services. Check the relevant service and read or failover behavior. The copy may lag. A region can also be outside an approved data location.\n\nA less used document can cost less to retain and more to retrieve. The actual tier choices vary. Azure Blob Archive needs compatible redundancy and rehydration before ordinary online reads. If delayed retrieval violates the service’s recovery time, use a different arrangement for the recovery copy. A replicated account can reproduce an accidental deletion if no appropriate independent version or backup survives. Write a decision which states the recovery time and recoverable point. Try the restoration from somewhere approved and record how long the necessary work actually takes.\n\nThe approvals database is a different question. A branch approval updates two related entities under rules; relational checks and transaction semantics make Azure SQL Database a good candidate. An independent branch read model might use document storage under a consistent access pattern. In Azure Cosmos DB for NoSQL, the partition key affects how requests distribute and what operations can be grouped atomically. The choice can work well when queries locate items by a healthy key. One popular branch can produce disproportionate load. Cross-partition queries and replication involve measurable performance, cost and consistency trade-offs. State what a user must observe after a successful write and verify that behavior with the configured workload. If both stores are used, define synchronization and which is authoritative. Giving the application a second database creates another recovery responsibility."
+      },
+      {
+        "title": "07:59 · Follow traffic and privileges separately",
+        "text": "Now put the resident status page and working Records service on separate paths. A public global status service can use Front Door at the HTTP edge. Staff reach a regional private listener on Application Gateway over the intended branch path. It can route HTTP and check the backend according to configuration. Regional application delivery is a different problem from global edge delivery. Mark the connected virtual networks, address ranges and which callers may cross. An NSG, short for network security group, enforces stateful traffic rules at appropriate scopes. Azure Firewall can enforce routed network or application policies on traffic that actually arrives on its path. Neither applies automatically to every hop. Check routes and effective filters.\n\nThe application accesses its database through a private endpoint. When the app resolves the database’s service name, it should get the expected private address from the chosen DNS configuration. Then test from this exact client. A healthy lookup from a connected administrator workstation does not establish that the runtime uses the same resolver. Establish network reachability, the approval or connection state for the endpoint, the intended public access configuration and application-level authorization. What do you check first if the workload receives a public address? [Pause 12 seconds.] Start with actual resolution. Identify which DNS path supplied it and whether the expected private account name mapping exists for that caller. Do not respond to an address-mapping problem by opening broad database access.\n\nThe API has a managed identity that obtains a Microsoft Entra token. Where the target supports token authentication, authorize the relevant data action under its identity. A private IP and valid token still require a target access grant. For a legacy credential, store the managed credential in Key Vault, grant scoped secret read to the runtime identity and verify that identity can reach the right vault. The deployment identity does not need standing read rights simply to configure the app. Rotate one synthetic secret deliberately. Check whether its reference is pinned to a version, which refresh behavior applies and whether the downstream dependency can accept the changed value. Do not display the value in logs or an exercise report.\n\nTo close, draw a request from a branch and a path from the API to its data service. At each arrow write the expected action and evidence of a pass. Then add one denial test and one failure test. [Pause 10 seconds.] You should be able to tell a platform owner who operates each component, which dependency warrants a restore and how to test the first assumption after a symptom. Product names may evolve. Holding onto the roles, paths and requirements gives you a much better way to follow those changes."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "Give a four-minute review of Alder’s compute, storage, private delivery and database choices. Start with branch staff getting an authorized record and trace the path. Name three choices with their simpler alternatives, prove one denied condition, and assign an operational and cost owner.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Separates tag data, compute responsibilities, data access interfaces, redundancy, private endpoints and identity authorization."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Traces the DNS and traffic paths and explains token and vault access distinctly from app deployment."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Compares choices using actual app, data and network constraints and states failure scope before relying on a service feature."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Uses Alder’s synthetic access, database write, restore and cost evidence with a reproducible next check."
+      }
+    ]
+  },
+  "resourceNote": "This session uses six current written references. A broader official storage-and-identity video was reviewed, but its full running time is about 48 minutes and it provides no verified chapter ranges for this exercise.",
+  "references": [
+    {
+      "id": "tags",
+      "type": "reading",
+      "title": "Use tags to organize your Azure resources and management hierarchy",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources",
+      "section": "Tag usage, limitations and guidance for costs",
+      "minutes": 7,
+      "why": "Compare resource tag scope with billing behavior and follow the naming guidance from the page."
+    },
+    {
+      "id": "compute",
+      "type": "reading",
+      "title": "Choose an Azure compute service",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree",
+      "section": "Architecture and service comparisons",
+      "minutes": 8,
+      "why": "Place hosting choices on a scale of operating ownership and service capability."
+    },
+    {
+      "id": "redundancy",
+      "type": "reading",
+      "title": "Data redundancy",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy",
+      "section": "Primary region, secondary region and service support",
+      "minutes": 9,
+      "why": "Compare supported failure domains, asynchronous replication and compatibility across storage services."
+    },
+    {
+      "id": "app-delivery",
+      "type": "reading",
+      "title": "Plan for application delivery",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/plan-for-app-delivery",
+      "section": "Recommendations for internal and external applications",
+      "minutes": 8,
+      "why": "Compare global public and regional private web paths and their control ownership."
+    },
+    {
+      "id": "datastore",
+      "type": "reading",
+      "title": "Choose a data store for your Azure workload",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-stores-getting-started",
+      "section": "Select categories by access pattern and workload",
+      "minutes": 8,
+      "why": "Map relational, document, object and file workload needs to appropriate abstractions."
+    },
+    {
+      "id": "keyvault",
+      "type": "reading",
+      "title": "Use Key Vault references as app settings in Azure App Service, Azure Functions, and Azure Logic Apps (Standard)",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references",
+      "section": "Grant your app access, network restrictions and rotation",
+      "minutes": 8,
+      "why": "Verify the role, resolver and credential refresh expected of the workload."
+    }
+  ],
+  "lab": {
+    "title": "Select and test a private Azure Records design",
+    "setup": [
+      "Open the Alder synthetic design worksheet in any Markdown editor. No tenant or Azure billing access is needed."
+    ],
+    "steps": [
+      "Translate each workload requirement into an Azure component and a remaining team responsibility.",
+      "Trace branch DNS, staff HTTP, API-to-data and API-to-vault as separate observations.",
+      "Calculate the shared gateway cost allocation, then explain what to do with one unallocated line.",
+      "Write one permitted and denied test, an availability exercise and a restore scenario. Compare the worked direction after attempting."
+    ],
+    "expected": [
+      "VM guest control is justified for the legacy driver. Managed web hosting is a candidate for the supported API.",
+      "A failed private DNS lookup precedes transport or data-access troubleshooting.",
+      "Shared gateway costs are split by a disclosed basis and the unallocated line remains visible until an owner resolves it.",
+      "The design proves separate app data permission and historical restore."
+    ],
+    "breakFix": [
+      "Assume a user connects to a private endpoint but is denied a record. Trace network and data permissions and name the owner of each check."
+    ],
+    "teardown": [
+      "Retain or remove your annotated synthetic worksheet. No services were provisioned."
+    ],
+    "cost": "No cloud resources or charges. Cost figures are synthetic units.",
+    "files": [
+      {
+        "name": "Alder Azure workload selection worksheet",
+        "path": "labs/session-21/azure-design.md"
+      }
+    ]
+  }
+}

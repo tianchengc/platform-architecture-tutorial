@@ -1,0 +1,435 @@
+{
+  "number": 24,
+  "title": "IaC & platform-engineering operating model",
+  "description": "Turn a local platform or IaC fault drill into a reproducible write-up with an owned next test.",
+  "connection": "Use Session 23’s separate binding, proposal, and runtime evidence. Apply the same structure when documenting more complex simulated or approved drills later.",
+  "objectives": [
+    "Write a reproducible obstacle and evidence trail with a matched before and after check.",
+    "Differentiate real tooling proof and synthetic runtime proof, then create one owned improvement."
+  ],
+  "minutes": [
+    {
+      "label": "Diagrams and lesson",
+      "minutes": 15
+    },
+    {
+      "label": "Listen and pause for recall",
+      "minutes": 13
+    },
+    {
+      "label": "Replay and write up one fault",
+      "minutes": 27
+    },
+    {
+      "label": "Peer review or self-review using the rubric",
+      "minutes": 14
+    },
+    {
+      "label": "Quiz and flashcards",
+      "minutes": 11
+    },
+    {
+      "label": "Teach-back",
+      "minutes": 5
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "record",
+      "title": "Turn a fault into a reusable evidence trail",
+      "alt": "Scope and obstacle lead to a specific observed failure. The decision, verified result and owner form a reusable record.",
+      "mermaid": "flowchart LR\nA[\"Obstacle and scope\"] --> B[\"Before evidence\"]\nB --> C[\"Action with owner\"]\nC --> D[\"Repeated verification\"]\nD --> E[\"Reflection and follow-up\"]",
+      "steps": [
+        {
+          "title": "State the failed outcome",
+          "detail": "The network model lost the expected private answer after the link moved. Record the environment and expected check.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Tie change to observed boundary",
+          "detail": "Use evidence that runtime diverged while scope, binding and policy passed. Restore only the reviewed link in the fixture.",
+          "focusNodes": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Verify and learn",
+          "detail": "Repeat the failed condition. Keep cloud uncertainty explicit and give a guard improvement to an owner.",
+          "focusNodes": [
+            "D",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "Separate evidence strength",
+      "alt": "Real Terraform output and simulated runtime output support different claims. The record labels each and sets the next stronger check.",
+      "mermaid": "flowchart TB\nA[\"Terraform preview and local apply\"] --> C[\"Scoped proof statement\"]\nB[\"Simulated runtime fault and recovery\"] --> C\nC --> D[\"What remained unknown\"]\nD --> E[\"Authorized representative test\"]",
+      "steps": [
+        {
+          "title": "Label what actually ran",
+          "detail": "The Terraform plan proves inspection of the local built-in resource. The runtime harness shows deterministic behaviour for a fixture.",
+          "focusNodes": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Keep current boundaries legible",
+          "detail": "The lab has no live Azure DNS or deployed workload measurement.",
+          "focusNodes": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "title": "Choose the next stronger check",
+          "detail": "Ask the appropriate owner for a scoped representative drill with approval, abort and verification evidence.",
+          "focusNodes": [
+            "D",
+            "E"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "5.6.3",
+      "title": "Write up obstacles, evidence, verification and reflection",
+      "description": "Turn one lab fault into a concise operations record that a reviewer can reproduce and learn from without the original narrator.",
+      "tldr": [
+        "Write which task failed, with expected and actual scope.",
+        "Attach the before observation, decision and matching after verification.",
+        "State the strongest next test or product improvement, with an owner."
+      ],
+      "why": "An unstructured diary can hide the verification gap, while a case-specific evidence trail helps readers reproduce, review and improve the control.",
+      "concepts": [
+        {
+          "term": "Obstacle",
+          "meaning": "A specific expected outcome the run could not reach, stated with scope and time or sequence."
+        },
+        {
+          "term": "Verification",
+          "meaning": "Evidence re-running the same relevant check after the selected action, accompanied by stated limits."
+        },
+        {
+          "term": "Reflection",
+          "meaning": "A consequence, alternate or lesson that becomes an owned improvement or a more representative test."
+        }
+      ],
+      "mechanism": "Read your first failing assertion, name the expected baseline, and distinguish a possible cause from observed evidence. Record inputs, scope and gate result. Give the smallest reviewed action that changes that failure boundary. Reproduce the failing check afterward, check a healthy comparator where feasible, and attach the raw excerpt or reference. End with what remains unknown and an owned next test.",
+      "diagram": "record",
+      "diagramFocus": "Trace a fault from observation through precondition, verification and reflection.",
+      "tradeoffs": [
+        {
+          "option": "Reproduction-first write-up",
+          "benefit": "Useful for peers who need to repeat the check",
+          "cost": "Can read like a command log if context and decisions are missing",
+          "when": "For a scoped drill or controlled incident"
+        },
+        {
+          "option": "Decision-first summary linking evidence",
+          "benefit": "Makes the needed action visible to leads",
+          "cost": "Can overstate confidence if the bounded evidence is hidden",
+          "when": "For approval and post-incident follow-up"
+        }
+      ],
+      "example": "Obstacle: Alder’s synthetic private check returns no approved address. Before: exercise.mjs network returns DRIFT at runtime while modeled scope, binding and policy pass their earlier checks. Action: use the approved simulation to restore the expected link. After: the same synthetic check passes with the modeled expected address. Reflection: a real private source and known identity must be tested in approved staging. Give the resolver service owner the validation and ask for receipt and timestamps.",
+      "failure": {
+        "scenario": "A write-up says “fixed the network, all good,” then attaches only the Terraform plan.",
+        "decision": "Link the failed fixture check and after output. Scope the result to the tested private link and identify untested provider and runtime behaviour.",
+        "resolution": "The reader can reproduce the proof, judge its limits, and see who owns a stronger test."
+      },
+      "explain": "Explain one problem, one diagnostic observation, one scoped action, one repeatable check, and one improvement.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What belongs in the obstacle section?",
+          "answer": "Expected user or platform outcome, failure observed, target scope, and time or sequence."
+        },
+        {
+          "kind": "Concept",
+          "question": "How does verification differ from an implementation log?",
+          "answer": "The implementation log describes actions. Verification shows the sought outcome after action under defined conditions."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A rerun passes using a different environment. How should you report it?",
+          "answer": "As a separate observation or comparator. Rerun the original affected path before making a direct recovery claim."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An excerpt includes artifact secrets or real identifiers. What should the writer do?",
+          "answer": "Protect the artifact, use synthetic or appropriately redacted evidence for shared writing, and follow access or exposure procedures where required."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you design a useful reflection for the runtime case?",
+          "answer": "Note that plan and runtime evidence can disagree, add an owned representative private-path check, give a deadline and pass/stop conditions, and record what changes adoption."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Run a Session 23 failure and recovery or use the evidence card in the lab."
+      ],
+      "checklist": [
+        "Capture expected and actual.",
+        "Separate action, verification and its limits.",
+        "Give one owned improvement."
+      ],
+      "references": [
+        "workbook",
+        "postmortem",
+        "state"
+      ],
+      "exercise": "Choose one Session 23 failure and write the obstacle, evidence, verification and reflection in under 250 words."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What makes an obstacle report useful?",
+      "options": [
+        "It states the failed outcome, affected scope and expected behaviour",
+        "It repeats the diagnostic tool’s name",
+        "It lists every command since start",
+        "It claims exact root cause first"
+      ],
+      "correct": 0,
+      "explanation": "The task and scope give a reader a reproducible goal."
+    },
+    {
+      "question": "Which is valid verification of the network model?",
+      "options": [
+        "A successful Terraform format check",
+        "A replay of the same expected private workflow after the modeled restore",
+        "A copied expected outcome from the input file",
+        "A statement that cloud DNS has recovered"
+      ],
+      "correct": 1,
+      "explanation": "Replay the original targeted observation on matching scope after the action."
+    },
+    {
+      "question": "A real security event is absent from the synthetic model. How should that limit appear?",
+      "options": [
+        "Leave it out for readability",
+        "State the model proves all similar controls",
+        "Label what the fixtures prove and which real controls remain untested",
+        "Infer it from other Azure docs"
+      ],
+      "correct": 2,
+      "explanation": "Proof is scoped to the method, source, and conditions."
+    },
+    {
+      "question": "Which evidence should be shared with a broad audience?",
+      "options": [
+        "A full Terraform plan containing accidental confidential values",
+        "An unreviewed raw input dump from a production run",
+        "A screenshot with login and paths visible",
+        "Selected synthetic or appropriately redacted evidence with enough context"
+      ],
+      "correct": 3,
+      "explanation": "Share evidence aligned to the audience and access boundary."
+    },
+    {
+      "question": "What is the strongest reflection?",
+      "options": [
+        "“Rehearse the representative branch private path before promotion with an owner, time, and scope-specific guard.”",
+        "“Be careful next time.”",
+        "“Ask engineers to do better.”",
+        "“All changes should be blocked.”"
+      ],
+      "correct": 0,
+      "explanation": "A useful reflection becomes observable improvement with responsibility and verification."
+    },
+    {
+      "question": "Which claim can a passing local plan support?",
+      "options": [
+        "A live private DNS route is proven",
+        "Terraform previewed eligible actions for the built-in modeled slice",
+        "A production provider action has happened",
+        "All policy assignments are applied"
+      ],
+      "correct": 1,
+      "explanation": "The real plan has a bounded local scope."
+    },
+    {
+      "question": "When does a follow-up count as closed?",
+      "options": [
+        "When it is added to the backlog",
+        "When the incident seems resolved",
+        "When its owner produces the agreed improvement verification and records scope",
+        "When there are no questions during review"
+      ],
+      "correct": 2,
+      "explanation": "Closure calls for evidence matched to the improvement, separate from mitigation."
+    },
+    {
+      "question": "Which wording best distinguishes a hypothesis?",
+      "options": [
+        "“The restore worked, so no other cause was possible.”",
+        "“The resolver is always bad.”",
+        "“The private path definitely breached some rule.”",
+        "“The link mismatch explains this modeled check; the actual provider path remains untested.”"
+      ],
+      "correct": 3,
+      "explanation": "Explain the observed mechanism and preserve the boundary of that inference."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Four sections of the write-up?",
+      "back": "Obstacle, evidence, verification, and reflection. Capture scoped action between evidence and verification."
+    },
+    {
+      "front": "What makes before and after comparable?",
+      "back": "Same target, same check and expected outcome, with changes or timing differences recorded."
+    },
+    {
+      "front": "What distinguishes a reflection from a task list?",
+      "back": "It identifies a lesson, consequential gap, and an owned improvement with test or decision criteria."
+    },
+    {
+      "front": "What is a bounded proof statement?",
+      "back": "An observation with source, scope and limitation."
+    },
+    {
+      "front": "How do you close a check-dependent action?",
+      "back": "Attach the stated evidence, record owner and result, and reopen or qualify any missed guard."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Make the obstacle reproducible",
+        "text": "Pull up the Session 23 network drill. It printed a line with the result DRIFT, the stage runtime, and the reason that the modeled source no longer resolves the expected private address. You could summarize that as “DNS broke.” DNS means the Domain Name System. Your reader needs more than a component name. They need to know which expected capability failed, what evidence placed the first divergence, and which path and environment the claim covers. Write it as “The Alder test fixture could not resolve the expected private address after its observed namespace link moved outside the intended network.” If you did not independently observe a change event, call the observed wrong link a configuration mismatch and present timing or actors as unknown. Go to the first diagram and pause for fifteen seconds. Draft your obstacle in one sentence, including expected and measured conditions.\n\nThe rest of the write-up follows evidence, verification and reflection, with the action named in between. A concise record should let another learner reproduce the test without reaching you by chat. Give the scenario name and inputs. Include which command was run and which line conveyed the outcome. State what should have passed. Comparing this with the verified baseline prevents a wrong conclusion such as treating any script failure as network drift. A file not found error would be evidence about the local environment. A state mismatch would stop at ownership. An actual DNS timeout in an approved real client test would have a different evidence source again. In the exercise we want one narrow fault, a useful detection and a similarly narrow action."
+      },
+      {
+        "title": "02:35 · Evidence means an observation with scope",
+        "text": "Imagine an operations lead reads two notes. One says “Terraform was green.” The other says that Terraform planned and applied one built-in data resource in a local working directory and a no-change plan followed. The second note tells the lead what was actually established. The state, configuration and plan in this exercise are real tool mechanics. Azure policy, resource provisioning and network reachability were not used. The Node runtime fixture is separate. It tells us how a modeled guard responded to specific input. If you attach both outputs, use a short label for the actual command result and another for the simulation output. Someone scanning the record should not mistake time in the simulator for a production duration.\n\nThe source of an observation matters as much as its formatting. A copied baseline shows what a design intends. It cannot substitute for a fresh observed result. An approved proposal shows eligibility under the checks it ran. It cannot establish that the actual linking, identity, or application contract at runtime matched the belief. If you were working in a real environment, keep plan and state artifacts restricted because they can include sensitive data. Here the screenshots and fixture are synthetic, but the pattern still applies: publish a safe excerpt with precise scope and store any restricted artifacts under appropriate access. Pause for twenty seconds and write two evidence labels. One should identify a real local Terraform action and the other should identify a fixture-driven runtime observation."
+      },
+      {
+        "title": "05:03 · The action and the verification are different",
+        "text": "Use the wrong link example to choose the next decision. The proposal still matches desired private access and the runtime case diverges. A measure to repair ownership would target a different boundary and could create new problems. A scoped restore of the approved link is the relevant modeled action. In the exercise, the recovery flag performs the simulation in memory. Note that this does not change real infrastructure. It does not edit Terraform state or perform a network query. In real work, verify ownership and scope, compare the observed object and change record, and route the action through the authority allowed to make it. Preserve other live dependencies and apply a stop condition before choosing a change.\n\nAfter the action, repeat the same failed observation and tie it to the original scope. The runtime fixture should show PASS at verification with the approved binding, privacy condition, expected answer, and modeled route in agreement. Add a healthy comparison if you have one, such as a separate baseline run before and after the fault drill. Record which dependency was intentionally changed. In a live case another operator or concurrent recovery could have changed the outcome independently. Say what you know about the timing and match your causal claim to the observation. A fair technical record belongs in the same place as decision and incident evidence so auditors and peers can see which parts share a proof boundary.\n\nHere is a useful test of your explanation. Someone says, “The plan was approved and the restore command finished, so why are we asking for another check?” Your answer can be one sentence. A plan says what may happen, an action log says what was attempted, and an observed result says how the workflow behaved afterward. Those statements are related, and each helps you answer a different operational question. Which source evidence shows the actual user result after mitigation? Pause and answer with a concrete example. If you are on a lab fixture, explain its representation and which real checks would add confidence."
+      },
+      {
+        "title": "08:08 · Reflection leads to an owned follow-up",
+        "text": "Reflection can be short. Ask what you would change in design or process because of the exercise. A useful lesson from our case is that reviewed desired configuration can still coexist with a wrong runtime private answer. One improvement is a branch-shaped private workflow check before promotion, with an operator who receives its failure and knows when to hold. A detector that fires to nobody is incomplete operationally. A guard that blocks when the healthy path has normal timing also imposes a cost. Set a future check that proves receipt and reset and measures delay, with a small trial scope. Attach a responsible role, due date, decision point and success signal.\n\nAnother reflection can connect documentation to team behaviour. When a future operator sees DRIFT, they should be able to distinguish a changed private link from an object binding problem. Add the first discriminating check and fallback to the appropriate runbook. Then ask a colleague to replay the two fixtures and identify the owner without asking the original author. If they confuse the cases, improve the examples and repeat. That kind of exercise tests whether knowledge transferred, beyond measuring that a page exists. In Google’s incident practice, the value of a reflection comes from shared learning and accountable improvements. You can adopt that structure for a small exercise without turning it into a full-scale incident analysis."
+      },
+      {
+        "title": "10:08 · Rehearse the handoff",
+        "text": "Go through the last diagram with five lines on a page. First write the expected user or platform task and the failure. Second copy just the relevant observation and identify its source and scope. Third state the action and why it was proportionate. Fourth give the repeated verification. Fifth state the lesson, an accountable owner, the next proof, and a due time. If the before observation and after observation use different sources or scopes, correct the comparison or label the gap. If your conclusion says “fixed everywhere,” choose a phrase that names the context actually observed. If you feel a cause is still uncertain, give the next discriminating test.\n\nFinish by teaching the write-up back in three minutes. An operator should hear when they would hold and what they would do next. A reviewer should hear what evidence they can inspect. A platform owner should hear which work is ready to close and which needs a later exercise. Pause here to speak your answer once without reading. Then reread your proof and reflection. Replace any broad promise with a measured outcome or a named verification action. Record one useful difference between how you explained the situation before practising and afterward."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "Give a 3–5 minute handoff of one Session 23 failure. State obstacle, expected and observed behaviour, the scoped action and resulting verification, and finish with a specific owned improvement and proof boundary.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Identify the actual failure boundary and distinguish Terraform plan proof from synthetic observation."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Explain why the chosen action addresses that boundary and why the repeated check is comparable."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "State one safe hold and one important coverage limit."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Link before and after evidence and specify who owns the next test and how it will pass."
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "workbook",
+      "type": "reading",
+      "title": "Postmortem Culture: Learning from Failure",
+      "publisher": "Google SRE Workbook",
+      "url": "https://sre.google/workbook/postmortem-culture/",
+      "section": "Good Postmortem",
+      "minutes": 5,
+      "why": "Write up contributing mechanisms and follow through on testable improvements."
+    },
+    {
+      "id": "postmortem",
+      "type": "reading",
+      "title": "Postmortem Culture: Learning from Failure",
+      "publisher": "Google Site Reliability Engineering",
+      "url": "https://sre.google/sre-book/postmortem-culture/",
+      "section": "Create a Postmortem",
+      "minutes": 5,
+      "why": "Separate learning and follow-up from blame and the initial recovery declaration."
+    },
+    {
+      "id": "adr",
+      "type": "reading",
+      "title": "Maintain an architecture decision record",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record",
+      "section": "Elements of an ADR",
+      "minutes": 5,
+      "why": "Capture context, options, decision, and consequences in a durable record."
+    },
+    {
+      "id": "state",
+      "type": "reading",
+      "title": "State",
+      "publisher": "HashiCorp Developer",
+      "url": "https://developer.hashicorp.com/terraform/language/state",
+      "section": "Storing State and Inspection and Modification",
+      "minutes": 5,
+      "why": "Distinguish Terraform object bindings from observed behaviour and protect plan/state material."
+    },
+    {
+      "id": "plan",
+      "type": "reading",
+      "title": "terraform plan command reference",
+      "publisher": "HashiCorp Developer",
+      "url": "https://developer.hashicorp.com/terraform/cli/commands/plan",
+      "section": "Usage and Planning Modes",
+      "minutes": 5,
+      "why": "Inspect planned actions and compare normal and refresh-only modes."
+    }
+  ],
+  "lab": {
+    "title": "Write a reproducible and actionable fault report",
+    "goal": "Write under 250 words and rehearse how a reviewer can check the evidence and act on one improvement.",
+    "setup": [
+      "Use a local editor plus output from the Session 23 state, policy, or network exercise.",
+      "Alternative evidence card. BEFORE: DRIFT at runtime, expected private answer missing in the modeled source because the observed linked network mismatches. ACTION: simulate restoring the approved link and expected address. AFTER: PASS for modeled policy, scope, binding and expected private workflow."
+    ],
+    "steps": [
+      "Pick one drill. State obstacle, scope and expected outcome in the first two sentences.",
+      "Copy the smallest useful before excerpt and give a command, run order and evidence source. Explain what distinguishes the fault from the other two scenarios.",
+      "Name the reviewed action and which owner may perform it. Write what must be held during investigation.",
+      "Repeat the same verification or use the supplied after evidence. Mention relevant parameters and compare with the same baseline.",
+      "Write a 1–2 sentence reflection. Set one next test with a responsible role, schedule, pass and stop condition. Reread the work from the perspective of a future operator."
+    ],
+    "expected": [
+      "Useful report contains obstacle, evidence, scoped action, verification, reflection, and a named follow-up.",
+      "It correctly scopes a local Terraform output and modeled runtime result. It does not infer Azure production health.",
+      "It says what the reader could repeat, what causes a hold, and which result completes the follow-up."
+    ],
+    "breakFix": [
+      "Swap the after proof to a different target or to a format check. Identify why it does not establish recovery and specify a matched retest.",
+      "Strip the next action owner and due time. Review the draft and restore the missing handoff commitments."
+    ],
+    "teardown": [
+      "Keep or delete the synthetic notes. If you reran Terraform as part of Session 23, use that lab’s local teardown for its disposable directory."
+    ],
+    "cost": "Free. Local notes and optional reuse of the Session 23 fixture."
+  },
+  "resourceNote": "Use the stepped diagrams and local lab for a visual walkthrough. No video is assigned because the diagrams and local lab cover the visual examples in this session."
+}

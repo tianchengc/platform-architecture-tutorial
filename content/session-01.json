@@ -35,8 +35,8 @@
     {
       "id": "decision-authority",
       "title": "Route the decision to the role that can own it",
-      "alt": "A scope check routes a compliant local decision to the workload lead, a shared-control change to the architecture review board, and any residual risk requiring acceptance to the risk owner. All routes record evidence.",
-      "mermaid": "flowchart LR\n    A[\"Define proposed change\"] --> B{\"Fits local authority?\"}\n    B -->|\"Local and compliant\"| C[\"Workload lead decides\"]\n    B -->|\"Changes shared control\"| D[\"Architecture review board\"]\n    B -->|\"Standard cannot be met\"| E[\"Exception review\"]\n    D -->|\"Risk needs acceptance\"| E\n    E --> F[\"Delegated risk owner decides\"]\n    C --> G[\"Record decision and evidence\"]\n    D -->|\"Design decision\"| G\n    F --> G",
+      "alt": "A scope check routes a compliant local decision to the workload lead and a shared-control change to the architecture review board. A permitted deviation goes to risk review, while one outside exception authority is held or redesigned.",
+      "mermaid": "flowchart LR\n    A[\"Define proposed change\"] --> B{\"Fits local authority?\"}\n    B -->|\"Local and compliant\"| C[\"Workload lead decides\"]\n    B -->|\"Changes shared control\"| D[\"Architecture review board\"]\n    B -->|\"Eligible deviation requested\"| E[\"Exception review\"]\n    B -->|\"No exception authority\"| H[\"Hold or redesign\"]\n    D -->|\"Eligible risk exception\"| E\n    E --> F[\"Delegated risk owner decides\"]\n    C --> G[\"Record decision and evidence\"]\n    D -->|\"Design decision\"| G\n    F --> G",
       "steps": [
         {
           "title": "Name the decision",
@@ -66,11 +66,12 @@
         },
         {
           "title": "Take the exception route",
-          "detail": "When a standard cannot be met, a delegated risk owner decides whether to accept what remains after safeguards. Link that signed decision to the record and set an expiry.",
+          "detail": "Check that the requirement allows the deviation before seeking a decision. A delegated risk owner considers what remains after safeguards. Record that decision and its expiry. Hold or redesign when the requirement does not allow a deviation.",
           "focusNodes": [
             "E",
             "F",
-            "G"
+            "G",
+            "H"
           ]
         }
       ]
@@ -78,8 +79,8 @@
     {
       "id": "migration-states",
       "title": "Trace an audit event through three architecture states",
-      "alt": "Today a branch connector sends batches to a local archive. In transition the established production path stays in use while generated events test the central collector. In the target, a branch collector queues and forwards approved records to the central store.",
-      "mermaid": "flowchart TB\n    subgraph BEFORE[\"Current / live\"]\n        B1[\"Branch intake\"] -->|\"30-minute export\"| B2[\"Local audit archive\"]\n    end\n    subgraph TRIAL[\"Transition / one branch\"]\n        P1[\"Production intake\"] -->|\"Unchanged\"| P2[\"Local audit archive\"]\n        P3[\"Synthetic event generator\"] -->|\"Event IDs\"| P4[\"Collector pilot\"]\n        P4 -->|\"Compare source and store\"| P5[\"Central audit store\"]\n    end\n    subgraph AFTER[\"Target / after gates\"]\n        T1[\"Branch intake\"] -->|\"Audit events\"| T2[\"Collector and durable queue\"]\n        T2 -->|\"Send / replay\"| T3[\"Central audit store\"]\n    end\n    B2 -.->|\"Keep rollback path\"| P2\n    P5 -.->|\"Verify arrival and replay\"| T2",
+      "alt": "Today a branch connector sends batches to a local archive. In transition the established production path stays in use while generated events test the central collector and an isolated test partition. In the target, a branch collector queues and forwards approved records to the central store.",
+      "mermaid": "flowchart TB\n    subgraph BEFORE[\"Current / live\"]\n        B1[\"Branch intake\"] -->|\"30-minute export\"| B2[\"Local audit archive\"]\n    end\n    subgraph TRIAL[\"Transition / one branch\"]\n        P1[\"Production intake\"] -->|\"Unchanged\"| P2[\"Local audit archive\"]\n        P3[\"Synthetic event generator\"] -->|\"Event IDs\"| P4[\"Collector pilot\"]\n        P4 -->|\"Forward probe events\"| P5[\"Central audit store / test partition\"]\n    end\n    subgraph AFTER[\"Target / after gates\"]\n        T1[\"Branch intake\"] -->|\"Audit events\"| T2[\"Collector and durable queue\"]\n        T2 -->|\"Send / replay\"| T3[\"Central audit store\"]\n    end\n    B2 -.->|\"Keep rollback path\"| P2\n    P5 -.->|\"Verify arrival and replay\"| T2",
       "steps": [
         {
           "title": "Inventory the real path",
@@ -91,7 +92,7 @@
         },
         {
           "title": "Run a parallel synthetic probe",
-          "detail": "Keep production on the established archive. Push generated IDs through the candidate path and compare each source ID with the central store.",
+          "detail": "Keep production on the established archive. Push generated IDs through the candidate path and compare each source ID with search results from its isolated test partition.",
           "focusNodes": [
             "P1",
             "P2",
@@ -127,7 +128,7 @@
       "id": "review-sequence",
       "title": "Follow a design review from request to release gate",
       "alt": "The workload lead submits a decision record, the chair routes it, reviewers ask for evidence, and an owner closes an observable condition before cutover.",
-      "mermaid": "sequenceDiagram\n    participant Lead as Workload lead\n    participant Chair as Review chair\n    participant Ops as Platform operations\n    participant Change as Release owner\n    Lead->>Chair: Submit scope, options and provisional evidence\n    Chair->>Ops: Ask who runs the collector and proves recovery\n    Ops-->>Chair: Identify gaps in replay and alert evidence\n    Chair-->>Lead: Conditional design approval with named evidence\n    Lead->>Ops: Rehearse disconnect and replay\n    Ops-->>Change: Confirm matched event IDs and alert\n    Change->>Change: Check all conditions before release",
+      "mermaid": "sequenceDiagram\n    participant Lead as Workload lead\n    participant Chair as Review chair\n    participant Ops as Platform operations\n    participant Change as Release owner\n    Lead->>Chair: Submit scope, options and provisional evidence\n    Chair->>Ops: Ask who runs the collector and proves recovery\n    Ops-->>Chair: Identify gaps in replay and alert evidence\n    Chair-->>Lead: Communicate board decision and evidence required\n    Lead->>Ops: Rehearse disconnect and replay\n    Ops-->>Change: Confirm matched event IDs and alert\n    Change->>Change: Check all conditions before release",
       "steps": [
         {
           "title": "Frame the decision in the record",
@@ -147,7 +148,7 @@
         },
         {
           "title": "Name the condition",
-          "detail": "Require operations to verify all 100 pilot IDs after replay and confirm the alert reaches the correct on-call queue before rollout.",
+          "detail": "The pilot owner runs the rehearsal. Operations verifies the full set of 100 expected IDs, checks for retained duplicates or unexpected IDs, and confirms that the alert reached the correct on-call queue.",
           "focusNodes": [
             "Lead",
             "Chair",
@@ -167,8 +168,8 @@
     {
       "id": "standard-lifecycle",
       "title": "Publish, enforce and improve one measurable standard",
-      "alt": "A standard owner drafts a measurable rule and checks examples. Normal releases follow the rule. A variance routes to a scoped risk decision and expires closed. Results from both paths inform the next version.",
-      "mermaid": "flowchart LR\n    D[\"Draft scope and threshold\"] --> T[\"Test compliant and failing cases\"]\n    T --> V[\"Publish version and owner\"]\n    V --> C{\"Meets release rule?\"}\n    C -->|\"Yes\"| P[\"Release with evidence\"]\n    C -->|\"Variance requested\"| X[\"Check scope and residual risk\"]\n    X -->|\"Eligible and approved\"| E[\"Time-boxed exception\"]\n    X -->|\"Unsafe or unowned\"| H[\"Hold or redesign\"]\n    E -->|\"Expires or closes\"| H\n    E -->|\"Verified remediation\"| P\n    P --> M[\"Review outcomes and update\"]\n    M --> D",
+      "alt": "The owner drafts and tests a standard, then publishes its version. Releases that meet the rule proceed. Eligible deviations go to a scoped risk decision. Stop the temporary path at expiry unless a fresh decision applies. Verify remediation before normal release.",
+      "mermaid": "flowchart LR\n    D[\"Draft scope and threshold\"] --> T[\"Test compliant and failing cases\"]\n    T --> V[\"Publish version and owner\"]\n    V --> C{\"Meets release rule?\"}\n    C -->|\"Yes\"| P[\"Release with evidence\"]\n    C -->|\"Eligible deviation requested\"| X[\"Check scope and residual risk\"]\n    X -->|\"Eligible and approved\"| E[\"Time-boxed exception\"]\n    C -->|\"Fails and no eligible deviation\"| H[\"Hold, stop or redesign\"]\n    X -->|\"Unsafe or unowned\"| H\n    E -->|\"Expires without verified remediation\"| H\n    E -->|\"Verified remediation\"| P\n    P --> M[\"Review outcomes and update\"]\n    M --> D",
       "steps": [
         {
           "title": "Write a verifiable rule",
@@ -381,8 +382,8 @@
         },
         {
           "kind": "Scenario",
-          "question": "The test can see 100 central events, but only 98 distinct source IDs. Would you proceed?",
-          "answer": "Hold. Two IDs may be missing despite the total count. Reconcile by unique ID and inspect duplicate delivery behavior before closing the condition."
+          "question": "The test finds 100 central rows, but only 98 distinct expected IDs. Would you proceed?",
+          "answer": "Hold. Two expected IDs are absent from the search results at the measurement deadline. Compare the exact sets and inspect repeated and unexpected rows to narrow down what happened."
         },
         {
           "kind": "Scenario",
@@ -461,7 +462,7 @@
           "when": "Later evidence changes a significant earlier choice"
         }
       ],
-      "example": "Alder ADR-012 asks whether to pilot the shared audit collector or wait for the legacy patch. The drivers are reliable replay, operator ownership, and time to obtain evidence. The architect accepts the shared collector for one synthetic pilot; operations owns queue monitoring. An unresolved failure to reconcile source IDs after replay forces a new review.",
+      "example": "Alder ADR-012 asks whether to pilot the shared audit collector or wait for the legacy patch. The drivers are reliable replay, operator ownership, and time to obtain evidence. The architect recommends the shared collector. Alder’s architecture review board conditionally approves one synthetic pilot, and operations owns queue monitoring. An unresolved failure to reconcile source IDs after replay forces a new review.",
       "failure": {
         "scenario": "An accepted ADR says the collector is suitable. The team later discovers it drops queued records after an outage.",
         "decision": "How do you record the changed evidence and preserve the basis of the first decision?",
@@ -562,7 +563,7 @@
           "when": "A rule has both structural and behavioral requirements"
         }
       ],
-      "example": "Alder defines a pilot threshold: 99 of 100 generated events become searchable within five minutes under normal connectivity, and all 100 unique IDs are present within 15 minutes of restoring connectivity in a separate outage rehearsal. A configured export interval tells reviewers where to look. The synthetic probe and reconciliation show what actually happened.",
+      "example": "Alder defines a pilot threshold: 99 of 100 generated events become searchable within five minutes under normal connectivity, and all 100 expected IDs are searchable within 15 minutes of restoring connectivity in a separate outage rehearsal. A configured export interval tells reviewers where to look. The synthetic probe and reconciliation show what actually happened.",
       "failure": {
         "scenario": "A dashboard calls every branch green whenever a log export schedule exists. The pilot source emits events but operators cannot search for some of them.",
         "decision": "Would you accept the dashboard, and what additional check would you require?",
@@ -582,8 +583,8 @@
         },
         {
           "kind": "Scenario",
-          "question": "All 100 records appear eventually, but 10 missed the five-minute threshold. What passed?",
-          "answer": "Completeness may pass if exact IDs match. Timeliness fails the 99-of-100 pilot threshold. Retain evidence of both properties."
+          "question": "All 100 expected IDs appear eventually, but 10 missed the five-minute threshold. What passed?",
+          "answer": "Eventual completeness passed. Timeliness failed the 99-of-100 threshold. The separate outage rehearsal still needs its own completeness, deadline and alert evidence."
         },
         {
           "kind": "Scenario",
@@ -661,11 +662,11 @@
           "when": "The missing evidence can be obtained before the affected milestone"
         }
       ],
-      "example": "Alder's board approves the collector design conditionally. Operations must verify that each of 100 synthetic event IDs returns within 15 minutes of restoring connectivity, with no duplicate IDs retained and an alert routed to the on-call queue. The service release owner sees this explicit condition, checks its closure and controls cutover.",
+      "example": "Alder’s board approves the collector design conditionally. The pilot owner runs the outage rehearsal, and platform operations verifies that the complete expected set of 100 IDs is searchable within 15 minutes of restoring connectivity. The condition also requires zero retained duplicate or unexpected IDs and an alert that reaches the on-call queue within ten minutes of interruption. The service release owner checks the closure evidence and controls cutover.",
       "failure": {
         "scenario": "A board decision says 'approved if logging works.' The delivery calendar marks the review complete and books the live cutover.",
         "decision": "How do you turn that outcome into a gate a release owner can actually use?",
-        "resolution": "Clarify the required population, measured signal and test failure. Assign operations to run and verify the rehearsal, attach the source-to-store ID comparison and alert receipt, and mark the cutover as blocked until the result is accepted."
+        "resolution": "Define the expected IDs, the timing thresholds and the test failure. Assign a pilot owner to run the rehearsal and platform operations to verify the results. Attach the expected-to-observed ID comparison and alert receipt. Block the cutover until the condition is verified."
       },
       "explain": "Describe a board decision, one measurable condition and the evidence and owner that close it.",
       "questions": [
@@ -761,7 +762,7 @@
           "when": "The same constraint keeps returning"
         }
       ],
-      "example": "Alder wants to test a legacy connector with a 15-minute export interval. A delegated risk owner allows one isolated branch lab with generated events for seven days. Daily ID reconciliation and a disconnected production route constrain exposure. Delayed signal visibility in that lab remains accepted. The workload lead runs the replacement test and removes the lab route at expiry.",
+      "example": "Alder wants to test a legacy connector with a 15-minute export interval. A delegated risk owner allows one isolated branch lab with generated events for seven days. Daily ID reconciliation makes missing records visible, and keeping the lab off the production route limits exposure. A missing ID triggers a stop and investigation before the trial resumes. Delayed signal visibility in that lab remains accepted. The workload lead runs the replacement test and removes the lab route at expiry.",
       "failure": {
         "scenario": "On day six, a stakeholder asks to reuse the lab connector for actual intake because the pilot is still open.",
         "decision": "Can the pilot exception authorize the change, and what are the next choices?",
@@ -837,7 +838,7 @@
           "meaning": "A published transition that tells users when to move from an older version and who helps them migrate."
         }
       ],
-      "mechanism": "Name the intended outcome, scope and measurable threshold. Publish a recommended implementation and a passing and failing fixture. Define the evidence and exceptions process. Test the rule with actual implementers, then version and publish it with an owner and next review date. During a change, inventory consumers, define the transition window, measure migration and retire the prior rule with evidence.",
+      "mechanism": "Name the intended outcome, scope and measurable threshold. Publish a recommended implementation and a passing and failing fixture. Define the evidence and exceptions process. For measurements across systems, use synchronized timestamps or one consistent observer clock. Test the rule with actual implementers, then version and publish it with an owner and next review date. During a change, inventory consumers, define the transition window, measure migration and retire the prior rule with evidence.",
       "diagram": "standard-lifecycle",
       "diagramFocus": "Trace drafting, fixtures, enforcement and revision. Design a fixture that catches a false pass caused by duplicates.",
       "tradeoffs": [
@@ -860,7 +861,7 @@
           "when": "Most workloads can use the common path and some require variation"
         }
       ],
-      "example": "Alder issues v1 of a release standard for new production intake paths. Under normal pilot conditions, at least 99 of 100 unique generated events must be searchable within five minutes of source emission. A 10-minute outage rehearsal must alert the correct on-call queue within ten minutes of interruption and reconcile all 100 probe IDs within 15 minutes of restoring connectivity. Platform reliability maintains the probe and reviews the standard quarterly.",
+      "example": "Alder issues v1 of a release standard for new production intake paths. Under normal pilot conditions, at least 99 of 100 unique generated events must be searchable within five minutes of source emission. A 10-minute outage rehearsal must alert the correct on-call queue within ten minutes of interruption and show that all 100 expected probe IDs are searchable within 15 minutes of restoring connectivity, with no retained duplicate or unexpected IDs. Platform reliability maintains the probe and reviews the standard quarterly.",
       "failure": {
         "scenario": "A standards update reduces the delay threshold, but teams get the rule in chat, the probe still uses the old threshold and nobody knows when enforcement begins.",
         "decision": "What would you fix before counting a release as compliant with the new standard?",
@@ -880,8 +881,8 @@
         },
         {
           "kind": "Scenario",
-          "question": "All 100 event rows appear in five minutes, but they represent just 98 IDs. Is the test valid?",
-          "answer": "No. Compare a known source set with distinct central IDs and flag missing or duplicate events explicitly."
+          "question": "All 100 event rows appear in five minutes, but they match only 98 expected IDs. Did the release check pass?",
+          "answer": "The timeliness check failed because at least 99 distinct expected IDs had to be searchable. Compare the rows with the expected set and report missing, duplicate and unexpected records separately."
         },
         {
           "kind": "Scenario",
@@ -942,14 +943,14 @@
       "explanation": "A parallel synthetic path bounds the failure impact. Release and retirement have their own gates."
     },
     {
-      "question": "All 100 rows appear after replay but the set contains 98 unique IDs. What follows?",
+      "question": "The replay check finds 100 rows but only 98 distinct expected IDs. What follows?",
       "options": [
         "The count proves completeness, so release can proceed.",
-        "Hold release and reconcile missing and duplicate IDs against the source set.",
+        "Hold release and compare the exact ID sets, checking for missing, duplicate and unexpected IDs.",
         "Increase the probe sample so two duplicates have less effect."
       ],
       "correct": 1,
-      "explanation": "Total row count can hide loss and duplicates. The replay gate depends on the expected distinct set and duplicate handling."
+      "explanation": "The replay gate requires all 100 expected IDs. A total row count can hide missing IDs because a duplicate or unexpected ID can fill the count."
     },
     {
       "question": "Which is the clearest topic for one ADR?",
@@ -1031,7 +1032,7 @@
     },
     {
       "front": "How do you prove audit replay completeness?",
-      "back": "Compare unique expected IDs with unique searchable IDs and check duplication after a controlled interruption."
+      "back": "Compare the expected and searchable ID sets at the deadline after a controlled interruption. Check retained duplicates and unexpected IDs separately."
     },
     {
       "front": "What belongs in an exception expiry action?",
@@ -1110,7 +1111,7 @@
       "type": "reading",
       "title": "Architectural decision record process",
       "publisher": "AWS Prescriptive Guidance",
-      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html#contents",
       "section": "ADR contents and ADR review process",
       "minutes": 5,
       "why": "See where evidence, review and superseding decisions fit into a working decision log."
@@ -1120,7 +1121,7 @@
       "type": "reading",
       "title": "Architectural Decision Record Framework",
       "publisher": "GOV.UK Government Digital Service",
-      "url": "https://www.gov.uk/government/publications/architectural-decision-record-framework/architectural-decision-record-framework",
+      "url": "https://www.gov.uk/government/publications/architectural-decision-record-framework/architectural-decision-record-framework#decision-levels-and-escalation-criteria",
       "section": "Decision levels and escalation criteria",
       "minutes": 5,
       "why": "Compare an explicit public example of delegation by impact with the synthetic Alder charter."
@@ -1140,7 +1141,7 @@
       "type": "reading",
       "title": "Migration preparation",
       "publisher": "Microsoft Learn, Cloud Adoption Framework",
-      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migration/preparation-compatibility",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migration/preparation-compatibility#4-deployment-and-recovery-procedures",
       "section": "Deployment and recovery procedures, and Migration readiness",
       "minutes": 6,
       "why": "Compare the Alder migration gates with the evidence categories in Azure migration guidance."
@@ -1150,8 +1151,8 @@
       "type": "reading",
       "title": "Planning for Azure adoption",
       "publisher": "Microsoft Learn, Cloud Adoption Framework",
-      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/plan/azure-adoption-planning",
-      "section": "Operating model and Azure platform responsibilities",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/plan/azure-adoption-planning#1-operating-model",
+      "section": "1. Operating model and 2.4.1 Azure platform",
       "minutes": 6,
       "why": "See how a shared platform can give workload teams room to decide and keep exceptions visible."
     },
@@ -1160,8 +1161,8 @@
       "type": "video",
       "title": "[VDBUH2025] Piet Van Dongen - Creating effective and objective architectural decision records (ADRs)",
       "publisher": "Devoxx",
-      "url": "https://www.youtube.com/watch?v=Akv39MNdR1M",
-      "section": "3:37–9:11, context and requirements through trade-off analysis (full talk about 15 minutes)",
+      "url": "https://www.youtube.com/watch?v=Akv39MNdR1M&t=223s",
+      "section": "3:43–9:14, refining trade-off analysis through the process tips (full talk 15:26)",
       "minutes": 6,
       "why": "Watch the speaker lay out decision criteria and options in an editable, visual comparison."
     }
@@ -1170,7 +1171,7 @@
     "title": "Run a fifteen-minute architecture review tabletop",
     "setup": [
       "Open a plain-text editor and draw three boxes for current, pilot and target.",
-      "Use this synthetic case: branch audit exports run every 30 minutes, 100 probe events are expected, the pilot store shows 100 rows, and only 98 distinct IDs match."
+      "Use this synthetic case: branch audit exports run every 30 minutes. The test fixture expects 100 distinct IDs. After replay, the store has 100 rows containing 98 of those IDs, with two of the matched IDs appearing twice and no unexpected IDs."
     ],
     "steps": [
       "Draft an ADR comparing a single-branch pilot with waiting for the legacy connector patch. Write the decision scope and two consequences.",
@@ -1183,7 +1184,7 @@
       "The release record shows a unique-ID comparison, the alert recipient, owner and verifier. The temporary exception has a separate scope, expiry and removal check."
     ],
     "breakFix": [
-      "Break the process by changing your check to total rows only. Explain why two duplicates can hide two missing records.",
+      "Break the check by examining only the row count. Explain how the two extra duplicate rows conceal two missing expected IDs. Consider how two unexpected IDs would also preserve the count.",
       "Restore the expected ID set comparison and add a fixture for delay. Expand the request to live data and show why the existing lab authorization ends at its original scope."
     ],
     "teardown": [

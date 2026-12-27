@@ -5,19 +5,20 @@ const { diagram, focus } = Astro.props;
   <figcaption><strong>{diagram.title}</strong></figcaption>
   <p class="diagram-alt">{diagram.alt}</p>
   {focus && <p class="diagram-focus"><strong>Follow this part:</strong> {focus}</p>}
-  <div class="diagram-canvas" role="img" aria-label={diagram.alt} tabindex="0" data-chart={diagram.mermaid}></div>
-  <details class="chart-source">
-    <summary>Diagram source</summary>
-    <pre><code>{diagram.mermaid}</code></pre>
-  </details>
   <div class="walk-controls" hidden>
-    <button type="button" data-back>← Back</button>
-    <span data-position aria-live="polite"></span>
-    <button type="button" data-next>Next →</button>
+    <button type="button" data-back aria-label="Previous diagram step"><span aria-hidden="true">← </span>Back</button>
+    <span data-position role="status"></span>
+    <button type="button" data-next aria-label="Next diagram step">Next<span aria-hidden="true"> →</span></button>
   </div>
   <ol class="walk-steps">
     {diagram.steps.map((step) => <li data-step data-focus-nodes={step.focusNodes?.join(' ')}><strong>{step.title}</strong><p>{step.detail}</p></li>)}
   </ol>
+  <p class="diagram-scroll-note" hidden>Scroll the diagram sideways to see the full path.</p>
+  <div class="diagram-canvas" role="region" aria-label={diagram.title + ' diagram'} data-chart={diagram.mermaid}></div>
+  <details class="chart-source" data-pagefind-ignore>
+    <summary>Diagram source</summary>
+    <pre><code>{diagram.mermaid}</code></pre>
+  </details>
 </figure>
 <script>
   let serial = 0;
@@ -51,7 +52,7 @@ const { diagram, focus } = Astro.props;
         else step.removeAttribute('aria-current');
       });
       const title = steps[index]?.querySelector('strong')?.textContent ?? '';
-      position.textContent = `Step ${index + 1} of ${steps.length} · ${title}`;
+      position.textContent = `Step ${index + 1} of ${steps.length}` + (title ? ` · ${title}` : '');
       back.disabled = index === 0;
       next.disabled = index === steps.length - 1;
       highlight();
@@ -83,7 +84,18 @@ const { diagram, focus } = Astro.props;
           // Keep Mermaid's labels legible in narrow sidebars and mobile views.
           if (chart?.viewBox.baseVal.width) {
             chart.style.minWidth = `${Math.ceil(chart.viewBox.baseVal.width * 0.8)}px`;
+            chart.setAttribute('aria-hidden', 'true');
           }
+          const notice = canvas.parentElement?.querySelector<HTMLElement>('.diagram-scroll-note');
+          const markScrollable = () => {
+            const scrolls = canvas.scrollWidth > canvas.clientWidth;
+            if (scrolls) canvas.tabIndex = 0;
+            else canvas.removeAttribute('tabindex');
+            if (notice) notice.hidden = !scrolls;
+          };
+          const observer = new ResizeObserver(markScrollable);
+          observer.observe(canvas);
+          markScrollable();
           highlight();
         } catch {
           showError(canvas);

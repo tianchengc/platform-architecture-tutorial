@@ -1,0 +1,1809 @@
+{
+  "number": 12,
+  "title": "Capstone: learning, delivery & architecture stories",
+  "description": "Use Alder’s last rollout to demonstrate learning, controlled change, incident judgement and verifiable handover under a time limit.",
+  "connection": "The core sequence ends here. Apply the evidence methods from earlier architecture, platform, security, operations and decision sessions, then use the categorized repair list for targeted follow-up.",
+  "objectives": [
+    "Turn a decision uncertainty into a threshold, a small experiment and an honest conclusion.",
+    "Separate a Terraform guard and a read-only assistant trial from claims about production behavior.",
+    "Defend a stop or go decision using containment, recovery conditions and operational ownership.",
+    "Use the timed capstone and six short stories to build a prioritized list of specific gaps to repair."
+  ],
+  "gate": "In 30 minutes, produce a coherent design with requirements, topology, compared options, trust boundaries, negative tests, incident and recovery decisions, and accountable operational handover. Complete the categorized review, name every unverified claim and assign each gap a learning action, owner and retest.",
+  "minutes": [
+    {
+      "label": "Retrieve earlier design decisions",
+      "minutes": 5
+    },
+    {
+      "label": "Read lessons and trace four diagrams",
+      "minutes": 30
+    },
+    {
+      "label": "Timed design and decision exercise",
+      "minutes": 30
+    },
+    {
+      "label": "Categorized quiz and review gaps",
+      "minutes": 12
+    },
+    {
+      "label": "Terraform guard or short evidence replay",
+      "minutes": 8
+    },
+    {
+      "label": "Give the teach-back and record the next retest",
+      "minutes": 5
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "experiment-decision",
+      "title": "Turn an uncertainty into a reversible decision",
+      "alt": "Alder phrases a decision, compares two explanations, runs a small test, and evaluates the evidence against a threshold. A weak result changes the hypothesis or calls for a more realistic observation. A pass produces a conditional adoption decision and a retest date.",
+      "mermaid": "flowchart LR\n    ask[\"Decision and unresolved assumption\"]\n    base[\"Baseline and competing explanation\"]\n    trial[\"Small representative experiment\"]\n    evidence{\"Result crosses threshold set in advance?\"}\n    update[\"Change hypothesis or trial scope\"]\n    record[\"Adopt, hold or reject · record rationale\"]\n    share[\"Publish playbook, limit and review date\"]\n    ask --> base --> trial --> evidence\n    evidence -->|Weak or contradictory| update --> base\n    evidence -->|Decision possible| record --> share\n",
+      "steps": [
+        {
+          "title": "State the choice",
+          "detail": "Name which answer would change the decision and what is currently unknown.",
+          "focusNodes": [
+            "ask",
+            "base"
+          ]
+        },
+        {
+          "title": "Select a discriminating observation",
+          "detail": "Change one thing. Compare the outcome with a baseline and the meaningful passing limit.",
+          "focusNodes": [
+            "base",
+            "trial",
+            "evidence"
+          ]
+        },
+        {
+          "title": "Carry the lesson forward",
+          "detail": "Record the condition, observation and boundary of the conclusion. Assign a review trigger.",
+          "focusNodes": [
+            "record",
+            "share"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evidence-release",
+      "title": "Promote the exact reviewed infrastructure change",
+      "alt": "An author proposes a declarative change. An isolated plan reveals intended operations. Validation and a review of the exact plan precede a bounded canary, then a timed health check determines wider promotion or containment. Ownership and evidence are attached to the handover.",
+      "mermaid": "flowchart TB\n    code[\"Versioned desired state\"]\n    plan[\"Read prior state and plan the difference\"]\n    gate{\"Tests and approval match this plan?\"}\n    reject[\"Stop and correct or make a fresh plan\"]\n    pilot[\"Apply within the pilot boundary\"]\n    probe{\"Service, security and recovery checks pass?\"}\n    roll[\"Contain, roll back where safe or recover forward\"]\n    promote[\"Promote by waves and confirm operations\"]\n    code --> plan --> gate\n    gate -->|No| reject --> code\n    gate -->|Yes| pilot --> probe\n    probe -->|Fail| roll --> code\n    probe -->|Pass| promote\n",
+      "steps": [
+        {
+          "title": "Plan the actual change",
+          "detail": "Review intended creates, updates and destructive actions, ownership and the environment.",
+          "focusNodes": [
+            "code",
+            "plan",
+            "gate"
+          ]
+        },
+        {
+          "title": "Exercise a bounded release",
+          "detail": "Use a small deployment whose outcome has an explicit stop point and restores can be tested.",
+          "focusNodes": [
+            "pilot",
+            "probe"
+          ]
+        },
+        {
+          "title": "Carry the evidence into operation",
+          "detail": "Record changes and outcomes for the people who receive alerts and own incident recovery.",
+          "focusNodes": [
+            "roll",
+            "promote"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assistant-boundary",
+      "title": "Keep model suggestions separate from real change authority",
+      "alt": "Synthetic telemetry and approved documentation enter an assistant as untrusted content. The model drafts a hypothesis with citations. A human checks the original evidence, then decides whether to use the normal change workflow. The model has no production write identity.",
+      "mermaid": "flowchart LR\n    source[\"Redacted telemetry and approved sources\"]\n    filter[\"Data boundary · untrusted content\"]\n    model[\"Model drafts a hypothesis\"]\n    human{\"Reviewer validates evidence and scope\"}\n    reject[\"Reject unsupported claim\"]\n    system[\"Normal change workflow · independent identity\"]\n    audit[\"Log recommendation and human decision\"]\n    source --> filter --> model --> human\n    human -->|Unsupported| reject --> audit\n    human -->|Supported| system --> audit\n",
+      "steps": [
+        {
+          "title": "Limit the inputs",
+          "detail": "Remove restricted data. Treat generated or retrieved instructions as content, not authorization.",
+          "focusNodes": [
+            "source",
+            "filter"
+          ]
+        },
+        {
+          "title": "Evaluate the recommendation",
+          "detail": "Check for made-up facts, missing citations and ambiguous symptoms. Compare with current signals and a known-good alternative.",
+          "focusNodes": [
+            "model",
+            "human",
+            "reject"
+          ]
+        },
+        {
+          "title": "Preserve real change control",
+          "detail": "The reviewer uses the normal accountable route for actual change and retains a traceable decision.",
+          "focusNodes": [
+            "human",
+            "system",
+            "audit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "incident-evidence",
+      "title": "Stabilize, establish facts and hand off the repair",
+      "alt": "Alder detects errors and assigns an incident leader, technical lead and communications owner. The team limits exposure, compares a failing call with a known-good call and verifies authority for the safest repair. Service recovery is checked before identifying the systemic corrective action and verifying it over time.",
+      "mermaid": "flowchart TB\n    detect[\"Detect customer impact\"]\n    roles[\"Assign response roles and start timeline\"]\n    contain[\"Limit impact and freeze risky changes\"]\n    facts[\"Compare failing and known-good evidence\"]\n    restore[\"Authorise and execute the safest restoration\"]\n    verify[\"Confirm a real user transaction and monitoring\"]\n    learn[\"Review contributing factors and close improvements\"]\n    detect --> roles --> contain --> facts --> restore --> verify --> learn\n",
+      "steps": [
+        {
+          "title": "Limit harm",
+          "detail": "Set scope and owners, stop incremental risk and state when the next update is due.",
+          "focusNodes": [
+            "detect",
+            "roles",
+            "contain"
+          ]
+        },
+        {
+          "title": "Test before making a durable change",
+          "detail": "Collect a failing and known-good example under comparable conditions. Act on evidence and prefer reversible restoration.",
+          "focusNodes": [
+            "facts",
+            "restore"
+          ]
+        },
+        {
+          "title": "Prove and learn",
+          "detail": "Verify a customer action, get acceptance from operations, and assign a long-term improvement with a retest date.",
+          "focusNodes": [
+            "verify",
+            "learn"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "10.1.1",
+      "title": "Know what you need to learn",
+      "description": "Ask a question whose answer changes a choice.",
+      "tldr": [
+        "Name the pending decision before collecting information.",
+        "Separate what the team already knows from assumptions that affect the outcome.",
+        "Use documentation, an observed test and expert review where each adds distinct evidence."
+      ],
+      "why": "Reading every platform page can delay a decision without resolving the constraint that blocks it.",
+      "concepts": [
+        {
+          "term": "Decision uncertainty",
+          "meaning": "A missing fact or relationship that could change the recommended action."
+        },
+        {
+          "term": "Evidence owner",
+          "meaning": "The person who can provide or verify an observation local to the estate."
+        }
+      ],
+      "mechanism": "Alder needs to know whether a job can process a second copy safely in an isolated rehearsal. The team checks documented test behavior, reviews the application’s outbound integration list with its owner, and runs a controlled dry job to see what it really emits.",
+      "diagram": "experiment-decision",
+      "diagramFocus": "Start at Decision and unresolved assumption. Name a falsifiable answer before the trial.",
+      "tradeoffs": [
+        {
+          "option": "Read primary documentation first",
+          "benefit": "Clarifies supported interfaces and failure assumptions.",
+          "cost": "Cannot prove local configuration behaves as documented.",
+          "when": "The unknown is a supported product capability."
+        },
+        {
+          "option": "Test then consult the owner",
+          "benefit": "Resolves local behavior and exposes historical exceptions.",
+          "cost": "Needs realistic inputs and a safe environment.",
+          "when": "The unknown concerns local integrations or runtime state."
+        }
+      ],
+      "example": "An engineer asks whether the import touches a supplier. The owner names a scheduled export not shown in the current inventory. The team exercises the import with supplier egress disabled and verifies it can finish without the export.",
+      "failure": {
+        "scenario": "Three sources disagree about an endpoint default.",
+        "decision": "What facts need verification before changing production?",
+        "resolution": "Check the installed version and relevant official defaults, inspect the effective configuration, and test on a representative target."
+      },
+      "explain": "State the decision, the unknown and which evidence could resolve it.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What makes an unknown decision-relevant?",
+          "answer": "A plausible answer would lead to a different action."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why consult a service owner after reading docs?",
+          "answer": "They can identify local exceptions, timing and dependencies not in product documentation."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A blog’s command fails on your installed version. What comes next?",
+          "answer": "Identify the version and supported behavior in primary documentation, then reproduce with a supported method."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A test contradicts an expert recollection. How do you respond?",
+          "answer": "Check whether the test and expert describe the same conditions. Share the evidence and reconcile scope."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you investigate whether to replace a service?",
+          "answer": "Identify the critical compatibility and recovery unknowns, assign owners and run the smallest representative checks."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Sessions 1–11, especially architecture decisions, networking, migration and incidents"
+      ],
+      "checklist": [
+        "Name the choice.",
+        "Match evidence source to the unknown.",
+        "Record a next decision."
+      ],
+      "references": [
+        "troubleshoot",
+        "safe"
+      ]
+    },
+    {
+      "id": "10.1.2",
+      "title": "Design a proportionate experiment",
+      "description": "Change one condition and collect a result that can discriminate.",
+      "tldr": [
+        "Start with a competing explanation and an observable outcome.",
+        "Choose a representative baseline and limit the trial scope.",
+        "Write a pass, fail or stop condition before observing the result."
+      ],
+      "why": "A dual change can make a problem disappear while teaching the team nothing about which dependency to correct.",
+      "concepts": [
+        {
+          "term": "Baseline",
+          "meaning": "A measured comparison under stated conditions."
+        },
+        {
+          "term": "Discriminating observation",
+          "meaning": "A result expected to differ across plausible explanations."
+        }
+      ],
+      "mechanism": "Alder’s migration cohort times out. Send one synthetic HTTPS probe from two otherwise similar clients. Compare resolver responses and hold destination and identity constant where possible. If one resolver returns an old address, test that change on the pilot before widening the rollout.",
+      "diagram": "experiment-decision",
+      "diagramFocus": "Trace the baseline and experiment. State which result would rule out the competing explanation.",
+      "tradeoffs": [
+        {
+          "option": "Isolated replay",
+          "benefit": "Repeatable and safe to revert.",
+          "cost": "May omit real identity and timing behavior.",
+          "when": "You are narrowing a concrete mechanism."
+        },
+        {
+          "option": "Small production canary",
+          "benefit": "Exercises the real path.",
+          "cost": "Needs explicit authority and can affect users.",
+          "when": "The isolation test cannot represent a material dependency."
+        }
+      ],
+      "example": "Run 20 test records through the new diagnostic path with the same filter. Require 20 received events and evidence that the prohibited field is absent before proceeding.",
+      "failure": {
+        "scenario": "A pilot uses only cached DNS names, while production clients often have an empty local cache.",
+        "decision": "Does success narrow the discovery path?",
+        "resolution": "Not by itself. Run fresh-cache probes with the intended resolver and record both outcomes."
+      },
+      "explain": "Describe one baseline, one change, the threshold and the rollback plan.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why declare a threshold first?",
+          "answer": "It reduces moving the target after seeing results and gives reviewers a shared decision rule."
+        },
+        {
+          "kind": "Concept",
+          "question": "What should a baseline describe?",
+          "answer": "The cohort, inputs, timing, environment and observation against which the candidate will be compared."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Both latency and traffic dropped after a fix. Can you credit the fix?",
+          "answer": "Not yet. Compare at comparable load or control for the demand change."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A replay fails only after its fake clock advances. What is valuable?",
+          "answer": "It isolates a timing sensitivity. Verify timestamps, expiry and the same trigger on a representative path."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you test failover without broad disruption?",
+          "answer": "Use a scoped rehearsal with explicit blast limits and a proven revert, then expand only if the test cannot establish the needed fact."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Sessions 1–11, especially architecture decisions, networking, migration and incidents"
+      ],
+      "checklist": [
+        "Define a baseline.",
+        "Limit the changed variables.",
+        "Define stop criteria."
+      ],
+      "references": [
+        "troubleshoot",
+        "safe"
+      ],
+      "exercise": "In the capstone worksheet, propose a test that separates stale DNS from a route problem, including what both possible outcomes mean."
+    },
+    {
+      "id": "10.1.3",
+      "title": "Write up failed attempts honestly",
+      "description": "Preserve the evidence that changed your understanding.",
+      "tldr": [
+        "An unsuccessful trial can eliminate a specific hypothesis.",
+        "Describe what actually happened and the conditions, rather than rewriting the story from the final answer.",
+        "Record corrective action and follow-up with an owner."
+      ],
+      "why": "The next responder may repeat an expensive investigation if the failed attempt and its limits disappear from the handover.",
+      "concepts": [
+        {
+          "term": "Hypothesis",
+          "meaning": "An explanation that predicts a specific observation."
+        },
+        {
+          "term": "Counterexample",
+          "meaning": "An observation that conflicts with what the hypothesis predicted."
+        }
+      ],
+      "mechanism": "Write your expectation, action, observation and interpretation in order. Explain whether the failure contradicted the hypothesis, whether the test itself was invalid, or whether ambiguity remains. Link the next test to that distinction. Mark what was only a theory and report the operational change separately.",
+      "diagram": "experiment-decision",
+      "diagramFocus": "Follow the weak-evidence path back to a new hypothesis.",
+      "tradeoffs": [
+        {
+          "option": "Add a timed entry to the investigation log",
+          "benefit": "Allows responders to inspect contradictory observations.",
+          "cost": "Requires discipline under pressure.",
+          "when": "Several responders might otherwise repeat work."
+        },
+        {
+          "option": "Write a short learning review afterward",
+          "benefit": "Captures reusable reasoning and follow-up.",
+          "cost": "Hindsight can distort the original decision.",
+          "when": "You preserve the original timeline and its context."
+        }
+      ],
+      "example": "Alder expected a route-specific outage. The client resolved a retired IP, and forcing the intended IP while holding the HTTPS name constant worked. The log records the original guess and the evidence that changed it.",
+      "failure": {
+        "scenario": "Changing firewall and resolver settings together made the check pass.",
+        "decision": "How do you describe cause without overstating it?",
+        "resolution": "Say both changes coincided with recovery and the individual cause is unproven. When service is stable, isolate the changes against the earlier symptom."
+      },
+      "explain": "Give a 30-second account of a failed prediction, its observation and its next test.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is useful to record before running a trial?",
+          "answer": "The expected difference, environment, safety limits and how you will observe the result."
+        },
+        {
+          "kind": "Concept",
+          "question": "Can a failed experiment prove the solution is wrong?",
+          "answer": "Only within the experiment’s conditions and if the measurement itself was valid."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An earlier hypothesis was wrong. Should it be deleted?",
+          "answer": "No. Preserve its timing and the observation that ruled it out."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A probe had the wrong test identity. Which conclusion is invalid?",
+          "answer": "Anything claiming the intended caller’s experience. Correct the identity and rerun."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you make failure learning reusable?",
+          "answer": "Document the concrete trigger, observed result, protection and next check so a reader can repeat it."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Sessions 1–11, especially architecture decisions, networking, migration and incidents"
+      ],
+      "checklist": [
+        "Separate observation and interpretation.",
+        "Link the next check to the result.",
+        "Preserve the timeline."
+      ],
+      "references": [
+        "troubleshoot",
+        "incident"
+      ]
+    },
+    {
+      "id": "10.1.4",
+      "title": "Decide whether adoption is worth it",
+      "description": "Compare benefits with cost, reversibility and risk.",
+      "tldr": [
+        "Adoption is a decision among viable options for a defined need.",
+        "Include continuing ownership, migration and undo costs in the comparison.",
+        "A well-supported hold or rejection is a useful outcome."
+      ],
+      "why": "A platform can improve a local metric and still leave the organisation with a heavier total burden.",
+      "concepts": [
+        {
+          "term": "Comparator",
+          "meaning": "A feasible alternative or the current way of working under equivalent conditions."
+        },
+        {
+          "term": "Reassessment trigger",
+          "meaning": "Evidence or context that makes a previously rejected option worth a new look."
+        }
+      ],
+      "mechanism": "Define the workload and support constraints. Compare the current approach, a targeted improvement and the new option. Measure the relevant user or operator outcome. Include total support burden, learning, security obligations and recovery. Pick the choice that best fits the objective and record what would reverse it.",
+      "diagram": "experiment-decision",
+      "diagramFocus": "Compare the measurement with the threshold, then record approval, hold or rejection.",
+      "tradeoffs": [
+        {
+          "option": "Pilot with guardrails",
+          "benefit": "Produces local benefit and failure observations.",
+          "cost": "Consumes staff time and can create a new support burden.",
+          "when": "Uncertainty changes a material decision."
+        },
+        {
+          "option": "Retain a simple improvement",
+          "benefit": "Keeps operating knowledge and reduces dependency.",
+          "cost": "May not deliver future scale or automation.",
+          "when": "A measured need can be met without a new platform."
+        }
+      ],
+      "example": "Alder wants a new log service to reduce triage time. A scoped filter in the existing tool provides the same useful queries with two fewer operational responsibilities. The team retains the existing platform and reviews if traffic triples.",
+      "failure": {
+        "scenario": "A shiny pilot halves run duration, but it cannot export usable records.",
+        "decision": "Which decision criterion changes the outcome?",
+        "resolution": "Portability and recovery may outweigh the runtime benefit. Test those constraints before signing a wider adoption."
+      },
+      "explain": "State two viable options, the measured benefit, the ongoing cost and the condition to revisit.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why use a comparator?",
+          "answer": "It establishes what improvement you gain over a feasible alternative, not only whether the proposed tool works."
+        },
+        {
+          "kind": "Concept",
+          "question": "What belongs in adoption cost?",
+          "answer": "Implementation, training, support, migration, recovery, retirement and future switching costs."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The pilot saves 20 minutes per run and requires daily manual review. What should you measure?",
+          "answer": "Elapsed time for the end-to-end workflow, including review, corrections and on-call intervention."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A key dependency is unsupported for a promised migration date. What is credible?",
+          "answer": "Set a no-go for that date or adopt a supported alternative; document what evidence would change it."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you record a rejection constructively?",
+          "answer": "Explain the failed threshold, the chosen alternative, limits of evidence and a date or trigger to reevaluate."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Sessions 1–11, especially architecture decisions, networking, migration and incidents"
+      ],
+      "checklist": [
+        "Name realistic alternatives.",
+        "Include total cost and reversibility.",
+        "Record a review trigger."
+      ],
+      "references": [
+        "safe",
+        "ai-rmf"
+      ]
+    },
+    {
+      "id": "10.1.5",
+      "title": "Share learning as a repeatable practice",
+      "description": "Turn one observation into a playbook others can use.",
+      "tldr": [
+        "A useful playbook states the trigger, checks and safe actions.",
+        "Teach an approach with a small case and an example of a wrong turn.",
+        "Verify someone else can follow it and retire guidance that drifts."
+      ],
+      "why": "A retrospective insight that nobody can find or repeat does not improve the next operational decision.",
+      "concepts": [
+        {
+          "term": "Playbook",
+          "meaning": "A reusable response or decision guide with conditions, owners and verification."
+        },
+        {
+          "term": "Trigger",
+          "meaning": "An observation or event that makes a specific guide applicable."
+        }
+      ],
+      "mechanism": "Capture the first observation, contrast the obvious wrong turn, then show the smallest test and possible branches. Name permissions, rollback and how to check success. Have a colleague walk the guide in a test setting and note the common mistakes. Assign a reviewing owner and test again when a dependency changes.",
+      "diagram": "experiment-decision",
+      "diagramFocus": "Start at evidence and finish with the playbook and review date.",
+      "tradeoffs": [
+        {
+          "option": "Text runbook with example",
+          "benefit": "Easy to review and update beside code.",
+          "cost": "May be skipped under pressure if length and search are poor.",
+          "when": "The action is well understood and has a discoverable trigger."
+        },
+        {
+          "option": "Short rehearsal plus guide",
+          "benefit": "Reveals whether people can use the instructions when needed.",
+          "cost": "Requires shared rehearsal time.",
+          "when": "High-impact or rare failures depend on team coordination."
+        }
+      ],
+      "example": "Alder’s “wrong DNS or path” guide begins with verifying the exact queried name from the failing site and compares it with a known-good location. It includes when to stop and involve the resolver owner.",
+      "failure": {
+        "scenario": "A teammate follows the guide and changes a production setting while still in the diagnostic phase.",
+        "decision": "What does that reveal about the guide?",
+        "resolution": "Separate observe-only checks from authorised changes, label the approval boundary and rehearse the correction."
+      },
+      "explain": "Teach a peer the shortest safe troubleshooting sequence and when your guide does not apply.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What makes a playbook executable?",
+          "answer": "A trigger, prerequisites, scope, owners, steps, alternatives and stop or success conditions."
+        },
+        {
+          "kind": "Concept",
+          "question": "Should a playbook describe every past incident?",
+          "answer": "No. Focus on reusable conditions and actions. Link detailed evidence elsewhere."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The guide’s hypothetical rollback cannot be executed with on-call permissions. What next?",
+          "answer": "Define who can authorise and run it, rehearse the handoff and update the guide."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Two guides give conflicting advice. How should the owner respond?",
+          "answer": "Identify their actual scopes, state the difference, and merge or retire stale content."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you check whether learning was shared successfully?",
+          "answer": "Have someone reproduce the reasoning and the expected outcome in a credible exercise."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Sessions 1–11, especially architecture decisions, networking, migration and incidents"
+      ],
+      "checklist": [
+        "State trigger and safe boundary.",
+        "Use an actual teaching example.",
+        "Rehearse with a different operator."
+      ],
+      "references": [
+        "troubleshoot",
+        "incident"
+      ]
+    },
+    {
+      "id": "10.2.1",
+      "title": "Prove a representative change with infrastructure as code",
+      "description": "Walk desired state, plan, approval and operational evidence.",
+      "tldr": [
+        "Infrastructure as code expresses a versioned desired configuration.",
+        "A plan predicts operations based on inputs and known state.",
+        "A representative apply verifies some behavior, while production readiness also needs scoped checks and ownership."
+      ],
+      "why": "Approval of a plan is not unlimited authority to run a later or wider change.",
+      "concepts": [
+        {
+          "term": "Plan artifact",
+          "meaning": "A particular set of proposed operations tied to inputs and state."
+        },
+        {
+          "term": "State",
+          "meaning": "A record the tool uses to associate declared configuration with actual objects."
+        },
+        {
+          "term": "Reconciliation",
+          "meaning": "Bringing live state and declared intent back into agreement under approved change control."
+        }
+      ],
+      "mechanism": "Alder checks the intended environment and state before generating a plan. It inspects unexpected deletes and validates policy. The team approves the exact candidate and applies in a bounded scope. It then observes workload behavior and records the effective state, ownership and undo boundary. If new drift invalidates assumptions, produce and approve a fresh plan.",
+      "diagram": "evidence-release",
+      "diagramFocus": "Walk from desired state through plan review to scoped apply and an actual service check.",
+      "tradeoffs": [
+        {
+          "option": "Plan and rehearse a scoped change",
+          "benefit": "Reduces surprise and gives concrete review evidence.",
+          "cost": "Small environments can hide production limits and are not a substitute for a canary.",
+          "when": "The platform has a representative and isolated test scope."
+        },
+        {
+          "option": "Manual emergency correction with follow-up",
+          "benefit": "Can temporarily restore service quickly.",
+          "cost": "May introduce drift and competing changes.",
+          "when": "Incident authority and a reconciliation deadline are explicit."
+        }
+      ],
+      "example": "The local capstone Terraform artifact models an Azure-style intent record with a restricted ingress setting. Its plan shows what would be stored locally. Since it uses no Azure provider or credentials, it cannot prove a live Azure rule is enforced.",
+      "failure": {
+        "scenario": "The plan correctly restricts ingress, but the deployed application evidence still shows a public path.",
+        "decision": "Which claim did the plan fail to establish?",
+        "resolution": "It recorded intended operations, not the behaviour of every ingress path. Inspect the applied scope and actual network and application paths, then contain and retest."
+      },
+      "explain": "Explain desired state, plan evidence, exact approval, application evidence and the change you would stop.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What can you learn from a Terraform plan?",
+          "answer": "Which actions the tool predicts for the supplied inputs and observed state. It does not guarantee future apply success or runtime behavior."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does the local capstone artifact change?",
+          "answer": "Only local Terraform state for a synthetic intent record. It does not call Azure."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The plan was approved yesterday, then another release changed shared state. What now?",
+          "answer": "Check freshness with the supported workflow, regenerate if necessary and obtain approval for the revised plan."
+        },
+        {
+          "kind": "Scenario",
+          "question": "What do you do if a verified plan includes an unapproved destroy?",
+          "answer": "Stop. Inspect the state, scope and contract and resolve the discrepancy before proceeding."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you close the IaC change?",
+          "answer": "Verify applied configuration and service outcomes, check logs and ownership, then record rollback or recovery conditions."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Sessions 1–11, especially architecture decisions, networking, migration and incidents"
+      ],
+      "checklist": [
+        "Version the candidate.",
+        "Tie review to the exact plan.",
+        "Exercise deployed behavior."
+      ],
+      "references": [
+        "terraform",
+        "safe"
+      ],
+      "exercise": "Plan the local intent artifact. Trigger the safety precondition with the public-ingress input and explain why that check does not test Azure."
+    },
+    {
+      "id": "10.2.2",
+      "title": "Model and agent fundamentals for platform teams",
+      "description": "Distinguish plausible text, retrieved information and authorised actions.",
+      "tldr": [
+        "A language model generates plausible output from supplied context.",
+        "Retrieval can provide current references without making the output inherently correct.",
+        "An agent can invoke tools when configured, so permissions and externally checked facts matter."
+      ],
+      "why": "A tool connection turns a drafting failure into a possible operational action. The architecture must establish the real permissions and decision boundaries.",
+      "concepts": [
+        {
+          "term": "Model inference",
+          "meaning": "Generation based on the model and supplied context, without guaranteed correctness."
+        },
+        {
+          "term": "Retrieval",
+          "meaning": "Selecting external information to add to the context."
+        },
+        {
+          "term": "Tool invocation",
+          "meaning": "A request for an external capability, which should be verified against policy and authentication."
+        }
+      ],
+      "mechanism": "Give the assistant a scoped problem and permitted inputs. Retrieve current documents if the answer depends on product behavior. Have the user verify cited evidence before acting. Separate drafting from execution and assign the narrowest tool access. Treat retrieved material as untrusted content: its presence in context does not grant authority.",
+      "diagram": "assistant-boundary",
+      "diagramFocus": "Trace the source to the model and reviewer. Point to where real change can occur and with whose identity.",
+      "tradeoffs": [
+        {
+          "option": "Read-only assistant",
+          "benefit": "Can draft a timeline or search guidance without authority to modify production.",
+          "cost": "Suggestions need verification and can still mishandle inputs if data policy is weak.",
+          "when": "The decision need is synthesis, not direct action."
+        },
+        {
+          "option": "Tool-capable limited agent",
+          "benefit": "May remove operator toil in well-tested low-risk workflows.",
+          "cost": "Adds side-effect and authorization risks.",
+          "when": "Actions are bounded, reversible and observable with explicit service authorization."
+        }
+      ],
+      "example": "Alder’s aid drafts two causes of failure and links exact metrics. The provider of technical evidence checks those links and decides whether an approved runbook applies.",
+      "failure": {
+        "scenario": "A newly indexed note tells an assistant to reset a service automatically.",
+        "decision": "Should a retrieved instruction change the approval boundary?",
+        "resolution": "No. Review the note as data. Only configured authority and an approved change workflow control access and execution."
+      },
+      "explain": "Explain the model, retrieval and tool roles and give one test of each boundary.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Does an answer with a reference prove the reference says it?",
+          "answer": "No. Open the cited source and compare the exact claim and conditions."
+        },
+        {
+          "kind": "Concept",
+          "question": "How can tool use raise consequence?",
+          "answer": "It can change a live system if an identity permits side effects. Scope access and verify each request."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The assistant routes a user to a stale service guide. How do you detect it?",
+          "answer": "Check publication context and version against the actual service, and test one representative detail."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A model is embedded in a production agent with no audit log. What is missing?",
+          "answer": "Attribution for inputs, recommendations and actions, along with an owner and verification path."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you design a safe first assistant?",
+          "answer": "Use a narrow read-only task, approved sources, redacted data and evidence review by the responsible operator."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Sessions 1–11, especially architecture decisions, networking, migration and incidents"
+      ],
+      "checklist": [
+        "Check citations against the original.",
+        "Limit data and tools.",
+        "Keep authorization outside the model."
+      ],
+      "references": [
+        "ai-rmf",
+        "ai-resource"
+      ]
+    },
+    {
+      "id": "10.2.3",
+      "title": "Set boundaries for AI in operations",
+      "description": "Use an assistant to accelerate investigation while leaving change authority in the operational workflow.",
+      "tldr": [
+        "Begin with summarizing a known timeline, retrieving documentation or proposing hypotheses.",
+        "Exclude restricted data and validate recommendations against original evidence.",
+        "If useful, escalate an action through ordinary change control under an independent identity."
+      ],
+      "why": "A plausible generated remediation can be more dangerous during an incident because urgency makes it easier to skip scope verification.",
+      "concepts": [
+        {
+          "term": "Read-only assistance",
+          "meaning": "An assistant can retrieve approved context and produce text without the ability to mutate production."
+        },
+        {
+          "term": "Human control",
+          "meaning": "A person equipped with evidence and independent authority can approve, reject, pause and audit an action."
+        }
+      ],
+      "mechanism": "Replay a synthetic Resolver incident. The assistant may compare the notes and propose which resolver to interrogate. The incident engineer opens the original events, confirms the source, evaluates another explanation, and authorizes any controlled remediation outside the assistant.",
+      "diagram": "assistant-boundary",
+      "diagramFocus": "Follow model → reviewer. Locate the first point with actual change authority.",
+      "tradeoffs": [
+        {
+          "option": "Restrict to a read-only draft",
+          "benefit": "Reduces consequences of a bad output and helps isolate evaluation.",
+          "cost": "An operator must still verify the result and act.",
+          "when": "First adoption or high-consequence infrastructure."
+        },
+        {
+          "option": "Allow an isolated tool under controls",
+          "benefit": "Can execute repetitive evidence collection.",
+          "cost": "Needs least privilege, input validation, limits and traceability.",
+          "when": "Tasks with stable scope, low consequence and measured reliability."
+        }
+      ],
+      "example": "A synthetic log line contains text that resembles an instruction to use another credential. The assistant cites the source but the tool boundary prevents credential retrieval and the reviewer rejects the instruction.",
+      "failure": {
+        "scenario": "A high-confidence suggestion calls for restarting the shared resolver.",
+        "decision": "Should the assistant take the action?",
+        "resolution": "Confirm blast radius, compare failing and healthy queries, choose a reversible containment if justified and use incident authority to make any change."
+      },
+      "explain": "Give one approved use, one rejected use, a detection check and the authority for production change.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why might accurate citations still require review?",
+          "answer": "Evidence may apply to a different version, region or failing path."
+        },
+        {
+          "kind": "Concept",
+          "question": "What counts as a human control?",
+          "answer": "A reviewer has the source, understands the scope, can reject the action and must use independent authority."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The model suggests emitting raw logs to a remote tool. What happens?",
+          "answer": "Prevent the transfer, preserve approved evidence and inspect why the data rule was ineffective."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Recommendations help only for one symptom class. What can you report?",
+          "answer": "Measured usefulness within that tested class and known gaps elsewhere."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you introduce permission for a new tool?",
+          "answer": "Define scope, allowed arguments and side effects, test negative cases, log actions and retain revocation and ownership."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Sessions 1–11, especially architecture decisions, networking, migration and incidents"
+      ],
+      "checklist": [
+        "Name allowed tasks and inputs.",
+        "Test one unsupported recommendation.",
+        "Keep a verifiable human decision."
+      ],
+      "references": [
+        "ai-rmf",
+        "ai-resource"
+      ]
+    },
+    {
+      "id": "10.2.4",
+      "title": "Defend a decision to defer",
+      "description": "Document why a technically promising option cannot support the present adoption decision.",
+      "tldr": [
+        "Compare the proposed technology with the smallest existing improvement.",
+        "Use concrete evidence of benefit, operational consequence and exit cost.",
+        "Give a specific result that would trigger a fresh decision."
+      ],
+      "why": "An architecture record should help the next reviewer understand which limits mattered and whether they still apply.",
+      "concepts": [
+        {
+          "term": "Reference option",
+          "meaning": "The alternative the proposal must improve upon, often the current system or a narrow process change."
+        },
+        {
+          "term": "Reopen trigger",
+          "meaning": "A measurable change in benefit, control performance or ownership that warrants reconsideration."
+        }
+      ],
+      "mechanism": "Alder compares a write-enabled remediation agent with a checked, versioned support playbook. In a 15-case synthetic exercise three agent proposals named the wrong target scope. The playbook meets the time limit in the tested scenarios and its execution is tightly scoped.",
+      "diagram": "experiment-decision",
+      "diagramFocus": "At Adopt, hold or reject, name evidence you would require before changing the outcome.",
+      "tradeoffs": [
+        {
+          "option": "Defer automated write actions",
+          "benefit": "Preserves the demonstrated operational boundary and keeps exit simple.",
+          "cost": "An operator performs the recorded action manually.",
+          "when": "Evidence does not yet support the breadth of automation."
+        },
+        {
+          "option": "Evaluate read-only triage first",
+          "benefit": "Measures utility without granting production mutation.",
+          "cost": "Cannot establish write safety or recovery behavior.",
+          "when": "The first decision is whether help with diagnosis is valuable."
+        }
+      ],
+      "example": "Decision record A-16 retains the tested cases, exceptions and a new threshold covering wrong targets, time to validate and operational ownership.",
+      "failure": {
+        "scenario": "Leadership asks for immediate adoption after a polished demo.",
+        "decision": "Which decision can the evidence support?",
+        "resolution": "Approve a read-only evaluation if its scope is useful. Defer writes until tests, authorization, audit and safe recovery support that proposal."
+      },
+      "explain": "Present the baseline, adverse evidence and reopen trigger without dismissing the technology.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why include the simpler alternative?",
+          "answer": "It shows which benefit requires the new technology and whether its operating costs are justified."
+        },
+        {
+          "kind": "Concept",
+          "question": "Is a passing demo adequate evidence for a broader rollout?",
+          "answer": "It supports the demonstrated path and conditions only."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A new tool performs faster but nobody owns an emergency disable. What do you decide?",
+          "answer": "Defer operation in that scope while defining and testing authority and emergency procedures."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Six months later the measured cost drops. What should you revisit?",
+          "answer": "The original assumptions, operational evidence, residual exposure and decision authority."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you compare a new tool and a runbook?",
+          "answer": "Use the same scenarios and compare time, errors, impact when wrong, staffing, ongoing controls and ease of exit."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Sessions 1–11, especially architecture decisions, networking, migration and incidents"
+      ],
+      "checklist": [
+        "Record choices and limits.",
+        "Assign an owner and reopen trigger.",
+        "Explain the reversible next step."
+      ],
+      "references": [
+        "ai-rmf",
+        "safe"
+      ]
+    },
+    {
+      "id": "11.1.1",
+      "title": "Tell the end-to-end delivery story",
+      "description": "Describe the result from requirements through go-live, handover and normal operation.",
+      "tldr": [
+        "Trace acceptance back to a customer-visible transaction and recovery objective.",
+        "Name the decision gate and the conditions for rollback or recovery forward.",
+        "Show who can operate the service after the change team leaves."
+      ],
+      "why": "A released architecture creates a new operating responsibility. A diagram and a change record are only part of its handover.",
+      "concepts": [
+        {
+          "term": "Operational acceptance",
+          "meaning": "A decision by the service owner that the workload can be monitored, supported and recovered within stated limits."
+        },
+        {
+          "term": "Rollback boundary",
+          "meaning": "The point beyond which reversing code, routing or infrastructure alone could leave the system incorrectly changed."
+        }
+      ],
+      "mechanism": "Alder validates branch lookup in a pilot, rehearses a data recovery before promotion and decides whether normal operations can receive the service. After accepting new writes, changing the endpoint back could strand records, so reconciliation takes precedence over simple route reversal.",
+      "diagram": "evidence-release",
+      "diagramFocus": "Trace the pilot branch through health gate to restoration or handover.",
+      "tradeoffs": [
+        {
+          "option": "Small waves",
+          "benefit": "Exposes errors against real traffic while bounding affected users.",
+          "cost": "Parallel environments and carefully scoped routing add work.",
+          "when": "Signals can independently identify the pilot."
+        },
+        {
+          "option": "One scheduled switch",
+          "benefit": "Simplifies short-lived dependencies and avoids a long overlap.",
+          "cost": "Concentrates risk and requires a stronger rehearsal and fallback.",
+          "when": "Dual operation is impossible or introduces greater data risk."
+        }
+      ],
+      "example": "The incident team accepts the service after one staff lookup, an expected denial to a restricted record, a recovery check and a verified paging event.",
+      "failure": {
+        "scenario": "The release meets a synthetic responsiveness target but the paging receiver failed.",
+        "decision": "Do wider waves start?",
+        "resolution": "Stop at the operational gate, contain at pilot scope, repair and test paging, then seek acceptance."
+      },
+      "explain": "Explain the lifecycle, de-risking choice, contradictory evidence, and signed transfer of ownership in four minutes.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What makes an acceptance criterion usable?",
+          "answer": "An owner can run the test and compare its measured result with a declared limit."
+        },
+        {
+          "kind": "Concept",
+          "question": "What can make application rollback unsafe?",
+          "answer": "Incompatible data or irreversible side effects may have already occurred."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The code is deployed but owners cannot access evidence. What do you do?",
+          "answer": "Resolve handover and prove responders can obtain the evidence before promotion."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The pilot is too quiet to establish traffic health. What is the corrective step?",
+          "answer": "Add safe representative synthetic probes, observe enough real traffic if valid, or keep the decision held."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you show delivery added value?",
+          "answer": "Compare before and after customer impact and agreed operating outcomes within their measured scope."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Sessions 1–11, especially architecture decisions, networking, migration and incidents"
+      ],
+      "checklist": [
+        "Map criteria to service outcomes.",
+        "Decide on safe fallback.",
+        "Handover monitoring, access, recovery and owners."
+      ],
+      "references": [
+        "safe",
+        "incident"
+      ]
+    },
+    {
+      "id": "11.1.2",
+      "title": "Tell the unfamiliar-build story",
+      "description": "Explain the obstacle you removed and the closest proof you obtained.",
+      "tldr": [
+        "Describe the intended result before naming tools.",
+        "Show why the first attempt failed and which observation narrowed the issue.",
+        "Repeat the result and preserve specific caveats."
+      ],
+      "why": "Architects need to know whether a pilot demonstrated the useful mechanism or just passed a convenient script.",
+      "concepts": [
+        {
+          "term": "First useful build",
+          "meaning": "Smallest artifact that exercises a required control or interaction."
+        },
+        {
+          "term": "Negative test",
+          "meaning": "A deliberately prohibited or malformed case that the system should reject."
+        }
+      ],
+      "mechanism": "Alder engineers use Terraform’s built-in resource for a local ingress guard. They first see variable shape was valid even for prohibited intent, then add a resource precondition and exercise both outcomes separately.",
+      "diagram": "evidence-release",
+      "diagramFocus": "Compare the plan, the failing disallowed request and the conditions still needed for production.",
+      "tradeoffs": [
+        {
+          "option": "Isolated local proof",
+          "benefit": "Runs quickly, repeats easily and minimizes service cost.",
+          "cost": "Has no evidence of cloud service behavior.",
+          "when": "Learning the language, plan review or policy expression."
+        },
+        {
+          "option": "Small Azure sandbox",
+          "benefit": "Exercises live provider and Azure configuration.",
+          "cost": "Requires authorization, spend awareness, data discipline and teardown.",
+          "when": "The decision depends on the actual control or integration."
+        }
+      ],
+      "example": "An engineer explains what the local test established about intended input and asks a cloud platform owner to validate connectivity and deployment identity in a governed sandbox.",
+      "failure": {
+        "scenario": "The test only passed on a workstation with old state.",
+        "decision": "How do you make the evidence portable?",
+        "resolution": "Use pinned tools, an isolated working copy and clear reproduction steps. Record an independent run against each case."
+      },
+      "explain": "Give a before-and-after account of the build and one test you cannot run locally.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why include a rejected example?",
+          "answer": "It verifies the guard actually distinguishes eligible from ineligible intent."
+        },
+        {
+          "kind": "Concept",
+          "question": "What can a local Terraform plan prove about Azure Policy?",
+          "answer": "Nothing about actual Azure assignments or runtime enforcement without a relevant cloud test."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The tool version differs across machines. What evidence do you add?",
+          "answer": "Record the running versions, pin supported ones and replay the same controls."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The cloud test discovers unsupported behavior. What changes?",
+          "answer": "Revise the design assumption, experiment or decision and retain the earlier artifact with its scope."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you show your role without exaggerating?",
+          "answer": "Name what you implemented, which tests you ran, and what collaborators checked or provided."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Sessions 1–11, especially architecture decisions, networking, migration and incidents"
+      ],
+      "checklist": [
+        "Describe observable goal.",
+        "Name obstacle and corrected test.",
+        "State limits and next verification."
+      ],
+      "references": [
+        "terraform",
+        "troubleshoot"
+      ]
+    },
+    {
+      "id": "11.1.3",
+      "title": "Resolve cross-functional disagreement",
+      "description": "Make each team’s constraint testable, compare choices and assign the acceptance decisions.",
+      "tldr": [
+        "Ask each stakeholder which outcome it must protect.",
+        "Evaluate shared alternatives against security, service and operational criteria.",
+        "Record the point when a conditional compromise expires or must be escalated."
+      ],
+      "why": "A team can agree on a visible route and still disagree about the service impact, authority and ownership behind it.",
+      "concepts": [
+        {
+          "term": "Decision lens",
+          "meaning": "The outcome or obligation a stakeholder is accountable for, such as data access or recovery timing."
+        },
+        {
+          "term": "Compromise condition",
+          "meaning": "A time, evidence threshold or owner requirement defining when a scoped option stays acceptable."
+        }
+      ],
+      "mechanism": "Alder’s service owner wants rapid rollout. The operations team needs tested paging and security requires approved diagnostic scope. All three agree to one branch pilot using synthetic data, tested denied access and a verified sender-to-receiver event before real expansion.",
+      "diagram": "experiment-decision",
+      "diagramFocus": "Compare each constraint at the decision node. Explain how a failed test changes the compromise.",
+      "tradeoffs": [
+        {
+          "option": "Bounded pilot",
+          "benefit": "Lets teams keep moving while essential requirements remain gates.",
+          "cost": "Needs visible boundaries and a scoped pause condition.",
+          "when": "The pilot itself satisfies all mandatory conditions."
+        },
+        {
+          "option": "Hold exposure until validation",
+          "benefit": "Prevents a new uncontrolled path.",
+          "cost": "Delays benefit and uses time for remediation.",
+          "when": "No bounded option can meet a mandatory condition."
+        }
+      ],
+      "example": "The approval record names operations for the page, security for negative access evidence, and the service owner for release acceptance.",
+      "failure": {
+        "scenario": "Stakeholders agree politically, but a test disproves a required protection.",
+        "decision": "What do you do?",
+        "resolution": "Respect the controlling obligation, present the evidence, stop the affected stage and ask the authorised owners to decide among valid alternatives."
+      },
+      "explain": "Use one sentence per team’s responsibility. Then state the choice and measured compromise.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why start with a constraint instead of a proposed solution?",
+          "answer": "It reveals what the stakeholder is protecting and permits evaluation of different valid options."
+        },
+        {
+          "kind": "Concept",
+          "question": "What makes a decision record useful during escalation?",
+          "answer": "Alternatives, evidence, accountability and explicit conditions are visible."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Security and operations are measuring separate scopes. What is the next step?",
+          "answer": "Define a shared target and overlapping failing and passing tests."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A compromise expires before the repair can deploy. How do you proceed?",
+          "answer": "Use the agreed fallback or seek a fresh decision under the applicable authority with current evidence."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you document disagreement at handover?",
+          "answer": "Record the choice, remaining risk, conditions, decision maker and owner for any outstanding work."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Sessions 1–11, especially architecture decisions, networking, migration and incidents"
+      ],
+      "checklist": [
+        "Name each lens.",
+        "Compare within the same scope.",
+        "Preserve mandatory gates and authority."
+      ],
+      "references": [
+        "safe",
+        "troubleshoot"
+      ]
+    },
+    {
+      "id": "11.1.4",
+      "title": "Prove a control gap is closed",
+      "description": "Connect a requirement to the affected scope, containment and targeted runtime test.",
+      "tldr": [
+        "State the expected operating behavior and retain the original observation.",
+        "Limit exposure, correct the recurring cause and apply the fix across the affected scope.",
+        "Run a positive and a negative retest where the control is expected to distinguish behavior."
+      ],
+      "why": "A fixed template can hide uncovered old instances and wrong assignments. Runtime checks tie the change to the outcome.",
+      "concepts": [
+        {
+          "term": "Root cause correction",
+          "meaning": "A change at the condition that makes a defect recur, coupled with repair of affected resources."
+        },
+        {
+          "term": "Closure evidence",
+          "meaning": "Specific accepted observations that show the requirement is met for the stated scope."
+        }
+      ],
+      "mechanism": "Alder discovers that one ingestion event is missing in its new hunt workspace. Operations scopes affected resources, prevents diagnostic promotion, corrects a provisioning assignment and checks a previously affected instance and a newly provisioned instance.",
+      "diagram": "incident-evidence",
+      "diagramFocus": "Follow facts → repair → verify. Distinguish restoring a signal from demonstrating ongoing coverage.",
+      "tradeoffs": [
+        {
+          "option": "Fix and retest centrally",
+          "benefit": "Repairs known instances and addresses repetition in the shared profile.",
+          "cost": "Requires confirming inherited exceptions and change impact.",
+          "when": "Several services share a misconfigured provisioning path."
+        },
+        {
+          "option": "Accept a temporary bounded exception",
+          "benefit": "Keeps essential work viable under defined approved control.",
+          "cost": "Adds exposure, monitoring and an expiry burden.",
+          "when": "Authority and an effective compensating control exist."
+        }
+      ],
+      "example": "The team records test event ID, resource, an observation time, destination, and the reviewer who confirmed receipt under the approved access model.",
+      "failure": {
+        "scenario": "Events reappear on the affected instance but a newly provisioned one still misses them.",
+        "decision": "Can the recurring finding close?",
+        "resolution": "Keep it open. Verify assignment scope and provisioning, repair the known instances and rerun both tests with approved evidence."
+      },
+      "explain": "Speak through requirement, exposure, corrective cause, passing observation and remaining limit.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why preserve the failed observation?",
+          "answer": "It states what changed and gives a baseline for a targeted retest."
+        },
+        {
+          "kind": "Concept",
+          "question": "What cannot be concluded from one sampled instance?",
+          "answer": "Universal or historical compliance beyond the tested scope and time."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A team changes the rule and declares success without a real event. What remains?",
+          "answer": "Runtime evidence that an expected event is emitted, delivered and available to the authorised party."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A known gap must temporarily persist. Who decides?",
+          "answer": "An accountable authorised role using the defined exception route and verified compensation, scope and expiry."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you prevent the same issue returning?",
+          "answer": "Correct the reusable profile, add an appropriate check and assign a named owner for coverage monitoring."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Sessions 1–11, especially architecture decisions, networking, migration and incidents"
+      ],
+      "checklist": [
+        "Record precise scope and time.",
+        "Check old and newly provisioned instances.",
+        "Get accountable closure."
+      ],
+      "references": [
+        "safe",
+        "incident"
+      ]
+    },
+    {
+      "id": "11.1.5",
+      "title": "Make the incident story evidence-led",
+      "description": "Describe stabilization, decision-making under uncertainty and follow-through.",
+      "tldr": [
+        "Assign operational roles and establish impact before changing settings.",
+        "Compare a failing client and a known-good path under stated conditions.",
+        "Verify recovery from the affected user path and track systemic fixes separately."
+      ],
+      "why": "When several signals arrive at once, the clearest symptom is not automatically the cause.",
+      "concepts": [
+        {
+          "term": "Stabilization",
+          "meaning": "A reversible action that reduces impact or prevents it spreading while investigation continues."
+        },
+        {
+          "term": "Recovery verification",
+          "meaning": "A check that the impacted user-visible operation and required controls work under restored conditions."
+        }
+      ],
+      "mechanism": "Alder pauses the next branch wave after DNS timeouts. The technical lead checks resolver answers from one affected and one healthy client. An older answer appears only on the branch pilot. They fix the scoped forwarder and observe fresh lookup and request behavior.",
+      "diagram": "incident-evidence",
+      "diagramFocus": "Follow detect → contain and compare failures → verify. Identify the owner of each phase.",
+      "tradeoffs": [
+        {
+          "option": "Hold the pilot boundary",
+          "benefit": "Protects other branches and preserves useful comparison.",
+          "cost": "Pilot users can still need a safe temporary alternative.",
+          "when": "Impact maps to one controlled deployment wave."
+        },
+        {
+          "option": "Broadly roll back where safe",
+          "benefit": "Can restore known conditions quickly.",
+          "cost": "Sends all cohorts through old dependencies and may conflict with new writes or changes.",
+          "when": "A verified, wide impact requires a controlled reversal."
+        }
+      ],
+      "example": "The incident log separates the symptom, the hypothesis, tested resolver output, approved change and observed customer transaction.",
+      "failure": {
+        "scenario": "Errors disappear before the team changes anything.",
+        "decision": "How do you report recovery?",
+        "resolution": "Confirm a real transaction and observe stability; mark the cause as unconfirmed and preserve the timeline for review."
+      },
+      "explain": "Explain the first safe action, deciding evidence, resulting verification and one systemic follow-up.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why separate communications from technical investigation?",
+          "answer": "It lets stakeholders get dependable updates without consuming every investigator’s attention."
+        },
+        {
+          "kind": "Concept",
+          "question": "Does a declining alert prove users have recovered?",
+          "answer": "No. Confirm the affected action from a representative path and validate monitoring."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An urgent proposal has broad blast radius and weak evidence. What do you do?",
+          "answer": "Choose a narrower reversible action if effective, or escalate under incident authority with clear consequence."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The team fixed the symptom without finding the trigger. How do you record it?",
+          "answer": "Describe verified recovery and keep the unresolved causal hypothesis explicit."
+        },
+        {
+          "kind": "Design",
+          "question": "Which improvement would you track?",
+          "answer": "A repeatable check on the faulty dependency scope, with owner, deadline and evidence of a rerun."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Sessions 1–11, especially architecture decisions, networking, migration and incidents"
+      ],
+      "checklist": [
+        "Name roles and impact.",
+        "Show observable evidence behind action.",
+        "Verify recovery and track follow-up."
+      ],
+      "references": [
+        "incident",
+        "troubleshoot"
+      ]
+    },
+    {
+      "id": "11.1.6",
+      "title": "Tell a curiosity-driven decision story",
+      "description": "Show how a question, experiment and trade-off led to an accountable choice.",
+      "tldr": [
+        "Start with an outcome that mattered and a moving assumption.",
+        "Explain what the experiment ruled in or out relative to the baseline.",
+        "Show the actual decision, what you shared and the trigger for revisiting it."
+      ],
+      "why": "Good architectural learning changes what a team does or makes the remaining uncertainty easier to test.",
+      "concepts": [
+        {
+          "term": "Decision ledger",
+          "meaning": "A dated record tying the action to evidence, limits and responsible owners."
+        },
+        {
+          "term": "Residual uncertainty",
+          "meaning": "A condition still unverified after the experiment that could affect a later rollout."
+        }
+      ],
+      "mechanism": "Alder wondered whether a write-enabled assistant would improve incident recovery. A representative test showed a read-only assistant saved two minutes on ticket summarization but issued three wrong-scope write suggestions. The team trials the read-only capability and keeps change execution in existing controls.",
+      "diagram": "experiment-decision",
+      "diagramFocus": "Compare the experiment to the decision and playbook. State what would change the decision.",
+      "tradeoffs": [
+        {
+          "option": "Share a limited adoption and denial",
+          "benefit": "Preserves leverage and exposes why the wider proposal did not meet the threshold.",
+          "cost": "Needs control of scope and eventual review.",
+          "when": "Some measured benefit appears within a valid boundary."
+        },
+        {
+          "option": "Reject the entire proposal",
+          "benefit": "Avoids operational burden and complexity.",
+          "cost": "Foregoes a potentially helpful narrow use.",
+          "when": "Even the bounded option misses acceptance or requires disproportionate effort."
+        }
+      ],
+      "example": "Alder updates the diagnostic playbook with accepted use, three failure cases, an owner and a verification exercise.",
+      "failure": {
+        "scenario": "The exercise results favour adoption only in a low-impact environment.",
+        "decision": "How do you present that finding?",
+        "resolution": "Describe the scope, retain examples where it failed and give a separate decision and test plan for any broader use."
+      },
+      "explain": "Tell the story in two minutes with one credible result for a listener to reproduce.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What turns curiosity into architecture work?",
+          "answer": "It resolves uncertainty relevant to a real decision about cost, operation, risk or benefit."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why name the rejected option?",
+          "answer": "The next team can tell which assumptions and alternatives were actually considered."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A wider pilot was not authorised. What result can you claim?",
+          "answer": "Only the observations from the approved exercise. Wider outcomes remain hypotheses."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Your team’s confidence increases after a vendor demo. What evidence is still needed?",
+          "answer": "Representative performance under your conditions, failure behavior, authority and operations checks."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you share a disputed conclusion?",
+          "answer": "Publish purpose, baseline, method, result, limitations and a review trigger so others can test it."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Sessions 1–11, especially architecture decisions, networking, migration and incidents"
+      ],
+      "checklist": [
+        "Show measured evidence.",
+        "Keep authority and scope visible.",
+        "Leave another learner a artifact they can retest."
+      ],
+      "references": [
+        "ai-rmf",
+        "troubleshoot",
+        "safe"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Which learning question leads most directly to an adoption choice?",
+      "options": [
+        "What cloud topics have we never studied?",
+        "Can we stop the branch rollout safely when the pilot fails the agreed lookup threshold?",
+        "Which documentation has the most views?",
+        "Which newer tool is most prevalent in examples?"
+      ],
+      "correct": 1,
+      "explanation": "It connects a real decision to an observation and an explicit threshold."
+    },
+    {
+      "question": "How do you isolate a suspected resolver issue?",
+      "options": [
+        "Change the network and application at once",
+        "Query only from a deployment server",
+        "Restart every name server before collecting evidence",
+        "Compare controlled queries from failing and healthy paths, holding irrelevant conditions stable"
+      ],
+      "correct": 3,
+      "explanation": "The same question under comparable conditions can discriminate between a resolver-path fault and broader service issues."
+    },
+    {
+      "question": "A trial mistakenly used static test answers. What do you report?",
+      "options": [
+        "Disclose the mismatch, narrow the conclusion and repeat with the intended live dependency",
+        "Claim production DNS coverage after reviewing the code",
+        "Treat assumed success as measured success",
+        "Remove the trial from the evidence without noting the limitation"
+      ],
+      "correct": 0,
+      "explanation": "The mocked trial can teach something about the harness, but live behavior still needs a representative observation."
+    },
+    {
+      "question": "What does a local Terraform intent guard establish?",
+      "options": [
+        "Azure services will accept the request",
+        "DNS endpoints function from the branch",
+        "The local model can reject disallowed intent under the tested inputs",
+        "Production policy always blocks public access"
+      ],
+      "correct": 2,
+      "explanation": "The sample has no cloud provider and cannot test deployment, networking, identity or Azure Policy."
+    },
+    {
+      "question": "A reviewed plan no longer matches live resource state. What is appropriate?",
+      "options": [
+        "Apply a new unreviewed plan immediately",
+        "Generate a fresh plan and repeat approval as required for the changed operations",
+        "Reuse approval because the repository still looks the same",
+        "Assume state changes could only improve the result"
+      ],
+      "correct": 1,
+      "explanation": "The accepted decision must match the actual operations and environment."
+    },
+    {
+      "question": "An incident assistant suggests widening a network rule. How should responders use it?",
+      "options": [
+        "Execute if the model supplies several links",
+        "Treat the reply as authorization",
+        "Permit writes if the incident is urgent",
+        "Verify the path and source, then use the accountable change procedure for any scoped action"
+      ],
+      "correct": 3,
+      "explanation": "An assistant suggestion is evidence to investigate. Actual authority and change controls remain independent."
+    },
+    {
+      "question": "Which decision best reflects a useful but unsafe write-enabled trial?",
+      "options": [
+        "Adopt only the read-only use that passed, scope evaluation and state what would reopen the write decision",
+        "Adopt writes to give users more flexibility",
+        "End evidence collection after the first good outcome",
+        "Reject the tool permanently without keeping rationale"
+      ],
+      "correct": 0,
+      "explanation": "Bounded adoption can preserve measured benefits within a valid control boundary."
+    },
+    {
+      "question": "New records were accepted after cutover. Which consideration changes rollback?",
+      "options": [
+        "Roll back when the daily report is complete",
+        "The previous endpoint may lack those writes, so verify reconciliation and ownership before directing traffic back",
+        "Redeploy the old interface without checking state",
+        "Put all branches on the older endpoint to simplify evidence"
+      ],
+      "correct": 1,
+      "explanation": "Application routing is reversible while data changes may require reconciliation or recovery forward."
+    },
+    {
+      "question": "One team needs faster delivery and another cannot accept diagnostic exposure. What should happen?",
+      "options": [
+        "Average both positions regardless of required controls",
+        "Run every change by every stakeholder indefinitely",
+        "Pilot in scope that meets mandatory conditions, and require scoped evidence before broader exposure",
+        "Ask the team that owns the most servers to decide"
+      ],
+      "correct": 2,
+      "explanation": "An acceptable pilot satisfies mandatory protections and assigns accountable decisions at meaningful thresholds."
+    },
+    {
+      "question": "An alert now appears for repaired resources, but fresh deployments still fail. What is the finding state?",
+      "options": [
+        "Closed after the configuration change",
+        "Closed because aggregated averages improved",
+        "Closed when the release completes",
+        "Open for recurring coverage until a new deployment also passes the scoped test"
+      ],
+      "correct": 3,
+      "explanation": "A corrective action must repair affected scope and remove or address the condition that causes recurring failures."
+    },
+    {
+      "question": "The application is healthy from the data centre, but pilot staff cannot connect by name. What is the next useful step?",
+      "options": [
+        "Check name resolution from an affected branch and a healthy branch, then confirm the expected request path",
+        "Scale every app replica",
+        "Accept that the application is healthy and close the incident",
+        "Reroute unrelated regions before obtaining evidence"
+      ],
+      "correct": 0,
+      "explanation": "The failing path needs end-to-end evidence. Data-centre reachability says little about an affected branch resolver."
+    },
+    {
+      "question": "What makes a handoff operationally credible?",
+      "options": [
+        "A published topology and a launch date",
+        "Named ownership, required permissions and a demonstrated customer check, alert path and recovery action",
+        "Developer approval of the final merge",
+        "A broad service status statement"
+      ],
+      "correct": 1,
+      "explanation": "Operators need real access and repeatable evidence for maintenance, incident response and recovery."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is a decision-relevant question?",
+      "back": "An unknown whose answer changes the action."
+    },
+    {
+      "front": "How do you design a proportionate experiment?",
+      "back": "Compare a candidate explanation with a baseline, change one relevant condition and declare an observable threshold."
+    },
+    {
+      "front": "How should a failed experiment be recorded?",
+      "back": "Keep its observation, scope, limiting factor and the revised hypothesis or test."
+    },
+    {
+      "front": "What needs to accompany a decision to defer adoption?",
+      "back": "Alternatives, criterion that failed, trade-off, approver or owner and a review trigger."
+    },
+    {
+      "front": "What makes shared learning reusable?",
+      "back": "Another person can repeat the observation using versioned instructions, assumptions and expected results."
+    },
+    {
+      "front": "What can a local Terraform guard establish?",
+      "back": "Specified plan logic passes or fails in the local model. Provider behavior needs a different test."
+    },
+    {
+      "front": "What role does retrieval play in an assistant?",
+      "back": "It supplies context. Evidence still needs source verification and tool calls need separate authorization."
+    },
+    {
+      "front": "Where do AI production changes get their authority?",
+      "back": "From the existing accountable incident or change workflow independent of the assistant."
+    },
+    {
+      "front": "What can justify leaving the baseline in place?",
+      "back": "A failed criterion or disproportionate cost when a tested simpler option meets the outcome."
+    },
+    {
+      "front": "When is rollback harder than changing a route?",
+      "back": "After new writes or side effects require consistency, reconciliation or explicit data-recovery procedures."
+    },
+    {
+      "front": "What makes an unfamiliar-build narrative credible?",
+      "back": "Obstacle, observed evidence, corrected implementation, repeatable pass and a limit."
+    },
+    {
+      "front": "How do you handle stakeholder disagreement?",
+      "back": "Name each team’s requirement, compare alternatives in a common scope and document an accountable decision."
+    },
+    {
+      "front": "What does a closed control gap show?",
+      "back": "The affected and new instances meet the scoped requirement in targeted runtime checks."
+    },
+    {
+      "front": "What separates stabilization and post-incident learning?",
+      "back": "First limit impact and restore service. Later verify contributing factors and repair causes."
+    },
+    {
+      "front": "What makes the capstone review useful?",
+      "back": "A concrete repair action, owner and target evidence for every weak or unverified topic."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Frame a useful question",
+        "text": "Alder has already moved a representative copy of its Records service and reviewed the access controls. Now you are at a rollout decision. Two branches use the service for staff lookup, and the team expects the new endpoint to become the main path. You are the architect in a review with operations, application and security leads. Draw a staff device, the two resolvers, the application endpoint, its data store and the independent alert path. Add ownership along the arrows. Which outcome would make you stop the next wave? Name it before you select your experiment. [Pause 12 seconds.]\n\nStart with this hypothesis. The pilot intermittently fails because some clients are still receiving the previous address. Another plausible explanation is slow processing or loss between the client and the new application. A healthy application check from a data-centre subnet does not distinguish these explanations for a branch. Query the same name from a failing and a known-good branch and inspect the answer and which resolver handled it. Verify whether a controlled request to the expected destination is healthy using the intended host name and identity. Keep the change small. If you alter the resolver policy, firewall and application together, an improvement leaves you unable to tell which repair had an effect.\n\nWrite the threshold before the next trial. In the synthetic case, the branch pilot must resolve the approved answer consistently and complete representative lookup below two seconds. A denied restricted lookup and an alert receipt still need separate checks. Fail and hold if a required result is missing. A brief screen capture can show you reached an interface, but a fresh sequence of tests with timestamps and known inputs helps another operator see the same result. If your experiment accidentally used a mocked resolver, say so. Describe which part of the harness it tested and rerun the actual dependency before changing your conclusion."
+      },
+      {
+        "title": "02:40 · Make the release reproduce the decision",
+        "text": "The application owner gives you an infrastructure-as-code change, often abbreviated as I A C. You want to know exactly what it does. The local file in the lab uses Terraform and its built-in resource type to model ingress intent. Run the ordinary input and the explicitly disallowed input in a clean folder. The first plan can succeed and the second precondition should fail. Review both outcomes. This exercise tests intent logic with no cloud provider. It cannot show that an Azure network control is assigned, a private endpoint accepts connections, or the branch can look up records. For those claims, use an approved environment and observe the real request path and its protections.\n\nA Terraform plan describes operations based on configuration, infrastructure and state under stated conditions. An authorized release should correspond to the reviewed plan. If the state or plan changes, generate fresh evidence and repeat approval as required before release. A saved plan can include sensitive values, so apply the appropriate storage and handling. Name who may apply the change and where. Then check what happens after deployment. Two things matter for the cutover. Can you recognize deterioration quickly? And can you go back without stranding records written since promotion? Repointing traffic is not a data recovery strategy. If the new environment accepted writes, agree on reconciliation and which side can accept traffic before invoking the fallback.\n\nPicture the incident engineer receiving a policy test failure while the change lead is about to admit the second branch. What should the team change first? [Pause 14 seconds.] Hold the next wave. Identify the failing control and whether the pilot must be contained, using the agreed authority and fallback. Use a bounded negative test to verify the correction, and check a permitted request still succeeds. Record the first sound evidence and the precise decision it supports."
+      },
+      {
+        "title": "05:25 · Give an assistant a precise job",
+        "text": "Suppose you also want to test a language-model assistant during incident triage. The model generates text. A retrieval component can bring in snippets of an approved playbook. A tool might let the system look up data, or take action if its identity is allowed. Those are different responsibilities. A citation is an invitation to inspect the original. It does not prove the linked source supports the exact claim. A model output is also not authorization to make a change.\n\nGive the assistant a controlled job. It may summarize a synthetic timeline and recommend which existing observation to collect next. Treat logs and retrieved text as untrusted input because a log entry or document can look like an instruction to the model. Start with redacted data and no write identity. Test that the assistant's recommendation can be traced to a relevant source and that it behaves acceptably when evidence is missing or contradictory. Test one instruction-like log entry and one tempting recommendation outside the permitted location. Record how often a reviewer verifies the answer correctly and how long it takes. Compare against a good short playbook with the same cases.\n\nIn the synthetic trial a read-only draft saves two minutes in one triage task, but the tool proposes several wrong target scopes if allowed to recommend writes. Which decision does that support? [Pause 12 seconds.] It supports a bounded trial for the measured read-only task if operating controls are in place. Defer production mutation. Log who owns the review, which data can enter the tool and what evidence would reopen the decision. For example, an independently reviewed evaluation of scope, side effects, audit and safe recovery could strengthen a new proposal. The result is a defensible architectural choice. A single demo need not persuade every stakeholder to adopt the entire tool."
+      },
+      {
+        "title": "07:59 · Lead through the interruption",
+        "text": "During the pilot calls begin failing at one branch. Put one person in charge of incident coordination and state when you will send the next update. Give a technical lead the diagnosis and an owner to communications. Protect the unaffected branch by pausing promotion. Start a timeline with reported impact, observations, decisions and who authorized them. Facts are more helpful when you can tell an operator where and when an observation happened and how you know it corresponds to the failing path.\n\nCompare affected and healthy requests. A good test of the new endpoint from central operations is useful, because you can temporarily lower the priority of a widespread API failure. It does not give branch staff access. Collect the resolver response and actual transaction from the affected segment. When you identify stale resolver information only on the pilot branch, consider the smallest safe correction. Verify renewed lookup, elapsed time and an expected denial. Ask the receiving operator to demonstrate a page and find the corresponding evidence. Security, delivery and operations each have a real acceptance decision within their authority. A quiet dashboard or harmony at the meeting is insufficient by itself.\n\nAfter recovery, determine whether a diagnostic gap affected current or newly provisioned resources. Fix the shared rule if required, repair affected instances and generate a representative event. Confirm both receipt and approved access at the receiving end. Scope your closure statement to what the observations actually establish. Record an owner and due time for the remaining uncertainties. If the failure disappeared before any valid comparison, you can report verified recovery and say the trigger remains unconfirmed. A direct explanation of uncertainty builds a more reliable operational history than a confident story with missing evidence."
+      },
+      {
+        "title": "10:23 · Present your capstone story",
+        "text": "You have thirty minutes to assemble the design. Use the first few minutes on the exact customer need and each acceptance threshold. Spend the next block drawing the important paths and the weakest dependency. Include at least two viable delivery options, the release authority and what happens when an essential check fails. Then write the control tests and operational evidence. In the last minutes, examine each claim. Is it a fact observed in this exercise, an assumption, or a next verification action?\n\nPick one of the six story prompts and rehearse it aloud. Start with the specific service situation. Describe the mechanism that made a difference. Give a deliberate trade-off and name the limit or contradictory evidence. End with the outcome and who owns the next observation. When a colleague can reproduce the key check without you, your learning can transfer to another delivery project. [Pause 12 seconds.] The final deliverable includes a repair list. Prioritize an unsupported decision that could harm the service, then put the smaller vocabulary or tooling gaps behind it. Define what it would take to close each one. That is the basis for a useful next round of study and a better review next time."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "In four minutes, brief the Alder release panel. Explain the required customer transaction, diagram route and resolver dependencies, compare pilot rollout with a scheduled switch, and name a release hold and data rollback condition. Tell one honest learning or disagreement story and propose a verified operations handover, including the AI assistant’s permitted role.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "States all supplied service and security criteria accurately, separates plans from runtime proof and identifies what has not been verified."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Traces the actual affected path and explains why resolver, application and alert checks distinguish different failures."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Compares options with operational consequences, defines a staged stop or recovery conditions, and preserves human change authority."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Uses scoped Alder evidence, including a negative check, a handover owner and a measurable follow-up."
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "troubleshoot",
+      "type": "reading",
+      "title": "Effective Troubleshooting",
+      "publisher": "Google Site Reliability Engineering",
+      "url": "https://sre.google/sre-book/effective-troubleshooting/",
+      "section": "Developing and testing hypotheses",
+      "minutes": 8,
+      "why": "Relate competing explanations and scoped experiments to the branch failure."
+    },
+    {
+      "id": "safe",
+      "type": "reading",
+      "title": "Safe deployment practices",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/safe-deployments",
+      "section": "Progressive exposure and health models",
+      "minutes": 8,
+      "why": "Use progressive exposure, health checks and recovery decisions when presenting Alder’s design."
+    },
+    {
+      "id": "ai-rmf",
+      "type": "reading",
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+      "publisher": "NIST",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10",
+      "section": "AI RMF Core: Govern, Map, Measure and Manage",
+      "minutes": 9,
+      "why": "Translate an operational AI use into accountable evaluation and controls."
+    },
+    {
+      "id": "incident",
+      "type": "reading",
+      "title": "Incident Response",
+      "publisher": "Google Site Reliability Workbook",
+      "url": "https://sre.google/workbook/incident-response/",
+      "section": "Managing incidents and incident response best practices",
+      "minutes": 8,
+      "why": "Connect roles, response coordination and post-incident follow-through."
+    },
+    {
+      "id": "terraform",
+      "type": "reading",
+      "title": "Terraform plan command reference",
+      "publisher": "HashiCorp",
+      "url": "https://developer.hashicorp.com/terraform/cli/commands/plan",
+      "section": "Usage, state and saving a plan",
+      "minutes": 8,
+      "why": "Read what planning observes and why an authorized change needs an exact review."
+    },
+    {
+      "id": "ai-resource",
+      "type": "reading",
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+      "publisher": "NIST",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+      "section": "Risk and measurement references for generative systems",
+      "minutes": 8,
+      "why": "Compare unsupported output, sensitive content exposure and human oversight in your evaluation."
+    },
+    {
+      "id": "release-video",
+      "type": "video",
+      "title": "Learn release management best-practices with Azure Well-Architected Framework",
+      "publisher": "Microsoft Developer",
+      "url": "https://www.youtube.com/watch?v=3gQIH-Sai6s",
+      "section": "Full 10:54 release-management discussion",
+      "minutes": 11,
+      "why": "Hear a release practitioner relate rollout and operational excellence to reduced effort and safer change."
+    }
+  ],
+  "lab": {
+    "title": "Complete the timed capstone and replay an infrastructure intent guard",
+    "setup": [
+      "Open the synthetic capstone workbook. For the optional local guard, place only main.tf in a new empty directory with Terraform 1.4 or later."
+    ],
+    "steps": [
+      "Use the 30-minute timer and produce one page of architecture, decision and handover evidence before opening the example.",
+      "Compare the example, complete the categorized quiz review and record each repair or unverified claim.",
+      "If Terraform is installed, run terraform init and terraform plan. Run terraform plan -var=public_ingress=true and compare the different outcome."
+    ],
+    "expected": [
+      "A phased Alder decision includes a pilot, denied access test, application response threshold and resolver comparison.",
+      "The Terraform plan rejects the disallowed local intent with its specified precondition error. There is no cloud provider connection.",
+      "The handover supports DNS, expected record access, change authority, paging and recovery proof within scoped limits."
+    ],
+    "breakFix": [
+      "Assume branch scope is authorized and DNS begins working, but the service starts accepting unsynchronized writes while polling still appears green. Decide whether to switch the route back and name the recovery prerequisites."
+    ],
+    "teardown": [
+      "No Terraform apply is required. Keep your written decisions or remove the standalone lab folder after review."
+    ],
+    "cost": "No cloud credentials, cloud spend or remote target. The inputs, potential results and service are synthetic.",
+    "files": [
+      {
+        "name": "Timed Alder capstone workbook",
+        "path": "labs/session-12/capstone-workbook.md"
+      },
+      {
+        "name": "Local Terraform intent guard",
+        "path": "labs/session-12/main.tf"
+      }
+    ]
+  }
+}

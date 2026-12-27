@@ -1,0 +1,1031 @@
+{
+  "number": 9,
+  "title": "Delivery & migration",
+  "description": "Move the Alder intake service in rehearsed waves and verify the actual outcome.",
+  "connection": "Use the recovery, support, and failure clocks from Session 8 to decide how much migration risk each wave can take.",
+  "objectives": [
+    "Turn a business expectation into testable migration acceptance.",
+    "Budget a go or no-go deadline and protect the active writer.",
+    "Use measurable pilot, operational and retirement evidence to sequence the rollout."
+  ],
+  "minutes": [
+    {
+      "label": "Recall",
+      "minutes": 10
+    },
+    {
+      "label": "Study the lessons and diagrams",
+      "minutes": 32
+    },
+    {
+      "label": "Work the exercise",
+      "minutes": 20
+    },
+    {
+      "label": "Take the quiz",
+      "minutes": 13
+    },
+    {
+      "label": "Teach back and consolidate",
+      "minutes": 15
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "delivery",
+      "title": "Alder delivery path",
+      "alt": "Seven lifecycle decisions, from discovery through operational verification, each with an accountable role and a next artefact.",
+      "mermaid": "flowchart LR\n    A[\"Discover<br/>service owner\"] --> B[\"Scope<br/>delivery lead\"]\n    B --> C[\"Design<br/>architect\"] --> D[\"Build<br/>engineering\"]\n    D --> E[\"Validate<br/>test and service owners\"]\n    E --> F[\"Cut over<br/>change authority\"] --> G[\"Operate<br/>on-call owner\"]",
+      "steps": [
+        {
+          "title": "Set an outcome",
+          "detail": "Start with branch intake completion and name its service owner. Record dependencies and bounds before committing dates.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Hand over a design",
+          "detail": "Engineers implement the agreed path. A test owner collects evidence that the service owner can interpret.",
+          "focusNodes": [
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "title": "Run the handoffs",
+          "detail": "Use one cutover decision maker. Give the on-call owner tested runbooks, controls and a supported version.",
+          "focusNodes": [
+            "F",
+            "G"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cutover",
+      "title": "One writer and one cutover decision",
+      "alt": "The source starts as writer, while the target receives replicated data. The operator freezes and reconciles, then goes or stops. Once target writes begin, switchback requires data reconciliation.",
+      "mermaid": "flowchart TD\n    A[\"Source serves writes\"] --> B[\"Freeze writes and drain\"]\n    B --> C[\"Reconcile final checkpoint\"]\n    C --> D{\"Acceptance checks pass?\"}\n    D -->|yes| E[\"Promote target and verify\"]\n    D -->|no| F[\"Hold or resume source\"]\n    E --> G[\"New target writes exist\"]\n    G --> H[\"Reconcile before switchback\"]",
+      "steps": [
+        {
+          "title": "Protect the authority boundary",
+          "detail": "Freeze and drain with both write paths under explicit control. Confirm the final sequence before routing traffic.",
+          "focusNodes": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Apply the thresholds",
+          "detail": "One authority decides at the deadline. Before target writes, the approved recovery path may return the source to service.",
+          "focusNodes": [
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        {
+          "title": "Treat new commits as data",
+          "detail": "Once the target accepts changes, reverse sync or restore and reconciliation govern failing back.",
+          "focusNodes": [
+            "G",
+            "H"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "waves",
+      "title": "Use the pilot to revise the migration waves",
+      "alt": "Pilot evidence updates the ready decision for the next wave. Each wave must pass exit criteria, and the old path only retires after all remaining consumers and retained data are accounted for.",
+      "mermaid": "flowchart TD\n    A[\"Inventory and dependencies\"] --> B[\"Representative pilot\"]\n    B --> C[\"Review evidence and amend plan\"]\n    C --> D[\"Dependency-ready wave\"]\n    D --> E[\"Observe and record exit\"]\n    E -->|remaining workloads| C\n    E -->|last consumer cleared| F[\"Confirm retention and retire\"]",
+      "steps": [
+        {
+          "title": "Choose what to learn",
+          "detail": "Choose a pilot that exercises real identity, routes, data and on-call paths without putting the highest impact group first.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Change the plan based on evidence",
+          "detail": "Block the next wave if evidence exposes an unsafe dependency. Adjust the runbook and rehearse.",
+          "focusNodes": [
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "title": "Verify retirement",
+          "detail": "Confirm consumers, access, retained records and recovery obligations before deleting the old serving path.",
+          "focusNodes": [
+            "F"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "7.1.1",
+      "title": "Own each delivery handoff",
+      "description": "Follow the artifacts and decision owners from discovery to operations.",
+      "tldr": [
+        "The service owner supplies the business outcome and constraints.",
+        "The architect makes design choices testable and shows dependencies.",
+        "A named reviewer receives the evidence at each handoff."
+      ],
+      "why": "A plan can look complete while relying on an assumption no one is responsible for validating.",
+      "mechanism": "Discovery captures user journeys and estate dependencies. Scope turns the outcomes into constraints, dates and exclusions. Design records the chosen topology and non-functional requirements. Engineering builds it and a named test owner collects evidence. A delegated authority decides whether to cut over. Operations owns running the service and reporting actual outcomes. Stages can overlap if pending decisions and assumptions remain visible.",
+      "diagram": "delivery",
+      "diagramFocus": "Follow each outgoing artifact and identify the person receiving it.",
+      "example": "Alder’s branch owner sets the intake target, the delivery lead confirms the outage budget, and the architect publishes the routing and identity assumptions. Engineering and service owners test retrieval from a branch. The change authority signs the go decision and operations owns the result after handoff.",
+      "explain": "Retell the lifecycle using the outgoing decision, owner, and next receiving team at three handoffs.",
+      "references": [
+        "discover",
+        "launch"
+      ],
+      "concepts": [
+        {
+          "term": "Entry criterion",
+          "meaning": "A prerequisite that makes the next stage meaningful."
+        },
+        {
+          "term": "Acceptance authority",
+          "meaning": "The person or body delegated to accept a result or authorise a next step."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Staged handoffs",
+          "benefit": "Visible decision and acceptance boundaries",
+          "cost": "Waiting queues can add elapsed time",
+          "when": "Third-party windows or irreversible changes matter"
+        },
+        {
+          "option": "Small overlapping slices",
+          "benefit": "Changes receive earlier feedback",
+          "cost": "Assumptions can spread across slices without ownership",
+          "when": "Reversible work and fast feedback are available"
+        }
+      ],
+      "failure": {
+        "scenario": "Engineers assume the platform team owns the scheduled transfer job.",
+        "decision": "What is missing before testing?",
+        "resolution": "Find the actual owner and confirm support, scheduling, failure observation and an evidence artifact before you treat the dependency as satisfied."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Who is accountable for the business outcome?",
+          "answer": "The named service owner."
+        },
+        {
+          "kind": "Concept",
+          "question": "What leaves design?",
+          "answer": "An agreed solution with choices, dependencies, constraints and validation criteria."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Build finishes before the access path is tested. What next?",
+          "answer": "Run the outstanding branch path test and record the result before acceptance."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Two teams assume the other receives alerts. What should the plan contain?",
+          "answer": "One named operational owner and evidence from a test page with escalation."
+        },
+        {
+          "kind": "Design",
+          "question": "How can phases overlap safely?",
+          "answer": "Separate reversible work and track dependencies, assumptions, exit criteria, and decisions before irreversible activity."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Retell the lifecycle using the outgoing decision, owner, and next receiving team at three handoffs."
+      ]
+    },
+    {
+      "id": "7.1.2",
+      "title": "Write acceptance criteria first",
+      "description": "Agree on who benefits, what changes and how the benefit will be verified.",
+      "tldr": [
+        "A stakeholder outcome describes the user or operational result.",
+        "A criterion gives a population, threshold, window and method.",
+        "A named acceptor owns the decision when criteria disagree."
+      ],
+      "why": "If the team agrees only to move servers, the migration can succeed while the actual service deteriorates.",
+      "mechanism": "Interview branch staff and the service owner. Translate the desired improvement into a measurable workflow and define what counts as eligible. Include a negative authorization check and data integrity condition. Agree to a baseline and observation window, who measures it, and what happens if a condition fails.",
+      "diagram": "delivery",
+      "diagramFocus": "Trace how outcome definition becomes operating evidence.",
+      "example": "The service owner requires a 95th-percentile submission time at or below 2 seconds throughout a staffed two-hour pilot, at least 100 eligible synthetic attempts, all sample IDs retrievable, and unauthorized test roles denied. Low volume stops the test from establishing acceptance.",
+      "explain": "Turn an unmeasurable stakeholder phrase into a test with threshold, window, population, owner and decision.",
+      "references": [
+        "discover",
+        "launch"
+      ],
+      "concepts": [
+        {
+          "term": "Baseline",
+          "meaning": "Measurement of the current service using a specified method."
+        },
+        {
+          "term": "Guardrail metric",
+          "meaning": "A threshold protecting a different outcome while the primary metric improves."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Infrastructure checks",
+          "benefit": "Quick and specific evidence for a dependency",
+          "cost": "Healthy assets do not prove the workflow",
+          "when": "Retain as diagnostic checks"
+        },
+        {
+          "option": "User journey acceptance",
+          "benefit": "Exercises identity, network and application together",
+          "cost": "Needs representative clients and clearly scoped synthetic data",
+          "when": "Use before accepting the service"
+        }
+      ],
+      "failure": {
+        "scenario": "The vendor reports 99% successful requests from its own network. Branches need authenticated retrieval.",
+        "decision": "Can the vendor graph support acceptance alone?",
+        "resolution": "Run agreed branch probes with the real dependency pattern, including retrieval and a negative authorization check. Record populations separately."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is a baseline?",
+          "answer": "The current result measured using a documented method."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why define an eligible event?",
+          "answer": "It keeps denominators aligned and prevents hidden exclusions."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The pilot saw four requests and all passed. The minimum is 100. What is the decision?",
+          "answer": "Insufficient evidence; extend the agreed test or hold."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Latency improves but an unauthorized role reads an intake. What happens?",
+          "answer": "Hold because a guardrail failed; investigate and revalidate."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you verify a faster branch workflow?",
+          "answer": "Compare a representative authentication-to-retrieval metric before and after, protect access and integrity, and agree how to judge the result."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Turn an unmeasurable stakeholder phrase into a test with threshold, window, population, owner and decision."
+      ]
+    },
+    {
+      "id": "7.1.3",
+      "title": "Make dependencies and scope changes decidable",
+      "description": "Manage outcomes when sequencing or scope moves.",
+      "tldr": [
+        "A milestone marks an evidenced state reached by a date.",
+        "Map a hard prerequisite to the work it gates and assign an owner.",
+        "Compare new requests with the approved cost, date, scope and risk."
+      ],
+      "why": "A critical date can depend on a small team outside the migration program. Visibility allows early choices.",
+      "mechanism": "Track each dependency with predecessor, successor, date and objective evidence. Estimate the safe work duration, including rehearsals, after each predecessor. For scope changes document expected value, date and staffing effect, security impact, and paths to defer, substitute or agree a new baseline. Ask the responsible sponsor to choose and communicate the change to affected owners.",
+      "diagram": "waves",
+      "diagramFocus": "Check what a moved readiness milestone does to the next wave.",
+      "example": "Private name resolution must pass on Thursday to rehearse Friday. The DNS team changes availability to Friday afternoon, inside the rehearsal cutoff. Alder can use an approved staffing swap or move the cutover. The sponsor rejects the option of treating rehearsal as optional.",
+      "explain": "Describe one dependency, its owner and proof, then explain how a scope change affects the date or accepted risk.",
+      "references": [
+        "discover",
+        "launch"
+      ],
+      "concepts": [
+        {
+          "term": "Hard dependency",
+          "meaning": "An input or external decision needed before another action can proceed."
+        },
+        {
+          "term": "Decision deadline",
+          "meaning": "Latest safe time to pick an option without losing a required window."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Keep scope and move date",
+          "benefit": "Preserves planned capability",
+          "cost": "May miss contract or staffing constraints",
+          "when": "Deadline has negotiated flexibility"
+        },
+        {
+          "option": "Keep date and defer scope",
+          "benefit": "Protects the fixed window",
+          "cost": "May postpone value or need a retained legacy dependency",
+          "when": "Deferred slice is safely separable"
+        }
+      ],
+      "failure": {
+        "scenario": "A sponsor adds a new application whose reporting worker depends on a retired host.",
+        "decision": "What belongs in the change decision?",
+        "resolution": "Show effect on dependencies, retirement and risk. Offer a later wave or a separately funded integration, then record approval and revised acceptance criteria."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What makes a milestone different from a task?",
+          "answer": "It denotes a proven state rather than the effort to get there."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why record an external dependency owner?",
+          "answer": "Internal schedule control cannot create the outside deliverable; escalation needs responsibility and evidence."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A prerequisite slips past rehearse-by. What do you do?",
+          "answer": "Evaluate options and escalate before the decision deadline. Move or hold if the gate cannot be met safely."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A dependency is marked done with no result attached. May it gate the next step?",
+          "answer": "Verify the expected artifact, freshness and applicability before relying on it."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you handle late scope?",
+          "answer": "Measure the impact, model deferral, substitution or a new baseline, and update risks and acceptance when approved."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Describe one dependency, its owner and proof, then explain how a scope change affects the date or accepted risk."
+      ]
+    },
+    {
+      "id": "7.1.4",
+      "title": "Rehearse the go or no-go decision",
+      "description": "Budget the cutover window and protect the data authority boundary.",
+      "tldr": [
+        "A rehearsal tests the sequence, timing, observers and abort path.",
+        "A go decision needs fresh checks and one accountable authority.",
+        "Recovery after new target writes may need reverse sync or reconciliation."
+      ],
+      "why": "Routing an application back while newer data lives on the target can create silent loss.",
+      "mechanism": "Use a minute-by-minute runbook with an owner, evidence and timeout for every critical step. Warm the target, freeze and drain source writes, compare a checkpoint and resume writes on one side only. Set a latest decision time that leaves enough recovery and verification time. Rehearse data restoration and communication with the same roles.",
+      "diagram": "cutover",
+      "diagramFocus": "Find the last point when routing back is safe without reconciling new writes.",
+      "example": "Alder has 40 minutes of outage. Returning and verifying the source takes 12 minutes in rehearsal, and the team sets aside 3 minutes of margin. At 25 minutes the cutover authority must either have successful pre-promotion checks or start the approved return procedure.",
+      "explain": "Calculate the decision deadline and explain how rollback changes once target writes start.",
+      "references": [
+        "execute",
+        "canary"
+      ],
+      "concepts": [
+        {
+          "term": "Abort threshold",
+          "meaning": "A timed or technical condition that triggers a hold or recovery decision."
+        },
+        {
+          "term": "Write fence",
+          "meaning": "A control that prevents the inactive side from committing new updates."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Freeze and promote",
+          "benefit": "Constrains divergent writes",
+          "cost": "Consumers experience a bounded outage",
+          "when": "Freeze fits the approved downtime"
+        },
+        {
+          "option": "Staged traffic with fenced write path",
+          "benefit": "Limits exposure and allows evidence from a small cohort",
+          "cost": "Requires separate cohort controls and a compatible data path",
+          "when": "The platform can attribute outcomes to the cohort and preserve one write authority"
+        }
+      ],
+      "failure": {
+        "scenario": "Six new intake records committed on the target after promotion. Read errors are rising and a vendor says change DNS back.",
+        "decision": "Do you switch the route?",
+        "resolution": "Declare the incident and control both write paths; assess reverse sync or durable record reconciliation. Return only with approved authority, preserved records and verified clients."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What makes a rehearsal useful?",
+          "answer": "The runbook sequence, roles, measured timing and recovery branch are exercised."
+        },
+        {
+          "kind": "Concept",
+          "question": "Who decides whether to proceed?",
+          "answer": "The person delegated to decide; other owners provide evidence."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Forty minutes minus 12 minutes of recovery and 3 of margin gives what deadline?",
+          "answer": "Minute 25 from the start of the agreed outage."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The target accepted new writes before a fault. What must recovery prove?",
+          "answer": "Where the latest writes are preserved and how the restored service handles them without conflict or loss."
+        },
+        {
+          "kind": "Design",
+          "question": "What would prevent split-brain during cutover?",
+          "answer": "Fence the inactive writer, verify the final checkpoint, and promote with explicit ownership."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Calculate the decision deadline and explain how rollback changes once target writes start."
+      ]
+    },
+    {
+      "id": "7.1.5",
+      "title": "Hand an operable service over",
+      "description": "Require support evidence before transferring day-to-day responsibility.",
+      "tldr": [
+        "Operations must accept a service it can observe and change safely.",
+        "A runbook pairs actions with authority and verification.",
+        "An exercised escalation tests contact, access and diagnosis."
+      ],
+      "why": "A working deployment can become a sustained reliability problem if diagnostic and response paths live only with project engineers.",
+      "mechanism": "Upload alert references, dashboards, runbooks, access instructions, vendor contacts, backup and recovery details, and known limitations. Walk an operator through a synthetic incident, then have the operator run it without the project team. Document emergency authority and support hours; service owner and operations accept residual gaps or keep a named owner with a dated remediation.",
+      "diagram": "delivery",
+      "diagramFocus": "In the final handoff, accept evidence a responder can reproduce.",
+      "example": "Before Alder’s pilot ends, a synthetic dependency failure pages the intake operator. They locate the service dashboard, check queue age, use a scoped account and confirm a known replay. The development team observes, and the service owner signs once the escalation is independently demonstrated.",
+      "explain": "Define an operational acceptance check with a trigger, responder, evidence and escalation threshold.",
+      "references": [
+        "launch",
+        "execute"
+      ],
+      "concepts": [
+        {
+          "term": "Operational readiness",
+          "meaning": "Evidence that responders can observe, diagnose, mitigate and coordinate the service."
+        },
+        {
+          "term": "Support boundary",
+          "meaning": "Explicit allocation of responsibility across teams and suppliers."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Fixed readiness gate",
+          "benefit": "Makes acceptance clear and auditable",
+          "cost": "Can overburden low-risk changes",
+          "when": "New critical service or new support team"
+        },
+        {
+          "option": "Time-bound joint support",
+          "benefit": "Transfers knowledge through real signals",
+          "cost": "Can mask permanent responsibility gaps",
+          "when": "Use only with owner and exit conditions"
+        }
+      ],
+      "failure": {
+        "scenario": "The project links to a vendor portal unavailable to on-call staff.",
+        "decision": "Is a link enough for operational acceptance?",
+        "resolution": "Provision required access or agree a working escalation and run a timed handoff test. Assign and track any temporary ownership."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is a support boundary?",
+          "answer": "An explicit handoff of responsibility and action rights between parties."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why exercise the runbook?",
+          "answer": "Real access, timing, routing and decision gaps show up only when someone follows it."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An alert reaches a group mailbox at night. What do you check?",
+          "answer": "Expected on-call routing, receipt and escalation under the actual coverage agreement."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Only the project team can recover a queue. What should happen?",
+          "answer": "Transfer scoped capability and rehearse, or set dated joint ownership rather than closing acceptance."
+        },
+        {
+          "kind": "Design",
+          "question": "What would an exit from joint support require?",
+          "answer": "Known operating thresholds, tested alerts and restore, named owner, and a handoff of unresolved risks and documentation."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Define an operational acceptance check with a trigger, responder, evidence and escalation threshold."
+      ]
+    },
+    {
+      "id": "7.1.6",
+      "title": "Verify what landed after go-live",
+      "description": "Measure service success and guardrails after the shift.",
+      "tldr": [
+        "Cutover success and sustained benefit are different evidence windows.",
+        "Compare like populations using the same method before and after.",
+        "A follow-up decision must record exceptions and its accountable owner."
+      ],
+      "why": "The first responsive endpoint can hide blocked workflows, overnight backlog or long-tail latency.",
+      "mechanism": "Verify smoke checks immediately, then evaluate the agreed population and threshold through a representative window. Compare active cohort against an agreed baseline or equivalent control where practical. Observe delayed jobs and integrity; document confounders like traffic changes. Continue, tune or hold the next wave based on that evidence.",
+      "diagram": "waves",
+      "diagramFocus": "Use the exit stage to compare actual user and operational outcomes.",
+      "example": "Alder’s new branch path returns 98.6% eligible success vs a 99.5% threshold across 1,000 attempts. Only 986 succeeded, so the permitted five failures were exceeded by nine. Compare errors by route and role and investigate before increasing the pilot.",
+      "explain": "Explain how you distinguish first checks from whether the promised outcome actually held.",
+      "references": [
+        "execute",
+        "canary"
+      ],
+      "concepts": [
+        {
+          "term": "Verification window",
+          "meaning": "A period long enough to observe relevant traffic, events and delayed failures."
+        },
+        {
+          "term": "Comparable cohort",
+          "meaning": "A group with sufficiently similar usage and baseline to interpret a comparison."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Early smoke test",
+          "benefit": "Fast evidence for critical failures",
+          "cost": "Sparse or synthetic traffic hides some behaviours",
+          "when": "Immediately after switching"
+        },
+        {
+          "option": "Representative observation",
+          "benefit": "Captures tail latency, long jobs and real support load",
+          "cost": "Extends period with both systems supported",
+          "when": "Before expanding scope or retiring the source"
+        }
+      ],
+      "failure": {
+        "scenario": "The success average looks acceptable across branches but one low-volume location remains unable to upload.",
+        "decision": "Should you expand?",
+        "resolution": "Use the agreed branch guardrail, quantify the affected cohort and diagnose that path. Record an explicit hold or accepted scoped exception with a named owner."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does a smoke check prove?",
+          "answer": "A narrow observable set of immediately available behaviours."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why compare cohorts?",
+          "answer": "Traffic, region and dependency differences can explain outcomes independent of the change."
+        },
+        {
+          "kind": "Scenario",
+          "question": "14 failures on 1,000 and 99.5% target. What result?",
+          "answer": "98.6% succeeded; the target was missed by 0.9 percentage points."
+        },
+        {
+          "kind": "Scenario",
+          "question": "All interactive checks pass but the overnight file never arrives. What is the status?",
+          "answer": "Verify delayed dependencies before declaring end-to-end success."
+        },
+        {
+          "kind": "Design",
+          "question": "Which signals justify expansion?",
+          "answer": "Thresholds in the agreed population, clean data and access checks, stable delayed work, and a named decision owner."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Explain how you distinguish first checks from whether the promised outcome actually held."
+      ]
+    },
+    {
+      "id": "7.2.1",
+      "title": "Choose pilot and wave boundaries",
+      "description": "Learn safely about dependencies and move cohorts when ready.",
+      "tldr": [
+        "A pilot exercises material failure modes with bounded impact.",
+        "Group workloads by dependencies and operational capacity.",
+        "Update readiness criteria from observed pilot evidence."
+      ],
+      "why": "Migrating independent hostnames in the same window can still overload support or split tightly coupled systems.",
+      "mechanism": "Map data and service dependencies, including DNS resolvers, identity and support teams. Pick a lower-impact representative slice. Test coexistence and record whether it exposes dependencies. Sequence tightly coupled workloads as a group or supply a reviewed bridge. Limit overlapping waves by responder capacity and verify exit each time.",
+      "diagram": "waves",
+      "diagramFocus": "Trace a newly observed pilot issue back into wave readiness.",
+      "example": "Alder chooses a small branch with federated identity and attachment uploads. The pilot reveals a DNS latency threshold breached during resolver failover. The next wave waits on resolver readiness, a new smoke test and proof of the existing operations escalation.",
+      "explain": "Draw two waves, their shared dependency, and the fixed condition that blocks the second.",
+      "references": [
+        "discover",
+        "canary"
+      ],
+      "concepts": [
+        {
+          "term": "Pilot",
+          "meaning": "A limited migration selected to test meaningful assumptions."
+        },
+        {
+          "term": "Migration wave",
+          "meaning": "A set of cohorts moved in a defined window with shared readiness and exit rules."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Capability-led waves",
+          "benefit": "Protect coupled workflows and shared data",
+          "cost": "Might require a larger first group",
+          "when": "Service cannot operate across split deployment"
+        },
+        {
+          "option": "Site-led waves",
+          "benefit": "Align local comms, support and user training",
+          "cost": "Shared backend dependencies can persist across many waves",
+          "when": "Clients can safely use either transition path"
+        }
+      ],
+      "failure": {
+        "scenario": "The pilot office uses a distinct local authentication path and tests only plain forms.",
+        "decision": "What does it establish?",
+        "resolution": "It validates its narrow path. Add a cohort that exercises federated auth and attachments before extrapolating."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What should a pilot represent?",
+          "answer": "Material dependencies and failure modes at bounded exposure."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why account for on-call capacity?",
+          "answer": "Parallel waves can exceed the ability to diagnose or reverse changes."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Two apps share a database with synchronous writes. Split waves?",
+          "answer": "Assess compatibility and write ownership. Coupled cutover or an explicit bridge may be safer."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Pilot reveals a new firewall dependency. What changes?",
+          "answer": "Add it to inventory, ownership and readiness criteria, then retest."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you plan three branches with different identity routes?",
+          "answer": "Choose pilot cohorts that expose key differences, map common prerequisites, and require branch-specific evidence before each wave."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Draw two waves, their shared dependency, and the fixed condition that blocks the second."
+      ]
+    },
+    {
+      "id": "7.2.2",
+      "title": "Design coexistence and retirement",
+      "description": "Define authority, data checks and proof that the old estate can go.",
+      "tldr": [
+        "Parallel serving increases the number of paths and controls to operate.",
+        "Document one write authority or a conflict protocol for each dataset.",
+        "Retire only after remaining consumers and retention duties clear."
+      ],
+      "why": "The transition is an architecture with its own risks, duration, owners and exit. Legacy hosts can persist indefinitely without criteria.",
+      "mechanism": "List per wave the active writer, read paths, replication direction and expected delay. Use counts and sampled semantic comparisons under each data contract. Track cost and access of the temporary path and define rollback limits. To retire, prove clients and schedulers no longer depend on the old path, verify retained records and recovery, remove access/routes per change plan, and observe shared-service impact.",
+      "diagram": "cutover",
+      "diagramFocus": "Mark when write authority and retirement readiness actually change.",
+      "example": "Alder keeps the old attachment store read-only for two weeks while verifying download parity and scheduler logs. The storage owner confirms retention approvals, access removal and a recoverable archive before deleting the serving copy. Cost savings start after these dependencies actually clear.",
+      "explain": "Draw a transition state with current writer, read routes, sync direction, data invariant and retirement gate.",
+      "references": [
+        "execute",
+        "discover"
+      ],
+      "concepts": [
+        {
+          "term": "Coexistence",
+          "meaning": "Bounded time when both the old and new environments provide complete or partial service."
+        },
+        {
+          "term": "Retirement evidence",
+          "meaning": "Proof that the old path no longer serves required work and that required data and records remain accessible."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Parallel read validation",
+          "benefit": "Tests behavior while preserving one writer",
+          "cost": "Temporary duplicate cost and exposure",
+          "when": "Can compare old and new with equivalent contracts"
+        },
+        {
+          "option": "Short controlled transition",
+          "benefit": "Reduces dual-run days",
+          "cost": "Needs stronger rehearsal and outage tolerance",
+          "when": "Consumers can stop or move in a known window"
+        }
+      ],
+      "failure": {
+        "scenario": "A nightly job still uses the old private address but no interactive traffic reaches it.",
+        "decision": "Can you remove the old path?",
+        "resolution": "Migrate and verify the scheduled client, preserve required archives, then retire only after an observation window long enough to detect its periodic calls."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What should coexistence design name per dataset?",
+          "answer": "Write authority, read paths, replication direction and reconciliation policy."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does no interactive traffic prove?",
+          "answer": "Only the observed flows in the measured window; batch and other consumers need separate evidence."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Replication catches up but checksums differ. What next?",
+          "answer": "Stop retirement and investigate differences against the defined data contract."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A legal hold applies to one dataset. What should the retirement plan include?",
+          "answer": "Confirm authorized retention obligations and preserve and verify accessible held records before changing serving resources."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you prove retirement is safe?",
+          "answer": "Inventory and observe consumers over appropriate windows, verify archived and recovery obligations, obtain approval, and monitor phased removal."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Draw a transition state with current writer, read routes, sync direction, data invariant and retirement gate."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "discover",
+      "title": "Migration readiness and discovery",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migration/readiness-discovery-inventory",
+      "section": "Prerequisites and workload identification",
+      "minutes": 8,
+      "why": "Use the business driver to scope discovery and the inventory.",
+      "type": "reading"
+    },
+    {
+      "id": "execute",
+      "title": "Migration execution",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migration/execution-cutover",
+      "section": "Cutover readiness, migration steps and verification",
+      "minutes": 9,
+      "why": "Compare the safe sequence when writes stop and when replication continues.",
+      "type": "reading"
+    },
+    {
+      "id": "canary",
+      "title": "Canarying Releases",
+      "publisher": "Google SRE Workbook",
+      "url": "https://sre.google/workbook/canarying-releases/",
+      "section": "Requirements for canarying and choosing metrics",
+      "minutes": 8,
+      "why": "See how a cohort, control, threshold, and observation window work together.",
+      "type": "reading"
+    },
+    {
+      "id": "launch",
+      "title": "Reliable Product Launches at Scale",
+      "publisher": "Google SRE",
+      "url": "https://sre.google/sre-book/reliable-product-launches/",
+      "section": "Launch process and launch checklist",
+      "minutes": 8,
+      "why": "Turn readiness into conversation and decisions across teams.",
+      "type": "reading"
+    }
+  ],
+  "resourceNote": "Use the three local diagram walkthroughs and the worked cutover. The readings add contrasting delivery and release strategies.",
+  "lab": {
+    "title": "Cutover tabletop for Alder intake",
+    "cost": "Paper and the synthetic exercise here. No cloud account required.",
+    "setup": [
+      "Write 40 minutes outage budget, 12 minutes verified return, and 3 minutes margin. Draw one source and one target.",
+      "Assign business acceptor, cutover lead, on-call operator, and data owner. You can play all four roles separately."
+    ],
+    "steps": [
+      "List the pre-promotion tests and identify who records each result. Calculate the final decision minute.",
+      "A branch DNS probe fails at minute 24 and projected repair is 10 minutes. Decide what to do and how to inform the service owner.",
+      "Try a second round. After successful promotion, six records commit and retrieval fails. Sketch the data-reconciliation and response choices.",
+      "Measure 14 failed events in the 1,000-event wave. Compare with the 99.5% target, and identify a safe next action."
+    ],
+    "expected": [
+      "Minute 25 is the decision deadline. Start the approved return with data still authoritative at the source if the probe cannot clear safely.",
+      "After new target commits, a route change alone is unsafe. Verify preservation, fence write ownership and invoke the approved recovery decision.",
+      "98.6% observed success misses the objective. Protect the current cohort and diagnose before growing the wave."
+    ],
+    "breakFix": [
+      "Add an overnight job still pointing at the old serving path. Document what would clear its retirement block.",
+      "Give the first branch a different identity path. Add a representative check before relying on pilot results."
+    ],
+    "teardown": [
+      "Keep the decision record and strip any incidental personal identifiers you wrote during practice."
+    ]
+  },
+  "quiz": [
+    {
+      "question": "Which phase owns the continuing support path?",
+      "options": [
+        "Operations with named service ownership.",
+        "The storage vendor by default.",
+        "Project engineering until assets disappear."
+      ],
+      "correct": 0,
+      "explanation": "The operating team accepts clear ownership and a tested support path."
+    },
+    {
+      "question": "Which is a testable outcome?",
+      "options": [
+        "Make the system fast.",
+        "Migrate all machines.",
+        "Branch submissions complete within the defined 95th-percentile threshold and approved population."
+      ],
+      "correct": 2,
+      "explanation": "The result has a measurement boundary, applicable population and criterion."
+    },
+    {
+      "question": "A hard prerequisite misses the rehearsal cutoff. What now?",
+      "options": [
+        "Make a decision between feasible actions before the safe window closes.",
+        "Mark rehearsal passed with a verbal assurance.",
+        "Ignore the prerequisite until production cutover."
+      ],
+      "correct": 0,
+      "explanation": "A slipped prerequisite changes the remaining safe choices."
+    },
+    {
+      "question": "40 minutes outage, 12 minutes for verified return, and 3 minutes margin. When is the last safe pre-promotion decision?",
+      "options": [
+        "Minute 12",
+        "Minute 25",
+        "Minute 40"
+      ],
+      "correct": 1,
+      "explanation": "Reserve 15 minutes for the rehearsed return and margin."
+    },
+    {
+      "question": "What changes immediately after accepting a new target write?",
+      "options": [
+        "The recovery point becomes invisible.",
+        "The previous environment loses all data.",
+        "A route change alone cannot safely prove preservation of new commits."
+      ],
+      "correct": 2,
+      "explanation": "Recovery now has an explicit data preservation and reconciliation obligation."
+    },
+    {
+      "question": "What best verifies an operational handoff?",
+      "options": [
+        "An operator uses scoped access and the runbook to handle a test incident.",
+        "The project team shares its slide deck.",
+        "The service listens on a port."
+      ],
+      "correct": 0,
+      "explanation": "The evidence exercises real ownership, access, and procedure."
+    },
+    {
+      "question": "14 failures from 1,000, target 99.5%. What is the observed success rate?",
+      "options": [
+        "98.6%, miss.",
+        "99.86%, meet.",
+        "95%, miss."
+      ],
+      "correct": 0,
+      "explanation": "986 divided by 1,000 gives 98.6%."
+    },
+    {
+      "question": "How should an unrepresentative green pilot be used?",
+      "options": [
+        "It proves all workloads.",
+        "Use it for the exercised paths and add coverage for the materially different paths.",
+        "Discard it and switch all branches immediately."
+      ],
+      "correct": 1,
+      "explanation": "Scope the conclusion to the behaviors actually exercised."
+    },
+    {
+      "question": "What can a read-only old path still require?",
+      "options": [
+        "A permanent dual-writer rule.",
+        "Removal without evidence.",
+        "Operational ownership, monitoring, access limits and an expiry condition."
+      ],
+      "correct": 2,
+      "explanation": "A temporary path is a real operating state with carrying costs."
+    },
+    {
+      "question": "Which signal should prevent retirement?",
+      "options": [
+        "A scheduled job still reads the old endpoint.",
+        "Operations closes the training item.",
+        "The selected pilot was deliberately small."
+      ],
+      "correct": 0,
+      "explanation": "The scheduled consumer is still a live dependency."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What leaves discovery?",
+      "back": "An evidence-backed inventory of user journeys, dependencies and constraints."
+    },
+    {
+      "front": "What belongs in a threshold?",
+      "back": "A population, method, time window, and acceptable result."
+    },
+    {
+      "front": "What makes a dependency actionable?",
+      "back": "Owner, dated need, readiness evidence and decision deadline."
+    },
+    {
+      "front": "What is Alder’s go decision deadline?",
+      "back": "At minute 25, allowing a 12-minute return and 3-minute margin within 40 minutes."
+    },
+    {
+      "front": "What changes after target writes?",
+      "back": "Recovery needs proof that target records are preserved and reconciled."
+    },
+    {
+      "front": "What proves a support handoff?",
+      "back": "The new owner exercises response with authorized tools and access."
+    },
+    {
+      "front": "What should a pilot represent?",
+      "back": "Important real paths and dependencies, with a manageable impact scope."
+    },
+    {
+      "front": "What gates decommissioning?",
+      "back": "Consumer checks, record retention and recoverability, authority, and monitored removal."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Set the problem",
+        "text": "Alder Public Services currently accepts intake requests across three branches. The estate owns more than the portal. There is a branch path into the network, federated identity, a write service, an attachment store, and a scheduled export. A project milestone says move the portal this quarter. The service owner wants faster complete intake for branch employees while keeping the queue of accepted records intact. You can see where the decision starts. Inventory the workflow with the people who support the old and new paths. Ask what each branch sends, who uses the scheduled export, and what changes near the holiday or contract date. Then turn the promises into tests. A browser with an authenticated branch account must submit and retrieve correctly, within a defined latency threshold, across a representative population. A test persona without access must be denied. The completed record has an identifier, so verify that you can reconcile it. A useful acceptance conversation includes the test period, baseline, criteria, and decision owner. If a trial requires one hundred eligible attempts but sees four, you can report early success for those four. You still need the agreed proof before expanding. Pause now. Describe the outcome using a branch staff member as the subject of the sentence. Then name an owner who is authorised to accept that outcome. You should hear two distinct parts: the result for users and the operating evidence that lets someone accept it. Discovery yields inventory and constraints. Scope selects boundaries and names what is excluded. Design captures key dependencies, risks, topology and tests. Engineers implement. Testing produces fresh evidence. A named change authority accepts the cutover decision. An operating team receives the running service and measures its performance."
+      },
+      {
+        "title": "03:13 · Pick the safe window",
+        "text": "Alder has an approved outage envelope of forty minutes. The rehearsal returned the source to service and verified it in twelve. We reserve three more minutes for execution variance. Subtract twelve and three from forty. The latest decision time before target promotion is minute twenty-five. The numbers come from the exercise rather than a standard. At that time, absent fresh checks, the authority chooses the rehearsed return. It is easy to burn this time silently. A network prerequisite slips, then test output arrives late, then another owner joins the call. Put a deadline, name and evidence beside the prerequisite. Decide in advance who tells affected staff and who confirms completion. Rehearsal includes the expected order, real test personas, support escalation and timed recovery. Before changing the traffic path, stop and drain source writes, confirm the replicated checkpoint and make sure the other write path is fenced. Only one side accepts authoritative changes. A target that starts receiving commits alters your recovery choices. Switching the route to the old system might send users to a record set that excludes newer data. Work out in advance how the team will preserve target changes and either reconcile them into the source or recover forward. The runbook distinguishes the pre-promotion and post-promotion paths and identifies when a decision must escalate. The deployment is a means to move the service, and the procedure must account for the data being used every minute. Pause and say your abort deadline out loud. Then change the length of verified return from twelve to eighteen minutes. Keeping the same three minute margin brings the decision deadline to nineteen. If the checks take twenty-two minutes, shorten the checks with better independent evidence and rehearse, enlarge the approved window, or redesign the migration. Leaving the timing risk implicit gives the change authority no workable choice."
+      },
+      {
+        "title": "06:27 · Make the pilot representative",
+        "text": "Choose a branch whose flow separates important doubts while preserving a manageable impact. If the smallest office authenticates locally and never adds an attachment, the pilot can test a link and a form. It will leave federation and attachment transfer unresolved. Include a bounded representative path that exercises both. At Alder a small branch uses shared sign-in, authenticates into the portal, commits an intake, and retrieves a file. During failover DNS takes longer than planned to resolve the private target name. The next wave now needs an owner, a readiness check at each resolver path and a confirmed escalation. That is the purpose of the waves. They let you alter a decision when a small set exposes a problem. Group tight dependencies, or design a temporary bridge that preserves authorization and data semantics. Staff the window for actual operations. Schedules that parallelize four waves can exceed the capacity for incident command, expert review and safe return, even when there is enough compute. Observe the outcome against similar clients, times and dependencies. If one out of a thousand actions can fail under the agreement, compare that policy directly with observations. In our numerical exercise the target is ninety-nine point five percent. Fourteen failures among one thousand leave nine hundred eighty-six successes, or ninety-eight point six percent. Five failures were allowed for that population. Consider what a worse result for a single location says even when the estate aggregate meets the threshold. It could be a proxy, DNS condition, or different identity path. Choose sample and observation windows that let you isolate the variation. State an exit decision with its supporting evidence before beginning a different group. If the cohort is too small, extending observation or adding a representative sample are decisions to plan, not reasons to treat a missing signal as success."
+      },
+      {
+        "title": "09:25 · Transfer and retire",
+        "text": "Go-live marks a point where users can start using the new system. Operating acceptance asks whether the team can respond when it breaks. Alder pages the duty operator with a synthetic upload failure. They need access to dashboards, the dependency map, the ability to run a safe request, and a vendor contact that somebody answers. They should demonstrate it without project engineering leading every step. The pilot still needs to account for the overnight export. A workload can pass all interactive smoke checks and quietly miss a scheduled job. Check the job and the resulting records rather than trusting the scheduler status alone. During coexistence, write down which side each service uses, how synchronization is checked, who can authorize changes, and what defines unity again. Temporary duplicate environments cost money and expand the supported footprint. In a clean state only the active side writes. Where both sides must write, make ownership and conflict handling explicit per data item, and test the actual merge promises rather than assuming replicas can be combined. Before deleting the old environment, look for long interval clients, remove or migrate their paths, verify any archived information can be retrieved, confirm retention with owners and check that recovery remains possible. A read-only legacy store still needs operators and access control. A paused retirement can be the correct outcome when evidence is incomplete. Now draw the estate with one writer. Put a label on the path that will go away. Speak through the cutover, acceptance and retirement gates in three minutes. Include a dependency that breaks only for one branch, a decision owner, and one piece of evidence you would put in the record at each gate."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "In 3–5 minutes, draw a single-writer move for Alder intake. Calculate the minute-25 decision, explain what changes after promotion, select a representative pilot, and name the acceptance evidence for moving the next wave and retiring the source.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Separate outcome, test threshold, readiness and measured result."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Trace ownership, freeze and drain, reconciliation, promotion, branch checks, and retirement."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Distinguish pre-promotion return from post-promotion recovery, and describe what a pilot cannot establish."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Use 40 minus 12 minus 3 and a realistic Alder workflow with a named acceptor and test."
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "capacity": {
+    "replicas": 3,
+    "unavailable": 1,
+    "testedRatePerReplica": 90,
+    "peakRequestsPerSecond": 180,
+    "reservePercent": 10
+  },
+  "cutover": {
+    "deltaGiB": 150,
+    "sustainedMiBPerSecond": 80,
+    "validationMinutes": 18,
+    "contingencyMinutes": 5,
+    "windowMinutes": 45
+  },
+  "recovery": {
+    "cleanPoint": "2026-07-10T08:00:00Z",
+    "disruption": "2026-07-10T08:10:00Z",
+    "serviceAccepted": "2026-07-10T09:45:00Z",
+    "rpoMinutes": 30,
+    "rtoMinutes": 120
+  }
+}

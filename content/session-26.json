@@ -1,0 +1,526 @@
+{
+  "number": 26,
+  "title": "ITIL practices and supportable managed services",
+  "description": "Coordinate restoration and permanent remediation, then prove that the receiving operator can run the managed workload.",
+  "connection": "Use the service goals and supplier commitments from Session 10 and the change and governance routines from later sessions to make handover verifiable.",
+  "objectives": [
+    "Explain incident, problem, change enablement and service levels using one outage.",
+    "Identify service-specific provider and workload obligations.",
+    "Require an independent operational acceptance drill."
+  ],
+  "minutes": [
+    {
+      "label": "Recall",
+      "minutes": 10
+    },
+    {
+      "label": "Study the lessons and diagrams",
+      "minutes": 32
+    },
+    {
+      "label": "Work the exercise",
+      "minutes": 20
+    },
+    {
+      "label": "Take the quiz",
+      "minutes": 13
+    },
+    {
+      "label": "Teach back and consolidate",
+      "minutes": 15
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "operating-loop",
+      "title": "Restore service, then reduce recurrence",
+      "alt": "A service signal starts an incident. A controlled mitigation restores service, and recurring evidence feeds problem management and the service review.",
+      "mermaid": "flowchart TB\n target[\"Service commitment + user measurement\"] --> incident[\"Incident: coordinate restore and communication\"]\n incident --> emergency[\"Change enablement<br/>Bounded emergency mitigation\"]\n emergency --> restored[\"Verify legitimate customer traffic\"]\n restored --> problem[\"Problem: investigate cause and plan durable repair\"]\n problem --> change[\"Approve and verify durable change\"]\n change --> review[\"Service review and improvement\"]\n review --> target",
+      "steps": [
+        {
+          "title": "Recognise and restore",
+          "detail": "Use a customer signal to declare impact, name the incident lead and choose a bounded recovery action.",
+          "focusNodes": [
+            "target",
+            "incident",
+            "emergency"
+          ]
+        },
+        {
+          "title": "Verify recovery",
+          "detail": "Testing an actual customer workflow makes recovery observable. The permanent cause may still require work.",
+          "focusNodes": [
+            "restored",
+            "problem"
+          ]
+        },
+        {
+          "title": "Improve and plan",
+          "detail": "Use evidence that recurrences fell or mitigation improved, then update service metrics and operational procedure.",
+          "focusNodes": [
+            "change",
+            "review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "support-handoff",
+      "title": "Prove the on-call handoff before release",
+      "alt": "A receiving operator uses a production-equivalent alarm, service context and an approved restore procedure with a vendor crossover.",
+      "mermaid": "flowchart TB\n client[\"Customer symptom\"] --> monitor[\"Owned alarm + service context\"]\n monitor --> operator[\"Receiving on-call triage\"]\n operator --> owned[\"Customer-managed settings and runbook\"]\n operator --> vendor[\"Provider escalation<br/>Entitlement + case evidence\"]\n owned --> prove[\"Positive recovery and verification\"]\n vendor --> prove\n prove --> accept[\"Service owner accepts handover\"]\n prove -. \"Missing proof means amend plan and rehearse\" .-> monitor",
+      "steps": [
+        {
+          "title": "Detect and route",
+          "detail": "Trigger a synthetic alarm that reaches the documented team and includes the affected service and tenant context without unnecessary sensitive data.",
+          "focusNodes": [
+            "client",
+            "monitor",
+            "operator"
+          ]
+        },
+        {
+          "title": "Follow the real ownership boundary",
+          "detail": "Use a workload runbook or the provider support path depending on evidence while keeping one internal communications lead.",
+          "focusNodes": [
+            "owned",
+            "vendor"
+          ]
+        },
+        {
+          "title": "Accept production support with evidence",
+          "detail": "The receiving operator independently triages and restores, or demonstrates the supported escalation and contingency while ownership stays clear.",
+          "focusNodes": [
+            "prove",
+            "accept"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "7.3.5",
+      "title": "Connect incident, problem, change and service levels",
+      "description": "Use four service practices to act at the right time in one operational story.",
+      "tldr": [
+        "Incident management restores service and handles impact.",
+        "Problem management investigates causes and reduces recurrence or impact.",
+        "Change enablement evaluates risk, authorises action and coordinates safe change."
+      ],
+      "why": "The same outage creates multiple decisions. Treating diagnosis, emergency repair and future prevention as one status can delay restoration or lose ownership of the permanent fix.",
+      "mechanism": "Use a service signal with a defined customer scope to identify impact. Name an incident lead and start the response timeline. A low-risk mitigation may use a documented standard-change path; an urgent higher-risk action uses the agreed emergency authority. Verify service with customer observations before closing the restore phase. Track the cause and corrective actions separately, then review trends and objectives with the service owner. PeopleCert publishes ITIL (Version 5) with a transition alongside ITIL 4 resources. Check current terminology for qualification and course choices.",
+      "diagram": "operating-loop",
+      "diagramFocus": "Separate the moment recovery is verified from the later work to identify and treat the cause.",
+      "example": "Alder login errors jump after enabling a new connector. Customer probes are at 87% success before rollback. The incident lead uses the agreed emergency path, restores above the acceptance threshold and publishes a timeline. Problem management later links recurrence to an expired dependency credential and opens a durable monitoring and rotation change.",
+      "explain": "Explain the incident, change, problem and service-level decisions for the same login failure.",
+      "references": [
+        "faq",
+        "operating",
+        "incident"
+      ],
+      "concepts": [
+        {
+          "term": "Incident management",
+          "meaning": "Restore normal service as quickly as appropriate and minimise negative impact."
+        },
+        {
+          "term": "Problem management",
+          "meaning": "Identify and manage actual or potential causes of incidents, workarounds and known errors."
+        },
+        {
+          "term": "Change enablement",
+          "meaning": "Maximises successful changes through risk assessment, authorisation and coordinated scheduling."
+        },
+        {
+          "term": "Service level management",
+          "meaning": "Agrees service targets meaningful to consumers and reviews performance and improvement."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Standard change",
+          "benefit": "Fast handling of a proven and repeatable low-risk action",
+          "cost": "Works only inside stated bounds and documented procedure",
+          "when": "When the action meets a previously approved definition"
+        },
+        {
+          "option": "Emergency change",
+          "benefit": "Allows prompt authorised action during material impact",
+          "cost": "Less time for validation can raise residual risk",
+          "when": "When urgency justifies the expedited process and approval is documented"
+        },
+        {
+          "option": "Planned normal change",
+          "benefit": "Allows wider review and coordination for permanent remediation",
+          "cost": "Takes scheduling and lead time",
+          "when": "When impact and complexity warrant tailored review"
+        }
+      ],
+      "failure": {
+        "scenario": "The response team delays fallback while arguing whether the incident’s trigger is a connection rule or credential expiry.",
+        "decision": "Restore within the authorised path and preserve vital evidence. Assign a separate problem owner to investigate outstanding causes.",
+        "resolution": "Verify expected login, document the recovery time and later validate whether permanent remediation prevents recurrence."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is the incident aim when cause is unknown?",
+          "answer": "Reduce impact and restore service through safe authorised action, while preserving appropriate evidence."
+        },
+        {
+          "kind": "Concept",
+          "question": "What distinguishes problem management from incident response?",
+          "answer": "Problem management addresses causes and mitigations that reduce recurrence or impact. It can continue after restoration."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The ticket says users can log in but the operational cause is unknown. What stays open?",
+          "answer": "If recovery criteria and communications are met, the incident can close while a relevant problem investigation remains actively owned."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Can emergency change mean someone skips authority?",
+          "answer": "No. Use the defined expedited authority and validation appropriate to the situation."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you connect a service level to this scenario?",
+          "answer": "Define consumer success, timing and window, measure from the client path with a denominator, and bring breaches and improvement evidence to review."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Explain the incident, change, problem and service-level decisions for the same login failure."
+      ]
+    },
+    {
+      "id": "7.3.6",
+      "title": "Take ownership of a supportable managed service",
+      "description": "Verify that operators can observe, diagnose, escalate and recover a workload.",
+      "tldr": [
+        "Name the owner for every layer and escalation transition.",
+        "Providers cover defined service scope; customer workload outcomes depend on additional controls.",
+        "Use an independent rehearsal as a handover gate."
+      ],
+      "why": "A service can pass feature tests while the first real outage pages an unstaffed mailbox or depends on an support plan the organisation has yet to purchase.",
+      "mechanism": "Inventory operational boundaries, entry contacts, on-call hours, provider entitlement and escalation authority. Establish service maps, logs, alerts, safe access and action-oriented playbooks. Define which events a receiving operator can mitigate and when vendor escalation is necessary. Test detection, triage, approved rollback or restore, backup integrity and communicating with stakeholders. Keep contract coverage, recovery outcomes and alert thresholds distinct. Use service-specific terms and measured customer paths.",
+      "diagram": "support-handoff",
+      "diagramFocus": "Follow the receiving operator through an owned runbook to workload recovery or the provider escalation branch.",
+      "example": "Alder moves record export to a managed database service. In a tabletop, a service desk alert reaches the right responder, who correlates a workload request ID, checks database platform status, verifies app credentials and opens a synthetic support case under the right account. A separate restore confirms the exported data is usable.",
+      "explain": "Give the proof you require before accepting on-call ownership from the delivery team.",
+      "references": [
+        "readiness",
+        "reliability",
+        "incident"
+      ],
+      "concepts": [
+        {
+          "term": "Supportability",
+          "meaning": "Ability of the assigned teams to diagnose, maintain and recover a service through accessible evidence and procedures."
+        },
+        {
+          "term": "Handover acceptance",
+          "meaning": "A decision that the receiving team has verified skills, access and procedures for the promised service boundary."
+        },
+        {
+          "term": "Shared responsibility",
+          "meaning": "The allocation of controls and operating duties among provider, customer and any managed delivery partner."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Provider-operated platform",
+          "benefit": "Can reduce maintenance load and transfer defined platform duties",
+          "cost": "Customer retains workload dependencies and can lose some diagnostic visibility",
+          "when": "When support coverage and recovery evidence fit the workload"
+        },
+        {
+          "option": "Customer-operated component",
+          "benefit": "More control over diagnostics and changes",
+          "cost": "Developer or operations team owns more staffing, lifecycle and restoration",
+          "when": "When special requirements justify the effort"
+        }
+      ],
+      "failure": {
+        "scenario": "Provider status is healthy but the workload cannot authenticate, and operators lack access to the identity logs.",
+        "decision": "Keep internal ownership, arrange approved diagnostics access and verify customer-controlled credential and network evidence. Escalate with timestamps and request IDs if the platform remains suspect.",
+        "resolution": "Repeat the drill under the receiving operator identity. Hold go-live until the expected alert, verification, escalation and restore paths pass."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Is the platform SLA the same as the app’s outcome target?",
+          "answer": "No. A platform commitment has a defined boundary. Workload success also depends on networking, identity, dependencies and application behavior."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why test a support case route before go-live?",
+          "answer": "Verify entitlement, authorisation and escalation contact without relying on the delivery team in an incident."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An alarm goes to the supplier but the service owner hears nothing. What is missing?",
+          "answer": "An agreed notification, escalation and internal ownership path with urgency and acknowledgement criteria."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A backup reports success but operators cannot restore. Is the handover ready?",
+          "answer": "Validate a usable restore end to end and address access, recovery time, data integrity and necessary guidance first."
+        },
+        {
+          "kind": "Design",
+          "question": "What evidence supports exception-based release if one readiness check fails?",
+          "answer": "Show the missing criterion and risk, approved time limit, compensating action, accountable owner and a scheduled corrective verification."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Give the proof you require before accepting on-call ownership from the delivery team."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "faq",
+      "title": "ITIL FAQ",
+      "publisher": "PeopleCert",
+      "url": "https://www.peoplecert.org/help-and-support/faq-itil",
+      "section": "ITIL management practices and transition questions",
+      "minutes": 5,
+      "why": "Separates the current ITIL qualification names and transition from enduring operating practices. Check the FAQ for current options.",
+      "type": "reading"
+    },
+    {
+      "id": "operating",
+      "title": "Assess IT Maturity Through the ITIL Operating Model",
+      "publisher": "PeopleCert Community",
+      "url": "https://community.peoplecert.org/public/clubs/itil/blogs/dont-start-with-the-34-practices-assess-it-maturity-through-the-itil-operating-model-2026-11-12",
+      "section": "Operating model and the interaction of practices",
+      "minutes": 5,
+      "why": "Illustrates how incident, problem, change enablement and service levels work together.",
+      "type": "reading"
+    },
+    {
+      "id": "incident",
+      "title": "Architecture strategies for designing an incident management process",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/incident-response",
+      "section": "Incident detection, response and analysis",
+      "minutes": 6,
+      "why": "Shows an actionable division between impact detection, restore activity and follow-up.",
+      "type": "reading"
+    },
+    {
+      "id": "readiness",
+      "title": "Design review checklist for Operational Excellence",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/checklist",
+      "section": "Checklist for incident response, monitoring, operational procedures and safe deployments",
+      "minutes": 6,
+      "why": "Provides evidence inputs for a workload handover and production support acceptance.",
+      "type": "reading"
+    },
+    {
+      "id": "reliability",
+      "title": "Reliability in Azure",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/reliability/overview",
+      "section": "Shared responsibility for reliability",
+      "minutes": 5,
+      "why": "Distinguishes provider service reliability scope from workload configuration, dependencies and customer-side results.",
+      "type": "reading"
+    }
+  ],
+  "resourceNote": "The audio walkthrough and guided diagrams follow one outage and one handover. Use PeopleCert’s FAQ to check current qualification wording.",
+  "lab": {
+    "title": "Run a synthetic managed-service handover tabletop",
+    "cost": "No paid materials or external support ticket. Do the tabletop with two roles or solo on paper.",
+    "setup": [
+      "Choose a service owner, incident lead, receiving on-call operator and provider contact. If working solo, write the names as fixed role labels."
+    ],
+    "steps": [
+      "A connector change drops success to 87% from the approved customer observer. Write the incident timeline, proposed rollback authority and a qualifying verification.",
+      "Record the suspected credential cause separately and design a follow-up change test.",
+      "Simulate an alert on the migrated export workflow. Write the escalation packet without customer data. Prove the receiving operator can find the runbook and identify a local fallback."
+    ],
+    "expected": [
+      "Temporary mitigation and durable remediation have separate owners and outcomes.",
+      "The eventual owner can reproduce detection, escalation and recovery without the original builder operating the service."
+    ],
+    "breakFix": [
+      "Remove the simulated operator’s log access. Identify an approved temporary response, proposed access fix and recheck before acceptance."
+    ],
+    "teardown": [
+      "Keep the mock packet and decisions locally. No real change or support case was executed."
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What has priority during customer impact?",
+      "options": [
+        "Finish the cause analysis before doing anything",
+        "Restore service through safe authorised response",
+        "Rewrite the service agreement"
+      ],
+      "correct": 1,
+      "explanation": "Incident management handles user impact and restoration. Preserve relevant evidence without delaying a justified mitigation."
+    },
+    {
+      "question": "Which record investigates repeated connector expiry events?",
+      "options": [
+        "A problem record linked to incidents",
+        "A licence inventory by itself",
+        "A standard user access request"
+      ],
+      "correct": 0,
+      "explanation": "Repeated cause and durable corrections have a problem-management purpose."
+    },
+    {
+      "question": "What enables urgent production rollback during a material incident?",
+      "options": [
+        "Any operator may change anything",
+        "A vendor notice saying it is allowed",
+        "Documented emergency authority and scoped validation"
+      ],
+      "correct": 2,
+      "explanation": "An expedited change remains controlled and evidence-based."
+    },
+    {
+      "question": "What verifies restored login?",
+      "options": [
+        "A green backend only",
+        "Representative users or probes succeeding through the measured path",
+        "A new service desk ticket title"
+      ],
+      "correct": 1,
+      "explanation": "A monitored client journey demonstrates the service condition agreed in the recovery criteria."
+    },
+    {
+      "question": "Which metric belongs in a meaningful service review?",
+      "options": [
+        "Good eligible client sign-ins over the stated period",
+        "Number of deployment emails irrespective of users",
+        "Number of platform dashboards created"
+      ],
+      "correct": 0,
+      "explanation": "Business-facing performance needs an eligible denominator and a meaningful measurement point."
+    },
+    {
+      "question": "What is most valuable in a support handover?",
+      "options": [
+        "A signed architecture picture with no tests",
+        "A support phone number with unknown entitlement",
+        "An independent operator drill of alert, diagnosis, escalation and recovery"
+      ],
+      "correct": 2,
+      "explanation": "The team receiving ownership should demonstrate the ability to operate the service."
+    },
+    {
+      "question": "Who owns customer-controlled authentication settings in the Alder example?",
+      "options": [
+        "The cloud provider automatically",
+        "The assigned customer workload team under the responsibility split",
+        "The external auditor"
+      ],
+      "correct": 1,
+      "explanation": "Managed service support boundaries do not transfer all application and identity duties."
+    },
+    {
+      "question": "What does a provider SLA tell you?",
+      "options": [
+        "Defined service commitment under its terms",
+        "That every end-to-end dependency is covered",
+        "The actual response time your customers will see"
+      ],
+      "correct": 0,
+      "explanation": "Read service-specific scope and assess workload outcomes independently."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Incident",
+      "back": "Coordinate impact, communication and restoration to an agreed operating condition."
+    },
+    {
+      "front": "Problem",
+      "back": "Manage actual or potential causes, known errors and workarounds to reduce future impact."
+    },
+    {
+      "front": "Change enablement",
+      "back": "Authorise and coordinate a scoped change with risk and validation appropriate to urgency."
+    },
+    {
+      "front": "Service level management",
+      "back": "Agree and review meaningful service results with measurement scope and owners."
+    },
+    {
+      "front": "Provider platform commitment",
+      "back": "A defined service scope; workload outcomes have other dependencies and owners."
+    },
+    {
+      "front": "Supportability gate",
+      "back": "Receiving operator proves alert, diagnosis, approved action, escalation and recovery capability."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · One alarm, four decisions",
+        "text": "Imagine that Alder Records turns on a new connector during a planned change. Customers start reporting that they cannot sign in. An independent synthetic login drops to eighty-seven percent good attempts. What decision goes first? Decide severity and how to protect users. Is the connector likely involved? Preserve evidence and decide whether the authorised rollback is the fastest safe recovery. Under which conditions can the operator execute it? Use the documented change authority for the current urgency, and verify the result from the affected customer path. The immediate outcome is service restoration, which is incident management. The approval and bounded action is change enablement. The later cause and prevention work is problem management. The customer success measure feeds service-level management. Open the operating diagram and read the loop as one story about overlapping practices with different success measures."
+      },
+      {
+        "title": "01:04 · Restoration and change authority",
+        "text": "The response coordinator names an incident lead and asks someone to record a time-stamped history. The history includes when users reported problems, which sites were affected, when the alert fired and how performance was measured. Someone coordinates communications while an assigned operator makes the approved change. For this case, rolling back the connector is time-sensitive. If a rollback is already a proven standard action under an applicable catalogue, its instructions specify the eligible cases. Otherwise follow the expedited emergency authority set by the organisation. Either path has access limits, a decision record and safety observations. A before-and-after trace is helpful. Connect from the affected client path, record the eligible login denominator and verify performance remains healthy for the agreed confirmation period. [Pause for 15 seconds.] Explain what an incident commander should do if the provider status looks normal while the user probe still fails. The provider indicator is one input. Keep incident coordination until the observed workload outcome meets the agreed restoration condition."
+      },
+      {
+        "title": "02:35 · The durable cause belongs to a different track",
+        "text": "Imagine the rollback restores login while a team still has two root-cause candidates: a routing rule and an expired connector identity credential. It can use change and identity logs, timestamps and comparison of failed and healthy users to narrow the cause. Avoid claiming resolution of the cause just because the symptoms stopped. A linked problem action can identify credential lifecycle gaps and propose monitoring, renewal or a different access design. Then a planned change can implement the durable fix. Define how you will see an improvement. For example, rotate a credential before expiry in a controlled environment and verify the user journey, mandatory access denial and alert coverage. Keep risk, scope and observations visible. Part of learning ITIL is seeing these overlapping practices in a service rather than memorising certificates. The provider PeopleCert publishes ITIL Version Five under its current naming alongside ITIL Four material during transition. Check its official current information if making a qualification or curriculum decision."
+      },
+      {
+        "title": "03:48 · Service levels give the customer outcome a shape",
+        "text": "The service owner needs a useful report. Was there meaningful impact to customers, for which service and for how long? If the important action is sign-in, measure eligible sign-in attempts from the accepted point and window. Define good outcome, exceptions and why they exist. Add a separate signal for platform health and route or endpoint availability if useful for diagnosis. Compare the incident with the agreed commitment and with past results. Use the findings to tune detection or shape an improvement. A provider might report availability for its own service, with conditions that do not include your application, identity, networking or custom integration. This distinction matters in a complaint review. You need customer scope evidence and provider scope evidence to tell the story. [Pause for 10 seconds.] Imagine ten thousand eligible sign-ins of which two hundred fail. What does the customer metric say? Ninety-eight percent successful for the stated period. Now ask which users were affected and what the comparison target is. The reported number can still conceal concentration, for example if all two hundred failures are in one branch or customer category. Include relevant cohort views and check that absent observations are not counted as successful attempts. A response target for opening a provider case is another number with a different start, endpoint and owner. It cannot be treated as an automatic promise to restore the workload within that time."
+      },
+      {
+        "title": "05:36 · Start the operating handoff early",
+        "text": "Suppose the application team moves exports to a managed database service and asks the operations team to take pager duty next week. A feature test says reports can be queried. That is useful and insufficient to show supportability. Start with boundaries and contacts. Who owns application credentials, the private network, workload instrumentation and its capacity configuration? Which team can open a provider case? What does the contract cover and during which hours? What happens when a provider dependency is healthy, but the workload's own identity or output schema changed? Build an escalation matrix that names triggers and the evidence to include. Define operational access and have each role confirm it can use the necessary tools. Logs need appropriate scope and usable correlation identifiers. A team can diagnose faster if the alarm points to a service and relevant request and includes a safe first action. Configuration and portal access are distinct from permission to invoke a recovery or change. Include a tested route to the authorised person during evenings or holidays if that coverage is part of the promise. Document the handover of provider case updates and who has enough authority to declare customer recovery. Keep the boundary practical: a support operator can acknowledge and diagnose within well-defined access even when a service owner must authorise a more disruptive operation."
+      },
+      {
+        "title": "07:11 · Rehearse from the receiving operator’s seat",
+        "text": "Look at the support handoff diagram and arrange a synthetic drill. An alarm should reach the assigned team on a realistic shift. Give the receiving operator a service map, a guide and a bounded failure. The operator should identify which workload was affected, find useful logs and rule out or confirm provider involvement with an appropriate observation. Practise the escalation or case handoff without sending production signals or sensitive data. What timestamps and request identifiers will the provider need? Who will communicate with customers while escalation is underway? Verify the customer-managed fallback or restore and evaluate data integrity and elapsed time. Confirm a safe teardown after the exercise. [Pause for 15 seconds.] Which test would show that a delivery engineer is still indispensable? Ask an operator who did not build the service to complete the runbook in the rehearsal with only the approved handover artefacts. If an unknown access path or undocumented manual step blocks them, the handover has found actionable work."
+      },
+      {
+        "title": "08:36 · Give the acceptance decision",
+        "text": "Close with two possible decisions for the receiving owner. If the drill succeeds, accept at the documented boundary with monitoring and known residual conditions. If the drill fails, record the precise gap and resolve it before go-live when required. A time-bound release exception must be authorised and have clear compensating action and expiry. State whether your weakness is response, ownership, access, supported recovery, data integrity or measurement. Give a specific remediation and verification. [Pause for 25 seconds.] Now narrate the incident and the handover together. Start with what the user experienced. Name what the incident lead does, which change can restore service, which problem action prevents recurrence and which measurement goes to review. Then explain how the new operator demonstrates that each action remains available. Concrete evidence and decision rights make the service handoff defensible after the project team leaves."
+      },
+      {
+        "title": "10:05 · Applied checkpoint",
+        "text": "Run a final scenario in which the provider acknowledges a case in ten minutes, but the export task still fails thirty minutes later. The service agreement for support response and the workload objective for restored exports are different. Use the response time to judge whether the escalation path worked. Use successful export, elapsed time and data integrity to decide whether the workload recovered. Check what secondary mechanism is available while you wait, such as deferring nonessential export jobs or using a rehearsed approved fallback for important records. The service owner's responsibility also includes telling customers or dependent teams about impact and trade-offs. An escalation stays active with a next evidence time, not just a vague vendor waiting status. The internal incident lead remains accountable for assembling the story and coordinating updates, even if the provider must fix an upstream component.\n\nGive the receiving team one synthetic event now. Write a short alert, choose who acknowledges it and state what they should look at after ruling out a local credential failure. Then state the measurement that would allow the incident lead to mark export restored. [Pause for 45 seconds.]"
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "Explain how you would restore the Alder service and decide whether its new operator can safely accept on-call ownership.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Describe four service practices and their distinct success conditions."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Trace detection, emergency authorisation, recovery and prevention."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Define retained versus provider responsibilities and exposed support gaps."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "State a specific operational test and give the result needed for acceptance."
+      }
+    ]
+  }
+}

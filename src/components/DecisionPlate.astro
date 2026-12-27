@@ -1,0 +1,23 @@
+---
+interface Props {
+  href: string;
+}
+const { href } = Astro.props;
+---
+<figure class="decision-plate">
+  <figcaption class="plate-caption">
+    <span>Worked decision</span><span>Architecture governance</span>
+  </figcaption>
+  <p class="plate-question">Who can approve a change to the branch audit path?</p>
+  <ol class="plate-path" role="list">
+    <li><span class="plate-index" aria-hidden="true">01</span><div><strong>Read the request</strong><span>A branch wants to replace its collector.</span></div></li>
+    <li><span class="plate-index" aria-hidden="true">02</span><div><strong>Check the blast radius</strong><span>Does the change stop at the workload boundary?</span></div></li>
+    <li><span class="plate-index" aria-hidden="true">03</span><div><strong>Route the decision</strong>
+      <dl class="plate-outcomes">
+        <div><dt>Supported local change</dt><dd>Workload lead</dd></div>
+        <div><dt>Shared ingestion change</dt><dd>Design authority</dd></div>
+      </dl>
+    </div></li>
+  </ol>
+  <a class="plate-link" href={href}>Walk through the full decision <span aria-hidden="true">↗</span></a>
+</figure>

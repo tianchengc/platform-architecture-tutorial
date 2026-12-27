@@ -1,0 +1,13 @@
+{
+  "desired": {
+    "release": "slice-v4",
+    "scope": "alder-test",
+    "objectId": "synthetic-zone-17",
+    "region": "Canada Central",
+    "virtualNetwork": "net-alder-test",
+    "privateZone": "records.example.test",
+    "linkedNetwork": "net-alder-test",
+    "publicAccess": false,
+    "expectedAddress": "10.23.17.9"
+  }
+}

@@ -1,0 +1,754 @@
+{
+  "number": 14,
+  "title": "Professional communication & evidence-based explanation",
+  "description": "Translate the same architectural evidence into audience-specific briefings, a decision memo, and a roadmap with measurable stage gates.",
+  "connection": "Carry forward Session 13’s accurate ownership and evidence boundaries. Apply this session when preparing later design reviews and roadmap discussions.",
+  "objectives": [
+    "Deliver the same design proposition at 30 seconds, two minutes, and five minutes.",
+    "Give five stakeholder roles distinct decisions and write a bounded recommendation with defensible alternatives.",
+    "Present a staged roadmap with dependencies, owners, transition evidence, and a hold path."
+  ],
+  "minutes": [
+    {
+      "label": "Diagrams and lessons",
+      "minutes": 27
+    },
+    {
+      "label": "Listen and pause for recall",
+      "minutes": 13
+    },
+    {
+      "label": "Decision-to-roadmap lab",
+      "minutes": 28
+    },
+    {
+      "label": "Quiz and flashcards",
+      "minutes": 12
+    },
+    {
+      "label": "Teach-back",
+      "minutes": 5
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "depth",
+      "title": "Three depths, one proposition",
+      "alt": "The 30-second request is expanded with context and trade-offs at two minutes and evidence, failure and operating details at five.",
+      "mermaid": "flowchart TB\nA[\"30 seconds: ask, reason, guard\"] --> B[\"2 minutes: add comparator and cost\"]\nB --> C[\"5 minutes: add mechanics, evidence and reversal\"]\nC --> D[\"Return to decision and owner\"]",
+      "steps": [
+        {
+          "title": "Start with the decision",
+          "detail": "Request approval for a second-branch staged pilot. Give the private user task at stake and hold point for any wider release.",
+          "focusNodes": [
+            "A"
+          ]
+        },
+        {
+          "title": "Layer evidence and cost",
+          "detail": "Add the staging comparison of 0 of 2 versus 2 of 2 caught before promotion, the added gate time, and roles.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Add causes, operating evidence, and reversal",
+          "detail": "Trace the named private check and alert receipt. Explain false pauses and reversal, then return to the approval request.",
+          "focusNodes": [
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audiences",
+      "title": "Same evidence, five decisions",
+      "alt": "One measured record serves an executive, product owner, security owner, operations lead, and delivery partner.",
+      "mermaid": "flowchart TB\nA[\"One scoped evidence record\"] --> B[\"Executive: approve scope and time\"]\nA --> C[\"Product: choose cohort and fallback\"]\nA --> D[\"Security: accept boundary and evidence\"]\nA --> E[\"Ops: accept response handoff\"]\nA --> F[\"Delivery: commit and sequence work\"]",
+      "steps": [
+        {
+          "title": "Lead with who needs to act",
+          "detail": "Executives own resource allocation and delegated mandates. Product owns tolerable user disruption and communications.",
+          "focusNodes": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Make the control and response auditable",
+          "detail": "Security needs the private-boundary and exception treatment. Operations needs alert ownership, reversal, and rehearsed response.",
+          "focusNodes": [
+            "A",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "title": "Give implementers a usable handoff",
+          "detail": "The delivery team needs the changed component, dependencies, acceptance conditions, and escalation point.",
+          "focusNodes": [
+            "A",
+            "F"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road",
+      "title": "A gated roadmap with a reversible pilot",
+      "alt": "Move from today to East evidence, then a second branch rehearsal, then possible staged expansion after checks. A missing guard keeps the release on hold.",
+      "mermaid": "flowchart LR\nA[\"Today: app-only gate\"] --> B[\"East trial evidence\"]\nB --> C[\"Second-branch staging\"]\nC --> D{\"Path, alert, timing pass?\"}\nD -->|Yes| E[\"Request staged promotion\"]\nD -->|No| F[\"Hold and revise\"]\nF --> C\nE --> G[\"Target: branch-aware change gate\"]",
+      "steps": [
+        {
+          "title": "Mark what has happened",
+          "detail": "The East controlled injections are observed. Later branches and production outcomes remain future work.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Ask for the next gated action",
+          "detail": "A second branch must demonstrate private workflow, alert receipt, and bounded gate delay with rollback rehearsed before any production request.",
+          "focusNodes": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "title": "Preserve the hold and next owner",
+          "detail": "Record who revises following a miss. A staged promotion decision needs its own authority and current evidence.",
+          "focusNodes": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "0.2.3",
+      "title": "Adjust depth around one decision",
+      "description": "Prepare a 30-second request, a 2-minute design explanation, and a 5-minute evidence walkthrough for the same proposal.",
+      "tldr": [
+        "Keep the request, evidence boundary, and guard stable.",
+        "Add reasons and costs at medium depth.",
+        "Use the longest version for path, evidence and reversal."
+      ],
+      "why": "Meetings rarely follow the allotted slot. A stable opening protects the decision even when discussion cuts the speaking time.",
+      "concepts": [
+        {
+          "term": "Anchor claim",
+          "meaning": "A decision and bounded factual observation that remain consistent across levels of detail."
+        },
+        {
+          "term": "Layered explanation",
+          "meaning": "An explanation that adds details as time permits, without changing its core claim."
+        },
+        {
+          "term": "Evidence appendix",
+          "meaning": "Supporting observations a reviewer can inspect without starting the main story again."
+        }
+      ],
+      "mechanism": "Start with the requested approval and its next guard. Add one credible alternative, staged evidence, cost, and ownership for the two-minute version. At five minutes walk the private workflow, fault injection control, monitoring, escalation and rollback. Close by restating the requested approval and decision owner.",
+      "diagram": "depth",
+      "diagramFocus": "Expand each layer around the same decision, evidence and scope as you move down.",
+      "tradeoffs": [
+        {
+          "option": "Lead with a compact approval request",
+          "benefit": "Works within a short slot and directs the decision",
+          "cost": "Cannot carry full operational mechanics",
+          "when": "For executives and meeting openings"
+        },
+        {
+          "option": "Layered evidence walkthrough",
+          "benefit": "Allows a reviewer to inspect quality and edge cases",
+          "cost": "Can exceed time if repeated or unstructured",
+          "when": "For a detailed design or operations review"
+        }
+      ],
+      "example": "An executive grants thirty seconds. “Approve one more staged branch trial. East caught both injected resolver faults before promotion, with six minutes added in each run. Hold production expansion until that branch proves private path, alert receipt, and rollback.”",
+      "failure": {
+        "scenario": "A presenter spends the thirty seconds describing the full network path and never makes the ask.",
+        "decision": "Open with the decision, one observation, and the guard. Save the detailed trace for a longer slot.",
+        "resolution": "The approver can identify the request, evidence boundary, and scope before the chair moves on."
+      },
+      "explain": "Keep the facts stable. Expand the explanation to address the extra decisions or evidence the audience requests.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What should all three depths share?",
+          "answer": "The same choice, requested scope, material constraint, and bounded evidence."
+        },
+        {
+          "kind": "Concept",
+          "question": "What extra does the two-minute version usually add?",
+          "answer": "Context, one credible alternate, mechanism, material cost, measured comparison, and responsible handoff."
+        },
+        {
+          "kind": "Scenario",
+          "question": "With thirty seconds remaining, what do you omit first?",
+          "answer": "Deep implementation and historical detail. Retain request, strongest evidence with scope, and hard guard."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A reviewer gives you five minutes to discuss reversal. How do you spend it?",
+          "answer": "Trace the failure conditions and checked return path, explain who stops and restores, then connect the result to the same scoped decision."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you prepare for a change from five minutes to thirty seconds?",
+          "answer": "Write and rehearse a one-sentence decision, one scoped observation, and one guard, then keep the details as separate expandable material."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Use the five-part explanation and bounded evidence examples from Session 13 or review the lab brief."
+      ],
+      "checklist": [
+        "Keep the approval and evidence scope constant.",
+        "Rehearse all three times.",
+        "End each version with the action and owner."
+      ],
+      "references": [
+        "adr",
+        "analysis"
+      ],
+      "exercise": "Record thirty-second and two-minute versions, then speak a five-minute version from the diagram."
+    },
+    {
+      "id": "0.3.1",
+      "title": "Frame each audience’s decision",
+      "description": "Use the same facts to prepare five concise briefings that answer a different decision and evidence need.",
+      "tldr": [
+        "Identify who owns which decision and what action you need.",
+        "Match detail to impact, control, operations, or implementation.",
+        "Keep claims consistent across briefings."
+      ],
+      "why": "Repeating the same slide to every audience can leave decisions unmade because each role assesses different risks and authority.",
+      "concepts": [
+        {
+          "term": "Decision lens",
+          "meaning": "The choice or acceptance a particular role is accountable for making."
+        },
+        {
+          "term": "Operability evidence",
+          "meaning": "Signals and rehearsals that show an owner can detect, respond to, and recover from a problem."
+        },
+        {
+          "term": "Delivery boundary",
+          "meaning": "The work and acceptance conditions a team agrees to implement or integrate."
+        }
+      ],
+      "mechanism": "Start with the same staged results. The executive decides whether to allocate scope and people. Product accepts the planned cohort effect and user fallback. Security judges private access evidence and exception authority. Operations takes ownership only after alert, runbook and reversal evidence. Delivery commits sequencing, dependencies, guard implementation, and test results.",
+      "diagram": "audiences",
+      "diagramFocus": "Trace one unchanged evidence record to the five distinct decisions stakeholder groups own.",
+      "tradeoffs": [
+        {
+          "option": "Single decision record with role briefings",
+          "benefit": "Keeps claims aligned and gives each role a direct ask",
+          "cost": "Needs maintenance as constraints or evidence change",
+          "when": "Across accountable groups"
+        },
+        {
+          "option": "Joint review meeting",
+          "benefit": "Enables rapid trade-off resolution across roles",
+          "cost": "Decision responsibilities can blur unless explicit",
+          "when": "When choices depend on multiple interlocking constraints"
+        }
+      ],
+      "example": "Ask product to select a low-impact representative branch cohort and approve fallback communications. Ask operations to verify the receiving queue and exercise reversal. Neither message describes the same decision as the executive’s staffing approval.",
+      "failure": {
+        "scenario": "An executive approves a trial and delivery assumes security and operations also accepted their own conditions.",
+        "decision": "Record the actual scope of executive approval, create role-specific checks, and confirm each responsible owner accepts their decision.",
+        "resolution": "The program can prepare the trial while holding anything gated by other approvals."
+      },
+      "explain": "Given a role, say which action you need, the evidence that matters to that role, and where their decision is captured.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why keep a shared evidence record across audiences?",
+          "answer": "Different framing can serve each decision while preserving one scope, date, measurement, and known limitations."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does a security reviewer need before supporting scope expansion?",
+          "answer": "Evidence the private boundary and controls hold for the proposed scope, with exception owner and process if relevant."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Product supports the risk trade-off but operations has not rehearsed reversal. Can the release advance?",
+          "answer": "If reversal is an agreed production gate, hold. Product’s acceptance does not replace operations verification or release authority."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A delivery partner asks for a generic architecture overview. What useful content do you add?",
+          "answer": "The tasks they own, dependency contracts, inputs, acceptance tests, deadlines, and who can settle issues."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you keep a resource decision short for leadership?",
+          "answer": "State the request, benefit and cost, evidence and main uncertainty, owner, and the condition for wider commitment."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Use the five-part explanation and bounded evidence examples from Session 13 or review the lab brief."
+      ],
+      "checklist": [
+        "Map role to exact ask.",
+        "Use scope and evidence consistently.",
+        "Identify approval dependencies."
+      ],
+      "references": [
+        "framework",
+        "adr"
+      ],
+      "exercise": "Write five one-line asks, each with proof and a decision deadline."
+    },
+    {
+      "id": "0.3.2",
+      "title": "Write a recommendation leadership can approve",
+      "description": "Produce a bounded decision memo with a clear ask, feasible choices, evidence, ownership, and conditions.",
+      "tldr": [
+        "State the requested authority and date first.",
+        "Compare options with the same criteria and name the reason for the recommended option.",
+        "Record actual approval, consequences and follow-up separately."
+      ],
+      "why": "Unclear decision documents turn an approval meeting into a discovery session or imply consent for work beyond the request.",
+      "concepts": [
+        {
+          "term": "Decision memo",
+          "meaning": "A document asking a specific authority for a choice or approval at a defined time."
+        },
+        {
+          "term": "Decision record",
+          "meaning": "A durable account of the accepted or superseded choice, context, consequences, and evidence."
+        },
+        {
+          "term": "Conditions of approval",
+          "meaning": "Explicit obligations or checks limiting what the approval permits."
+        }
+      ],
+      "mechanism": "Open with “Approve one staged second-branch pilot by Friday, with the current private path and defined stop criteria.” Compare leaving the app-only gate, piloting one more branch, and wider change, with common scope, evidence, elapsed time, and operating risk criteria. Record decision owner, measured results, uncertain production effect, implementation owner, and next review.",
+      "diagram": "road",
+      "diagramFocus": "Follow a proposal through accountable review, the approval record, and the funded or assigned actions.",
+      "tradeoffs": [
+        {
+          "option": "Single-page recommendation linked to technical evidence",
+          "benefit": "Allows a fast approval with detail the reviewer can check",
+          "cost": "Needs disciplined appendix maintenance",
+          "when": "For a bounded decision involving several roles"
+        },
+        {
+          "option": "Detailed design with an explicit decision front page",
+          "benefit": "Supports deep inspection before finalizing",
+          "cost": "Can make small approvals slow if everything is up front",
+          "when": "For a choice whose delivery or risk depends on detailed mechanics"
+        }
+      ],
+      "example": "Recommend one more staged pilot based on the East fault checks. Ask for a delivery engineer and on-call operations contact. Approval covers staging and expires after the scheduled trial window. Any production promotion returns to the designated release owner with evidence.",
+      "failure": {
+        "scenario": "A draft ADR is cited as evidence that wider rollout was approved.",
+        "decision": "Label the draft status and confirm the approving authority and accepted scope. Record the production decision separately when evidence exists.",
+        "resolution": "The team can proceed with the authorized trial and knows what remains pending."
+      },
+      "explain": "Lead with the action, state why that option now, and make implementation start and stop conditions explicit.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "How does a decision memo relate to an ADR?",
+          "answer": "A memo can ask for a choice. An ADR preserves the significant decision and its context even after personnel or designs change."
+        },
+        {
+          "kind": "Concept",
+          "question": "What makes alternatives comparable?",
+          "answer": "Shared criteria, measured or estimated scope, consequences, explicit evidence, and consistent time assumptions."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Leadership approves “go ahead” in discussion without recording limits. What do you do?",
+          "answer": "Restate the exact approval and any scope conditions with the decision owner, then record it and circulate through the agreed channel."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A supplier quote expires soon. How do you communicate the deadline?",
+          "answer": "Name the exact time, material consequences, uncertainty, and alternate option. Keep procurement authority and approval scope explicit."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you reconnect the memo with implementation evidence later?",
+          "answer": "Link each accepted condition to a task owner, deadline, evidence location, and a follow-up decision or closure check."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Use the five-part explanation and bounded evidence examples from Session 13 or review the lab brief."
+      ],
+      "checklist": [
+        "Put the ask, authority, and timing first.",
+        "Explain viable alternatives and consequences.",
+        "Record status, scope, conditions, and follow-up."
+      ],
+      "references": [
+        "adr",
+        "framework",
+        "process"
+      ],
+      "exercise": "Write a one-page decision memo with a separate paragraph for the most consequential assumption."
+    },
+    {
+      "id": "0.3.3",
+      "title": "Show a target state and roadmap with gates",
+      "description": "Present a near-term path and longer-term direction with honest dependencies, limited commitments, and evidence-based transitions.",
+      "tldr": [
+        "Show current, intermediate, and target states.",
+        "Tie each stage to evidence, accountable actors, and dependencies.",
+        "Present dates with decision status and assumptions."
+      ],
+      "why": "A compelling end-state diagram can conceal migration tasks and reversibility. A staged plan makes the path to the target governable.",
+      "concepts": [
+        {
+          "term": "Target state",
+          "meaning": "A desired operating and architecture condition to reach, described using observable outcomes and ownership."
+        },
+        {
+          "term": "Transition gate",
+          "meaning": "An evidence-based condition for moving from one defined state to another."
+        },
+        {
+          "term": "Planning assumption",
+          "meaning": "An input to projected timing, resources or feasibility that can change as evidence arrives."
+        }
+      ],
+      "mechanism": "Show today’s app-only check, East experimental evidence, a staged second-branch cohort, then a separately approved production wave. Gate progress on private path, alert receipt, bounded gate delay, and reversal rehearsal. Attach stage owner and evidence packet. Let an unproven dependency or false pause lead back to diagnosis and updated roadmap.",
+      "diagram": "road",
+      "diagramFocus": "Walk the current, pilot, and staged states. Check what evidence permits each transition.",
+      "tradeoffs": [
+        {
+          "option": "Phased roadmap with evidence gates",
+          "benefit": "Limits early blast radius and surfaces learning",
+          "cost": "Needs ownership at each handoff and can alter timing",
+          "when": "For new controls with incomplete representative evidence"
+        },
+        {
+          "option": "Single cutover",
+          "benefit": "Shortens dual-operation periods",
+          "cost": "Concentrates exposure and needs stronger rehearsal",
+          "when": "Where phased operation is impossible and approved risks are acceptable"
+        }
+      ],
+      "example": "The team commits to a one-week staged trial if a matching branch test environment is available. A production phase is a conditional option after a successful operations rehearsal and a release-owner decision. The roadmap labels the environment and rota as dependencies.",
+      "failure": {
+        "scenario": "A visual marks the final target “complete next quarter” even though branch ownership has not been agreed.",
+        "decision": "Change the record to a staged plan with explicit timing assumptions and approval gates. Assign a named dependency owner.",
+        "resolution": "Leadership can approve near-term work and assess what evidence or resources would be required to firm up later phases."
+      },
+      "explain": "Explain one measurable outcome per stage, what can stop it, and who decides whether to move.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "How does the target state differ from the roadmap?",
+          "answer": "The target describes desired operation. The roadmap identifies the steps, evidence, dependencies, and decisions for reaching it."
+        },
+        {
+          "kind": "Concept",
+          "question": "Which state deserves the most implementation detail?",
+          "answer": "The next actionable stage, because it has the clearest context. Later stages can remain conditional until evidence and resources mature."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The second-branch test has good alert receipt and private path but exceeds the gate delay limit. What happens?",
+          "answer": "Hold expansion under the agreed gate. Diagnose delay and bring a revised option or threshold to the decision owner."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The supplier dependency moves by two weeks. What do you communicate?",
+          "answer": "Which stages depend on it, which work can continue, new decision timing assumptions, and any required stakeholder action."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you demonstrate the final operating outcome?",
+          "answer": "Measure representative private-workflow promotion checks, false pauses, alert response and tested reversal, with assigned owners for operation and change."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Use the five-part explanation and bounded evidence examples from Session 13 or review the lab brief."
+      ],
+      "checklist": [
+        "Show current, interim, and conditional target.",
+        "Specify owners, evidence, and holds.",
+        "Distinguish committed work and projected timing."
+      ],
+      "references": [
+        "roadmap",
+        "metrics",
+        "analysis"
+      ],
+      "exercise": "Draw a roadmap with two stage gates. Then move one dependency and adjust the plan."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What should remain constant across thirty-second, two-minute, and five-minute versions?",
+      "options": [
+        "The number of details covered",
+        "The exact wording of the whole briefing",
+        "The decision, scope, evidence and hard guards",
+        "The order in which every technical dependency is discussed"
+      ],
+      "correct": 2,
+      "explanation": "Additional details should explain the same proposition and keep its proof boundary visible."
+    },
+    {
+      "question": "Which detail best belongs in a five-minute design review expansion?",
+      "options": [
+        "A different final recommendation with no warning",
+        "How the check preserves the private target and how missed alerts or failed reversal stop promotion",
+        "A repeated list of platform names",
+        "A claim about all branches based on East only"
+      ],
+      "correct": 1,
+      "explanation": "Deep detail can trace mechanism, failure, and recovery under controlled conditions."
+    },
+    {
+      "question": "Which decision is assigned most directly to the operations lead?",
+      "options": [
+        "Select the user cohort’s business priority",
+        "Approve all expenditure",
+        "Change the approved private access boundary",
+        "Accept the alert and recovery handoff after rehearsal"
+      ],
+      "correct": 3,
+      "explanation": "Operational ownership requires observable response, authority within agreed limits, and supporting evidence."
+    },
+    {
+      "question": "What does the executive’s approval of a staged trial authorize?",
+      "options": [
+        "The scoped trial and resources stated in the approval",
+        "Production cutover to every branch",
+        "Any security exception the delivery team needs",
+        "West operations acceptance without a rehearsal"
+      ],
+      "correct": 0,
+      "explanation": "Approval applies to the named scope and conditions. Other accountabilities stay explicit."
+    },
+    {
+      "question": "What should appear first in a leadership decision memo?",
+      "options": [
+        "Complete raw telemetry",
+        "A long description of earlier architecture",
+        "The exact request, decision authority, and timing",
+        "A diagram without labels"
+      ],
+      "correct": 2,
+      "explanation": "Reviewers can understand what decision they are being asked to make and why it is timely."
+    },
+    {
+      "question": "Which statement supports a measured expansion gate?",
+      "options": [
+        "“Reliability improved beyond expectation.”",
+        "“Promotion waits for representative path, receipt, timing, and reversal evidence under agreed thresholds.”",
+        "“The branch looks similar on paper.”",
+        "“The next rollout date cannot change.”"
+      ],
+      "correct": 1,
+      "explanation": "Explicit gates bind a proposed transition to proof and response."
+    },
+    {
+      "question": "When the staged trial exceeds the gate-delay threshold, which next step follows?",
+      "options": [
+        "Promote because private DNS passed",
+        "Cancel every future architecture change",
+        "Remove the timing metric from the record",
+        "Hold expansion, investigate the measured delay and return to the decision owner"
+      ],
+      "correct": 3,
+      "explanation": "A missed gate holds the dependent transition and triggers a review."
+    },
+    {
+      "question": "Which conclusion about the target state is supported after two East staged detections?",
+      "options": [
+        "A production reliability guarantee can be booked",
+        "The synthetic result supports a bounded next trial while wider outcomes remain to be measured",
+        "West monitoring and receipt are already proven",
+        "No further operational constraints apply"
+      ],
+      "correct": 1,
+      "explanation": "Experimental evidence can justify more scoped learning without proving production performance."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Thirty-second briefing essentials?",
+      "back": "Request, strongest bounded evidence, guard, and owner."
+    },
+    {
+      "front": "How do you add depth without changing the decision?",
+      "back": "Retain the opening claim. Add trade-offs, mechanism, comparator, limits and failure evidence in layers."
+    },
+    {
+      "front": "What does a product owner decide in this case?",
+      "back": "Pilot cohort, tolerable user disruption, priorities, and approved alternative process."
+    },
+    {
+      "front": "What does the operations lead need before accepting handoff?",
+      "back": "Alert receipt, authority, runbook, guard and verified reversal for the proposed scope."
+    },
+    {
+      "front": "What separates a decision memo and a decision record?",
+      "back": "One asks for a choice, the other preserves an accepted choice and consequences with status."
+    },
+    {
+      "front": "What moves a roadmap stage forward?",
+      "back": "Named owners, agreed evidence and safety gates, and approval from the responsible role."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Say the same thing at three depths",
+        "text": "Imagine walking into the Alder architecture forum. The chair gives you thirty seconds. Last week you thought you had five minutes. Your job is still to ask for a scoped decision. Try this. We request approval to exercise the private Record Lookup promotion check in one additional branch staging environment. In East staging the new check caught two injected forwarding faults before promotion, while the app-only gate caught neither. The proposed trial is limited to staging, with private path, on-call receipt, gate delay and reversal verified before we seek production approval. That is enough for someone to know what you need and what they are authorizing. Pause and try saying it without the notes. If you change a known result or turn the staging request into a production approval when time is short, revise the opening.\n\nNow imagine they give you two minutes. Add why application health missed reachability from the branch. Add a credible option. We could keep the app-only gate and use manual private-path checks, which saves automated waiting but costs operator attention and can miss a test on a release. Compare that with the new guard, which added six minutes in each of two staging runs. Give the roles. Delivery runs the test. Operations rehearses the receiving alert and rollback. The release owner separately decides on production. That additional detail supports the same decision.\n\nAt five minutes, step through the diagram. Show how the branch synthetic workflow begins with the expected private name and exercises the authenticated application, while the application health check samples a different boundary. Trace what constitutes a timeout, what signals are captured, and where the next rollout step pauses. Show what happens if an alert goes to the wrong queue, a valid rollout pauses, or returning to the previous setting means using a retired dependency. Close by restating the specific authority, scope, and decision you need. Detail serves the original request."
+      },
+      {
+        "title": "03:04 · Reuse the evidence across stakeholder decisions",
+        "text": "Now switch from depth to audience. Five audiences share the same evidence, but they own different choices. An executive might decide if the next week of delivery and operational capacity is available, or whether another initiative has priority. Give them a specific decision, boundary, expected value, and material risk. Product wants to know which cohort sees impact, which work matters most, and what approved alternative users should have if the trial moves into production later. Ask product to select a representative low-impact cohort and make the user fallback clear.\n\nSecurity wants to understand the private resolution boundary, identity and authorization, how the workflow proof covers the proposed scope, and who can approve any exception. Operations wants to see the actual alarm reach on-call, know which guard applies, and rehearse the safe return path. Delivery needs dependencies, test conditions, scope, and acceptance evidence. A partner team may ask who provides the test environment and how to report a blocker. Make your request at the boundary the group actually owns. Stay consistent about the two East staging observations even when some groups want more detail.\n\nPause for twenty seconds. Pick two of these roles and give each a one-sentence request. Check that the person can act on it. If your notes say “keep stakeholders informed” for both, design the request again. A useful request might be “Please nominate the on-call role and record acknowledgement in Wednesday staging” for operations. The product request might be “Select a low-impact representative cohort and name the approved manual path by Wednesday.” The two requests are coordinated, and each produces different evidence."
+      },
+      {
+        "title": "05:50 · Write the decision explicitly",
+        "text": "When you create a leadership memo, put the precise approval request first. Give the decision owner and the date by which a choice is needed. Pair each option with the same comparison: user workflow coverage, operational work, time, and ability to reverse. A one-page document can include a recommendation and a reference to the detailed evidence, design and runbook. Make the cost and remaining questions accessible. The East staged tests give a reason to approve another controlled check, while the effect on production incident rate remains open. A proof boundary belongs in the memo as well as the deep appendix.\n\nWhen the owner decides, record the decision, accepted scope, decision date, context, consequences, and evidence in the design record. A draft, a proposed approval, and “someone nodded” are not equivalent to an accepted decision. One team may approve staffing, another may establish security boundaries, and a release owner may still need to approve expansion. Call the follow-up owners and deadlines out. If a materially different decision follows later, preserve why and when it superseded the earlier scope so that someone opening the older record sees the actual state.\n\nStop and practise a headline, one sentence of rationale, one alternative, and one condition. Then ask yourself who can accept the decision. Take fifteen seconds to mark which information in that explanation is observed and which is a projection or assumption."
+      },
+      {
+        "title": "07:59 · Present a roadmap that can survive new evidence",
+        "text": "Look at the last diagram. The current state is the app-only check. Evidence from East staging gives a reason to try one more branch. The next stage checks representative private path, alarm receipt, bounded gate time, and safe reversal. If one fails, hold expansion and return to the owner with a changed trial or mitigation. If it passes, request a separately scoped production wave from the responsible authority. The target architecture has branch-derived signals available to promotion, one clear responder and a tested return path. Explain what the target does in operation so a reviewer can judge the end state.\n\nGive near-term plans detail because they are the most actionable. A target date for expansion depends on having a representative environment, suitable staff, and a result that passes the gate. State those assumptions and report updates when they change. If a supplier environment becomes unavailable, some work can still proceed such as preparing synthetic checks or drafting the approved status update. Do not declare the transition secure based on a schedule. Test the evidence before advancing. Costs and confidence should be legible to the stakeholder affected. The target might reduce exposure by stopping more failed changes while adding measurable gate delay and ownership work. Describe both.\n\nOne of the hardest parts of a persuasive roadmap is keeping the hold condition visible. People remember the desired timeline more than the small words beneath a box. Put the hold and decision in the visual. If the stage fails, disclose how that affects user impact and release timing, then give an owner and a next date to reassess. That lets leadership continue deciding from an honest view rather than finding out about a hidden dependency after the target date."
+      },
+      {
+        "title": "10:33 · Rehearse a handoff",
+        "text": "Here is the final drill. Give the executive thirty seconds, the operations reviewer two minutes, and delivery a short next step. Keep the result at two caught staged faults compared with none under the old check. Mention added gate time and the unverified next branch. Ask for a specific scoped trial, name the authority on production expansion, and put the visit-back condition on the roadmap. Then imagine your listener asks whether this project guarantees fewer real outages. Answer with the mechanism and tested scope, and give the measurement plan for a production claim. Pause, speak it, and check that you can hear the action requested in the first sentence. In the longer version the listener should also know what will stop the trial, who sees a problem, and where evidence will be recorded."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "In 3–5 minutes, ask for the additional branch staging trial. Brief two audiences, name approval authority and cost, show two transition gates and a hold path, and respond to a dependency delay.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Keep the reported staging results, scoped request, and open production evidence consistent across briefings."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Connect the private workflow guard, on-call receipt, and reversal to measurable transition conditions."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Compare current checks, one staged trial and broader adoption. Include impact, gate delay and ownership."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Use one exact ask for each audience and show a named decision owner, condition, and deadline in the memo."
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "adr",
+      "type": "reading",
+      "title": "Maintain an architecture decision record",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record",
+      "section": "Elements of an ADR",
+      "minutes": 5,
+      "why": "Capture context, options, decision, and consequences in a durable record."
+    },
+    {
+      "id": "analysis",
+      "type": "reading",
+      "title": "Decision Analysis",
+      "publisher": "NASA Systems Engineering Handbook",
+      "url": "https://www.nasa.gov/reference/6-8-decision-analysis/",
+      "section": "6.8.1 Process Description",
+      "minutes": 5,
+      "why": "Compare alternatives against constraints and expose assumptions and uncertainty."
+    },
+    {
+      "id": "framework",
+      "type": "reading",
+      "title": "Architectural Decision Record Framework",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/government/publications/architectural-decision-record-framework/architectural-decision-record-framework",
+      "section": "Decision levels and escalation criteria",
+      "minutes": 5,
+      "why": "Match architecture decisions and evidence to a responsible review level."
+    },
+    {
+      "id": "process",
+      "type": "reading",
+      "title": "Architectural decision record process",
+      "publisher": "AWS Prescriptive Guidance",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html",
+      "section": "ADR contents and ADR adoption process",
+      "minutes": 5,
+      "why": "Record the significant choice, rationale, and lifecycle rather than losing context."
+    },
+    {
+      "id": "metrics",
+      "type": "reading",
+      "title": "How to set performance metrics for your service",
+      "publisher": "GOV.UK Service Manual",
+      "url": "https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service",
+      "section": "Measuring performance over time",
+      "minutes": 5,
+      "why": "Compare a baseline with later measurements and examine segments."
+    },
+    {
+      "id": "roadmap",
+      "type": "reading",
+      "title": "Planning in agile",
+      "publisher": "GOV.UK Service Manual",
+      "url": "https://www.gov.uk/service-manual/agile-delivery/planning-agile",
+      "section": "How to make an agile plan",
+      "minutes": 5,
+      "why": "Tie the roadmap to measurable objectives and revisit dependencies regularly."
+    }
+  ],
+  "lab": {
+    "title": "From briefing to gated roadmap",
+    "goal": "Produce three briefings, five stakeholder asks, a one-page memo, and a conditional roadmap from one evidence record.",
+    "setup": [
+      "Use paper or local notes with a timer. No cloud account or network access.",
+      "Use Session 13’s staging evidence. East app-only checks caught 0 of 2 injected faults before promotion. East workflow checks caught 2 of 2 with six minutes added in each run. East staged alert receipt worked once. West or any additional branch stays unverified in this packet.",
+      "Planned trial guard. A representative branch staged private-workflow check, an acknowledged alert, no more than ten minutes added gate time under the agreed run, and rehearsed reversal. Wider promotion requires separate release owner approval."
+    ],
+    "steps": [
+      "Write thirty-second, two-minute, and five-minute briefings around one scoped decision. Practise each with a timer.",
+      "Map five stakeholder roles to authority, decision, evidence, and the next action. Check the five claims use the same measurement and period.",
+      "Write a one-page approval request comparing app-only, an additional staged pilot, and wider adoption. Identify rejected ineligible options if they breach a hard constraint.",
+      "Draw the current, staged, candidate production, and target states. Mark at least two gates and who owns proceeding, holding, or reversing.",
+      "Delay representative staging access by two weeks. Revise the roadmap and update your executive request with dependencies and work that can still proceed."
+    ],
+    "expected": [
+      "The same trial approval request and evidence appear across all lengths. Detail grows around the same proposition.",
+      "The memo states role, date, alternatives, cost, evidence, chosen scope, and conditions.",
+      "Roadmap separates observed East results, proposed trial, and conditional production event. Positive and negative gate decisions are both visible."
+    ],
+    "breakFix": [
+      "Record twelve minutes of gate delay with successful alert receipt. Hold advancement and draft the decision record update or revised trial proposal.",
+      "Assume a stakeholder interpreted executive approval as permission for production. Restate the written scope and attach the required role-specific approval paths."
+    ],
+    "teardown": [
+      "Keep or remove the local practice notes and recording. The lab creates no service, cloud resource, or external record."
+    ],
+    "cost": "Free. Local rehearsal, note taking, and drawing."
+  },
+  "resourceNote": "Use the stepped diagrams and local lab for a visual walkthrough. No video is assigned because the diagrams and local lab cover the visual examples in this session."
+}

@@ -4,18 +4,19 @@
   "environment": "prod",
   "classification": "internal",
   "scope": "/alder/workloads/internal/records-prod",
+  "deploymentPrincipal": "records-deployer",
   "addressSpace": "10.42.16.0/24",
   "candidate": {
     "region": "canadacentral",
-    "publicIngress": false,
-    "diagnosticsConnected": true,
-    "restoreEvidence": true
+    "publicIngress": false
   },
   "probes": {
     "name": "records.alder.example",
     "resolvedAddress": "10.42.16.20",
     "routePresent": true,
     "firewallAllows443": true,
-    "responseReceived": true
+    "responseReceived": true,
+    "diagnosticEventReceived": true,
+    "restoreVerified": true
   }
 }

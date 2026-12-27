@@ -1,0 +1,1111 @@
+{
+  "number": 8,
+  "title": "Resilience & operations",
+  "description": "Contain a cascading failure, recover the intake service, and verify what changed.",
+  "objectives": [
+    "Measure actual recovery time and recovery point against workload objectives.",
+    "Trace how a retry loop creates saturation and assign a reversible mitigation.",
+    "Run a response with named owners and close the corrective action using evidence."
+  ],
+  "connection": "Session 7 put names on risks, controls and owners. This session tests whether those controls and their operational handoffs work under failure.",
+  "minutes": [
+    {
+      "label": "Recall",
+      "minutes": 10
+    },
+    {
+      "label": "Study lessons and diagrams",
+      "minutes": 32
+    },
+    {
+      "label": "Run the recovery tabletop",
+      "minutes": 20
+    },
+    {
+      "label": "Take the quiz",
+      "minutes": 13
+    },
+    {
+      "label": "Teach back and consolidate",
+      "minutes": 15
+    }
+  ],
+  "gate": "Closed book, walk an intake failure from detection through containment, recovery and improvement. At each step name an owner, the evidence you would obtain, and one trade-off or stopping condition.",
+  "diagrams": [
+    {
+      "id": "recover",
+      "title": "Recover the intake service",
+      "alt": "Three streams converge: prepare a clean environment, recover a known data point, and check the customer path before enabling writes.",
+      "mermaid": "flowchart TD\n    D[\"Declare recovery<br/>at 09:07\"] --> E[\"Build clean environment\"]\n    D --> P[\"Select known recovery point<br/>09:01\"]\n    E --> R[\"Restore isolated copy\"]\n    P --> R\n    R --> V[\"Verify identity, data and client path\"]\n    V --> W[\"Enable writes after approval\"]",
+      "steps": [
+        {
+          "title": "Declare scope",
+          "detail": "Record when users lost service and scope of the failure. In this exercise the recovery clock starts at impact, two minutes before declaring recovery.",
+          "focusNodes": [
+            "D"
+          ]
+        },
+        {
+          "title": "Recover environment and data",
+          "detail": "Build from the reviewed version. Select an isolated data copy outside the failed boundary.",
+          "focusNodes": [
+            "E",
+            "P"
+          ]
+        },
+        {
+          "title": "Restore and verify",
+          "detail": "Test role separation, request delivery and committed intake IDs from the client side. A green management API supplies only one signal.",
+          "focusNodes": [
+            "R",
+            "V"
+          ]
+        },
+        {
+          "title": "Change write ownership",
+          "detail": "Route writes to one authorized location. Capture both clocks and decide what to do with the missing intake IDs.",
+          "focusNodes": [
+            "W"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signals",
+      "title": "Measure the client path through a failing dependency",
+      "alt": "A gateway sends customer requests to intake. Intake calls a dependency. Synthetic client behavior and request metrics reveal failed service while traces and logs help locate causality.",
+      "mermaid": "flowchart TD\n    C[\"Client submits intake\"] --> G[\"Gateway observes outcome\"]\n    G --> I[\"Intake coordinates request\"]\n    I --> D[\"Dependency hits saturation\"]\n    G --> M[\"Request metric shows timeouts\"]\n    I --> T[\"Trace shows waiting span\"]\n    D --> L[\"Dependency logs show queue growth\"]",
+      "steps": [
+        {
+          "title": "Choose the service boundary",
+          "detail": "The request succeeds only when the accepted record can be retrieved within the agreed threshold.",
+          "focusNodes": [
+            "C",
+            "G"
+          ]
+        },
+        {
+          "title": "Observe failure from the edge",
+          "detail": "Compare good and eligible events in the same time window. A server can be alive while intake stalls.",
+          "focusNodes": [
+            "G",
+            "M"
+          ]
+        },
+        {
+          "title": "Locate the waiting time",
+          "detail": "Correlate a slow trace with queue growth and a bounded set of dependency logs.",
+          "focusNodes": [
+            "I",
+            "D",
+            "T",
+            "L"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "respond",
+      "title": "Separate response from follow-up",
+      "alt": "A scoped alert triggers incident command. Operations contains the failure, owners verify recovery, and a review turns evidence into tracked changes.",
+      "mermaid": "flowchart TD\n    A[\"Page: intake failures rising\"] --> I[\"Incident commander sets priorities\"]\n    I --> S[\"Operations contains retry fan-out\"]\n    I --> C[\"Communications sets update cadence\"]\n    S --> V[\"Owners verify recovery\"]\n    V --> P[\"Evidence, actions and owners\"]\n    P --> F[\"Run the verification drill\"]",
+      "steps": [
+        {
+          "title": "Establish roles",
+          "detail": "Name the incident lead, operations lead and communications lead. Keep timestamps and impact visible.",
+          "focusNodes": [
+            "A",
+            "I",
+            "C"
+          ]
+        },
+        {
+          "title": "Contain and verify",
+          "detail": "Use the smallest reversible action and check error rate, queue age and user success.",
+          "focusNodes": [
+            "S",
+            "V"
+          ]
+        },
+        {
+          "title": "Make a change you can verify",
+          "detail": "Give each action an owner and acceptance evidence. Re-run the failure safely to verify improvement.",
+          "focusNodes": [
+            "P",
+            "F"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "6.4.1",
+      "title": "Choose recovery objectives and topology",
+      "description": "Use workload tolerances to pick a fault boundary and recovery mechanism.",
+      "tldr": [
+        "Recovery time objective constrains tolerable outage duration.",
+        "Recovery point objective constrains tolerable loss of committed work.",
+        "Zonal redundancy and regional recovery address different failure scopes."
+      ],
+      "why": "A fast failover can still lose records. Recoverability requires a target and evidence for both dimensions.",
+      "concepts": [
+        {
+          "term": "RTO",
+          "meaning": "Recovery time objective, measured from impact to the service level the business needs."
+        },
+        {
+          "term": "RPO",
+          "meaning": "Recovery point objective, the maximum tolerated age of recoverable committed state at failure."
+        },
+        {
+          "term": "Fault domain",
+          "meaning": "Infrastructure that can fail together."
+        }
+      ],
+      "mechanism": "Determine whether the failure is a zone, a region, or a shared dependency. Compare business tolerances with a measured restore. In active-active service, plan routing, state ownership and conflict handling. In active-passive service, verify passive capacity, health, and a safe authority switch. Both require evidence that critical shared dependencies survive.",
+      "diagram": "recover",
+      "diagramFocus": "Separate the interruption-to-verification clock from the last recoverable committed state.",
+      "tradeoffs": [
+        {
+          "option": "Zonal distribution",
+          "benefit": "Tolerates a zone failure where dependencies and placement support it",
+          "cost": "Shared regional services can still fail",
+          "when": "Regional loss has a separate plan"
+        },
+        {
+          "option": "Warm regional standby",
+          "benefit": "Limits regional recovery time while avoiding steady full load",
+          "cost": "Idle capacity, synchronization and promotion drills",
+          "when": "Measured promotion meets the business target"
+        },
+        {
+          "option": "Dual active regions",
+          "benefit": "Serves production from more than one region",
+          "cost": "Consistency, conflict handling and routing are harder",
+          "when": "Business demands low recovery time and funds the complexity"
+        }
+      ],
+      "example": "Intake loses service at 09:05 and verifies recovery at 09:26. The last known recoverable commit is 09:01. Observed recovery is 21 minutes and four minutes of potentially missing work. For a 30-minute RTO and five-minute RPO this drill meets both. Reconcile missing IDs rather than assuming all work in the interval was lost.",
+      "failure": {
+        "scenario": "A standby returns writes in eight minutes, but the replica is 12 minutes behind.",
+        "decision": "Would you report success against 30 minutes RTO and five minutes RPO?",
+        "resolution": "Report RTO met and RPO missed. Escalate loss exposure, reconcile logs, and change replication or recovery point strategy before accepting the design."
+      },
+      "explain": "Name the fault scope, start and stop for each clock, and one dependency that could defeat the plan.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Which objective limits outage duration?",
+          "answer": "RTO. It measures how long the tolerated disruption may last."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does RPO constrain?",
+          "answer": "Age of the newest recoverable committed point relative to the failure."
+        },
+        {
+          "kind": "Scenario",
+          "question": "At 09:05 impact and 09:21 recovery, what was elapsed?",
+          "answer": "16 minutes. Declaration time does not reset the clock."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Two zones rely on one regional directory. What remains?",
+          "answer": "A regional dependency can stop both. Test an identity outage and agree on recovery limits in advance."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you select standby versus dual active?",
+          "answer": "Use business targets and verified data semantics, then compare measured promotion, operating cost and failure isolation."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [
+        "Session 7 risk and control ownership."
+      ],
+      "checklist": [
+        "Explain choose recovery objectives and topology from memory.",
+        "Name the fault scope, start and stop for each clock, and one dependency that could defeat the plan."
+      ],
+      "references": [
+        "continuity",
+        "recovery"
+      ]
+    },
+    {
+      "id": "6.4.2",
+      "title": "Prove a backup with a restore",
+      "description": "Test recovery of state outside the failed or compromised boundary.",
+      "tldr": [
+        "A completed backup job shows that a copy was attempted and recorded.",
+        "A restore test checks whether the copy actually produces usable application state.",
+        "Replication can carry a logical error into both copies, making independent recovery points important."
+      ],
+      "why": "Deletion, corruption, or compromised access can affect primary and replica together.",
+      "concepts": [
+        {
+          "term": "Restore point",
+          "meaning": "Version of state selected for recovery."
+        },
+        {
+          "term": "Restore validation",
+          "meaning": "Application and data checks run against the recovered copy."
+        },
+        {
+          "term": "Independent copy",
+          "meaning": "Recovery data protected by a separate failure or administration boundary."
+        }
+      ],
+      "mechanism": "Protect recovery points and credentials from the production failure domain. Restore to a fenced environment, validate state and integrity at the application layer, and record elapsed time, point age and any manual steps. Retention and access controls must be tested using the expected threat and failure.",
+      "diagram": "recover",
+      "diagramFocus": "Use evidence before enabling writes from the restored copy.",
+      "tradeoffs": [
+        {
+          "option": "Independent backup",
+          "benefit": "Recover older state after logical damage",
+          "cost": "Storage, restore time and handling cost",
+          "when": "Need protection from deletion or corruption"
+        },
+        {
+          "option": "Replication",
+          "benefit": "Reduces state lag in a clean failover",
+          "cost": "Can replicate harmful changes",
+          "when": "Combine with independent recovery where loss scenarios demand it"
+        }
+      ],
+      "example": "The recovery team restores an isolated export containing 97 expected intake IDs. The audit queue lists 100 expected IDs. Compare the sets and check that the recovered API returns records with intact attachments and appropriate access. Mark the three missing IDs for controlled backfill.",
+      "failure": {
+        "scenario": "A database restore completes but attachments are in another store and the new identity cannot access it.",
+        "decision": "Is the service restored?",
+        "resolution": "Hold write enablement. Restore or reconnect the authorized attachment path, test a representative request, reconcile expected IDs, and update the runbook with the skipped dependency."
+      },
+      "explain": "Walk from selecting a trustworthy restore point to proving a client can safely read restored records.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does replication typically preserve?",
+          "answer": "A second serving copy of current or recent state, depending on the replication mode."
+        },
+        {
+          "kind": "Concept",
+          "question": "What evidence proves restorability?",
+          "answer": "A tested recovery point plus application and client verification."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Production credentials can delete backups. What changed?",
+          "answer": "The administrative failure domain now includes backups. Separate privileges and test recovery from an independently protected copy."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The recovered API lists records but cannot download attachments. What is missing?",
+          "answer": "A usable end-to-end restore. Find and validate the object dependency and identity."
+        },
+        {
+          "kind": "Design",
+          "question": "What would your minimal restore drill include?",
+          "answer": "Select a point, restore in isolation, check expected data and authorization, record both clocks and clean up."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [
+        "Session 7 risk and control ownership."
+      ],
+      "checklist": [
+        "Explain prove a backup with a restore from memory.",
+        "Walk from selecting a trustworthy restore point to proving a client can safely read restored records."
+      ],
+      "references": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "6.4.3",
+      "title": "Recreate infrastructure from code",
+      "description": "Make regional recovery repeatable, then verify separately managed state.",
+      "tldr": [
+        "Infrastructure as code stores reviewed declarations and their dependencies.",
+        "Recreation restores the environment shape before application data and identities are validated.",
+        "Recovery also depends on access to code, state, secrets handling, and artifacts during the outage."
+      ],
+      "why": "A reconstruction button can fail if it depends on the unavailable region or account.",
+      "concepts": [
+        {
+          "term": "Recovery inputs",
+          "meaning": "Reviewed code version, parameters, artifacts, access, and recovery data needed to run the drill."
+        },
+        {
+          "term": "State backend",
+          "meaning": "Storage used by tools that record resource bindings, such as Terraform."
+        }
+      ],
+      "mechanism": "Pin modules and artifacts. Bootstrap remote state, credentials and dependent services where needed. Preview the target and apply only within the fenced recovery scope. Restore data separately and keep traffic isolated until service and access checks pass. Document how to recover the tools that the process itself needs.",
+      "diagram": "recover",
+      "diagramFocus": "Start with code and authorized bootstrap, then restore from a recovery point.",
+      "tradeoffs": [
+        {
+          "option": "Recreate on demand",
+          "benefit": "Lower steady standby cost",
+          "cost": "Provisioning and geometry limits may stretch time",
+          "when": "Measured deployment fits the business target"
+        },
+        {
+          "option": "Stage standby",
+          "benefit": "Reduce uncertainty around deployment latency",
+          "cost": "Recurring capacity and config drift",
+          "when": "Targets require predictable restoration"
+        }
+      ],
+      "example": "An approved version declares the network, monitoring destination and service configuration. The team restores a backup in an isolated environment, checks service identity and runs synthetic probes before a route flip. It records an unmet expectation when a module registry is unreachable.",
+      "failure": {
+        "scenario": "The deployment pipeline and its secrets service are both unavailable.",
+        "decision": "What must be fixed first?",
+        "resolution": "Recover access to reviewed code, artifacts and credentials through the approved recovery channel. Do not enable traffic until the rebuilt environment and restored data pass checks."
+      },
+      "explain": "Redraw the order of bootstrap, infrastructure, state restore, validation, and traffic promotion.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What can infrastructure code reconstruct?",
+          "answer": "Resources and configuration described by its declarations, subject to supported APIs and available inputs."
+        },
+        {
+          "kind": "Concept",
+          "question": "Does applying code restore lost data?",
+          "answer": "Only if explicitly orchestrated with separate recovery data and verified. Resource creation alone does not restore data."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Pinned code is present but a base image is missing. What happens?",
+          "answer": "Recreation is blocked or differs from the reviewed build. Recover an approved artifact and test the dependency path."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A dry run unexpectedly targets production. What is your next action?",
+          "answer": "Stop before apply. Verify scoped identity and parameters and test again in a fenced target."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you demonstrate a repeatable rebuild?",
+          "answer": "Run in a clean scoped environment from known inputs, measure elapsed time, verify data and access, and teardown on success."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [
+        "Session 7 risk and control ownership."
+      ],
+      "checklist": [
+        "Explain recreate infrastructure from code from memory.",
+        "Redraw the order of bootstrap, infrastructure, state restore, validation, and traffic promotion."
+      ],
+      "references": [
+        "recovery"
+      ],
+      "exercise": "Write a recovery manifest that identifies each input, owner and verification command. Run the paper drill in the session lab."
+    },
+    {
+      "id": "6.4.4",
+      "title": "Contain cascading failures",
+      "description": "Identify feedback that amplifies one slow dependency into a broader outage.",
+      "tldr": [
+        "A single slow dependency can make callers hold scarce resources longer.",
+        "Retries at multiple layers can amplify load on that dependency.",
+        "Bounded concurrency, time budgets and proportionate degradation can contain the blast radius."
+      ],
+      "why": "The unhealthy component may receive more demand precisely when it has less capacity.",
+      "concepts": [
+        {
+          "term": "Retry amplification",
+          "meaning": "Extra requests generated while earlier attempts are failing or delayed."
+        },
+        {
+          "term": "Bulkhead",
+          "meaning": "A capacity boundary that keeps one workload from consuming every shared worker or connection."
+        },
+        {
+          "term": "Backoff with jitter",
+          "meaning": "Delayed retries with variation to reduce synchronized spikes."
+        }
+      ],
+      "mechanism": "Follow the causal loop from latency to retries, queue growth and scarce worker occupancy. Budget retries at one coordinated boundary and size timeouts against the overall request budget. Use backoff and concurrency limits to change offered demand. Where business rules allow, serve a scoped stale result or defer work while preserving a clear user outcome.",
+      "diagram": "signals",
+      "diagramFocus": "Watch latency and queue depth as client retries raise offered demand.",
+      "tradeoffs": [
+        {
+          "option": "Bound concurrent work",
+          "benefit": "Preserves capacity for other flows",
+          "cost": "Requests may fail or defer earlier",
+          "when": "Failure isolation matters more than accepting all work"
+        },
+        {
+          "option": "Graceful degradation",
+          "benefit": "Protects critical requests during overload",
+          "cost": "Some functions become unavailable or stale",
+          "when": "Business accepts a documented reduced mode"
+        }
+      ],
+      "example": "A client can attempt up to three times and a gateway can attempt each of those up to three times, creating up to nine downstream attempts per original request. Removing one retry layer and adding a per-tenant queue bound cuts the worst-case load and stops one tenant from consuming every worker.",
+      "failure": {
+        "scenario": "A storage dependency slows after regional failover. Operators propose doubling every timeout.",
+        "decision": "Does that contain the incident?",
+        "resolution": "Start with capacity and retry evidence. Longer timeouts can increase in-flight work. Use a guarded rollback or reduce retry fan-out and verify arrival, queue age and completion rates."
+      },
+      "explain": "Draw latency, retry load and queue growth as a loop, then name one lever and its user cost.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What makes retries cascade?",
+          "answer": "More attempts consume resources while the dependency is already constrained."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does a bulkhead protect?",
+          "answer": "Shared capacity and other failure domains."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Three client attempts each trigger two gateway attempts. What is the upper bound?",
+          "answer": "Six downstream attempts, before any other retry layer."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A per-team queue grows while another stays healthy. What worked?",
+          "answer": "Isolation contains this symptom. Confirm shared infrastructure and monitor the affected queue."
+        },
+        {
+          "kind": "Design",
+          "question": "What request budget would you design?",
+          "answer": "Work back from the user latency target, allocate time per dependency and keep retries within one bounded plan."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [
+        "Session 7 risk and control ownership."
+      ],
+      "checklist": [
+        "Explain contain cascading failures from memory.",
+        "Draw latency, retry load and queue growth as a loop, then name one lever and its user cost."
+      ],
+      "references": [
+        "recovery",
+        "incident"
+      ]
+    },
+    {
+      "id": "7.3.1",
+      "title": "Specify indicators, objectives, and agreements",
+      "description": "Measure the customer outcome and use the budget to make an operating decision.",
+      "tldr": [
+        "A service level indicator measures behavior.",
+        "A service level objective sets a threshold over a stated measurement window.",
+        "A service level agreement sets commitments between parties, often with specific remedies or exclusions."
+      ],
+      "why": "These terms answer different decisions. A dashboard number without a scope cannot settle whether a service met its target.",
+      "concepts": [
+        {
+          "term": "SLI",
+          "meaning": "Service level indicator, such as the fraction of eligible intake attempts acknowledged correctly."
+        },
+        {
+          "term": "SLO",
+          "meaning": "Service level objective, the target for the SLI over a measurement window."
+        },
+        {
+          "term": "Error budget",
+          "meaning": "The amount of unsuccessful behavior the objective permits in that window."
+        }
+      ],
+      "mechanism": "Count successful eligible events over all eligible events at a representative boundary. Set the target and window before an incident. Use consumption and burn to make agreed release, monitoring or capacity decisions. Record agreement terms separately because they may measure a different population or time window.",
+      "diagram": "signals",
+      "diagramFocus": "Use the gateway outcome as a starting measurement point and validate what it represents.",
+      "tradeoffs": [
+        {
+          "option": "Request outcome indicator",
+          "benefit": "Connects measurement to user-visible success",
+          "cost": "Needs stable eligibility and state evidence",
+          "when": "Online service with identifiable operations"
+        },
+        {
+          "option": "Synthetic probe",
+          "benefit": "Covers idle periods and can target regions",
+          "cost": "Samples scenarios rather than all real demand",
+          "when": "Use alongside request indicators or for low volume"
+        }
+      ],
+      "example": "For 20,000 eligible requests and a 99.9% SLO, up to 20 unsuccessful requests fit the window budget. With 16 unsuccessful requests, 80% is consumed. An additional five would exceed the budget. Alert on consumption rate as well as count.",
+      "failure": {
+        "scenario": "A dashboard shows 100% success for gateway HTTP responses while background retrieval fails.",
+        "decision": "Can the team claim the intake experience met its objective?",
+        "resolution": "Check the objective’s success definition. If it includes retrievability, gateway status codes are incomplete. Measure the required outcome and state limits while evidence is repaired."
+      },
+      "explain": "Define one indicator, denominator, objective, window and spending decision.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "How are indicator and objective related?",
+          "answer": "An indicator is the measurement; an objective is the target for it."
+        },
+        {
+          "kind": "Concept",
+          "question": "How does an agreement differ?",
+          "answer": "It is a formal commitment with specified terms and scope, which can differ from internal targets."
+        },
+        {
+          "kind": "Scenario",
+          "question": "What is the budget for 5,000 requests at 99%?",
+          "answer": "50 unsuccessful eligible requests."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A misclassified client error is excluded. What should you audit?",
+          "answer": "Eligibility rule, whether the error is genuinely client-caused, and the impact of reopening the denominator."
+        },
+        {
+          "kind": "Design",
+          "question": "Who owns the trade-off?",
+          "answer": "The service owner and stakeholders agree the target and release policy. Operations measures, reports and enacts the agreed response."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [
+        "Session 7 risk and control ownership."
+      ],
+      "checklist": [
+        "Explain specify indicators, objectives, and agreements from memory.",
+        "Define one indicator, denominator, objective, window and spending decision."
+      ],
+      "references": [
+        "objectives"
+      ]
+    },
+    {
+      "id": "7.3.2",
+      "title": "Connect metrics, logs, and traces",
+      "description": "Pick telemetry that answers a question about impact and mechanism.",
+      "tldr": [
+        "Metrics show how much behavior changes across a population.",
+        "Traces connect work across the path of an individual request.",
+        "Logs capture events and contextual details that can support or refute a cause."
+      ],
+      "why": "Alerting and dashboards cost attention. Design them around actions somebody can take.",
+      "concepts": [
+        {
+          "term": "Metric",
+          "meaning": "A numerical measurement aggregated or sampled over time."
+        },
+        {
+          "term": "Trace",
+          "meaning": "A collection of spans that describe work for a request or distributed operation."
+        },
+        {
+          "term": "Cardinality",
+          "meaning": "How many values a grouping label can have. Unbounded labels can increase cost and load."
+        }
+      ],
+      "mechanism": "Start with outcome and population, then narrow with a trace and inspect contextual logs. Agree when sampling, clock skew or a missing signal may bias the conclusion. Use bounded labels for metrics and retain a trace or request ID in controlled logs instead of making each ID a metric label.",
+      "diagram": "signals",
+      "diagramFocus": "Read the request outcome first. Use traces and queue events to test a dependency hypothesis.",
+      "tradeoffs": [
+        {
+          "option": "Service metrics",
+          "benefit": "Fast impact and trend detection",
+          "cost": "Aggregation can hide individuals",
+          "when": "Alerting and capacity decisions"
+        },
+        {
+          "option": "Trace plus selected logs",
+          "benefit": "Shows where work waited and why",
+          "cost": "Sampling, privacy and ingestion cost",
+          "when": "Debugging specific failures and verifying design"
+        }
+      ],
+      "example": "The 95th percentile latency rises from 430 ms to 1.8 s after 09:00. Failed request traces show a long storage wait, then a storage log reports queue pressure. A controlled reversal reduces both. Correlation alone supported the hypothesis, while the reversal added causal evidence.",
+      "failure": {
+        "scenario": "A dashboard has nine failing infrastructure checks but every valid user probe succeeds within target.",
+        "decision": "What should page the team?",
+        "resolution": "Treat the checks as warning or diagnosis unless they signal credible harm ahead. Keep paging focused on user symptoms or a validated prediction with a clear action."
+      },
+      "explain": "Give one precise troubleshooting question for each signal and one example of misleading telemetry.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "How does a trace differ from a metric?",
+          "answer": "It describes an operation path, while metrics aggregate behavior across observations."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why avoid unique IDs as metric dimensions?",
+          "answer": "They increase distinct value combinations and can overload metric storage."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A latency average is flat while complaints rise. What else?",
+          "answer": "Look at tail percentiles and segment outcomes by bounded region or operation type."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A trace says the slow step is at a dependency. Is root cause proven?",
+          "answer": "No. Validate surrounding load, sampling and evidence from the dependency itself."
+        },
+        {
+          "kind": "Design",
+          "question": "What should your alert supply?",
+          "answer": "Impact scope, measurement window, owner, action link and conditions that resolve the alert."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [
+        "Session 7 risk and control ownership."
+      ],
+      "checklist": [
+        "Explain connect metrics, logs, and traces from memory.",
+        "Give one precise troubleshooting question for each signal and one example of misleading telemetry."
+      ],
+      "references": [
+        "signals",
+        "objectives"
+      ]
+    },
+    {
+      "id": "7.3.3",
+      "title": "Run an incident with clear roles",
+      "description": "Stabilize the service, manage decisions and communicate evidence as it changes.",
+      "tldr": [
+        "Incident severity expresses impact and urgency.",
+        "An incident commander coordinates priorities, while assigned responders investigate and mitigate.",
+        "A written timeline records observations, decisions, owners and verification."
+      ],
+      "why": "Clear authority matters when two teams could make conflicting changes to the same system.",
+      "concepts": [
+        {
+          "term": "Incident commander",
+          "meaning": "Coordinates response priorities, assigns roles and decides when to escalate."
+        },
+        {
+          "term": "Operations lead",
+          "meaning": "Coordinates technical actions and reports expected and observed effects."
+        },
+        {
+          "term": "Communications lead",
+          "meaning": "Publishes impact, current action and next update time."
+        }
+      ],
+      "mechanism": "Declare when the threshold is met, identify a coordinator and scope impact. Assign one operator for each potentially conflicting action. Choose a reversible containment option, observe the outcome, and communicate facts and assumptions separately. Close only when the affected customer path meets the agreed criteria.",
+      "diagram": "respond",
+      "diagramFocus": "Start with roles and next update, then prove recovery after containment.",
+      "tradeoffs": [
+        {
+          "option": "Central incident command",
+          "benefit": "Coordinates multiple teams and competing mitigations",
+          "cost": "Adds handoffs for small incidents",
+          "when": "Cross-team dependency or material user impact"
+        },
+        {
+          "option": "Local ownership with escalation",
+          "benefit": "Faster for scoped, well-understood events",
+          "cost": "Can hide broader shared impacts",
+          "when": "One team can bound the problem and state escalation triggers"
+        }
+      ],
+      "example": "Alder declares at 09:07 after branch intake failures across two sites. The commander pauses unrelated changes, assigns the retry containment action, and sets a ten-minute update cadence. Operations captures before and after queue age. Communications states two sites impacted and that timing for recovery is unknown until a client probe passes.",
+      "failure": {
+        "scenario": "A vendor asks for a restart and the platform team proposes a rollback at the same time.",
+        "decision": "Who decides and how do you sequence them?",
+        "resolution": "The commander coordinates the mitigation with the accountable technical owner. Choose one reversible action first, identify expected evidence, and avoid simultaneous contradictory changes."
+      },
+      "explain": "Describe declaration, containment, communication and evidence for closing in four sentences.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does severity summarize?",
+          "answer": "User impact and urgency under the organization’s criteria."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does the incident commander coordinate?",
+          "answer": "Decision ownership, priorities, role assignment and communication during response."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Symptoms stabilize after a change. Can you close?",
+          "answer": "Check end-to-end service and any backlog or data reconciliation criteria first."
+        },
+        {
+          "kind": "Scenario",
+          "question": "How do you communicate uncertain scope?",
+          "answer": "State confirmed impact, current assumptions, checks underway, and the time of the next update."
+        },
+        {
+          "kind": "Design",
+          "question": "What would make escalation necessary?",
+          "answer": "Shared-service impact, missing authority or expertise, worsening risk, or a failure to meet the agreed time threshold."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [
+        "Session 7 risk and control ownership."
+      ],
+      "checklist": [
+        "Explain run an incident with clear roles from memory.",
+        "Describe declaration, containment, communication and evidence for closing in four sentences."
+      ],
+      "references": [
+        "incident"
+      ]
+    },
+    {
+      "id": "7.3.4",
+      "title": "Turn incidents into verified improvements",
+      "description": "Investigate contributing conditions and verify the actions that reduce recurrence.",
+      "tldr": [
+        "Incident response restores service.",
+        "Problem management investigates recurrence and contributing conditions.",
+        "A blameless review records both and assigns actions with owners and acceptance evidence."
+      ],
+      "why": "A familiar failure will recur if the system retains the same incentives, missing signals or unsafe defaults.",
+      "concepts": [
+        {
+          "term": "Post-incident review",
+          "meaning": "A structured account of impact, evidence, decisions and improvement work."
+        },
+        {
+          "term": "Contributing condition",
+          "meaning": "A factor that amplified or enabled failure in context."
+        },
+        {
+          "term": "Verification criterion",
+          "meaning": "Observable evidence that an improvement actually works."
+        }
+      ],
+      "mechanism": "Build a timestamped timeline from records and participant observations. Separate facts from hypotheses, identify the conditions that made actions reasonable, and prioritize preventive and mitigative changes. Assign each action an owner and verification date. Causal uncertainty can remain while an actionable mitigation is tested.",
+      "diagram": "respond",
+      "diagramFocus": "Connect the evidence to one change and rerun the failure under controlled conditions.",
+      "tradeoffs": [
+        {
+          "option": "Prevent the initiating condition",
+          "benefit": "Lowers recurrence of a known trigger",
+          "cost": "May not address other triggers",
+          "when": "A specific controllable source is established"
+        },
+        {
+          "option": "Reduce impact of a class of failures",
+          "benefit": "Limits harm even when triggers change",
+          "cost": "Extra controls can change latency or availability",
+          "when": "A recurrent amplification path is more valuable than one-off prevention"
+        }
+      ],
+      "example": "Alder’s postmortem links low worker capacity to retry fan-out and missing queue-age visibility. Platform operations owns a bounded retry rule. The service owner owns an outcome probe. The team closes the actions only after a safe replay shows less than two minutes of backlog growth and stable completion for unaffected sites.",
+      "failure": {
+        "scenario": "The write-up says a responder caused the incident by executing the approved runbook.",
+        "decision": "What is a stronger next step?",
+        "resolution": "Investigate why the runbook appeared safe, reproduce the conditions and revise the guard and evidence checks. Assign ownership and verify the change without penalizing reporting."
+      },
+      "explain": "Explain the timeline, contributing conditions, prevention versus mitigation, and closure evidence.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What should a review document apart from impact?",
+          "answer": "Timeline, evidence, conditions, effective actions, learning, owners and verification."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does blameless mean in this practice?",
+          "answer": "Investigate system conditions and decisions in context while keeping clear accountability for follow-up."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An action says improve monitoring. What would you require?",
+          "answer": "Name the signal, threshold, owner and test showing it pages the intended team under expected conditions."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Reviewers have conflicting timelines. How do you record them?",
+          "answer": "Preserve dates, provenance and uncertainty; prioritize checks that can distinguish the accounts."
+        },
+        {
+          "kind": "Design",
+          "question": "What evidence closes a retry-limit action?",
+          "answer": "A controlled replay shows the configured budget is enforced and unaffected traffic stays within agreed success and queue limits."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [
+        "Session 7 risk and control ownership."
+      ],
+      "checklist": [
+        "Explain turn incidents into verified improvements from memory.",
+        "Explain the timeline, contributing conditions, prevention versus mitigation, and closure evidence."
+      ],
+      "references": [
+        "learning",
+        "incident"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "A 30 minute RTO and 5 minute RPO were agreed. Recovery took 18 minutes and loses a 9 minute window. What happened?",
+      "options": [
+        "Both objectives met.",
+        "RTO met and RPO missed.",
+        "RPO met because the outage lasted less than 30 minutes."
+      ],
+      "correct": 1,
+      "explanation": "Elapsed outage meets the time target. The available point is too old for the loss tolerance."
+    },
+    {
+      "question": "Which check best proves the attachment store recovered?",
+      "options": [
+        "A backup job succeeded.",
+        "The restore generated an audit log.",
+        "A verified synthetic intake retrieves its authorized attachment."
+      ],
+      "correct": 2,
+      "explanation": "A representative user outcome exercises restored data plus the service access path."
+    },
+    {
+      "question": "Which resource should stay fenced during a restore?",
+      "options": [
+        "Writes to the recovered service until promotion.",
+        "All metrics collection during reconciliation.",
+        "The original runbook and change record."
+      ],
+      "correct": 0,
+      "explanation": "Restrict writes until service checks pass and write ownership is explicit."
+    },
+    {
+      "question": "Two retry layers each allow two attempts. What is the downstream upper bound?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 2,
+      "explanation": "The downstream layer can execute twice for each of the two upstream attempts."
+    },
+    {
+      "question": "Which is the SLO rather than the SLI?",
+      "options": [
+        "Good requests divided by eligible requests.",
+        "99.9% eligible requests meet the success condition over 28 days.",
+        "The duration of each storage wait span."
+      ],
+      "correct": 1,
+      "explanation": "The objective adds a target threshold and a time window to the selected measurement."
+    },
+    {
+      "question": "Which signal best shows where an individual request waited?",
+      "options": [
+        "A trace span.",
+        "Average load.",
+        "Status page summary."
+      ],
+      "correct": 0,
+      "explanation": "A trace represents the work and timing along that request path."
+    },
+    {
+      "question": "What should the incident commander do if two teams plan overlapping actions?",
+      "options": [
+        "Run both to accelerate recovery.",
+        "Let teams choose independently.",
+        "Assign an action owner and sequence reversible changes."
+      ],
+      "correct": 2,
+      "explanation": "Sequencing reduces conflict and preserves evidence about which action worked."
+    },
+    {
+      "question": "What closes the post-incident retry action?",
+      "options": [
+        "An owner created a ticket.",
+        "The config shipped and a controlled replay showed the expected improvement.",
+        "No further customer tickets arrived for one day."
+      ],
+      "correct": 1,
+      "explanation": "Closure needs evidence that the change actually limits failure impact."
+    },
+    {
+      "question": "Why can two active regions still be exposed to a single failure?",
+      "options": [
+        "They can share a control plane or identity dependency.",
+        "Active routing means both have independent data.",
+        "Regions cannot use independent ingress."
+      ],
+      "correct": 0,
+      "explanation": "Shared dependencies can cross geographic boundaries. Draw and test the real dependency graph."
+    },
+    {
+      "question": "What must be separated in the status message?",
+      "options": [
+        "Confirmed numbers, unresolved hypotheses, and next update.",
+        "Dashboard colour and escalation title only.",
+        "The internal ticket number and the engineer’s opinion."
+      ],
+      "correct": 0,
+      "explanation": "State observed impact, what remains uncertain, and when more evidence will be available."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What pairs define restoration objectives?",
+      "back": "Time to usable service and age of the recoverable point."
+    },
+    {
+      "front": "What proves the backup works?",
+      "back": "An isolated restore with data, permissions and client path verified."
+    },
+    {
+      "front": "What is a rebuild dependency outside IaC?",
+      "back": "Reviewed artifacts, remote state, recovery identity, registry or backup access."
+    },
+    {
+      "front": "What multiplies retries?",
+      "back": "Nested attempts across caller layers."
+    },
+    {
+      "front": "What is the request error budget?",
+      "back": "Eligible events multiplied by the allowed unsuccessful fraction."
+    },
+    {
+      "front": "Which three telemetry signals answer trend, path and context?",
+      "back": "Metrics, traces and logs."
+    },
+    {
+      "front": "Who coordinates competing incident actions?",
+      "back": "The incident commander, with accountable technical owners."
+    },
+    {
+      "front": "What evidence closes a corrective action?",
+      "back": "An observed outcome meeting its written acceptance criterion."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Set the clocks",
+        "text": "A branch employee submits an intake request. The browser shows a timeout, but the team does not yet know whether the record committed. This is the difference between a technical outage and a business outcome. At Alder Public Services the session begins by naming what the service actually promises. An accepted intake record must be retrievable by the authorized staff member. A success response from a gateway helps, but retrieval is the part the person cares about. We need two clocks when the estate loses a failure domain. Recovery time objective is a target for elapsed interruption until the required service level returns. Recovery point objective is a target for how far back we can recover the work we had committed. Neither is a claim that the system always meets the target. We must measure both. In the exercise service stops at nine oh five. We declare at nine oh seven, restore a copy from nine oh one, and see verified recovery at nine twenty six. The elapsed interruption is twenty one minutes. The age of the recovered point is four minutes at the moment of failure. Some events in that gap might exist in another durable system. Reconcile the identifiers rather than quietly assuming they all vanished. Also do not reset the recovery clock at declaration. The user's outage began before the team had fully diagnosed it. A zone design protects against a zone fault only as far as all required components and paths let it. Two active regions still share risk if they depend on one identity service or privileged operator path. Warm standby requires capacity, a clear trigger, and a verified switch in write ownership. Dual active can reduce time to fail over but introduces decisions about data consistency, route choice, and conflicting writes. Before you move on, pause for fifteen seconds. Say the recovery time and the recovered point age from the example in different sentences. Then name one shared dependency which could invalidate a claim about geographic redundancy."
+      },
+      {
+        "title": "03:09 · Restore in isolation",
+        "text": "A backup job succeeded every night for a month. That is evidence that a job ran, and perhaps that storage accepted a copy. It does not establish that the team can recover the right state with the available credentials. Alder rebuilds an isolated network and service shell from reviewed declarations. The code describes the environment shape, access policies, and monitoring destination. Bootstrapping the tools still matters. The people doing recovery need access to the versioned code, the artifact registry, the recovery state and a scoped identity. A deployment system that lives only in the failed region may be the first thing to recover. Once the team has that path, it can launch a fenced restoration. The operators compare an expected manifest of intake identifiers with the recovered data. They check roles and attachments and then run the same request a client would use. A successful database import cannot tell us whether an attachment store reconnected or whether an audit role can see a record. This is proof at the service boundary, not just the infrastructure boundary. Only after validation do the owners allow writes and communicate how the system will handle missing identifiers. Test the recovery path again after major configuration changes. Storing copies under different controls may help if production access can delete or corrupt the live data. An ordinary replica can carry a mistaken update to a second place quickly. That is useful for a clean infrastructure failure, but it is not evidence that an older uncorrupted point remains accessible. Compare the available backup retention, region placement, state restoration time and permissions against your plan. Pause for fifteen seconds. If a restore job is green but the document belongs to a missing object store, what user outcome would you test and who must take responsibility for that missing state? Try to answer without naming a vendor tool first."
+      },
+      {
+        "title": "06:12 · Follow the feedback loop",
+        "text": "The incident begins when a storage dependency takes longer to answer. The gateway waits and retries. The client does the same. A request that originally needed one downstream attempt can now create many. A three attempt client and a three attempt gateway can generate nine downstream calls before any library decides to retry again. While demand grows, each worker spends longer waiting. Available capacity effectively falls. It is not enough to look at an average server response time. The service team measures successful eligible requests and queue age by operation and site. They compare a slow request trace with storage queue logs. The span locates the wait, the logs suggest pressure, and the population data shows who is affected. A stable dashboard average could obscure a bad tail. A successful HTTP response could hide a later retrieval error. Build an indicator from the outcome you actually promised. For twenty thousand eligible attempts and a ninety nine point nine percent target, the window permits twenty unsuccessful events. Sixteen consumes eighty percent of the budget. This gives teams shared language when deciding whether to pause a rollout or address reliability work. An agreement with another organization can have different terms, eligible population and consequences. It should be interpreted as written rather than inferred from the internal dashboard. To contain the outage, the operators bound attempts and split queues so a single source cannot consume every worker. They measure completion and queue age before and after. Adding another layer of retries or extending every timeout would make more work linger. Pause for fifteen seconds. Explain why a multi-layer retry maximum alone does not prove how many attempts actually happened. Then name the evidence that would tell you whether the containment reduced demand or merely dropped work silently."
+      },
+      {
+        "title": "09:11 · Close with evidence",
+        "text": "The team handling Alder's outage assigns an incident commander to set priorities and coordinate the response, a technical operator to apply a reversible change, and a communications lead to tell users what remains uncertain. When the vendor wants a restart and the platform team wants rollback, assigning one operation at a time preserves learning and reduces coordination risk. During containment we might know that two branches are failing, but not whether the failure will spread. A useful update names those facts, the next check and the next update time. It does not predict a recovery timestamp without evidence. Closing requires measured evidence that the user journey is healthy and that backlogs or lost work are understood. The after-action review is a separate learning opportunity. Ask why decisions appeared safe with the information responders had. The existing runbook might have made it seem reasonable to raise timeouts. Rather than filing a vague action to improve reliability, assign the retry rule to the team that owns request policy and give it a verification criterion. Re-run the failure with synthetic traffic. Confirm that unaffected flows stay within the objective, the queue does not grow indefinitely, and the affected flows have a documented response. Assign another owner for the data reconciliation or external message if needed. Keep the timeline, the evidence and the next test together. The teach-back is your chance to demonstrate the chain from detection through containment, recovery and improvement. Redraw it from memory, name the owner of every handoff, and explain what would stop you from declaring recovery. Pause for twenty seconds. Give the answer aloud using only an example and the evidence you would expect. Then look back at the gate criteria to see which handoff or trade-off you omitted."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "In 3–5 minutes, redraw Alert → Incident command → Containment → Recovery → Verified improvement. Use the synthetic 09:05 intake incident. State both recovery clocks, identify the retry loop, name an owner at each handoff, and describe the evidence that allows writes to resume.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Define both recovery objectives and distinguish indicator, objective and agreement."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Trace the retry and queue feedback loop and the ordered rebuild, restore and validation stages."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Name one common failure domain, one reversible containment trade-off, and one stopping condition."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Calculate the 21 minute interruption and four minute recovery point age, then name two client recovery checks and one follow-up test."
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "continuity",
+      "type": "reading",
+      "title": "Business continuity, high availability, and disaster recovery",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/reliability/concept-business-continuity-high-availability-disaster-recovery",
+      "section": "Recovery objectives and high availability",
+      "minutes": 8,
+      "why": "Connect the business recovery objectives to the platform failure boundaries."
+    },
+    {
+      "id": "recovery",
+      "type": "reading",
+      "title": "Architecture strategies for disaster recovery",
+      "publisher": "Microsoft Azure Well-Architected Framework",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/disaster-recovery",
+      "section": "Design for disaster recovery, test your plan",
+      "minutes": 8,
+      "why": "Compare recovery strategies and the evidence required for a recovery plan."
+    },
+    {
+      "id": "objectives",
+      "type": "reading",
+      "title": "Service level objectives",
+      "publisher": "Google SRE",
+      "url": "https://sre.google/sre-book/service-level-objectives/",
+      "section": "Terminology and choosing indicators",
+      "minutes": 7,
+      "why": "Understand why the event population and measurement point matter."
+    },
+    {
+      "id": "signals",
+      "type": "reading",
+      "title": "Signals",
+      "publisher": "OpenTelemetry",
+      "url": "https://opentelemetry.io/docs/concepts/signals/",
+      "section": "Traces, metrics, and logs",
+      "minutes": 5,
+      "why": "Check what each telemetry signal describes before picking a tool."
+    },
+    {
+      "id": "incident",
+      "type": "reading",
+      "title": "Incident response",
+      "publisher": "Google SRE Workbook",
+      "url": "https://sre.google/workbook/incident-response/",
+      "section": "The incident management process and incident command roles",
+      "minutes": 8,
+      "why": "See how coordination and operations are separated during a response."
+    },
+    {
+      "id": "learning",
+      "type": "reading",
+      "title": "Postmortem culture: learning from failure",
+      "publisher": "Google SRE",
+      "url": "https://sre.google/sre-book/postmortem-culture/",
+      "section": "What makes a good postmortem and blameless culture",
+      "minutes": 7,
+      "why": "Turn an incident into actions that can later be verified."
+    }
+  ],
+  "resourceNote": "Use the interactive recovery path for the visual walk. No external video is required for this session.",
+  "lab": {
+    "title": "Recover Alder intake on paper",
+    "cost": "Use these synthetic timestamps at your desk. Do not deploy any Azure resources.",
+    "setup": [
+      "Draw client, gateway, intake API and storage. Put the production site and recovery site on separate halves of the page.",
+      "Write the two objectives: 30 minutes RTO, 5 minutes RPO."
+    ],
+    "steps": [
+      "Mark impact at 09:05 and declaration at 09:07. Identify who is commanding and who will verify the customer path.",
+      "Select the 09:01 recovery point. List the approved code, credentials and external artifacts needed for an isolated recovery.",
+      "Record service validation at 09:26 after an authenticated read and attachment download. Compute both clocks and list unconfirmed intake IDs."
+    ],
+    "expected": [
+      "Elapsed time is 21 minutes. The recovery point is four minutes old at impact.",
+      "Write ownership has one documented approver and one verified end-to-end path."
+    ],
+    "breakFix": [
+      "Change the backup timestamp to 08:52. Explain why an identical cutover time cannot satisfy the loss objective.",
+      "Remove the recovery role’s access to the attachment store. Write the hold condition and the evidence to lift it."
+    ],
+    "teardown": [
+      "Reuse the diagram as a closed-book teach-back. Keep copies synthetic."
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "planDate": "2030-01-01",
+  "cohorts": [
+    {
+      "name": "Access cohort A",
+      "supportUntil": "2030-09-30",
+      "leadDays": 120,
+      "bufferDays": 60,
+      "runningRelease": "LAB-A1",
+      "targetRelease": "LAB-A3",
+      "rehearsedUpgradePath": ["LAB-A1", "LAB-A2", "LAB-A3"],
+      "featureEntitlementConfirmed": true,
+      "restoreRehearsed": true,
+      "recoveryAccessConfirmed": true
+    },
+    {
+      "name": "Branch cohort B",
+      "supportUntil": "2030-05-01",
+      "leadDays": 110,
+      "bufferDays": 30,
+      "runningRelease": "LAB-B1",
+      "targetRelease": "LAB-B3",
+      "rehearsedUpgradePath": ["LAB-B2", "LAB-B3"],
+      "featureEntitlementConfirmed": false,
+      "restoreRehearsed": false,
+      "recoveryAccessConfirmed": true
+    }
+  ]
+}

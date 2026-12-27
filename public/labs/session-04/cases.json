@@ -1,0 +1,48 @@
+{
+  "ready": {
+    "mode": "release",
+    "approved": {"scope": "alder-test", "revision": "revision-a", "stateVersion": "state-218"},
+    "observed": {"identityScope": "alder-test", "revision": "revision-a", "stateVersion": "state-218"},
+    "proposal": {"publicAccess": false, "actions": ["update"]}
+  },
+  "stale": {
+    "mode": "release",
+    "approved": {"scope": "alder-test", "revision": "revision-a", "stateVersion": "state-218"},
+    "observed": {"identityScope": "alder-test", "revision": "revision-a", "stateVersion": "state-219"},
+    "proposal": {"publicAccess": false, "actions": ["update"]}
+  },
+  "public-access": {
+    "mode": "release",
+    "approved": {"scope": "alder-test", "revision": "revision-a", "stateVersion": "state-218"},
+    "observed": {"identityScope": "alder-test", "revision": "revision-a", "stateVersion": "state-218"},
+    "proposal": {"publicAccess": true, "actions": ["update"]}
+  },
+  "wrong-scope": {
+    "mode": "release",
+    "approved": {"scope": "alder-production", "revision": "revision-a", "stateVersion": "state-218"},
+    "observed": {"identityScope": "alder-test", "revision": "revision-a", "stateVersion": "state-218"},
+    "proposal": {"publicAccess": false, "actions": ["update"]}
+  },
+  "drift": {
+    "mode": "observe",
+    "observed": {"readSucceeded": true, "retention": 60},
+    "proposal": {"retention": 30}
+  },
+  "observation-error": {
+    "mode": "observe",
+    "observed": {"readSucceeded": false},
+    "proposal": {"retention": 30}
+  },
+  "import": {
+    "mode": "import",
+    "approved": {"scope": "alder-test", "revision": "revision-b", "stateVersion": "state-218"},
+    "observed": {"identityScope": "alder-test", "revision": "revision-b", "stateVersion": "state-218", "objectId": "workspace-alpha"},
+    "proposal": {"publicAccess": false, "objectId": "workspace-alpha", "actions": ["import"]}
+  },
+  "import-mismatch": {
+    "mode": "import",
+    "approved": {"scope": "alder-test", "revision": "revision-b", "stateVersion": "state-218"},
+    "observed": {"identityScope": "alder-test", "revision": "revision-b", "stateVersion": "state-218", "objectId": "workspace-alpha"},
+    "proposal": {"publicAccess": false, "objectId": "workspace-alpha", "actions": ["import", "update"]}
+  }
+}

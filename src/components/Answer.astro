@@ -1,0 +1,10 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = 'Reveal model answer' } = Astro.props;
+---
+<details>
+  <summary>{label}</summary>
+  <div data-pagefind-ignore><slot /></div>
+</details>

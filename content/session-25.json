@@ -1,0 +1,697 @@
+{
+  "number": 25,
+  "title": "Encryption, network controls and audit evidence",
+  "description": "Trace protected traffic and stored copies, then close a synthetic regulated-workload finding with evidence.",
+  "connection": "Build on the risk and resilience framework and the hybrid path. Assign operating ownership to traffic barriers, certificate changes and audit decisions.",
+  "objectives": [
+    "Diagram transport terminations, authorised key use and restricted egress.",
+    "Choose positive and negative tests for an actual runtime path.",
+    "Record a finding’s accountable owner, closure evidence and approved retention."
+  ],
+  "minutes": [
+    {
+      "label": "Recall",
+      "minutes": 10
+    },
+    {
+      "label": "Study the lessons and diagrams",
+      "minutes": 32
+    },
+    {
+      "label": "Work the exercise",
+      "minutes": 20
+    },
+    {
+      "label": "Take the quiz",
+      "minutes": 13
+    },
+    {
+      "label": "Teach back and consolidate",
+      "minutes": 15
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "protected-flow",
+      "title": "Trace protection from client connection to retained data",
+      "alt": "A client uses an authenticated transport hop, an application authorises access, egress is restricted, and storage reads depend on managed identities and approved keys.",
+      "mermaid": "flowchart TB\n client[\"User or calling workload\"] -->|\"TLS connection\"| ingress[\"Ingress terminates TLS\"]\n ingress -->|\"New TLS connection\"| app[\"Application identity + authorisation\"]\n app -->|\"Approved identity and key use\"| data[\"Encrypted primary data + backups\"]\n app -->|\"Allowlisted external destination\"| egress[\"Egress control + logs\"]\n identity[\"Managed key service<br/>Version, access and recovery\"] --> data\n policy[\"Certificate lifecycle<br/>Issue, deploy, expire or replace\"] --> ingress\n policy --> app",
+      "steps": [
+        {
+          "title": "Trace trust at every termination",
+          "detail": "Confirm the client validates the expected name and that the next hop is protected where required.",
+          "focusNodes": [
+            "client",
+            "ingress",
+            "app",
+            "policy"
+          ]
+        },
+        {
+          "title": "Protect stored copies and their access",
+          "detail": "Check approved access to keys, old ciphertext or backup recovery paths, and auditable usage.",
+          "focusNodes": [
+            "identity",
+            "data"
+          ]
+        },
+        {
+          "title": "Control outgoing requests",
+          "detail": "Map resolved destinations and scope. Verify allowed functions and a blocked synthetic target through the actual route.",
+          "focusNodes": [
+            "app",
+            "egress"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finding-proof",
+      "title": "Close an audit finding on verified evidence",
+      "alt": "A finding goes from impact and owner to remediation, independent verification and time-bound retention of the resulting evidence.",
+      "mermaid": "flowchart TB\n assessment[\"Requirement + scoped observation\"] --> finding[\"Finding with owner, due date and impact\"]\n finding --> repair[\"Approved remediation + test plan\"]\n repair --> verify{\"Verification proves control works?\"}\n verify -->|\"No\"| finding\n verify -->|\"Yes\"| close[\"Closure decision + evidence lineage\"]\n close --> retention[\"Access-controlled retention + review\"]",
+      "steps": [
+        {
+          "title": "Describe the observed gap",
+          "detail": "State which requirement and which environment the observation covers. Record accountable owner and deadlines.",
+          "focusNodes": [
+            "assessment",
+            "finding"
+          ]
+        },
+        {
+          "title": "Remediate and retest the risk",
+          "detail": "Collect independent positive and negative results. A successful deployment may not prove control effectiveness.",
+          "focusNodes": [
+            "repair",
+            "verify"
+          ]
+        },
+        {
+          "title": "Retain the basis for closure",
+          "detail": "Link control, artefact, scope, test time and approver. Handle evidence according to approved retention and access controls.",
+          "focusNodes": [
+            "close",
+            "retention"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "6.1.3",
+      "title": "Map encryption, keys and certificate rotation",
+      "description": "Identify transport boundaries, stored copies, key access and certificate lifecycle.",
+      "tldr": [
+        "Protected transport ends where TLS is terminated.",
+        "At-rest encryption and access authorisation solve different problems.",
+        "Test rotation and recovery across all dependent clients and copies."
+      ],
+      "why": "Encryption assurances are only as actionable as the map of endpoints, identities, keys, validation and recovery paths behind them.",
+      "mechanism": "Inventory client-to-edge, edge-to-app and app-to-storage channels. Use established libraries and approved managed protocols with correct trust and hostname validation. Map encrypted primary data, backups and replica access. Assign distinct identities and restrict access to keys. Rotation plans need issuance and distribution for certificates, and a verified plan for data encrypted under earlier key versions. Test dependent clients and restore before retiring required key material.",
+      "diagram": "protected-flow",
+      "diagramFocus": "Locate each TLS termination separately. Draw which identity uses the data encryption keys and when.",
+      "example": "Alder terminates TLS at the ingress and establishes a second validated TLS connection to the app. The app uses a managed storage identity. During certificate rotation, operators test that the served name, trust chain, east-west handshake and restore of historical data still work.",
+      "explain": "Describe which hop a client’s TLS connection protects and why rotation needs a separate backup question.",
+      "references": [
+        "keys",
+        "tls",
+        "controls"
+      ],
+      "concepts": [
+        {
+          "term": "TLS",
+          "meaning": "Transport Layer Security. It protects a connection and provides authentication according to the applied configuration."
+        },
+        {
+          "term": "Certificate",
+          "meaning": "A signed binding that clients can validate against trusted authorities, names, validity and policy."
+        },
+        {
+          "term": "Key lifecycle",
+          "meaning": "Generation, protection, authorised use, rotation, archival or retirement according to purpose and recovery dependencies."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Provider-managed keys",
+          "benefit": "Reduces operator burden",
+          "cost": "Less direct lifecycle control and customer-managed policy flexibility",
+          "when": "When applicable policy and operating requirements are met"
+        },
+        {
+          "option": "Customer-managed keys",
+          "benefit": "Adds control over usage permission and lifecycle",
+          "cost": "Key errors or unavailable access can disrupt restore and service",
+          "when": "When evidence and separation requirements justify the operating cost"
+        }
+      ],
+      "failure": {
+        "scenario": "After cert deployment, health checks pass but internal clients reject the new issuer.",
+        "decision": "Use the previous approved certificate if still valid and safe, or repair the approved issuer chain and distribution. Inspect clients from each affected trust store.",
+        "resolution": "Confirm trusted name and chain in multiple representative paths and update automation to validate issuer changes before rollout."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Does HTTPS at the public edge prove every backend hop is encrypted?",
+          "answer": "No. Inspect transport and peer verification for each hop after termination."
+        },
+        {
+          "kind": "Concept",
+          "question": "What can at-rest encryption protect against?",
+          "answer": "Depending on threat model, exposure of stored media or ciphertext. It cannot replace authorised use controls when a service decrypts data."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A quarterly restore uses data encrypted under an older key. What must continue to work?",
+          "answer": "Authorised decryption or a verified migration of the old data, with the applicable version and restore dependencies available."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A valid certificate for an unexpected host is served. What should the client do?",
+          "answer": "Reject identity validation unless the configured expected name and certificate bind the intended peer."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you prove rotation without interrupting high-risk workloads?",
+          "answer": "Inventory trust stores, stage supported overlap, check naming and health across representative paths, then retire old material under authorised procedure."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Describe which hop a client’s TLS connection protects and why rotation needs a separate backup question."
+      ]
+    },
+    {
+      "id": "6.1.4",
+      "title": "Control access and egress at useful boundaries",
+      "description": "Specify what enters, what may leave and the test that proves each restriction.",
+      "tldr": [
+        "Private addressing changes reachability.",
+        "Resource access still requires identity and policy.",
+        "Test egress from the actual workload path."
+      ],
+      "why": "An apparently isolated subnet can still use shared name resolution, connectors, private endpoint paths or public egress that policy never reviewed.",
+      "mechanism": "Draw allowed ingress, east-west paths and egress for each component. Assign cloud network and workload policies to enforcement points. Confirm the service’s public setting and split DNS behavior separately from private endpoints. Establish egress through the intended path, with a default policy and monitored allowed destinations. Test from each representative workload identity and network segment.",
+      "diagram": "protected-flow",
+      "diagramFocus": "Follow the app-to-data and app-to-egress edges, then identify exactly where an unauthorised flow should stop.",
+      "example": "Alder allows the app to reach a private data service and a synthetic approved update mirror. Client-facing users cannot reach the data service directly. A limited egress rule set permits named workload paths and a controlled negative test against a reserved synthetic domain.",
+      "explain": "Explain how a name resolution result, public access setting and workload identity each influence the same data request.",
+      "references": [
+        "network",
+        "controls"
+      ],
+      "concepts": [
+        {
+          "term": "Segmentation",
+          "meaning": "Separating workload groups or trust domains with controlled communication paths."
+        },
+        {
+          "term": "Private endpoint",
+          "meaning": "A service access mechanism exposed at a private IP within an applicable network design."
+        },
+        {
+          "term": "Egress control",
+          "meaning": "A policy enforcement mechanism for outbound flows, often combined with routing, destination restrictions and telemetry."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Central egress inspection",
+          "benefit": "Shared policy and telemetry for multiple segments",
+          "cost": "Introduces capacity, route and availability considerations",
+          "when": "When teams can operate a shared service boundary"
+        },
+        {
+          "option": "Service-specific egress control",
+          "benefit": "Permits narrowly defined workload paths",
+          "cost": "Harder to normalise across service types",
+          "when": "When workloads require materially different access or routing"
+        }
+      ],
+      "failure": {
+        "scenario": "A private endpoint was added but an unauthorised source can still use a public endpoint.",
+        "decision": "Check actual public network settings and identity controls independently of private DNS and routing.",
+        "resolution": "Confirm both private access and the public denial expected by design. Retest from representative networks and record which control enforces each outcome."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Does a private endpoint inherently disable public access for a service?",
+          "answer": "No universal rule. Verify the explicit service setting and its behavior from a relevant origin."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why test from the runtime subnet?",
+          "answer": "Management workstation DNS and routes may differ from the app’s actual path."
+        },
+        {
+          "kind": "Scenario",
+          "question": "An expected egress denial is absent in logs. Is the traffic allowed?",
+          "answer": "Find the actual route and the control’s coverage. Traffic may not have reached the intended enforcement point or logging may be misconfigured."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Blocking internet traffic breaks dependency bootstrap. What next?",
+          "answer": "Identify the destination and required method, compare alternatives such as a vetted internal mirror, and seek an approved scoped exception where appropriate."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you verify restricted storage access?",
+          "answer": "Test the approved identity on the private path and prove denials for unauthorised identity or origin, then check resulting evidence."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Explain how a name resolution result, public access setting and workload identity each influence the same data request."
+      ]
+    },
+    {
+      "id": "6.3.2",
+      "title": "Remediate and verify audit findings",
+      "description": "Translate an observation to an owned action and independent closure evidence.",
+      "tldr": [
+        "Record requirement, impact, owner and scope.",
+        "Separate remediation deployed from control verified.",
+        "Review reopened or accepted risks explicitly."
+      ],
+      "why": "A ticket closed after someone posts a config diff can leave the same exposure reachable through an untested path.",
+      "mechanism": "Record the source requirement, risk, affected components and evidence. Identify an accountable remediation owner and closure authority. Write a test before implementing. Depending on materiality, arrange independent validation. Link before-and-after scope, time and positive and negative test evidence. Unresolved risk gets reassessment, approved time-limited exception or continued remediation under the governing process.",
+      "diagram": "finding-proof",
+      "diagramFocus": "At the verification decision, trace how an observed denial and required success prove the intended behavior.",
+      "example": "An assessor finds that three legacy export paths can reach Alder’s public storage endpoint. The service owner restricts public network access and verifies the expected denials from all three origins. The permitted private job succeeds and logs its outcome. An independent reviewer records the relevant scope and closure proof.",
+      "explain": "Specify evidence you would accept to close a network exposure finding and identify who judges it.",
+      "references": [
+        "assess",
+        "controls",
+        "sector"
+      ],
+      "concepts": [
+        {
+          "term": "Finding",
+          "meaning": "A scoped observation that a requirement, designed control or assessed expectation was not met."
+        },
+        {
+          "term": "Remediation plan",
+          "meaning": "An owned set of actions, due dates and expected evidence to address an observation."
+        },
+        {
+          "term": "Verification",
+          "meaning": "Testing whether the mitigated risk or requirement now meets the defined success criteria."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Fix and verify",
+          "benefit": "Potentially removes the root exposure",
+          "cost": "May require phased implementation and retesting",
+          "when": "When viable within the response window"
+        },
+        {
+          "option": "Time-limited risk acceptance",
+          "benefit": "Gives a bounded decision while remediation is blocked",
+          "cost": "Exposure remains and needs monitoring",
+          "when": "When authorised owners can explain residual risk and expiry"
+        }
+      ],
+      "failure": {
+        "scenario": "A developer closes the ticket with a screenshot from the portal, but a workload can still use another endpoint.",
+        "decision": "Reopen the finding and trace paths, name resolution, service settings and identity from the actual origin.",
+        "resolution": "Verify all scoped cases, capture test IDs and record the independent decision with policies and versions."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is the minimum content of a useful finding?",
+          "answer": "Requirement, observed gap, affected scope, impact and evidence, followed by owner and next decision."
+        },
+        {
+          "kind": "Concept",
+          "question": "Does fixing a config close the action immediately?",
+          "answer": "Only when the governing closure criteria are met and meaningful validation shows the required behavior."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A new service path was omitted from a test. What next?",
+          "answer": "Validate whether the omitted path is in scope. Reopen or expand verification where needed."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Who accepts an unresolved material risk?",
+          "answer": "A role with delegated authority accepts, documents residual risk and sets time limits or conditions."
+        },
+        {
+          "kind": "Design",
+          "question": "What makes closure evidence reproducible?",
+          "answer": "Known environment, date, version, method, raw or protected retained observations and identifiable reviewer and decision."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Specify evidence you would accept to close a network exposure finding and identify who judges it."
+      ]
+    },
+    {
+      "id": "6.3.3",
+      "title": "Make regulated design decisions defensible",
+      "description": "Trace governing expectations to technical controls and retain usable evidence.",
+      "tldr": [
+        "Obtain an approved interpretation for the actual scope.",
+        "Translate outcomes to verifiable implementation and operating evidence.",
+        "Retain only the evidence needed under approved policy."
+      ],
+      "why": "A framework citation or vendor certification cannot establish the actual evidence for your workload.",
+      "mechanism": "Take the accountable policy or compliance owner’s scoped interpretation and map it to design and operating checks. Assign reviewers and a retention and access policy. Store auditable identifiers, timestamps, configuration fingerprints, observations and approvals while avoiding unnecessary sensitive data. Test retrieval and evidence integrity, and track exceptions with authority and expiry. Assess vendor statements for service and responsibility scope.",
+      "diagram": "finding-proof",
+      "diagramFocus": "Focus on the arrows linking the initial requirement, scoped observation, verified closure and retained lineage.",
+      "example": "Alder’s synthetic policy requires reviewing outbound data paths quarterly. The owner records a data-flow version, test time, approved flows, a denied probe, change ticket and reviewer. Record retention duration is set by the approved synthetic schedule. The test omits personal records and still demonstrates whether the outbound controls work.",
+      "explain": "Connect an approved control objective to the topology and explain how a reviewer can retrieve evidence a year later.",
+      "references": [
+        "assess",
+        "controls",
+        "sector"
+      ],
+      "concepts": [
+        {
+          "term": "Control objective",
+          "meaning": "The outcome a safeguard is intended to achieve, such as limiting outbound disclosure."
+        },
+        {
+          "term": "Evidence lineage",
+          "meaning": "The links from a requirement to design, deployed state, observation, period and signed decision."
+        },
+        {
+          "term": "Evidence retention",
+          "meaning": "Keeping relevant records for approved time, access and disposal conditions to support later verification."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Centrally operated evidence service",
+          "benefit": "Consistent policy, search and access governance",
+          "cost": "Requires good identity metadata and can centralise sensitive records",
+          "when": "When retention rules and ownership can be applied consistently"
+        },
+        {
+          "option": "Lifecycle-linked workload evidence",
+          "benefit": "Preserves context and enables focused access",
+          "cost": "May fragment cross-service review",
+          "when": "When centrally discoverable indexes and clear owners maintain traceability"
+        }
+      ],
+      "failure": {
+        "scenario": "A vendor report covers the storage service but excludes the workload configuration.",
+        "decision": "Map control responsibility and ask for customer-side evidence for the excluded configuration and data flow.",
+        "resolution": "Demonstrate operation and keep decision and test references. Validate what the vendor report actually establishes."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Is a compliance framework a universal legal requirement?",
+          "answer": "No. Apply the actual regulator, contract and jurisdiction only after accountable scope and interpretation. Use public samples as examples."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does a design diagram prove?",
+          "answer": "Documented intent. Pair it with deployment and observation evidence for operating effectiveness."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A log includes customer data irrelevant to the finding. What should retention do?",
+          "answer": "Apply approved data minimisation, handling and preservation rules. Retain the necessary evidence and controlled reference."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Vendor assurances cover the platform. What evidence does the operator still need?",
+          "answer": "Evidence for customer-controlled identities, configurations, operations or decisions left outside provider scope."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you make a network control defensible after staff turnover?",
+          "answer": "Record requirements, approved scopes, versioned changes, repeatable tests, evidence location, reviewer and documented retention."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Connect an approved control objective to the topology and explain how a reviewer can retrieve evidence a year later."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "keys",
+      "title": "Recommendation for Key Management: Part 1 – General",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+      "section": "Abstract and key management functions in the publication",
+      "minutes": 6,
+      "why": "Defines cryptographic key protection and lifecycle considerations for approved mechanisms.",
+      "type": "reading"
+    },
+    {
+      "id": "tls",
+      "title": "The Transport Layer Security Protocol Version 1.3",
+      "publisher": "RFC Editor",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+      "section": "Introduction and authentication overview",
+      "minutes": 5,
+      "why": "Describes authentication and protection for one established protocol. Use a maintained library or managed service.",
+      "type": "reading"
+    },
+    {
+      "id": "network",
+      "title": "Architecture strategies for networking and connectivity",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/security/networking",
+      "section": "Segmentation, private connectivity and traffic controls",
+      "minutes": 6,
+      "why": "Shows how to connect network boundaries to explicit ingress and egress paths.",
+      "type": "reading"
+    },
+    {
+      "id": "assess",
+      "title": "Assessing Security and Privacy Controls in Information Systems and Organizations",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+      "section": "Abstract; assessment methodology in the publication",
+      "minutes": 6,
+      "why": "Explains using evidence and assessment procedures to test whether controls work.",
+      "type": "reading"
+    },
+    {
+      "id": "controls",
+      "title": "Security and Privacy Controls for Information Systems and Organizations",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "section": "Control families and plan of action and milestones (CA-5) in the publication",
+      "minutes": 5,
+      "why": "Places remediation plans and evidence within an adaptable control catalogue.",
+      "type": "reading"
+    },
+    {
+      "id": "sector",
+      "title": "Guideline B-13: Technology and Cyber Risk Management",
+      "publisher": "OSFI",
+      "url": "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/technology-cyber-risk-management",
+      "section": "Governance and risk management; technology operations and resilience",
+      "minutes": 6,
+      "why": "Provides a public example for federally regulated financial institutions in Canada. Applicability is for accountable specialists to determine.",
+      "type": "reading"
+    }
+  ],
+  "resourceNote": "Use the guided diagrams and audio with the sample evidence pack. Official readings discuss controls and assessment for their stated audiences.",
+  "lab": {
+    "title": "Close a synthetic finding about data egress",
+    "cost": "No cloud tenant, credentials, network traffic or real data required.",
+    "setup": [
+      "Use the Alder diagram. Assume an approved synthetic control requiring private access for one storage service and egress only to an approved update mirror."
+    ],
+    "steps": [
+      "List the scoped workloads, origin networks, certificate endpoints, data locations and allowed destinations.",
+      "Write positive tests for authorised private storage and the mirror, and denial tests for unauthorised public storage and an unapproved destination.",
+      "Capture a fictional remediation and the expected test evidence, owner, reviewer and retention reference."
+    ],
+    "expected": [
+      "The result records that the expected access succeeds while scoped unauthorised access is refused at a known boundary.",
+      "A reviewer can reproduce the result from the evidence without personal records or unrestricted credentials."
+    ],
+    "breakFix": [
+      "A public-access denial is missing in the second region. Reopen the scoped finding and state the next observation to collect."
+    ],
+    "teardown": [
+      "Save only your synthetic diagram, tests and closure decision. No running resources were created."
+    ]
+  },
+  "quiz": [
+    {
+      "question": "Which evidence establishes protected transport after a proxy termination?",
+      "options": [
+        "The external certificate alone",
+        "Independent verification of the proxy-to-app connection and intended peer",
+        "A green storage portal"
+      ],
+      "correct": 1,
+      "explanation": "Each terminated connection needs separate protection and authentication evidence where required."
+    },
+    {
+      "question": "What should a managed key rotation preserve?",
+      "options": [
+        "Authorised recovery for earlier encrypted versions or verified migration",
+        "An unlimited wildcard identity",
+        "Storage snapshots without access controls"
+      ],
+      "correct": 0,
+      "explanation": "Older ciphertext may depend on earlier keys. Test access and recovery before retiring required material."
+    },
+    {
+      "question": "A private endpoint was created and the app resolves it. What can you conclude about public access?",
+      "options": [
+        "All public ingress must be allowed",
+        "No firewall logs are needed",
+        "The public access behavior still needs independent configuration and testing"
+      ],
+      "correct": 2,
+      "explanation": "Private resolution does not universally disable a public service endpoint."
+    },
+    {
+      "question": "Which egress test is strongest?",
+      "options": [
+        "Following the topology on paper",
+        "Testing approved and blocked destinations from the actual runtime path",
+        "Seeing a successfully provisioned firewall"
+      ],
+      "correct": 1,
+      "explanation": "Use representative source identity, network and observed decisions at the intended boundary."
+    },
+    {
+      "question": "When is a finding closed?",
+      "options": [
+        "When the authorised reviewer accepts verified control evidence",
+        "As soon as a config change enters source control",
+        "When its date passes"
+      ],
+      "correct": 0,
+      "explanation": "Implementation and verified closure are separate decision points."
+    },
+    {
+      "question": "What is an accepted residual risk?",
+      "options": [
+        "A confirmed absence of remaining impact",
+        "A reason not to capture supporting evidence",
+        "An authorised, documented exposure decision with monitoring and review or expiry"
+      ],
+      "correct": 2,
+      "explanation": "Acceptance makes the exposure explicit and time-bounded where required."
+    },
+    {
+      "question": "Which is evidence of operating effectiveness?",
+      "options": [
+        "A log and a reproducible scoped test result from actual controls",
+        "A marketing description of a feature",
+        "An architecture slide without deployment proof"
+      ],
+      "correct": 0,
+      "explanation": "Test evidence links the operating behavior to the stated objective and scope."
+    },
+    {
+      "question": "What is the appropriate retention rule?",
+      "options": [
+        "Store all raw logs forever",
+        "Follow approved retention, minimisation, authorised access and applicable preservation instructions",
+        "Delete every record after the ticket is closed"
+      ],
+      "correct": 1,
+      "explanation": "Evidence requirements, sensitivity and owner-approved schedules govern retention."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "TLS termination",
+      "back": "End of one protected connection; a backend connection is evaluated separately."
+    },
+    {
+      "front": "Key retirement",
+      "back": "Coordinate with old ciphertext, backup recovery and approved retention."
+    },
+    {
+      "front": "Private access",
+      "back": "Private addressing and routing do not establish identity and all public-access settings."
+    },
+    {
+      "front": "Effective egress evidence",
+      "back": "Observed allow and deny tests from the intended runtime segment and enforcement point."
+    },
+    {
+      "front": "Finding closure",
+      "back": "Remediation plus confirmed scoped control behavior and an authorised decision."
+    },
+    {
+      "front": "Operating evidence",
+      "back": "Results from deployed controls, relevant scope and time, connected to the objective and reviewer."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Three kinds of evidence",
+        "text": "Consider a synthetic workload called Alder Records. It exposes a client application and stores electronic records. During design review, three questions come up. Does encryption cover every required hop and retained copy? Can a workload communicate with only the places it needs? Could another reviewer reproduce our evidence after the next release? These questions use different facts. A protocol negotiation tells you something about an individual connection. A deployment diff records a configuration decision. A test outcome from the right place verifies an operating outcome. Follow the protected flow diagram across the client, ingress, app, storage and approved external destinations. As you pass each arrow, ask what the attacker or operator can access at that boundary, what evidence you have and who owns it. The examples in this discussion are deliberately synthetic, including the sample retention decision."
+      },
+      {
+        "title": "01:03 · Follow transport through a termination",
+        "text": "The client establishes Transport Layer Security to the ingress for records dot alder dot example. Its library verifies the certificate chain and expected name using an approved configuration. Suppose the ingress terminates the connection. At that point the proxy can process the decrypted request. The proxy then opens another connection to the app. The external certificate establishes neither encryption nor peer validation on that new hop. The diagram contains a separate TLS arrow. The security objective and design specify which components must validate each other and how. A correct encryption design also respects usage and authorisation. After an encrypted response crosses the wire, the identity presenting the request still needs permission to read a record. [Pause for 15 seconds.] Draw the two TLS endpoints and name which system can read the plain request between the connections. Then ask what evidence would confirm peer identity on the backend leg. A health request sent directly from an operator's browser reaches a different boundary. For the actual path, observe the proxy's connection outcome using its deployed trust configuration and validate from a representative request. Include planned redundancy too. A backup service that lacks the intended certificate trust or key access can fail when the primary path is gone."
+      },
+      {
+        "title": "02:46 · Certificate and key operations",
+        "text": "A certificate has a set of validity conditions, so plan for renewal and replacement. A new certificate chain can be delivered to an endpoint that works for modern clients and fails for a branch application with an older trust store. Stage supported overlap, test actual clients and measure failure before attempting to retire the previous certificate. Key management has a different lifecycle. Stored data and backups can depend on older key versions until they are re-encrypted, retired or retained under the applicable plan. Authorised recovery requires the correct access and available keys at the time of restore. Consider provider-managed versus customer-managed choices in the context of the actual service. A managed key option may make the process simpler. A customer-managed option can add lifecycle controls and extra dependencies, where supported. Verify the selected service’s current details and be explicit about who can grant, use, rotate or retire a key. [Pause for 10 seconds.] Describe one scenario where revoking a key protects data and one scenario where the same action prevents a needed restore."
+      },
+      {
+        "title": "04:09 · Apply network segmentation to a real flow",
+        "text": "The app reads the records through an approved private path. The users reach the app frontend and do not need a direct connection to storage. The app also needs to fetch updates from one permitted destination. Map how each connection resolves a name, which next hop it uses, where enforcement happens, which identity is involved and which logs confirm the decision. A private endpoint can coexist with a public interface in a provider service, so verify the service's explicit public access behavior. Test from runtime origin, because a management workstation may use a different resolver or route. An expected egress block can be demonstrated with a designated synthetic test destination. Pair it with a permitted fetch. Both results matter: the first proves restriction and the second guards against disabling required operation. Inspect actual decision logs or a scoped observation rather than assuming the control worked if a request merely timed out. [Pause for 10 seconds.] Where would you look if the firewall has no log for the denied test? Verify the effective route and whether the log settings cover what you are testing."
+      },
+      {
+        "title": "05:33 · An audit finding is a scoped observation",
+        "text": "Switch to the audit diagram. An assessor demonstrates that legacy exports from three origins can reach a public data endpoint. Record the control objective, affected environments, exact observation, time and consequence. Assign a service owner or another role with explicit responsibility to remediate. Get approval for the scoped change and define closure conditions before running it. In this case, record rejections for all three origins and prove the authorised private job succeeds. Use clocks and identities that let you correlate the events without retaining real records. An independent verifier, for a finding that calls for one, checks the scope applies and the results support closure. If an omitted path still reaches the endpoint, reopen the finding and investigate it. If the fix needs another release cycle, ask the approved risk authority to decide on a time-limited exception with residual risk, monitoring and a review date. Retain the effect of the exception as a live decision the service owner can understand. A reviewer should be able to see which origin paths are still permitted unintentionally, whether they are active and which temporary safeguard bounds the remaining risk. If later tests establish full remediation, preserve the original baseline and explain when the exception ended. That history can matter if a different deployment later produces the same symptom."
+      },
+      {
+        "title": "07:05 · When the environment is regulated",
+        "text": "Apply actual requirements using accountable legal, privacy and compliance owners. Sector guidance can show the kinds of questions to ask. In Canada, the banking regulator's B-13 technology and cyber risk guidance is a public example for its own audience. Do not apply a sector document to a workload simply because a superficially similar organisation used it. Translate a confirmed requirement into control objectives and ownership, then attach design, deployment and operating evidence. If a vendor report covers the underlying storage platform, determine which configuration and identity controls remain your responsibility. Define how much evidence to keep and who can access it. Record test IDs, timestamps, configuration references and reviewer decisions, keeping personal record content out of artifacts that do not need it. Test that another reviewer can locate and interpret the evidence after staff change. An inaccessible evidence archive is a poor answer to a new assessment, even if the control is currently working. If evidence depends on an ephemeral dashboard, keep an approved export or immutable reference and a small explanation of its scope and field definitions. Someone outside the original team should be able to reproduce the test and know where access approval is required. This is why an evidence design includes an owner and a retrieval exercise as well as a tool."
+      },
+      {
+        "title": "08:39 · Decide and rehearse the evidence handoff",
+        "text": "Tell the story in three minutes. State what data the workload holds and which boundaries require protection. Explain how the validated transport legs, stored copy protection and restricted egress cooperate. Name the risk that remains and the test that measures it. Now suppose the next release changes the proxy’s certificate issuer and adds an external connector. Define the identities, paths and data classes to review. Identify which tests you would rerun from each environment and what evidence you would keep. [Pause for 30 seconds.] Choose one accountable owner and one independent verifier for the changed scope. Finish with the exact observation that allows closure and the one that would reopen the finding. If you can name those before deployment, your architecture is easier to audit, easier to operate and easier to hand over to the next reviewer."
+      },
+      {
+        "title": "10:04 · Applied checkpoint",
+        "text": "Review a second finding as a teaching case. A deployment pipeline now accepts a connector settings change. The connector sends operational export events and is authorised to talk to one destination. Its test passes because the new connector reaches the destination, but nobody verifies its outgoing data fields or fallback route. If the approved control requires limiting disclosure, you must prove both who the connector reaches and what it sends. Use synthetic test payloads to observe expected metadata and confirm that record contents are absent. Check route and policy observations from the runtime boundary. Check which identity authorises the sending operation. Separate the test for workload reachability from the handling and retention test for the receiving endpoint. This gives the control owner a stronger basis for assessing impact if a destination is later reconfigured. Ensure evidence does not itself create a new disclosure path through copying sensitive payloads into unrestricted tickets or logs.\n\nWrite a proposed good result for the test and a result that would make the independent reviewer reopen the finding. Name which owner decides on a temporary exception if a verified correction needs additional time. [Pause for 45 seconds.]"
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "Explain how Alder protects one record in transit and at rest, controls outbound reachability and proves one audit finding is ready to close.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Name the separate connections, stored copies and verification dependencies."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Trace which policy protects an allowed or denied traffic path."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Separate evidence of change from verification of effectiveness and retain only approved evidence."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Give one reproducible synthetic closure test with owner, scope and decision."
+      }
+    ]
+  }
+}

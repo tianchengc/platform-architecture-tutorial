@@ -1,0 +1,571 @@
+{
+  "number": 28,
+  "title": "Build a skills plan and choose credentials",
+  "description": "Turn a capstone shortfall into a dated practice plan and compare Azure architecture, FinOps and ITIL learning against the role you want.",
+  "connection": "Session 12 produced a capstone repair list. This supplement turns the largest remaining gap into a work sample, a feedback cycle and an optional credential path.",
+  "minutes": [
+    {
+      "label": "Retrieve one capstone evidence gap",
+      "minutes": 7
+    },
+    {
+      "label": "Trace the two diagrams and read the lessons",
+      "minutes": 16
+    },
+    {
+      "label": "Read current issuer pages for scope and prerequisites",
+      "minutes": 16
+    },
+    {
+      "label": "Build a 30-day plan and work sample",
+      "minutes": 29
+    },
+    {
+      "label": "Check the quiz and score a changed scenario",
+      "minutes": 16
+    },
+    {
+      "label": "Give a two-part teach-back",
+      "minutes": 6
+    }
+  ],
+  "objectives": [
+    "Score an architectural work sample against a concrete rubric and prioritize one skill gap.",
+    "Name a small practice exercise, evidence, reviewer and changed-scenario verification.",
+    "Explain what Microsoft Azure architecture, FinOps Practitioner and ITIL Foundation assessments cover and which evidence still needs a practical exercise.",
+    "Sequence optional credential preparation around the job need and current official requirements."
+  ],
+  "diagrams": [
+    {
+      "id": "evidence-to-development",
+      "title": "Convert a weak design outcome into a development plan",
+      "alt": "A role task is tied to a consequence and a visible rubric. A first attempt provides a baseline. Targeted practice produces an artifact. A reviewer scores a changed scenario. Failed criteria create revised practice and a repeat date.",
+      "mermaid": "flowchart TB\n    task[\"Role task · stakeholder and consequence\"]\n    rubric[\"Acceptance criteria and baseline performance\"]\n    priority[\"Choose the highest-impact evidence gap\"]\n    practice[\"Small exercise and reviewable artifact\"]\n    transfer{\"Meet criteria in a changed scenario?\"}\n    revise[\"Target the failure and repeat\"]\n    close[\"Record result, scope and next independent check\"]\n    task --> rubric --> priority --> practice --> transfer\n    transfer -->|Not yet| revise --> practice\n    transfer -->|Yes| close\n",
+      "steps": [
+        {
+          "title": "Start from the job you need to perform",
+          "detail": "Choose a specific decision and write what a reviewer would observe from a strong outcome.",
+          "focusNodes": [
+            "task",
+            "rubric"
+          ]
+        },
+        {
+          "title": "Schedule one practice and one artifact",
+          "detail": "Choose a deadline, expected evidence, time budget and a reviewer.",
+          "focusNodes": [
+            "priority",
+            "practice"
+          ]
+        },
+        {
+          "title": "Verify transfer",
+          "detail": "Change a branch, dependency or service objective. Revisit when the resulting gap is visible in the new scenario.",
+          "focusNodes": [
+            "transfer",
+            "revise",
+            "close"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "credential-and-practice",
+      "title": "Three skill areas need different proof",
+      "alt": "Alder’s architecture gap may fit Microsoft Azure design learning, with a private connectivity and recovery artifact. A cost decision may fit FinOps learning, with reconciled allocation evidence. An operating handoff may fit ITIL learning, with a service value stream and tested response responsibilities. All feed a local role assessment.",
+      "mermaid": "flowchart TB\n    task[\"Which role outcome needs evidence?\"]\n    azure[\"Azure architecture · cloud and hybrid design\"]\n    finance[\"FinOps · technology cost and value decisions\"]\n    service[\"ITIL · service and product management\"]\n    change[\"Azure design decision and validated path\"]\n    cost[\"Scoped cost allocation and unit measure\"]\n    ops[\"Service handover and incident rehearsal\"]\n    review[\"Reviewer tests fit to a new project constraint\"]\n    task --> azure --> change --> review\n    task --> finance --> cost --> review\n    task --> service --> ops --> review\n",
+      "steps": [
+        {
+          "title": "Separate the three role outcomes",
+          "detail": "Writing a safe landing-zone design, reconciling costs and operating a service involve different evidence.",
+          "focusNodes": [
+            "task",
+            "azure",
+            "finance",
+            "service"
+          ]
+        },
+        {
+          "title": "Pair study with a real work sample",
+          "detail": "Use an approved or synthetic design exercise that shows the decision in context.",
+          "focusNodes": [
+            "change",
+            "cost",
+            "ops"
+          ]
+        },
+        {
+          "title": "Prove transfer to another scope",
+          "detail": "Ask a reviewer to change a constraint and see whether you can still choose and validate a sound response.",
+          "focusNodes": [
+            "review"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "10.3.1",
+      "title": "Turn an evidence gap into a practice plan",
+      "description": "Define the role task, measure the baseline, then train what actually needs work.",
+      "tldr": [
+        "Prioritize gaps by effect on delivery and operations, frequency and uncertainty of the current evidence.",
+        "Use an observable task and a fixed rubric rather than confidence alone.",
+        "Set a practice deadline, reviewed artifact and transfer check before calling the capability improved."
+      ],
+      "why": "A generic training list can consume study time while the learner still cannot make the decision an architect is accountable for.",
+      "concepts": [
+        {
+          "term": "Role task",
+          "meaning": "A concrete action in context, such as designing two branch access paths with verifiable failover."
+        },
+        {
+          "term": "Evidence gap",
+          "meaning": "The distance between existing observed performance and the outcome a role demands."
+        },
+        {
+          "term": "Transfer test",
+          "meaning": "A repeat assessment with a meaningful changed constraint, used to check that learning applies beyond the practiced example."
+        }
+      ],
+      "mechanism": "Alder reviews three work samples. The learner draws the healthy private path, estimates monthly spend, and describes an on-call escalation. On a changed branch fault, they misidentify the DNS owner and have no independent alert acknowledgement. The team uses four binary criteria and plans the most urgent missing evidence first.",
+      "diagram": "evidence-to-development",
+      "diagramFocus": "At the rubric, specify which parts of the task the reviewer can actually observe. Trace how the result changes the next exercise.",
+      "tradeoffs": [
+        {
+          "option": "Use self-rating for a first inventory",
+          "benefit": "Fast and cheap for identifying likely problems.",
+          "cost": "Confidence does not demonstrate the expected behavior.",
+          "when": "You need to decide what to assess first."
+        },
+        {
+          "option": "Review a bounded work sample",
+          "benefit": "Directly tests decisions, evidence and communication.",
+          "cost": "Needs a realistic scenario, clear rubric and reviewer time.",
+          "when": "A skill affects a release, recovery path or operating decision."
+        }
+      ],
+      "example": "An architect records one hour for a DNS counterexample and 30 minutes for review. The reviewer changes the affected branch and asks for one allowed and one denied request, the owner of the repair, and a repeat test.",
+      "failure": {
+        "scenario": "The learner can repeat their memorized diagram but cannot diagnose the changed branch.",
+        "decision": "Do you close the gap?",
+        "resolution": "Preserve the first pass as scenario-specific. Revise the exercise toward resolver placement, affected-scope evidence and ownership, then test another topology."
+      },
+      "explain": "Describe your target decision, baseline, missing proof, practice and transfer check in two minutes.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What distinguishes a skill statement from a training outcome?",
+          "answer": "The skill describes an action you can perform in context. A completed class alone is one observation about study."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why separate essential and optional skills?",
+          "answer": "The consequence or frequency of a missed task should shape the order you practice and obtain feedback."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A candidate scores well on concepts but cannot choose the next test. What should the practice target?",
+          "answer": "A timed work sample that presents two possible failure sites and requires a discriminating observation."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A reviewer can spend ten minutes. How do you use it?",
+          "answer": "Give one rubric and a concrete artifact with the question requiring the most judgement; capture one corrective action."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you build a 30-day growth plan?",
+          "answer": "Name one consequential role task, collect a baseline, schedule focused practice with dated outputs and arrange a changed-scenario retest."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 12 capstone and architecture stories",
+        "Sessions 2, 8 and 9 Azure architecture, service operations and cost"
+      ],
+      "checklist": [
+        "Name an actual role decision.",
+        "Write a measurable rubric and date.",
+        "Use reviewed practice evidence.",
+        "Retest with a different example."
+      ],
+      "references": [
+        "nice",
+        "applied"
+      ]
+    },
+    {
+      "id": "10.3.2",
+      "title": "Choose credentials by the evidence they add",
+      "description": "Distinguish architecture, financial accountability and service-management learning and plan their sequence.",
+      "tldr": [
+        "Use the Azure architecture pathway when the role needs design decisions on Azure and hybrid workloads.",
+        "Use FinOps training when teams need cost allocation, value measures, budgets or collaboration across finance and engineering.",
+        "Use ITIL Foundation (Version 5) when the gap involves service and product management, value streams or continual improvement."
+      ],
+      "why": "Each credential targets a different scope. Choosing by actual job responsibilities helps you select practice evidence, avoid redundant study and explain trade-offs.",
+      "concepts": [
+        {
+          "term": "Azure Solutions Architect Expert",
+          "meaning": "Microsoft’s certification for Azure cloud and hybrid solution design. Its current official page lists Azure Administrator Associate as a prerequisite."
+        },
+        {
+          "term": "FinOps Certified Practitioner",
+          "meaning": "FinOps Foundation certification for core FinOps practices and framework knowledge. Use a cost and value work sample to show how you apply it."
+        },
+        {
+          "term": "ITIL Foundation (Version 5)",
+          "meaning": "PeopleCert credential for foundational digital product and service management concepts, practices and continual improvement."
+        },
+        {
+          "term": "Portfolio artifact",
+          "meaning": "A public synthetic or properly authorized work sample that demonstrates applied decision-making and describes what it establishes."
+        }
+      ],
+      "mechanism": "Alder’s nearest dependency is a reviewed Azure private connectivity and recovery design. Prepare a scoped networking proof, use official Azure pathway pages to plan the prerequisite and design study, and compare the next need. A finance-led role can start with a cost reconciliation working sample; a team with confused response ownership might prioritize an ITIL-aligned service handover.",
+      "diagram": "credential-and-practice",
+      "diagramFocus": "Trace each credential category to its corresponding artifact. Explain why the order can change with the role.",
+      "tradeoffs": [
+        {
+          "option": "Choose the Azure administration-to-design path",
+          "benefit": "Builds platform depth and uses a structured vendor assessment.",
+          "cost": "Requires time to learn configuration and design trade-offs and a separate live or synthetic work sample.",
+          "when": "An Azure or hybrid design task is the most time-sensitive gap."
+        },
+        {
+          "option": "Study FinOps first",
+          "benefit": "Builds a shared way to discuss spend, allocation and technology value across roles.",
+          "cost": "Needs actual or representative cost data and governance cooperation to demonstrate operation.",
+          "when": "Budgets, allocations or unit measures are the current blocker."
+        },
+        {
+          "option": "Study ITIL Foundation first",
+          "benefit": "Builds a common service vocabulary and product lifecycle perspective.",
+          "cost": "Requires applied work to establish real handovers, incidents and improvements.",
+          "when": "Operational ownership or service-management decisions are the current challenge."
+        }
+      ],
+      "example": "The learner keeps Microsoft, FinOps Foundation and PeopleCert pages linked in their plan and checks the current prerequisites, renewal practices, fees and versions before acting on a credential commitment.",
+      "failure": {
+        "scenario": "A team asks for urgent on-call handover improvement, but a vendor study plan is already under way.",
+        "decision": "How should the learner reconsider sequencing?",
+        "resolution": "Use a short handover exercise and reviewer now. Continue or defer certification study by urgency and relevance, and check official requirements before paying or booking."
+      },
+      "explain": "Recommend an order for the next 30 days, name learning evidence and workplace transfer separately, and state what could change the choice.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Which Microsoft prerequisite is currently listed for the Azure Solutions Architect Expert certification?",
+          "answer": "Microsoft Certified: Azure Administrator Associate. Verify the current expert and administrator pages when planning."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does FinOps Practitioner add for a platform architect?",
+          "answer": "A framework and vocabulary to shape cost allocation, optimization, forecasting and value decisions with accountable partners."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A manager asks whether ITIL Foundation verifies your incident execution. What would you show besides the credential?",
+          "answer": "A scoped incident rehearsal, evidence of detection, communication, restoration and follow-up under the intended ownership model."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A past project used ITIL 4 materials. What do you tell the learner considering study today?",
+          "answer": "PeopleCert publishes Version 5 and official transition guidance. Determine relevance and current requirements from PeopleCert before selecting a course."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you defend a plan to defer all exams?",
+          "answer": "Show the target skill, observable practice results and plan for any real hiring or role requirement, then set a review trigger."
+        }
+      ],
+      "readingMinutes": 3,
+      "prerequisites": [
+        "Session 12 capstone and architecture stories",
+        "Sessions 2, 8 and 9 Azure architecture, service operations and cost"
+      ],
+      "checklist": [
+        "Match credential to a job outcome.",
+        "Use official pages for changing details.",
+        "Create one practical proof independently."
+      ],
+      "references": [
+        "azure-architect",
+        "azure-admin",
+        "finance-study",
+        "service-study"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What is the strongest evidence of a gap in branch troubleshooting?",
+      "options": [
+        "Missing a chapter in a study guide",
+        "Self-scoring below a colleague",
+        "Failing to choose a discriminating next check for a realistic branch symptom",
+        "Having fewer certificates than a peer"
+      ],
+      "correct": 2,
+      "explanation": "The work sample shows a specific performance issue within a known role task."
+    },
+    {
+      "question": "Which planned activity transfers a skill to a new setting?",
+      "options": [
+        "Repeating the same memorized answer perfectly",
+        "Rewatching a video immediately",
+        "Copying the previous topology unchanged",
+        "Fixing a differently scoped fault with the same approved evidence and decision threshold"
+      ],
+      "correct": 3,
+      "explanation": "A changed scenario tests whether you understand the mechanism beyond the example."
+    },
+    {
+      "question": "Which gap comes first if the release is in one week?",
+      "options": [
+        "An unverified recovery step required for the release",
+        "A low-impact name you could look up",
+        "A certification logo you do not recognize",
+        "A service tier acronym in an unrelated design"
+      ],
+      "correct": 0,
+      "explanation": "Consequence, timing and required evidence guide the priority."
+    },
+    {
+      "question": "Which official Microsoft prerequisite is currently listed for the Azure Solutions Architect Expert credential?",
+      "options": [
+        "An ITIL qualification",
+        "Azure Administrator Associate",
+        "A FinOps Certified Practitioner badge",
+        "No prerequisite is ever required"
+      ],
+      "correct": 1,
+      "explanation": "Microsoft Learn lists Azure Administrator Associate. Consult the issuer for the current requirements before making a commitment."
+    },
+    {
+      "question": "Which work sample pairs with FinOps Practitioner learning?",
+      "options": [
+        "Proof that a private endpoint resolves from one host only",
+        "An app deploy checklist with no cost discussion",
+        "A reconciled allocation and comparison of cost per successful transaction under comparable constraints",
+        "An access matrix with no spend or outcome information"
+      ],
+      "correct": 2,
+      "explanation": "A practical cost decision shows how financial accountability relates to service value."
+    },
+    {
+      "question": "Which task pairs with ITIL Foundation (Version 5) learning?",
+      "options": [
+        "Define only a subnet mask",
+        "Project per-port power budgets",
+        "Select a VM guest driver",
+        "Map the service handover and run a rehearsal with managed feedback"
+      ],
+      "correct": 3,
+      "explanation": "The learning addresses digital product and service management and continual improvement."
+    },
+    {
+      "question": "Timing and prerequisites in an old blog differ from the current vendor page. What should guide booking?",
+      "options": [
+        "Current official program details, checked for your route and region",
+        "The shortest forum explanation",
+        "A certificate image on a colleague’s profile",
+        "Whatever applied when the blog was written"
+      ],
+      "correct": 0,
+      "explanation": "Program naming, rules, eligibility and renewal can change; the issuer is the authority."
+    },
+    {
+      "question": "The architecture candidate has completed a course but no work sample has been reviewed. What can you record?",
+      "options": [
+        "All skills are verified",
+        "Training evidence is recorded and application remains untested",
+        "No useful work has happened",
+        "Independent operations readiness is guaranteed"
+      ],
+      "correct": 1,
+      "explanation": "Training is useful but direct performance and transfer evidence require their own checks."
+    },
+    {
+      "question": "Which response to an unproven recovery claim improves the development plan?",
+      "options": [
+        "Schedule two unrelated certification exams",
+        "Give the learner open-ended time with no measurable task",
+        "Set a practical restore rehearsal, a reviewer, an objective and a changed-scenario repeat",
+        "Close the gap after one reading"
+      ],
+      "correct": 2,
+      "explanation": "A bounded, reviewed and transferable work sample directly targets the gap."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What starts a skills plan?",
+      "back": "A specific role task with stakeholder consequences and acceptance evidence."
+    },
+    {
+      "front": "Why record a baseline?",
+      "back": "It shows what you can already do and where targeted effort changes your performance."
+    },
+    {
+      "front": "What is a transfer check?",
+      "back": "A repeat exercise that changes an important variable and requires the method to work in the new context."
+    },
+    {
+      "front": "What is the Azure Expert credential’s currently listed prerequisite?",
+      "back": "Azure Administrator Associate. Recheck Microsoft Learn before planning."
+    },
+    {
+      "front": "What does FinOps Practitioner study help with?",
+      "back": "Framework knowledge around collaboration, cost, value and related technology financial practices."
+    },
+    {
+      "front": "What does ITIL Foundation (Version 5) study help with?",
+      "back": "Digital product and service management, lifecycle concepts and continual improvement."
+    },
+    {
+      "front": "What can a certificate and work sample together provide?",
+      "back": "Evidence of learning in a defined assessment scope, plus a reviewed example of applying it under specific conditions."
+    },
+    {
+      "front": "When should you defer purchase?",
+      "back": "When the credential has no relevant near-term outcome or prerequisite, scope and validity details have not been checked."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Find the consequential gap",
+        "text": "Think back to the Alder capstone. You have drawn a topology, chosen a deployment strategy and attempted to defend one change under pressure. You can name many components now. Which role task do you still struggle to carry out in front of a reviewer? Pick one. A broad answer might be that networking is a weak area. Translate it into a more useful sentence. For example, when a branch cannot reach a private application, I need to identify whether to investigate resolver mappings, the actual traffic route or the application boundary, and I need enough evidence to assign the next check. This sentence gives a reviewer something to observe.\n\nMake a simple baseline. Ask for a synthetic case with a healthy comparator. Draw how a client resolves the service name, reaches the expected address and establishes its user session. State one allowed and one denied request. Say whose operational duty begins at the first failing stage. You can record confidence because it helps you choose an area. Add evidence of performance. Give yourself credit for observable work. If you found the wrong next hop, or if you guessed it correctly without useful evidence, keep that distinction visible.\n\nSelect what to target by consequence, frequency and urgency. Suppose your next design review requires private networking with an established cutover and restore decision. A gap in that task matters more than being unable to name a current certification or an isolated product tier. If your next assignment is a shared cloud budget with no accountable measures, a finance-oriented task may take priority instead. The effect on work matters. What one task would have a serious consequence if you had to do it tomorrow and guessed wrong? [Pause 12 seconds.] Write the acceptable result in observable words. That is the first part of your plan."
+      },
+      {
+        "title": "02:47 · Set an experiment and test transfer",
+        "text": "A useful plan can be short. Write a target, a deadline and the work you will show. Give someone enough context to review it efficiently. In a week, prepare a traced private endpoint path with an expected answer, an approved branch source and a reasoned check if the answer is public. Ask a reviewer to see the diagram and the observed checks. A checklist can mark four criteria. Correct route and name path. One observation from the failing caller. Separate handling of network and access decisions. A next check and owner who can act. Choose which failures must be fixed before the capability is relied on.\n\nYou need a changed scenario afterward. You may have mastered one diagram shape or remembered an incident summary. Keep the same role task but vary something that matters. Instead of the original branch where a stale DNS answer exposed the wrong path, give the candidate a correct DNS answer with a deliberately denied vault call. Does the person still test authorization distinguished from transport? If the original approach works only for the rehearsed route, rename the current evidence accordingly. Practice the missing mechanism and test again. If the demonstrated choices and evidence meet the criteria, record how broad that demonstrated capability is and when to verify it in a new setting.\n\nConsider this example. A learner takes five courses but has never demonstrated an operational restore. A colleague has no new badge and can walk through a synthetic restore with recovery time and evidence from the receiving service. How would you describe each result? [Pause 12 seconds.] One has an acknowledged study result. The other has demonstrated a scoped operation. A hiring or staffing decision may value both, especially if the evidence matches the work. The point is to make each claim accurately. Record prerequisites where they affect a decision. Schedule the next check using time you can realistically commit. Give your reviewer a two-minute walkthrough before asking for a score."
+      },
+      {
+        "title": "05:47 · Compare the three credentials by outcome",
+        "text": "Now look at the learning choices. The Microsoft Azure architecture credential is Azure Solutions Architect Expert. Its official page currently lists Azure Administrator Associate as a prerequisite. That makes administrator learning useful for understanding real configuration, including compute, networking, governance, storage and identity. The design curriculum moves you toward trade-offs and communicating requirements. Before booking anything, recheck the current certification page and prerequisites. Exam details and renewal conditions can change. Your goal is to understand design decisions and what actual Azure behaviour would verify them. A small built artifact and an approved or synthetic connectivity rehearsal will make that story richer than recall alone.\n\nFinOps is a discipline about technology financial accountability and value shared among engineering, business and finance. The FinOps Foundation offers FinOps Certified Practitioner for essential framework knowledge. It is a strong fit when your team needs to make costs visible and choose among changes on expected value. Pair it with synthetic spend. Allocate a shared service under a documented rule. Separate fixed and demand-sensitive costs. Compare cost per successful transaction for two similar workloads, and explain whether the reliability outcome stays acceptable. Update the decision when the count distribution shifts. The certificate tells a reviewer which assessment scope you studied. The artifact shows how you reasoned when the invoice was incomplete or one stakeholder worried about a separate constraint.\n\nITIL Foundation, Version 5, is an offering from PeopleCert. It focuses on product and service management, lifecycle, value creation, management practices and continual improvement. PeopleCert also publishes transition material for learners with ITIL 4. If the immediate role task is giving a service to a team that can support it, use those ideas to construct a handover. Name the roles, trace a customer journey, demonstrate how an alert reaches a real responder and rehearse who declares restoration. After that, record a follow-up improvement with a measurable action. Scope the claim to the practice you demonstrated and consult the issuer’s current page before choosing a qualification route.\n\nThese learning paths are compatible. An architect may eventually need some of all three, although the order depends on consequence. If a mapping problem blocks a design next week, prioritize the relevant Azure skill and artifact. If there is an urgent budget decision, practice cost and value first. If service recovery is repeatedly delayed by unclear responsibility, schedule a rehearsal and study the applicable practices before optimizing a study calendar. Which track solves the most immediate gap in your target role? [Pause 12 seconds.] Name the performance evidence that could make you change your answer."
+      },
+      {
+        "title": "09:56 · Give the plan a review date",
+        "text": "Close with a short retrospective. Make one record with your current baseline, a near-term task, the exercise, the desired evidence and a reviewer. Record the expected date, duration and changed-scenario test. Add a link to the current issuer page only if a credential would add necessary evidence or structure. Never publish internal designs for a portfolio. Reproduce the decision with a synthetic service, assign imaginary owners, and preserve the reasoning that made your choice sound. Your evidence can be both safe to share and specific enough to verify.\n\nRead this next part aloud. My immediate goal is to lead a safe private service rollout. I can draw the architecture, but I have not shown I can tell a DNS fault from a real data-access denial. I plan to complete two scoped tests and compare the output with a reviewer next week. I will rerun the approach under a changed topology before calling the gap closed. My optional Azure credential sequence follows the current official pathway, and I will revisit it if the role prioritizes a different task. [Pause 12 seconds.] Adapt those sentences to your own evidence. They should say who depends on the skill, what you will visibly do and how you will know the practice helped. Then choose one next exercise. A 30-day plan has value when its next action can be done within the time you have already set aside."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "In four minutes, brief a mentor on one role task and your 30-day plan. Give your baseline, a prioritized gap, a reviewed artifact, a transfer check and the most relevant optional credential. Explain how the order changes if your job shifts from cloud design to budget ownership or service readiness.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "States the current published credential names and accurately scopes Azure, FinOps and ITIL learning outcomes."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Shows how the rubric, observed work, feedback and changed scenario demonstrate a specific capability."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Explains the learning sequence, opportunity cost, and role or requirement changes that would alter the decision."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Uses a concrete Alder or synthetic personal example, with a dated artifact, reviewer and next measurable action."
+      }
+    ]
+  },
+  "resourceNote": "Use the live issuer pages as the primary credential references. The narrated walkthrough and practical plan replace a video on exam details that may change.",
+  "references": [
+    {
+      "id": "nice",
+      "type": "reading",
+      "title": "Workforce Framework for Cybersecurity (NICE Framework)",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/181/r1/final",
+      "section": "Task, knowledge and skill building blocks",
+      "minutes": 8,
+      "why": "Adapt role tasks and knowledge or skills to an observable infrastructure assessment."
+    },
+    {
+      "id": "applied",
+      "type": "reading",
+      "title": "Microsoft Applied Skills: Configure secure access to your workloads using Azure networking",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/credentials/applied-skills/configure-secure-workloads-use-azure-virtual-networking/",
+      "section": "Overview and skills earned",
+      "minutes": 7,
+      "why": "Use a bounded networking practice scope to shape a relevant work sample."
+    },
+    {
+      "id": "azure-architect",
+      "type": "reading",
+      "title": "Microsoft Certified: Azure Solutions Architect Expert",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/",
+      "section": "Certification details and prerequisites",
+      "minutes": 6,
+      "why": "Verify the Azure architecture scope and the currently listed administrator prerequisite."
+    },
+    {
+      "id": "azure-admin",
+      "type": "reading",
+      "title": "Microsoft Certified: Azure Administrator Associate",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/",
+      "section": "Overview and skills measured",
+      "minutes": 6,
+      "why": "Locate the administrator pathway and its focus on operating Azure resources."
+    },
+    {
+      "id": "finance-study",
+      "type": "reading",
+      "title": "FinOps Practitioner Training & Certification",
+      "publisher": "FinOps Foundation",
+      "url": "https://www.finops.org/training-certification/recommended/practitioner/",
+      "section": "Recommended Training and FinOps Certified Practitioner",
+      "minutes": 6,
+      "why": "Compare relevant credential options with your actual cost and value work."
+    },
+    {
+      "id": "service-study",
+      "type": "reading",
+      "title": "ITIL Foundation (Version 5)",
+      "publisher": "PeopleCert",
+      "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/itil-1/itil-5-foundation-version-50-4154",
+      "section": "What will you learn?",
+      "minutes": 6,
+      "why": "Connect current ITIL Foundation scope to service outcomes and ownership in an actual handover."
+    }
+  ],
+  "lab": {
+    "title": "Make a 30-day plan for one architecture outcome",
+    "setup": [
+      "Open the synthetic Alder skill worksheet and choose one previous work sample. Use synthetic examples only."
+    ],
+    "steps": [
+      "Score the current work against the observable rubric.",
+      "Pick one important missing criterion and set a dated study task, a reviewed artifact and a changed-scenario test.",
+      "Compare current credential scope to the target job and explain which learning would add evidence now."
+    ],
+    "expected": [
+      "A next-week action fits the specified time and creates a reviewable artifact.",
+      "The rubric separates official credential evidence from practical application and changed-scenario proof.",
+      "A final review date tells you when to revisit the decision or correct the plan."
+    ],
+    "breakFix": [
+      "Assume the next work assignment changes to cost accountability or service handover. Change the sequencing without discarding useful work already completed."
+    ],
+    "teardown": [
+      "Keep the synthetic practice plan locally and revisit after the first reviewer response."
+    ],
+    "cost": "No certification purchases or cloud access are needed for this exercise.",
+    "files": [
+      {
+        "name": "30-day architecture skill worksheet",
+        "path": "labs/session-28/growth-plan.md"
+      }
+    ]
+  }
+}

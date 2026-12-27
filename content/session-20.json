@@ -1,0 +1,460 @@
+{
+  "number": 20,
+  "title": "Cisco lifecycle, upgrades and recovery",
+  "description": "Take exact device inventory through support dates, approved releases, commercial rights and a verified configuration recovery plan.",
+  "connection": "Apply the constrained network changes from Session 19 to a software path and refresh calendar that a Cisco estate operator could execute.",
+  "objectives": [
+    "Select a milestone and calculate the latest safe refresh start.",
+    "Verify exact-version requirements, licence and recovery evidence for a pilot.",
+    "Explain why a backup, a successful install and a licence report answer different questions."
+  ],
+  "minutes": [
+    {
+      "label": "Recall",
+      "minutes": 10
+    },
+    {
+      "label": "Study the lessons and diagrams",
+      "minutes": 32
+    },
+    {
+      "label": "Work the exercise",
+      "minutes": 20
+    },
+    {
+      "label": "Take the quiz",
+      "minutes": 13
+    },
+    {
+      "label": "Teach back and consolidate",
+      "minutes": 15
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "lifecycle-calendar",
+      "title": "Work backward from the selected support deadline",
+      "alt": "A product notice starts the calculation. Support entitlement, purchasing, testing and rollout all affect the latest safe start.",
+      "mermaid": "flowchart TB\n inventory[\"Exact device + running software + support agreement\"] --> notice[\"Applicable notice and feature entitlements\"]\n notice --> milestone[\"Selected milestone<br/>Required fixes or support\"]\n milestone --> total[\"Subtract procurement + pilot + waves + buffer\"]\n total --> start[\"Latest safe start or approved exception\"]",
+      "steps": [
+        {
+          "title": "Identify the assets accurately",
+          "detail": "Record exact hardware, supervisors and optics where relevant, running releases and contract scope.",
+          "focusNodes": [
+            "inventory",
+            "notice"
+          ]
+        },
+        {
+          "title": "Choose the milestone for the requirement",
+          "detail": "Sale, engineering maintenance, security fixes and service support can end at different points.",
+          "focusNodes": [
+            "milestone"
+          ]
+        },
+        {
+          "title": "Back-plan the critical path",
+          "detail": "Subtract realistic acquisition, validation, deployment and buffer durations. Start procurement or raise an exception before the window closes.",
+          "focusNodes": [
+            "total",
+            "start"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "restore-gate",
+      "title": "Verify the upgrade before losing the ability to recover",
+      "alt": "A release upgrade starts with documented compatibility and protected recovery artefacts, then uses a canary and measured stop rules.",
+      "mermaid": "flowchart TB\n known[\"Running release + intended config\"] --> matrix[\"Validate path and downgrade limits\"]\n known --> backup[\"Protected backup + independent access\"]\n matrix --> canary[\"Pilot under traffic with go/no-go rules\"]\n backup --> canary\n canary --> gate{\"Forwarding, policy and management OK?\"}\n gate -->|\"Pass\"| waves[\"Wave with version and restore evidence\"]\n gate -->|\"Fail\"| recover[\"Stop. Follow verified recovery or forward repair\"]\n recover --> known",
+      "steps": [
+        {
+          "title": "Capture state before action",
+          "detail": "Keep compatible image and configuration information and test a separate recovery access path.",
+          "focusNodes": [
+            "known",
+            "backup"
+          ]
+        },
+        {
+          "title": "Verify the actual version hop",
+          "detail": "Use platform and release docs. An upgrade and a downgrade can have different prerequisites.",
+          "focusNodes": [
+            "matrix",
+            "canary"
+          ]
+        },
+        {
+          "title": "Observe actual traffic and decide",
+          "detail": "Use representative traffic and management observations. Keep the stop path bounded to the pilot.",
+          "focusNodes": [
+            "gate",
+            "recover",
+            "waves"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "3.5.8",
+      "title": "Run network lifecycle as an evidence programme",
+      "description": "Plan support and entitlement transitions with a tested software and configuration recovery path.",
+      "tldr": [
+        "Track exact hardware, software and contractual entitlement.",
+        "Work backward from the support milestone that affects actual risk.",
+        "Use versioned intent, recoverable backups and traffic-based rollout gates."
+      ],
+      "why": "An otherwise healthy device can become unmaintainable when a fix, replacement or contractual response is no longer available. A rushed upgrade can add avoidable business impact.",
+      "mechanism": "Inventory product IDs, running releases, topology roles, spares, licence and agreement scope. Match them to specific notices and independently track device lifecycle, approved trains and licence obligations. Back-plan refresh and maintenance waves from the earliest relevant deadline, adding acquisition, staging, validation and organisational buffer. Validate supported upgrade intermediates, features and downgrade for exact devices. Protect actual baseline backups separately from intended config in Git, and rehearse restore using a vendor-supported procedure and known access. Launch from a bounded pilot with user traffic, permitted and denied policy checks, telemetry and a stop rule.",
+      "diagram": "lifecycle-calendar",
+      "diagramFocus": "Start with serialised product inventory, then decide which milestone matters to security and maintenance coverage.",
+      "example": "Synthetic plan date 2030-01-01. Alder access cohort A has 272 days to its chosen support milestone and needs 180 days with buffer. Its LAB-A1 → LAB-A2 → LAB-A3 path was rehearsed. Branch cohort B has 120 days remaining but needs 140. Rehearsal began at LAB-B2 even though devices run LAB-B1, with entitlement and restore evidence outstanding. Hold B and bring the 20-day minimum schedule gap and access needs to the owner.",
+      "explain": "Explain why a valid vendor image, a licensing dashboard and a Git diff still do not prove that one cohort can be changed safely.",
+      "references": [
+        "policy",
+        "software",
+        "release",
+        "nexus",
+        "ansible"
+      ],
+      "exercise": "Run the synthetic lifecycle checker. Compare both cohorts, change the planning date and find the remaining decision blockers after entering evidence for branch cohort B.",
+      "concepts": [
+        {
+          "term": "End of sale",
+          "meaning": "The end of ordering under the applicable vendor notice. It is a different milestone from support termination."
+        },
+        {
+          "term": "Release train",
+          "meaning": "A maintained family of software releases with documented features, compatibility and maintenance milestones."
+        },
+        {
+          "term": "Entitlement",
+          "meaning": "The contractual or licence right to use a feature or obtain a service; verify requirements and scope under current terms."
+        },
+        {
+          "term": "Configuration provenance",
+          "meaning": "Which intended version, inventory inputs and exact device state produced the observed configuration."
+        },
+        {
+          "term": "Out-of-band recovery",
+          "meaning": "An independent way to regain management or perform local recovery when the changed forwarding path is unavailable."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Timed refresh",
+          "benefit": "Re-establishes support horizon and can remove compatibility constraints",
+          "cost": "Requires capital, downtime and validated onboarding",
+          "when": "When the supported runway is too short or risk is intolerable"
+        },
+        {
+          "option": "Time-limited exception",
+          "benefit": "Can bridge a short supply gap",
+          "cost": "Requires constrained exposure, owner, expiry and a credible replacement plan",
+          "when": "When risk authority accepts measured residual risk"
+        },
+        {
+          "option": "Staged release upgrade",
+          "benefit": "Can extend safe operation without replacing compatible hardware",
+          "cost": "Needs supported path, feature compatibility and tested restore",
+          "when": "When software and hardware still have a supported overlap"
+        }
+      ],
+      "failure": {
+        "scenario": "A network team upgrades a branch device directly because the target image has current fixes. Interfaces forward locally but the WAN adjacency fails after activation, and the former syntax is missing from running configuration.",
+        "decision": "Stop rollout. Use verified independent access and decide between the supported downgrade and forward repair based on compatibility and the tested runbook.",
+        "resolution": "Verify route exchange, bidirectional user traffic, ACL outcomes and monitoring before permitting the next wave. Capture the new known state and reconcile actual versus intended config."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why distinguish device and software milestones?",
+          "answer": "A platform might still have hardware service while its installed software train no longer receives the fixes you require. Verify both."
+        },
+        {
+          "kind": "Concept",
+          "question": "Does a configuration archive guarantee a rollback?",
+          "answer": "It preserves one input. Restoration still needs compatible software and configuration, access, credentials or keys and a rehearsed method."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A device status says compliant but the replacement contract is expired. What do you check?",
+          "answer": "Verify feature licensing and agreement coverage separately, including product IDs, required features and response or replacement terms."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Non-disruptive upgrade is mentioned in the guide. Can you promise zero loss?",
+          "answer": "No. Eligibility and limits depend on exact hardware, software path, topology and features. Validate under representative traffic and plan disruption if uncertain."
+        },
+        {
+          "kind": "Design",
+          "question": "Design a refresh gate for two sites with paired network devices.",
+          "answer": "Confirm supported dependencies and state, test one member while the peer carries traffic, check redundancy, user flows and independent recovery, and only then schedule the rest."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Explain why a valid vendor image, a licensing dashboard and a Git diff still do not prove that one cohort can be changed safely."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "policy",
+      "title": "Cisco End-of-Life Policy",
+      "publisher": "Cisco",
+      "url": "https://www.cisco.com/c/en/us/products/eos-eol-policy.html",
+      "section": "Scope and end-of-life policy milestones",
+      "minutes": 5,
+      "why": "Defines commercial and support milestones. Check the applicable product notice and active agreement for actual dates.",
+      "type": "reading"
+    },
+    {
+      "id": "software",
+      "title": "Cisco End-of-Life Software Lifecycle Support",
+      "publisher": "Cisco",
+      "url": "https://www.cisco.com/c/en/us/support/lifecycle/software.html",
+      "section": "Cisco Software Version Lifecycle and Current Software Support Lifecycle Policies",
+      "minutes": 4,
+      "why": "Separates software support policy from a hardware purchase or replacement date.",
+      "type": "reading"
+    },
+    {
+      "id": "release",
+      "title": "Catalyst 9300 Series IOS XE release notes",
+      "publisher": "Cisco",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-2/release_notes/ol-26-2-x-9300.html",
+      "section": "Compatibility Matrix; Upgrading the Switch Software; licensing guidance",
+      "minutes": 6,
+      "why": "Shows the kind of release-specific compatibility and lifecycle evidence to obtain before scheduling a real upgrade. This release is an example.",
+      "type": "reading"
+    },
+    {
+      "id": "nexus",
+      "title": "Cisco Nexus 9000 NX-OS Upgrade and Downgrade Guide",
+      "publisher": "Cisco",
+      "url": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/upgrade/cisco-nexus-9000-series-nx-os-software-upgrade-and-downgrade-guide-105x/m-upgrade-or-downgrade-the-cisco-nexus-9000-series-nx-os-software.html",
+      "section": "Release specific; upgrade and downgrade paths; non-disruptive limitations",
+      "minutes": 6,
+      "why": "Shows why supported paths, features, devices and downgrade constraints must be checked together.",
+      "type": "reading"
+    },
+    {
+      "id": "ansible",
+      "title": "Cisco IOS configuration module",
+      "publisher": "Ansible documentation",
+      "url": "https://docs.ansible.com/projects/ansible/latest/collections/cisco/ios/ios_config_module.html",
+      "section": "Backup; diff_against; before and after; examples",
+      "minutes": 5,
+      "why": "Illustrates creating backups and configuration diffs. The documented module scope does not validate the software path or an operator’s recovery access.",
+      "type": "reading"
+    }
+  ],
+  "resourceNote": "Use the audio for the worked schedule, then run the synthetic decision tool. Product-specific sources are examples for learning what to verify.",
+  "lab": {
+    "title": "Decide whether two lifecycle cohorts can enter pilot",
+    "cost": "Runs locally in Node.js 18 or later. No network calls, device credentials or cloud costs.",
+    "setup": [
+      "Download lifecycle.mjs and estate.json to one directory. Review README.md."
+    ],
+    "steps": [
+      "Run node lifecycle.mjs. Calculate the difference between days remaining and lead time plus buffer for A and B.",
+      "Copy estate.json and set planDate to 2030-06-01. Run node lifecycle.mjs my-estate.json.",
+      "Restore the original date. In the synthetic B fixture record a rehearsed path from LAB-B1, entitlement proof and a successful restore rehearsal. Rerun and explain the remaining decision."
+    ],
+    "expected": [
+      "A reports READY FOR PILOT REVIEW with 272 days remaining; its schedule margin is 92 days. B reports HOLD with 120 days remaining and four findings.",
+      "On 2030-06-01, B is beyond its support milestone and A has less lead time than required.",
+      "B still needs a schedule, support or approved exception decision after technical evidence is entered."
+    ],
+    "breakFix": [
+      "Set A’s recoveryAccessConfirmed to false and explain why successful simulated restore alone cannot remove the hold."
+    ],
+    "teardown": [
+      "Keep the edited example and the two cohort decisions in your notes. No device or service state was changed."
+    ],
+    "files": [
+      {
+        "name": "Read the local lab instructions",
+        "path": "/labs/session-20/README.md"
+      },
+      {
+        "name": "Download the lifecycle checker",
+        "path": "/labs/session-20/lifecycle.mjs"
+      },
+      {
+        "name": "Download the synthetic estate",
+        "path": "/labs/session-20/estate.json"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What is the first source for the actual end date of coverage?",
+      "options": [
+        "The model family brand",
+        "A specific notice, supported release lifecycle and active contract",
+        "The function of the device"
+      ],
+      "correct": 1,
+      "explanation": "Verify precise product/software identifiers and which support obligations actually apply."
+    },
+    {
+      "question": "Which is true if sales have ended?",
+      "options": [
+        "The final support date must always match",
+        "Software fixes are guaranteed for as long as the device works",
+        "Different milestones may remain. Read the applicable notice"
+      ],
+      "correct": 2,
+      "explanation": "End of sale alone determines neither fixes nor coverage."
+    },
+    {
+      "question": "A has 272 days remaining and needs 180 days including buffer. What schedule margin remains?",
+      "options": [
+        "92 days",
+        "452 days",
+        "72 days"
+      ],
+      "correct": 0,
+      "explanation": "272 minus 180 is 92 days under the stated assumptions."
+    },
+    {
+      "question": "B has 120 days remaining and needs 140 days. What is the schedule status?",
+      "options": [
+        "Ready if its checksum matches",
+        "At least 20 days short at the current estimate",
+        "Ready if the configuration is backed up"
+      ],
+      "correct": 1,
+      "explanation": "Escalate the schedule and evaluate safe acceleration, alternative coverage or a time-limited exception."
+    },
+    {
+      "question": "Which statement about the synthetic B upgrade rehearsal is correct?",
+      "options": [
+        "The test starts from the target release",
+        "Testing an adjacent version proves all paths",
+        "The rehearsal does not start from actual running LAB-B1"
+      ],
+      "correct": 2,
+      "explanation": "Compatibility and allowed hops must be checked from the real starting state."
+    },
+    {
+      "question": "What should determine licensing for a required feature?",
+      "options": [
+        "Product- and version-specific terms plus current entitlements",
+        "The operator count alone",
+        "Whether the network can reach its default gateway"
+      ],
+      "correct": 0,
+      "explanation": "Feature and usage rights are separate from connectivity and must be verified for the intended mode."
+    },
+    {
+      "question": "What is the best evidence for configuration recovery?",
+      "options": [
+        "A screenshot of a Git commit",
+        "A compatible restore rehearsal with independent management access and traffic checks",
+        "A backup that has never been opened"
+      ],
+      "correct": 1,
+      "explanation": "Recovery needs access, compatible state, a rehearsed method and working post-recovery service."
+    },
+    {
+      "question": "Which observation stops a software wave?",
+      "options": [
+        "The intended device name remains the same",
+        "A device reports the expected image checksum",
+        "A customer traffic test fails while the approval required it to pass"
+      ],
+      "correct": 2,
+      "explanation": "A reported successful install is insufficient if required service checks fail."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Support horizon",
+      "back": "Time until the chosen coverage or fixes milestone, supported by an applicable notice and agreement."
+    },
+    {
+      "front": "Latest safe start",
+      "back": "Selected milestone minus critical path duration and buffer."
+    },
+    {
+      "front": "Staged version path",
+      "back": "Approved and rehearsed sequence from actual running release to target."
+    },
+    {
+      "front": "Commercial and software evidence",
+      "back": "Feature licensing, software changes and replacement support each need applicable current information."
+    },
+    {
+      "front": "Usable configuration backup",
+      "back": "A protected and compatible artefact that the operator can restore through an achievable access path."
+    },
+    {
+      "front": "Traffic checkpoint",
+      "back": "Observed permitted and denied services and management after pilot, informing wave go/no-go."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · The cliff is a date on an inventory row",
+        "text": "Alder operates a synthetic estate of access switches and branch devices. The dashboards look ordinary. The issue is in the asset inventory. Is there still engineering support for the installed software? Can the owner obtain a replacement under the expected agreement? Will current feature entitlement survive the software change? If the answer to any of those is unknown, availability on your dashboard only tells you present state. It cannot promise future serviceability. Start at the lifecycle diagram. Capture equipment product identifiers, supervisor or stack members as applicable, software version, topology role, contract and licence details, and spare availability. Do not assume devices with the same brand or series are all under one announcement or entitlement. The architect brings this data and a deadline to the delivery conversation. Recheck the product notice, policy and current terms when making a real decision."
+      },
+      {
+        "title": "01:11 · Choose the milestone you need",
+        "text": "Vendors set multiple milestones for products. One may end orders, another may end maintenance releases, and a later one may end paid support or service under specified conditions. Contract dates for your estate are a separate check. Anchor your plan to the capability you need, such as security fixes and a replacement within an accepted operational window. Then choose the earliest relevant deadline across device, software and operational dependency. Consider a switch whose hardware remains replaceable, but the installed software no longer has the patch availability required by your operating policy. The operator needs an approved supported release and verified path even while the chassis can stay. Conversely, changing the software cannot create a lost hardware replacement entitlement. [Pause for 10 seconds.] Name the two documents and one inventory datum you would take to a review. A device notice and the applicable software lifecycle policy are useful, along with the exact running version or product identifier tied to an active agreement."
+      },
+      {
+        "title": "02:37 · Calculate a realistic runway",
+        "text": "In the lab, the planning date is the first of January, twenty thirty. Cohort A has two hundred seventy-two days left to the selected support milestone. Its present model has one hundred twenty days of lead time and sixty days of buffer, leaving ninety-two days of schedule margin. Confirm what is built into lead time. Does it include procurement, arrival, lab setup, a pilot, approved production windows and wave verification? If those elements are on the critical path, they need space. Cohort B has only one hundred twenty days and needs one hundred forty. That is a shortfall of at least twenty days by its current estimate. You could examine an alternative procurement or timing plan, eligibility for an authorised support extension, or a documented exception with limited exposure and an expiry. Avoid letting an exception silently become the following year's plan. The owner of the risk and the accountable person who tracks replacement need to be clear."
+      },
+      {
+        "title": "03:49 · Use documentation and rehearse comparable changes",
+        "text": "Open the restore diagram. A vendor software version designation is one input. The path from the current release, hardware and modules or optics, management mode and licensed features all matter. Some transitions require an intermediate release or firmware step. An upgrade can support a named process while a downgrade has conditions or loses features configured later. The exact documentation may change, so look up the notes, applicable advisories and the published upgrade path before setting a date. Our synthetic access cohort rehearsed version A one to A two to A three. Our branch cohort began its rehearsal on B two even though devices in the field run B one. The more accurate conclusion is that the live start is unproven. Use a representative unit, architecture and traffic profile. [Pause for 10 seconds.] If your pilot lacks the feature or topology that must survive on the real device, which part of the failure does it fail to test? The mechanism might be absent and never exercised, even if the upgrade command completes."
+      },
+      {
+        "title": "05:16 · Capture intent, state, access and recovery",
+        "text": "Versioned network intent is a valuable record. Check the diff, the target inventory selector and which policy lines should change. A Git commit does not establish which image is running, what keys are available or whether the management path protects access if the WAN fails. Keep protected images and running or startup artefacts where supported, with access control, integrity and retention rules. Keep secrets out of ordinary version control. Test the approved recovery method on a compatible isolated device or scope. Validate that a new operator can find the artefacts and get access while the production path is unavailable. Include route exchange, management reachability, policy checks, monitoring and representative client traffic. An upgraded network can pass simple pings but fail critical applications because a feature was removed or policy evaluation changed. Ask for proof from successful traffic and expected denied traffic. [Pause for 10 seconds.] Name the observation that would stop the current wave and who would make that call."
+      },
+      {
+        "title": "06:44 · Licence and supportability deserve an explicit check",
+        "text": "Support contracts can specify scope and response or replacement service. A product entitlement can govern use of a feature separately, or depend on current commercial terms. Some licensing systems report usage or compliance status. Confirm what the relevant display means for your model and software. Do not generalise from one reporting mode. Capture evidence for the intended deployment, and have the correct commercial and technical owners resolve questions before the planned change. A capacity and feature design sometimes assumes energy, port count, optional software rights or third-party compatibility that procurement did not order. Discovering the discrepancy in a maintenance window is avoidable. Another source of uncertainty is conflicting lifecycle trackers. Record the specific notice and date checked with your inventory, assign a refresh cadence and flag a changed support statement for review. Now return to the synthetic branch schedule. Even after you fix the rehearsal, entitlement and restore gaps, the twenty-day gap stays. The readiness check represents multiple decision gates, not one score to maximise."
+      },
+      {
+        "title": "08:09 · Explain the next operational decision",
+        "text": "Explain to a service owner what you would do in the next week. State the selected support milestone and the schedule gap. Summarise the evidence that allows access cohort A to move to pilot review. Explain why cohort B still needs a compatible path starting at its current release, evidence of authorised feature use, and an actual recovery rehearsal. Describe what you would ask from procurement and what the operator verifies after change. [Pause for 20 seconds.] You should be able to say which condition permits the pilot, which signal pauses it and which work needs new timing or approval. A proper lifecycle decision lets the owner choose a plan based on evidence of cost, operability and failure exposure. Include who checks the evidence at each wave, and how the service desk would learn that an incident is linked to the change. When a pilot defers an exceptional feature or asset, keep it visible in the inventory for the next review. An exception with a named owner, expiry and tested fallback can buy scheduling time. It cannot make unsupported software or unmatched licensing terms disappear."
+      },
+      {
+        "title": "09:49 · Applied checkpoint",
+        "text": "Use the second decision table to evaluate a replacement loop. The synthetic branch is part of a pair that normally shares traffic. During the planned upgrade they want to change the first device, confirm that the peer carries the supported failure load, then return to full redundancy before changing the second. Management also uses that pair. Ask which access survives if the upgraded device reboots into incompatible software and the production links do not come back. Which operator can trigger recovery, which console is available, which configuration and image can be used, and what evidence will show restoration? Delaying the second member preserves an opportunity to investigate the first result with smaller exposure. No redundancy transition guarantees zero packet loss. Measure the customer impact under the assumed load. Define whether a few lost requests are acceptable and whether sensitive sessions require separate observation. Include the observed version and redundancy state on the change record rather than treating the fleet as homogeneous.\n\nNow explain how you would move a maintenance date if the fallback console drill fails the day before the planned rollout. Name the authority, what the team keeps reversible and where this issue appears on the support timeline. [Pause for 45 seconds.]"
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "Give a three- to five-minute leadership update on the two cohorts. Explain which evidence authorises pilot review and how you would decide when to stop or recover.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Distinguish product, installed software and support agreement milestones."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Describe supported version transitions, entitlement and independent recovery evidence."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Name the schedule decision, temporary risk boundary and what would close it."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Calculate one cohort’s headroom and show what real service observation gates the wave."
+      }
+    ]
+  }
+}

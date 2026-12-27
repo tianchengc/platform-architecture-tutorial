@@ -1,0 +1,982 @@
+{
+  "number": 29,
+  "title": "Applied practice: case studies, labs & capstone",
+  "description": "Build a compact architecture decision pack from a synthetic migration brief with conflicting stakeholder goals, a supplier dependency, and two governance requests.",
+  "connection": "Applies Session 11’s evidence-based decisions and Session 14’s gated roadmaps. It precedes the cost and evidence case in Session 30.",
+  "objectives": [
+    "Write a bounded architecture record and a testable standard with operating evidence.",
+    "Defend a reference architecture and a gated migration roadmap including safe source retirement.",
+    "Decide two exceptions and resolve a supplier technical conflict with a joint proof and fallback."
+  ],
+  "minutes": [
+    {
+      "label": "Case brief, diagrams and lessons",
+      "minutes": 25
+    },
+    {
+      "label": "Listen and pause for recall",
+      "minutes": 13
+    },
+    {
+      "label": "Decision-pack tabletop",
+      "minutes": 35
+    },
+    {
+      "label": "Quiz and flashcards",
+      "minutes": 12
+    },
+    {
+      "label": "Teach-back",
+      "minutes": 5
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "choices",
+      "title": "Filter constraints before the decision",
+      "alt": "An incomplete brief feeds hard requirements and alternatives. Evidence informs the scoped decision and later review.",
+      "mermaid": "flowchart LR\nA[\"Mixed stakeholder brief\"] --> B[\"Hard constraints and unknowns\"]\nB --> C[\"Eligible alternatives\"]\nB --> X[\"Refuse public production path\"]\nC --> D[\"Source or private rehearsal\"]\nD --> E[\"Decision owner and evidence\"]\nE --> F[\"Review on new proof\"]",
+      "steps": [
+        {
+          "title": "Make the boundary explicit",
+          "detail": "The production data owner requires a private path. Separate that rule from a negotiable milestone and the supplier’s availability projection.",
+          "focusNodes": [
+            "A",
+            "B",
+            "X"
+          ]
+        },
+        {
+          "title": "Compare eligible work",
+          "detail": "Holding the source, rehearsing a private read-only path, and later supported cutover have distinct costs and evidence needs.",
+          "focusNodes": [
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "title": "Record a trigger for the next decision",
+          "detail": "Package readiness, operating evidence and data recovery affect wider approval. A later decision gets its own scope.",
+          "focusNodes": [
+            "E",
+            "F"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standard",
+      "title": "From standard to an observable gate",
+      "alt": "A scoped requirement has tests, retained evidence, an operating owner and a review cycle. An eligible variance has expiry and closure verification.",
+      "mermaid": "flowchart TB\nA[\"Requirement and scope\"] --> B[\"Allow and deny checks\"]\nB --> C[\"Evidence in release record\"]\nC --> D[\"Owner and review date\"]\nA --> E[\"Exception request\"]\nE --> F{\"Within delegated authority?\"}\nF -->|Yes| G[\"Scope, expiry, restore and verify\"]\nF -->|No| H[\"Refuse and propose a safe route\"]",
+      "steps": [
+        {
+          "title": "Write measurable conditions",
+          "detail": "Specify who and what are in scope, which endpoint and sources to check, and what success and denial look like.",
+          "focusNodes": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Operate the standard",
+          "detail": "Retain clear evidence, assign ownership and review when boundaries change or periodically.",
+          "focusNodes": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "title": "Constrain a variance",
+          "detail": "An exception needs delegated authority, a control, expiry and a closure check. A prohibited route remains ineligible.",
+          "focusNodes": [
+            "E",
+            "F",
+            "G",
+            "H"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "Keep access and authority visible",
+      "alt": "A branch client reaches a private app path. The app authorizes the identity before using the active store. A staged copy is read-only and has a separate observation path.",
+      "mermaid": "flowchart LR\nA[\"Approved branch client\"] --> B[\"Private DNS and ingress\"]\nB --> C[\"Lookup app and authorization\"]\nI[\"Approved identity provider\"] -.-> C\nC --> D[\"Current authoritative store\"]\nD -->|Stage copy only| E[\"Read-only private target\"]\nC --> F[\"Workflow and audit signals\"]\nE --> F\nX[\"Public paths prohibited\"]:::blocked\nclassDef blocked stroke:#ae2626,stroke-width:2px",
+      "steps": [
+        {
+          "title": "Trace named access from an approved branch",
+          "detail": "Separate resolving a private address, reaching approved ingress, and application authorization. Repeat these checks for each intended source.",
+          "focusNodes": [
+            "A",
+            "B",
+            "C",
+            "I"
+          ]
+        },
+        {
+          "title": "Mark the transition data contract",
+          "detail": "The current store remains authoritative. The early target receives a bounded read-only staging copy. Writer cutover requires a separate decision.",
+          "focusNodes": [
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "title": "Know what failure evidence you need",
+          "detail": "Check authorised success, unauthorised denial, denied public access and monitored route. Name one support owner per boundary.",
+          "focusNodes": [
+            "A",
+            "B",
+            "C",
+            "F",
+            "X"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "title": "Change readers, writers, then source retirement",
+      "alt": "Stages preserve a single writer and accepted recovery. Missed criteria keep the service at the previous safe stage.",
+      "mermaid": "flowchart LR\nA[\"Source authoritative\"] --> B[\"Private rehearsal read-only\"]\nB --> C[\"Gated production read pilot\"]\nC --> D{\"Freeze and reconcile ready?\"}\nD -->|Yes| E[\"Writer cutover\"]\nD -->|No| C\nE --> F[\"Stabilize and verify dependencies\"]\nF --> G{\"Retirement approved?\"}\nG -->|Yes| H[\"Remove source safely\"]\nG -->|No| F",
+      "steps": [
+        {
+          "title": "Rehearse without moving authority",
+          "detail": "Use synthetic data at first. A separately approved production read pilot leaves writes at the source and validates data freshness and fallback.",
+          "focusNodes": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Change who can write in one controlled window",
+          "detail": "Freeze and reconcile, record the last accepted source change, prove target writer and owner, and know how recovery handles any confirmed target writes.",
+          "focusNodes": [
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "title": "Retire with independent evidence",
+          "detail": "Review stable operation, scheduled jobs, archive restore, sole ownership, remaining dependencies and explicit approval. Holding the source may be necessary.",
+          "focusNodes": [
+            "F",
+            "G",
+            "H"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "11.2.1",
+      "title": "Write an ADR from a messy brief",
+      "description": "Convert stakeholder requests and incomplete proof into a scoped architecture decision record, or ADR, that an absent reader can reconstruct.",
+      "tldr": [
+        "Separate hard requirements from deadlines and assumptions.",
+        "Compare only eligible options on consistent criteria.",
+        "Record the decision state, owner, consequences and review trigger."
+      ],
+      "why": "Political agreement to “start migration” can be misread as permission to expose data or move the authoritative writer.",
+      "concepts": [
+        {
+          "term": "Decision status",
+          "meaning": "Proposed, accepted, superseded or otherwise recorded according to the organisation’s rules."
+        },
+        {
+          "term": "Decision criterion",
+          "meaning": "A comparable measure or constraint such as private access, timing, reversibility or support."
+        },
+        {
+          "term": "Consequence",
+          "meaning": "A positive outcome, cost or risk that follows from accepting the choice."
+        }
+      ],
+      "mechanism": "Extract verifiable evidence E1 to E6 from the case packet. Screen the public bridge against the hard production data boundary. Compare source hold, private synthetic demonstration with source hold, and waiting for the supported private adapter while preparing cutover. Recommend a synthetic milestone and retain the production source until later approval. Mark the ADR proposed and name who can accept its scope.",
+      "diagram": "choices",
+      "diagramFocus": "Walk hard constraints before options and show the evidence and authority attached to the accepted choice.",
+      "tradeoffs": [
+        {
+          "option": "Source hold with private synthetic demonstration",
+          "benefit": "Meets a learning milestone and preserves the live boundary",
+          "cost": "Leaves operations on the source and has limited production proof",
+          "when": "When week three delivery can mean a demonstrated capability"
+        },
+        {
+          "option": "Delay milestone until the private package arrives",
+          "benefit": "Keeps the calendar aligned with supported target capability",
+          "cost": "Defers feedback for staff and product",
+          "when": "When support contract or fidelity prevents an earlier meaningful rehearsal"
+        }
+      ],
+      "example": "ADR-29 proposes week-three East staging demonstration with generated data and source unchanged. E1 to E3 justify the rehearsal, and E5 keeps production readiness open. Confirm product meaning of the milestone and ask for a separate production decision after the private package and rehearsal.",
+      "failure": {
+        "scenario": "A schedule email is recorded as acceptance for a production cutover.",
+        "decision": "Check decision authority, replace the broad interpretation with the exact approved scope, and notify affected owners.",
+        "resolution": "People can progress with a scoped demonstration while production access and writer movement remain gated."
+      },
+      "explain": "Give the decision and boundary first, then one credible alternative, evidence, trade-off, authority, and a review trigger.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is the difference between a constraint and a criterion?",
+          "answer": "A hard constraint can make an option ineligible. A comparative criterion helps choose among eligible options."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why mark the decision proposed or accepted?",
+          "answer": "It prevents an unapproved draft becoming an execution instruction and makes later history traceable."
+        },
+        {
+          "kind": "Scenario",
+          "question": "E1 confirms 20 staged reads twice. Can it establish production readiness?",
+          "answer": "It supports a staged test for that source and data. Production scope, access, load, and write safety remain unverified."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The supplier private package slips two weeks. What do you revise?",
+          "answer": "Review support overlap, milestone and dependency assumptions; keep the hard boundary and production gates intact."
+        },
+        {
+          "kind": "Design",
+          "question": "What must a reviewer be able to reconstruct from the ADR?",
+          "answer": "The context, explicit choice and status, eligible alternatives, evidence and assumptions, consequences, accountable decision authority, and revisit trigger."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Use the synthetic case packet. Recall Session 11’s decision practice and Session 14’s gated roadmap."
+      ],
+      "checklist": [
+        "Name decision, scope and status.",
+        "Compare eligible options and tested evidence.",
+        "State consequences and revisit."
+      ],
+      "references": [
+        "adr",
+        "framework"
+      ],
+      "exercise": "Write ADR-29 in one page and give the strongest case for an eligible alternate."
+    },
+    {
+      "id": "11.2.2",
+      "title": "Draft a technical standard people can test",
+      "description": "Write scoped normative requirements with pass and fail evidence, lifecycle ownership, and an accountable exception path.",
+      "tldr": [
+        "Define which systems and flows the standard covers.",
+        "Use observable conditions and retained evidence.",
+        "Give each requirement a decision owner, review date, and exception route."
+      ],
+      "why": "“Services should be secure” produces inconsistent outcomes because implementers and reviewers cannot reproduce what being ready means.",
+      "concepts": [
+        {
+          "term": "Normative requirement",
+          "meaning": "A mandatory rule with an identifier and objectively interpretable conditions."
+        },
+        {
+          "term": "Evidence contract",
+          "meaning": "What a reviewer must see, which scope it covers, and where it is recorded."
+        },
+        {
+          "term": "Exception process",
+          "meaning": "Documented decision and closure route for deviations under delegated authority."
+        }
+      ],
+      "mechanism": "Use scoped must statements. Rule P-01: before each production promotion of Record Lookup, the release owner must attach the expected approved private DNS answer and verified authenticated successful read from every required branch source. Show the scoped public-path and unauthorised-identity tests returning deny. Treat missing, stale or ambiguous evidence as a hold. Define the standard owner, quarterly review and event-driven review after boundary changes.",
+      "diagram": "standard",
+      "diagramFocus": "Track the testable standard from population and evidence through the operating owner and bounded exception.",
+      "tradeoffs": [
+        {
+          "option": "Required outcome with equivalent approved test methods",
+          "benefit": "Supports different technology choices and clear acceptance",
+          "cost": "Reviewers need comparable measurement definitions",
+          "when": "When the control outcome is stable but implementation differs"
+        },
+        {
+          "option": "Prescribed configuration and controls",
+          "benefit": "Simplifies consistency in an estate with uniform tooling",
+          "cost": "Can age quickly or exclude safe equivalents",
+          "when": "Where implementation variance would defeat the control"
+        }
+      ],
+      "example": "P-01 defines in-scope production flows and verifies allowed users, denied users, private name and denied public path. The platform standard owner approves only eligible waivers while security and the data owner retain their distinct boundary responsibilities.",
+      "failure": {
+        "scenario": "A draft says “use private networking where possible” with no evidence fields.",
+        "decision": "Rewrite the required population and test outcomes, capture how failure holds release, and add documented owner and review cadence.",
+        "resolution": "Implementers can run the same observable check needed by an approver and operators can act on failures."
+      },
+      "explain": "Name the required outcome, scope, how it fails, evidence location, and who owns the rule.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why do a positive and negative test?",
+          "answer": "They show approved access works and that selected prohibited cases are denied."
+        },
+        {
+          "kind": "Concept",
+          "question": "How do you distinguish a standard and a reference architecture?",
+          "answer": "A standard says what must hold. A reference architecture shows one reusable design that can satisfy those requirements."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A test has a result but no source environment recorded. Can it support the gate?",
+          "answer": "Scope is unverified. Rerun or recover trustworthy provenance before accepting the evidence."
+        },
+        {
+          "kind": "Scenario",
+          "question": "What if a service changes its resolver or ingress route midway through a review cycle?",
+          "answer": "Re-evaluate affected scope and evidence promptly, even if the periodic review date has not arrived."
+        },
+        {
+          "kind": "Design",
+          "question": "How could a learner make a standard test robust to different tool choices?",
+          "answer": "Define equivalent observable inputs and outputs, traceability and thresholds while allowing approved implementation-specific probes."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Use the synthetic case packet. Recall Session 11’s decision practice and Session 14’s gated roadmap."
+      ],
+      "checklist": [
+        "Give test scope and pass or fail.",
+        "Assign owner, cadence and stop rule.",
+        "Document the exception and evidence process."
+      ],
+      "references": [
+        "framework",
+        "exempt"
+      ],
+      "exercise": "Write two numbered must statements and a test matrix with source, identity, expected result and evidence."
+    },
+    {
+      "id": "11.2.3",
+      "title": "Defend a reference architecture diagram",
+      "description": "Make a reference visual that explains private access, identity and authorisation, data ownership, runtime evidence, and recovery.",
+      "tldr": [
+        "Frame the diagram with scope, intended state and ownership.",
+        "Trace a permitted and denied journey.",
+        "Identify one supported alternative and an unresolved dependency."
+      ],
+      "why": "A visual that shows product boxes alone cannot establish how a user gets access, where data may move, or who restores a failed path.",
+      "concepts": [
+        {
+          "term": "Trust boundary",
+          "meaning": "A boundary where assumptions about identity, access, or exposure change and are verified."
+        },
+        {
+          "term": "Authoritative store",
+          "meaning": "The system currently responsible for accepting and preserving the canonical record changes."
+        },
+        {
+          "term": "Reference architecture",
+          "meaning": "An illustrative reusable design pattern with constraints, verification and known variants."
+        }
+      ],
+      "mechanism": "Show approved branch sources, private resolution and ingress, application authorisation, the authoritative store and a read-only staging copy. Use a legend or wording that distinguishes current traffic, staged copy and proposed cutover. Draw failure observation and returned-route evidence separately. Label who owns the resolver, app policy and records data.",
+      "diagram": "reference",
+      "diagramFocus": "Follow an authorised branch reader through the trust boundary, then explain what must be checked before claiming readiness.",
+      "tradeoffs": [
+        {
+          "option": "Private shared networking and central resolver",
+          "benefit": "Consistent changes across approved branches",
+          "cost": "Creates shared dependencies and needs ownership evidence",
+          "when": "When branch network paths and operating capacity are established"
+        },
+        {
+          "option": "Private isolated path for a single workload",
+          "benefit": "Narrows coupling and can simplify ownership",
+          "cost": "Can repeat build and support effort at each workload",
+          "when": "When boundaries warrant independent operation"
+        }
+      ],
+      "example": "An authorised East test identity resolves the expected private endpoint, connects with identity checks, and obtains the synthetic record. A different identity is denied by the scoped authorization test. West path proof and production load are open.",
+      "failure": {
+        "scenario": "The diagram shows a replica but omits who writes.",
+        "decision": "Mark the legacy source as sole writer during trial and include a separately gated writer move plus a reconciliation and recovery note.",
+        "resolution": "The scope of the proposed read trial and risks of writer cutover are visible to reviewers."
+      },
+      "explain": "Walk the user path, then one failure. Explain which test proves each boundary and who is paged.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why show access and authorisation separately?",
+          "answer": "Network reachability enables the request; application authorisation controls what the caller can do."
+        },
+        {
+          "kind": "Concept",
+          "question": "Which diagram annotations make migration design defensible?",
+          "answer": "Current and target scope, dependency direction, trust crossings, writer ownership, observed versus proposed behaviour, and rollback or fallback."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A reviewer asks where the supplier support ends. What do you show?",
+          "answer": "Label the adapter as a separate product boundary and link supported version, acceptance checks, and escalation ownership."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Why is seeing a private IP insufficient to approve the design?",
+          "answer": "Resolution alone does not establish routing, TLS identity, caller authorization, expected app response, or the absence of a prohibited public path."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you defend a simpler direct private alternative?",
+          "answer": "Compare its control evidence, rollout scope, current support, coupling, and recovery effort against the shared option."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Use the synthetic case packet. Recall Session 11’s decision practice and Session 14’s gated roadmap."
+      ],
+      "checklist": [
+        "Name sources, trust boundaries and data direction.",
+        "Mark current and proposed flows and role owners.",
+        "Show one specific failure and alternative."
+      ],
+      "references": [
+        "adr",
+        "waves"
+      ],
+      "exercise": "Trace good and denied traffic using the reference diagram and mark what would trigger a hold."
+    },
+    {
+      "id": "11.2.4",
+      "title": "Plan transition states and source retirement",
+      "description": "Describe selected migration waves, who owns reads and writes at each stage, acceptable recovery, and independent retirement approval.",
+      "tldr": [
+        "Give each stage entry, exit and hold criteria.",
+        "Name the single writer and point where easy reversal changes.",
+        "Retire only after dependent work, archive, recovery and ownership checks."
+      ],
+      "why": "A successful read cutover can coexist with unsafe writes or a scheduled job still using the legacy store. Retiring on a schedule alone can remove the only usable recovery path.",
+      "concepts": [
+        {
+          "term": "Transition state",
+          "meaning": "A temporary configuration with its own owners, user path, data authority, support, and exit."
+        },
+        {
+          "term": "Cutover gate",
+          "meaning": "Evidence that must hold before moving a population or changing the canonical writer."
+        },
+        {
+          "term": "Decommission criterion",
+          "meaning": "Observable proof that removal will preserve service, obligations and approved recovery."
+        }
+      ],
+      "mechanism": "Begin adversarially with E4. Check nightly export and month-end jobs before assigning removal. Move through synthetic staging, an approved production read-only cohort, prepared writer cutover, stabilization, then approved retirement. Before writer cutover, freeze and reconcile the last source state, predefine recovery and who makes each decision. If new writes have been acknowledged on target, prohibit traffic-only reversal until these writes can be preserved and reconciled through approved recovery.",
+      "diagram": "roadmap",
+      "diagramFocus": "Follow read-only, writer cutover, stabilization, and source retirement as separately gated states.",
+      "tradeoffs": [
+        {
+          "option": "Read-first transition",
+          "benefit": "Confirms user flow while limiting change to the writer",
+          "cost": "Adds duplicate operation and data freshness constraints",
+          "when": "When viable read-only replication is part of the design"
+        },
+        {
+          "option": "Single guarded cutover",
+          "benefit": "Minimizes time running two stacks",
+          "cost": "Concentrates disruption and requires thorough recovery preparation",
+          "when": "When the work cannot be split safely"
+        }
+      ],
+      "example": "The roadmap labels week three as synthetic rehearsal, with the production source still authoritative. Week five depends on a delivered supported private adapter and an accepted rehearsal. Retirement requires evidence across the agreed observation window, verified job rerouting, archive restore and service owner approval.",
+      "failure": {
+        "scenario": "The DNS rollback worked in eight minutes in one rehearsal, then target-side writes were acknowledged during cutover.",
+        "decision": "Use the agreed data recovery path with the accountable data owner before switching back. Preserve confirmed writes and verify both stores consistently under controlled conditions.",
+        "resolution": "The running route and data state reach an acceptable, evidenced single-writer mode."
+      },
+      "explain": "Explain stage, cohort, writer, check and decision owner. Name the condition that would stop or change route reversal.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why are the read-pilot exit and writer gate different?",
+          "answer": "Read-pilot evidence validates path and selected reads. Writer readiness needs single-writer control, data reconciliation, and safe recovery."
+        },
+        {
+          "kind": "Concept",
+          "question": "What must you confirm before retiring the source?",
+          "answer": "No unresolved dependent consumers, migrated scheduled jobs, accessible retained data, recovery and operating acceptance, and named removal authority."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Product proposes decommission at the end of week five even though monthly replay is open. What happens?",
+          "answer": "Hold retirement and name the test owner and evidence needed. Escalate the cost and timing of the retained overlap if necessary."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A target has accepted unique writes and application errors spike. Is a DNS reversal safe by itself?",
+          "answer": "No. Use the current approved data recovery path and authority. Reconcile or otherwise preserve acknowledged writes before normalising access."
+        },
+        {
+          "kind": "Design",
+          "question": "How would a planned temporary retention overlap be made governable?",
+          "answer": "Set scope, support owner, approved recovery use, observation window, exit or funding decision and the due proof for each unresolved dependency."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Use the synthetic case packet. Recall Session 11’s decision practice and Session 14’s gated roadmap."
+      ],
+      "checklist": [
+        "Label stages and one writer.",
+        "State recovery branch and agreed data proof.",
+        "Make source retirement a separate decision."
+      ],
+      "references": [
+        "waves",
+        "retire"
+      ],
+      "exercise": "Draw the four main transition states and fill in owner, writer, pass condition, hold and source retirement evidence."
+    },
+    {
+      "id": "11.3.1",
+      "title": "Approve one exception and refuse another",
+      "description": "Make two evidence-based variance decisions with distinct authority, scope, residual risk and limits.",
+      "tldr": [
+        "Check scope and authority before negotiating.",
+        "Approve narrowly with expiry, compensating controls and proof of closure.",
+        "Refuse prohibited scope and offer an eligible alternative."
+      ],
+      "why": "An unbounded waiver can become an undocumented permanent architecture and expose data or accountability across teams.",
+      "concepts": [
+        {
+          "term": "Architecture exception",
+          "meaning": "A time-bounded, explicitly authorized deviation from a standard for a defined scope."
+        },
+        {
+          "term": "Compensating control",
+          "meaning": "A different safeguard that reduces the risk from the deviation, with a check for effectiveness."
+        },
+        {
+          "term": "Expiry and closure",
+          "meaning": "The date when authority ends and evidence that approved normal conditions have been restored."
+        }
+      ],
+      "mechanism": "For QA, the delegated standard owner may approve exactly one isolated stage sandbox with generated records for up to 48 hours. Keep access limited and make the owner check deletion and baseline reset by expiry. For supplier live traffic, refuse the public bridge for production data because the case board lacks power to waive the boundary. Offer a generated-data demo or supported private rehearsal and record the next review.",
+      "diagram": "standard",
+      "diagramFocus": "Compare the refusal of an ineligible public path with a bounded exception for one synthetic sandbox.",
+      "tradeoffs": [
+        {
+          "option": "Narrow staged waiver",
+          "benefit": "Supports a bounded learning need with known data classification",
+          "cost": "Requires tracking, enforcement and closure",
+          "when": "When the authority expressly permits it and compensating control is testable"
+        },
+        {
+          "option": "Refuse and redirect",
+          "benefit": "Keeps the production boundary and clarifies eligible work",
+          "cost": "Can delay a promised date and needs stakeholder communication",
+          "when": "When risk or scope exceeds delegated approval"
+        }
+      ],
+      "example": "Approve generated-data sandbox expiry 48 hours from approval, restricted exercise team, no external access, owner verifies scheduled deletion and submits evidence by expiry. Refuse any public production routing on the grounds recorded in the ADR and propose to retain the current private source.",
+      "failure": {
+        "scenario": "The exception record expires, but the target configuration was left changed.",
+        "decision": "Treat the expiry and remediation as distinct. Assignment or record expiry may restore evaluation, but owners still verify actual desired controls and route remediation if needed.",
+        "resolution": "The accepted exception is closed only after the underlying setting or data disposition is verified."
+      },
+      "explain": "Lead with accept or refuse, authority, precise scope, residual condition, closure evidence, and safe alternative if refused.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why give the exact scope of an exception?",
+          "answer": "To restrict it to the specific control, system, population, and use needed under relevant authority."
+        },
+        {
+          "kind": "Concept",
+          "question": "Does an Azure Policy expiry automatically roll back workload configuration?",
+          "answer": "No. Expiry affects the exemption. An owner still verifies policy application and actual configuration or remediation."
+        },
+        {
+          "kind": "Scenario",
+          "question": "QA requests 48 hours and uploads a masked real export. Is it covered?",
+          "answer": "No. Approval was for generated records only. Stop the drill and follow the actual data handling process."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The supplier asks to extend an unapproved live public bridge for one weekend. Can added logging make it eligible?",
+          "answer": "The scope remains prohibited by a hard case control regardless of duration and logging. Offer a compliant demonstration or later private trial."
+        },
+        {
+          "kind": "Design",
+          "question": "What evidence would close the staging waiver?",
+          "answer": "Timestamped expiry, confirmation generated scope was retained, deletion or approved disposition, and baseline privacy and retention configuration restored."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Use the synthetic case packet. Recall Session 11’s decision practice and Session 14’s gated roadmap."
+      ],
+      "checklist": [
+        "Confirm who can approve and what scope qualifies.",
+        "Set expiry, owner and closure proof.",
+        "Refuse ineligible risk with an actionable alternate."
+      ],
+      "references": [
+        "exempt",
+        "framework"
+      ],
+      "exercise": "Write one approve and one refuse decision using the evidence bundle. Include the reason, impact and next step for each."
+    },
+    {
+      "id": "11.3.2",
+      "title": "Resolve a supplier disagreement with evidence",
+      "description": "Hear the supplier’s delivery constraint, protect the enterprise boundary, and assign the next agreed proof and fallback.",
+      "tldr": [
+        "Restate what each side needs without personalizing the dispute.",
+        "Translate capability claims into acceptance evidence and agreed dates.",
+        "Separate technical approval from contract and risk decisions."
+      ],
+      "why": "An unsupported technical compromise may create dependence on an undocumented route, weak support, or recovery that fails outside a supplier demo.",
+      "concepts": [
+        {
+          "term": "Supplier assurance",
+          "meaning": "Evidence that the supplier can meet an applicable requirement and support it in the agreed scope."
+        },
+        {
+          "term": "Technical acceptance",
+          "meaning": "Verification that a delivered capability meets stated behaviour, boundary and operational requirements."
+        },
+        {
+          "term": "Commercial escalation",
+          "meaning": "An authorised process for contract, milestone or resourcing changes that need the commercial owner."
+        }
+      ],
+      "mechanism": "Ask why the private package cannot be delivered sooner and what version and operating support it needs. Hold the public production option as ineligible. Agree a joint private proof with source, identity, expected and denied cases, recovery after a controlled fault, evidence and delivery date. The technical decision goes to the agreed owner. Timing or terms changing the agreement go to the commercial owner through the approved process.",
+      "diagram": "choices",
+      "diagramFocus": "Trace the supplier’s contested capability claim to the owner, a joint proof, and a fallback.",
+      "tradeoffs": [
+        {
+          "option": "Joint supported private rehearsal",
+          "benefit": "Turns different assertions into shared scoped evidence",
+          "cost": "Requires supplier time and delays the final decision until proof",
+          "when": "When a safe supported candidate exists"
+        },
+        {
+          "option": "Stage demonstration while production stays on source",
+          "benefit": "Lets teams learn and preserves authorised service",
+          "cost": "Maintains overlap support and does not prove production readiness",
+          "when": "When the supported private package is late or no proof exists"
+        }
+      ],
+      "example": "The supplier owns delivery and version support evidence for the private adapter. Operations owns a branch path and receipt rehearsal. Architecture judges technical fitness, product owns timeline trade-offs, and the commercial lead addresses any agreed change to dates or scope. The production source remains active if proof is late.",
+      "failure": {
+        "scenario": "Someone escalates the disagreement to leadership as “supplier refuses security.”",
+        "decision": "State the work constraints and evidence requests. Document the supplier’s viable options, distinguish contractual and technical choices, and preserve the private production boundary.",
+        "resolution": "The escalation asks the right owners to decide milestone and resources with technical acceptance still gated."
+      },
+      "explain": "Give the competing objectives, non-negotiable control, specific joint test, owners, commercial escalation and fallback.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What does the supplier own in the private option?",
+          "answer": "Its package and support claims and any agreed deliverables. The customer still owns control acceptance and use within its environment."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why test actual client conditions when a supplier demo works?",
+          "answer": "The demo may use a different scope, identity, route, version or operating model."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The private adapter passes reachability but fails recovery under an agreed check. What follows?",
+          "answer": "Hold technical acceptance for that scope, document the failed criterion, ask for a bounded fix and retest, and keep source service."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Supplier and product both want the earlier milestone. What authority does that create?",
+          "answer": "They can work toward a scoped milestone if approved. It does not grant authority to alter production boundaries or bypass the acceptance checks."
+        },
+        {
+          "kind": "Design",
+          "question": "Design one supplier proof with clear pass and fallback.",
+          "answer": "Verify the supported version on a representative approved private path, with authorised and denied cases, a fault recovery and support handoff. If any required condition fails, keep current service and reconvene."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Use the synthetic case packet. Recall Session 11’s decision practice and Session 14’s gated roadmap."
+      ],
+      "checklist": [
+        "State needs and applicable constraints.",
+        "Use joint dated tests with owners.",
+        "Preserve fallback and route contractual change correctly."
+      ],
+      "references": [
+        "supplier",
+        "framework"
+      ],
+      "exercise": "Draft a short supplier meeting record with owners, next proof, date, held decisions and escalation."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Which choice could be adopted at week three without expanding the live data boundary?",
+      "options": [
+        "Public bridge for the real production records",
+        "Turn off the source writer as soon as the demonstration starts",
+        "Designate approved staging on generated records as the product milestone, with live source unchanged",
+        "Treat supplier package estimate as production authorization"
+      ],
+      "correct": 2,
+      "explanation": "A synthetic milestone can proceed while later production scope remains separately gated."
+    },
+    {
+      "question": "Which standard gives a reviewer decisive evidence?",
+      "options": [
+        "Require expected private answer and authorised success from named paths, denied unauthorised and public cases, and retained evidence before promotion",
+        "Use private technology if possible",
+        "Document that a team selected Azure",
+        "Ask a supplier whether its network is suitable"
+      ],
+      "correct": 0,
+      "explanation": "It defines scope and observable positive and negative results that reviewers can inspect."
+    },
+    {
+      "question": "Which reference diagram addition matters most before describing the read pilot?",
+      "options": [
+        "A picture of a supplier partner badge",
+        "The target address with no source boundary",
+        "Public DNS and a future retention note",
+        "The approved request path, the one authoritative writer and how the target receives a read-only copy"
+      ],
+      "correct": 3,
+      "explanation": "Readers can verify what gets access and that the read transition does not also change data authority."
+    },
+    {
+      "question": "What makes a writer rollback different from a read pilot redirect?",
+      "options": [
+        "It needs a taller diagram",
+        "New acknowledged writes may require reconciliation or another approved recovery before route reversal",
+        "The private path is now unimportant",
+        "A redirect always restores both data and access"
+      ],
+      "correct": 1,
+      "explanation": "Traffic changes do not undo confirmed data writes. Recovery must protect their consistency and authority."
+    },
+    {
+      "question": "The month-end job may still read legacy data. What decision is justified?",
+      "options": [
+        "Hold retirement until dependencies are confirmed and observed or replayed under acceptance criteria",
+        "Delete the source when the cost window closes",
+        "Retire because daily users are fine",
+        "Keep the identity provider unused forever"
+      ],
+      "correct": 0,
+      "explanation": "A hidden or untested dependency can invalidate retirement even if the active read flow is stable."
+    },
+    {
+      "question": "Which exception can the case standard owner approve?",
+      "options": [
+        "An out-of-scope live supplier public bridge",
+        "Any late contractual commitment from a steering call",
+        "An unbounded waiver for all staging and production",
+        "One generated-only sandbox up to 48 hours with scoped access, expiry and verified deletion"
+      ],
+      "correct": 3,
+      "explanation": "The case delegates this narrow staging authority and calls for measurable closure."
+    },
+    {
+      "question": "An Azure Policy exemption expires. What should the operator verify?",
+      "options": [
+        "That all versions of the policy have been removed",
+        "That the exemption expiry has automatically repaired all affected resources",
+        "That applicable evaluation is in effect and the actual affected configuration or data now meets the accepted condition",
+        "That the team can omit closure evidence"
+      ],
+      "correct": 2,
+      "explanation": "Expiry and configuration remediation are separate actions with distinct evidence."
+    },
+    {
+      "question": "The private adapter demonstrates access yet fails the rehearsal recovery requirement. What should architecture and operations do?",
+      "options": [
+        "Approve because the next release is scheduled",
+        "Hold technical acceptance and keep the source with a dated scoped fix and retest",
+        "Start live public bridging to extend the test",
+        "Remove the failed condition without approval"
+      ],
+      "correct": 1,
+      "explanation": "Recovery was an agreed acceptance requirement. The fallback protects the current approved service."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What turns a discussion into an ADR?",
+      "back": "Exact proposed or accepted scope, decision authority, comparable options, reasons, evidence, consequences and revisit."
+    },
+    {
+      "front": "What makes a technical standard testable?",
+      "back": "A named population, mandatory event, measurable pass and fail, and accountable retained evidence."
+    },
+    {
+      "front": "Which two things must a migration reference diagram distinguish?",
+      "back": "Private user access and application authorization, plus source and target data authority by stage."
+    },
+    {
+      "front": "What gates source retirement?",
+      "back": "Validated dependencies, stable target, accessible archive, recovery treatment and accountable removal approval."
+    },
+    {
+      "front": "What distinguishes approve and refuse in the governance exercise?",
+      "back": "Delegated staging variance with controls versus a hard production private boundary the board cannot waive."
+    },
+    {
+      "front": "How does a supplier conflict become actionable?",
+      "back": "A joint scoped test with specified evidence, delivery date, agreement owners, and fallback."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Turn the project brief into one decision",
+        "text": "Suppose you are asked to get a new version of Record Lookup to the East branch by the end of week three. Alder still runs the approved production source. That source answers reads and accepts record updates. It also serves a nightly export and a month-end reconciliation job. The supplier offers an earlier managed public bridge and a later supported private adapter. Product wants a useful milestone, operations has limits on how long it can run both stacks, and the data owner says approved private paths are mandatory for production records. Those positions are understandable. They also describe genuinely different decisions. You have synthetic East test evidence and only one simulated eight-minute read reversal. No one has accepted a production writer switch. Pause for fifteen seconds and state a decision the program can responsibly make today.\n\nLook at the choices diagram. First separate hard constraints, such as private production data, from goals such as the timing of a product milestone. Apply eligibility before comparing upside. The earlier public bridge cannot become eligible just because timing and support scores look attractive. The eligible options include keeping the source while showing a synthetic private flow, or waiting to demonstrate the privately supported package. Recommend a scoped week-three demonstration if product accepts it as a milestone. In the architecture decision record, state that the decision is proposed and show who can accept it. Include a viable alternative, evidence, positive and negative consequences, and the trigger for later review. Some dates are contingent on supply and available operations capacity. Mark production cutover as its own decision."
+      },
+      {
+        "title": "02:36 · Make the standard reproducible",
+        "text": "Now change the reader from a steering member to a release engineer. Would “use a private design” tell this person what to run? Write an explicit mandatory requirement for named production paths. From each approved branch, resolve the application name to the expected private address and complete the authenticated synthetic read. Then verify that an unauthorized test identity cannot obtain the record and that the scoped public path is denied. Record the endpoint and scope, check identity, date, actual observation, expected result and owner. Keep positive and negative results distinguishable. The exact refusal code might vary by boundary and tool. Agree beforehand which denial evidence is appropriate for each check. Do not infer authorization from a successful network connection.\n\nThe standard also needs an owner and review cycle. Give the platform standard owner a periodic review and trigger a scoped recheck whenever the boundary changes. If a release is missing a required result, have an explicit hold. If a proposed deviation is eligible, record who has authority, exact scope, expiry, compensating safeguards, and verification that the baseline was restored. Translate your standard into something a team can test with its supported tool rather than listing product brand names. Pause for twenty seconds. State one mandatory condition, the expected positive and negative result, and the evidence that would make you stop."
+      },
+      {
+        "title": "04:59 · Defend the architecture and transition",
+        "text": "Open the reference diagram. Follow a request from an approved branch into private Domain Name System resolution and approved ingress. The application checks identity and authorisation. Its storage request reaches the current authoritative store. The early target is a read-only staging copy, using generated records. A successful authorized read does not imply a denied user will fail. Show the authorisation boundary and its test, and describe which runtime evidence the team will use when a name, route, or app operation fails. Name who owns resolver policy, application access, data quality and on-call response. If the provider claims an adapter is private, ask them which networks, identities and versions were exercised. A slide showing the word private is a design description, not evidence that each boundary works.\n\nWalk the roadmap to the separately approved production read pilot. As long as the legacy store is the sole writer, there is a plausible return route if read failures exceed the guard. Use the rehearsal to see whether measured route reversal fits the service target under stated conditions. A DNS switch may not take effect promptly for every client because cached answers can outlive a configuration change. Changes to the writer carry larger implications. Freeze at the agreed point, confirm the last accepted source change and reconciliation, then verify target write behavior before accepting recovery and routine operations. If the target has acknowledged new writes, switching clients back can strand those writes. Execute the approved recovery plan with the data owner, preserving the data and established ownership. This might favor fixing forward or restoring using a checked reconciliation path. Do not choose a recovery mechanism by assuming a redirect solves it.\n\nThe source remains subject to a separate retirement decision. Name using teams, scheduled jobs and retained data. A successful daily lookup does not exercise the month-end job. A documented replay or complete scheduled cycle may add appropriate evidence if its conditions are representative. Demonstrate accessible archive and recovery, support handoff, covered window, and approval. Two planned weeks of overlap are a budget and staffing boundary. They do not decide technical readiness on their own. If the proof is late, ask the program owner to choose eligible scope and resources while keeping the decommission hold visible."
+      },
+      {
+        "title": "08:14 · Make both exception decisions",
+        "text": "Now test your governance reasoning on the two explicit requests. Quality assurance asks for a 48-hour retention exception in one isolated staging sandbox with generated records so the team can repeat an overnight drill. The case assigns the standard owner authority for that exact kind of deviation. Restrict access, prohibit other data, set an exact expiry and make the operator prove deletion and return to baseline. Approval can be reasonable because the purpose, scope, boundaries and closure evidence are clear, and there is an eligible accountable approver. If the request begins including real records, stop and reassess under the correct policy and authority.\n\nThe supplier asks to use its public route for live records for two weeks. That violates an explicit private boundary the board cannot waive in this case. Refuse with the current service and the next eligible option available. Additional monitoring, a log, or a limited duration does not make an ineligible path compliant. If a real Azure Policy exemption is involved elsewhere, note that its expiry ends the exemption’s effect. The expired exemption record may remain. The underlying application, network configuration or data does not restore itself merely because an exemption expired. Attach the control and data verification to close a variance."
+      },
+      {
+        "title": "10:05 · Resolve the supplier conflict by an agreed proof",
+        "text": "Give the supplier’s actual concern a fair hearing. They may be offering a supported product they can deliver by the requested date. Ask what the private package version and delivery dependencies are, and whether operations can get support for the intended paths. Request a joint proof around representative source, identity, successful and denied accesses, recovery under a defined fault, and a receiving on-call owner. Define the review date and the live fallback if the package arrives late or fails the rehearsal. Keep contract, staffing and milestone changes with their authorized owners. A technical team can report its evidence and recommendation without assuming it can change the commercial arrangement.\n\nPause here and give a three-minute decision review. Ask for a scoped milestone. Explain the two evidence items you rely on and the constraints they do not prove. Then walk the reference flow, the next stage gate, and two exception outcomes. Finish with the supplier proof and an owner who can hold the decision. If the month-end test is still open, say what is unable to close. If the new private package misses its date, keep your safe fallback while asking for the resource decision. The short record and the visual should agree on who decides next, what remains unknown, and where the proof belongs."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "In 3–5 minutes, ask the governance board for a scoped milestone. Defend the private path, read and write transition, retirement test, two exception decisions and one dated supplier acceptance proof.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Apply the correct hard boundary and authority. Limit the production claim to observed evidence."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Trace the private named path, authorisation, writer and restoration or reconciliation condition."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Present one defensible competing option and immediate hold criteria. Explain overlap effort and dependency costs."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Use specific packet evidence, decision owners, an expiry and closure check, and measurable supplier pass and fallback."
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "adr",
+      "type": "reading",
+      "title": "Maintain an architecture decision record",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record",
+      "section": "Elements of an ADR",
+      "minutes": 5,
+      "why": "Capture context, options, decision, and consequences in a durable record."
+    },
+    {
+      "id": "framework",
+      "type": "reading",
+      "title": "Architectural Decision Record Framework",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/government/publications/architectural-decision-record-framework/architectural-decision-record-framework",
+      "section": "Decision levels and escalation criteria",
+      "minutes": 5,
+      "why": "Match architecture decisions and evidence to a responsible review level."
+    },
+    {
+      "id": "waves",
+      "type": "reading",
+      "title": "Migration roadmap",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migration/roadmap-waves",
+      "section": "Migration waves and downtime",
+      "minutes": 5,
+      "why": "Group dependencies and scope each wave against tolerable disruption and recovery design."
+    },
+    {
+      "id": "retire",
+      "type": "reading",
+      "title": "Migration evaluation and decommissioning",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migration/evaluation-decommission",
+      "section": "Migration evaluation and decommissioning",
+      "minutes": 5,
+      "why": "Keep source retention and decommission decisions gated on accepted requirements and resolved dependencies."
+    },
+    {
+      "id": "exempt",
+      "type": "reading",
+      "title": "Azure Policy exemption structure",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/exemption-structure",
+      "section": "Exemption category and Expiration",
+      "minutes": 5,
+      "why": "Understand the technical scope and expiry fields. The exercise uses a separate organisation approval decision."
+    },
+    {
+      "id": "supplier",
+      "type": "reading",
+      "title": "Supply chain security guidance",
+      "publisher": "UK National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/collection/supply-chain-security/principles-supply-chain-security/check-your-arrangements",
+      "section": "10. Build assurance activities into your supply chain management",
+      "minutes": 5,
+      "why": "Request evidence and performance follow-up appropriate to the supplier role and scope."
+    }
+  ],
+  "lab": {
+    "title": "Alder architecture board and supplier tabletop",
+    "goal": "Use the synthetic packet to produce a small decision pack for the architecture board, operations and the supplier.",
+    "setup": [
+      "Open case-packet.md in an editor or web browser. Use only this synthetic packet and local notes.",
+      "Allow 30 minutes for a first draft. Use two minutes per artifact for a short peer or solo review. Use concise notes if working through the lab in one sitting."
+    ],
+    "steps": [
+      "For the initial ADR, extract outcome, facts, hard boundaries, uncertain input, eligible options, decision status, owner and revisit trigger. Mark scope still open.",
+      "Write two testable requirements and an evidence matrix. Include an allowed client, denied identity, denied public path, how a gate holds and who owns review or an eligible exception.",
+      "Draw the reference architecture or annotate the supplied diagram. Trace authorised access, a denial, where a failure is observed, which copy can write, and who responds.",
+      "Create a transition table. Give each stage an owner, writer, evidence, restore condition and next decision. Address nightly and monthly consumers, archive and decommission sign-off.",
+      "Approve or refuse both exception requests using authority, precise scope, conditions and evidence. Write an exact expiry and deletion check for the eligible staged request.",
+      "Write the supplier meeting outcome with two options, joint acceptance criteria, supported version evidence, dates, assigned owners, and the fallback if private readiness slips."
+    ],
+    "expected": [
+      "The proposed week-three action is synthetic and scoped, and all production changes require verified private paths and separate approval.",
+      "The standard has observable allow and deny conditions; the diagram names trust crossings, responsibility and data authority.",
+      "The transition preserves one writer, addresses confirmed target writes, and holds removal until dependency and retained-data evidence are accepted.",
+      "The staging exception is bounded and verifiably closed; the public live-record route is refused with a concrete eligible alternate.",
+      "The supplier note converts disagreement into supported, measurable deliverables owned by the correct parties."
+    ],
+    "breakFix": [
+      "Change E2 so public scope was never tested. Hold the production boundary decision and request a scoped negative test rather than treating missing evidence as pass.",
+      "Inject two acknowledged target writes before a restoration decision and omit the month-end replay. Revisit what can be reversed and keep the independent retirement hold.",
+      "Move the private adapter availability to week seven. State extension impact, which role decides funding and how the scoped demonstration can proceed without authorizing live use."
+    ],
+    "teardown": [
+      "Save or remove the local case notes. This exercise creates no cloud resources, contracts, or external changes."
+    ],
+    "cost": "Free. Offline writing and mock review with synthetic evidence.",
+    "files": [
+      {
+        "name": "case-packet.md",
+        "path": "/labs/session-29/case-packet.md"
+      }
+    ]
+  },
+  "resourceNote": "Use the stepped diagrams and local lab for a visual walkthrough. No video is assigned because the diagrams and local lab cover the visual examples in this session."
+}

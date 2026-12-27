@@ -1,0 +1,458 @@
+{
+  "number": 27,
+  "title": "Capability planning and written decisions",
+  "description": "Turn an operational skill gap into an evidence plan and a concise investment decision.",
+  "connection": "Session 11 showed how to handle pressure and influence across teams. This session addresses the staffing and writing work that makes those decisions durable.",
+  "objectives": [
+    "Diagnose an operating skill dependency and design an independent coverage test.",
+    "Tailor a decision record, investment case, and leadership request to different readers."
+  ],
+  "minutes": [
+    {
+      "label": "Recall and read",
+      "minutes": 20
+    },
+    {
+      "label": "Draft skills evidence and recommendation",
+      "minutes": 32
+    },
+    {
+      "label": "Quiz and flashcards",
+      "minutes": 13
+    },
+    {
+      "label": "Teach back and revise",
+      "minutes": 25
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "capacity",
+      "title": "Close a critical capability gap",
+      "alt": "Service risk reveals a capability that only one expert can exercise. Practice and targeted documentation create redundancy measured by an independent second operator.",
+      "mermaid": "flowchart LR\n A[\"Critical service action\"] --> B[\"Owner and backup coverage\"]\n B --> C[\"Gap and opportunity cost\"]\n C --> D[\"Coach and rehearse\"]\n D --> E[\"Independent proof\"]\n E --> B",
+      "steps": [
+        {
+          "title": "Count operating capability",
+          "detail": "Find who has authorized access, experience and coverage for an actual service action.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Establish a second path",
+          "detail": "Pair a backup responder, maintain a runbook and verify a timed recovery without the primary operator.",
+          "focusNodes": [
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "title": "Write toward a decision",
+      "alt": "Evidence about impact and constraints informs a clear ask. Different readers see a concise recommendation plus traceable alternatives, an accountable decision and follow-up proof.",
+      "mermaid": "flowchart TD\n A[\"Reader and decision needed\"] --> B[\"Impact, scope and evidence\"]\n B --> C[\"Options and recommendation\"]\n C --> D[\"Named authority and due date\"]\n D --> E[\"Decision record and verification\"]",
+      "steps": [
+        {
+          "title": "Put the ask first",
+          "detail": "Use a scoped approval, funding or exception request with a specified authority and decision date.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Show why it is defensible",
+          "detail": "Include alternatives and costs, confidence limits, and what will verify or reverse the outcome.",
+          "focusNodes": [
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "9.3.3",
+      "title": "Plan talent and retain working knowledge",
+      "description": "Treat missing operational skill coverage as a service dependency.",
+      "tldr": [
+        "Inventory who can perform critical actions within the service tolerance window.",
+        "Use pairing, practice and owned documentation to remove single-responder risk.",
+        "Verify skill transfer with an independent rehearsal and update coverage after changes."
+      ],
+      "why": "A service may have redundancy on paper and still depend on one person to restore access under pressure.",
+      "mechanism": "Map actions to service risks, staffing coverage, access scopes and current capability. Choose why the organization needs hiring, training, rotation, specialist support or elimination of that manual dependency. Pair one backup with the expert and have them write operating notes. Observe an independent drill, then track stale instructions after system changes and attrition.",
+      "diagram": "capacity",
+      "diagramFocus": "Check whether a named backup actually reaches the required result on time.",
+      "example": "Only one operator at Alder can restore a synthetic branch private resolution path. A second operator gets scoped access and rehearses using the documented health and negative probes. Recovery takes 17 minutes against a 20 minute criterion. A manager schedules an independent repeat after a resolver version change.",
+      "explain": "Name one human dependency, a development or sourcing choice, and a result that proves true coverage.",
+      "references": [
+        "roles",
+        "community",
+        "platform"
+      ],
+      "concepts": [
+        {
+          "term": "Capability coverage",
+          "meaning": "The number and distribution of authorized people who can deliver a critical outcome."
+        },
+        {
+          "term": "Knowledge retention",
+          "meaning": "Keeping operating guidance discoverable, verified and maintained over time."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Pair and rehearse",
+          "benefit": "Transfers context and tests operation in the current estate",
+          "cost": "Uses expert time and must be repeated after changes",
+          "when": "The action is recurring or fails within a short tolerance"
+        },
+        {
+          "option": "Specialist support contract",
+          "benefit": "Provides scarce capability without immediate hiring",
+          "cost": "Escalation time and access controls can exceed the objective",
+          "when": "An approved contract and rehearsal demonstrate coverage"
+        }
+      ],
+      "failure": {
+        "scenario": "The primary responder leaves and three colleagues have the runbook URL but lack recovery role access.",
+        "decision": "What should be changed?",
+        "resolution": "Provision and test scoped access, assign coverage, and rehearse in a safe environment. Escalate any remaining time gap to the service owner."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "How is coverage different from headcount?",
+          "answer": "Coverage counts authorized, available people who can perform the needed action under constraints."
+        },
+        {
+          "kind": "Concept",
+          "question": "What keeps operating knowledge fresh?",
+          "answer": "A named owner, repeat evidence, review after relevant changes and a usable update process."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Both backup operators share the same duty gap. What risk remains?",
+          "answer": "Availability of the people is correlated, so real coverage is still inadequate in that window."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Providers offer phone-only help during an expiry. What should you test?",
+          "answer": "Eligible response and permissions under the agreement, availability and total elapsed time to restore."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you recommend training versus contracting?",
+          "answer": "Compare urgency, frequency, skills gap, operating access, cost and measured ability to meet tolerance."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Name one human dependency, a development or sourcing choice, and a result that proves true coverage."
+      ]
+    },
+    {
+      "id": "9.3.4",
+      "title": "Write decision records, cases and recommendations",
+      "description": "Give each reader the decision they need and the evidence to make it.",
+      "tldr": [
+        "An architecture decision record preserves decision context and selected trade-offs.",
+        "An investment case forecasts cost and measurable value over a stated time.",
+        "A leadership recommendation puts the request and decision time up front."
+      ],
+      "why": "A comprehensive technical narrative can still leave a reader unaware of what they must decide.",
+      "mechanism": "Start with audience, requested action, decision authority and deadline. Give enough context for a reader new to the issue. Compare feasible options and any total cost shifts, qualify evidence and assumptions, name affected services and state rollback or review point. Keep implementation detail accessible in a linked record. When approved, capture decision date, conditions, owner and future checks.",
+      "diagram": "writing",
+      "diagramFocus": "Connect the ask and recommendation to evidence that can be reviewed later.",
+      "example": "Alder requests two weeks to pilot a jointly supported DNS path. The business case includes current delay, staff cost and risk of retention. The ADR compares shared routing with a scoped bridge and describes the approved decision, support owner and test. A short recommendation gives the delegated sponsor a clear approval amount, date and evidence checkpoint.",
+      "explain": "Summarize one decision and its alternatives in four sentences a sponsor can act on.",
+      "references": [
+        "adr",
+        "platform"
+      ],
+      "concepts": [
+        {
+          "term": "Decision record",
+          "meaning": "A durable account of context, options, rationale, consequences and decision status."
+        },
+        {
+          "term": "Investment case",
+          "meaning": "A choice document linking cost, alternatives, outcomes, assumptions and accountability."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "One-page leadership recommendation",
+          "benefit": "Speeds a specific decision and preserves attention",
+          "cost": "Detailed assumptions and designs need accessible backup",
+          "when": "Audience has time or scope constraints"
+        },
+        {
+          "option": "Linked ADR and investment analysis",
+          "benefit": "Supports defensibility, evidence reuse and finance scrutiny",
+          "cost": "Needs review and version ownership",
+          "when": "Decision has technical and cost consequences over time"
+        }
+      ],
+      "failure": {
+        "scenario": "A slide ends with detailed route tables and says leadership should align.",
+        "decision": "What would you change?",
+        "resolution": "Specify approval or denial requested, why it matters, the decision owner and date, the alternatives and observable acceptance. Put route details in the linked design."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Which artifact documents decision rationale?",
+          "answer": "An ADR or decision record with context, options, choice and consequences."
+        },
+        {
+          "kind": "Concept",
+          "question": "What belongs in an investment case?",
+          "answer": "Measurable outcome, costs, feasible options, assumptions, horizon, risks and owner."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Finance asks whether savings are cash or improved staff capacity. What do you do?",
+          "answer": "Distinguish cash spending from time and opportunity value and state the measurement."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The preferred option depends on uncertain pilot performance. What should the request be?",
+          "answer": "Ask for a bounded trial with pass, hold and revisit criteria instead of unsupported full commitment."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you brief leadership and preserve a technical audit trail?",
+          "answer": "Send a concise decision request backed by the linked decision record, evidence and follow-up plan."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Summarize one decision and its alternatives in four sentences a sponsor can act on."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "roles",
+      "title": "Technical architect",
+      "publisher": "UK Government Digital and Data Profession Capability Framework",
+      "url": "https://understand-digital-data-roles-skills.service.gov.uk/role/technical-architect/",
+      "section": "Roles and capability at each level",
+      "minutes": 7,
+      "why": "Compare expected architectural behaviours and how scope changes them.",
+      "type": "reading"
+    },
+    {
+      "id": "community",
+      "title": "Communities",
+      "publisher": "GOV.UK Service Manual",
+      "url": "https://www.gov.uk/service-manual/communities",
+      "section": "Develop and sustain a community",
+      "minutes": 6,
+      "why": "See examples of shared practice and participation.",
+      "type": "reading"
+    },
+    {
+      "id": "adr",
+      "title": "Maintain an architecture decision record (ADR)",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record",
+      "section": "What to include in an ADR",
+      "minutes": 7,
+      "why": "Review the content required to recover a decision and its rationale.",
+      "type": "reading"
+    },
+    {
+      "id": "platform",
+      "title": "Platforms White Paper",
+      "publisher": "CNCF TAG App Delivery",
+      "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+      "section": "Platform as a product and platform maturity",
+      "minutes": 8,
+      "why": "Connect enablement investment to consumer outcomes.",
+      "type": "reading"
+    }
+  ],
+  "resourceNote": "Use the visual decision and capability walk-throughs, then compare your explanation with the selected public cases.",
+  "lab": {
+    "title": "Write a decision request with a capability map",
+    "cost": "Use synthetic service, staff and cost figures. No external systems.",
+    "setup": [
+      "Set a 20-minute tolerance for restoring branch resolution and a primary-only support model.",
+      "Put the service, operations manager, decision owner and reviewer in the map."
+    ],
+    "steps": [
+      "Compare pairing, provider coverage and automation against workload, rights and time.",
+      "Specify an independent drill and its expected evidence.",
+      "Write the first four sentences of the sponsor recommendation and a compact decision record."
+    ],
+    "expected": [
+      "The leadership request is specific and actionable.",
+      "The record distinguishes expected and measured benefits and assigns an owner."
+    ],
+    "breakFix": [
+      "Schedule both proposed backup responders at the same unavailable time. Redesign coverage.",
+      "Change the drill to 24 minutes. Write the hold and a recovery decision."
+    ],
+    "teardown": [
+      "Retain only synthetic examples for later recall."
+    ]
+  },
+  "quiz": [
+    {
+      "question": "Which proves a backup responder is ready?",
+      "options": [
+        "A successful independent drill within the agreed scope and time.",
+        "A name in the duty list.",
+        "A training slide exists."
+      ],
+      "correct": 0,
+      "explanation": "Test capability, permissions and time rather than infer coverage."
+    },
+    {
+      "question": "What follow-up should follow a system change?",
+      "options": [
+        "Delete the operating guidance.",
+        "Revalidate relevant guidance and responder access.",
+        "Assume the last drill still covers every path."
+      ],
+      "correct": 1,
+      "explanation": "Changed dependencies and access may invalidate earlier evidence."
+    },
+    {
+      "question": "What indicates correlated human coverage?",
+      "options": [
+        "Operators use reviewed procedures.",
+        "Two people have different authorised roles.",
+        "Both named responders are unavailable in the same outage window."
+      ],
+      "correct": 2,
+      "explanation": "The risk boundary is shared when both backups are lost together."
+    },
+    {
+      "question": "What is a proper lead for a leadership request?",
+      "options": [
+        "Approval decision, why it matters and by when.",
+        "All commands from rehearsal.",
+        "The top five keystrokes."
+      ],
+      "correct": 0,
+      "explanation": "Put the business decision and its urgency in the first line of the narrative."
+    },
+    {
+      "question": "What belongs in an ADR?",
+      "options": [
+        "Only brand and date.",
+        "Context, feasible alternatives, decision, consequences and review.",
+        "Only the preferred option’s advantages."
+      ],
+      "correct": 1,
+      "explanation": "The record needs to preserve rationale and future implications."
+    },
+    {
+      "question": "How do you describe regained staff time?",
+      "options": [
+        "As guaranteed reduced invoice cost.",
+        "Omit measurement.",
+        "Separate capacity value from cash savings."
+      ],
+      "correct": 2,
+      "explanation": "Different economic effects need distinct evidence and owners."
+    },
+    {
+      "question": "What should uncertainty about performance change?",
+      "options": [
+        "The ask can be a scoped trial with evidence and stop criteria.",
+        "The recommendation should omit alternatives.",
+        "Approve the whole rollout immediately."
+      ],
+      "correct": 0,
+      "explanation": "Provisional evidence supports a bounded decision."
+    },
+    {
+      "question": "A proposal changes two teams’ support responsibilities. What should the memo name?",
+      "options": [
+        "Only the receiver of the slide.",
+        "Roles, approvals, dated handoff and verification.",
+        "One status label."
+      ],
+      "correct": 1,
+      "explanation": "Clear acceptance and evidence protect the operating handoff."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What measures capability coverage?",
+      "back": "Who is authorized, available, and can produce the result under the target time."
+    },
+    {
+      "front": "What proves knowledge transfer?",
+      "back": "An independent test performed by the new responder with evidence."
+    },
+    {
+      "front": "What does an ADR preserve?",
+      "back": "Context, alternatives, choice and consequences."
+    },
+    {
+      "front": "What comes first in a leadership request?",
+      "back": "The desired decision, who owns it and when it is needed."
+    },
+    {
+      "front": "How are capacity gains described?",
+      "back": "Measure time or throughput recovered and distinguish it from cash spend."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · Identify the fragile capability",
+        "text": "Alder has redundant network components and two cloud environments. On a weekday only one person knows how to restore private network resolution after a failed change. They also hold access to the configuration and tend to be out of reach during evening events. The service has a human dependency that an equipment diagram would miss. Start by listing a few actions critical to the service, the tolerated time, and who has both availability and working access. Be precise about what the second person must do. They could need to identify an affected branch, show which name server it used, check that the authorized route exists, run a synthetic request and confirm recovery. A file someone uploaded last year may help but it cannot prove they can perform these actions in the necessary window. Review staffing patterns and external support schedules rather than count heads alone. Then decide how to gain coverage. Could an operator learn and rehearse? Is a contracted team faster to train and safe to authorize? Can automation remove a manual step without harming diagnosis or recovery? Compare the urgency, cost, continuing skill demand and decision rights. The manager and service owner should understand exactly what the business risks when available coverage is low. An architect shows the dependency and options; the accountable people commit the capacity and risk decision. Pause for twenty seconds. Think of one service where a single manual step might depend on one person. State the evidence, scope and time needed to show a true backup."
+      },
+      {
+        "title": "02:47 · Test the second operator independently",
+        "text": "At Alder, assign a backup operator to pair with the primary on a synthetic restoration. Give them scoped access under the working change controls. Ask the learner to record the service signals, actions and required authorizations in the runbook. There are sensible cases where read access and review are enough during training. Before offering on-call coverage, the independent drill should validate all actions the responder is genuinely authorized to perform. An original runbook author can observe without narrating the solution. Use a timed event. The responder isolates the affected branch, confirms the denial case for an unauthorized persona, verifies correct user retrieval and posts evidence. They complete the drill in seventeen minutes against a twenty minute criterion. Passing a safe drill verifies a particular path, role and scenario. List what remains outside that proof, including weekends or different routing modes. Put a documented review after a resolver upgrade, staffing rotation or permission change. More people with broad privileges could make the security posture materially worse, so assign minimum required rights and test emergency elevation or escalation. Knowledge should also flow beyond the recorded procedure. Ask whether backup staff can adapt when a health signal is missing. Capture recurring failure patterns in a maintained community or operator practice, and assign ownership for updates. That provides a feedback loop behind the platform capability rather than expecting each operator to rediscover symptoms. Pause. Explain why two people with the same unavailable schedule are not independent protection, and how you would verify better coverage."
+      },
+      {
+        "title": "05:39 · Write toward a decision",
+        "text": "Now you want an investment decision. Knowing the current gap is a starting point, not the request. Begin your first paragraph with the decision, scope and timing. For example, Alder should approve two staff-weeks for a branch DNS support pilot this quarter, with a second operator recovery test as the exit measure. Keep context comprehensible to a reader arriving cold. One current responder can recover the path, but the business target applies outside their coverage window. The verified downside is correlated availability, and the investment compares a training pilot, specialist contract coverage and changing the scope of service commitments. A decision owner needs comparable cost and time assumptions. Staff time recovered is not automatically a reduction in the annual budget. State which kind of value you expect, which roles own it, and what evidence will update the estimate. If you have only partial data, ask for a bounded decision such as a trial. Define when to pause, extend or approve wider use. An architecture decision record can show technical options, design boundaries and rejected paths, and preserve evidence of why the delegated authority chose one. The investment case uses compatible assumptions but is written for resources, returns and alternatives over a time horizon. Put specialist detail behind a clear link to the supporting work. Pause and read only your first sentence aloud. Could the recipient tell what you want them to decide and when?"
+      },
+      {
+        "title": "08:16 · Record consequences and turn them into action",
+        "text": "After the sponsor approves the proposed pilot, update the decision status and preserve the former state, the supporting evidence and what was in scope. You have an expected outcome, not a measured improvement yet. Name the operations manager scheduling coverage, the service owner verifying the recovery result and the project lead updating the evidence at the checkpoint. Compare a technical note and the leadership version. The technical note includes precise paths, access controls and the alternative the team rejected. The leadership note names the service impact, cost, decision deadline, options and what changes if it's approved. Both are consistent on scope, status and risk. A useful sentence says the full program starts after the second operator reproduces recovery and the remaining off-hours gap is covered under the agreed service tolerance. If a test shows the agreed time cannot be reached, take the evidence back to the accountable owners and compare alternatives, for example specialist escalation with a verified response window.  Keep a clean boundary between the signed decision and evidence that arrives later. If a constraint shifts after approval, reopen it using the decision process when the new condition is material. A dated amendment will help an operator see why the plan differs from the recommendation they read last month. A sponsor should be able to recover which assumptions stayed true, which data changed, and what qualifies as progress without asking the original author to retell the whole project.  Consider an after-action outcome where the approved pilot produced a shorter response but consumed more expert support than forecast. The result still contains information a sponsor needs. The test team could report seventeen minutes to recovery with the trained responder and sixty minutes of coaching per week, then compare that coaching burden with the cost and verified response time of specialized support. The next decision can be to reduce recurrent assistance by making one confusing procedure simpler. Name a reviewer and test that step again without the coach present. A two-level record helps others reconstruct why funding changed and whether the service improved. Use that point in the teach-back. Draw a four-box flow from capability gap to training or sourcing, drill, and the decision supported by observed proof. Talk for three minutes. Explain one effect on service risk, one effect on staffing and one limit to your evidence. End with what you would ask leadership to approve next and how you would document a different decision if they choose one."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "In 3–5 minutes, explain Alder’s single-operator exposure. Draw the path from capability gap to tested backup and make a clear staffing or investment request. Name what belongs in the decision record.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Distinguish staffing, access, capability and availability; distinguish ADR and finance decision."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Trace gap, options, drill, evidence and decision ownership."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Give real training, sourcing and risk trade-offs and one limit of the proof."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Use the 17-minute drill result against the 20-minute criterion and a credible decision request."
+      }
+    ]
+  }
+}

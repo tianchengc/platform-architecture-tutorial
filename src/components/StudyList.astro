@@ -1,0 +1,14 @@
+---
+interface Props {
+  entries: { marker: string; title: string; href?: string; meta: string }[];
+}
+
+const { entries } = Astro.props;
+---
+<ol class="study-list" role="list">
+  {entries.map(({ marker, title, href, meta }) => <li>
+    <span class="node-id" aria-hidden="true">{marker}</span>
+    {href ? <a href={href}>{title}</a> : <span>{title}</span>}
+    <small>{meta}</small>
+  </li>)}
+</ol>

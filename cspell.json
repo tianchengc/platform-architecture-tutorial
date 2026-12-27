@@ -32,6 +32,17 @@
     "nonoverlapping",
     "peerings",
     "Savill",
-    "tsv"
+    "tsv",
+    "hypercare",
+    "Intersight",
+    "Kusto",
+    "Meraki",
+    "mpath",
+    "multipathing",
+    "rehost",
+    "replatform",
+    "canarying",
+    "Schreuders",
+    "Showback"
   ]
 }

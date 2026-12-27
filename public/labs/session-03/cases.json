@@ -1,0 +1,27 @@
+{
+  "baseline": {
+    "desired": {"scope": "alder-test", "retention": 30},
+    "binding": "workspace-alpha",
+    "observation": {"id": "workspace-alpha", "scope": "alder-test", "retention": 30}
+  },
+  "drift": {
+    "desired": {"scope": "alder-test", "retention": 30},
+    "binding": "workspace-alpha",
+    "observation": {"id": "workspace-alpha", "scope": "alder-test", "retention": 14}
+  },
+  "missing-state": {
+    "desired": {"scope": "alder-test", "retention": 30},
+    "observation": {"id": "workspace-alpha", "scope": "alder-test", "retention": 30}
+  },
+  "wrong-state": {
+    "desired": {"scope": "alder-test", "retention": 30},
+    "binding": "workspace-beta",
+    "observation": {"id": "workspace-beta", "scope": "alder-production", "retention": 30}
+  },
+  "locked": {
+    "desired": {"scope": "alder-test", "retention": 30},
+    "binding": "workspace-alpha",
+    "observation": {"id": "workspace-alpha", "scope": "alder-test", "retention": 14},
+    "writer": "job-218"
+  }
+}

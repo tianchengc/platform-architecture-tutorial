@@ -1,0 +1,933 @@
+{
+  "number": 13,
+  "title": "Professional communication & evidence-based explanation",
+  "description": "Turn a synthetic architecture decision into an auditable spoken explanation, then handle skeptical review questions about scope and proof.",
+  "connection": "Use the Alder branch case from Session 11 and the design review practice from Session 12. Session 14 adapts the same proof to distinct stakeholders and a staged roadmap.",
+  "objectives": [
+    "Deliver a five-part architecture explanation with an accurate statement of personal verification and ownership.",
+    "Use comparable numbers and separate verified facts, assumptions, and unknowns.",
+    "Handle a challenge with a reversible test, pass and stop criteria, or a bounded verification commitment."
+  ],
+  "minutes": [
+    {
+      "label": "Diagrams and lessons",
+      "minutes": 29
+    },
+    {
+      "label": "Listen and pause for recall",
+      "minutes": 13
+    },
+    {
+      "label": "Review rehearsal lab",
+      "minutes": 25
+    },
+    {
+      "label": "Quiz and flashcards",
+      "minutes": 13
+    },
+    {
+      "label": "Teach-back",
+      "minutes": 5
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "story",
+      "title": "Five moves in a review answer",
+      "alt": "The affected task and outcome lead into the choice, supporting evidence, observed result, and lesson.",
+      "mermaid": "flowchart LR\nA[\"Context and outcome\"] --> B[\"Decision\"]\nB --> C[\"Trade-offs and evidence\"]\nC --> D[\"Observed result\"]\nD --> E[\"Lesson and next action\"]",
+      "steps": [
+        {
+          "title": "Lead with why a decision was needed",
+          "detail": "Staff require private Record Lookup to keep working during resolver rollouts. The choice was one East-path pre-promotion guard.",
+          "focusNodes": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "title": "Show the decision basis",
+          "detail": "Compare app-only monitoring with an end-to-end private workflow. Name the latency cost and the staged fault evidence.",
+          "focusNodes": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Close with evidence and learning",
+          "detail": "State two caught fault injections under the staged conditions. Make the next trial with another branch an action.",
+          "focusNodes": [
+            "D",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claim",
+      "title": "Write a number with a boundary",
+      "alt": "A comparable baseline and result become a bounded claim. Evidence beyond the checked scope remains open.",
+      "mermaid": "flowchart LR\nA[\"Baseline: 0 of 2 caught\"] --> C[\"Unit, window, scope\"]\nB[\"Pilot: 2 of 2 caught\"] --> C\nC --> D[\"Observed in staged faults\"]\nD --> E[\"Collect next branch sample\"]\nF[\"Unmeasured outage reduction\"] --> E",
+      "steps": [
+        {
+          "title": "Compare the same thing",
+          "detail": "The baseline and pilot each used two staged forwarding faults in comparable test runs. The unit is detections before promotion per injected fault.",
+          "focusNodes": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Separate the result and its limit",
+          "detail": "The two pilot detections are observations. Future production outage reduction is unknown.",
+          "focusNodes": [
+            "C",
+            "D",
+            "F"
+          ]
+        },
+        {
+          "title": "Select the next verification",
+          "detail": "Expand the pilot after confirming representative coverage and collect repeated comparisons.",
+          "focusNodes": [
+            "D",
+            "E",
+            "F"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roles",
+      "title": "Ownership and review evidence",
+      "alt": "An accountable owner accepts a test proposal. Engineering implements it. Operations owns response. All use the same evidence.",
+      "mermaid": "flowchart TB\nA[\"Decision owner\"] --> B[\"Delivery builds guard\"]\nA --> C[\"Operations responds\"]\nB --> D[\"Staged trial evidence\"]\nC --> D\nD --> E[\"Explain verified scope\"]\nE --> F[\"Assign open check\"]",
+      "steps": [
+        {
+          "title": "Name distinct responsibilities",
+          "detail": "Attribute the decision to the accountable owner, implementation to delivery, and the response duty to operations.",
+          "focusNodes": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Say what each role checked",
+          "detail": "A reviewer can trace which role authored the pipeline, checked the synthetic response or handled the alarm.",
+          "focusNodes": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "title": "Close an unknown through an owner",
+          "detail": "Name the unverified handoff and ask for a controlled check with a deadline.",
+          "focusNodes": [
+            "D",
+            "E",
+            "F"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "0.1.1",
+      "title": "Tell the architecture story in five moves",
+      "description": "Build a short explanation in which every sentence answers a likely reviewer question.",
+      "tldr": [
+        "Lead with the required user or service outcome.",
+        "Explain the choice with one alternate and deciding observation.",
+        "Finish with evidence, limits, and the lesson you acted on."
+      ],
+      "why": "A list of tools cannot tell a reviewer whether the technical choice fits the outcome or whether it proved useful.",
+      "concepts": [
+        {
+          "term": "Context and outcome",
+          "meaning": "Why the decision was needed and what good looked like."
+        },
+        {
+          "term": "Trade-off and evidence",
+          "meaning": "What was gained and spent, with the observation that justified the choice."
+        },
+        {
+          "term": "Lesson",
+          "meaning": "The concrete adjustment or further check that follows from the observed result."
+        }
+      ],
+      "mechanism": "Take the Session 11 branch case. Give one line each for the user task, scoped gate, downside and evidence, observed trial result, and next test. Keep the result in past tense and planning in future tense. Make the alternatives relevant to the same desired outcome.",
+      "diagram": "story",
+      "diagramFocus": "Follow the explanation from the desired user outcome to the evidence result and next learning step.",
+      "tradeoffs": [
+        {
+          "option": "Five-move narrative",
+          "benefit": "Shows context, causality limits, and next learning in a coherent order",
+          "cost": "Needs editing for short slots",
+          "when": "For a technical review or experience example"
+        },
+        {
+          "option": "Decision-first brief",
+          "benefit": "Makes the audience’s immediate action visible",
+          "cost": "Can bury the initial problem unless given one context sentence",
+          "when": "When the authority must make a narrow approval immediately"
+        }
+      ],
+      "example": "To keep private Record Lookup working during forwarding changes, the owner chose an East workflow gate over app-health-only gating. It added six minutes in two staged pilot runs. It detected both injected faults before promotion. Next, we will validate a second branch and measure delay again.",
+      "failure": {
+        "scenario": "A speaker spends one minute naming tools then says “it worked.”",
+        "decision": "Rewrite around the user need and compare the app-only choice with the workflow check. Cite a bounded result.",
+        "resolution": "A listener can now identify what changed, what was shown, and which uncertainty remains."
+      },
+      "explain": "In a review, use one clear clause for each move and stop after the lesson unless the reviewer asks to go deeper.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What role does the desired outcome play?",
+          "answer": "It tells reviewers how to judge the choice and its result."
+        },
+        {
+          "kind": "Concept",
+          "question": "How does a result differ from a lesson?",
+          "answer": "A result is an observation. A lesson is what you learned or decided to check next from that observation."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A colleague says “we added a canary for resilience.” What would you ask?",
+          "answer": "Which user task did it protect, which alternative was rejected, what mechanism limited failure, and what was measured?"
+        },
+        {
+          "kind": "Scenario",
+          "question": "A pilot misses one staged fault. How do you present that?",
+          "answer": "Give the miss and observed scope, the probable reason as a hypothesis, and the next discriminating test."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you adapt this structure to a failed proposal?",
+          "answer": "State the intended outcome and decision, show the observed failure and trade-off, then give the action taken or a test that would change the result."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Recall the East branch incident in Session 11 or read the synthetic evidence card in the lab."
+      ],
+      "checklist": [
+        "Give all five moves in order.",
+        "Mention one alternate and one cost.",
+        "Keep observed and proposed outcomes distinct."
+      ],
+      "references": [
+        "adr",
+        "analysis"
+      ],
+      "exercise": "Draft five sentences using the lab evidence. Time the reading and revise for clarity."
+    },
+    {
+      "id": "0.1.2",
+      "title": "Attribute decisions, implementation, and operations",
+      "description": "Give accurate ownership and contribution in a review without obscuring the contributions of other roles.",
+      "tldr": [
+        "Match the action verb to the role that performed it.",
+        "Say exactly what you personally verified.",
+        "Identify who owns decisions and steady-state response."
+      ],
+      "why": "Vague ownership makes it hard for reviewers to verify claims and for operators to know who owns response after release.",
+      "concepts": [
+        {
+          "term": "Accountable owner",
+          "meaning": "The named role that accepts a particular outcome or decision."
+        },
+        {
+          "term": "Implementer",
+          "meaning": "The person or team carrying out the engineering change."
+        },
+        {
+          "term": "Verification contribution",
+          "meaning": "The test or evidence someone personally reviewed or generated."
+        }
+      ],
+      "mechanism": "Write the design owner, implementing team, operator, and your role in separate clauses. For each claim, choose “recommended,” “accepted,” “implemented,” “verified,” or “carries the pager.” Use “we” once the group is defined for truly shared work.",
+      "diagram": "roles",
+      "diagramFocus": "Separate who accepted the choice from the role that built the check and the role that owns the alert.",
+      "tradeoffs": [
+        {
+          "option": "Role-based account",
+          "benefit": "Clear authority and handoff with little personal detail",
+          "cost": "May need names in a private working decision log",
+          "when": "For a broadly shared design narrative"
+        },
+        {
+          "option": "Individual contribution account",
+          "benefit": "Shows evidence of personal practice",
+          "cost": "Can obscure collaboration if used alone",
+          "when": "When asked what you personally did"
+        }
+      ],
+      "example": "The architecture owner accepted the pilot. Delivery implemented the promotion gate. I reproduced the two staged faults and reviewed timestamps. Operations took the alarm and maintains the response playbook.",
+      "failure": {
+        "scenario": "A candidate says “I led the full implementation” while their contribution was test review.",
+        "decision": "Replace the broad claim with the exact tests reviewed, the recommendation made, and the roles that decided and implemented.",
+        "resolution": "The evidence can now be traced to the responsible roles without undercutting the candidate’s real work."
+      },
+      "explain": "Name who decided, who did the engineering work, who runs it, and the exact part you verified.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Who should accept a scoped design choice?",
+          "answer": "The role with delegated authority for that decision boundary, informed by implementers, operators, and other relevant stewards."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why distinguish verification from implementation?",
+          "answer": "A person can responsibly review a test without claiming authorship or operation of the system."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Delivery asks operations to own evidence but no queue has accepted the alert. What do you say?",
+          "answer": "Receiving ownership remains open. Assign approval or a drill to a named operations role before expansion."
+        },
+        {
+          "kind": "Scenario",
+          "question": "You co-designed a gate with an engineer. How do you explain your part?",
+          "answer": "Say which constraint and tests you specified, which design decisions were shared, and who implemented and accepted the result."
+        },
+        {
+          "kind": "Design",
+          "question": "How can a small team record roles when one person wears several hats?",
+          "answer": "Write the distinct responsibilities and let one name hold multiple roles where appropriate. State the escalation boundary outside the team."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Recall the East branch incident in Session 11 or read the synthetic evidence card in the lab."
+      ],
+      "checklist": [
+        "Name decision, implementation, operation.",
+        "Tie personal claims to examples.",
+        "Call out any unowned handoff."
+      ],
+      "references": [
+        "framework",
+        "process"
+      ],
+      "exercise": "Rewrite the statement “we built it and it works” with four distinct ownership clauses."
+    },
+    {
+      "id": "0.1.3",
+      "title": "Give numbers with denominators and periods",
+      "description": "Turn counts into appropriately bounded claims and distinguish an observed result from a forecast.",
+      "tldr": [
+        "Attach the baseline, result, unit, population, and period.",
+        "Keep comparable samples and different metrics distinct.",
+        "Label estimates and their assumptions."
+      ],
+      "why": "A broad percentage can communicate far more certainty than two small staged trials support.",
+      "concepts": [
+        {
+          "term": "Baseline",
+          "meaning": "A comparable reference measurement before the change or test variant."
+        },
+        {
+          "term": "Denominator",
+          "meaning": "The number of eligible observations underlying a rate."
+        },
+        {
+          "term": "Estimate",
+          "meaning": "A calculated or judged expected value with assumptions and uncertainty."
+        }
+      ],
+      "mechanism": "Count faults detected before promotion per injected staged fault, using the same scripted failure conditions and evidence window. Compare 0 of 2 under baseline to 2 of 2 under pilot. Report added wait in each pilot run and keep the small staged sample visible. Measure additional production observations before claiming service improvement.",
+      "diagram": "claim",
+      "diagramFocus": "Compare the equally sized samples. Keep the unit, period and measurement context visible.",
+      "tradeoffs": [
+        {
+          "option": "Counts and denominators",
+          "benefit": "Expose how little or how much was sampled",
+          "cost": "Harder to compare many cohorts quickly",
+          "when": "When sample sizes are small or vary"
+        },
+        {
+          "option": "Percentages paired with counts",
+          "benefit": "Compact comparison with visible sample size",
+          "cost": "Percentage wording may still imply precision without scope",
+          "when": "When denominators and windows can be shown together"
+        }
+      ],
+      "example": "In paired Tuesday staging runs, the old probe caught 0 of 2 injected DNS faults before promotion. The new workflow caught 2 of 2. Both pilot runs added six minutes of gate time. The change in those samples establishes test behaviour, with production impact still unmeasured.",
+      "failure": {
+        "scenario": "A deck says “100% better availability and six minutes average deployment delay.”",
+        "decision": "Ask for the baseline definition and exact durations. State the staging observation and keep the availability claim open.",
+        "resolution": "Reviewers can take a decision based on the actual sample, while a production plan sets a measured target separately."
+      },
+      "explain": "Give metric, unit, comparison, time, and scope in one sentence, then state the implication or the next measurement.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why should a small study show the count alongside a rate?",
+          "answer": "The count exposes uncertainty and prevents the same percentage being interpreted as equally strong evidence at any sample size."
+        },
+        {
+          "kind": "Concept",
+          "question": "How do percentage points and relative change differ?",
+          "answer": "Percentage points subtract rates measured in percent. Relative change divides the difference by the baseline, which is undefined at zero."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Why is “from 0 of 2 to 2 of 2 means a 100 percent relative improvement” invalid?",
+          "answer": "Relative improvement divides by the baseline. A zero baseline makes that undefined, and the data only describe a staged sample."
+        },
+        {
+          "kind": "Scenario",
+          "question": "One pilot added six minutes and another nine. Can you report both as six?",
+          "answer": "No. Give six and nine minutes or describe the measured range and sample. Check comparable timing boundaries."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you state an extra-cost estimate?",
+          "answer": "Give chosen units, period, scenarios, and assumptions. For example, four qualifying releases per month times 6–9 minutes is an illustrative 24–36 minutes of gate time."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Recall the East branch incident in Session 11 or read the synthetic evidence card in the lab."
+      ],
+      "checklist": [
+        "Keep denominators and windows visible.",
+        "Separate measured result and estimate.",
+        "Keep identical metric definitions before and after."
+      ],
+      "references": [
+        "metrics",
+        "analysis"
+      ],
+      "exercise": "Correct the deck claim “100% better reliability” using the lab metrics, including an open measurement."
+    },
+    {
+      "id": "0.1.4",
+      "title": "Label known, unknown, and assumed",
+      "description": "Make it easy for a reviewer to distinguish measured facts from planning premises and material gaps.",
+      "tldr": [
+        "Use known for a scoped observation with evidence.",
+        "Expose each consequential assumption and its expiry or guard.",
+        "Attach an owner and verification step to open questions."
+      ],
+      "why": "Assumptions silently turn into promises when design documents omit where they came from and when to recheck.",
+      "concepts": [
+        {
+          "term": "Known",
+          "meaning": "An observation supported with a source and clearly scoped conditions."
+        },
+        {
+          "term": "Assumption",
+          "meaning": "A planning input still needing validation, and a premise that could affect a decision if false."
+        },
+        {
+          "term": "Unknown",
+          "meaning": "A material unanswered question or quantity outside current proof."
+        }
+      ],
+      "mechanism": "Write a three-column evidence ledger. Record test results under known, representative coverage as an assumption, and measured production alert response under unknown. Give each assumption or unknown an owner, test, deadline, and what decision it may block. State a safe fallback if the check is late.",
+      "diagram": "claim",
+      "diagramFocus": "Sort a trial result and its scope away from open dependencies and planning assumptions.",
+      "tradeoffs": [
+        {
+          "option": "Early bounded approval",
+          "benefit": "Allows a reversible pilot despite incomplete coverage",
+          "cost": "Requires explicit scope and stop conditions",
+          "when": "When remaining gaps are outside the initial safety boundary"
+        },
+        {
+          "option": "Await verification",
+          "benefit": "Reduces risk from a key unknown",
+          "cost": "Delays learning and relief",
+          "when": "When the unknown affects an essential access control or reversal path"
+        }
+      ],
+      "example": "Known: the two East staging faults triggered the gate. Assumed: West’s staged check crosses the same kinds of forwarding boundary. Unknown: the West on-call role receives a usable alarm. Verify both before an extra branch rollout.",
+      "failure": {
+        "scenario": "A background slide labels West coverage green based on an untested design similarity.",
+        "decision": "Move the claim into the assumption ledger and schedule a West-path check and notification rehearsal.",
+        "resolution": "Stakeholders can approve current scope and see exactly what wider approval depends on."
+      },
+      "explain": "Say what is observed, what premise you are using for planning, and which evidence would turn the next gap into a verified statement.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What qualifies an assumption as consequential?",
+          "answer": "If false, it could alter the design, acceptable risk, cost, timeline, or ability to reverse."
+        },
+        {
+          "kind": "Concept",
+          "question": "Can an unknown be allowed during a pilot?",
+          "answer": "Yes if it is outside that pilot’s safety boundary and the decision includes scope, guard, and follow-up. Critical unknowns should block affected action."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The vendor says a diagnostic feature is supported. Is your environment verified?",
+          "answer": "Public support establishes capability in the documented conditions. Your version, configuration, and control path still require evidence."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Which item changes approval if private routing is unchecked?",
+          "answer": "The proof that the pilot uses the approved private path is gating. Run the controlled check before the pilot starts or hold."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you keep the ledger current?",
+          "answer": "Assign expiry dates, check owners, revision links, and a route to update decisions after evidence changes."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Recall the East branch incident in Session 11 or read the synthetic evidence card in the lab."
+      ],
+      "checklist": [
+        "Separate observation, assumption, unknown.",
+        "State material impact or stop rule.",
+        "Set a verification owner, method, and time."
+      ],
+      "references": [
+        "analysis",
+        "metrics"
+      ],
+      "exercise": "Make three ledger entries and add one explicit hold for a safety-critical unknown."
+    },
+    {
+      "id": "0.2.1",
+      "title": "Answer four design-review challenges",
+      "description": "Practise responses that show a concrete contribution, evidence that changed your view, a low-risk action, and a measurable outcome.",
+      "tldr": [
+        "Describe your verification action and result.",
+        "Tell the reviewer what observation changed your preferred choice.",
+        "Define the smallest safe next trial and pass and stop criteria."
+      ],
+      "why": "Follow-up questions test whether others can inspect and correct a design when the initial explanation is incomplete.",
+      "concepts": [
+        {
+          "term": "Personal verification",
+          "meaning": "An identifiable check you performed or reviewed, with the operation, result, and evidence location."
+        },
+        {
+          "term": "Update trigger",
+          "meaning": "An observation that logically changes the leading design option or confidence."
+        },
+        {
+          "term": "Smallest safe trial",
+          "meaning": "A bounded and reversible action that preserves the relevant constraints while producing useful evidence."
+        }
+      ],
+      "mechanism": "Use separate answers. “I reproduced two staged timeouts” shows verification. “The app-only gate stayed healthy during failures” changes the comparison. “Limit trial to East staged promotion” defines scope. “Catch each scripted fault and pause promotion while keeping the healthy control path successful” is a measurable pass criterion.",
+      "diagram": "roles",
+      "diagramFocus": "Walk from a reviewer’s challenge through the verified evidence and the smallest reversible trial.",
+      "tradeoffs": [
+        {
+          "option": "Live answer with one example",
+          "benefit": "Shows ownership and reasoning quickly",
+          "cost": "May need a link or transcript for audit",
+          "when": "During an interactive review"
+        },
+        {
+          "option": "Trade-off matrix and trial evidence",
+          "benefit": "Supports detailed inspection and repeated review",
+          "cost": "Needs preparation and current artifact ownership",
+          "when": "For a decision with significant maintenance or failure costs"
+        }
+      ],
+      "example": "When asked what would change my view, I would say repeated false pauses or missed faults in representative staged checks would cause me to revisit the two-failure threshold and test different guard placement.",
+      "failure": {
+        "scenario": "A presenter answers every question by repeating “we use monitoring.”",
+        "decision": "Identify exactly which test they ran, what changed their choice, and what they can revert.",
+        "resolution": "The review surfaces a case-specific mechanism, and the owner can approve the next pause condition."
+      },
+      "explain": "Lead with an observation or bounded action, then add the trade-off and evidence only as far as the question requires.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What differentiates “I verified” from “I believe”?",
+          "answer": "The first describes an identifiable check and evidence. The second needs an assumption or plan for verification."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why should a trial define both pass and stop?",
+          "answer": "Pass allows a decision within evidence, while stop limits harm or effort if a condition is breached."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The reviewer asks for proof the app-only gate missed the fault. How do you answer?",
+          "answer": "Point to the same staged fault window with the old gate green while the recorded East private workflow timed out."
+        },
+        {
+          "kind": "Scenario",
+          "question": "What if the preferred trial has no tested reversal?",
+          "answer": "Pause or redesign the trial with bounded scope and a validated reversal mechanism before relying on its safety."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you design a useful healthy-control test?",
+          "answer": "Run the expected workflow with the same gate and ordinary conditions, record successful private responses and absence of false pause, and state the sample window."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Recall the East branch incident in Session 11 or read the synthetic evidence card in the lab."
+      ],
+      "checklist": [
+        "State a personal action with evidence.",
+        "Name evidence that could change your view.",
+        "Give smallest scope, guard, and measure."
+      ],
+      "references": [
+        "analysis",
+        "troubleshooting"
+      ],
+      "exercise": "Answer each of the four reviewer questions in two sentences and add an evidence pointer."
+    },
+    {
+      "id": "0.2.2",
+      "title": "Handle a knowledge gap without bluffing",
+      "description": "Respond to a difficult question while preserving the decision record and creating an explicit verification commitment.",
+      "tldr": [
+        "Answer the exact scope you can support.",
+        "Say which claim remains unverified.",
+        "Set a named verification action and update time."
+      ],
+      "why": "An early unsupported answer can become a design dependency even when a reviewer asked about an edge case.",
+      "concepts": [
+        {
+          "term": "Proof boundary",
+          "meaning": "Where the current observation stops supporting additional statements."
+        },
+        {
+          "term": "Verification commitment",
+          "meaning": "Named owner, concrete evidence to obtain, deadline, and communication location."
+        },
+        {
+          "term": "Deferred decision",
+          "meaning": "A choice paused because missing evidence is material to the approval or risk."
+        }
+      ],
+      "mechanism": "If asked whether West on-call receives alarms, mention East’s tested acknowledgement and that West remains unchecked. Ask the West operations lead to perform a staged notification test by an agreed deadline. Record the gap under the promotion condition and update the shared decision record when evidence arrives.",
+      "diagram": "roles",
+      "diagramFocus": "Use the proof boundary and assigned lookup to close a question without making an unsupported claim.",
+      "tradeoffs": [
+        {
+          "option": "Bounded direct answer",
+          "benefit": "Maintains momentum and gives a clear follow-up",
+          "cost": "Requires discipline to avoid generalizing",
+          "when": "When the initial decision can fit current proof"
+        },
+        {
+          "option": "Defer affected approval",
+          "benefit": "Preserves a critical dependency",
+          "cost": "Requires another review or authorization",
+          "when": "When the missing proof changes eligibility or risk"
+        }
+      ],
+      "example": "“I checked the route to the East queue in staging. The West rota and escalation were outside that trial. I’ll ask West operations to inject a test and attach receipt and handoff evidence before Friday’s sign-off.”",
+      "failure": {
+        "scenario": "A reviewer asks whether every branch is supported. The speaker says yes because the synthetic checker is configurable.",
+        "decision": "Separate product extensibility from verified site readiness and state which branch checks gate any further deployment.",
+        "resolution": "The immediate decision has a bounded scope, and the record shows how coverage claims will grow."
+      },
+      "explain": "Use known scope, open question, evidence plan, and a decision you can support in the meantime.",
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why avoid guessing an answer to a review question?",
+          "answer": "People may treat it as verified and build dependencies, timelines, or safety decisions on an unsupported premise."
+        },
+        {
+          "kind": "Concept",
+          "question": "What should a verification commitment contain?",
+          "answer": "Named responsibility, observable proof, due time, and where the answer will be recorded."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The reviewer asks a licensing question tied to an approval. How do you handle it?",
+          "answer": "State which package or right is unverified, assign version and agreement confirmation to the appropriate owner, and hold the dependent decision."
+        },
+        {
+          "kind": "Scenario",
+          "question": "You find your earlier answer was inaccurate. What now?",
+          "answer": "Correct the record promptly, link current evidence, notify affected decision-makers, and reassess dependent conditions."
+        },
+        {
+          "kind": "Design",
+          "question": "How would you handle an unknown that does not block the current pilot?",
+          "answer": "Limit the approval to proven scope, log the owner and check for the future branch or condition, and set a deadline before expansion."
+        }
+      ],
+      "readingMinutes": 5,
+      "prerequisites": [
+        "Recall the East branch incident in Session 11 or read the synthetic evidence card in the lab."
+      ],
+      "checklist": [
+        "State the verified boundary.",
+        "Specify evidence retrieval and owner.",
+        "Update any decision linked to the gap."
+      ],
+      "references": [
+        "adr",
+        "framework"
+      ],
+      "exercise": "Practise saying the known, open check, responsible role, and next update in under 30 seconds."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What starts a five-part architecture explanation?",
+      "options": [
+        "An inventory of network products",
+        "The desired user outcome and context",
+        "A commitment to a delivery date",
+        "Every detail of the final implementation"
+      ],
+      "correct": 1,
+      "explanation": "Context gives a reviewer a criterion for judging the architectural choice."
+    },
+    {
+      "question": "A reviewer asks “who took operational ownership?” Which answer is useful?",
+      "options": [
+        "“We implemented end-to-end monitoring.”",
+        "“The architect led all work.”",
+        "“The alert goes somewhere.”",
+        "“Branch operations accepted its on-call response and rehearsed it in staging.”"
+      ],
+      "correct": 3,
+      "explanation": "Name a specific responsibility and acceptance evidence."
+    },
+    {
+      "question": "Which result is a bounded claim from the case?",
+      "options": [
+        "“App reliability improved 100 percent.”",
+        "“All branch changes are protected.”",
+        "“The staged gate caught 2 of 2 injected faults versus 0 of 2 with the app-only gate.”",
+        "“No users will be affected by a future resolver problem.”"
+      ],
+      "correct": 2,
+      "explanation": "The statement carries its denominator, control comparison, and setting."
+    },
+    {
+      "question": "How should you treat the relative improvement when detection moves from 0 of 2 to 2 of 2?",
+      "options": [
+        "It is undefined with a zero baseline",
+        "It is exactly 100 percent relative improvement",
+        "It is an 80 percent confidence improvement",
+        "It predicts fewer production incidents"
+      ],
+      "correct": 0,
+      "explanation": "Relative change divides by the baseline. Staged small counts should be reported directly."
+    },
+    {
+      "question": "Which piece of evidence changes the preference between app health and a branch guard?",
+      "options": [
+        "A brand preference for a pipeline",
+        "A larger application lockfile",
+        "The app check remained green while the staged branch name lookup timed out",
+        "Another architecture team likes guards"
+      ],
+      "correct": 2,
+      "explanation": "This contrast demonstrates the failure is outside the component probe’s coverage."
+    },
+    {
+      "question": "Which option is an appropriate smallest next step?",
+      "options": [
+        "Enable the guard everywhere based on design similarity",
+        "Exercise one more branch using a scoped synthetic cohort, explicit stop, and verified reversal",
+        "Commit to a production reliability guarantee",
+        "Remove existing checks until more experience is gained"
+      ],
+      "correct": 1,
+      "explanation": "Bounded testing gives high-value evidence without extending beyond verified controls."
+    },
+    {
+      "question": "Operations asks whether West alert routing works. The pilot checked only East. What should you say?",
+      "options": [
+        "“West should be fine.”",
+        "“No idea.”",
+        "“It is definitely broken.”",
+        "“East acknowledged in staging. West is open. Its on-call owner will run and record a scoped test before expansion.”"
+      ],
+      "correct": 3,
+      "explanation": "Answer the supported part and attach a useful verification commitment for the gap."
+    },
+    {
+      "question": "Choose the strongest lesson for the trial.",
+      "options": [
+        "Pair a private-workflow gate with testing at representative branch paths before expanding",
+        "It proved network outages are solved",
+        "The new tool is better by definition",
+        "Every team should add the same six-minute wait"
+      ],
+      "correct": 0,
+      "explanation": "A lesson is an actionable inference with its scope and dependence visible."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Five moves in a design answer?",
+      "back": "Context and outcome, decision, trade-offs and evidence, result, lesson."
+    },
+    {
+      "front": "What verbs clarify an ownership story?",
+      "back": "Recommended, accepted, implemented, verified, and operates."
+    },
+    {
+      "front": "What must travel with a rate?",
+      "back": "Numerator, denominator, unit, population, period, and context."
+    },
+    {
+      "front": "Which conditions can gate a pilot?",
+      "back": "Safety controls, decision authority, verified reversal, and representative pilot scope."
+    },
+    {
+      "front": "How do you show evidence changed your view?",
+      "back": "Name your initial view, the concrete observation, and the consequent choice."
+    },
+    {
+      "front": "How do you handle a review gap?",
+      "back": "State supported scope, precise unknown, check, owner, time, and which approval depends on it."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · A review answer with a beginning and an end",
+        "text": "Consider two sentences about the Alder branch project. “We put monitoring in the pipeline, and it improved reliability.” That sentence sounds like a result but is too broad to test. Try this instead. Staff needed private Record Lookup to remain available during changes to the branch resolver, which is the service that resolves a hostname to its network address. App health was green during two staged branch DNS faults, so the architecture owner chose a private-workflow promotion check. It added six minutes in each of the two staged pilot runs and detected the two injected faults before promotion. We still needed to exercise another branch and confirm who receives its alert. Notice how the second account makes scope and a future correction possible.\n\nLook at the first diagram. A five-part account needs the context and outcome first. In a review, that may be a service goal and one constraint. Then state the choice. Third, tie evidence to trade-offs, usually with one meaningful alternative. Fourth is what you observed. Fifth is the action or lesson you drew. In a real review, the parts might fit in one spoken paragraph. A complicated project does not require all the detail in the first answer. Pause here, write one sentence for each part, and read them out loud. Check that you have an actual observation in sentence four and a specific follow-up in sentence five."
+      },
+      {
+        "title": "02:25 · Show who made which commitment",
+        "text": "Architecture decisions travel across teams. Here, the architecture owner accepted the pilot. Delivery implemented the promotion gate. Branch operations accepted the on-call action for East. If my role was designing and running a staged experiment, I can say I wrote the fault scenarios and personally checked whether the gate paused promotion. I can also say I did not verify a West notification if it was outside the trial. Distinguishing personal verification from the team result does not make the result smaller. It lets people find the evidence and know who will respond next.\n\nWalk the ownership diagram. The decision owner accepts the scoped pilot. The engineering team implements, and operations receives the alert and follows the written response. What if nobody from operations accepted that work? The gate might still stop correctly, but its human response boundary remains open. In a design review, say that clearly and give a plan to test acknowledgement. Silence about an owner sounds like readiness, especially to people whose only view of the service is the document. Take fifteen seconds and replace “we did the rollout” with one precise decision, one implementation contribution, and one operations responsibility. This is useful practice any time somebody asks who will keep a solution working after the planning meeting."
+      },
+      {
+        "title": "04:30 · Make numbers auditable",
+        "text": "Think about the counts in the second diagram. The app-only gate caught zero of two staged resolver faults before promotion. The workflow gate caught two of two. The number tells us the new gate responded to those scripted faults under those test conditions. It does not measure how many real failures will happen or how consistently the new gate catches every possible fault. A move from zero detections to positive detections cannot be expressed as a finite relative percentage improvement because relative change uses the baseline as a divisor. Small samples are often best explained with their denominators visible.\n\nFor operational numbers, define your population, start and end times, units, and exact success criteria. Compare a baseline with a sample that measures the same workflow. If an outcome is “deployment wait,” check what interval is measured. Six minutes of added gate time is a comparison from the staged runs, not a guarantee on total release time. To estimate effort, multiply an estimated count of qualifying releases by an explicitly stated delay range. Keep the scope open enough to distinguish machine gate wait from work somebody has to do. Those are different costs, and an operating budget might account for both differently. Pause for twenty seconds. Say the difference between reported gates and outage reduction without claiming a number for outage reduction."
+      },
+      {
+        "title": "07:00 · Label limits and handle review questions",
+        "text": "Continue with three entries in an evidence ledger. Known, with a scope: two East staged faults triggered the guard. Assumption, with a check: West staging is configured to exercise a comparable forwarding path. Unknown, with an owner: the West on-call queue has not acknowledged a test alert. Each row should also say which decision could change. If we cannot verify private routing for the proposed scope, the safety condition can hold the pilot. If a later region is open, that can hold expansion without undoing the current East result. Follow the arrow from evidence to the next check in the diagram.\n\nNow rehearse four questions. What did you personally verify? Give the operation you performed and its recorded result. What evidence changed your view? Explain that app health had stayed green during a private user-workflow failure. What is the smallest safe step? Use one approved branch path in staging, a staged fault, known reversal, and a held promotion guard. How do you measure it? Record timely detection before promotion, the healthy control result, alert acknowledgement, restoration, and the measured effect on gate time. Pick just the evidence the question needs at first. A review is usually more productive when your first answer is direct and you have a deeper test result available.\n\nReplace the question “Did it work everywhere?” with “Which branch and role remain outside the test sample?” That makes the next action answerable. A knowledgeable review may surface a product capability, policy rule, or billing item you have not checked. An honest response needs the exact scope you can support and the plan for evidence. The next step should have a person or role, a method, a deadline, and a way to update interested people. If that check is a prerequisite to approval, keep the dependent choice open. If you learn your prior claim is wrong, correct it in the decision record and tell the people who might act on it."
+      },
+      {
+        "title": "09:48 · Practise an actual response",
+        "text": "For a final exercise, picture someone asking whether this will guarantee that branch service stays continuously available. A strong answer begins by saying what the staged check demonstrated. It caught two injected DNS forwarding failures before promotion. Explain that its mechanism is an application-aware private-path gate, with a condition that pauses the next rollout step. Say that failures outside the exercised path, or a poor alert handoff, can still affect the user. Then give the next test and responsible owner. If the reviewer asks for an estimate of the effect in production, state what additional observations the team will need. This answers the question without turning a trial into a promised outcome.\n\nFinish with a three-minute brief. Give the five-part story with the measured trial result. Make ownership explicit with verbs. Then answer the strongest skeptical follow-up from the audience. Try this one: “You personally checked East staging; who agreed to operate West at two in the morning?” Give a bounded answer, the verification action, and which choice remains open. Pause and speak the answer. Then listen to yourself, remove one vague claim or ownership phrase, and check whether a stranger could repeat the decision, its evidence, and the next action. Your next session will take the same proof to people who each need a different decision."
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "Give a 3–5 minute design-review answer about the new branch promotion gate. Distinguish who decided, built, and operates. Report both measured staged counts with scope, and handle the reviewer’s question about unverified West on-call receipt.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "State the synthetic East results with the correct comparison and denominators. Keep production impact unknown."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Link the branch workflow to the blind spot in app-only checking and describe what the gate does."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Name the cost, a viable alternate, and the next bounded test and stop condition."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Give a personal verification detail, role ownership, and a West check with named owner and deadline."
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "adr",
+      "type": "reading",
+      "title": "Maintain an architecture decision record",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record",
+      "section": "Elements of an ADR",
+      "minutes": 5,
+      "why": "Capture context, options, decision, and consequences in a durable record."
+    },
+    {
+      "id": "analysis",
+      "type": "reading",
+      "title": "Decision Analysis",
+      "publisher": "NASA Systems Engineering Handbook",
+      "url": "https://www.nasa.gov/reference/6-8-decision-analysis/",
+      "section": "6.8.1 Process Description",
+      "minutes": 5,
+      "why": "Compare alternatives against constraints and expose assumptions and uncertainty."
+    },
+    {
+      "id": "framework",
+      "type": "reading",
+      "title": "Architectural Decision Record Framework",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/government/publications/architectural-decision-record-framework/architectural-decision-record-framework",
+      "section": "Decision levels and escalation criteria",
+      "minutes": 5,
+      "why": "Match architecture decisions and evidence to a responsible review level."
+    },
+    {
+      "id": "process",
+      "type": "reading",
+      "title": "Architectural decision record process",
+      "publisher": "AWS Prescriptive Guidance",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html",
+      "section": "ADR contents and ADR adoption process",
+      "minutes": 5,
+      "why": "Record the significant choice, rationale, and lifecycle rather than losing context."
+    },
+    {
+      "id": "metrics",
+      "type": "reading",
+      "title": "How to set performance metrics for your service",
+      "publisher": "GOV.UK Service Manual",
+      "url": "https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service",
+      "section": "Measuring performance over time",
+      "minutes": 5,
+      "why": "Compare a baseline with later measurements and examine segments."
+    },
+    {
+      "id": "troubleshooting",
+      "type": "reading",
+      "title": "Effective Troubleshooting",
+      "publisher": "Google Site Reliability Engineering",
+      "url": "https://sre.google/sre-book/effective-troubleshooting/",
+      "section": "In Theory",
+      "minutes": 5,
+      "why": "Distinguish observing a symptom from testing a model of the failing path."
+    }
+  ],
+  "lab": {
+    "title": "Rehearse an Alder architecture review",
+    "goal": "Create and perform an evidence-based review response and capture a specific next verification step.",
+    "setup": [
+      "Use a local note or paper. You can record your own rehearsal for personal review if helpful.",
+      "Evidence card. Two intentionally injected East resolver failures in comparable Tuesday staging runs. The app-only gate caught 0 of 2 before promotion. The pilot workflow gate caught 2 of 2 and added six minutes in each run. The East operations queue acknowledged one staged alert. West receipt and production reliability effect remain open.",
+      "Roles. Architecture owner accepted the East pilot. Delivery team built the gate. East operations accepted receipt and response. You designed the synthetic experiments and checked the timestamps."
+    ],
+    "steps": [
+      "Draft the five-part explanation with one sentence per move.",
+      "Correct these claims: “We built the rollout” and “we improved reliability by 100 percent.” Give each a concrete replacement using the evidence card.",
+      "Make a three-line evidence ledger for a known, an assumption, and an unknown. Give the latter two an owner and a verification check.",
+      "Ask yourself the four review challenges from the lesson. For the smallest safe step, name a staged cohort and stop condition.",
+      "Respond to “Can everyone acknowledge events at night?” in under 30 seconds. State the boundary, the next owner and deadline, and any held approval."
+    ],
+    "expected": [
+      "The explanation distinguishes past observation from a projection and identifies decision, building and operating roles.",
+      "The count statement includes the two small staged denominators, comparison, period, and exact metric.",
+      "The next action focuses on representative staged verification for a single additional branch. Expansion depends on private path and alert handoff evidence."
+    ],
+    "breakFix": [
+      "Change the baseline to a different branch and week without matching fault or window. Explain which comparison is no longer defensible and design a paired rerun.",
+      "Change the East staged alert to “page emitted, nobody acknowledged.” Keep the design gate evidence, reopen the operations control, and set a retest."
+    ],
+    "teardown": [
+      "Keep or delete the personal drafts or recording. No external resources were created."
+    ],
+    "cost": "Free. Local writing and optional personal rehearsal."
+  },
+  "resourceNote": "Use the stepped diagrams and local lab for a visual walkthrough. No video is assigned because the diagrams and local lab cover the visual examples in this session."
+}

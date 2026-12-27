@@ -1,0 +1,5 @@
+---
+import DefaultHero from '@astrojs/starlight/components/Hero.astro';
+const isHomepage = Astro.url.pathname.replace(/\/$/, '') === import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+{!isHomepage && <DefaultHero />}

@@ -1,0 +1,1158 @@
+{
+  "number": 10,
+  "title": "Supplier decisions and FinOps",
+  "description": "Evaluate a managed service with testable terms, then trace shared cloud cost down to the value delivered by one workload.",
+  "connection": "Continue the release and operations discipline from earlier sessions. Turn the same evidence into supplier acceptance, service reporting and a cost decision.",
+  "objectives": [
+    "Write an independently measurable service requirement and score equivalent bid evidence.",
+    "Explain shared cloud cost and compare two designs per completed record.",
+    "Protect reliability while choosing a scope, consumption or price change."
+  ],
+  "minutes": [
+    {
+      "label": "Recall acceptance and recovery",
+      "minutes": 8
+    },
+    {
+      "label": "Trace supplier and cost diagrams",
+      "minutes": 16
+    },
+    {
+      "label": "Read the worked lessons",
+      "minutes": 24
+    },
+    {
+      "label": "Complete the supplier and unit-cost exercise",
+      "minutes": 20
+    },
+    {
+      "label": "Take the quiz",
+      "minutes": 12
+    },
+    {
+      "label": "Teach back and consolidate",
+      "minutes": 10
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "supplier-loop",
+      "title": "How a supplier claim becomes service evidence",
+      "alt": "Five connected checkpoints from writing a requirement to rehearsing supplier exit.",
+      "mermaid": "flowchart TB\n  need[\"01 · Outcome + acceptance test\"] --> bid[\"02 · Bid evidence + witnessed pilot\"]\n  bid --> live[\"03 · Independently measured service\"]\n  live --> change[\"04 · Change approval + new baseline\"]\n  change --> exitPlan[\"05 · Export + independent restore\"]\n  exitPlan -. \"Lessons inform renewed requirements\" .-> need",
+      "steps": [
+        {
+          "title": "Define the contract boundary",
+          "detail": "Specify the load, failure and measurement point before asking suppliers to price it.",
+          "focusNodes": [
+            "need"
+          ]
+        },
+        {
+          "title": "Run an equal test",
+          "detail": "Record the actual failover mechanism and evidence gaps rather than relying on the diagram alone.",
+          "focusNodes": [
+            "bid"
+          ]
+        },
+        {
+          "title": "Operate and change",
+          "detail": "Use the same endpoint evidence in service reviews. Update the baseline for accepted changes through the authorised process.",
+          "focusNodes": [
+            "live",
+            "change"
+          ]
+        },
+        {
+          "title": "Prove exit",
+          "detail": "A receiving operator recovers service from retained artefacts and records elapsed time.",
+          "focusNodes": [
+            "exitPlan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cost-loop",
+      "title": "Follow bill lines to a unit-cost decision",
+      "alt": "A spend measurement chain moves from bill drivers to allocation, volume normalisation and targeted action.",
+      "mermaid": "flowchart TB\n  meter[\"Quantities × effective rates\"] --> assign[\"Direct + shared + unallocated\"]\n  assign --> outcome[\"Workload cost ÷ successful records\"]\n  outcome --> act[\"Usage, rate or design decision\"]\n  act --> check[\"Verify cost + performance together\"]\n  check -. \"Next closed reporting window\" .-> meter",
+      "steps": [
+        {
+          "title": "Read the bill",
+          "detail": "Compute hours, stored data, outbound transfer and licences use different billing units.",
+          "focusNodes": [
+            "meter"
+          ]
+        },
+        {
+          "title": "Reconcile allocation",
+          "detail": "Assign direct costs and split shared costs using a documented driver. Carry any unallocated remainder explicitly.",
+          "focusNodes": [
+            "assign"
+          ]
+        },
+        {
+          "title": "Normalise outcomes",
+          "detail": "Compare cost per completed record using matching definition and reporting window.",
+          "focusNodes": [
+            "outcome"
+          ]
+        },
+        {
+          "title": "Test and close the loop",
+          "detail": "Address the observed driver and compare unit cost, volume, latency and recovery after implementation.",
+          "focusNodes": [
+            "act",
+            "check"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "8.1.1",
+      "title": "Write an acceptance-testable RFP",
+      "description": "Turn a recovery outcome into a requirement a supplier can quote, demonstrate and repeat.",
+      "tldr": [
+        "Use a failure condition, target and observation point.",
+        "Give bidders a common load and a pass rule.",
+        "Separate minimum acceptance from desirable extras."
+      ],
+      "why": "Vague requirements become disputed scope when someone has to sign off the implementation.",
+      "mechanism": "State the scenario and boundary, eligible traffic and baseline load, target and measurement method, acceptable exclusions and who witnesses acceptance. During the exercise use synthetic traffic and reconcile acknowledged writes against recovered data. Ask for a priced exception where an outcome cannot be met.",
+      "diagram": "supplier-loop",
+      "diagramFocus": "Start at the acceptance test. The same evidence should survive bid selection and go-live.",
+      "example": "Alder Records asks the supplier to withdraw either application site during a 200 requests/second synthetic test. Independent probes must show five consecutive one-minute bins with at least 99.9% eligible requests succeeding, with the recovered period beginning within 15 minutes of withdrawal. Acknowledged writes more than five minutes before withdrawal must reconcile after recovery.",
+      "explain": "Turn “it must recover quickly” into a pass or fail clause with one test witness.",
+      "references": [
+        "sourcing",
+        "commercial"
+      ],
+      "exercise": "Take “service must be resilient” and write a clause with a tested failure domain, representative load, 15-minute RTO, five-minute RPO, pass evidence and acceptance owner. Exchange the clause with a peer and ask them to locate every measurement point.",
+      "concepts": [
+        {
+          "term": "RFP",
+          "meaning": "Request for proposal. It defines the outcome sought and the evidence required to compare offers."
+        },
+        {
+          "term": "RTO",
+          "meaning": "Recovery time objective. The target elapsed time from the agreed disruption start to the defined recovered service state."
+        },
+        {
+          "term": "RPO",
+          "meaning": "Recovery point objective. The maximum acceptable amount of unrecoverable data expressed as a time interval."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Outcome-based requirement",
+          "benefit": "Allows different workable designs",
+          "cost": "Needs a carefully specified test",
+          "when": "When multiple mechanisms can meet the outcome"
+        },
+        {
+          "option": "Prescriptive requirement",
+          "benefit": "Supports a mandatory compatibility boundary",
+          "cost": "Can suppress better options and needs justification",
+          "when": "When an existing interface is a hard constraint"
+        }
+      ],
+      "failure": {
+        "scenario": "A bidder promises “high availability” and offers a normally functioning demo.",
+        "decision": "Keep the recovery criterion and require a witnessed fault test under equal conditions.",
+        "resolution": "Attach the probe timeline, request denominator, workload generator logs and write reconciliation to the acceptance record."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "How is an RTO tested?",
+          "answer": "Set the disruption start and qualifying service recovery state, then compare timestamped observations with the target."
+        },
+        {
+          "kind": "Concept",
+          "question": "Is replication lag identical to actual data loss?",
+          "answer": "Lag is a signal. Compare acknowledged writes against the restored data to verify the recovery-point requirement."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Which clause exposes a proposal that survives only a process restart?",
+          "answer": "Name the failure domain explicitly, such as loss of the application site, then run an agreed representative workload through the fault."
+        },
+        {
+          "kind": "Scenario",
+          "question": "What should be captured when approval depends on an endpoint?",
+          "answer": "Probe identity, test start, eligible request totals, success counts and sustained recovery using the agreed endpoint."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you support bid comparability and leave implementation choice open?",
+          "answer": "Publish one workload, fault scenario and scoring method. Specify mandatory interoperability separately from the recovery outcome."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Turn “it must recover quickly” into a pass or fail clause with one test witness."
+      ]
+    },
+    {
+      "id": "8.1.2",
+      "title": "Compare evidence behind supplier claims",
+      "description": "Evaluate proposal fit against the same failure and acceptance boundary.",
+      "tldr": [
+        "Apply mandatory gates before weighting preferences.",
+        "Ask which dependencies the claimed failover still needs.",
+        "Score the quality and relevance of evidence."
+      ],
+      "why": "Live application replicas can depend on the same identity, DNS or database service.",
+      "mechanism": "Start with mandatory site recovery and portability gates. Publish weights for remaining attributes and give bidders comparable scenarios. Trace the data and control paths during failover and assess execution proof against the intended workload, dependencies and measurement window. Keep claims, uncertainties and open conditions explicit.",
+      "diagram": "supplier-loop",
+      "diagramFocus": "At bid proof, follow each dependency needed for recovery and identify who can supply the evidence.",
+      "example": "Supplier A has two application sites with a shared data dependency untested during site withdrawal. Supplier B provides timestamped probe evidence from a trial and reconciles writes. Ask B whether the trial used representative data volume and require A to close the shared data evidence gap before any approval.",
+      "explain": "Explain why the data dependency can dominate the recovery result for duplicated compute.",
+      "references": [
+        "sourcing",
+        "commercial"
+      ],
+      "concepts": [
+        {
+          "term": "Failure domain",
+          "meaning": "A set of components that can become unavailable together due to a shared dependency."
+        },
+        {
+          "term": "Evidence ladder",
+          "meaning": "A local rubric for moving from assertion to design artefact, observed demonstration and representative witnessed test."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Document review",
+          "benefit": "Quickly finds ownership or topology gaps",
+          "cost": "Limited proof that failover works",
+          "when": "Early screening"
+        },
+        {
+          "option": "Witnessed fault test",
+          "benefit": "Shows the actual mechanism and time",
+          "cost": "More time and representative setup",
+          "when": "High-impact commitment before final acceptance"
+        }
+      ],
+      "failure": {
+        "scenario": "Both vendors show two zones and claim recovery in ten minutes.",
+        "decision": "Ask which shared paths the test actually disrupted, and compare raw evidence under the same assumptions.",
+        "resolution": "If evidence remains incomplete, record the criterion as unproven and either run a gated trial or use a predeclared exclusion rule."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why do mandatory gates come before preferences?",
+          "answer": "An attractive price cannot satisfy a minimum recovery or interoperability requirement that the evaluation declared mandatory."
+        },
+        {
+          "kind": "Concept",
+          "question": "What is independent evidence here?",
+          "answer": "An agreed observation such as customer-run endpoint probes and reconciliation of test writes through the stated failure."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A supplier tests standby application capacity but skips identity. What remains unknown?",
+          "answer": "Whether new authenticated requests can reach the recovered endpoint, which may need identity and DNS in addition to new compute."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Why repeat an impressive failover demo?",
+          "answer": "A small or pre-warmed demo can miss data volume, cold dependency or customer-network effects. Repeat under a common representative workload."
+        },
+        {
+          "kind": "Design",
+          "question": "Draft two weighted discriminators for eligible suppliers.",
+          "answer": "Use measured restore performance and verified exit effort, define scoring bands and state evidence required before opening comparisons."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Explain why the data dependency can dominate the recovery result for duplicated compute."
+      ]
+    },
+    {
+      "id": "8.1.3",
+      "title": "Measure outcomes and review trends",
+      "description": "Build a service review around customer impact and improvement evidence.",
+      "tldr": [
+        "Define the numerator, denominator and reporting window.",
+        "Distinguish contractual remedy from incident recovery.",
+        "Track improvement actions with owners and verification dates."
+      ],
+      "why": "Different data sources and exclusions can turn identical user experience into conflicting reports.",
+      "mechanism": "Specify customer-side data, success criteria and an agreed clock/window. Report missing measurements and exclusions explicitly. Divide good requests by eligible requests and show sample size and trends. Reconcile supplier telemetry where results differ, then agree root-cause actions, owners, deadlines and how to prove improvement.",
+      "diagram": "supplier-loop",
+      "diagramFocus": "The independently measured service checkpoint joins contract language to the evidence used in reviews.",
+      "example": "Alder sees 498,900 successes in 500,000 eligible March requests. The ratio is 99.78%, below a synthetic 99.9% monthly commitment. Partition evidence by site and customer cohort, open an improvement action and apply the agreed remedy process using the actual contract.",
+      "explain": "Explain the 99.78% result and what you would ask for in a review.",
+      "references": [
+        "sourcing",
+        "commercial"
+      ],
+      "concepts": [
+        {
+          "term": "KPI",
+          "meaning": "Key performance indicator. A measure used to track service objectives or performance."
+        },
+        {
+          "term": "SLA",
+          "meaning": "Service-level agreement. The agreed service commitments, measurement rules and applicable remedies."
+        },
+        {
+          "term": "Eligible request",
+          "meaning": "A request included in the agreed calculation by the documented rules."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Request-success KPI",
+          "benefit": "Reflects customer transaction attempts",
+          "cost": "Can hide quiet periods and affected cohorts",
+          "when": "For request-serving applications with trustworthy telemetry"
+        },
+        {
+          "option": "Synthetic availability probes",
+          "benefit": "Offer consistent coverage at low traffic",
+          "cost": "Can miss customer routes or workload effects",
+          "when": "As complementary evidence for reachability and early detection"
+        }
+      ],
+      "failure": {
+        "scenario": "The supplier reports green availability while authenticated users show repeated failures.",
+        "decision": "Reconcile endpoint, cohort, disputed exclusions and missing intervals using agreed raw data.",
+        "resolution": "Trend the customer result and retest the fix at the affected boundary. Document the remedy and investigation as separate activities."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What is the request-based denominator?",
+          "answer": "All eligible attempts during the stated window, including eligible failures. The criteria and measurement point must be agreed."
+        },
+        {
+          "kind": "Concept",
+          "question": "Does a service credit improve recovery time?",
+          "answer": "The credit applies a contractual remedy. A corrective engineering action and a verified drill improve recovery."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A dashboard uses backend health checks and disagrees with endpoint data. Which applies?",
+          "answer": "Use the contractually defined measure for compliance and inspect both signals for diagnosis."
+        },
+        {
+          "kind": "Scenario",
+          "question": "What if probes were disabled for an hour?",
+          "answer": "Surface missing coverage and apply the stated fallback or dispute rule. Do not silently count missing evidence as healthy."
+        },
+        {
+          "kind": "Design",
+          "question": "What goes in a monthly review action?",
+          "answer": "State observed impact, suspected or established cause, accountable owner, due date and evidence used to close it."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Explain the 99.78% result and what you would ask for in a review."
+      ]
+    },
+    {
+      "id": "8.1.4",
+      "title": "Control commercial and technical change",
+      "description": "Handle a supplier change request as a scoped decision with clear authority.",
+      "tldr": [
+        "Compare the request to the accepted baseline.",
+        "Show technical and commercial effects together.",
+        "Record approval, test and rollback obligations."
+      ],
+      "why": "A new scope or price accepted casually can shift risk without a clear technical owner.",
+      "mechanism": "Record the current baseline and proposed delta. Classify defect remediation, scope change or emergency mitigation under the agreed process. Assess schedule, costs, interfaces, security, support and failure domains. Get authorised approval for any baseline change, tie acceptance to evidence, and update the decision and operations records.",
+      "diagram": "supplier-loop",
+      "diagramFocus": "The change checkpoint changes the measured baseline only after approval and verification.",
+      "example": "A partner proposes replacing the independent probe with its own telemetry for a synthetic $14,000 change. The contract owner keeps the required measurement boundary and requests a capped discovery trial for a data integration that preserves independent verification.",
+      "explain": "Describe the smallest safe commercial and technical change you could authorise or escalate.",
+      "references": [
+        "sourcing",
+        "commercial"
+      ],
+      "concepts": [
+        {
+          "term": "Change request",
+          "meaning": "A proposed alteration to agreed scope, terms, cost or schedule."
+        },
+        {
+          "term": "Commercial lever",
+          "meaning": "An existing option such as a capped rate card, milestone payment or exit-assistance clause that can shape a decision within the agreement."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Fixed-price scoped increment",
+          "benefit": "Creates price certainty for well-bounded work",
+          "cost": "Changes to assumptions may incur additional cost",
+          "when": "When impact and acceptance are clear"
+        },
+        {
+          "option": "Capped discovery",
+          "benefit": "Obtains evidence before a large commitment",
+          "cost": "Consumes time and has an explicit spend limit",
+          "when": "When dependencies and effort remain uncertain"
+        }
+      ],
+      "failure": {
+        "scenario": "A vendor wants an engineer to verbally approve a costly failover redesign during an incident.",
+        "decision": "Use the previously authorised emergency mitigation if applicable and route durable changes to the named authorities.",
+        "resolution": "Preserve the incident record, confirm costs and acceptance, and update the baseline only on approved evidence."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why compare to a baseline first?",
+          "answer": "It clarifies whether the work is an agreed obligation, a defect to remediate or a genuinely new request."
+        },
+        {
+          "kind": "Concept",
+          "question": "Who agrees commercial scope?",
+          "answer": "The designated commercial authority under the change process, informed by technical and service owners."
+        },
+        {
+          "kind": "Scenario",
+          "question": "How do you handle unknown integration effort?",
+          "answer": "Authorise a bounded discovery outcome and time/cost ceiling if appropriate, then evaluate the larger commitment when evidence improves."
+        },
+        {
+          "kind": "Scenario",
+          "question": "What happens to old SLA measurements after an approved change?",
+          "answer": "Keep historical data and document the effective date and scoring boundary so reports remain interpretable."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you limit risk in approving a new routing integration?",
+          "answer": "Scope a pilot with initial checks, change and rollback boundaries, operational criteria and an owner before committing the production baseline."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Describe the smallest safe commercial and technical change you could authorise or escalate."
+      ]
+    },
+    {
+      "id": "8.1.5",
+      "title": "Practise supplier exit during normal operations",
+      "description": "Define portability as a capability another operator can demonstrate.",
+      "tldr": [
+        "Inventory data, config, dependencies, access and rights.",
+        "Exercise export, rebuild and handoff independently.",
+        "Model overlap, data transfer and retraining costs."
+      ],
+      "why": "A valid export does not prove that a receiving team can reproduce service behaviour within its time limit.",
+      "mechanism": "Agree handover artefacts, supported export formats, documentation cadence, access transition, support coverage and deletion or retention evidence where required. Assign tasks and elapsed-time evidence to both operators. Rehearse a rebuild in an isolated environment and test cutback before retiring the old path.",
+      "diagram": "supplier-loop",
+      "diagramFocus": "Follow the exit arrow back to the next requirement. Improve the contract with real observations from the rehearsal.",
+      "example": "Alder tests a synthetic records export, configuration repository, schema and runbook. A receiving team imports the data in a clean environment and completes a read/write and restore check without the outgoing partner operating the new service.",
+      "explain": "Say what makes an exit rehearsal convincing to a receiving service owner.",
+      "references": [
+        "sourcing",
+        "commercial"
+      ],
+      "concepts": [
+        {
+          "term": "Transition plan",
+          "meaning": "A tested sequence for moving responsibilities, data and operations to a receiving operator."
+        },
+        {
+          "term": "Lock-in",
+          "meaning": "Cost, time or lost capability incurred when substituting technology or a supplier."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Open formats and portable interfaces",
+          "benefit": "Reduce some conversion effort",
+          "cost": "May sacrifice useful proprietary capabilities",
+          "when": "For interfaces and data with credible replacement needs"
+        },
+        {
+          "option": "Managed proprietary capability",
+          "benefit": "Can lower delivery and support burden",
+          "cost": "May raise rebuild and migration costs",
+          "when": "When value exceeds modelled exit cost and a tested plan exists"
+        }
+      ],
+      "failure": {
+        "scenario": "A valid export lacks the transformation rules that map customer identifiers.",
+        "decision": "Keep the transition gate open and assign owners to supply and verify mapping and reconciliation.",
+        "resolution": "Repeat the import, compare identifiers and business record counts, and revoke outgoing access only after acceptance and agreed overlap."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Why rehearse before renewal?",
+          "answer": "It exposes gaps while supplier knowledge and contractual remedies are still available."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why can a full export fail portability?",
+          "answer": "Schema semantics, event ordering, identity mappings, rights or tooling may be necessary to make data usable."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A rebuild depends on one named vendor engineer. What changes?",
+          "answer": "Capture deploy and recovery steps, pair the receiving operator and require them to perform the runbook independently."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Which costs can a price-per-year comparison omit?",
+          "answer": "Migration, simultaneous operation, egress, conversion, retraining and contractual transition assistance."
+        },
+        {
+          "kind": "Design",
+          "question": "Propose a defensible transition gate.",
+          "answer": "Name the owner, test a representative data export and service rebuild, reconcile integrity, run rollback, and set the conditions for responsibility transfer."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Say what makes an exit rehearsal convincing to a receiving service owner."
+      ]
+    },
+    {
+      "id": "8.2.1",
+      "title": "Explain the composition of a cloud bill",
+      "description": "Connect resource decisions to the quantity and rate on each bill item.",
+      "tldr": [
+        "Compute, storage, transfer and licences measure different units.",
+        "Inventory paid resources before labelling them waste.",
+        "Model baseline, stress and exit scenarios."
+      ],
+      "why": "Architects need to explain which design choice changed which charge and what benefit it bought.",
+      "mechanism": "Map workload inventory to bill lines, multiply each usage quantity by its rate and add fixed/shared charges. Clarify allocation, amortisation, currency and period. Estimate burst and recovery usage. Compare the model against the invoice to identify omissions and cost changes.",
+      "diagram": "cost-loop",
+      "diagramFocus": "At the meter, check that the quantities and rates are in compatible units before adding costs.",
+      "example": "Synthetic CAD monthly model for Alder: 1,000 compute hours × $0.30 = $300, 2,000 GB-month × $0.04 = $80, 500 outbound GB × $0.08 = $40, $120 fixed licensing and $60 standby, total $600. All quantities, rates and line allocations are invented.",
+      "explain": "Explain what drove the $600 synthetic total and which payment protects recovery.",
+      "references": [
+        "model",
+        "rates"
+      ],
+      "concepts": [
+        {
+          "term": "Meter",
+          "meaning": "A billable measure such as compute hours, stored gigabyte-months or outbound gigabytes."
+        },
+        {
+          "term": "Effective rate",
+          "meaning": "The charge per measured unit after applying the chosen pricing view."
+        },
+        {
+          "term": "Idle cost",
+          "meaning": "Paid capacity with little or no current work, sometimes retained intentionally for recovery or peak load."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Always-on reserved capacity",
+          "benefit": "Predictable headroom and recovery readiness",
+          "cost": "Potential low utilisation or sunk commitment",
+          "when": "When measured recovery or latency needs a fixed floor"
+        },
+        {
+          "option": "Elastic consumption",
+          "benefit": "Can pay for shorter active intervals",
+          "cost": "Potential startup delay and adverse burst pricing",
+          "when": "When demand is variable and startup is tolerable"
+        }
+      ],
+      "failure": {
+        "scenario": "A modest data footprint yields a large transfer bill after replication begins.",
+        "decision": "Identify transfer direction and meter and trace which replication path generated the quantity.",
+        "resolution": "Compare delta cost and recovery benefit before changing frequency, region or design."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Are a gigabyte and gigabyte-month the same unit?",
+          "answer": "No. One counts data volume moved and the other is a storage quantity over a time period."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why might apparently idle capacity be useful?",
+          "answer": "Its presence may support a tested recovery or burst objective. Quantify that benefit before reducing it."
+        },
+        {
+          "kind": "Scenario",
+          "question": "If egress doubles and rates stay flat, what is the new model cost?",
+          "answer": "$640. The outbound line increases by $40, assuming all other charges hold."
+        },
+        {
+          "kind": "Scenario",
+          "question": "The invoice includes paid snapshots absent from your model. What do you do?",
+          "answer": "Identify the access, retention and billing drivers and add the missing line before reusing the forecast."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you budget a disaster recovery month?",
+          "answer": "Model extra active capacity, replication and restore transfer, retention and any temporary overlap, and compare against the steady-state bill."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Explain what drove the $600 synthetic total and which payment protects recovery."
+      ]
+    },
+    {
+      "id": "8.2.2",
+      "title": "Allocate shared costs without losing accountability",
+      "description": "Choose a transparent cost driver and define how reports enter stakeholder decisions.",
+      "tldr": [
+        "Showback reports spend to consumers.",
+        "Chargeback posts agreed internal charges through finance.",
+        "Always reconcile direct, shared and unallocated cost."
+      ],
+      "why": "An opaque shared-cost rule confuses ownership and encourages teams to dispute numbers instead of managing usage.",
+      "mechanism": "Assign direct resource charges by authoritative ownership data, then split shared costs using cost-relevant drivers when available. Publish rules, gaps and measurement periods. Keep unallocated line items visible, reconcile totals and use the consumption review to agree actions before adjusting budget allocations.",
+      "diagram": "cost-loop",
+      "diagramFocus": "The allocation checkpoint turns a total bill into an auditable workload view.",
+      "example": "A shared $300 bill is split by monitored data volume at 60/40, adding $180 to Alder and $120 to Cedar. Alder has another $420 of direct charges, yielding $600 attributed. A separate $20 with missing ownership stays in the unallocated bucket until reconciled.",
+      "explain": "Explain how to reconcile the shared split and why the unallocated balance needs an owner.",
+      "references": [
+        "allocation",
+        "model"
+      ],
+      "concepts": [
+        {
+          "term": "Showback",
+          "meaning": "Reporting consumption and attributed spend to service owners for visibility."
+        },
+        {
+          "term": "Chargeback",
+          "meaning": "Assigning costs to budgets or accounts using an agreed financial mechanism."
+        },
+        {
+          "term": "Allocation driver",
+          "meaning": "A measured or agreed basis for distributing a shared cost."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Measured consumption allocation",
+          "benefit": "Can align charges with actual demand",
+          "cost": "Needs trustworthy service-level telemetry",
+          "when": "When tenant workloads have distinct measurable usage"
+        },
+        {
+          "option": "Agreed fixed allocation",
+          "benefit": "Simple and stable for planning",
+          "cost": "Can drift from usage and incentive impact",
+          "when": "When fixed capacity cost is dominant and drivers are weak"
+        }
+      ],
+      "failure": {
+        "scenario": "Tag-based reporting assigns shared logging entirely to its operator despite multi-team use.",
+        "decision": "Agree on an observation window and choose a sharing driver, such as attributable retained bytes if it corresponds to the bill.",
+        "resolution": "Publish new and old allocation, reconcile against the billed amount and validate ownership with consumers before using it in chargeback."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "How does showback differ from chargeback?",
+          "answer": "Showback informs stakeholders about attributed spend. Chargeback moves costs into designated internal financial accounts or budgets."
+        },
+        {
+          "kind": "Concept",
+          "question": "What must the allocation reconciliation sum to?",
+          "answer": "The scoped billing total: direct ownership assignments, allocated shared costs and remaining unallocated charges."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A resource lacks tags but you know its account owner. What next?",
+          "answer": "Validate authoritative ownership, apply the documented rule and fix ownership metadata before the next review."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Why charge a team for retained bytes over event count?",
+          "answer": "Bytes may reflect the storage meter more directly. Confirm metric completeness and handle any fixed or different billed components separately."
+        },
+        {
+          "kind": "Design",
+          "question": "Which steps precede a new internal chargeback model?",
+          "answer": "Establish rules, reconcile example months, get stakeholder and finance agreement, review anomalies and communicate budgets and effective dates."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Explain how to reconcile the shared split and why the unallocated balance needs an owner."
+      ]
+    },
+    {
+      "id": "8.2.3",
+      "title": "Optimise usage before committing to rates",
+      "description": "Choose the lever that fits the resource’s measured load and operating constraints.",
+      "tldr": [
+        "Right-sizing, scheduling and tiering change consumption.",
+        "A commitment changes pricing for eligible usage.",
+        "Verify both savings and service guardrails."
+      ],
+      "why": "Low unit prices do not cover the cost of paying for demand that disappears.",
+      "mechanism": "Identify safe idle hours, stable baseline, burst and recovery needs from telemetry. Model rightsizing and schedules before purchasing a commitment. Consider both storage price and retrieval/retention mechanics when tiering. Cloud reservation and savings-plan terms vary, so verify scoped terms, capacity treatment, utilisation and flexibility against live documentation.",
+      "diagram": "cost-loop",
+      "diagramFocus": "The decision checkpoint separates quantity changes from rate changes. Verify results before increasing commitment.",
+      "example": "Alder sees little load outside office hours in test, pays for overnight compute and retains very old logs. Trial scheduling in test first, use supported storage tiering only after a representative restoration and compare recurring compute savings to any additional retrieval costs.",
+      "explain": "Pick one usage lever and one pricing lever for the synthetic workload and state how you would measure the result.",
+      "references": [
+        "rates",
+        "model"
+      ],
+      "concepts": [
+        {
+          "term": "Right-sizing",
+          "meaning": "Adjusting provisioned resources to fit workload evidence and guardrails."
+        },
+        {
+          "term": "Commitment discount",
+          "meaning": "A pricing arrangement with a specified commitment and eligibility rules."
+        },
+        {
+          "term": "Tiering",
+          "meaning": "Placing data on service tiers with different storage, access, retrieval or retention terms."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Usage reduction",
+          "benefit": "Removes unnecessary quantity",
+          "cost": "Can create performance, restart or recovery regressions",
+          "when": "When follow-up workload tests protect service objectives"
+        },
+        {
+          "option": "Price commitment",
+          "benefit": "May reduce rate on stable eligible baseline",
+          "cost": "Can leave unused committed spend",
+          "when": "When forecast, eligibility and change sensitivity are acceptable"
+        }
+      ],
+      "failure": {
+        "scenario": "A three-year commitment is proposed during a planned workload migration.",
+        "decision": "Update the forecast for post-migration eligible usage and model underutilisation.",
+        "resolution": "Reduce unnecessary quantity, leave uncertain consumption flexible and check the billed utilisation after any commitment."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "Does a savings commitment create capacity?",
+          "answer": "A pricing commitment alone should not be treated as capacity assurance. Check the current provider offering and whether separate capacity reservation is needed."
+        },
+        {
+          "kind": "Concept",
+          "question": "What can make a lower storage rate more expensive overall?",
+          "answer": "Frequent reads, retrieval, transfer, operations or early-deletion charges can outweigh cheaper storage."
+        },
+        {
+          "kind": "Scenario",
+          "question": "A dashboard shows 20% average CPU but frequent p99 spikes. Shrink immediately?",
+          "answer": "Examine memory, I/O, high-percentile load and capacity at failure before trialling a size change."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Which environments are candidates for scheduling?",
+          "answer": "Those with known inactive periods and acceptable startup or recovery behaviour. Verify residual storage and other charges."
+        },
+        {
+          "kind": "Design",
+          "question": "How do you measure real rate optimisation?",
+          "answer": "Compare effective cost on like-for-like eligible usage and account for unused commitments, adoption and changes in demand."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Pick one usage lever and one pricing lever for the synthetic workload and state how you would measure the result."
+      ]
+    },
+    {
+      "id": "8.2.4",
+      "title": "Make unit cost a design requirement",
+      "description": "Use a service outcome denominator to compare workload economics.",
+      "tldr": [
+        "Choose a business unit with a clear counting rule.",
+        "Track unit cost alongside total cost and quality.",
+        "Challenge the demand and failure assumptions."
+      ],
+      "why": "A workload can be cheaper overall while becoming more expensive per useful outcome.",
+      "mechanism": "Define cost perimeter, amortisation, currency, time window, count policy and target. Evaluate base, growth and failure scenarios and check that performance, reliability and security requirements hold. Review both total and unit cost with product owners and monitor the cost drivers that threaten the threshold.",
+      "diagram": "cost-loop",
+      "diagramFocus": "Follow from attributed cost to the denominator and verify that changed outcomes still meet the service guardrails.",
+      "example": "The synthetic cost limit is CAD $0.012 per successful unique record at 50,000 completed records/month, p95 under 300 ms, and the same recovery requirements. At $600 and 50,000, cost is $0.012. At a low-volume month with $500 and 30,000 completed records, the ratio rises to roughly $0.0167 despite lower spend.",
+      "explain": "Explain why the $500 month is less efficient per completed record and what design alternatives deserve review.",
+      "references": [
+        "units",
+        "model",
+        "allocation"
+      ],
+      "concepts": [
+        {
+          "term": "Non-functional requirement",
+          "meaning": "A quality or operating constraint such as cost efficiency, recovery or latency."
+        },
+        {
+          "term": "Unit cost",
+          "meaning": "Scoped cost divided by a clearly defined number of outcomes over a compatible period."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "option": "Per successful unique record",
+          "benefit": "Links cost to useful output and ignores retries as volume",
+          "cost": "Needs application telemetry and identity semantics",
+          "when": "When one record is a meaningful unit of value"
+        },
+        {
+          "option": "Per infrastructure request",
+          "benefit": "Easy to derive in some environments",
+          "cost": "Retries inflate apparent delivered volume",
+          "when": "As a diagnostic metric with a separate value measure"
+        }
+      ],
+      "failure": {
+        "scenario": "After an optimisation, the team counts extra retries in the denominator and reports a lower cost per record.",
+        "decision": "Recompute from distinct successfully completed records using the same period and cost boundary.",
+        "resolution": "Investigate why retries rose and protect the existing recovery and quality gates before approving further changes."
+      },
+      "questions": [
+        {
+          "kind": "Concept",
+          "question": "What makes a valid unit cost?",
+          "answer": "A stated cost scope and count of meaningful, deduplicated outcomes over a shared window."
+        },
+        {
+          "kind": "Concept",
+          "question": "Why keep absolute cost and unit cost visible?",
+          "answer": "Unit cost shows efficiency while absolute cost determines the budget impact and may rise as demand grows."
+        },
+        {
+          "kind": "Scenario",
+          "question": "Which denominator fits 55,000 requests, 5,000 retries, 48,000 completed unique records?",
+          "answer": "48,000 when the agreed unit is a successful unique record. Raw requests and attempts are operational signals."
+        },
+        {
+          "kind": "Scenario",
+          "question": "How much can you spend at the $0.012 target with 70,000 outcomes?",
+          "answer": "$840 for that stated scope and reporting period, provided all other acceptance gates hold."
+        },
+        {
+          "kind": "Design",
+          "question": "What must a proposed cost NFR include before review?",
+          "answer": "Numerator, denominator, window, demand scenarios, threshold, guardrails, evidence and ownership for ongoing decisions."
+        }
+      ],
+      "readingMinutes": 4,
+      "prerequisites": [],
+      "checklist": [
+        "Explain why the $500 month is less efficient per completed record and what design alternatives deserve review."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "sourcing",
+      "title": "The Sourcing Playbook",
+      "publisher": "UK Cabinet Office",
+      "url": "https://www.gov.uk/government/publications/the-sourcing-and-consultancy-playbooks/the-sourcing-playbook-html",
+      "section": "Piloting delivery of a service; Key Performance Indicators; Building and maintaining successful relationships",
+      "minutes": 7,
+      "why": "Shows how pilot evidence, measurable outcomes and contract management fit together in public-sector sourcing. Apply the engineering ideas to the synthetic case.",
+      "type": "reading"
+    },
+    {
+      "id": "commercial",
+      "title": "Government Functional Standard GovS 008: Commercial",
+      "publisher": "UK Cabinet Office",
+      "url": "https://www.gov.uk/government/publications/government-functional-standard-govs-008-commercial-and-commercial-continuous-improvement-assessment-framework/government-functional-standard-govs-008-commercial-html",
+      "section": "Define; Manage",
+      "minutes": 5,
+      "why": "Connects sourcing decisions to operational contract management and whole-life cost.",
+      "type": "reading"
+    },
+    {
+      "id": "allocation",
+      "title": "Allocation",
+      "publisher": "FinOps Foundation",
+      "url": "https://www.finops.org/framework/capabilities/allocation/",
+      "section": "Definition; Managing Shared Costs",
+      "minutes": 5,
+      "why": "Explains the work behind assigning shared technology costs to their consumers.",
+      "type": "reading"
+    },
+    {
+      "id": "rates",
+      "title": "Rate Optimization",
+      "publisher": "FinOps Foundation",
+      "url": "https://www.finops.org/framework/capabilities/rate-optimization/",
+      "section": "Definition and key concepts",
+      "minutes": 4,
+      "why": "Distinguishes pricing changes from reducing resource consumption.",
+      "type": "reading"
+    },
+    {
+      "id": "units",
+      "title": "Unit Economics",
+      "publisher": "FinOps Foundation",
+      "url": "https://www.finops.org/framework/capabilities/unit-economics/",
+      "section": "Definition and Unit Metrics examples",
+      "minutes": 5,
+      "why": "Connects technology spend to business outcomes and discusses usable cost metrics.",
+      "type": "reading"
+    },
+    {
+      "id": "model",
+      "title": "Architecture strategies for creating a cost model",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/cost-model",
+      "section": "Build the cost model; Use the cost model",
+      "minutes": 6,
+      "why": "Shows why teams model billing inputs, forecast scenarios and revisit assumptions after deployment.",
+      "type": "reading"
+    }
+  ],
+  "resourceNote": "Use the guided supplier and cost diagrams with the audio walkthrough. The paired written examples use the same synthetic workload and denominators.",
+  "lab": {
+    "title": "Reject or accept a synthetic bid on evidence",
+    "cost": "No cloud resources or software needed. Use the browser and a calculator or paper.",
+    "setup": [
+      "Record the outcome and cost boundary in the first and last lessons, then create a two-column working note."
+    ],
+    "steps": [
+      "Write an RFP clause to test recovery and accepted writes at 200 requests per second.",
+      "Supplier A reports one-minute success values 99.80%, 99.95%, 99.91%, 100.00%, 99.93% and 99.94% starting 13 minutes after the fault, and the accepted write check passes. Supplier B reports five qualifying bins starting 10 minutes after the fault, with a missing write accepted seven minutes before loss. Calculate the pass results.",
+      "Calculate cost per successful record for 50,000 completions at $600 and 30,000 completions at $500. Recommend a next action without changing the recovery requirement."
+    ],
+    "expected": [
+      "A passes both stated gates. The qualifying run starts at minute 14 once the first bin is excluded. B passes elapsed time and fails the data requirement.",
+      "The monthly unit costs are about $0.012 and $0.0167. Diagnose low-volume fixed cost or falling successful throughput before shrinking standby."
+    ],
+    "breakFix": [
+      "Round 99.80% to 100% in a mock report and describe why it wrongly changes the qualifying start.",
+      "Recalculate after counting 4,000 retries as extra completed records, then explain why that denominator gives a misleading improvement."
+    ],
+    "teardown": [
+      "Retain the clause, measurements and your decision rationale in your own notes. No resources were created."
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What makes “recover within 15 minutes” testable?",
+      "options": [
+        "A defined fault, workload, recovered state and clock",
+        "A low bid and two sites",
+        "An architecture diagram and a warranty"
+      ],
+      "correct": 0,
+      "explanation": "Measure elapsed time between agreed events under stated conditions and identify the observation point."
+    },
+    {
+      "question": "Which supplier claim merits the strongest evidence?",
+      "options": [
+        "Their office is near the data centre",
+        "The proposed edition has colourful reports",
+        "New authenticated writes survive an application site loss"
+      ],
+      "correct": 2,
+      "explanation": "An end-to-end recovery claim needs controlled fault evidence, including shared dependencies and data integrity."
+    },
+    {
+      "question": "What is 498,900 good requests out of 500,000 eligible requests?",
+      "options": [
+        "99.9%",
+        "99.78%",
+        "99.08%"
+      ],
+      "correct": 1,
+      "explanation": "Divide good requests by the eligible attempt count, then multiply by 100."
+    },
+    {
+      "question": "Who should approve a permanent change in contract scope?",
+      "options": [
+        "Any engineer conducting the incident response",
+        "The designated authority after impact assessment",
+        "The supplier alone if the delivery date is unchanged"
+      ],
+      "correct": 1,
+      "explanation": "Operational mitigation can follow limited emergency authority. Permanent changes need formal ownership and approval."
+    },
+    {
+      "question": "What proves transition readiness?",
+      "options": [
+        "A clean deployment and data restore run by the receiving operator",
+        "An export archive with no import attempt",
+        "The vendor’s completion email"
+      ],
+      "correct": 0,
+      "explanation": "An independent exercise establishes that artifacts, skills and rights are usable."
+    },
+    {
+      "question": "The current $600 cost includes $40 of outbound data. What if data transfer doubles at the same rate?",
+      "options": [
+        "$1,200",
+        "Still $600",
+        "$640"
+      ],
+      "correct": 2,
+      "explanation": "Only the outbound line changes in this scenario. It rises from $40 to $80."
+    },
+    {
+      "question": "How does showback differ from chargeback?",
+      "options": [
+        "Showback reports allocations while chargeback posts internal charges",
+        "Showback includes shared spend and chargeback excludes it",
+        "Showback can use tags and chargeback can never use tags"
+      ],
+      "correct": 0,
+      "explanation": "The fundamental difference is reporting visibility versus financial assignment."
+    },
+    {
+      "question": "Which option changes usage rather than price per eligible unit?",
+      "options": [
+        "A savings plan commitment",
+        "Scheduling idle development compute off",
+        "A term-based discount on unchanged demand"
+      ],
+      "correct": 1,
+      "explanation": "A schedule reduces active hours. Commitments modify the price treatment of qualifying usage."
+    },
+    {
+      "question": "What denominator tracks cost per successful record after retries rise?",
+      "options": [
+        "Started requests",
+        "Capacity units",
+        "Distinct successfully completed records"
+      ],
+      "correct": 2,
+      "explanation": "Counting retries as delivered value can make a degraded service appear cheaper."
+    },
+    {
+      "question": "What needs validation before choosing a cheaper storage tier?",
+      "options": [
+        "Restoration and retrieval requirements and full cost",
+        "Storage price only",
+        "A compute usage commitment for the same term"
+      ],
+      "correct": 0,
+      "explanation": "Consider operations, retrieval, retention periods, restoration time and other workload requirements."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "RFP acceptance formula",
+      "back": "Outcome + failure or load condition + pass threshold + measurement point + witness."
+    },
+    {
+      "front": "RTO vs RPO",
+      "back": "Time to qualifying recovery versus tolerable loss in time terms. Verify data by reconciling writes."
+    },
+    {
+      "front": "Mandatory gate",
+      "back": "A required minimum applied before comparative scoring."
+    },
+    {
+      "front": "Request-based SLA evidence",
+      "back": "Good requests / eligible requests for the defined endpoint and period."
+    },
+    {
+      "front": "Permanent change record",
+      "back": "Baseline, proposed delta, risks, cost, acceptance, rollback and approval authority."
+    },
+    {
+      "front": "Exit evidence",
+      "back": "An independent rebuild or restore with integrity evidence and named accountable operators."
+    },
+    {
+      "front": "Billing meter",
+      "back": "A priced measurement of resource usage, such as GB transferred or compute hours."
+    },
+    {
+      "front": "Showback and chargeback",
+      "back": "Transparency reporting versus internal cost posting."
+    },
+    {
+      "front": "Shared-cost reconciliation",
+      "back": "Direct + allocated shared + unallocated = in-scope billed charges."
+    },
+    {
+      "front": "Usage optimisation and rate optimisation",
+      "back": "Change paid quantity versus price terms for eligible consumption."
+    },
+    {
+      "front": "Unit economics",
+      "back": "Defined scoped spend divided by a useful business outcome in the same period."
+    }
+  ],
+  "audio": {
+    "minutes": 12,
+    "sections": [
+      {
+        "title": "00:00 · The decision in front of you",
+        "text": "Picture Alder Records, a synthetic service for creating and retrieving business records. The current operating model depends on a delivery partner and a set of cloud resources. The architect has two conversations in the same week. During the first, procurement asks which partner can actually operate the service through a failure. During the second, finance asks why spend fell while the cost of completing one record rose. Both questions require a measurement boundary. What do we ask the supplier to prove? Which costs and outcomes do we count? Keep those two questions in mind. All amounts and targets today are invented. They let us reason through the work without needing a real contract, tenant or pricing catalogue. Open the supplier diagram and follow the first checkpoint. The outcome should be intelligible to a service owner and testable by an engineer. That combination is the centre of our decision."
+      },
+      {
+        "title": "01:06 · An outcome bidders can test",
+        "text": "Start with a clause you can use in an acceptance run. Drive two hundred synthetic requests per second. At an agreed time, withdraw one application site. Measure success with customer-side probes. To count as recovered, require five consecutive one-minute bins with at least ninety-nine point nine percent of eligible requests successful, beginning within fifteen minutes of site withdrawal. Also check that every acknowledged write older than five minutes at the fault point is present when service recovers. That second check tests recovery point, the acceptable data-loss window. It requires comparing writes with the recovered state. Replication lag is relevant evidence, but it does not by itself tell you which business records survived. Specify who witnesses the test. Give suppliers the same traffic mix, eligibility rules and failure scope. [Pause for 10 seconds.] Which part of the clause would become impossible to adjudicate if you lost the probe timestamps? You would have no reliable start-to-recovery calculation and might miss the five-minute persistence requirement."
+      },
+      {
+        "title": "02:33 · Scoring evidence and watching service",
+        "text": "Next, compare two bids. The first shows two application sites and shares a slide titled highly available. The second provides endpoint data and reconciled test write logs from losing an application site. This looks stronger, so ask about the dataset size, the customer network and the actual failure scope. Both bids could still depend on the same resolver, identity system or database control path. Use mandatory gates first and publish the scoring method before you compare commercial preferences. In production, repeat the discipline with the customer denominator. In March, Alder receives five hundred thousand eligible requests and records four hundred ninety-eight thousand nine hundred successes. The result is ninety-nine point seven eight percent. If the monthly commitment is ninety-nine point nine, establish the source of the discrepancy before closing the review. Which cohorts were affected? What evidence is missing? An agreed credit, where applicable, and an incident improvement action answer different questions. Set an owner, due date and follow-up test for the action."
+      },
+      {
+        "title": "03:53 · Changing course and proving exit",
+        "text": "The relationship will change. During an incident, the supplier proposes a routing rebuild with a permanent fee. An engineer can follow an applicable emergency approval to protect service. A permanent adjustment still needs a documented change. Compare current scope and actual obligations to the proposed delta. Ask how the change affects operations, costs, failover and rollback. If the answer depends on things neither party understands, buy a bounded discovery result if that suits the authorised process. As for exit, retain scripts, configurations, data export formats and rights to use the artefacts. Do not make one vendor engineer the only person who can restore. An incoming team should rehearse deploying an isolated copy, importing the records and checking the service. An export can be readable while missing transformation rules for identifiers. Pair engineers to capture that knowledge and repeat the exercise without depending on the outgoing team to operate the new environment. [Pause for 12 seconds.] Name one test that would reveal whether your evidence supported switching the actual service."
+      },
+      {
+        "title": "05:26 · Follow the bill",
+        "text": "Now open the second diagram. Alder pays for one thousand compute hours at thirty cents an hour, two thousand gigabyte-months at four cents, and five hundred outbound gigabytes at eight cents. Those are three hundred, eighty and forty Canadian dollars. Add one hundred twenty for licensing and sixty for standby capacity. The total is six hundred dollars. Notice how a small storage footprint could still transfer many times its size. Data can move because of replication, restore, client download or other processing. If egress doubles and the rate stays flat, the total goes to six hundred forty. Review the combined scenario instead of guessing from a growing storage line. Idle capacity can matter to recovery time. If someone proposes deleting the standby, require evidence about how long capacity would take to arrive during failure and how that would affect the qualifying recovery state. That is an explicit economic and reliability trade-off."
+      },
+      {
+        "title": "06:36 · Allocation and optimization",
+        "text": "Imagine a three hundred dollar shared service. The agreed allocation driver gives Alder sixty percent and Cedar forty percent. That is one hundred eighty and one hundred twenty dollars. Add Alder's four hundred twenty dollars of direct cost to arrive at six hundred for the workload. A separate twenty dollar charge with missing ownership remains unallocated. If Cedar has no other direct charges in the model, those lines reconcile to a total of seven hundred forty. Showback displays the assignments. Chargeback adds an internal accounting process and should have rules co-owned with finance. For changes, first identify whether you want to pay for fewer units or get a better price on a stable quantity. Schedule idle test compute or choose a storage tier after testing recovery and retrieval. A commitment may lower the rate for eligible usage, but forecast underutilisation and confirm current terms before purchase. An active change needs workload evidence. Review volume, latency, recovery and the bill after the optimisation. [Pause for 10 seconds.] If average CPU is low while memory saturates in a failover drill, what would you check before rightsizing?"
+      },
+      {
+        "title": "08:09 · Unit cost and the teach-back",
+        "text": "End with the question from finance. At six hundred dollars and fifty thousand successful unique records, unit cost is one point two Canadian cents. A later month costs five hundred dollars and completes thirty thousand unique records. The new result is about one point six seven cents. Spend fell, and efficiency per completed record worsened. Count only successful unique records. Retries can increase throughput metrics while making the real service worse. Model demand and failure months and keep a guardrail such as the agreed ninety-fifth percentile latency target as well as recovery. If a proposed change fits the cost envelope only by dropping standby or adding unsupported assumptions, challenge the assumption with an explicit trial. Now give a three-minute account to a skeptical service owner. Explain the bottleneck in supplier evidence, the customer-side measurement, the reassessment of shared cost and the one decision you would take next. State the evidence required to approve it. [Pause for 20 seconds.] If your plan has owners, a predictable measurement and a recovery test, you can defend the design and the commercial decision together."
+      },
+      {
+        "title": "09:51 · Applied checkpoint",
+        "text": "A good closing decision ties the money back to the supplier test. Suppose a proposal would reduce the standby line by thirty dollars while adding six minutes to the time needed to start reserve compute. The last comparable drill restored service twelve minutes after the fault. Do not assume the two durations add perfectly. Establish whether the extra startup gates the recovery or runs concurrently. If it lies on the critical path, the simple illustrative total is eighteen minutes and would exceed our fifteen-minute requirement. Alternatively, keep the verified reserve for application recovery and test narrower savings in areas unrelated to the recovery path. Cost review should not directly approve changing a release or service control. It supplies measured evidence to the appropriate decision authority. Ask whether an operating policy, an agreed test or a real workload dependency would have to change to achieve the claimed savings. That distinction gives leadership a price and an engineering choice rather than a projected discount alone.\n\nWrite out the comparison now. What is the incremental saving, which time signal would you retest, and which contract requirement would you challenge if your design cannot meet it? Say the test result you would need to see before approving the lower bill. [Pause for 45 seconds.]"
+      }
+    ]
+  },
+  "teachback": {
+    "prompt": "In three to five minutes, recommend a next step to Alder’s service owner. Explain how you would select a supplier, apply service evidence and respond to higher cost per completed record.",
+    "criteria": [
+      {
+        "label": "Accuracy",
+        "standard": "Set the fault scope and distinguish elapsed recovery from recovered data."
+      },
+      {
+        "label": "Mechanism",
+        "standard": "Connect independent evidence, service review and shared cost allocation to their owners."
+      },
+      {
+        "label": "Trade-offs and failure modes",
+        "standard": "Compare alternatives and show which service constraints survive the cost change."
+      },
+      {
+        "label": "Concrete example",
+        "standard": "Use one synthetic acceptance or billing calculation and state what evidence would change your decision."
+      }
+    ]
+  }
+}
