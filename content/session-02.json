@@ -569,7 +569,7 @@
         "decision": "Which three observations distinguish a blocked return path from an application listener failure?",
         "resolution": "Check the listener and a capture or workload connection record, the effective return route, and the firewall's flow state. Use matching timestamps and endpoints to identify the first missing event. Keep private DNS settings unchanged unless the lookup evidence changes."
       },
-      "explain": "Redraw the campus, hub and two spokes. Explain what must be true in both directions and which team owns each checkpoint.",
+      "explain": "Redraw the campus, hub and two spokes. Name the evidence you would collect for DNS resolution, the forward route, and the return route. Point to the team that owns each checkpoint.",
       "questions": [
         {
           "kind": "Concept",
