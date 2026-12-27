@@ -122,7 +122,7 @@
       "id": "hub-flow",
       "title": "Trace a request from Alder campus to the Records spoke",
       "alt": "A campus client sends an HTTPS request through the private-connected Azure hub gateway and shared firewall into the production spoke. A dotted line distinguishes the DNS lookup from the packet path. A test spoke peers with the hub but has no direct route to production in the shown design.",
-      "mermaid": "flowchart LR\n    client[\"Campus client<br/>10.42.1.18\"]\n    subgraph hub[\"Platform team · hub virtual network 10.42.8.0/23\"]\n        gate[\"Hybrid gateway\"]\n        fire[\"Shared firewall\"]\n        resolver[\"Private DNS path\"]\n    end\n    subgraph production[\"Records team · Production spoke 10.42.16.0/24\"]\n        endpoint[\"Private API listener<br/>10.42.16.20:443\"]\n    end\n    test[\"Test spoke<br/>10.42.17.0/24\"]\n    client -.->|\"name lookup\"| resolver\n    client -->|\"HTTPS over hybrid link\"| gate\n    gate -->|\"route to inspection\"| fire\n    fire -->|\"eligible route + allow\"| endpoint\n    endpoint -->|\"return through inspection\"| fire\n    test ---|\"peered with hub\"| hub\n    classDef governs fill:#dfebff,stroke:#396899,color:#162e4a;\n    classDef owns fill:#e0f5ed,stroke:#438878,color:#133d35;\n    classDef evidence fill:#fff1d5,stroke:#a97120,color:#533411;\n    class gate,fire,resolver governs;\n    class client,test owns;\n    class endpoint evidence;",
+      "mermaid": "flowchart TB\n    client[\"Campus client<br/>10.42.1.18\"]\n    subgraph hub[\"Platform hub · 10.42.8.0/23\"]\n        gate[\"Hybrid gateway\"]\n        fire[\"Shared firewall\"]\n        resolver[\"Private DNS path\"]\n    end\n    subgraph production[\"Production spoke · 10.42.16.0/24\"]\n        endpoint[\"Private API listener<br/>10.42.16.20:443\"]\n    end\n    test[\"Test spoke<br/>10.42.17.0/24\"]\n    client -.->|\"name lookup\"| resolver\n    client -->|\"HTTPS via campus link\"| gate\n    gate -->|\"route to inspection\"| fire\n    fire -->|\"allowed HTTPS\"| endpoint\n    endpoint -->|\"inspected return\"| fire\n    test ---|\"peered with hub\"| hub\n    classDef governs fill:#dfebff,stroke:#396899,color:#162e4a;\n    classDef owns fill:#e0f5ed,stroke:#438878,color:#133d35;\n    classDef evidence fill:#fff1d5,stroke:#a97120,color:#533411;\n    class gate,fire,resolver governs;\n    class client,test owns;\n    class endpoint evidence;",
       "steps": [
         {
           "title": "Resolve the service name",
@@ -984,7 +984,7 @@
     }
   ],
   "audio": {
-    "minutes": 13,
+    "minutes": 12,
     "sections": [
       {
         "title": "The first request",
@@ -1012,7 +1012,7 @@
       },
       {
         "title": "Say it from memory",
-        "text": "Take a final blank sheet if you have one. Draw the hierarchy and say where a permission and a policy are assigned. Draw the hub and spokes beside it and say what lets a campus packet cross the intended boundary. Then tell the failed handoff story in your own words. Include the first observation that narrowed the fault domain. Follow it with evidence you obtained after the fix. If you only remember one exercise, replay the failed path from the client. Name returned the expected address. The traffic reached the listener. The listener replied. The return packet missed the firewall. Now choose the next observation before reading the answer. [Pause 10 seconds.] The effective return route is a strong check because it connects the location of the missing packet to a controllable configuration. Finish by saying which team should own each decision and artifact. The hub operator owns the shared path. The Records team verifies application behavior and recovery. The platform workflow owns the readiness receipt. Explain that split to a peer as though you were handing over the service tomorrow."
+        "text": "Take a final blank sheet if you have one. Draw the hierarchy and say where a permission and a policy are assigned. Draw the hub and spokes beside it and say what lets a campus packet cross the intended boundary. Then tell the failed handoff story in your own words. Include the first observation that narrowed the fault domain. Follow it with evidence you obtained after the fix. If you only remember one exercise, replay the failed path from the client. Name returned the expected address. The traffic reached the listener. The listener replied. The return packet missed the firewall. Now choose the next observation before reading the answer. [Pause 20 seconds.] The effective return route is a strong check because it connects the location of the missing packet to a controllable configuration. Finish by saying which team should own each decision and artifact. The hub operator owns the shared path. The Records team verifies application behavior and recovery. The platform workflow owns the readiness receipt. Explain that split to a peer as though you were handing over the service tomorrow."
       }
     ]
   },
@@ -1109,7 +1109,7 @@
       "why": "Watch the hierarchy and shared-service ownership come together in a single drawing. Use the current Cloud Adoption Framework guidance for terminology and implementation."
     }
   ],
-  "resourceNote": "The video is an optional conceptual walkthrough. It uses older platform terminology. Use current Microsoft Learn guidance for implementation decisions. The audio transcript is original and can be read by a text-to-speech tool.",
+  "resourceNote": "The video is an optional conceptual walkthrough. It uses older platform terminology. Use current Microsoft Learn guidance for implementation decisions.",
   "lab": {
     "title": "Break and repair a landing-zone handoff",
     "setup": [

@@ -5,7 +5,7 @@ const { diagram, focus } = Astro.props;
   <figcaption><strong>{diagram.title}</strong></figcaption>
   <p class="diagram-alt">{diagram.alt}</p>
   {focus && <p class="diagram-focus"><strong>Follow this part:</strong> {focus}</p>}
-  <div class="diagram-canvas" role="img" aria-label={diagram.alt} data-chart={diagram.mermaid}></div>
+  <div class="diagram-canvas" role="img" aria-label={diagram.alt} tabindex="0" data-chart={diagram.mermaid}></div>
   <details class="chart-source">
     <summary>Diagram source</summary>
     <pre><code>{diagram.mermaid}</code></pre>
@@ -79,6 +79,11 @@ const { diagram, focus } = Astro.props;
         try {
           const { svg } = await mermaid.render(`fieldwork-diagram-${serial++}`, canvas.dataset.chart || '');
           canvas.innerHTML = svg;
+          const chart = canvas.querySelector('svg');
+          // Keep Mermaid's labels legible in narrow sidebars and mobile views.
+          if (chart?.viewBox.baseVal.width) {
+            chart.style.minWidth = `${Math.ceil(chart.viewBox.baseVal.width * 0.8)}px`;
+          }
           highlight();
         } catch {
           showError(canvas);
@@ -92,6 +97,7 @@ const { diagram, focus } = Astro.props;
   document.addEventListener('astro:page-load', loadDiagrams);
 </script>
 <style>
+  .diagram-canvas:focus-visible { outline: 2px solid var(--sl-color-accent); }
   .diagram-canvas :global(svg [data-walk-muted]) { opacity: .55; }
   .diagram-canvas :global(svg [data-walk-focus]) { filter: drop-shadow(0 0 3px #799abb); }
   .diagram-canvas :global(svg [data-walk-focus] :is(rect, polygon, circle, ellipse, path)),
