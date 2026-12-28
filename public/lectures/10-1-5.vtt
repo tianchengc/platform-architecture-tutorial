@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.675
+<v Maya>Maya: Turn one observation into a playbook others can use.</v>
+
+00:00:04.025 --> 00:00:11.875
+<v Rowan>Rowan: A retrospective insight that nobody can find or repeat does not improve the next operational decision.</v>
+
+00:00:12.225 --> 00:00:19.075
+<v Rowan>Playbook. A reusable response or decision guide with conditions, owners and verification.</v>
+
+00:00:19.425 --> 00:00:26.719
+<v Rowan>Capture the first observation, contrast the obvious wrong turn, then show the smallest test and possible</v>
+
+00:00:26.719 --> 00:00:34.014
+<v Rowan>branches. Name permissions, rollback and how to check success. Have a colleague walk the guide in a test</v>
+
+00:00:34.014 --> 00:00:37.100
+<v Rowan>setting and note the common mistakes. Assign</v>
+
+00:00:37.100 --> 00:00:41.775
+<v Rowan>a reviewing owner and test again when a dependency changes.</v>
+
+00:00:42.125 --> 00:00:45.400
+<v Maya>Maya: How do you check whether learning was shared successfully?</v>
+
+00:00:45.750 --> 00:00:52.813
+<v Rowan>Rowan: Text runbook with example. Easy to review and update beside code. Here's the trade-off. May be skipped</v>
+
+00:00:52.813 --> 00:00:59.946
+<v Rowan>under pressure if length and search are poor. When does it fit? The action is well understood and has a</v>
+
+00:00:59.946 --> 00:01:01.400
+<v Rowan>discoverable trigger.</v>
+
+00:01:01.750 --> 00:01:08.889
+<v Rowan>Short rehearsal plus guide. Reveals whether people can use the instructions when needed. Here's the</v>
+
+00:01:08.889 --> 00:01:16.388
+<v Rowan>trade-off. Requires shared rehearsal time. When does it fit? High-impact or rare failures depend on team</v>
+
+00:01:16.388 --> 00:01:17.325
+<v Rowan>coordination.</v>
+
+00:01:17.675 --> 00:01:25.358
+<v Rowan>Alder’s “wrong DNS or path” guide begins with verifying the exact queried name from the failing site and</v>
+
+00:01:25.358 --> 00:01:32.450
+<v Rowan>compares it with a known-good location. It includes when to stop and involve the resolver owner.</v>
+
+00:01:33.000 --> 00:01:39.125
+<v Maya>Maya: A teammate follows the guide and changes a production setting while still in the diagnostic phase.</v>
+
+00:01:39.475 --> 00:01:41.875
+<v Maya>What does that reveal about the guide?</v>
+
+00:01:46.375 --> 00:01:53.320
+<v Rowan>Rowan: Separate observe-only checks from authorised changes, label the approval boundary and rehearse the</v>
+
+00:01:53.320 --> 00:01:54.100
+<v Rowan>correction.</v>
+
+00:01:54.450 --> 00:01:58.825
+<v Maya>Maya: Two guides give conflicting advice. How should the owner respond?</v>
+
+00:01:59.175 --> 00:02:05.600
+<v Rowan>Rowan: Identify their actual scopes, state the difference, and merge or retire stale content.</v>
+
+00:02:05.950 --> 00:02:10.500
+<v Rowan>A useful playbook states the trigger, checks and safe actions.</v>
+
+00:02:10.850 --> 00:02:16.100
+<v Maya>Maya: Teach a peer the shortest safe troubleshooting sequence and when your guide does not apply.</v>

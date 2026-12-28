@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.900
+<v Maya>Maya: Agree on who benefits, what changes and how the benefit will be verified.</v>
+
+00:00:05.250 --> 00:00:12.075
+<v Rowan>Rowan: If the team agrees only to move servers, the migration can succeed while the actual service</v>
+
+00:00:12.075 --> 00:00:13.050
+<v Rowan>deteriorates.</v>
+
+00:00:13.400 --> 00:00:18.800
+<v Rowan>Baseline. Measurement of the current service using a specified method.</v>
+
+00:00:19.150 --> 00:00:26.042
+<v Rowan>Interview branch staff and the service owner. Translate the desired improvement into a measurable</v>
+
+00:00:26.042 --> 00:00:33.288
+<v Rowan>workflow and define what counts as eligible. Include a negative authorization check and data integrity</v>
+
+00:00:33.288 --> 00:00:37.125
+<v Rowan>condition. Agree to a baseline and observation window,</v>
+
+00:00:37.125 --> 00:00:41.300
+<v Rowan>who measures it, and what happens if a condition fails.</v>
+
+00:00:41.650 --> 00:00:44.800
+<v Maya>Maya: How would you verify a faster branch workflow?</v>
+
+00:00:45.150 --> 00:00:52.142
+<v Rowan>Rowan: Infrastructure checks. Quick and specific evidence for a dependency. Here's the trade-off. Healthy</v>
+
+00:00:52.142 --> 00:00:57.850
+<v Rowan>assets do not prove the workflow. When does it fit? Retain as diagnostic checks.</v>
+
+00:00:58.200 --> 00:01:05.560
+<v Rowan>User journey acceptance. Exercises identity, network and application together. Here's the trade-off.</v>
+
+00:01:05.560 --> 00:01:13.067
+<v Rowan>Needs representative clients and clearly scoped synthetic data. When does it fit? Use before accepting</v>
+
+00:01:13.067 --> 00:01:13.950
+<v Rowan>the service.</v>
+
+00:01:14.300 --> 00:01:22.387
+<v Rowan>The service owner requires a 95th-percentile submission time at or below 2 seconds throughout a staffed</v>
+
+00:01:22.387 --> 00:01:30.395
+<v Rowan>two-hour pilot, at least 100 eligible synthetic attempts, all sample IDs retrievable, and unauthorized</v>
+
+00:01:30.395 --> 00:01:33.850
+<v Rowan>test roles denied. Low volume stops the test</v>
+
+00:01:33.850 --> 00:01:36.400
+<v Rowan>from establishing acceptance.</v>
+
+00:01:36.950 --> 00:01:44.975
+<v Maya>Maya: The vendor reports 99% successful requests from its own network. Branches need authenticated retrieval.</v>
+
+00:01:45.325 --> 00:01:48.325
+<v Maya>Can the vendor graph support acceptance alone?</v>
+
+00:01:52.825 --> 00:01:59.881
+<v Rowan>Rowan: Run agreed branch probes with the real dependency pattern, including retrieval and a negative</v>
+
+00:01:59.881 --> 00:02:03.750
+<v Rowan>authorization check. Record populations separately.</v>
+
+00:02:04.100 --> 00:02:09.300
+<v Maya>Maya: Latency improves but an unauthorized role reads an intake. What happens?</v>
+
+00:02:09.650 --> 00:02:14.475
+<v Rowan>Rowan: Hold because a guardrail failed; investigate and revalidate.</v>
+
+00:02:14.825 --> 00:02:20.075
+<v Rowan>A stakeholder outcome describes the user or operational result.</v>
+
+00:02:20.425 --> 00:02:27.403
+<v Maya>Maya: Turn an unmeasurable stakeholder phrase into a test with threshold, window, population, owner and</v>
+
+00:02:27.403 --> 00:02:28.050
+<v Maya>decision.</v>

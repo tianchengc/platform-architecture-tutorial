@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+<v Maya>Maya: Specify what enters, what may leave and the test that proves each restriction.</v>
+
+00:00:05.350 --> 00:00:13.192
+<v Rowan>Rowan: An apparently isolated subnet can still use shared name resolution, connectors, private endpoint paths</v>
+
+00:00:13.192 --> 00:00:16.575
+<v Rowan>or public egress that policy never reviewed.</v>
+
+00:00:16.925 --> 00:00:24.150
+<v Rowan>Segmentation. Separating workload groups or trust domains with controlled communication paths.</v>
+
+00:00:24.500 --> 00:00:31.867
+<v Rowan>Draw allowed ingress, east-west paths and egress for each component. Assign cloud network and workload</v>
+
+00:00:31.867 --> 00:00:39.233
+<v Rowan>policies to enforcement points. Confirm the service’s public setting and split DNS behavior separately</v>
+
+00:00:39.233 --> 00:00:42.700
+<v Rowan>from private endpoints. Establish egress through</v>
+
+00:00:42.700 --> 00:00:48.500
+<v Rowan>the intended path, with a default policy and monitored allowed destinations.</v>
+
+00:00:48.850 --> 00:00:54.150
+<v Rowan>Test from each representative workload identity and network segment.</v>
+
+00:00:54.500 --> 00:00:57.800
+<v Maya>Maya: How would you verify restricted storage access?</v>
+
+00:00:58.150 --> 00:01:05.476
+<v Rowan>Rowan: Central egress inspection. Shared policy and telemetry for multiple segments. Here's the trade-off.</v>
+
+00:01:05.476 --> 00:01:13.024
+<v Rowan>Introduces capacity, route and availability considerations. When does it fit? When teams can operate a</v>
+
+00:01:13.024 --> 00:01:14.800
+<v Rowan>shared service boundary.</v>
+
+00:01:15.150 --> 00:01:22.658
+<v Rowan>Service-specific egress control. Permits narrowly defined workload paths. Here's the trade-off. Harder</v>
+
+00:01:22.658 --> 00:01:30.240
+<v Rowan>to normalise across service types. When does it fit? When workloads require materially different access</v>
+
+00:01:30.240 --> 00:01:31.050
+<v Rowan>or routing.</v>
+
+00:01:31.400 --> 00:01:37.664
+<v Rowan>Alder allows the app to reach a private data service and a synthetic approved update mirror.</v>
+
+00:01:37.664 --> 00:01:44.405
+<v Rowan>Client-facing users cannot reach the data service directly. A limited egress rule set permits named</v>
+
+00:01:44.405 --> 00:01:48.150
+<v Rowan>workload paths and a controlled negative test against a</v>
+
+00:01:48.150 --> 00:01:50.750
+<v Rowan>reserved synthetic domain.</v>
+
+00:01:51.300 --> 00:01:57.000
+<v Maya>Maya: A private endpoint was added but an unauthorised source can still use a public endpoint.</v>
+
+00:01:57.350 --> 00:02:04.222
+<v Maya>What would you do? Check actual public network settings and identity controls independently of private</v>
+
+00:02:04.222 --> 00:02:05.300
+<v Maya>DNS and routing.</v>
+
+00:02:09.800 --> 00:02:17.111
+<v Rowan>Rowan: Confirm both private access and the public denial expected by design. Retest from representative</v>
+
+00:02:17.111 --> 00:02:21.375
+<v Rowan>networks and record which control enforces each outcome.</v>
+
+00:02:21.725 --> 00:02:26.075
+<v Maya>Maya: Blocking internet traffic breaks dependency bootstrap. What next?</v>
+
+00:02:26.425 --> 00:02:33.808
+<v Rowan>Rowan: Identify the destination and required method, compare alternatives such as a vetted internal mirror, and</v>
+
+00:02:33.808 --> 00:02:37.500
+<v Rowan>seek an approved scoped exception where appropriate.</v>
+
+00:02:37.850 --> 00:02:41.250
+<v Rowan>Private addressing changes reachability.</v>
+
+00:02:41.600 --> 00:02:48.719
+<v Maya>Maya: Explain how a name resolution result, public access setting and workload identity each influence the</v>
+
+00:02:48.719 --> 00:02:50.000
+<v Maya>same data request.</v>

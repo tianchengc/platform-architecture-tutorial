@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+<v Maya>Maya: Give accurate ownership and contribution in a review without obscuring the contributions of other roles.</v>
+
+00:00:07.350 --> 00:00:15.018
+<v Rowan>Rowan: Vague ownership makes it hard for reviewers to verify claims and for operators to know who owns response</v>
+
+00:00:15.018 --> 00:00:16.050
+<v Rowan>after release.</v>
+
+00:00:16.400 --> 00:00:22.300
+<v Rowan>Accountable owner. The named role that accepts a particular outcome or decision.</v>
+
+00:00:22.650 --> 00:00:29.742
+<v Rowan>Write the design owner, implementing team, operator, and your role in separate clauses. For each claim,</v>
+
+00:00:29.742 --> 00:00:36.765
+<v Rowan>choose “recommended,” “accepted,” “implemented,” “verified,” or “carries the pager.” Use “we” once the</v>
+
+00:00:36.765 --> 00:00:39.450
+<v Rowan>group is defined for truly shared work.</v>
+
+00:00:39.800 --> 00:00:44.600
+<v Maya>Maya: How can a small team record roles when one person wears several hats?</v>
+
+00:00:44.950 --> 00:00:52.288
+<v Rowan>Rowan: Role-based account. Clear authority and handoff with little personal detail. Here's the trade-off. May</v>
+
+00:00:52.288 --> 00:00:59.625
+<v Rowan>need names in a private working decision log. When does it fit? For a broadly shared design narrative.</v>
+
+00:00:59.975 --> 00:01:07.463
+<v Rowan>Individual contribution account. Shows evidence of personal practice. Here's the trade-off. Can obscure</v>
+
+00:01:07.463 --> 00:01:13.425
+<v Rowan>collaboration if used alone. When does it fit? When asked what you personally did.</v>
+
+00:01:13.775 --> 00:01:21.093
+<v Rowan>The architecture owner accepted the pilot. Delivery implemented the promotion gate. I reproduced the two</v>
+
+00:01:21.093 --> 00:01:28.200
+<v Rowan>staged faults and reviewed timestamps. Operations took the alarm and maintains the response playbook.</v>
+
+00:01:28.750 --> 00:01:34.700
+<v Maya>Maya: A candidate says “I led the full implementation” while their contribution was test review.</v>
+
+00:01:35.050 --> 00:01:41.506
+<v Maya>What would you do? Replace the broad claim with the exact tests reviewed, the recommendation made, and</v>
+
+00:01:41.506 --> 00:01:43.975
+<v Maya>the roles that decided and implemented.</v>
+
+00:01:48.475 --> 00:01:55.400
+<v Rowan>Rowan: The evidence can now be traced to the responsible roles without undercutting the candidate’s real work.</v>
+
+00:01:55.750 --> 00:02:00.000
+<v Maya>Maya: You co-designed a gate with an engineer. How do you explain your part?</v>
+
+00:02:00.350 --> 00:02:07.561
+<v Rowan>Rowan: Say which constraint and tests you specified, which design decisions were shared, and who implemented</v>
+
+00:02:07.561 --> 00:02:09.275
+<v Rowan>and accepted the result.</v>
+
+00:02:09.625 --> 00:02:13.350
+<v Rowan>Match the action verb to the role that performed it.</v>
+
+00:02:13.700 --> 00:02:19.900
+<v Maya>Maya: Name who decided, who did the engineering work, who runs it, and the exact part you verified.</v>

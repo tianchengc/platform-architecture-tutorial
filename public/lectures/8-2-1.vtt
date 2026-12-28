@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.775
+<v Maya>Maya: Connect resource decisions to the quantity and rate on each bill item.</v>
+
+00:00:05.125 --> 00:00:11.700
+<v Rowan>Rowan: Architects need to explain which design choice changed which charge and what benefit it bought.</v>
+
+00:00:12.050 --> 00:00:18.950
+<v Rowan>Meter. A billable measure such as compute hours, stored gigabyte-months or outbound gigabytes.</v>
+
+00:00:19.300 --> 00:00:27.007
+<v Rowan>Map workload inventory to bill lines, multiply each usage quantity by its rate and add fixed/shared</v>
+
+00:00:27.007 --> 00:00:34.636
+<v Rowan>charges. Clarify allocation, amortisation, currency and period. Estimate burst and recovery usage.</v>
+
+00:00:34.636 --> 00:00:38.450
+<v Rowan>Compare the model against the invoice to identify</v>
+
+00:00:38.450 --> 00:00:41.100
+<v Rowan>omissions and cost changes.</v>
+
+00:00:41.450 --> 00:00:44.500
+<v Maya>Maya: How do you budget a disaster recovery month?</v>
+
+00:00:44.850 --> 00:00:52.020
+<v Rowan>Rowan: Always-on reserved capacity. Predictable headroom and recovery readiness. Here's the trade-off.</v>
+
+00:00:52.020 --> 00:00:59.793
+<v Rowan>Potential low utilisation or sunk commitment. When does it fit? When measured recovery or latency needs</v>
+
+00:00:59.793 --> 00:01:00.850
+<v Rowan>a fixed floor.</v>
+
+00:01:01.200 --> 00:01:08.737
+<v Rowan>Elastic consumption. Can pay for shorter active intervals. Here's the trade-off. Potential startup delay</v>
+
+00:01:08.737 --> 00:01:15.550
+<v Rowan>and adverse burst pricing. When does it fit? When demand is variable and startup is tolerable.</v>
+
+00:01:15.900 --> 00:01:27.860
+<v Rowan>Synthetic CAD monthly model for Alder: 1,000 compute hours × $0.30 = $300, 2,000 GB-month × $0.04 = $80,</v>
+
+00:01:27.860 --> 00:01:39.590
+<v Rowan>500 outbound GB × $0.08 = $40, $120 fixed licensing and $60 standby, total $600. All quantities, rates</v>
+
+00:01:39.590 --> 00:01:43.500
+<v Rowan>and line allocations are invented.</v>
+
+00:01:44.050 --> 00:01:49.575
+<v Maya>Maya: A modest data footprint yields a large transfer bill after replication begins.</v>
+
+00:01:49.925 --> 00:01:56.983
+<v Maya>What would you do? Identify transfer direction and meter and trace which replication path generated the</v>
+
+00:01:56.983 --> 00:01:57.600
+<v Maya>quantity.</v>
+
+00:02:02.100 --> 00:02:08.675
+<v Rowan>Rowan: Compare delta cost and recovery benefit before changing frequency, region or design.</v>
+
+00:02:09.025 --> 00:02:13.750
+<v Maya>Maya: The invoice includes paid snapshots absent from your model. What do you do?</v>
+
+00:02:14.100 --> 00:02:22.100
+<v Rowan>Rowan: Identify the access, retention and billing drivers and add the missing line before reusing the forecast.</v>
+
+00:02:22.450 --> 00:02:27.325
+<v Rowan>Compute, storage, transfer and licences measure different units.</v>
+
+00:02:27.675 --> 00:02:33.650
+<v Maya>Maya: Explain what drove the $600 synthetic total and which payment protects recovery.</v>

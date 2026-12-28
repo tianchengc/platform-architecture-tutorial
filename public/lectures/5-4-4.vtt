@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.875
+<v Maya>Maya: Stage discovery, governance, adoption, drift management and recovery as one program.</v>
+
+00:00:06.225 --> 00:00:13.213
+<v Rowan>Rowan: A bulk deployment may change healthy production while leaving the hardest sources of drift, ownership</v>
+
+00:00:13.213 --> 00:00:15.150
+<v Rowan>and incident risk untouched.</v>
+
+00:00:15.500 --> 00:00:22.975
+<v Rowan>Discovery inventory. A scoped map of live identifiers, behavior, dependencies and owners.</v>
+
+00:00:23.325 --> 00:00:30.706
+<v Rowan>Inventory production and unknowns before seeking automated writes. Agree the target landing-zone and</v>
+
+00:00:30.706 --> 00:00:38.235
+<v Rowan>governance boundaries, including security, policy and baseline settings. Establish an audited pipeline</v>
+
+00:00:38.235 --> 00:00:42.000
+<v Rowan>and scoped identities. Pilot a simple resource with</v>
+
+00:00:42.000 --> 00:00:45.625
+<v Rowan>import or Bicep ownership as appropriate.</v>
+
+00:00:45.975 --> 00:00:53.591
+<v Rowan>Review its preview against actual behavior. Adopt by dependency and owner, then detect drift, offer a</v>
+
+00:00:53.591 --> 00:01:01.132
+<v Rowan>paved road, and rehearse recreation, restore and technical handoff. Use percent covered with a known</v>
+
+00:01:01.132 --> 00:01:04.375
+<v Rowan>denominator and a dated list of exclusions.</v>
+
+00:01:04.725 --> 00:01:07.725
+<v Maya>Maya: What are your acceptance gates for the whole program?</v>
+
+00:01:08.075 --> 00:01:15.697
+<v Rowan>Rowan: Pilot plus incremental waves. Surfaces real dependencies with smaller impact. Here's the trade-off.</v>
+
+00:01:15.697 --> 00:01:23.703
+<v Rowan>Needs a period where legacy and adopted areas coexist. When does it fit? Resource owners and changes can</v>
+
+00:01:23.703 --> 00:01:24.550
+<v Rowan>be bounded.</v>
+
+00:01:24.900 --> 00:01:31.866
+<v Rowan>Rebuild in a parallel landing zone. Separates new baselines from legacy properties. Here's the</v>
+
+00:01:31.866 --> 00:01:38.907
+<v Rowan>trade-off. Costs capacity and needs verified migration and rollback. When does it fit? Existing</v>
+
+00:01:38.907 --> 00:01:43.650
+<v Rowan>resources cannot be adopted safely or their shape conflicts with</v>
+
+00:01:43.650 --> 00:01:45.350
+<v Rowan>requirements.</v>
+
+00:01:45.700 --> 00:01:53.169
+<v Rowan>Alder inventories 24 portal-created objects across Record Lookup test and production. It splits them</v>
+
+00:01:53.169 --> 00:02:00.414
+<v Rowan>into four waves by dependency and ownership, first adopting a test log workspace with import-only</v>
+
+00:02:00.414 --> 00:02:03.850
+<v Rowan>evidence. The next waves adopt private network</v>
+
+00:02:03.850 --> 00:02:11.407
+<v Rowan>interfaces only after route checks and a rollback rehearsal. The team targets no unowned drift alerts</v>
+
+00:02:11.407 --> 00:02:14.475
+<v Rowan>and measures recovery with a real lookup.</v>
+
+00:02:15.025 --> 00:02:22.073
+<v Maya>Maya: A sponsor asks to report that the estate is now governed after 20 of 24 objects have been entered in</v>
+
+00:02:22.073 --> 00:02:22.425
+<v Maya>code.</v>
+
+00:02:22.775 --> 00:02:24.650
+<v Maya>What should your update say?</v>
+
+00:02:29.150 --> 00:02:36.507
+<v Rowan>Rowan: Report 20 configured out of 24 in inventory and distinguish which have approved ownership, clean or</v>
+
+00:02:36.507 --> 00:02:43.863
+<v Rowan>understood previews and operating evidence. Give the other four a named disposition and an owner. A</v>
+
+00:02:43.863 --> 00:02:47.950
+<v Rowan>governed claim includes incident and recovery controls.</v>
+
+00:02:48.300 --> 00:02:52.350
+<v Maya>Maya: How should you report a region rebuild that never restored data?</v>
+
+00:02:52.700 --> 00:03:00.946
+<v Rowan>Rowan: Record infrastructure recreation as a milestone. Keep recoverability unproven until restore and client</v>
+
+00:03:00.946 --> 00:03:02.725
+<v Rowan>behavior are verified.</v>
+
+00:03:03.075 --> 00:03:08.800
+<v Rowan>Start by finding what is live, who owns it and what obligations it carries.</v>
+
+00:03:09.150 --> 00:03:15.600
+<v Maya>Maya: Present an adoption plan that works if your first preview shows three unexpected replacements.</v>

@@ -7,6 +7,7 @@ const base = (process.env.TUTORIAL_BASE || '/').replace(/\/$/, '');
 const origin = new URL(process.env.TUTORIAL_SITE || 'http://localhost:4321').origin;
 const pages = new Map();
 const cache = new Map();
+const attributesOf = (node) => new Map((node.attrs ?? []).map(({ name, value }) => [name, value]));
 
 function recordHtml(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -39,11 +40,24 @@ function sourceCandidates(value) {
 
 function scan(filename) {
   if (cache.has(filename)) return cache.get(filename);
-  const result = { ids: new Set(), links: [] };
+  const result = { ids: new Set(), links: [], players: [] };
   function visit(node) {
-    const attributes = new Map((node.attrs ?? []).map(({ name, value }) => [name, value]));
+    const attributes = attributesOf(node);
     if (attributes.has('id')) result.ids.add(attributes.get('id'));
     if (node.tagName === 'a' && attributes.has('name')) result.ids.add(attributes.get('name'));
+    if (['video', 'audio'].includes(node.tagName)) {
+      const sources = (node.childNodes ?? []).filter((child) => child.tagName === 'source').map(attributesOf);
+      const tracks = (node.childNodes ?? []).filter((child) => child.tagName === 'track').map(attributesOf);
+      result.players.push({
+        tag: node.tagName,
+        controls: attributes.has('controls'),
+        label: attributes.get('aria-label'),
+        sources: [attributes.get('src'), ...sources.map((source) => source.get('src'))],
+        poster: attributes.get('poster'),
+        captions: tracks.filter((track) => track.get('kind') === 'captions' && track.get('srclang') === 'en')
+          .map((track) => track.get('src')),
+      });
+    }
     for (const attribute of ['href', 'src', 'poster', 'srcset', 'imagesrcset']) {
       if (!attributes.has(attribute)) continue;
       if (filename === path.join(output, '404.html') && attributes.get('rel') === 'canonical') continue;
@@ -90,6 +104,32 @@ function validate(route, link) {
 
 recordHtml(output);
 const failures = new Set();
+const assetUrl = (relative) => base + '/' + relative;
+const mediaCatalog = path.join(output, 'media-catalog.json');
+let checkedPlayers = 0;
+if (fs.existsSync(mediaCatalog)) {
+  const catalog = JSON.parse(fs.readFileSync(mediaCatalog, 'utf8'));
+  function verifyPlayer(route, entry, tag) {
+    const file = pages.get(route);
+    const matches = file && scan(file).players.some((player) =>
+      player.tag === tag && player.controls && player.label &&
+      player.sources.includes(assetUrl(entry[tag])) &&
+      (tag === 'audio' ||
+        (player.poster === assetUrl(entry.poster) && player.captions.includes(assetUrl(entry.captions))))
+    );
+    if (matches) checkedPlayers++;
+    else failures.add(`${route}: missing accessible player for ${entry[tag]}`);
+  }
+  for (const [id, entry] of Object.entries(catalog.lessons)) {
+    verifyPlayer(`${base}/lessons/${id.replaceAll('.', '-')}/`, entry, 'video');
+  }
+  for (const [number, entry] of Object.entries(catalog.sessions)) {
+    verifyPlayer(`${base}/sessions/${number}/`, entry, 'audio');
+  }
+} else if (process.env.TUTORIAL_REQUIRE_MEDIA === '1') {
+  failures.add('No media catalog found in the build output.');
+}
+
 let checked = 0;
 for (const [route, filename] of pages) {
   for (const link of scan(filename).links) {
@@ -104,4 +144,5 @@ if (failures.size) {
   process.exitCode = 1;
 } else {
   console.log(`Checked ${checked} internal references across ${pages.size} HTML pages.`);
+  if (checkedPlayers) console.log(`Verified ${checkedPlayers} media players in the rendered pages.`);
 }

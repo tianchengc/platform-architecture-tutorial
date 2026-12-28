@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.495
+<v Maya>Maya: After a forwarding change, East staff see Record Lookup time out. Build an incident statement that an</v>
+
+00:00:06.495 --> 00:00:10.225
+<v Maya>investigator can test before choosing a service to repair.</v>
+
+00:00:10.575 --> 00:00:18.467
+<v Rowan>Rowan: A tool-first diagnosis can cause a second outage if it pushes an unnecessary application restart while</v>
+
+00:00:18.467 --> 00:00:21.175
+<v Rowan>the resolver path remains impaired.</v>
+
+00:00:21.525 --> 00:00:27.375
+<v Rowan>Symptom. A measured departure from expected behaviour, such as failed lookups.</v>
+
+00:00:27.725 --> 00:00:35.142
+<v Rowan>Compare 60 synthetic lookups on each branch over the same 10-minute window. Define a valid lookup as a</v>
+
+00:00:35.142 --> 00:00:42.123
+<v Rowan>correct private answer followed by an authenticated synthetic application result. Split a failed</v>
+
+00:00:42.123 --> 00:00:46.050
+<v Rowan>workflow into name, connection, and response evidence.</v>
+
+00:00:46.050 --> 00:00:50.575
+<v Rowan>The change timeline suggests a resolver link worth testing.</v>
+
+00:00:50.925 --> 00:00:55.175
+<v Maya>Maya: How would you measure impact if only application logs exist?</v>
+
+00:00:55.525 --> 00:01:03.310
+<v Rowan>Rowan: User-task framing. Expresses severity and scope in a way teams can share. Here's the trade-off. Requires</v>
+
+00:01:03.310 --> 00:01:08.775
+<v Rowan>a representative check. When does it fit? Early in an ambiguous incident.</v>
+
+00:01:09.125 --> 00:01:16.370
+<v Rowan>Component symptom framing. Gives a precise starting point for a specialist. Here's the trade-off. Can</v>
+
+00:01:16.370 --> 00:01:22.825
+<v Rowan>omit other users or failure modes. When does it fit? After a boundary has been implicated.</v>
+
+00:01:23.175 --> 00:01:31.494
+<v Rowan>At 09:10, 18 of 60 East lookups timed out versus 1 of 60 West on the same route test. East failures</v>
+
+00:01:31.494 --> 00:01:40.150
+<v Rowan>coincided with name-resolution timeouts. Mark the changed forwarding configuration under investigation.</v>
+
+00:01:40.700 --> 00:01:44.825
+<v Maya>Maya: An operator declares the Records app down from a browser message.</v>
+
+00:01:45.175 --> 00:01:51.532
+<v Maya>What would you do? Write which task failed, where, when, and how often. Assign a separate hypothesis</v>
+
+00:01:51.532 --> 00:01:51.850
+<v Maya>line.</v>
+
+00:01:56.350 --> 00:02:03.450
+<v Rowan>Rowan: The incident record distinguishes user impact from resolver attribution, allowing a tighter check.</v>
+
+00:02:03.800 --> 00:02:09.725
+<v Maya>Maya: What would distinguish a failed DNS lookup from an application-generated 503?</v>
+
+00:02:10.075 --> 00:02:18.351
+<v Rowan>Rowan: Inspect client or resolver output and response evidence. A 503 requires receiving an HTTP response,</v>
+
+00:02:18.351 --> 00:02:23.450
+<v Rowan>while a name-resolution timeout can stop the attempt earlier.</v>
+
+00:02:23.800 --> 00:02:26.725
+<v Rowan>Describe the failed task and scope.</v>
+
+00:02:27.075 --> 00:02:33.525
+<v Maya>Maya: In a briefing, give the affected task, comparator, window, and planned discriminator in that order.</v>

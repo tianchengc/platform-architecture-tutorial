@@ -1,0 +1,52 @@
+---
+import { createHash } from 'node:crypto';
+import ProgressCheck from './ProgressCheck.astro';
+import { assetHref } from '../lib/routes.mjs';
+
+const { lab, number } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const scope = 'lab-' + number;
+const groups = [
+  { id: 'setup', title: 'Setup', steps: lab.setup, checkable: true },
+  { id: 'steps', title: 'Steps', steps: lab.steps, checkable: true },
+  { id: 'expected', title: 'Expected result', steps: lab.expected, checkable: false },
+  { id: 'break', title: 'Break it and fix it', steps: lab.breakFix, checkable: true },
+  { id: 'teardown', title: 'Teardown', steps: lab.teardown, checkable: true },
+];
+const stepCount = groups.reduce((total, group) => total + (group.checkable ? group.steps.length : 0), 0);
+const occurrences = new Map();
+function stepId(group: string, step: string) {
+  const fingerprint = createHash('sha256').update(step).digest('hex').slice(0, 16);
+  const key = group + '-' + fingerprint;
+  const index = (occurrences.get(key) ?? 0) + 1;
+  occurrences.set(key, index);
+  return key + '-' + index;
+}
+---
+<section aria-labelledby="lab">
+  <h2 id="lab">Lab · {lab.title}</h2>
+  <p class="fw-callout"><strong>Cost and scope:</strong> {lab.cost}</p>
+  <p><output data-progress-count={scope} aria-live="polite">0</output> of {stepCount} lab steps checked. Progress is saved in this browser.</p>
+  <p role="status" data-progress-storage={scope}></p>
+  {groups.filter(({ steps }) => steps.length).map(({ id, title, steps, checkable }) => (
+    <section>
+      <h3>{title}</h3>
+      <ol class:list={{ 'lab-checklist': checkable }}>
+        {steps.map((step: string) => (
+          <li>{checkable ? <ProgressCheck id={stepId(id, step)} scope={scope}>{step}</ProgressCheck> : step}</li>
+        ))}
+      </ol>
+    </section>
+  ))}
+  {lab.files?.length > 0 && <ul>{lab.files.map((file) => <li><a href={assetHref(base, file.path)} download>{file.name}</a></li>)}</ul>}
+</section>
+
+<style>
+  .lab-checklist :global(label) {
+    cursor: pointer;
+  }
+  .lab-checklist :global(input) {
+    margin-inline-end: 0.35rem;
+    vertical-align: baseline;
+  }
+</style>

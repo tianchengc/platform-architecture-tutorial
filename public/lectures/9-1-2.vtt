@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.840
+<v Maya>Maya: Collect what users, operations, security, delivery, and a resolver supplier can each add before a</v>
+
+00:00:06.840 --> 00:00:07.475
+<v Maya>decision.</v>
+
+00:00:07.825 --> 00:00:14.320
+<v Rowan>Rowan: Troubleshooting looks different to someone blocked from processing a record, someone watching service</v>
+
+00:00:14.320 --> 00:00:18.500
+<v Rowan>health, and someone authorized to approve a configuration change.</v>
+
+00:00:18.850 --> 00:00:24.675
+<v Rowan>Stakeholder lens. A group’s exposure, evidence, and authority in a decision.</v>
+
+00:00:25.025 --> 00:00:32.363
+<v Rowan>Ask users for affected task and tolerable alternatives. Ask operations for path checks and current</v>
+
+00:00:32.363 --> 00:00:40.000
+<v Rowan>config. Ask security which workaround boundaries apply. Ask delivery for the change and reversal path.</v>
+
+00:00:40.350 --> 00:00:47.622
+<v Rowan>Ask the supplier for product diagnostics and a supported query scoped to the affected path. Record</v>
+
+00:00:47.622 --> 00:00:49.700
+<v Rowan>provenance and availability.</v>
+
+00:00:50.050 --> 00:00:53.725
+<v Maya>Maya: How do you collect lenses quickly during the first ten minutes?</v>
+
+00:00:54.075 --> 00:01:01.858
+<v Rowan>Rowan: Small incident cell. Fast coordination across the necessary owners. Here's the trade-off. May initially</v>
+
+00:01:01.858 --> 00:01:07.450
+<v Rowan>miss less visible user impact. When does it fit? During active disruption.</v>
+
+00:01:07.800 --> 00:01:15.129
+<v Rowan>Broader option workshop. Collects adoption and supplier constraints before a permanent choice. Here's</v>
+
+00:01:15.129 --> 00:01:21.225
+<v Rowan>the trade-off. Takes time and can blur roles. When does it fit? After stabilization.</v>
+
+00:01:21.575 --> 00:01:29.044
+<v Rowan>The East supervisor supplies an impact count, operations shares resolver timeouts, security rules out a</v>
+
+00:01:29.044 --> 00:01:35.715
+<v Rowan>public network workaround, delivery confirms rollback scope, and the supplier confirms which</v>
+
+00:01:35.715 --> 00:01:38.325
+<v Rowan>forwarded-query counters to collect.</v>
+
+00:01:38.875 --> 00:01:43.925
+<v Maya>Maya: Two teams report that their dashboards are green and assume the problem is over.</v>
+
+00:01:44.275 --> 00:01:50.890
+<v Maya>What would you do? Compare their measurement points to the end-to-end workflow. Ask a branch user and an</v>
+
+00:01:50.890 --> 00:01:52.925
+<v Maya>operator for corroborating data.</v>
+
+00:01:57.425 --> 00:02:04.837
+<v Rowan>Rowan: A synthetic lookup reveals that the dashboards observed healthy components while East names still timed</v>
+
+00:02:04.837 --> 00:02:05.125
+<v Rowan>out.</v>
+
+00:02:05.475 --> 00:02:11.475
+<v Maya>Maya: Delivery calls the change low risk while operations sees sharp timeouts. What do you compare?</v>
+
+00:02:11.825 --> 00:02:19.675
+<v Rowan>Rowan: Compare the design assumption and tested population with actual data by source, timestamp, and config</v>
+
+00:02:19.675 --> 00:02:20.375
+<v Rowan>boundary.</v>
+
+00:02:20.725 --> 00:02:23.400
+<v Rowan>Ask one question of each group.</v>
+
+00:02:23.750 --> 00:02:29.700
+<v Maya>Maya: Explain what each group knows, what each can authorize, and which constraint changes the decision.</v>

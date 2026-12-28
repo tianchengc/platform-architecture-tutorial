@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.531
+<v Maya>Maya: Define a usable request-to-handoff path around a workload team’s job and preserve ownership and</v>
+
+00:00:06.531 --> 00:00:07.700
+<v Maya>exception routes.</v>
+
+00:00:08.050 --> 00:00:15.433
+<v Rowan>Rowan: A portal can reduce clicks and still leave teams blocked by missing access and support. Product design</v>
+
+00:00:15.433 --> 00:00:17.025
+<v Rowan>follows the whole job.</v>
+
+00:00:17.375 --> 00:00:25.325
+<v Rowan>Platform contract. Supported request, output, readiness evidence and owners consumers can rely on.</v>
+
+00:00:25.675 --> 00:00:33.379
+<v Rowan>Ask a workload team what a ready test environment means. Standardize ownership, inputs, private network</v>
+
+00:00:33.379 --> 00:00:41.084
+<v Rowan>checks, and status. Ship an accessible handoff with response roles, expectations and service retirement</v>
+
+00:00:41.084 --> 00:00:44.300
+<v Rowan>steps. Use consumer feedback to improve the</v>
+
+00:00:44.300 --> 00:00:45.975
+<v Rowan>common path.</v>
+
+00:00:46.325 --> 00:00:49.350
+<v Maya>Maya: What does a minimal product contract contain?</v>
+
+00:00:49.700 --> 00:00:56.915
+<v Rowan>Rowan: Self-service guarded workflow. Speeds common compliant requests and captures evidence. Here's the</v>
+
+00:00:56.915 --> 00:01:04.354
+<v Rowan>trade-off. Templates and support need ongoing maintenance. When does it fit? For repeated understood</v>
+
+00:01:04.354 --> 00:01:04.800
+<v Rowan>needs.</v>
+
+00:01:05.150 --> 00:01:12.894
+<v Rowan>Operator-assisted request. Can handle unusual legitimate needs. Here's the trade-off. Introduces queue</v>
+
+00:01:12.894 --> 00:01:19.575
+<v Rowan>time and variation. When does it fit? When complexity or low volume warrants inspection.</v>
+
+00:01:19.925 --> 00:01:27.257
+<v Rowan>Alder accepts team owner, target and data tier. Its supported workflow verifies the private path,</v>
+
+00:01:27.257 --> 00:01:32.850
+<v Rowan>returns the environment and its limits, and identifies response ownership.</v>
+
+00:01:33.400 --> 00:01:38.825
+<v Maya>Maya: A new portal creates environments, but engineering needs another ticket to connect.</v>
+
+00:01:39.175 --> 00:01:45.150
+<v Maya>What would you do? Map the missing activity and add a defined usable handoff with measurement.</v>
+
+00:01:49.650 --> 00:01:57.225
+<v Rowan>Rowan: The product plan addresses a validated user need instead of reporting form submissions as outcomes.</v>
+
+00:01:57.575 --> 00:02:03.700
+<v Maya>Maya: An endpoint exists, but a team cannot reach it from the expected scope. Is handoff complete?</v>
+
+00:02:04.050 --> 00:02:10.825
+<v Rowan>Rowan: If readiness includes usable access, keep it open and verify the precise caller and path.</v>
+
+00:02:11.175 --> 00:02:13.725
+<v Rowan>Begin with a consumer job.</v>
+
+00:02:14.075 --> 00:02:19.225
+<v Maya>Maya: Name the customer, common job, default, guard, exception and support route.</v>

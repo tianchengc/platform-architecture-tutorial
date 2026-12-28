@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.921
+<v Maya>Maya: Convert stakeholder requests and incomplete proof into a scoped architecture decision record, or ADR,</v>
+
+00:00:06.921 --> 00:00:09.525
+<v Maya>that an absent reader can reconstruct.</v>
+
+00:00:09.875 --> 00:00:17.075
+<v Rowan>Rowan: Political agreement to “start migration” can be misread as permission to expose data or move the</v>
+
+00:00:17.075 --> 00:00:18.650
+<v Rowan>authoritative writer.</v>
+
+00:00:19.000 --> 00:00:26.858
+<v Rowan>Decision status. Proposed, accepted, superseded or otherwise recorded according to the organisation’s</v>
+
+00:00:26.858 --> 00:00:27.325
+<v Rowan>rules.</v>
+
+00:00:27.675 --> 00:00:34.942
+<v Rowan>Extract verifiable evidence E1 to E6 from the case packet. Screen the public bridge against the hard</v>
+
+00:00:34.942 --> 00:00:42.209
+<v Rowan>production data boundary. Compare source hold, private synthetic demonstration with source hold, and</v>
+
+00:00:42.209 --> 00:00:45.625
+<v Rowan>waiting for the supported private adapter while</v>
+
+00:00:45.625 --> 00:00:52.773
+<v Rowan>preparing cutover. Recommend a synthetic milestone and retain the production source until later</v>
+
+00:00:52.773 --> 00:00:53.450
+<v Rowan>approval.</v>
+
+00:00:53.800 --> 00:00:58.225
+<v Rowan>Mark the ADR proposed and name who can accept its scope.</v>
+
+00:00:58.575 --> 00:01:02.375
+<v Maya>Maya: What must a reviewer be able to reconstruct from the ADR?</v>
+
+00:01:02.725 --> 00:01:09.514
+<v Rowan>Rowan: Source hold with private synthetic demonstration. Meets a learning milestone and preserves the live</v>
+
+00:01:09.514 --> 00:01:16.508
+<v Rowan>boundary. Here's the trade-off. Leaves operations on the source and has limited production proof. When</v>
+
+00:01:16.508 --> 00:01:19.800
+<v Rowan>does it fit? When week three delivery can mean a</v>
+
+00:01:19.800 --> 00:01:22.300
+<v Rowan>demonstrated capability.</v>
+
+00:01:22.650 --> 00:01:29.625
+<v Rowan>Delay milestone until the private package arrives. Keeps the calendar aligned with supported target</v>
+
+00:01:29.625 --> 00:01:36.882
+<v Rowan>capability. Here's the trade-off. Defers feedback for staff and product. When does it fit? When support</v>
+
+00:01:36.882 --> 00:01:40.475
+<v Rowan>contract or fidelity prevents an earlier meaningful</v>
+
+00:01:40.475 --> 00:01:42.050
+<v Rowan>rehearsal.</v>
+
+00:01:42.400 --> 00:01:50.806
+<v Rowan>ADR-29 proposes week-three East staging demonstration with generated data and source unchanged. E1 to E3</v>
+
+00:01:50.806 --> 00:01:59.130
+<v Rowan>justify the rehearsal, and E5 keeps production readiness open. Confirm product meaning of the milestone</v>
+
+00:01:59.130 --> 00:02:02.525
+<v Rowan>and ask for a separate production decision</v>
+
+00:02:02.525 --> 00:02:05.625
+<v Rowan>after the private package and rehearsal.</v>
+
+00:02:06.175 --> 00:02:10.850
+<v Maya>Maya: A schedule email is recorded as acceptance for a production cutover.</v>
+
+00:02:11.200 --> 00:02:17.821
+<v Maya>What would you do? Check decision authority, replace the broad interpretation with the exact approved</v>
+
+00:02:17.821 --> 00:02:20.050
+<v Maya>scope, and notify affected owners.</v>
+
+00:02:24.550 --> 00:02:31.547
+<v Rowan>Rowan: People can progress with a scoped demonstration while production access and writer movement remain</v>
+
+00:02:31.547 --> 00:02:31.975
+<v Rowan>gated.</v>
+
+00:02:32.325 --> 00:02:36.475
+<v Maya>Maya: The supplier private package slips two weeks. What do you revise?</v>
+
+00:02:36.825 --> 00:02:44.294
+<v Rowan>Rowan: Review support overlap, milestone and dependency assumptions; keep the hard boundary and production</v>
+
+00:02:44.294 --> 00:02:45.275
+<v Rowan>gates intact.</v>
+
+00:02:45.625 --> 00:02:49.850
+<v Rowan>Separate hard requirements from deadlines and assumptions.</v>
+
+00:02:50.200 --> 00:02:56.840
+<v Maya>Maya: Give the decision and boundary first, then one credible alternative, evidence, trade-off, authority, and</v>
+
+00:02:56.840 --> 00:02:57.925
+<v Maya>a review trigger.</v>

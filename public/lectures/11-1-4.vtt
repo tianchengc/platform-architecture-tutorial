@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.625
+<v Maya>Maya: Connect a requirement to the affected scope, containment and targeted runtime test.</v>
+
+00:00:05.975 --> 00:00:13.581
+<v Rowan>Rowan: A fixed template can hide uncovered old instances and wrong assignments. Runtime checks tie the change</v>
+
+00:00:13.581 --> 00:00:14.700
+<v Rowan>to the outcome.</v>
+
+00:00:15.050 --> 00:00:22.295
+<v Rowan>Root cause correction. A change at the condition that makes a defect recur, coupled with repair of</v>
+
+00:00:22.295 --> 00:00:23.700
+<v Rowan>affected resources.</v>
+
+00:00:24.050 --> 00:00:31.035
+<v Rowan>Alder discovers that one ingestion event is missing in its new hunt workspace. Operations scopes</v>
+
+00:00:31.035 --> 00:00:38.166
+<v Rowan>affected resources, prevents diagnostic promotion, corrects a provisioning assignment and checks a</v>
+
+00:00:38.166 --> 00:00:41.950
+<v Rowan>previously affected instance and a newly provisioned</v>
+
+00:00:41.950 --> 00:00:43.475
+<v Rowan>instance.</v>
+
+00:00:43.825 --> 00:00:46.550
+<v Maya>Maya: How do you prevent the same issue returning?</v>
+
+00:00:46.900 --> 00:00:54.464
+<v Rowan>Rowan: Fix and retest centrally. Repairs known instances and addresses repetition in the shared profile. Here's</v>
+
+00:00:54.464 --> 00:01:01.736
+<v Rowan>the trade-off. Requires confirming inherited exceptions and change impact. When does it fit? Several</v>
+
+00:01:01.736 --> 00:01:05.300
+<v Rowan>services share a misconfigured provisioning path.</v>
+
+00:01:05.650 --> 00:01:13.297
+<v Rowan>Accept a temporary bounded exception. Keeps essential work viable under defined approved control. Here's</v>
+
+00:01:13.297 --> 00:01:20.429
+<v Rowan>the trade-off. Adds exposure, monitoring and an expiry burden. When does it fit? Authority and an</v>
+
+00:01:20.429 --> 00:01:23.150
+<v Rowan>effective compensating control exist.</v>
+
+00:01:23.500 --> 00:01:30.832
+<v Rowan>The team records test event ID, resource, an observation time, destination, and the reviewer who</v>
+
+00:01:30.832 --> 00:01:34.650
+<v Rowan>confirmed receipt under the approved access model.</v>
+
+00:01:35.200 --> 00:01:40.775
+<v Maya>Maya: Events reappear on the affected instance but a newly provisioned one still misses them.</v>
+
+00:01:41.125 --> 00:01:43.425
+<v Maya>Can the recurring finding close?</v>
+
+00:01:47.925 --> 00:01:55.507
+<v Rowan>Rowan: Keep it open. Verify assignment scope and provisioning, repair the known instances and rerun both tests</v>
+
+00:01:55.507 --> 00:01:57.200
+<v Rowan>with approved evidence.</v>
+
+00:01:57.550 --> 00:02:01.475
+<v Maya>Maya: A known gap must temporarily persist. Who decides?</v>
+
+00:02:01.825 --> 00:02:09.517
+<v Rowan>Rowan: An accountable authorised role using the defined exception route and verified compensation, scope and</v>
+
+00:02:09.517 --> 00:02:10.050
+<v Rowan>expiry.</v>
+
+00:02:10.400 --> 00:02:16.250
+<v Rowan>State the expected operating behavior and retain the original observation.</v>
+
+00:02:16.600 --> 00:02:22.925
+<v Maya>Maya: Speak through requirement, exposure, corrective cause, passing observation and remaining limit.</v>

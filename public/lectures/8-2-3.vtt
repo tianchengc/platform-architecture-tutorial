@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.300
+<v Maya>Maya: Choose the lever that fits the resource’s measured load and operating constraints.</v>
+
+00:00:05.650 --> 00:00:11.600
+<v Rowan>Rowan: Low unit prices do not cover the cost of paying for demand that disappears.</v>
+
+00:00:11.950 --> 00:00:18.425
+<v Rowan>Right-sizing. Adjusting provisioned resources to fit workload evidence and guardrails.</v>
+
+00:00:18.775 --> 00:00:26.412
+<v Rowan>Identify safe idle hours, stable baseline, burst and recovery needs from telemetry. Model rightsizing</v>
+
+00:00:26.412 --> 00:00:33.747
+<v Rowan>and schedules before purchasing a commitment. Consider both storage price and retrieval/retention</v>
+
+00:00:33.747 --> 00:00:37.150
+<v Rowan>mechanics when tiering. Cloud reservation and</v>
+
+00:00:37.150 --> 00:00:45.774
+<v Rowan>savings-plan terms vary, so verify scoped terms, capacity treatment, utilisation and flexibility against</v>
+
+00:00:45.774 --> 00:00:47.350
+<v Rowan>live documentation.</v>
+
+00:00:47.700 --> 00:00:50.500
+<v Maya>Maya: How do you measure real rate optimisation?</v>
+
+00:00:50.850 --> 00:00:58.511
+<v Rowan>Rowan: Usage reduction. Removes unnecessary quantity. Here's the trade-off. Can create performance, restart or</v>
+
+00:00:58.511 --> 00:01:05.725
+<v Rowan>recovery regressions. When does it fit? When follow-up workload tests protect service objectives.</v>
+
+00:01:06.075 --> 00:01:13.612
+<v Rowan>Price commitment. May reduce rate on stable eligible baseline. Here's the trade-off. Can leave unused</v>
+
+00:01:13.612 --> 00:01:21.075
+<v Rowan>committed spend. When does it fit? When forecast, eligibility and change sensitivity are acceptable.</v>
+
+00:01:21.425 --> 00:01:29.074
+<v Rowan>Alder sees little load outside office hours in test, pays for overnight compute and retains very old</v>
+
+00:01:29.074 --> 00:01:36.341
+<v Rowan>logs. Trial scheduling in test first, use supported storage tiering only after a representative</v>
+
+00:01:36.341 --> 00:01:40.625
+<v Rowan>restoration and compare recurring compute savings to any</v>
+
+00:01:40.625 --> 00:01:43.200
+<v Rowan>additional retrieval costs.</v>
+
+00:01:43.750 --> 00:01:48.650
+<v Maya>Maya: A three-year commitment is proposed during a planned workload migration.</v>
+
+00:01:49.000 --> 00:01:55.950
+<v Maya>What would you do? Update the forecast for post-migration eligible usage and model underutilisation.</v>
+
+00:02:00.450 --> 00:02:08.512
+<v Rowan>Rowan: Reduce unnecessary quantity, leave uncertain consumption flexible and check the billed utilisation after</v>
+
+00:02:08.512 --> 00:02:09.675
+<v Rowan>any commitment.</v>
+
+00:02:10.025 --> 00:02:13.000
+<v Maya>Maya: Which environments are candidates for scheduling?</v>
+
+00:02:13.350 --> 00:02:21.415
+<v Rowan>Rowan: Those with known inactive periods and acceptable startup or recovery behaviour. Verify residual storage</v>
+
+00:02:21.415 --> 00:02:22.825
+<v Rowan>and other charges.</v>
+
+00:02:23.175 --> 00:02:27.425
+<v Rowan>Right-sizing, scheduling and tiering change consumption.</v>
+
+00:02:27.775 --> 00:02:34.110
+<v Maya>Maya: Pick one usage lever and one pricing lever for the synthetic workload and state how you would measure</v>
+
+00:02:34.110 --> 00:02:34.800
+<v Maya>the result.</v>

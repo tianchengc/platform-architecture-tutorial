@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.925
+<v Maya>Maya: Align teams through examples and coaching with a path to decision authority.</v>
+
+00:00:05.275 --> 00:00:12.422
+<v Rowan>Rowan: A forum without follow-up becomes status reporting or a substitute approval body with unclear</v>
+
+00:00:12.422 --> 00:00:13.575
+<v Rowan>accountability.</v>
+
+00:00:13.925 --> 00:00:20.400
+<v Rowan>Community of practice. People who share a domain and improve their practice through recurring</v>
+
+00:00:20.400 --> 00:00:21.375
+<v Rowan>collaboration.</v>
+
+00:00:21.725 --> 00:00:29.085
+<v Rowan>Choose a bounded domain and invite teams that operate it. Bring anonymized examples with evidence.</v>
+
+00:00:29.085 --> 00:00:36.595
+<v Rowan>Review solutions in office hours or short workshops, distill reusable approaches, and assign actions</v>
+
+00:00:36.595 --> 00:00:40.200
+<v Rowan>with owners. Track whether uptake and capability</v>
+
+00:00:40.200 --> 00:00:41.775
+<v Rowan>improve.</v>
+
+00:00:42.125 --> 00:00:47.375
+<v Rowan>Take formal rule or risk changes through the delegated governance path.</v>
+
+00:00:47.725 --> 00:00:49.800
+<v Maya>Maya: How would you judge benefit?</v>
+
+00:00:50.150 --> 00:00:57.313
+<v Rowan>Rowan: Open peer coaching. Exposes practical variance and grows expertise. Here's the trade-off. Needs</v>
+
+00:00:57.313 --> 00:01:04.475
+<v Rowan>facilitator and member time. When does it fit? Teams share problems and can collaborate safely.</v>
+
+00:01:04.825 --> 00:01:12.088
+<v Rowan>Curated decision review. Hardens proposals that should become approved standards. Here's the trade-off.</v>
+
+00:01:12.088 --> 00:01:19.070
+<v Rowan>Less accessible to routine questions and learning. When does it fit? A proposal is ready for formal</v>
+
+00:01:19.070 --> 00:01:19.775
+<v Rowan>authority.</v>
+
+00:01:20.125 --> 00:01:27.513
+<v Rowan>Alder’s platform community notices three teams copying custom resolver rules. It compares diagram and</v>
+
+00:01:27.513 --> 00:01:34.755
+<v Rowan>configuration evidence, drafts a supportable pattern, tests it with one branch, and asks the design</v>
+
+00:01:34.755 --> 00:01:37.900
+<v Rowan>authority to approve the changed guardrail.</v>
+
+00:01:38.450 --> 00:01:43.250
+<v Maya>Maya: The community votes to waive a higher-risk security control for all branches.</v>
+
+00:01:43.600 --> 00:01:45.800
+<v Maya>How should that input be used?</v>
+
+00:01:50.300 --> 00:01:58.036
+<v Rowan>Rowan: Capture rationale, evidence and proposed scope. Route the change or exception to the delegated control</v>
+
+00:01:58.036 --> 00:01:59.250
+<v Rowan>and risk owners.</v>
+
+00:01:59.600 --> 00:02:03.525
+<v Maya>Maya: The community wants to change a standard. What evidence helps?</v>
+
+00:02:03.875 --> 00:02:11.100
+<v Rowan>Rowan: Recurring use case, observed limitations, a tested alternative, and implications for coverage.</v>
+
+00:02:11.450 --> 00:02:16.800
+<v Rowan>A community of practice improves shared work through recurring peer exchange.</v>
+
+00:02:17.150 --> 00:02:22.875
+<v Maya>Maya: Describe how you would turn a recurring issue into a tested pattern and an approved change.</v>

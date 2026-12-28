@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.132
+<v Maya>Maya: Choose how to close each deviation with evidence and an accountable decision.</v>
+
+00:00:04.482 --> 00:00:10.631
+<v Rowan>Rowan: Blindly applying the last code can undo incident containment. Blindly accepting what is live can turn a</v>
+
+00:00:10.631 --> 00:00:12.720
+<v Rowan>temporary breach into the standard.</v>
+
+00:00:13.070 --> 00:00:18.243
+<v Rowan>Codify. Change versioned intent to represent an authorized live behavior.</v>
+
+00:00:18.593 --> 00:00:24.915
+<v Rowan>Preserve observed settings, recent change events and the current operating impact. Ask the service owner</v>
+
+00:00:24.915 --> 00:00:30.871
+<v Rowan>whether the approved intent remains right. For codification, update the reviewed input or rule and</v>
+
+00:00:30.871 --> 00:00:33.363
+<v Rowan>validate a new plan. For reversion, check</v>
+
+00:00:33.363 --> 00:00:36.455
+<v Rowan>dependencies and confirm the scope before applying.</v>
+
+00:00:36.805 --> 00:00:42.924
+<v Rowan>If neither is safe immediately, record an eligible scoped exception with controls, an owner and a</v>
+
+00:00:42.924 --> 00:00:48.728
+<v Rowan>closure action. Verify the deciding property and runtime outcome before closing the finding.</v>
+
+00:00:49.078 --> 00:00:52.037
+<v Maya>Maya: Write a clear closure criterion for a reverted setting.</v>
+
+00:00:52.387 --> 00:00:58.589
+<v Rowan>Rowan: Codify approved improvement. Keeps a useful finding in the normal workflow. Here's the trade-off. Can</v>
+
+00:00:58.589 --> 00:01:04.853
+<v Rowan>legitimize a bad change if approval is shallow. When does it fit? The evidence supports new intent and</v>
+
+00:01:04.853 --> 00:01:06.819
+<v Rowan>the authorized owner accepts it.</v>
+
+00:01:07.169 --> 00:01:13.736
+<v Rowan>Revert to the baseline. Restores reviewed behavior. Here's the trade-off. May undo a useful incident</v>
+
+00:01:13.736 --> 00:01:20.566
+<v Rowan>mitigation or affect dependencies. When does it fit? The existing intent remains correct and recovery is</v>
+
+00:01:20.566 --> 00:01:20.895
+<v Rowan>safe.</v>
+
+00:01:21.245 --> 00:01:27.702
+<v Rowan>Alder’s operator increased diagnostic retention to preserve incident evidence. The intended duration</v>
+
+00:01:27.702 --> 00:01:34.095
+<v Rowan>still needs an accountable decision. If the new duration is authorized, the team updates the module</v>
+
+00:01:34.095 --> 00:01:37.452
+<v Rowan>input and checks the plan. If it was needed only for</v>
+
+00:01:37.452 --> 00:01:42.393
+<v Rowan>evidence capture, they agree a protected export and time-bound return to standard.</v>
+
+00:01:42.943 --> 00:01:48.864
+<v Maya>Maya: A teammate applies a refresh-only plan and says the issue is resolved because state now records the new</v>
+
+00:01:48.864 --> 00:01:49.209
+<v Maya>value.</v>
+
+00:01:49.559 --> 00:01:51.017
+<v Maya>What still needs a decision?</v>
+
+00:01:55.517 --> 00:02:02.366
+<v Rowan>Rowan: Refresh-only reconciles Terraform’s recorded observations. It does not change the desired configuration</v>
+
+00:02:02.366 --> 00:02:09.281
+<v Rowan>or authorize the behavior. Decide whether to codify, revert or record an exception and verify the result</v>
+
+00:02:09.281 --> 00:02:10.212
+<v Rowan>independently.</v>
+
+00:02:10.562 --> 00:02:14.872
+<v Maya>Maya: An exception expires and the old workaround is still active. What should happen?</v>
+
+00:02:15.222 --> 00:02:21.568
+<v Rowan>Rowan: Follow the documented expiry action or escalate immediately to the accountable owner. Do not silently</v>
+
+00:02:21.568 --> 00:02:22.950
+<v Rowan>extend the permission.</v>
+
+00:02:23.300 --> 00:02:26.444
+<v Rowan>First establish the cause and expected behavior.</v>
+
+00:02:26.794 --> 00:02:30.796
+<v Maya>Maya: Explain why knowing what changed is different from agreeing that it should stay.</v>

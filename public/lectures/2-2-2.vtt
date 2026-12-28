@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.981
+<v Maya>Maya: Run a decision meeting with evidence, an outcome and a verified handoff.</v>
+
+00:00:04.331 --> 00:00:10.110
+<v Rowan>Rowan: A well-run review catches unowned dependencies while teams can still change the design. A meeting</v>
+
+00:00:10.110 --> 00:00:16.247
+<v Rowan>without a decision, owner and follow-up gives delivery and operations different interpretations of what</v>
+
+00:00:16.247 --> 00:00:17.022
+<v Rowan>was approved.</v>
+
+00:00:17.372 --> 00:00:22.755
+<v Rowan>Intake. The decision request, scope, affected groups, options and early evidence.</v>
+
+00:00:23.105 --> 00:00:28.987
+<v Rowan>Triage the request against the charter and return an incomplete intake before the meeting. Keep</v>
+
+00:00:28.987 --> 00:00:35.363
+<v Rowan>reviewers focused on the actual options, constraints and evidence. Record scope, outcome and rationale.</v>
+
+00:00:35.363 --> 00:00:38.459
+<v Rowan>Name each condition's owner, verifier and blocking</v>
+
+00:00:38.459 --> 00:00:39.430
+<v Rowan>milestone.</v>
+
+00:00:39.780 --> 00:00:45.443
+<v Rowan>Send the outcome to the release owner and close a condition only against evidence at the right scope.</v>
+
+00:00:45.793 --> 00:00:48.288
+<v Maya>Maya: How would you make reviews proportionate for Alder?</v>
+
+00:00:48.638 --> 00:00:55.048
+<v Rowan>Rowan: Peer review within a delegated team. Short path for known patterns. Here's the trade-off. Requires a</v>
+
+00:00:55.048 --> 00:01:01.202
+<v Rowan>reliable escalation threshold. When does it fit? The decision affects only a compliant workload.</v>
+
+00:01:01.552 --> 00:01:07.687
+<v Rowan>Formal review for a shared change. Brings security, platform and consumer teams into the decision.</v>
+
+00:01:07.687 --> 00:01:14.072
+<v Rowan>Here's the trade-off. Needs bounded intake and decision time. When does it fit? The proposal changes a</v>
+
+00:01:14.072 --> 00:01:15.074
+<v Rowan>shared boundary.</v>
+
+00:01:15.424 --> 00:01:22.168
+<v Rowan>Alder’s board approves the collector design conditionally. The pilot owner runs the outage rehearsal,</v>
+
+00:01:22.168 --> 00:01:28.712
+<v Rowan>and platform operations verifies that the complete expected set of 100 IDs is searchable within 15</v>
+
+00:01:28.712 --> 00:01:32.252
+<v Rowan>minutes of restoring connectivity. The condition also</v>
+
+00:01:32.252 --> 00:01:38.459
+<v Rowan>requires zero retained duplicate or unexpected IDs and an alert that reaches the on-call queue within</v>
+
+00:01:38.459 --> 00:01:44.850
+<v Rowan>ten minutes of interruption. The service release owner checks the closure evidence and controls cutover.</v>
+
+00:01:45.400 --> 00:01:50.718
+<v Maya>Maya: A board decision says 'approved if logging works.' The delivery calendar marks the review complete and</v>
+
+00:01:50.718 --> 00:01:51.917
+<v Maya>books the live cutover.</v>
+
+00:01:52.267 --> 00:01:56.295
+<v Maya>How do you turn that outcome into a gate a release owner can actually use?</v>
+
+00:02:00.795 --> 00:02:07.069
+<v Rowan>Rowan: Define the expected IDs, the timing thresholds and the test failure. Assign a pilot owner to run the</v>
+
+00:02:07.069 --> 00:02:13.469
+<v Rowan>rehearsal and platform operations to verify the results. Attach the expected-to-observed ID comparison</v>
+
+00:02:13.469 --> 00:02:16.355
+<v Rowan>and alert receipt. Block the cutover until the</v>
+
+00:02:16.355 --> 00:02:18.055
+<v Rowan>condition is verified.</v>
+
+00:02:18.405 --> 00:02:23.348
+<v Maya>Maya: A reviewer says the replay condition is closed after seeing the config. Is it closed?</v>
+
+00:02:23.698 --> 00:02:29.837
+<v Rowan>Rowan: The config supports the design claim. Close the runtime condition after a controlled interruption and</v>
+
+00:02:29.837 --> 00:02:32.937
+<v Rowan>successful ID reconciliation with an alert receipt.</v>
+
+00:02:33.287 --> 00:02:38.906
+<v Rowan>An architecture review board, or ARB, reviews material choices under an explicit charter.</v>
+
+00:02:39.256 --> 00:02:44.222
+<v Maya>Maya: Describe a board decision, one measurable condition and the evidence and owner that close it.</v>

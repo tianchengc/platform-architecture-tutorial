@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.019
+<v Maya>Maya: Turn a standard workload request into a governed handoff with evidence.</v>
+
+00:00:04.369 --> 00:00:11.322
+<v Rowan>Rowan: A fast create API provides little value if the team must still negotiate identity, routes and ownership</v>
+
+00:00:11.322 --> 00:00:16.789
+<v Rowan>manually. Vending distinguishes routine requests from decisions requiring review.</v>
+
+00:00:17.139 --> 00:00:23.799
+<v Rowan>Intake contract. A small set of required inputs such as owner, classification, budget, environment and</v>
+
+00:00:23.799 --> 00:00:24.844
+<v Rowan>networking need.</v>
+
+00:00:25.194 --> 00:00:31.603
+<v Rowan>Carry one durable request ID from intake through placement, role assignments, address reservation, and</v>
+
+00:00:31.603 --> 00:00:38.013
+<v Rowan>validation. Send nonstandard conditions to a proportionate approval path. Persist progress before each</v>
+
+00:00:38.013 --> 00:00:40.904
+<v Rowan>handoff step so a retry can detect an existing</v>
+
+00:00:40.904 --> 00:00:47.039
+<v Rowan>partial subscription and continue. Prove the expected profile from the actual Azure results before</v>
+
+00:00:47.039 --> 00:00:48.791
+<v Rowan>notifying the workload team.</v>
+
+00:00:49.141 --> 00:00:51.705
+<v Maya>Maya: What would you measure to tell whether automation helps?</v>
+
+00:00:52.055 --> 00:00:58.313
+<v Rowan>Rowan: Standard automated path. Makes common requests fast and consistent. Here's the trade-off. Requires</v>
+
+00:00:58.313 --> 00:01:04.572
+<v Rowan>versioning, access controls, rollback and workflow ownership. When does it fit? Requirements fit a</v>
+
+00:01:04.572 --> 00:01:05.849
+<v Rowan>well-tested profile.</v>
+
+00:01:06.199 --> 00:01:12.284
+<v Rowan>Human review for exceptions. Keeps risk decisions with the right person. Here's the trade-off. Adds</v>
+
+00:01:12.284 --> 00:01:18.553
+<v Rowan>waiting time and can become a queue if used for routine choices. When does it fit? A requirement falls</v>
+
+00:01:18.553 --> 00:01:20.273
+<v Rowan>outside an approved profile.</v>
+
+00:01:20.623 --> 00:01:28.777
+<v Rowan>Alder request alder-002 asks for a production internal subscription for the Records team. The platform</v>
+
+00:01:28.777 --> 00:01:36.851
+<v Rowan>workflow chooses an Internal scope, reserves 10.42.16.0/24, grants an app-scoped deployment role, and</v>
+
+00:01:36.851 --> 00:01:40.529
+<v Rowan>checks network and diagnostics. It records the</v>
+
+00:01:40.529 --> 00:01:44.272
+<v Rowan>ready state alongside the scope and verification evidence.</v>
+
+00:01:44.822 --> 00:01:50.744
+<v Maya>Maya: The workflow created a subscription, then the connectivity API timed out. The requester sees no ready</v>
+
+00:01:50.744 --> 00:01:52.268
+<v Maya>environment and resubmits.</v>
+
+00:01:52.618 --> 00:01:57.852
+<v Maya>How should the next run distinguish an unknown outcome from a request that needs a fresh subscription?</v>
+
+00:02:02.352 --> 00:02:08.760
+<v Rowan>Rowan: Look up the original request state and find the Azure resource IDs it recorded or discover the tagged</v>
+
+00:02:08.760 --> 00:02:14.977
+<v Rowan>existing resources. Reconcile the peering status before retrying the missing step. If ownership or</v>
+
+00:02:14.977 --> 00:02:18.149
+<v Rowan>outcomes are unclear, keep the request on hold and</v>
+
+00:02:18.149 --> 00:02:19.647
+<v Rowan>escalate with evidence.</v>
+
+00:02:19.997 --> 00:02:23.433
+<v Maya>Maya: An unusual internet ingress request is outside the profile.</v>
+
+00:02:23.783 --> 00:02:29.607
+<v Rowan>Rowan: Route it through the declared exception or new-profile process. Capture the accountable decision and</v>
+
+00:02:29.607 --> 00:02:31.937
+<v Rowan>scope before provisioning public access.</v>
+
+00:02:32.287 --> 00:02:38.360
+<v Rowan>Subscription vending translates a workload request into a configured subscription and records the</v>
+
+00:02:38.360 --> 00:02:38.799
+<v Rowan>result.</v>
+
+00:02:39.149 --> 00:02:44.333
+<v Maya>Maya: Explain the request contract, the profile, the proof of readiness, and what a safe retry does.</v>

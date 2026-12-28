@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.043
+<v Maya>Maya: Prepare a 30-second request, a 2-minute design explanation, and a 5-minute evidence walkthrough for the</v>
+
+00:00:07.043 --> 00:00:08.000
+<v Maya>same proposal.</v>
+
+00:00:08.350 --> 00:00:15.721
+<v Rowan>Rowan: Meetings rarely follow the allotted slot. A stable opening protects the decision even when discussion</v>
+
+00:00:15.721 --> 00:00:17.400
+<v Rowan>cuts the speaking time.</v>
+
+00:00:17.750 --> 00:00:25.925
+<v Rowan>Anchor claim. A decision and bounded factual observation that remain consistent across levels of detail.</v>
+
+00:00:26.275 --> 00:00:33.197
+<v Rowan>Start with the requested approval and its next guard. Add one credible alternative, staged evidence,</v>
+
+00:00:33.197 --> 00:00:39.843
+<v Rowan>cost, and ownership for the two-minute version. At five minutes walk the private workflow, fault</v>
+
+00:00:39.843 --> 00:00:43.650
+<v Rowan>injection control, monitoring, escalation and rollback.</v>
+
+00:00:43.650 --> 00:00:48.325
+<v Rowan>Close by restating the requested approval and decision owner.</v>
+
+00:00:48.675 --> 00:00:52.875
+<v Maya>Maya: How would you prepare for a change from five minutes to thirty seconds?</v>
+
+00:00:53.225 --> 00:01:00.445
+<v Rowan>Rowan: Lead with a compact approval request. Works within a short slot and directs the decision. Here's the</v>
+
+00:01:00.445 --> 00:01:07.375
+<v Rowan>trade-off. Cannot carry full operational mechanics. When does it fit? For executives and meeting</v>
+
+00:01:07.375 --> 00:01:08.025
+<v Rowan>openings.</v>
+
+00:01:08.375 --> 00:01:16.088
+<v Rowan>Layered evidence walkthrough. Allows a reviewer to inspect quality and edge cases. Here's the trade-off.</v>
+
+00:01:16.088 --> 00:01:23.356
+<v Rowan>Can exceed time if repeated or unstructured. When does it fit? For a detailed design or operations</v>
+
+00:01:23.356 --> 00:01:23.875
+<v Rowan>review.</v>
+
+00:01:24.225 --> 00:01:31.656
+<v Rowan>An executive grants thirty seconds. “Approve one more staged branch trial. East caught both injected</v>
+
+00:01:31.656 --> 00:01:39.160
+<v Rowan>resolver faults before promotion, with six minutes added in each run. Hold production expansion until</v>
+
+00:01:39.160 --> 00:01:42.950
+<v Rowan>that branch proves private path, alert receipt, and</v>
+
+00:01:42.950 --> 00:01:44.525
+<v Rowan>rollback.”</v>
+
+00:01:45.075 --> 00:01:51.175
+<v Maya>Maya: A presenter spends the thirty seconds describing the full network path and never makes the ask.</v>
+
+00:01:51.525 --> 00:01:58.137
+<v Maya>What would you do? Open with the decision, one observation, and the guard. Save the detailed trace for a</v>
+
+00:01:58.137 --> 00:01:58.900
+<v Maya>longer slot.</v>
+
+00:02:03.400 --> 00:02:10.450
+<v Rowan>Rowan: The approver can identify the request, evidence boundary, and scope before the chair moves on.</v>
+
+00:02:10.800 --> 00:02:15.375
+<v Maya>Maya: A reviewer gives you five minutes to discuss reversal. How do you spend it?</v>
+
+00:02:15.725 --> 00:02:22.966
+<v Rowan>Rowan: Trace the failure conditions and checked return path, explain who stops and restores, then connect the</v>
+
+00:02:22.966 --> 00:02:25.450
+<v Rowan>result to the same scoped decision.</v>
+
+00:02:25.800 --> 00:02:29.950
+<v Rowan>Keep the request, evidence boundary, and guard stable.</v>
+
+00:02:30.300 --> 00:02:37.416
+<v Maya>Maya: Keep the facts stable. Expand the explanation to address the extra decisions or evidence the audience</v>
+
+00:02:37.416 --> 00:02:38.050
+<v Maya>requests.</v>

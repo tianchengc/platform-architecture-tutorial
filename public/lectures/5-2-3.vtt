@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.571
+<v Maya>Maya: Protect Terraform state and verify ownership before applying after a state incident.</v>
+
+00:00:04.921 --> 00:00:11.112
+<v Rowan>Rowan: A missing binding can cause a create proposal even though the infrastructure still runs. A state file</v>
+
+00:00:11.112 --> 00:00:15.342
+<v Rowan>can also contain values that should not be readable outside the team.</v>
+
+00:00:15.692 --> 00:00:20.708
+<v Rowan>Resource address. A Terraform identifier for the configured resource instance.</v>
+
+00:00:21.058 --> 00:00:27.207
+<v Rowan>Put production state behind restricted access, encryption and version history. Choose a backend with</v>
+
+00:00:27.207 --> 00:00:33.295
+<v Rowan>locking where required, and verify the team uses the same backend and scope. If a lock seems stale,</v>
+
+00:00:33.295 --> 00:00:36.431
+<v Rowan>establish which job owns it and whether it is still</v>
+
+00:00:36.431 --> 00:00:39.762
+<v Rowan>running. Stop conflicting writers before recovery.</v>
+
+00:00:40.112 --> 00:00:46.056
+<v Rowan>Compare the last known binding, object IDs and current observations. Restore the right protected</v>
+
+00:00:46.056 --> 00:00:52.372
+<v Rowan>snapshot or carefully re-establish missing bindings. Review a fresh plan before any write. Treat plans</v>
+
+00:00:52.372 --> 00:00:55.344
+<v Rowan>and state as sensitive even when terminal output</v>
+
+00:00:55.344 --> 00:00:56.649
+<v Rowan>redacts values.</v>
+
+00:00:56.999 --> 00:00:58.704
+<v Maya>Maya: What goes in a recovery runbook?</v>
+
+00:00:59.054 --> 00:01:05.576
+<v Rowan>Rowan: One shared state. Can simplify coordination for tightly coupled resources. Here's the trade-off. Widens</v>
+
+00:01:05.576 --> 00:01:11.971
+<v Rowan>credentials and impact of a damaged state. When does it fit? The components truly share ownership and</v>
+
+00:01:11.971 --> 00:01:12.605
+<v Rowan>lifecycle.</v>
+
+00:01:12.955 --> 00:01:19.431
+<v Rowan>Separate by environment or ownership. Limits accidental effects and clarifies restore responsibility.</v>
+
+00:01:19.431 --> 00:01:25.843
+<v Rowan>Here's the trade-off. Interfaces between states need deliberate outputs. When does it fit? Different</v>
+
+00:01:25.843 --> 00:01:28.921
+<v Rowan>teams, permissions or recovery priorities apply.</v>
+
+00:01:29.271 --> 00:01:35.689
+<v Rowan>Alder’s build recipe still declares an audit workspace. The backend is accidentally pointed to an empty</v>
+
+00:01:35.689 --> 00:01:42.169
+<v Rowan>test state. Production still contains the workspace, but the plan proposes CREATE. The safe action is to</v>
+
+00:01:42.169 --> 00:01:45.035
+<v Rowan>identify the intended backend and validate the</v>
+
+00:01:45.035 --> 00:01:47.640
+<v Rowan>production ID, without applying the plan.</v>
+
+00:01:48.190 --> 00:01:53.047
+<v Maya>Maya: An operator sees an active lock after a timeout and wants to force unlock immediately.</v>
+
+00:01:53.397 --> 00:01:55.820
+<v Maya>What evidence would prove it is safe to intervene?</v>
+
+00:02:00.320 --> 00:02:07.013
+<v Rowan>Rowan: Check job history and real worker state, match its identifier and scope, and stop further runs. Use the</v>
+
+00:02:07.013 --> 00:02:13.446
+<v Rowan>supported recovery path only after confirming no active writer owns the lock. Then validate a fresh</v>
+
+00:02:13.446 --> 00:02:13.771
+<v Rowan>plan.</v>
+
+00:02:14.121 --> 00:02:17.737
+<v Maya>Maya: Why does a sensitive output flag not make the state safe to share?</v>
+
+00:02:18.087 --> 00:02:24.519
+<v Rowan>Rowan: Flags can hide values in parts of the UI, but files or plan artifacts can still contain sensitive</v>
+
+00:02:24.519 --> 00:02:28.233
+<v Rowan>material. Restrict and protect the artifacts themselves.</v>
+
+00:02:28.583 --> 00:02:35.270
+<v Rowan>Terraform state binds a logical resource address to a remote object and records operational attributes.</v>
+
+00:02:35.620 --> 00:02:40.859
+<v Maya>Maya: Explain why state can be lost while the workload still runs, and how to restore certainty before the</v>
+
+00:02:40.859 --> 00:02:41.435
+<v Maya>next write.</v>

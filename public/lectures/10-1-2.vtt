@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.275
+<v Maya>Maya: Change one condition and collect a result that can discriminate.</v>
+
+00:00:04.625 --> 00:00:11.685
+<v Rowan>Rowan: A dual change can make a problem disappear while teaching the team nothing about which dependency to</v>
+
+00:00:11.685 --> 00:00:12.250
+<v Rowan>correct.</v>
+
+00:00:12.600 --> 00:00:17.150
+<v Rowan>Baseline. A measured comparison under stated conditions.</v>
+
+00:00:17.500 --> 00:00:25.731
+<v Rowan>Alder’s migration cohort times out. Send one synthetic HTTPS probe from two otherwise similar clients.</v>
+
+00:00:25.731 --> 00:00:33.882
+<v Rowan>Compare resolver responses and hold destination and identity constant where possible. If one resolver</v>
+
+00:00:33.882 --> 00:00:37.675
+<v Rowan>returns an old address, test that change on the</v>
+
+00:00:37.675 --> 00:00:40.350
+<v Rowan>pilot before widening the rollout.</v>
+
+00:00:40.700 --> 00:00:44.100
+<v Maya>Maya: How would you test failover without broad disruption?</v>
+
+00:00:44.450 --> 00:00:52.175
+<v Rowan>Rowan: Isolated replay. Repeatable and safe to revert. Here's the trade-off. May omit real identity and timing</v>
+
+00:00:52.175 --> 00:00:57.200
+<v Rowan>behavior. When does it fit? You are narrowing a concrete mechanism.</v>
+
+00:00:57.550 --> 00:01:05.417
+<v Rowan>Small production canary. Exercises the real path. Here's the trade-off. Needs explicit authority and can</v>
+
+00:01:05.417 --> 00:01:12.225
+<v Rowan>affect users. When does it fit? The isolation test cannot represent a material dependency.</v>
+
+00:01:12.575 --> 00:01:20.375
+<v Rowan>Run 20 test records through the new diagnostic path with the same filter. Require 20 received events and</v>
+
+00:01:20.375 --> 00:01:25.100
+<v Rowan>evidence that the prohibited field is absent before proceeding.</v>
+
+00:01:25.650 --> 00:01:32.300
+<v Maya>Maya: A pilot uses only cached DNS names, while production clients often have an empty local cache.</v>
+
+00:01:32.650 --> 00:01:35.525
+<v Maya>Does success narrow the discovery path?</v>
+
+00:01:40.025 --> 00:01:47.225
+<v Rowan>Rowan: Not by itself. Run fresh-cache probes with the intended resolver and record both outcomes.</v>
+
+00:01:47.575 --> 00:01:52.700
+<v Maya>Maya: A replay fails only after its fake clock advances. What is valuable?</v>
+
+00:01:53.050 --> 00:02:00.907
+<v Rowan>Rowan: It isolates a timing sensitivity. Verify timestamps, expiry and the same trigger on a representative</v>
+
+00:02:00.907 --> 00:02:01.300
+<v Rowan>path.</v>
+
+00:02:01.650 --> 00:02:06.275
+<v Rowan>Start with a competing explanation and an observable outcome.</v>
+
+00:02:06.625 --> 00:02:11.725
+<v Maya>Maya: Describe one baseline, one change, the threshold and the rollback plan.</v>

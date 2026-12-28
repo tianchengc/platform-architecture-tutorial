@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.800
+<v Maya>Maya: Compare benefits with cost, reversibility and risk.</v>
+
+00:00:04.150 --> 00:00:11.350
+<v Rowan>Rowan: A platform can improve a local metric and still leave the organisation with a heavier total burden.</v>
+
+00:00:11.700 --> 00:00:18.425
+<v Rowan>Comparator. A feasible alternative or the current way of working under equivalent conditions.</v>
+
+00:00:18.775 --> 00:00:26.062
+<v Rowan>Define the workload and support constraints. Compare the current approach, a targeted improvement and</v>
+
+00:00:26.062 --> 00:00:33.422
+<v Rowan>the new option. Measure the relevant user or operator outcome. Include total support burden, learning,</v>
+
+00:00:33.422 --> 00:00:35.875
+<v Rowan>security obligations and recovery.</v>
+
+00:00:36.225 --> 00:00:41.475
+<v Rowan>Pick the choice that best fits the objective and record what would reverse it.</v>
+
+00:00:41.825 --> 00:00:44.950
+<v Maya>Maya: How would you record a rejection constructively?</v>
+
+00:00:45.300 --> 00:00:52.864
+<v Rowan>Rowan: Pilot with guardrails. Produces local benefit and failure observations. Here's the trade-off. Consumes</v>
+
+00:00:52.864 --> 00:00:59.983
+<v Rowan>staff time and can create a new support burden. When does it fit? Uncertainty changes a material</v>
+
+00:00:59.983 --> 00:01:00.650
+<v Rowan>decision.</v>
+
+00:01:01.000 --> 00:01:08.492
+<v Rowan>Retain a simple improvement. Keeps operating knowledge and reduces dependency. Here's the trade-off. May</v>
+
+00:01:08.492 --> 00:01:15.552
+<v Rowan>not deliver future scale or automation. When does it fit? A measured need can be met without a new</v>
+
+00:01:15.552 --> 00:01:16.200
+<v Rowan>platform.</v>
+
+00:01:16.550 --> 00:01:24.243
+<v Rowan>Alder wants a new log service to reduce triage time. A scoped filter in the existing tool provides the</v>
+
+00:01:24.243 --> 00:01:32.012
+<v Rowan>same useful queries with two fewer operational responsibilities. The team retains the existing platform</v>
+
+00:01:32.012 --> 00:01:34.350
+<v Rowan>and reviews if traffic triples.</v>
+
+00:01:34.900 --> 00:01:40.075
+<v Maya>Maya: A shiny pilot halves run duration, but it cannot export usable records.</v>
+
+00:01:40.425 --> 00:01:43.625
+<v Maya>Which decision criterion changes the outcome?</v>
+
+00:01:48.125 --> 00:01:56.017
+<v Rowan>Rowan: Portability and recovery may outweigh the runtime benefit. Test those constraints before signing a wider</v>
+
+00:01:56.017 --> 00:01:56.700
+<v Rowan>adoption.</v>
+
+00:01:57.050 --> 00:02:02.500
+<v Maya>Maya: A key dependency is unsupported for a promised migration date. What is credible?</v>
+
+00:02:02.850 --> 00:02:10.000
+<v Rowan>Rowan: Set a no-go for that date or adopt a supported alternative; document what evidence would change it.</v>
+
+00:02:10.350 --> 00:02:15.375
+<v Rowan>Adoption is a decision among viable options for a defined need.</v>
+
+00:02:15.725 --> 00:02:22.100
+<v Maya>Maya: State two viable options, the measured benefit, the ongoing cost and the condition to revisit.</v>

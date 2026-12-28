@@ -31,7 +31,7 @@ const { diagram, focus } = Astro.props;
     const next = walk.querySelector<HTMLButtonElement>('[data-next]')!;
     const position = walk.querySelector<HTMLElement>('[data-position]')!;
     let index = 0;
-    const highlight = () => {
+    const highlight = (pan = false) => {
       const focus = (steps[index]?.dataset.focusNodes ?? '').split(/\s+/).filter(Boolean);
       const nodes = [...canvas.querySelectorAll<SVGElement>(
         'svg g.node, svg [data-et="participant"], svg [data-et="life-line"]'
@@ -44,8 +44,20 @@ const { diagram, focus } = Astro.props;
         node.toggleAttribute('data-walk-focus', active.includes(node));
         node.toggleAttribute('data-walk-muted', active.length > 0 && !active.includes(node));
       }
+      if (!pan || !active.length || canvas.scrollWidth <= canvas.clientWidth) return;
+      const viewport = canvas.getBoundingClientRect();
+      const boxes = active.map((node) => node.getBoundingClientRect()).sort((a, b) => a.left - b.left);
+      const left = boxes[0].left;
+      const right = Math.max(...boxes.map((box) => box.right));
+      const gutter = 12;
+      if (left >= viewport.left + gutter && right <= viewport.right - gutter) return;
+      const end = right - left > canvas.clientWidth - gutter * 2 ? boxes[0].right : right;
+      const midpoint = (left + end) / 2;
+      const requested = canvas.scrollLeft + midpoint - viewport.left - canvas.clientWidth / 2;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      canvas.scrollTo({ left: requested, behavior: reducedMotion ? 'instant' : 'smooth' });
     };
-    const show = () => {
+    const show = (pan = false) => {
       steps.forEach((step, number) => {
         step.hidden = number !== index;
         if (number === index) step.setAttribute('aria-current', 'step');
@@ -55,12 +67,12 @@ const { diagram, focus } = Astro.props;
       position.textContent = `Step ${index + 1} of ${steps.length}` + (title ? ` · ${title}` : '');
       back.disabled = index === 0;
       next.disabled = index === steps.length - 1;
-      highlight();
+      highlight(pan);
     };
     walk.querySelector<HTMLElement>('.walk-controls')!.hidden = false;
     show();
-    back.addEventListener('click', () => { index -= 1; show(); });
-    next.addEventListener('click', () => { index += 1; show(); });
+    back.addEventListener('click', () => { index -= 1; show(true); });
+    next.addEventListener('click', () => { index += 1; show(true); });
     return { canvas, highlight };
   }
 
@@ -96,7 +108,7 @@ const { diagram, focus } = Astro.props;
           const observer = new ResizeObserver(markScrollable);
           observer.observe(canvas);
           markScrollable();
-          highlight();
+          highlight(true);
         } catch {
           showError(canvas);
         }

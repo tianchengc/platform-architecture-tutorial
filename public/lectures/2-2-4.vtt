@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.883
+<v Maya>Maya: Manage a temporary deviation with a risk owner and a working exit.</v>
+
+00:00:04.233 --> 00:00:10.934
+<v Rowan>Rowan: Older equipment and delivery deadlines sometimes produce real constraints. A documented exception lets a</v>
+
+00:00:10.934 --> 00:00:17.635
+<v Rowan>team handle the constraint and verify its removal. Repeated extensions may reveal a broken standard or a</v>
+
+00:00:17.635 --> 00:00:19.117
+<v Rowan>missing supported path.</v>
+
+00:00:19.467 --> 00:00:25.549
+<v Rowan>Compensating control. An additional safeguard that reduces some risk created by the deviation.</v>
+
+00:00:25.899 --> 00:00:32.069
+<v Rowan>Identify the standard and its underlying risk. Check whether the requirement is eligible for exception.</v>
+
+00:00:32.069 --> 00:00:38.239
+<v Rowan>Limit the request to the smallest scope and shortest useful interval. Prove the safeguards can operate,</v>
+
+00:00:38.239 --> 00:00:40.755
+<v Rowan>state residual risk, obtain the authorized</v>
+
+00:00:40.755 --> 00:00:43.533
+<v Rowan>decision and record a remediation owner.</v>
+
+00:00:43.883 --> 00:00:50.165
+<v Rowan>Enforce expiry and verify closure, or submit a new evidence-backed request before expiry.</v>
+
+00:00:50.515 --> 00:00:52.933
+<v Maya>Maya: Draft a minimum exception entry for Alder.</v>
+
+00:00:53.283 --> 00:00:59.828
+<v Rowan>Rowan: Hold until compliant. Full standard applies throughout. Here's the trade-off. Delays the experiment and</v>
+
+00:00:59.828 --> 00:01:04.657
+<v Rowan>its evidence. When does it fit? Production obligations cannot be met safely.</v>
+
+00:01:05.007 --> 00:01:11.069
+<v Rowan>Allow a bounded synthetic pilot. Tests whether the repair is practical without extending production</v>
+
+00:01:11.069 --> 00:01:17.071
+<v Rowan>scope. Here's the trade-off. Needs scope enforcement, monitoring and removal. When does it fit? An</v>
+
+00:01:17.071 --> 00:01:20.378
+<v Rowan>authorized owner accepts the remaining synthetic pilot</v>
+
+00:01:20.378 --> 00:01:21.379
+<v Rowan>exposure.</v>
+
+00:01:21.729 --> 00:01:28.352
+<v Rowan>Alder wants to test a legacy connector with a 15-minute export interval. A delegated risk owner allows</v>
+
+00:01:28.352 --> 00:01:34.779
+<v Rowan>one isolated branch lab with generated events for seven days. Daily ID reconciliation makes missing</v>
+
+00:01:34.779 --> 00:01:37.636
+<v Rowan>records visible, and keeping the lab off the</v>
+
+00:01:37.636 --> 00:01:43.843
+<v Rowan>production route limits exposure. A missing ID triggers a stop and investigation before the trial</v>
+
+00:01:43.843 --> 00:01:50.434
+<v Rowan>resumes. Delayed signal visibility in that lab remains accepted. The workload lead runs the replacement</v>
+
+00:01:50.434 --> 00:01:53.058
+<v Rowan>test and removes the lab route at expiry.</v>
+
+00:01:53.608 --> 00:01:59.718
+<v Maya>Maya: On day six, a stakeholder asks to reuse the lab connector for actual intake because the pilot is still</v>
+
+00:01:59.718 --> 00:02:00.018
+<v Maya>open.</v>
+
+00:02:00.368 --> 00:02:04.237
+<v Maya>Can the pilot exception authorize the change, and what are the next choices?</v>
+
+00:02:08.737 --> 00:02:15.062
+<v Rowan>Rowan: The current scope includes generated records and a lab only. Keep production on the approved path. If</v>
+
+00:02:15.062 --> 00:02:21.199
+<v Rowan>actual intake is necessary, present a new scoped proposal to the authorized decision owner, assess</v>
+
+00:02:21.199 --> 00:02:24.017
+<v Rowan>obligations and require applicable production</v>
+
+00:02:24.017 --> 00:02:27.865
+<v Rowan>evidence. Disable the temporary lab route at expiry.</v>
+
+00:02:28.215 --> 00:02:33.948
+<v Maya>Maya: A product deadline needs production data in the lab. Can a comment on the existing record expand scope?</v>
+
+00:02:34.298 --> 00:02:40.320
+<v Rowan>Rowan: The existing decision covers synthetic data. Treat the change as a new risk decision with the correct</v>
+
+00:02:40.320 --> 00:02:42.883
+<v Rowan>data owner, evidence and enforceable scope.</v>
+
+00:02:43.233 --> 00:02:47.573
+<v Rowan>An exception permits a named deviation for a defined scope and period.</v>
+
+00:02:47.923 --> 00:02:53.663
+<v Maya>Maya: State the deviation, compensating safeguards, residual risk, approver, expiry action and closure</v>
+
+00:02:53.663 --> 00:02:55.397
+<v Maya>evidence for the Alder pilot.</v>

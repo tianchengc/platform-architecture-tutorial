@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.025
+<v Maya>Maya: Build a service review around customer impact and improvement evidence.</v>
+
+00:00:05.375 --> 00:00:12.850
+<v Rowan>Rowan: Different data sources and exclusions can turn identical user experience into conflicting reports.</v>
+
+00:00:13.200 --> 00:00:20.350
+<v Rowan>KPI. Key performance indicator. A measure used to track service objectives or performance.</v>
+
+00:00:20.700 --> 00:00:28.500
+<v Rowan>Specify customer-side data, success criteria and an agreed clock/window. Report missing measurements and</v>
+
+00:00:28.500 --> 00:00:35.775
+<v Rowan>exclusions explicitly. Divide good requests by eligible requests and show sample size and trends.</v>
+
+00:00:35.775 --> 00:00:39.525
+<v Rowan>Reconcile supplier telemetry where results differ,</v>
+
+00:00:39.525 --> 00:00:45.300
+<v Rowan>then agree root-cause actions, owners, deadlines and how to prove improvement.</v>
+
+00:00:45.650 --> 00:00:48.275
+<v Maya>Maya: What goes in a monthly review action?</v>
+
+00:00:48.625 --> 00:00:55.829
+<v Rowan>Rowan: Request-success KPI. Reflects customer transaction attempts. Here's the trade-off. Can hide quiet</v>
+
+00:00:55.829 --> 00:01:03.032
+<v Rowan>periods and affected cohorts. When does it fit? For request-serving applications with trustworthy</v>
+
+00:01:03.032 --> 00:01:03.775
+<v Rowan>telemetry.</v>
+
+00:01:04.125 --> 00:01:11.616
+<v Rowan>Synthetic availability probes. Offer consistent coverage at low traffic. Here's the trade-off. Can miss</v>
+
+00:01:11.616 --> 00:01:18.961
+<v Rowan>customer routes or workload effects. When does it fit? As complementary evidence for reachability and</v>
+
+00:01:18.961 --> 00:01:20.125
+<v Rowan>early detection.</v>
+
+00:01:20.475 --> 00:01:30.868
+<v Rowan>Alder sees 498,900 successes in 500,000 eligible March requests. The ratio is 99.78%, below a synthetic</v>
+
+00:01:30.868 --> 00:01:41.363
+<v Rowan>99.9% monthly commitment. Partition evidence by site and customer cohort, open an improvement action and</v>
+
+00:01:41.363 --> 00:01:45.500
+<v Rowan>apply the agreed remedy process using the</v>
+
+00:01:45.500 --> 00:01:47.600
+<v Rowan>actual contract.</v>
+
+00:01:48.150 --> 00:01:54.325
+<v Maya>Maya: The supplier reports green availability while authenticated users show repeated failures.</v>
+
+00:01:54.675 --> 00:02:01.493
+<v Maya>What would you do? Reconcile endpoint, cohort, disputed exclusions and missing intervals using agreed</v>
+
+00:02:01.493 --> 00:02:02.100
+<v Maya>raw data.</v>
+
+00:02:06.600 --> 00:02:13.596
+<v Rowan>Rowan: Trend the customer result and retest the fix at the affected boundary. Document the remedy and</v>
+
+00:02:13.596 --> 00:02:16.350
+<v Rowan>investigation as separate activities.</v>
+
+00:02:16.700 --> 00:02:19.350
+<v Maya>Maya: What if probes were disabled for an hour?</v>
+
+00:02:19.700 --> 00:02:27.108
+<v Rowan>Rowan: Surface missing coverage and apply the stated fallback or dispute rule. Do not silently count missing</v>
+
+00:02:27.108 --> 00:02:28.575
+<v Rowan>evidence as healthy.</v>
+
+00:02:28.925 --> 00:02:33.450
+<v Rowan>Define the numerator, denominator and reporting window.</v>
+
+00:02:33.800 --> 00:02:39.575
+<v Maya>Maya: Explain the 99.78% result and what you would ask for in a review.</v>

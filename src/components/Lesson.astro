@@ -1,20 +1,24 @@
 ---
 import Answer from './Answer.astro';
 import DefinitionList from './DefinitionList.astro';
+import LearningMedia from './LearningMedia.astro';
 import ProgressCheck from './ProgressCheck.astro';
 import SectionLinks from './SectionLinks.astro';
 import StudyNav from './StudyNav.astro';
 import { lessonSlug, sessionSlug, siteHref } from '../lib/routes.mjs';
 import Diagram from './Diagram.astro';
 import References from './References.astro';
+import { getLessonLecture } from '../lib/media.mjs';
 const { session, index } = Astro.props;
 const node = session.nodes[index];
+const lecture = getLessonLecture(node.id);
 const diagram = session.diagrams.find(({ id }) => id === node.diagram);
 const previous = session.nodes[index - 1];
 const next = session.nodes[index + 1];
 const base = import.meta.env.BASE_URL;
 const overview = siteHref(base, sessionSlug(session.number));
 const sections = [
+  ...(lecture ? [{ id: 'lecture', title: 'Lecture' }] : []),
   { id: 'mechanism', title: 'Mechanism' },
   { id: 'example', title: 'Worked example' },
   { id: 'failure', title: 'Failure scenario' },
@@ -26,6 +30,7 @@ const sections = [
 <SectionLinks label="Lesson sections" items={sections} />
 <h2 id="tldr">TL;DR</h2>
 <p class="fw-callout">{node.tldr.join(' ')}</p>
+{lecture && <><h2 id="lecture">Watch the lecture</h2><LearningMedia media={lecture} label={node.title} /></>}
 <h2 id="why">Why it matters</h2>
 <p>{node.why}</p>
 <h2 id="concepts">Core concepts</h2>
@@ -61,7 +66,7 @@ const sections = [
 <h2 id="references">References</h2>
 <References references={node.references.map((id) => session.references.find((source) => source.id === id))} />
 <h2 id="lesson-planning">Time and prerequisites</h2>
-<p>{node.readingMinutes} minutes. {node.prerequisites.length ? node.prerequisites.join(' ') : 'Start here.'}</p>
+<p>{node.readingMinutes} minutes. {node.prerequisites.length ? node.prerequisites.join(' ') : 'No additional prerequisites.'}</p>
 <StudyNav label="Lesson navigation"
   previous={previous ? { href: siteHref(base, lessonSlug(previous.id)), title: previous.title } : { href: overview, title: 'Session overview' }}
   next={next ? { href: siteHref(base, lessonSlug(next.id)), title: next.title } : { href: siteHref(base, sessionSlug(session.number), 'quiz'), title: 'Take the session quiz' }} />

@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.739
+<v Maya>Maya: Decide what you own and route what you cannot approve.</v>
+
+00:00:03.089 --> 00:00:09.867
+<v Rowan>Rowan: A platform team can deliver quickly when a compliant, reversible change has an obvious owner. An unclear</v>
+
+00:00:09.867 --> 00:00:15.928
+<v Rowan>boundary delays routine changes and makes shared-control changes easy to approve by accident.</v>
+
+00:00:16.278 --> 00:00:21.425
+<v Rowan>Decision owner. The role authorized to choose an option and answer for the decision.</v>
+
+00:00:21.775 --> 00:00:27.932
+<v Rowan>Write the proposal as one decision. Compare its scope against the delegation before building. Identify</v>
+
+00:00:27.932 --> 00:00:34.089
+<v Rowan>impacts on shared services, standards, cost or risk. Route the decision to the role with authority and</v>
+
+00:00:34.089 --> 00:00:36.141
+<v Rowan>ask the affected owners for input.</v>
+
+00:00:36.491 --> 00:00:43.184
+<v Rowan>Keep the implementation, decision, and verification responsibilities visible even when one person holds</v>
+
+00:00:43.184 --> 00:00:44.159
+<v Rowan>multiple roles.</v>
+
+00:00:44.509 --> 00:00:48.430
+<v Maya>Maya: How would you delegate routine onboarding while preventing quiet expansion?</v>
+
+00:00:48.780 --> 00:00:55.084
+<v Rowan>Rowan: Decide within the workload team. Fast and close to implementation. Here's the trade-off. Depends on a</v>
+
+00:00:55.084 --> 00:01:01.513
+<v Rowan>clear delegation and reviewable evidence. When does it fit? A reversible, compliant change affects only</v>
+
+00:01:01.513 --> 00:01:02.324
+<v Rowan>the workload.</v>
+
+00:01:02.674 --> 00:01:08.630
+<v Rowan>Seek shared design approval. Exposes cross-team dependencies before implementation. Here's the</v>
+
+00:01:08.630 --> 00:01:14.965
+<v Rowan>trade-off. Adds coordination time. When does it fit? The change alters a shared service or creates a</v>
+
+00:01:14.965 --> 00:01:15.599
+<v Rowan>precedent.</v>
+
+00:01:15.949 --> 00:01:22.251
+<v Rowan>Alder Public Services runs a synthetic branch intake service. The workload lead can select a supported</v>
+
+00:01:22.251 --> 00:01:28.306
+<v Rowan>audit client for a single branch. Changing the shared collector to accept a new ingestion protocol</v>
+
+00:01:28.306 --> 00:01:31.519
+<v Rowan>changes support, monitoring and security assumptions</v>
+
+00:01:31.519 --> 00:01:37.668
+<v Rowan>for other workloads, so the decision goes to the architecture review board. Platform operations owns the</v>
+
+00:01:37.668 --> 00:01:39.264
+<v Rowan>collector after deployment.</v>
+
+00:01:39.814 --> 00:01:45.446
+<v Maya>Maya: The collector supplier emails support for a new ingestion protocol and the workload lead wants to enable</v>
+
+00:01:45.446 --> 00:01:47.288
+<v Maya>it for all tenants that afternoon.</v>
+
+00:01:47.638 --> 00:01:51.123
+<v Maya>Who decides, and what facts do you collect before the decision moves?</v>
+
+00:01:55.623 --> 00:02:01.969
+<v Rowan>Rowan: Use the cross-team route. Ask platform operations which tenants and dashboards would be affected, how to</v>
+
+00:02:01.969 --> 00:02:08.194
+<v Rowan>isolate one pilot, and how to reverse the change. Record who approves and who will verify those facts.</v>
+
+00:02:08.194 --> 00:02:11.001
+<v Rowan>The supplier's email is compatibility evidence</v>
+
+00:02:11.001 --> 00:02:11.732
+<v Rowan>only.</v>
+
+00:02:12.082 --> 00:02:16.508
+<v Maya>Maya: A shared collector change adds support duties to a different team. What changes?</v>
+
+00:02:16.858 --> 00:02:22.941
+<v Rowan>Rowan: Consult the receiving team and escalate through the cross-team design route. Confirm ongoing ownership</v>
+
+00:02:22.941 --> 00:02:25.684
+<v Rowan>and evidence before relying on the new design.</v>
+
+00:02:26.034 --> 00:02:32.017
+<v Rowan>Delegated design authority is permission to make a defined class of decisions on behalf of an</v>
+
+00:02:32.017 --> 00:02:33.304
+<v Rowan>accountable sponsor.</v>
+
+00:02:33.654 --> 00:02:39.150
+<v Maya>Maya: Use one compliant decision and one escalation to explain the authority boundary, the accountable role</v>
+
+00:02:39.150 --> 00:02:41.000
+<v Maya>and the evidence you would retain.</v>

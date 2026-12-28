@@ -1,0 +1,42 @@
+{
+  "https://www.cisco.com/c/en/us/solutions/collateral/enterprise/design-zone-campus/cloud-campus-lan-design-guide.html": {
+    "verifiedOn": "2026-12-27",
+    "checkedWith": "Official Cisco documentation rendered and inspected in the web index."
+  },
+  "https://www.cisco.com/c/en/us/products/collateral/ios-nx-os-software/nx-os-software/data_sheet_c78-652063.html": {
+    "verifiedOn": "2026-12-27",
+    "checkedWith": "Official Cisco documentation rendered and inspected in the web index."
+  },
+  "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html": {
+    "verifiedOn": "2026-12-27",
+    "checkedWith": "Official Cisco documentation rendered and inspected in the web index."
+  },
+  "https://www.cisco.com/c/en/us/td/docs/security/asa/asa924/asdm724/firewall/asdm-724-firewall-config/conns-connlimits.html": {
+    "verifiedOn": "2026-12-27",
+    "checkedWith": "Official Cisco documentation rendered and inspected in the web index."
+  },
+  "https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/intersight/intersight-best-practice-config-guide.html": {
+    "verifiedOn": "2026-12-27",
+    "checkedWith": "Official Cisco documentation rendered and inspected in the web index."
+  },
+  "https://www.cisco.com/c/en/us/products/eos-eol-policy.html": {
+    "verifiedOn": "2026-12-27",
+    "checkedWith": "Official Cisco documentation rendered and inspected in the web index."
+  },
+  "https://www.cisco.com/c/en/us/support/lifecycle/software.html": {
+    "verifiedOn": "2026-12-27",
+    "checkedWith": "Official Cisco documentation rendered and inspected in the web index."
+  },
+  "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-2/release_notes/ol-26-2-x-9300.html": {
+    "verifiedOn": "2026-12-27",
+    "checkedWith": "Official Cisco documentation rendered and inspected in the web index."
+  },
+  "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/upgrade/cisco-nexus-9000-series-nx-os-software-upgrade-and-downgrade-guide-105x/m-upgrade-or-downgrade-the-cisco-nexus-9000-series-nx-os-software.html": {
+    "verifiedOn": "2026-12-27",
+    "checkedWith": "Official Cisco documentation rendered and inspected in the web index."
+  },
+  "https://community.cisco.com/t5/security-knowledge-base/ise-secure-wired-access-prescriptive-deployment-guide/ta-p/3641515": {
+    "verifiedOn": "2026-12-27",
+    "checkedWith": "Official Cisco documentation rendered and inspected in the web index."
+  }
+}

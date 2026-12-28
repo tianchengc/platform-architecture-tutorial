@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.175
+<v Maya>Maya: Produce a bounded decision memo with a clear ask, feasible choices, evidence, ownership, and conditions.</v>
+
+00:00:07.525 --> 00:00:14.754
+<v Rowan>Rowan: Unclear decision documents turn an approval meeting into a discovery session or imply consent for work</v>
+
+00:00:14.754 --> 00:00:16.100
+<v Rowan>beyond the request.</v>
+
+00:00:16.450 --> 00:00:24.000
+<v Rowan>Decision memo. A document asking a specific authority for a choice or approval at a defined time.</v>
+
+00:00:24.350 --> 00:00:31.656
+<v Rowan>Open with “Approve one staged second-branch pilot by Friday, with the current private path and defined</v>
+
+00:00:31.656 --> 00:00:38.747
+<v Rowan>stop criteria.” Compare leaving the app-only gate, piloting one more branch, and wider change, with</v>
+
+00:00:38.747 --> 00:00:42.400
+<v Rowan>common scope, evidence, elapsed time, and operating</v>
+
+00:00:42.400 --> 00:00:49.987
+<v Rowan>risk criteria. Record decision owner, measured results, uncertain production effect, implementation</v>
+
+00:00:49.987 --> 00:00:51.750
+<v Rowan>owner, and next review.</v>
+
+00:00:52.100 --> 00:00:56.575
+<v Maya>Maya: How would you reconnect the memo with implementation evidence later?</v>
+
+00:00:56.925 --> 00:01:04.261
+<v Rowan>Rowan: Single-page recommendation linked to technical evidence. Allows a fast approval with detail the reviewer</v>
+
+00:01:04.261 --> 00:01:11.597
+<v Rowan>can check. Here's the trade-off. Needs disciplined appendix maintenance. When does it fit? For a bounded</v>
+
+00:01:11.597 --> 00:01:13.925
+<v Rowan>decision involving several roles.</v>
+
+00:01:14.275 --> 00:01:21.729
+<v Rowan>Detailed design with an explicit decision front page. Supports deep inspection before finalizing. Here's</v>
+
+00:01:21.729 --> 00:01:29.040
+<v Rowan>the trade-off. Can make small approvals slow if everything is up front. When does it fit? For a choice</v>
+
+00:01:29.040 --> 00:01:32.050
+<v Rowan>whose delivery or risk depends on detailed</v>
+
+00:01:32.050 --> 00:01:33.650
+<v Rowan>mechanics.</v>
+
+00:01:34.000 --> 00:01:41.498
+<v Rowan>Recommend one more staged pilot based on the East fault checks. Ask for a delivery engineer and on-call</v>
+
+00:01:41.498 --> 00:01:49.070
+<v Rowan>operations contact. Approval covers staging and expires after the scheduled trial window. Any production</v>
+
+00:01:49.070 --> 00:01:52.200
+<v Rowan>promotion returns to the designated release</v>
+
+00:01:52.200 --> 00:01:54.225
+<v Rowan>owner with evidence.</v>
+
+00:01:54.775 --> 00:01:59.700
+<v Maya>Maya: A draft ADR is cited as evidence that wider rollout was approved.</v>
+
+00:02:00.050 --> 00:02:06.599
+<v Maya>What would you do? Label the draft status and confirm the approving authority and accepted scope. Record</v>
+
+00:02:06.599 --> 00:02:10.125
+<v Maya>the production decision separately when evidence exists.</v>
+
+00:02:14.625 --> 00:02:20.275
+<v Rowan>Rowan: The team can proceed with the authorized trial and knows what remains pending.</v>
+
+00:02:20.625 --> 00:02:24.975
+<v Maya>Maya: A supplier quote expires soon. How do you communicate the deadline?</v>
+
+00:02:25.325 --> 00:02:32.700
+<v Rowan>Rowan: Name the exact time, material consequences, uncertainty, and alternate option. Keep procurement</v>
+
+00:02:32.700 --> 00:02:35.650
+<v Rowan>authority and approval scope explicit.</v>
+
+00:02:36.000 --> 00:02:39.300
+<v Rowan>State the requested authority and date first.</v>
+
+00:02:39.650 --> 00:02:46.153
+<v Maya>Maya: Lead with the action, state why that option now, and make implementation start and stop conditions</v>
+
+00:02:46.153 --> 00:02:46.750
+<v Maya>explicit.</v>

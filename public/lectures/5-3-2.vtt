@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.956
+<v Maya>Maya: Choose the earliest test that can establish a property, then exercise the real dependency.</v>
+
+00:00:05.306 --> 00:00:12.065
+<v Rowan>Rowan: A pipeline that treats all green steps as the same misses the gap between code validity and operational</v>
+
+00:00:12.065 --> 00:00:12.590
+<v Rowan>success.</v>
+
+00:00:12.940 --> 00:00:17.214
+<v Rowan>Lint. Check readability and known bad patterns before execution.</v>
+
+00:00:17.564 --> 00:00:23.985
+<v Rowan>Run format, lint and validation on changes. Test positive, negative and boundary inputs on components.</v>
+
+00:00:23.985 --> 00:00:30.090
+<v Rowan>Preview against the intended scope, then evaluate destructive actions and policy. When the result</v>
+
+00:00:30.090 --> 00:00:33.426
+<v Rowan>depends on an external service, run a narrowly scoped</v>
+
+00:00:33.426 --> 00:00:36.670
+<v Rowan>disposable test and record behavior plus teardown.</v>
+
+00:00:37.020 --> 00:00:43.531
+<v Rowan>Terraform tests can run plans or applies depending on test configuration. Applies may create real</v>
+
+00:00:43.531 --> 00:00:47.827
+<v Rowan>objects and charges, so apply quota, scope and cleanup controls.</v>
+
+00:00:48.177 --> 00:00:50.827
+<v Maya>Maya: Design coverage for a private endpoint change.</v>
+
+00:00:51.177 --> 00:00:57.688
+<v Rowan>Rowan: Static checks. Fast and cheap on every change. Here's the trade-off. Cannot prove live permissions or</v>
+
+00:00:57.688 --> 00:01:01.169
+<v Rowan>routes. When does it fit? Input is changed frequently.</v>
+
+00:01:01.519 --> 00:01:08.191
+<v Rowan>Disposable apply and probe. Exercises provider behavior and integration. Here's the trade-off. Costs</v>
+
+00:01:08.191 --> 00:01:13.929
+<v Rowan>time, scope and cleanup. When does it fit? A claim depends on actual service behavior.</v>
+
+00:01:14.279 --> 00:01:21.007
+<v Rowan>Alder tests its workspace module against allowed retention ranges. A separate test deploy verifies an</v>
+
+00:01:21.007 --> 00:01:27.801
+<v Rowan>authorized client resolves the private service name and receives a response. It finds a stale DNS link</v>
+
+00:01:27.801 --> 00:01:30.399
+<v Rowan>that the module linter never evaluates.</v>
+
+00:01:30.949 --> 00:01:37.022
+<v Maya>Maya: A planned diagnostic route passes lint, validation and policy checks, but no event reaches the sink</v>
+
+00:01:37.022 --> 00:01:37.758
+<v Maya>after apply.</v>
+
+00:01:38.108 --> 00:01:40.119
+<v Maya>Which test would have exposed this earlier?</v>
+
+00:01:44.619 --> 00:01:50.454
+<v Rowan>Rowan: Deploy into a limited test scope and produce a uniquely marked event. Verify receipt at the actual</v>
+
+00:01:50.454 --> 00:01:56.587
+<v Rowan>destination and measure the expected delay. Keep the static checks for the different faults they catch.</v>
+
+00:01:56.937 --> 00:02:01.067
+<v Maya>Maya: A test environment was abandoned after failure. What should the pipeline do?</v>
+
+00:02:01.417 --> 00:02:08.402
+<v Rowan>Rowan: Record created objects, attempt cleanup under its authority, flag unresolved items and set an owner and</v>
+
+00:02:08.402 --> 00:02:08.876
+<v Rowan>expiry.</v>
+
+00:02:09.226 --> 00:02:12.501
+<v Rowan>Static checks find syntax and shape problems quickly.</v>
+
+00:02:12.851 --> 00:02:18.624
+<v Maya>Maya: Explain where to test a malformed input, a destructive plan and a service that does not receive events.</v>

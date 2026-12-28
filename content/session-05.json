@@ -172,9 +172,9 @@
     },
     {
       "id": "ipv4-walk",
-      "title": "Six observations for the Records request",
-      "alt": "After a permitted closed-mode join, a laptop gets an IPv4 lease and resolves the service name. The laptop resolves its gateway MAC locally, the gateway makes an IP routing decision, and policy and a listener complete the forward and return paths.",
-      "mermaid": "flowchart TB\n  join[\"Port authorized\"]\n  lease[\"Lease, gateway and resolver\"]\n  dns[\"Service name resolves to IP\"]\n  arp[\"Local next-hop neighbor\"]\n  frame[\"First Ethernet frame carries the service IP\"]\n  route[\"Most specific destination route\"]\n  receive[\"Firewall, fabric and listener\"]\n  reply[\"Reply through intended state\"]\n  join --> lease\n  lease --> dns\n  lease --> arp\n  arp -.->|\"Can be needed to reach the resolver\"| dns\n  dns --> frame\n  arp --> frame\n  frame --> route --> receive --> reply",
+      "title": "Follow a cold-cache connection attempt and reply",
+      "alt": "After a successful closed-mode join, the laptop leases an IPv4 address and resolves the local gateway MAC to reach its off-subnet DNS resolver. Its SYN reaches the selected listener. A valid reverse route and matching firewall state let the SYN-ACK reach the laptop.",
+      "mermaid": "flowchart TB\n  join[\"Port authorized\"]\n  lease[\"IPv4 lease, gateway and resolver\"]\n  arp[\"Cold ARP cache · resolve gateway MAC\"]\n  dns[\"Query off-subnet resolver\"]\n  frame[\"TCP SYN in a frame to the gateway\"]\n  route[\"Forward route and firewall policy\"]\n  listen[\"Service listener receives SYN\"]\n  reply[\"SYN-ACK · reverse route and firewall state\"]\n  client[\"Client receives SYN-ACK\"]\n  join --> lease --> arp --> dns --> frame --> route --> listen --> reply --> client",
       "steps": [
         {
           "title": "Check identity and lease",
@@ -185,30 +185,29 @@
           ]
         },
         {
-          "title": "Find the intended address",
-          "detail": "Query the resolver actually configured on the source network. An answer can be valid syntax but wrong for the intended private service. To reach an off-subnet resolver the host may already have resolved its gateway MAC.",
+          "title": "Resolve the gateway before querying DNS",
+          "detail": "This source starts with empty ARP and DNS caches. Its resolver is off subnet, so the first DNS packet needs the gateway MAC. After the ARP reply, check whether the configured resolver returns the approved service address.",
           "focusNodes": [
             "lease",
-            "dns",
-            "arp"
+            "arp",
+            "dns"
           ]
         },
         {
-          "title": "Read the first frame and the route",
-          "detail": "The frame targets the next-hop MAC, while the enclosed packet targets the application IP. At the gateway, inspect the longest matching allowed forwarding entry and the selected egress.",
+          "title": "Read the SYN frame and the forward route",
+          "detail": "The first application-directed frame reuses the gateway MAC. The enclosed IPv4 packet targets the service IP. At the router inspect the longest matching forwarding entry and the selected egress. The firewall decides whether to admit the SYN.",
           "focusNodes": [
-            "arp",
             "frame",
             "route"
           ]
         },
         {
-          "title": "Follow the reply too",
-          "detail": "Find evidence that the firewall admitted the connection, the workload received it and the reply crossed the intended stateful boundary. One forward allow record is incomplete evidence.",
+          "title": "Trace the listener reply to the client",
+          "detail": "Check that the listener receives the SYN and sends a SYN-ACK. Look up the client prefix independently, then check the selected firewall for matching connection state. To prove the service, finish the TCP handshake, check TLS and validate the HTTP response.",
           "focusNodes": [
-            "route",
-            "receive",
-            "reply"
+            "listen",
+            "reply",
+            "client"
           ]
         }
       ]
@@ -222,7 +221,7 @@
       "tldr": [
         "Access gives wired endpoints and access points a place to attach.",
         "Distribution and core organize campus routing, while the data centre fabric connects external traffic to workload networks.",
-        "A firewall decides which paths can be used, and a load balancer selects a backend after traffic reaches its front end."
+        "A firewall enforces policy on flows it sees. A load balancer can select a backend after traffic reaches its front end."
       ],
       "why": "Hardware often combines roles. Naming the function first helps you trace ownership without guessing from the badge on the device or assuming all packets pass every box.",
       "concepts": [
@@ -291,8 +290,8 @@
         },
         {
           "kind": "Scenario",
-          "question": "A wireless client is on the expected network, but no client data appears on the access point's local uplink capture. What would you check?",
-          "answer": "Confirm the wireless forwarding mode and the capture location. A tunneled design can carry client data inside a tunnel before breakout at a controller or gateway."
+          "question": "An uplink capture shows no native client frame. What would you check about wireless forwarding?",
+          "answer": "Confirm the forwarding mode and capture scope. In a centrally switched design, the access point can carry client traffic inside a tunnel on the uplink. Look for the outer traffic and compare it with the client frame at its forwarding exit."
         },
         {
           "kind": "Scenario",
@@ -307,7 +306,7 @@
       ],
       "readingMinutes": 6,
       "prerequisites": [
-        "Recognize Ethernet frames and the IPv4 default gateway."
+        "Recognize Ethernet frames, IPv4 subnets and the default gateway. Use the linked packet animation as a refresher."
       ],
       "checklist": [
         "Trace access, gateway, core, firewall and workload front end.",
@@ -315,8 +314,8 @@
         "Name a design in which the pictured role is placed differently."
       ],
       "references": [
-        "campus",
         "nx-os",
+        "wan-design",
         "packet-video"
       ]
     },
@@ -327,7 +326,7 @@
       "tldr": [
         "Catalyst and IOS XE are common in enterprise campus switching.",
         "Nexus and NX-OS are a common data centre switching combination.",
-        "Meraki offers cloud-managed switching, and some Catalyst models also support dashboard management or monitoring."
+        "On eligible Catalyst switches, Cloud Management with IOS XE supports a Cloud or Device configuration source in the Meraki dashboard."
       ],
       "why": "A migration often replaces operating habits as well as hardware. Compare support for local control, cloud access, authentication, feature parity, staged changes and evidence before agreeing to a fleet-wide choice.",
       "concepts": [
@@ -340,15 +339,15 @@
           "meaning": "A data centre switching portfolio and network operating system. Validate the required fabric mode and feature support for the specific platform."
         },
         {
-          "term": "Cisco Meraki Dashboard",
-          "meaning": "A cloud management surface used by Meraki switches and supported Catalyst operating modes. Cloud management is separate from the physical path of user traffic."
+          "term": "Cloud Management with IOS XE",
+          "meaning": "Meraki dashboard management for eligible IOS XE switches. The Cloud source uses the dashboard to manage configuration. The Device source keeps configuration on the switch and connects it to the dashboard."
         },
         {
           "term": "Stock-keeping unit (SKU)",
           "meaning": "A specific purchasable model or edition. Capabilities, optics, management modes, licenses and support dates can differ even within one named family."
         }
       ],
-      "mechanism": "List what the device must do in the data plane, then list how the team will configure, monitor and recover it. A campus access role may need endpoint power and port admission. A data centre leaf may need fabric scale, predictable throughput and a particular overlay. An operating model defines who can change or diagnose those features under normal and degraded conditions.\n\nDecide whether cloud-managed, cloud-monitored or locally managed operation meets the requirements. For dashboard options, verify management reachability and behavior under loss of that path. Observe local forwarding, new configuration availability, authentication and alerts separately. Avoid treating a dashboard status as proof about any one of them. For any procurement decision, check the exact model, software release, licensing and lifecycle in current vendor documentation.",
+      "mechanism": "List what the device must do in the data plane, then list how the team will configure, monitor and recover it. A campus access role may need endpoint power and port admission. A data centre leaf may need fabric scale, predictable throughput and a particular overlay. An operating model defines who can change or diagnose those features under normal and degraded conditions.\n\nFor eligible Catalyst switches, choose between locally managed deployment and the supported Cloud Management with IOS XE modes. With configuration source Cloud, the dashboard manages configuration and syncs it to the switch. With configuration source Device, the authoritative configuration stays on the device. The dashboard still provides visibility and supported troubleshooting features. Cisco retired the legacy standalone Cloud Monitoring service for Catalyst switches on March 31, 2026. Verify current model, software, license and management-mode support before purchasing or changing a fleet. During a management outage, observe local forwarding, new client admission, changes and alerts separately.",
       "diagram": "estate-roles",
       "diagramFocus": "Pick access and fabric leaf as two different places in the diagram. For each, list three device requirements and one management failure to rehearse.",
       "tradeoffs": [
@@ -365,9 +364,9 @@
           "when": "Workload fabrics with explicit routing, capacity and redundancy requirements."
         },
         {
-          "option": "Meraki dashboard-managed switching",
+          "option": "Meraki-managed fleet",
           "benefit": "Central inventory and management across many locations.",
-          "cost": "Provisioning, visibility and configuration updates depend on management-plane behavior and licensing.",
+          "cost": "Supported features, change workflows and recovery access depend on the platform and configuration source.",
           "when": "Branch fleets with repeatable designs and verified disconnected operations."
         }
       ],
@@ -387,8 +386,8 @@
         },
         {
           "kind": "Concept",
-          "question": "Why does cloud-managed switching not imply cloud forwarding of all user traffic?",
-          "answer": "The management plane configures and observes devices. Local switching and routing can still happen onsite. Validate any feature that specifically tunnels or proxies user traffic."
+          "question": "What changes when an eligible Catalyst switch uses configuration source Cloud instead of Device?",
+          "answer": "Cloud uses the dashboard to manage configuration and sync it to the switch. With Device, configuration remains authoritative on the switch while the dashboard can still provide visibility and supported troubleshooting. Trace the user data path separately."
         },
         {
           "kind": "Scenario",
@@ -412,11 +411,11 @@
       ],
       "checklist": [
         "Separate forwarding, control and management requirements.",
-        "Verify current device and software support at the specific model level.",
+        "Compare dashboard reachability, the configuration source and local forwarding as separate dependencies.",
         "Run a disconnected management test with observable results."
       ],
       "references": [
-        "campus",
+        "cloud-management",
         "nx-os"
       ]
     },
@@ -512,7 +511,7 @@
       ],
       "readingMinutes": 6,
       "prerequisites": [
-        "Recall Azure hub inspection and spoke routing from Session 2."
+        "Review shared hub and workload spokes in Session 2 (4.2.2)."
       ],
       "checklist": [
         "Label underlay, overlay and each logical endpoint.",
@@ -579,7 +578,7 @@
           "when": "Multiple sites or workload groups with meaningful local boundaries."
         }
       ],
-      "example": "An Alder contractor connects in a restricted network role. The switch records the authorization result after consulting ISE. The routed firewall permits the full staff client network to the private Records listener but denies the contractor route by design. The help desk explains why successful admission and correct DNS are compatible with the firewall deny. If contractor access is a requirement, the owner first decides a scoped service and identity policy.",
+      "example": "An Alder contractor connects in a restricted network role. The switch records the authorization result after consulting ISE. The routed firewall permits the full staff client network to the private Records listener but denies TCP 443 from the contractor network by design. The help desk explains why successful admission and correct DNS are compatible with the firewall deny. If contractor access is a requirement, the owner first decides a scoped service and identity policy.",
       "exercise": "For a remote maintenance client, label the tunnel endpoint, route boundary, firewall rule and application account check. Mark which system owns each decision and where logs join by timestamp and flow.",
       "failure": {
         "scenario": "After a route change, firewall A logs allowed new TCP connections. The server sees those requests and replies, yet the client times out. Firewall B records packets without state.",
@@ -606,7 +605,7 @@
         {
           "kind": "Scenario",
           "question": "A VPN shows an encrypted tunnel but the internal service is blocked. Where does inspection begin?",
-          "answer": "Check the effective route and policy after the tunnel terminator and follow the return route. Tunnel establishment proves the encrypted transport is up, not that a particular service can be reached."
+          "answer": "Check the effective route and policy after the tunnel terminator and follow the return route. Use a protected path check and a service probe to verify data-plane traffic for the intended flow."
         },
         {
           "kind": "Design",
@@ -632,7 +631,7 @@
     {
       "id": "3.5.7",
       "title": "Walk a private Records request from laptop to listener",
-      "description": "Follow IPv4 addressing, name resolution, local neighbor discovery, forwarding, inspection and application response, then change the path for a branch or Azure destination.",
+      "description": "Follow IPv4 configuration, neighbor discovery and name resolution to a listener, then trace the first reply over a campus, branch or Azure path.",
       "tldr": [
         "An admitted host needs a valid lease or static configuration and the correct service address.",
         "A name lookup returns an IP address, while ARP resolves the next hop on a local IPv4 Ethernet link.",
@@ -661,7 +660,7 @@
           "meaning": "A Transmission Control Protocol connection starts with a handshake. An HTTPS request also needs successful negotiation of Transport Layer Security and the expected application response."
         }
       ],
-      "mechanism": "The managed laptop joins a closed-mode wired port in Alder's campus. After the access switch applies its authorization, the laptop can request its configuration. A distribution gateway relays DHCP when the server is on a different subnet. The resulting lease supplies 10.10.10.23/24, gateway 10.10.10.1 and resolver 10.24.0.53. Other access designs allow a restricted set of traffic before 802.1X completes, so this order is a property of this example.\n\nFor this DC test, records-dc.alder.example resolves to 10.40.16.20. Since the destination is off subnet, the laptop needs an Ethernet destination for its gateway. ARP resolves 10.10.10.1 locally. An off-subnet DNS request can require that same ARP step earlier, and a current neighbor entry can avoid a fresh exchange. For the application packet, the frame destination is the gateway MAC and the enclosed IPv4 destination is still 10.40.16.20. At a normal routed hop the device decrements the IP time to live and builds a new link frame. The endpoint IPs normally remain until a network address translation, proxy or tunnel introduces another layer or connection.\n\nOn the expected DC path, the distribution gateway selects the route toward the core, and traffic crosses the DC firewall and fabric toward a service front end. The reply must complete the listener, routing and state checks. For the Azure variant, the intended private DNS answer is 10.42.16.20, the route leads to the selected ExpressRoute or VPN endpoint and traffic reaches the production spoke through the hub inspection path. For a branch-to-DC variant, the branch and DC WAN edges provide the overlay leg. In every case distinguish an observed device output from a path inferred from the drawing.",
+      "mechanism": "The managed laptop joins a closed-mode wired port in Alder's campus. After the access switch applies its authorization, the laptop can request its configuration. A distribution gateway relays DHCP when the server is on a different subnet. The resulting lease supplies 10.10.10.23/24, gateway 10.10.10.1 and resolver 10.24.0.53. Other access designs allow a restricted set of traffic before 802.1X completes, so this order is a property of this example.\n\nThe supplied resolver is off subnet. In the cold-cache lab the laptop must resolve gateway 10.10.10.1 to a MAC address before sending the DNS query. The answer for records-dc.alder.example is 10.40.16.20. When the laptop sends its TCP SYN, the first application-directed Ethernet frame reuses the gateway MAC and the enclosed IPv4 packet targets 10.40.16.20. A warm ARP or DNS cache can remove an exchange from a real capture. At an ordinary routed Ethernet hop the router decrements IPv4 time to live and builds a new Ethernet header. With no translation, the endpoint IPs remain the same. A tunnel adds an outer header, and a proxy can start a separate connection.\n\nOn the expected DC path, the distribution gateway selects the route toward the core, and traffic crosses the DC firewall and fabric toward a service front end. The listener sends a SYN-ACK. Trace a separate route toward the client and check which firewall sees that reply and whether its pending TCP state matches. The local model stops at the returned SYN-ACK. A real service probe still needs the final TCP ACK, TLS and the expected HTTP response. If the front end proxies traffic, verify its backend leg separately. For the Azure variant, the intended private DNS answer is 10.42.16.20, the route leads to the selected ExpressRoute or VPN endpoint and traffic reaches the production spoke through the hub inspection path. For a branch-to-DC variant, the branch and DC WAN edges provide the overlay leg. In every case distinguish an observed device output from a path inferred from the drawing.",
       "diagram": "ipv4-walk",
       "diagramFocus": "At each step, say what the observation rules in and what it cannot prove. Then take the same test case over one branch or Azure path.",
       "tradeoffs": [
@@ -684,14 +683,14 @@
           "when": "Acceptance and recovery checks with a scoped test from each relevant segment."
         }
       ],
-      "example": "Run the campus-to-DC simulator baseline. It prints the leased data, the approved DNS answer, a gateway MAC and the selected prefix. A display of the first frame contains both 02:00:00:10:00:01 and 10.40.16.20. The first value identifies the next Ethernet receiver. The second identifies the end destination for IP routing in this no-translation path. A successful run records expected return state separately.",
+      "example": "Run the campus-to-DC baseline and identify 02:00:00:10:00:01 as the next receiver on the laptop link and 10.40.16.20 as the IPv4 destination of the SYN. Compare the forward /24 with the separate return /24 for the SYN-ACK. Run return-route-missing and asymmetric-return to distinguish the selected route from connection-state ownership.",
       "exercise": "In the lab, compare campus-dc, branch-dc, campus-azure and branch-azure. Then break one layer at a time and name the first failed boundary before looking at the program output.",
       "failure": {
         "scenario": "Alder's campus laptop resolves the approved private IP for Records after a change. The access switch learns the correct client MAC and the laptop resolves its gateway. The selected forwarding entry is the generic 10.0.0.0/8 transit route instead of the expected /24.",
         "decision": "Do you clear DNS caches, change access membership, or investigate what happened to the specific route?",
         "resolution": "Check the installed route and the intended source of the specific route. The DNS, VLAN and neighbor evidence already passed for this observation. Compare what the gateway learned, what policy accepted, and what it installed. Then test the original HTTPS request and its return after recovery."
       },
-      "explain": "Without reading, sketch the local link, first router, firewall and listener. Describe exactly which IP and MAC the first Ethernet frame targets, and what would differ for an on-link peer.",
+      "explain": "Without reading, sketch the local link, first router, firewall and listener. Describe the destination IP and destination MAC in the Ethernet frame carrying the application's TCP SYN, and what would differ for an on-link peer.",
       "questions": [
         {
           "kind": "Concept",
@@ -700,8 +699,8 @@
         },
         {
           "kind": "Concept",
-          "question": "Why can ARP precede the DNS exchange in a packet capture?",
-          "answer": "An off-subnet resolver also needs a routed path. If the local gateway neighbor is absent, the host resolves it before sending its DNS query. A cache can also remove either exchange from a particular capture."
+          "question": "Why does this lab resolve the gateway before sending its DNS query?",
+          "answer": "The configured DNS resolver is off subnet. With an empty neighbor cache, the client sends a local ARP request for the gateway before it can transmit the DNS packet to that gateway. A warm ARP or DNS cache can remove an exchange from a capture."
         },
         {
           "kind": "Scenario",
@@ -721,7 +720,7 @@
       ],
       "readingMinutes": 7,
       "prerequisites": [
-        "Know the path roles, network admission design and Azure gateway alternatives."
+        "Recall ARP and the default gateway, then review port authorization and the WAN paths earlier in this session."
       ],
       "checklist": [
         "Explain what each lookup returns and where it operates.",
@@ -729,7 +728,6 @@
         "Name the actual application request that proves recovery."
       ],
       "references": [
-        "campus",
         "identity",
         "firewall",
         "hybrid",
@@ -836,7 +834,6 @@
         "Tie a change decision to a service test, owner and rollback trigger."
       ],
       "references": [
-        "campus",
         "nx-os",
         "wan-design",
         "hybrid",
@@ -901,7 +898,7 @@
       "explanation": "The access switch enforces network admission. Application authorization, routing and firewall policy are independent."
     },
     {
-      "question": "An IPv4 laptop sends to a private listener on a different subnet. Which addresses go in its first Ethernet frame and IP packet?",
+      "question": "An IPv4 laptop opens a connection to a private listener on a different subnet. Which destination IP and MAC appear in the frame that carries the application's TCP SYN?",
       "options": [
         "Frame to the DNS resolver MAC, packet to the gateway IP.",
         "Frame and packet both target the private listener directly.",
@@ -1036,30 +1033,31 @@
     ]
   },
   "lab": {
-    "title": "Break and repair one private Records request",
+    "title": "Break and repair one private Records connection attempt",
     "setup": [
       "Download the simulator below and open a terminal with Node.js 22 or later. The script runs entirely on your device.",
       "Sketch the four possible paths. Mark where each tunnel, circuit or inspection boundary belongs before running the examples."
     ],
     "steps": [
-      "Run node packet-walk.mjs campus-dc. Compare the approved service address, gateway neighbor, first frame and matched route.",
+      "Run node packet-walk.mjs campus-dc. Explain why the cold-cache model resolves the gateway before DNS and why the first service SYN reuses that MAC.",
       "Run node packet-walk.mjs branch-dc, node packet-walk.mjs campus-azure, and node packet-walk.mjs branch-azure. Compare only the boundaries that move.",
       "Use the drills below, predict the stopping boundary, and say which real output would replace the printed observation."
     ],
     "expected": [
-      "Each baseline finishes with PASS and exits successfully. The first frame goes to a local gateway MAC while the inner IP packet targets the private listener.",
-      "The data centre route points toward the DC front end. The Azure route uses either ExpressRoute or VPN, then the hub inspection path."
+      "All four baselines finish with PASS. The SYN reaches the modeled listener and the SYN-ACK returns on a separately selected route with matching firewall state.",
+      "The data centre route points toward the DC front end. The Azure route uses ExpressRoute or VPN followed by hub inspection. A returned SYN-ACK does not establish application success."
     ],
     "breakFix": [
-      "Run node packet-walk.mjs campus-dc join-denied, then try dns-wrong and neighbor-missing separately. Explain why the evidence stops at different boundaries.",
-      "Run node packet-walk.mjs campus-azure specific-route-missing. Identify the broader route that matches after the more specific route is removed.",
-      "Run node packet-walk.mjs branch-dc policy-deny, and node packet-walk.mjs branch-azure asymmetric-return. Distinguish the forward rule from return-state ownership.",
-      "Remove the fault argument and rerun the same case. Compare which observation changed and where you would verify it in a real pilot."
+      "Run node packet-walk.mjs campus-dc join-denied, then try neighbor-missing and dns-wrong. Explain which failure prevents the DNS query and which produces an answer for the wrong IP.",
+      "Run node packet-walk.mjs campus-azure specific-route-missing and identify the less-specific route that still matches.",
+      "Run node packet-walk.mjs branch-dc policy-deny, then listener-unavailable. Separate a drop before the listener from a TCP port with no listener.",
+      "Run node packet-walk.mjs branch-azure return-route-missing, then asymmetric-return. Explain which case prevents the reply reaching a firewall and which takes it to a firewall without matching state.",
+      "Remove the fault argument and rerun the same case. Name the separate HTTPS probe results that the local model cannot verify."
     ],
     "teardown": [
       "Delete the downloaded files if desired. The simulator creates no state, configuration or infrastructure."
     ],
-    "cost": "No cloud resources, external connections or device changes. The script simulates observable forwarding boundaries and does not emulate Cisco or Azure software.",
+    "cost": "No cloud resources, external connections or device changes. The script models a SYN and its reply with synthetic forwarding and inspection. It does not implement the TCP handshake, TLS, HTTP or a vendor network stack.",
     "files": [
       {
         "name": "Packet walk simulator (Node.js)",
@@ -1094,13 +1092,13 @@
   },
   "references": [
     {
-      "id": "campus",
-      "title": "Cisco Cloud Campus LAN Design Guide (CVD)",
-      "publisher": "Cisco",
-      "url": "https://www.cisco.com/c/en/us/solutions/collateral/enterprise/design-zone-campus/cloud-campus-lan-design-guide.html",
-      "section": "Overview, Cloud management and monitoring for Cisco Catalyst, and Logical architecture",
+      "id": "cloud-management",
+      "title": "Cloud Management with IOS XE",
+      "publisher": "Cisco Meraki documentation",
+      "url": "https://documentation.meraki.com/Switching/Cloud_Management_with_IOS_XE",
+      "section": "Configuration Source and Supported Models With Minimum Required Software Versions",
       "minutes": 11,
-      "why": "Compare campus layering with the management model. The design guide's supported devices and features reflect its publication date.",
+      "why": "Compare Device and Cloud configuration sources and confirm the exact Catalyst model and software requirements.",
       "type": "reading"
     },
     {
@@ -1158,7 +1156,7 @@
       "title": "Packet Traveling - How Packets Move Through a Network",
       "publisher": "Practical Networking",
       "url": "https://www.youtube.com/watch?v=rYodcvhh7b8&t=103s",
-      "section": "1:43–11:18, ARP tables, MAC address tables and routing tables through the forward packet walk",
+      "section": "1:43–11:18, ARP tables, MAC address tables and routing tables through the forward packet walk (full runtime 14:38)",
       "minutes": 10,
       "why": "Watch the speaker separate local neighbor resolution, switch forwarding and router next-hop selection.",
       "type": "video"

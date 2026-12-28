@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.825
+<v Maya>Maya: Make regional recovery repeatable, then verify separately managed state.</v>
+
+00:00:05.175 --> 00:00:11.175
+<v Rowan>Rowan: A reconstruction button can fail if it depends on the unavailable region or account.</v>
+
+00:00:11.525 --> 00:00:19.448
+<v Rowan>Recovery inputs. Reviewed code version, parameters, artifacts, access, and recovery data needed to run</v>
+
+00:00:19.448 --> 00:00:20.225
+<v Rowan>the drill.</v>
+
+00:00:20.575 --> 00:00:27.658
+<v Rowan>Pin modules and artifacts. Bootstrap remote state, credentials and dependent services where needed.</v>
+
+00:00:27.658 --> 00:00:34.812
+<v Rowan>Preview the target and apply only within the fenced recovery scope. Restore data separately and keep</v>
+
+00:00:34.812 --> 00:00:38.675
+<v Rowan>traffic isolated until service and access checks pass.</v>
+
+00:00:39.025 --> 00:00:43.925
+<v Rowan>Document how to recover the tools that the process itself needs.</v>
+
+00:00:44.275 --> 00:00:47.400
+<v Maya>Maya: How would you demonstrate a repeatable rebuild?</v>
+
+00:00:47.750 --> 00:00:55.186
+<v Rowan>Rowan: Recreate on demand. Lower steady standby cost. Here's the trade-off. Provisioning and geometry limits</v>
+
+00:00:55.186 --> 00:01:01.150
+<v Rowan>may stretch time. When does it fit? Measured deployment fits the business target.</v>
+
+00:01:01.500 --> 00:01:09.218
+<v Rowan>Stage standby. Reduce uncertainty around deployment latency. Here's the trade-off. Recurring capacity</v>
+
+00:01:09.218 --> 00:01:15.025
+<v Rowan>and config drift. When does it fit? Targets require predictable restoration.</v>
+
+00:01:15.375 --> 00:01:22.825
+<v Rowan>An approved version declares the network, monitoring destination and service configuration. The team</v>
+
+00:01:22.825 --> 00:01:30.574
+<v Rowan>restores a backup in an isolated environment, checks service identity and runs synthetic probes before a</v>
+
+00:01:30.574 --> 00:01:34.150
+<v Rowan>route flip. It records an unmet expectation when</v>
+
+00:01:34.150 --> 00:01:37.150
+<v Rowan>a module registry is unreachable.</v>
+
+00:01:37.700 --> 00:01:42.125
+<v Maya>Maya: The deployment pipeline and its secrets service are both unavailable.</v>
+
+00:01:42.475 --> 00:01:44.425
+<v Maya>What must be fixed first?</v>
+
+00:01:48.925 --> 00:01:56.260
+<v Rowan>Rowan: Recover access to reviewed code, artifacts and credentials through the approved recovery channel. Do not</v>
+
+00:01:56.260 --> 00:02:01.550
+<v Rowan>enable traffic until the rebuilt environment and restored data pass checks.</v>
+
+00:02:01.900 --> 00:02:06.800
+<v Maya>Maya: A dry run unexpectedly targets production. What is your next action?</v>
+
+00:02:07.150 --> 00:02:14.275
+<v Rowan>Rowan: Stop before apply. Verify scoped identity and parameters and test again in a fenced target.</v>
+
+00:02:14.625 --> 00:02:20.475
+<v Rowan>Infrastructure as code stores reviewed declarations and their dependencies.</v>
+
+00:02:20.825 --> 00:02:27.325
+<v Maya>Maya: Redraw the order of bootstrap, infrastructure, state restore, validation, and traffic promotion.</v>

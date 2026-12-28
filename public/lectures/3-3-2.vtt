@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.075
+<v Maya>Maya: Evaluate public transport VPN and private connectivity by measured service needs.</v>
+
+00:00:06.425 --> 00:00:14.025
+<v Rowan>Rowan: Redundant link icons can hide a single provider, gateway path or common customer failure domain.</v>
+
+00:00:14.375 --> 00:00:21.167
+<v Rowan>ExpressRoute. Microsoft’s dedicated private connectivity service, typically obtained through a</v>
+
+00:00:21.167 --> 00:00:25.575
+<v Rowan>connectivity provider or directly under the applicable model.</v>
+
+00:00:25.925 --> 00:00:33.660
+<v Rowan>Define eligible network paths, capacity and latency needs and whether encryption is required. Compare</v>
+
+00:00:33.660 --> 00:00:41.242
+<v Rowan>measured round-trip latency, jitter, bandwidth and failure behaviour. If using a backup VPN, ensure</v>
+
+00:00:41.242 --> 00:00:45.225
+<v Rowan>gateway and prefix support and traffic policies, and</v>
+
+00:00:45.225 --> 00:00:53.191
+<v Rowan>test withdrawal in both directions with representative demand. Cloud SKUs and coexistence requirements</v>
+
+00:00:53.191 --> 00:00:54.050
+<v Rowan>can change.</v>
+
+00:00:54.400 --> 00:00:57.275
+<v Maya>Maya: How would you validate backup capacity?</v>
+
+00:00:57.625 --> 00:01:05.275
+<v Rowan>Rowan: Site-to-site VPN. Can be fast to provision and provides encrypted tunnel traffic. Here's the trade-off.</v>
+
+00:01:05.275 --> 00:01:13.000
+<v Rowan>Internet path variation and gateway/tunnel limits. When does it fit? When measured load and latency fit.</v>
+
+00:01:13.350 --> 00:01:20.777
+<v Rowan>ExpressRoute plus recovery path. Private transport and potentially greater predictable capacity. Here's</v>
+
+00:01:20.777 --> 00:01:28.277
+<v Rowan>the trade-off. Circuit, carrier and architecture cost; encryption requires explicit design where needed.</v>
+
+00:01:28.277 --> 00:01:31.450
+<v Rowan>When does it fit? When measured requirements</v>
+
+00:01:31.450 --> 00:01:35.850
+<v Rowan>justify the service and shared dependencies are addressed.</v>
+
+00:01:36.200 --> 00:01:44.586
+<v Rowan>Synthetic targets for Alder: 30 ms p95 round trip on the primary path and 70 ms on backup, with vital</v>
+
+00:01:44.586 --> 00:01:53.139
+<v Rowan>traffic retained during failover. Measure from the branch to the actual application front door. Healthy</v>
+
+00:01:53.139 --> 00:01:56.875
+<v Rowan>BGP alone does not prove the inspected return</v>
+
+00:01:56.875 --> 00:01:58.100
+<v Rowan>path.</v>
+
+00:01:58.650 --> 00:02:05.081
+<v Maya>Maya: ExpressRoute route withdrawal fails over outbound traffic, but return packets still use the primary</v>
+
+00:02:05.081 --> 00:02:07.225
+<v Maya>through a stateful policy device.</v>
+
+00:02:07.575 --> 00:02:14.347
+<v Maya>What would you do? Compare routes and effective next hops both ways. Observe firewall state and capture</v>
+
+00:02:14.347 --> 00:02:15.925
+<v Maya>representative requests.</v>
+
+00:02:20.425 --> 00:02:28.150
+<v Rowan>Rowan: Update route preferences and inspection design as approved. Retest loss, recovery, return and return to</v>
+
+00:02:28.150 --> 00:02:31.900
+<v Rowan>the preferred path with the real service workload.</v>
+
+00:02:32.250 --> 00:02:37.300
+<v Maya>Maya: A backup tunnel is up but traffic sticks to the primary. What evidence helps?</v>
+
+00:02:37.650 --> 00:02:45.475
+<v Rowan>Rowan: Observe prefix propagation, longest-prefix matching, route attributes and forwarding, for both ends and</v>
+
+00:02:45.475 --> 00:02:47.450
+<v Rowan>address families in scope.</v>
+
+00:02:47.800 --> 00:02:52.650
+<v Rowan>Site-to-site IPsec VPN encrypts across its transport.</v>
+
+00:02:53.000 --> 00:02:59.625
+<v Maya>Maya: Explain what dual connectivity buys and identify one dependency both paths may still share.</v>

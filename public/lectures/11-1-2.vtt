@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.400
+<v Maya>Maya: Explain the obstacle you removed and the closest proof you obtained.</v>
+
+00:00:04.750 --> 00:00:11.951
+<v Rowan>Rowan: Architects need to know whether a pilot demonstrated the useful mechanism or just passed a convenient</v>
+
+00:00:11.951 --> 00:00:12.450
+<v Rowan>script.</v>
+
+00:00:12.800 --> 00:00:20.125
+<v Rowan>First useful build. Smallest artifact that exercises a required control or interaction.</v>
+
+00:00:20.475 --> 00:00:27.765
+<v Rowan>Alder engineers use Terraform’s built-in resource for a local ingress guard. They first see variable</v>
+
+00:00:27.765 --> 00:00:35.273
+<v Rowan>shape was valid even for prohibited intent, then add a resource precondition and exercise both outcomes</v>
+
+00:00:35.273 --> 00:00:36.075
+<v Rowan>separately.</v>
+
+00:00:36.425 --> 00:00:39.375
+<v Maya>Maya: How do you show your role without exaggerating?</v>
+
+00:00:39.725 --> 00:00:47.477
+<v Rowan>Rowan: Isolated local proof. Runs quickly, repeats easily and minimizes service cost. Here's the trade-off. Has</v>
+
+00:00:47.477 --> 00:00:55.005
+<v Rowan>no evidence of cloud service behavior. When does it fit? Learning the language, plan review or policy</v>
+
+00:00:55.005 --> 00:00:55.825
+<v Rowan>expression.</v>
+
+00:00:56.175 --> 00:01:03.865
+<v Rowan>Small Azure sandbox. Exercises live provider and Azure configuration. Here's the trade-off. Requires</v>
+
+00:01:03.865 --> 00:01:11.785
+<v Rowan>authorization, spend awareness, data discipline and teardown. When does it fit? The decision depends on</v>
+
+00:01:11.785 --> 00:01:14.400
+<v Rowan>the actual control or integration.</v>
+
+00:01:14.750 --> 00:01:22.119
+<v Rowan>An engineer explains what the local test established about intended input and asks a cloud platform</v>
+
+00:01:22.119 --> 00:01:27.850
+<v Rowan>owner to validate connectivity and deployment identity in a governed sandbox.</v>
+
+00:01:28.400 --> 00:01:31.925
+<v Maya>Maya: The test only passed on a workstation with old state.</v>
+
+00:01:32.275 --> 00:01:34.725
+<v Maya>How do you make the evidence portable?</v>
+
+00:01:39.225 --> 00:01:46.997
+<v Rowan>Rowan: Use pinned tools, an isolated working copy and clear reproduction steps. Record an independent run</v>
+
+00:01:46.997 --> 00:01:48.425
+<v Rowan>against each case.</v>
+
+00:01:48.775 --> 00:01:53.125
+<v Maya>Maya: The cloud test discovers unsupported behavior. What changes?</v>
+
+00:01:53.475 --> 00:02:01.050
+<v Rowan>Rowan: Revise the design assumption, experiment or decision and retain the earlier artifact with its scope.</v>
+
+00:02:01.400 --> 00:02:05.350
+<v Rowan>Describe the intended result before naming tools.</v>
+
+00:02:05.700 --> 00:02:10.900
+<v Maya>Maya: Give a before-and-after account of the build and one test you cannot run locally.</v>

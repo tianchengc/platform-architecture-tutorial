@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.088
+<v Maya>Maya: Use a scoped coaching exercise and a community of practice to spread a measurable investigation habit</v>
+
+00:00:07.088 --> 00:00:08.000
+<v Maya>across teams.</v>
+
+00:00:08.350 --> 00:00:15.353
+<v Rowan>Rowan: Architecture guidance often works through influence. A jointly tried practice can outlast a meeting</v>
+
+00:00:15.353 --> 00:00:17.900
+<v Rowan>reminder when teams see why it fits.</v>
+
+00:00:18.250 --> 00:00:24.300
+<v Rowan>Community of practice. A group of peers who share and improve a technical practice.</v>
+
+00:00:24.650 --> 00:00:32.266
+<v Rowan>Start with the delivery team’s goal of safer release. Invite operations to show how an application check</v>
+
+00:00:32.266 --> 00:00:39.662
+<v Rowan>missed branch DNS. Ask the team to propose a scoped synthetic canary. Try it once and discuss what it</v>
+
+00:00:39.662 --> 00:00:40.175
+<v Rowan>missed.</v>
+
+00:00:40.525 --> 00:00:47.900
+<v Rowan>Bring the artifact and before/after evidence to a community session and ask peers to adapt the checks.</v>
+
+00:00:48.250 --> 00:00:51.500
+<v Maya>Maya: How do you design a useful community session?</v>
+
+00:00:51.850 --> 00:00:59.094
+<v Rowan>Rowan: Peer coaching. Builds judgement and alignment. Here's the trade-off. Needs time and repeated examples.</v>
+
+00:00:59.094 --> 00:01:03.000
+<v Rowan>When does it fit? When teams own their release details.</v>
+
+00:01:03.350 --> 00:01:10.947
+<v Rowan>Mandatory minimum guard. Creates a consistent decision boundary. Here's the trade-off. May need policy</v>
+
+00:01:10.947 --> 00:01:17.575
+<v Rowan>authority and exceptions. When does it fit? When hazards justify common minimum controls.</v>
+
+00:01:17.925 --> 00:01:24.892
+<v Rowan>An architect has no operational authority. They help delivery improve a release runbook, invite</v>
+
+00:01:24.892 --> 00:01:32.298
+<v Rowan>operations to test it and write a five-minute exercise for the community. Adoption is measured in the</v>
+
+00:01:32.298 --> 00:01:34.425
+<v Rowan>next two applicable releases.</v>
+
+00:01:34.975 --> 00:01:41.326
+<v Maya>Maya: A community meeting ends with agreement to “follow best practice” but the next release lacks an East</v>
+
+00:01:41.326 --> 00:01:42.025
+<v Maya>path check.</v>
+
+00:01:42.375 --> 00:01:48.693
+<v Maya>What would you do? Ask a volunteer team to own a trial with a date and a success criterion. Show the</v>
+
+00:01:48.693 --> 00:01:51.725
+<v Maya>evidence and feed improvements into the runbook.</v>
+
+00:01:56.225 --> 00:02:01.700
+<v Rowan>Rowan: The practice becomes an artifact and a visible action teams can reuse.</v>
+
+00:02:02.050 --> 00:02:08.500
+<v Maya>Maya: A team cannot start the same check because its endpoints use a different design. What is transferable?</v>
+
+00:02:08.850 --> 00:02:15.704
+<v Rowan>Rowan: The objective, evidence quality, and rollout gate. The mechanism can vary with architecture and</v>
+
+00:02:15.704 --> 00:02:16.425
+<v Rowan>ownership.</v>
+
+00:02:16.775 --> 00:02:21.050
+<v Rowan>Invite the delivery team to propose its own safe trial.</v>
+
+00:02:21.400 --> 00:02:27.500
+<v Maya>Maya: Explain how the proposed control helps the team’s goal and which decision remains with its owner.</v>

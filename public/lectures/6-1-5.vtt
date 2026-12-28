@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.625
+<v Maya>Maya: Clarify who decides, who builds and who verifies.</v>
+
+00:00:03.975 --> 00:00:10.968
+<v Rowan>Rowan: An approval chat does not enforce a resource policy. A successful deployment also does not decide</v>
+
+00:00:10.968 --> 00:00:15.150
+<v Rowan>whether an exception exceeds the risk an owner may accept.</v>
+
+00:00:15.500 --> 00:00:22.800
+<v Rowan>Standard owner. The operating role that maintains and interprets the reusable control requirement.</v>
+
+00:00:23.150 --> 00:00:30.390
+<v Rowan>Agree on the threat scenario and applicable standard, then choose the enforcement point with platform</v>
+
+00:00:30.390 --> 00:00:37.774
+<v Rowan>and security teams. Put a testable rule in version control, stage audit coverage, run a permitted and a</v>
+
+00:00:37.774 --> 00:00:41.000
+<v Rowan>prohibited deployment, and verify behavior at</v>
+
+00:00:41.000 --> 00:00:48.340
+<v Rowan>runtime when it matters. Have the workload owner implement application checks and the named authority</v>
+
+00:00:48.340 --> 00:00:55.025
+<v Rowan>decide exceptions. Write down when a policy cannot evaluate application or runtime behavior.</v>
+
+00:00:55.375 --> 00:01:00.375
+<v Maya>Maya: How would you handle a control both platform and security teams claim to own?</v>
+
+00:01:00.725 --> 00:01:07.915
+<v Rowan>Rowan: Prevent a forbidden infrastructure change. Protects represented resource settings at deployment time.</v>
+
+00:01:07.915 --> 00:01:15.247
+<v Rowan>Here's the trade-off. False matches or unsupported resource properties need careful rollout and review.</v>
+
+00:01:15.247 --> 00:01:18.450
+<v Rowan>When does it fit? The desired boundary can be</v>
+
+00:01:18.450 --> 00:01:22.775
+<v Rowan>evaluated and tested on applicable resources.</v>
+
+00:01:23.125 --> 00:01:30.807
+<v Rowan>Test the runtime behavior. Shows a specific observable security or service result. Here's the trade-off.</v>
+
+00:01:30.807 --> 00:01:38.415
+<v Rowan>Needs representative identities, conditions and data; a single sample cannot prove broad coverage. When</v>
+
+00:01:38.415 --> 00:01:41.000
+<v Rowan>does it fit? The control depends on</v>
+
+00:01:41.000 --> 00:01:44.450
+<v Rowan>identities, network or code at runtime.</v>
+
+00:01:44.800 --> 00:01:52.066
+<v Rowan>Alder denies supported configurations that expose the Records endpoint publicly. A private build must</v>
+
+00:01:52.066 --> 00:01:59.259
+<v Rowan>pass from the release identity, a public mutation must fail, and only approved branch traffic should</v>
+
+00:01:59.259 --> 00:02:03.000
+<v Rowan>complete a live request. The platform owns the rule.</v>
+
+00:02:03.000 --> 00:02:07.525
+<v Rowan>The service owner tests record authorization separately.</v>
+
+00:02:08.075 --> 00:02:14.375
+<v Maya>Maya: A new Azure resource type is absent from the current policy rule and is needed for a service launch.</v>
+
+00:02:14.725 --> 00:02:18.450
+<v Maya>Who decides how to cover the gap and when to hold the launch?</v>
+
+00:02:22.950 --> 00:02:30.213
+<v Rowan>Rowan: The policy owner checks applicability and the platform owner selects an available enforcement pattern.</v>
+
+00:02:30.213 --> 00:02:37.405
+<v Rowan>The workload owner provides evidence; route residual risk to the authorised approver only when policy</v>
+
+00:02:37.405 --> 00:02:38.900
+<v Rowan>permits an exception.</v>
+
+00:02:39.250 --> 00:02:42.925
+<v Maya>Maya: Who observes the on-call evidence when a control fails?</v>
+
+00:02:43.275 --> 00:02:50.787
+<v Rowan>Rowan: A named operational owner monitors the signal and drives remediation. The risk authority decides</v>
+
+00:02:50.787 --> 00:02:52.900
+<v Rowan>acceptance when authorized.</v>
+
+00:02:53.250 --> 00:03:00.950
+<v Rowan>The security owner and workload owner agree on the required outcome and acceptable residual exposure.</v>
+
+00:03:01.300 --> 00:03:08.514
+<v Maya>Maya: Explain one control from standard to actual deployment and runtime verification, including who may sign</v>
+
+00:03:08.514 --> 00:03:09.425
+<v Maya>an exception.</v>

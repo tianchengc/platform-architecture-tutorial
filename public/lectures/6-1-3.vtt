@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.850
+<v Maya>Maya: Identify transport boundaries, stored copies, key access and certificate lifecycle.</v>
+
+00:00:06.200 --> 00:00:14.048
+<v Rowan>Rowan: Encryption assurances are only as actionable as the map of endpoints, identities, keys, validation and</v>
+
+00:00:14.048 --> 00:00:16.125
+<v Rowan>recovery paths behind them.</v>
+
+00:00:16.475 --> 00:00:24.180
+<v Rowan>TLS. Transport Layer Security. It protects a connection and provides authentication according to the</v>
+
+00:00:24.180 --> 00:00:25.875
+<v Rowan>applied configuration.</v>
+
+00:00:26.225 --> 00:00:33.425
+<v Rowan>Inventory client-to-edge, edge-to-app and app-to-storage channels. Use established libraries and</v>
+
+00:00:33.425 --> 00:00:40.775
+<v Rowan>approved managed protocols with correct trust and hostname validation. Map encrypted primary data,</v>
+
+00:00:40.775 --> 00:00:45.125
+<v Rowan>backups and replica access. Assign distinct identities and</v>
+
+00:00:45.125 --> 00:00:47.600
+<v Rowan>restrict access to keys.</v>
+
+00:00:47.950 --> 00:00:55.763
+<v Rowan>Rotation plans need issuance and distribution for certificates, and a verified plan for data encrypted</v>
+
+00:00:55.763 --> 00:01:03.500
+<v Rowan>under earlier key versions. Test dependent clients and restore before retiring required key material.</v>
+
+00:01:03.850 --> 00:01:08.350
+<v Maya>Maya: How would you prove rotation without interrupting high-risk workloads?</v>
+
+00:01:08.700 --> 00:01:16.401
+<v Rowan>Rowan: Provider-managed keys. Reduces operator burden. Here's the trade-off. Less direct lifecycle control and</v>
+
+00:01:16.401 --> 00:01:24.177
+<v Rowan>customer-managed policy flexibility. When does it fit? When applicable policy and operating requirements</v>
+
+00:01:24.177 --> 00:01:24.775
+<v Rowan>are met.</v>
+
+00:01:25.125 --> 00:01:32.435
+<v Rowan>Customer-managed keys. Adds control over usage permission and lifecycle. Here's the trade-off. Key</v>
+
+00:01:32.435 --> 00:01:39.671
+<v Rowan>errors or unavailable access can disrupt restore and service. When does it fit? When evidence and</v>
+
+00:01:39.671 --> 00:01:43.475
+<v Rowan>separation requirements justify the operating cost.</v>
+
+00:01:43.825 --> 00:01:51.602
+<v Rowan>Alder terminates TLS at the ingress and establishes a second validated TLS connection to the app. The</v>
+
+00:01:51.602 --> 00:01:59.456
+<v Rowan>app uses a managed storage identity. During certificate rotation, operators test that the served name,</v>
+
+00:01:59.456 --> 00:02:03.075
+<v Rowan>trust chain, east-west handshake and restore of</v>
+
+00:02:03.075 --> 00:02:05.675
+<v Rowan>historical data still work.</v>
+
+00:02:06.225 --> 00:02:11.525
+<v Maya>Maya: After cert deployment, health checks pass but internal clients reject the new issuer.</v>
+
+00:02:11.875 --> 00:02:18.689
+<v Maya>What would you do? Use the previous approved certificate if still valid and safe, or repair the approved</v>
+
+00:02:18.689 --> 00:02:23.800
+<v Maya>issuer chain and distribution. Inspect clients from each affected trust store.</v>
+
+00:02:28.300 --> 00:02:36.264
+<v Rowan>Rowan: Confirm trusted name and chain in multiple representative paths and update automation to validate issuer</v>
+
+00:02:36.264 --> 00:02:38.025
+<v Rowan>changes before rollout.</v>
+
+00:02:38.375 --> 00:02:43.575
+<v Maya>Maya: A valid certificate for an unexpected host is served. What should the client do?</v>
+
+00:02:43.925 --> 00:02:51.975
+<v Rowan>Rowan: Reject identity validation unless the configured expected name and certificate bind the intended peer.</v>
+
+00:02:52.325 --> 00:02:56.975
+<v Rowan>Protected transport ends where TLS is terminated.</v>
+
+00:02:57.325 --> 00:03:04.425
+<v Maya>Maya: Describe which hop a client’s TLS connection protects and why rotation needs a separate backup question.</v>

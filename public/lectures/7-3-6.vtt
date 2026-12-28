@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.675
+<v Maya>Maya: Verify that operators can observe, diagnose, escalate and recover a workload.</v>
+
+00:00:06.025 --> 00:00:13.825
+<v Rowan>Rowan: A service can pass feature tests while the first real outage pages an unstaffed mailbox or depends on an</v>
+
+00:00:13.825 --> 00:00:17.575
+<v Rowan>support plan the organisation has yet to purchase.</v>
+
+00:00:17.925 --> 00:00:25.182
+<v Rowan>Supportability. Ability of the assigned teams to diagnose, maintain and recover a service through</v>
+
+00:00:25.182 --> 00:00:27.800
+<v Rowan>accessible evidence and procedures.</v>
+
+00:00:28.150 --> 00:00:35.907
+<v Rowan>Inventory operational boundaries, entry contacts, on-call hours, provider entitlement and escalation</v>
+
+00:00:35.907 --> 00:00:43.974
+<v Rowan>authority. Establish service maps, logs, alerts, safe access and action-oriented playbooks. Define which</v>
+
+00:00:43.974 --> 00:00:47.775
+<v Rowan>events a receiving operator can mitigate and when</v>
+
+00:00:47.775 --> 00:00:55.795
+<v Rowan>vendor escalation is necessary. Test detection, triage, approved rollback or restore, backup integrity</v>
+
+00:00:55.795 --> 00:00:58.625
+<v Rowan>and communicating with stakeholders.</v>
+
+00:00:58.975 --> 00:01:06.903
+<v Rowan>Keep contract coverage, recovery outcomes and alert thresholds distinct. Use service-specific terms and</v>
+
+00:01:06.903 --> 00:01:08.750
+<v Rowan>measured customer paths.</v>
+
+00:01:09.100 --> 00:01:13.925
+<v Maya>Maya: What evidence supports exception-based release if one readiness check fails?</v>
+
+00:01:14.275 --> 00:01:21.927
+<v Rowan>Rowan: Provider-operated platform. Can reduce maintenance load and transfer defined platform duties. Here's the</v>
+
+00:01:21.927 --> 00:01:29.505
+<v Rowan>trade-off. Customer retains workload dependencies and can lose some diagnostic visibility. When does it</v>
+
+00:01:29.505 --> 00:01:32.375
+<v Rowan>fit? When support coverage and recovery</v>
+
+00:01:32.375 --> 00:01:34.750
+<v Rowan>evidence fit the workload.</v>
+
+00:01:35.100 --> 00:01:42.914
+<v Rowan>Customer-operated component. More control over diagnostics and changes. Here's the trade-off. Developer</v>
+
+00:01:42.914 --> 00:01:50.197
+<v Rowan>or operations team owns more staffing, lifecycle and restoration. When does it fit? When special</v>
+
+00:01:50.197 --> 00:01:52.625
+<v Rowan>requirements justify the effort.</v>
+
+00:01:52.975 --> 00:02:00.952
+<v Rowan>Alder moves record export to a managed database service. In a tabletop, a service desk alert reaches the</v>
+
+00:02:00.952 --> 00:02:08.622
+<v Rowan>right responder, who correlates a workload request ID, checks database platform status, verifies app</v>
+
+00:02:08.622 --> 00:02:12.150
+<v Rowan>credentials and opens a synthetic support case</v>
+
+00:02:12.150 --> 00:02:18.225
+<v Rowan>under the right account. A separate restore confirms the exported data is usable.</v>
+
+00:02:18.775 --> 00:02:25.657
+<v Maya>Maya: Provider status is healthy but the workload cannot authenticate, and operators lack access to the</v>
+
+00:02:25.657 --> 00:02:26.650
+<v Maya>identity logs.</v>
+
+00:02:27.000 --> 00:02:33.122
+<v Maya>What would you do? Keep internal ownership, arrange approved diagnostics access and verify</v>
+
+00:02:33.122 --> 00:02:39.924
+<v Maya>customer-controlled credential and network evidence. Escalate with timestamps and request IDs if the</v>
+
+00:02:39.924 --> 00:02:41.625
+<v Maya>platform remains suspect.</v>
+
+00:02:46.125 --> 00:02:53.489
+<v Rowan>Rowan: Repeat the drill under the receiving operator identity. Hold go-live until the expected alert,</v>
+
+00:02:53.489 --> 00:02:57.250
+<v Rowan>verification, escalation and restore paths pass.</v>
+
+00:02:57.600 --> 00:03:03.325
+<v Maya>Maya: A backup reports success but operators cannot restore. Is the handover ready?</v>
+
+00:03:03.675 --> 00:03:11.632
+<v Rowan>Rowan: Validate a usable restore end to end and address access, recovery time, data integrity and necessary</v>
+
+00:03:11.632 --> 00:03:12.825
+<v Rowan>guidance first.</v>
+
+00:03:13.175 --> 00:03:17.450
+<v Rowan>Name the owner for every layer and escalation transition.</v>
+
+00:03:17.800 --> 00:03:23.250
+<v Maya>Maya: Give the proof you require before accepting on-call ownership from the delivery team.</v>

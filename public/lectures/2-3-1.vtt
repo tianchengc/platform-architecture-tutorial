@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.775
+<v Maya>Maya: Order the work using real dependencies, evidence, risk and value.</v>
+
+00:00:05.125 --> 00:00:12.754
+<v Rowan>Rowan: A calendar becomes expensive when it sends a contractor into a rollout before support, connectivity or</v>
+
+00:00:12.754 --> 00:00:14.100
+<v Rowan>rollback is ready.</v>
+
+00:00:14.450 --> 00:00:21.350
+<v Rowan>Dependency. A prerequisite capability, asset, decision or condition needed to proceed.</v>
+
+00:00:21.700 --> 00:00:29.401
+<v Rowan>Start with outcomes and list options. Identify hard dependencies, order irreversible commitments after</v>
+
+00:00:29.401 --> 00:00:37.102
+<v Rowan>evidence, and parallelise reversible preparation where capacity allows. Choose a representative pilot,</v>
+
+00:00:37.102 --> 00:00:40.500
+<v Rowan>define operational gates and map each wave to</v>
+
+00:00:40.500 --> 00:00:44.150
+<v Rowan>funded staff, support and a rollback window.</v>
+
+00:00:44.500 --> 00:00:46.875
+<v Maya>Maya: What should a leadership roadmap show?</v>
+
+00:00:47.225 --> 00:00:54.584
+<v Rowan>Rowan: Date-led sequencing. Coordinates vendors and calendar deadlines. Here's the trade-off. Can obscure hard</v>
+
+00:00:54.584 --> 00:01:00.800
+<v Rowan>dependencies. When does it fit? When preconditions are known and tracked independently.</v>
+
+00:01:01.150 --> 00:01:08.440
+<v Rowan>Evidence-gated sequencing. Reduces scaled exposure to surprises. Here's the trade-off. Makes dates</v>
+
+00:01:08.440 --> 00:01:15.730
+<v Rowan>conditional on readiness evidence. When does it fit? When production risk or unproven dependencies</v>
+
+00:01:15.730 --> 00:01:16.400
+<v Rowan>dominate.</v>
+
+00:01:16.750 --> 00:01:23.385
+<v Rowan>Alder can inventory branches and confirm commercial terms in parallel. Out-of-band access and</v>
+
+00:01:23.385 --> 00:01:30.662
+<v Rowan>independent monitoring are hard prerequisites for the router pilot. Funding for the remaining branches</v>
+
+00:01:30.662 --> 00:01:34.800
+<v Rowan>is released only after the pilot completes initial checks,</v>
+
+00:01:34.800 --> 00:01:38.025
+<v Rowan>rollback and successful client traffic.</v>
+
+00:01:38.575 --> 00:01:44.700
+<v Maya>Maya: The calendar says countrywide deployment next week, but remote rollback still needs the path being</v>
+
+00:01:44.700 --> 00:01:45.200
+<v Maya>changed.</v>
+
+00:01:45.550 --> 00:01:51.919
+<v Maya>What would you do? Hold rollout, fix or prove a separate recovery path, and communicate the decision</v>
+
+00:01:51.919 --> 00:01:53.575
+<v Maya>owner and schedule effect.</v>
+
+00:01:58.075 --> 00:02:04.225
+<v Rowan>Rowan: Repeat the pilot with the original path unavailable before opening another wave.</v>
+
+00:02:04.575 --> 00:02:07.450
+<v Maya>Maya: Who owns the go decision after a pilot?</v>
+
+00:02:07.800 --> 00:02:15.300
+<v Rowan>Rowan: The named accountable decision owner uses technical and service evidence within delegated authority.</v>
+
+00:02:15.650 --> 00:02:20.150
+<v Rowan>Separate what must happen first from what can run in parallel.</v>
+
+00:02:20.500 --> 00:02:25.125
+<v Maya>Maya: Sketch a three-wave roadmap and explain which checks are hard gates and why.</v>

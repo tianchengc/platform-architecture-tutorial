@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.247
+<v Maya>Maya: Create a compact incident update with user impact, current action, explicit uncertainty, and an agreed</v>
+
+00:00:07.247 --> 00:00:08.100
+<v Maya>next update.</v>
+
+00:00:08.450 --> 00:00:15.762
+<v Rowan>Rowan: People need a reliable basis for escalation and workarounds. A speculative recovery time becomes a</v>
+
+00:00:15.762 --> 00:00:18.150
+<v Rowan>commitment they may plan around.</v>
+
+00:00:18.500 --> 00:00:25.100
+<v Rowan>Update cadence. An agreed interval or schedule for public or internal incident messages.</v>
+
+00:00:25.450 --> 00:00:32.757
+<v Rowan>The communications lead pulls time-stamped facts from the log. Draft external-facing messages in terms</v>
+
+00:00:32.757 --> 00:00:40.136
+<v Rowan>of the impaired task and safe workaround, and internal messages with roles, test evidence, and decision</v>
+
+00:00:40.136 --> 00:00:43.575
+<v Rowan>timing. Include an early-update trigger if scope</v>
+
+00:00:43.575 --> 00:00:46.875
+<v Rowan>or the recommendation changes materially.</v>
+
+00:00:47.225 --> 00:00:50.525
+<v Maya>Maya: How do you protect personal data in a broad update?</v>
+
+00:00:50.875 --> 00:00:58.412
+<v Rowan>Rowan: Scheduled updates. Reduces repeated status requests and aligns stakeholders. Here's the trade-off.</v>
+
+00:00:58.412 --> 00:01:06.025
+<v Rowan>Consumes time during a tight response. When does it fit? When impact lasts beyond initial response.</v>
+
+00:01:06.375 --> 00:01:13.848
+<v Rowan>Event-driven alerts. Get major changes to people quickly. Here's the trade-off. Silence can be mistaken</v>
+
+00:01:13.848 --> 00:01:19.000
+<v Rowan>for recovery. When does it fit? As a complement to a scheduled cadence.</v>
+
+00:01:19.350 --> 00:01:27.630
+<v Rowan>09:15 Toronto. Some East users cannot complete Record Lookup. Operations paused expansion and is</v>
+
+00:01:27.630 --> 00:01:36.428
+<v Rowan>checking the private resolver path. Recovery time is still unknown. Use the approved manual intake for</v>
+
+00:01:36.428 --> 00:01:41.000
+<v Rowan>urgent work. Next update at 09:25 or earlier if scope</v>
+
+00:01:41.000 --> 00:01:42.550
+<v Rowan>changes.</v>
+
+00:01:43.100 --> 00:01:49.325
+<v Maya>Maya: A first update says “resolved in five minutes” because a change took five minutes in staging.</v>
+
+00:01:49.675 --> 00:01:56.075
+<v Maya>What would you do? Replace the estimate with the next evidence milestone and the next update time.</v>
+
+00:02:00.575 --> 00:02:07.450
+<v Rowan>Rowan: Stakeholders can act without treating a change execution estimate as a recovery guarantee.</v>
+
+00:02:07.800 --> 00:02:12.300
+<v Maya>Maya: People report that West is now affected. How does the cadence change?</v>
+
+00:02:12.650 --> 00:02:19.855
+<v Rowan>Rowan: Review the evidence urgently and publish an early scope update with any changed user guidance, then</v>
+
+00:02:19.855 --> 00:02:21.675
+<v Rowan>confirm the next cadence.</v>
+
+00:02:22.025 --> 00:02:24.925
+<v Rowan>Use timestamps and measured scope.</v>
+
+00:02:25.275 --> 00:02:31.825
+<v Maya>Maya: Write for the reader who needs one decision now. Share evidence and unknowns without burying the action.</v>

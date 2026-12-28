@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.950
+<v Maya>Maya: Require support evidence before transferring day-to-day responsibility.</v>
+
+00:00:05.300 --> 00:00:13.090
+<v Rowan>Rowan: A working deployment can become a sustained reliability problem if diagnostic and response paths live</v>
+
+00:00:13.090 --> 00:00:15.250
+<v Rowan>only with project engineers.</v>
+
+00:00:15.600 --> 00:00:23.158
+<v Rowan>Operational readiness. Evidence that responders can observe, diagnose, mitigate and coordinate the</v>
+
+00:00:23.158 --> 00:00:23.775
+<v Rowan>service.</v>
+
+00:00:24.125 --> 00:00:31.692
+<v Rowan>Upload alert references, dashboards, runbooks, access instructions, vendor contacts, backup and recovery</v>
+
+00:00:31.692 --> 00:00:39.042
+<v Rowan>details, and known limitations. Walk an operator through a synthetic incident, then have the operator</v>
+
+00:00:39.042 --> 00:00:42.025
+<v Rowan>run it without the project team. Document</v>
+
+00:00:42.025 --> 00:00:50.326
+<v Rowan>emergency authority and support hours; service owner and operations accept residual gaps or keep a named</v>
+
+00:00:50.326 --> 00:00:52.800
+<v Rowan>owner with a dated remediation.</v>
+
+00:00:53.150 --> 00:00:56.050
+<v Maya>Maya: What would an exit from joint support require?</v>
+
+00:00:56.400 --> 00:01:03.281
+<v Rowan>Rowan: Fixed readiness gate. Makes acceptance clear and auditable. Here's the trade-off. Can overburden</v>
+
+00:01:03.281 --> 00:01:08.800
+<v Rowan>low-risk changes. When does it fit? New critical service or new support team.</v>
+
+00:01:09.150 --> 00:01:16.356
+<v Rowan>Time-bound joint support. Transfers knowledge through real signals. Here's the trade-off. Can mask</v>
+
+00:01:16.356 --> 00:01:22.900
+<v Rowan>permanent responsibility gaps. When does it fit? Use only with owner and exit conditions.</v>
+
+00:01:23.250 --> 00:01:30.571
+<v Rowan>Before Alder’s pilot ends, a synthetic dependency failure pages the intake operator. They locate the</v>
+
+00:01:30.571 --> 00:01:37.891
+<v Rowan>service dashboard, check queue age, use a scoped account and confirm a known replay. The development</v>
+
+00:01:37.891 --> 00:01:41.625
+<v Rowan>team observes, and the service owner signs once the</v>
+
+00:01:41.625 --> 00:01:45.500
+<v Rowan>escalation is independently demonstrated.</v>
+
+00:01:46.050 --> 00:01:50.775
+<v Maya>Maya: The project links to a vendor portal unavailable to on-call staff.</v>
+
+00:01:51.125 --> 00:01:54.250
+<v Maya>Is a link enough for operational acceptance?</v>
+
+00:01:58.750 --> 00:02:06.785
+<v Rowan>Rowan: Provision required access or agree a working escalation and run a timed handoff test. Assign and track</v>
+
+00:02:06.785 --> 00:02:08.675
+<v Rowan>any temporary ownership.</v>
+
+00:02:09.025 --> 00:02:12.975
+<v Maya>Maya: Only the project team can recover a queue. What should happen?</v>
+
+00:02:13.325 --> 00:02:20.875
+<v Rowan>Rowan: Transfer scoped capability and rehearse, or set dated joint ownership rather than closing acceptance.</v>
+
+00:02:21.225 --> 00:02:26.525
+<v Rowan>Operations must accept a service it can observe and change safely.</v>
+
+00:02:26.875 --> 00:02:33.925
+<v Maya>Maya: Define an operational acceptance check with a trigger, responder, evidence and escalation threshold.</v>

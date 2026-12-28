@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.400
+<v Maya>Maya: Choose between patching in place and replacing a versioned instance.</v>
+
+00:00:04.750 --> 00:00:12.306
+<v Rowan>Rowan: An approved image can lag an urgent fix, and in-place updates can diverge. The control is the whole</v>
+
+00:00:12.306 --> 00:00:14.825
+<v Rowan>release and verification process.</v>
+
+00:00:15.175 --> 00:00:21.900
+<v Rowan>Golden image. An approved baseline with owner, version, build inputs and test evidence.</v>
+
+00:00:22.250 --> 00:00:29.140
+<v Rowan>Build the baseline, test boot and application health, publish an exact version, and roll out a small</v>
+
+00:00:29.140 --> 00:00:36.237
+<v Rowan>group first. For replacement, wait for readiness, direct new work to the candidate, drain old work, and</v>
+
+00:00:36.237 --> 00:00:39.200
+<v Rowan>verify remote state. For in-place patching,</v>
+
+00:00:39.200 --> 00:00:46.910
+<v Rowan>sequence instances within the availability budget and verify installed versions. Rollback is only safe</v>
+
+00:00:46.910 --> 00:00:52.050
+<v Rowan>if old application binaries still work with data and schema changes.</v>
+
+00:00:52.400 --> 00:00:55.775
+<v Maya>Maya: What would you check before restoring a previous release?</v>
+
+00:00:56.125 --> 00:01:03.041
+<v Rowan>Rowan: Patch a legacy guest in place. Preserves licensed local state and vendor procedures. Here's the</v>
+
+00:01:03.041 --> 00:01:10.540
+<v Rowan>trade-off. Reboot, variance and rollback complexity. When does it fit? Replacement is not yet supported</v>
+
+00:01:10.540 --> 00:01:13.525
+<v Rowan>and the vendor has a tested patch method.</v>
+
+00:01:13.875 --> 00:01:20.815
+<v Rowan>Replace versioned replicas. Lets operations correlate state with a tested artifact. Here's the</v>
+
+00:01:20.815 --> 00:01:28.347
+<v Rowan>trade-off. Requires separate durable state and compatible transitions. When does it fit? Instances are</v>
+
+00:01:28.347 --> 00:01:31.300
+<v Rowan>reproducible and traffic can be drained.</v>
+
+00:01:31.650 --> 00:01:39.223
+<v Rowan>Alder uses a canary, meaning a small first rollout, on the API. Promotion requires a tested start,</v>
+
+00:01:39.223 --> 00:01:45.250
+<v Rowan>request replay, logs and working rollback against the current database schema.</v>
+
+00:01:45.800 --> 00:01:52.556
+<v Maya>Maya: The new API image changes the schema and its health check passes. The previous version cannot write to</v>
+
+00:01:52.556 --> 00:01:53.550
+<v Maya>the new schema.</v>
+
+00:01:53.900 --> 00:01:57.675
+<v Maya>Can you use image rollback as the only recovery plan?</v>
+
+00:02:02.175 --> 00:02:09.498
+<v Rowan>Rowan: No. Use a backwards-compatible expansion then cleanup if feasible. Rehearse data repair or forward</v>
+
+00:02:09.498 --> 00:02:15.925
+<v Rowan>recovery, and document the point where rollback requires more than replacing software.</v>
+
+00:02:16.275 --> 00:02:22.650
+<v Maya>Maya: An emergency patch was applied manually. How do you avoid reintroducing the weakness next week?</v>
+
+00:02:23.000 --> 00:02:29.650
+<v Rowan>Rowan: Record the exception, update and test the baseline image, and reconcile running versions.</v>
+
+00:02:30.000 --> 00:02:35.725
+<v Rowan>Patch the operating systems and runtimes for which your team is responsible.</v>
+
+00:02:36.075 --> 00:02:42.000
+<v Maya>Maya: State who patches each layer, what promotion checks prove, and when rollback becomes unsafe.</v>

@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.850
+<v Maya>Maya: Separate change propagation, password verification and app permissions.</v>
+
+00:00:05.200 --> 00:00:11.350
+<v Rowan>Rowan: Repairing the wrong identity path can lengthen a branch or cloud sign-in incident.</v>
+
+00:00:11.700 --> 00:00:19.075
+<v Rowan>Active Directory. An on-premises directory that can provide domain identity and authentication.</v>
+
+00:00:19.425 --> 00:00:26.842
+<v Rowan>Identify the sync engine and current authentication method. If only new changes are missing, inspect</v>
+
+00:00:26.842 --> 00:00:34.334
+<v Rowan>connector health, scope, object errors and propagation status. If sign-in fails, trace cloud logs and</v>
+
+00:00:34.334 --> 00:00:37.375
+<v Rowan>the appropriate password validation path.</v>
+
+00:00:37.375 --> 00:00:44.766
+<v Rowan>Pass-through authentication can use on-premises agents, and federated sign-in depends on its identity</v>
+
+00:00:44.766 --> 00:00:45.425
+<v Rowan>provider.</v>
+
+00:00:45.775 --> 00:00:49.100
+<v Rowan>Examine resource-side access separately.</v>
+
+00:00:49.450 --> 00:00:52.375
+<v Maya>Maya: How would you rehearse identity recovery?</v>
+
+00:00:52.725 --> 00:00:59.892
+<v Rowan>Rowan: Cloud verification with password hash sync. Can reduce on-prem validation dependency during cloud</v>
+
+00:00:59.892 --> 00:01:07.428
+<v Rowan>sign-in. Here's the trade-off. New directory and password changes depend on synchronisation. When does</v>
+
+00:01:07.428 --> 00:01:10.900
+<v Rowan>it fit? When security and workload requirements</v>
+
+00:01:10.900 --> 00:01:12.200
+<v Rowan>permit.</v>
+
+00:01:12.550 --> 00:01:20.205
+<v Rowan>Pass-through or federation. Supports selected on-prem validation or identity capabilities. Here's the</v>
+
+00:01:20.205 --> 00:01:28.013
+<v Rowan>trade-off. Adds agent or identity-provider availability and operational dependencies. When does it fit?</v>
+
+00:01:28.013 --> 00:01:31.575
+<v Rowan>When requirements justify the extra dependency.</v>
+
+00:01:31.925 --> 00:01:39.417
+<v Rowan>New Alder employee Sam appears in Active Directory but no cloud account is available after normal</v>
+
+00:01:39.417 --> 00:01:46.986
+<v Rowan>propagation time. Existing employees using cloud password verification still sign in. Compare sync</v>
+
+00:01:46.986 --> 00:01:50.925
+<v Rowan>health and the new object’s scope and errors before</v>
+
+00:01:50.925 --> 00:01:53.250
+<v Rowan>blaming the sign-in path.</v>
+
+00:01:53.800 --> 00:01:59.150
+<v Maya>Maya: Existing and new users cannot sign in while their mapped cloud objects are visible.</v>
+
+00:01:59.500 --> 00:02:06.183
+<v Maya>What would you do? Identify configured authentication mode and check its verification health, then</v>
+
+00:02:06.183 --> 00:02:09.525
+<v Maya>inspect the sign-in logs and app policy evidence.</v>
+
+00:02:14.025 --> 00:02:21.553
+<v Rowan>Rowan: Recover or fail over the supported identity path under procedure and confirm scope, token and user</v>
+
+00:02:21.553 --> 00:02:23.550
+<v Rowan>access with test accounts.</v>
+
+00:02:23.900 --> 00:02:29.900
+<v Maya>Maya: After a branch WAN failure, some federated users cannot authenticate. What should you check?</v>
+
+00:02:30.250 --> 00:02:37.722
+<v Rowan>Rowan: Trace reachability and health for the federation service and its dependencies. Confirm other modes and</v>
+
+00:02:37.722 --> 00:02:40.725
+<v Rowan>existing tokens before broad conclusions.</v>
+
+00:02:41.075 --> 00:02:44.450
+<v Rowan>Directory synchronisation propagates state.</v>
+
+00:02:44.800 --> 00:02:50.638
+<v Maya>Maya: Name the different evidence you would collect for a stale user object and a service-wide sign-in</v>
+
+00:02:50.638 --> 00:02:51.125
+<v Maya>failure.</v>

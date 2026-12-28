@@ -1,55 +1,72 @@
 ---
 interface Props {
   id: string;
+  scope?: string;
 }
-const { id } = Astro.props;
+const { id, scope = 'curriculum' } = Astro.props;
+const inputId = scope === 'curriculum' ? 'check-' + id : 'check-' + scope + '-' + id;
 ---
-<input type="checkbox" id={'check-' + id} data-curriculum={id} />
-<label for={'check-' + id}><slot /></label>
+<input type="checkbox" id={inputId} data-progress-scope={scope} data-progress-id={id} />
+<label for={inputId}><slot /></label>
 <script>
-  const key = 'platform-architecture-curriculum-v1';
+  const prefix = 'platform-architecture-';
+  const inputSelector = 'input[data-progress-scope][data-progress-id]';
+  const unsaved = new Map<string, Set<string>>();
+  const keyFor = (scope: string) => prefix + scope + '-v1';
 
-  function savedTopics(): Set<string> {
+  function savedChecks(scope: string): Set<string> {
+    const pending = unsaved.get(scope);
+    if (pending) return new Set(pending);
     try {
-      const value = JSON.parse(localStorage.getItem(key) || '[]');
+      const value = JSON.parse(localStorage.getItem(keyFor(scope)) || '[]');
       if (Array.isArray(value)) return new Set(value.filter((id) => typeof id === 'string'));
     } catch {}
     return new Set();
   }
 
-  let topics = savedTopics();
-  function showTopics() {
-    const checks = [...document.querySelectorAll<HTMLInputElement>('input[data-curriculum]')];
-    for (const check of checks) check.checked = topics.has(check.dataset.curriculum || '');
-    const total = document.getElementById('checklist-count');
-    if (total) total.textContent = String(checks.filter((check) => check.checked).length);
+  function showChecks() {
+    const counts = new Map<string, number>();
+    const checkedByScope = new Map<string, Set<string>>();
+    for (const check of document.querySelectorAll<HTMLInputElement>(inputSelector)) {
+      const { progressScope: scope, progressId: id } = check.dataset;
+      if (!scope || !id) continue;
+      if (!checkedByScope.has(scope)) checkedByScope.set(scope, savedChecks(scope));
+      check.checked = checkedByScope.get(scope)!.has(id);
+      if (check.checked) counts.set(scope, (counts.get(scope) ?? 0) + 1);
+    }
+    for (const output of document.querySelectorAll<HTMLOutputElement>('[data-progress-count]')) {
+      const scope = output.dataset.progressCount ?? 'curriculum';
+      const value = String(counts.get(scope) ?? 0);
+      if (output.value !== value) output.value = value;
+    }
   }
 
   document.addEventListener('change', (event) => {
     const target = event.target;
-    if (!(target instanceof HTMLInputElement) || !target.dataset.curriculum) return;
-    const id = target.dataset.curriculum;
-    if (target.checked) topics.add(id);
-    else topics.delete(id);
-    try { localStorage.setItem(key, JSON.stringify([...topics])); } catch {
-      const status = document.querySelector('[data-progress-storage]');
-      if (status) status.textContent = 'Your browser blocked storage. These checks will reset when you leave.';
+    if (!(target instanceof HTMLInputElement) || !target.matches(inputSelector)) return;
+    const { progressScope: scope, progressId: id } = target.dataset;
+    if (!scope || !id) return;
+    const checked = savedChecks(scope);
+    if (target.checked) checked.add(id);
+    else checked.delete(id);
+    let message = '';
+    try {
+      localStorage.setItem(keyFor(scope), JSON.stringify([...checked]));
+      unsaved.delete(scope);
+    } catch {
+      unsaved.set(scope, checked);
+      message = 'Your browser blocked storage. These checks will reset when you leave.';
     }
-    showTopics();
+    for (const status of document.querySelectorAll<HTMLElement>('[data-progress-storage]')) {
+      if ((status.dataset.progressStorage || 'curriculum') === scope) status.textContent = message;
+    }
+    showChecks();
   });
 
   window.addEventListener('storage', (event) => {
-    if (event.key !== key && event.key !== null) return;
-    topics = savedTopics();
-    showTopics();
+    if (event.key === null || event.key.startsWith(prefix)) showChecks();
   });
-  document.addEventListener('astro:page-load', () => {
-    topics = savedTopics();
-    showTopics();
-  });
-  window.addEventListener('pageshow', () => {
-    topics = savedTopics();
-    showTopics();
-  });
-  showTopics();
+  document.addEventListener('astro:page-load', showChecks);
+  window.addEventListener('pageshow', showChecks);
+  showChecks();
 </script>

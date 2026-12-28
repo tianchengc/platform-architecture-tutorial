@@ -1,0 +1,229 @@
+{
+  "1": [
+    "We have a delayed audit event. Before Alder changes the collection path, who needs that event and what do they do with it?",
+    "I can see a workload change here and a shared platform decision. Which part belongs with the workload team?",
+    "I want that temporary design on its own page, with enough detail to show where the old and new paths overlap.",
+    "If another architect reads this decision in six months, what evidence will explain why Alder tried the collector?",
+    "A hundred rows sounds encouraging. What would convince you that the archive received the same events the branch generated?",
+    "How would you put that lesson into a rule another team could test, including a way out of a temporary exception?",
+    "Let’s run the review out loud. What should I put on the whiteboard, and which decision do I bring to the release owner?"
+  ],
+  "2": [
+    "Let’s take the Records team’s first request. What do they need the platform to provide before they can own the application?",
+    "Can you sketch the organization first? I want to see where shared platform subscriptions sit relative to the workload environments.",
+    "I’ve got a deployment identity and a target. Walk me through who grants the action and where a policy can still block it.",
+    "Move over to the network drawing and mark the handoff between the shared hub and the Records team’s spoke.",
+    "The deployment finished, but campus users time out. How does the team localize the handoff that failed?",
+    "I’d like to see the receipt for a new subscription. What evidence would let the workload owner accept it?",
+    "Let’s take the drawings away. Can I explain how a deployment gets authorized and how a branch request reaches the app?"
+  ],
+  "3": [
+    "The Records team needs another test environment. What should the delivery receipt tell them about what they’re getting and who runs it?",
+    "Let’s make a single change to the retention requirement and follow how the planning tool turns it into proposed operations.",
+    "The plan mentions a resource address and the cloud has its own identifier. Where can I check that they refer to the same object?",
+    "The team can choose Terraform or Bicep. What does that choice change for the people releasing and supporting the platform contract?",
+    "Let’s assume the recovery environment is empty. Which pieces have to come back before we can say the service was rebuilt?"
+  ],
+  "4": [
+    "Can we walk through what happens when an approved configuration meets live infrastructure that has changed since the preview?",
+    "I’d like to separate the identity the pipeline uses from the rules it must satisfy. Where does each check occur?",
+    "The nightly comparison flags a setting. What should we read alongside the reported difference before deciding what to change?",
+    "That workspace already receives events from several branches. How do we bring it under management without disrupting the consumers?",
+    "So far we’ve seen one inventory and one adoption. Put them together into a rollout the rest of the platform can use."
+  ],
+  "5": [
+    "Alder’s branch dashboard is green. Let’s translate the ticket into one specific Records request that we can follow from the laptop.",
+    "Can we trace what each device does before comparing models? I want to know where switching ends and routed policy begins.",
+    "Start at the switch port and get me to the first application frame. Where do identity, naming and the local gateway fit?",
+    "Now move the caller to a branch or the listener to Azure. Which handoffs change while the method stays the same?",
+    "We know the forward firewall allowed the flow. Let’s follow the listener’s reply to the point that owns the connection state.",
+    "A spare uplink sounds reassuring. How would you put numbers and a failure test behind the claim that it protects the service?"
+  ],
+  "6": [
+    "Let’s keep Alder Records on the page and identify the workloads that depend on its compute and storage together.",
+    "The legacy process needs its own environment. Show me what the hypervisor provides and what changes if the workload moves into a container.",
+    "Put the disk, the share and the object service side by side and give me one realistic call to each.",
+    "The standby is current. What would tell us whether Alder could recover an earlier, clean copy after a bad write?",
+    "At cutover, how do we protect new writes while the team decides whether it can still switch back to the source?"
+  ],
+  "7": [
+    "After the recovery rehearsal, I’d like to follow one request and mark which security decisions the evidence actually supports.",
+    "A staff member can sign in and still be denied a record. Walk me through where that second decision lives.",
+    "The supplier is asking for more time. What would make continued access a bounded decision Alder can revisit?",
+    "The supplier has a broad availability commitment. Which recovery result does the Records owner still need to see?",
+    "Can we close one finding together? I want a reviewer to be able to repeat the observation and reach the same conclusion."
+  ],
+  "8": [
+    "The intake page timed out and we don’t know whether the record committed. Which recovery clocks should the incident team start tracking?",
+    "The backup has a green check. Walk me through a restore exercise that proves someone can use the recovered service.",
+    "This is the part where a sensible client retry can add to a larger problem. Let’s trace the work one request triggers.",
+    "The service is responding again. Which observations let the incident lead hand it back, and what action stays open?"
+  ],
+  "9": [
+    "Before we put a migration date on the calendar, can we list the intake dependencies the team could accidentally leave behind?",
+    "Let’s work backwards from a proven rollback and leave enough time to stop without using the entire outage window.",
+    "The quietest branch would be convenient for a pilot. Which customer paths could that choice fail to exercise?",
+    "Who accepts the service after go-live, and what evidence should be in hand before the old path is retired?"
+  ],
+  "10": [
+    "Alder has a supplier and a cloud bill. Let’s pin down the outcome those costs are meant to support.",
+    "How would we write the acceptance clause so two suppliers can run the same test and we can compare their results?",
+    "One bidder brings an architecture slide and the other brings test records. How do those earn different scores?",
+    "When an urgent supplier change carries a recurring fee, who decides whether the short-term repair becomes part of the contract?",
+    "Walk me through the bill from units and rates. I want to see what actually moves the total.",
+    "The shared service already has a price. What allocation rule would let both teams predict their share and challenge it if needed?",
+    "An expense went down between months. Can we check whether the cost per successful unique record moved in the same direction?",
+    "The standby savings look real. What happens when we put the added restore time beside the supplier’s acceptance commitment?"
+  ],
+  "11": [
+    "Before anyone opens a network tool, what is the East branch user trying to do, and what can West tell us?",
+    "The branch comparison gives us a starting point. Which small check would separate a resolver failure from an application failure?",
+    "The next wave is eight minutes away in the exercise. Who should pause it, and what should they tell the room?",
+    "The rollback command tells me what the operator ran. Before calling this recovered, I want to see the East branch user’s result.",
+    "Delivery and operations disagree about the release gate. How would you get them to agree on the evidence without dismissing either concern?"
+  ],
+  "12": [
+    "The test copy works. Which unresolved question about the two-branch rollout could still change what Alder does next?",
+    "The team has a Terraform plan. Which part can the local guard verify, and what must the release team still demonstrate?",
+    "Could an assistant help us navigate a busy incident without getting authority to change the system? Give it a job we can evaluate.",
+    "One branch starts failing halfway through the pilot. What do you ask for in the first update while the technical lead investigates?",
+    "You have thirty minutes and a blank sheet. What should the panel be able to understand from the final drawing and decision?"
+  ],
+  "13": [
+    "The phrase improved reliability sounds impressive. Can you turn it into a short review answer whose result we could actually test?",
+    "I also want to hear who took which decision. How do you make your own contribution clear without speaking for the other teams?",
+    "Two faults were caught in the rehearsal. Which denominator and comparison make that number meaningful to a skeptical reviewer?",
+    "The East evidence is good. What happens when a reviewer asks whether it applies to West as well?",
+    "I’ll play the reviewer. I’ve heard the rehearsal passed, and I’m tempted to promise uninterrupted service during the next cutover."
+  ],
+  "14": [
+    "The chair gives you thirty seconds instead of five minutes. What would you keep in the shortest version of the same decision?",
+    "Now change the audience. The operator and executive have the same test result, and each needs it for a different decision.",
+    "Let’s put it in writing. What should the reader be able to approve after the first few lines of the memo?",
+    "East gave us enough evidence for another pilot. How would you represent what we know and what could stop the next stage?",
+    "Can we rehearse the same handoff for an executive, an operations reviewer and the delivery lead, keeping the result consistent?"
+  ],
+  "15": [
+    "Start with a submitted case and its confirmation. How does this one journey tell us what the architecture is accountable for?",
+    "If cases pile up after submission, where should we look for the delay along the path from intake to result?",
+    "Both estates use the same addresses. What would you verify before joining their networks and discovering which records belong where?",
+    "Keep an old case number on the drawing as the data moves. It should still lead staff to the right record and attachments.",
+    "Each team keeps creating an intake environment by hand. Which parts would make sense to turn into a service the platform supports?",
+    "The facility exit has a hard date. How do we translate that timetable into service moves, retirements and checks the branches can see?"
+  ],
+  "16": [
+    "Two teams own parts of branch intake and an architect proposes a common path. Who has the authority to make the choice?",
+    "The principal wants a routing pilot while the team is busy with an incident. How could they influence the timing and scope?",
+    "If you started next Monday, whose view of the intake service would you need before choosing a first improvement?",
+    "Can we apply the same evidence standard to a career plan? What should a learner prove at the next level of responsibility?",
+    "Let’s make that goal something a mentor can actually review in four weeks, using evidence from one bounded piece of work."
+  ],
+  "17": [
+    "I’d like to use the same case in two drawings. Which information belongs in the logical view, and when do we need physical detail?",
+    "A stakeholder asks for secure and fast. How do we give them one acceptance scenario that says clearly whether the design meets it?",
+    "The team wants a single slide that explains the design and enforces it. Which artifacts should carry those responsibilities?",
+    "A routine namespace change and a new inspection route turn up in the same review queue. How would you decide how much scrutiny each needs?",
+    "Where can an automated policy give us a dependable result, and which part of this design still needs an accountable human reviewer?"
+  ],
+  "18": [
+    "The partner knows the device fleet and Alder owns the service outcome. What should each side be able to decide during the refresh?",
+    "When a partner starts the first branch pilot, what should Alder see in the logs and who can tell them to stop?",
+    "Several tasks could start tomorrow. Draw the dependencies that decide which ones can safely run in parallel.",
+    "Can you show what the three-year totals buy in terms of coverage and capability, and which costs depend on the option?",
+    "I’d challenge that single estimate before budgeting. Show which quantities came from inventory and which rates or approvals are still assumptions.",
+    "The access rule exceptions keep taking engineering time. How do we show that debt alongside the refresh investment?",
+    "Put yourself in front of the service owner. Which pieces of pilot evidence and commercial information make your recommendation actionable?",
+    "The supplier offers six early maintenance windows, but verification capacity is scarce. Which constraint should decide what Alder books?"
+  ],
+  "19": [
+    "Let’s pin this failure to one Alder branch client. Which details let us follow the same request instead of troubleshooting a generic outage?",
+    "Show us the first frame on the local link before moving outward. I want to see how its purpose differs from the IP packet inside.",
+    "Draw both routes to Azure. What do we gain from private circuit connectivity, and what does the encrypted fallback still need to prove?",
+    "The resolver handed back the expected private address. Which observations will tell us whether the request gets through policy and reaches the app?",
+    "I see the directory objects in the cloud. What else do we need to observe to know how a user actually signs in?",
+    "A generated configuration could be valid and still cut off branch DNS. How do we prove the behavior on one site first?",
+    "Give the incident lead a short explanation with the user impact first, then the observed failure and the next decision.",
+    "The correct address survives the preferred-path failure. Where should we look for the reply before calling the fallback usable?"
+  ],
+  "20": [
+    "The dashboards look healthy. What could a date in the asset inventory reveal that today’s forwarding checks wouldn’t show?",
+    "End of orders, end of software maintenance, and end of support are different milestones. Which one controls the upgrade plan?",
+    "Put the support milestone on a calendar and show how much time the pilot and rollout actually consume.",
+    "Two devices list the same target release. What would you check before assuming the upgrade works the same on both?",
+    "The team has backed up the configuration in Git. What else would a responder need to put a failed device back in service?",
+    "Can we check the feature licence and the support contract separately? Losing one may affect a different part of the design.",
+    "What would you tell the service owner this week about which group can go to pilot and which gap might hold it?",
+    "The branch pair usually shares traffic. What should the operator verify on the surviving device before taking the first one out?"
+  ],
+  "21": [
+    "Let’s sketch the Records application before choosing any Azure products. Which parts have different users, inputs and support responsibilities?",
+    "The importer needs a kernel driver and the web API has a different constraint. What does each team end up operating?",
+    "An object read, a shared file and a relational update look different to the caller. Walk through the service choices and their failure modes.",
+    "Keep the public status page and private Records paths separate on the diagram. Then point to the authorization checks that remain."
+  ],
+  "22": [
+    "West can complete a lookup while East times out. What should each telemetry source be able to tell us about that difference?",
+    "The chart says there’s an error rate. I’d like to see which branch, time window and observations went into it.",
+    "East met the threshold and Azure recorded an alert. Where can that sequence still break before an engineer sees a page?",
+    "I can see the appeal of keeping every event. What should the on-call team retain, and who takes responsibility for the rest?"
+  ],
+  "23": [
+    "The stage environment should resemble production where it matters. How do we promote shared intent and keep each environment’s real differences visible?",
+    "A portal that accepts a request feels like progress. What does the person who requested it need before they can actually begin work?",
+    "More teams used the supported path this month. Which observation would tell us whether they also got a better outcome?",
+    "Walk through what the local Terraform and JSON exercise demonstrates, then hand the cloud-specific claims to a live Azure test.",
+    "The drill reports a wrong binding. What evidence should we gather before fixing it, and how would we prove the service is back?"
+  ],
+  "24": [
+    "Imagine the reviewer has only the failed output from Session 23. What else do they need to reproduce the problem?",
+    "The note says Terraform was green. Can you show what the command demonstrated and where that observation stops?",
+    "The proposal looks right, but the runtime still uses the wrong link. Which boundary should we repair and then test?",
+    "We’ve found the failure. I’d like to leave the team with one change they can own and verify in the next delivery.",
+    "Put the whole handoff on one page. What would let an operator who missed the exercise take the next decision?"
+  ],
+  "25": [
+    "The design review asks about encryption, network access and audit evidence. Let’s tie each of those questions to the same Records workload.",
+    "Start with the client’s trust of the ingress certificate, then follow the connection past termination and mark the next place to verify TLS.",
+    "A renewed certificate can work for one client and fail for another. What should we test before the old one expires?",
+    "Staff need the front end, and the app needs storage and one update destination. How do those needs translate into specific allowed flows?",
+    "The assessor found that three legacy origins can reach a public data endpoint. What belongs in the finding and the closure test?",
+    "When requirements come from a regulator or policy owner, who determines what applies, and what evidence does the architect need to show?",
+    "Give me the short design handoff. Show how the transport, stored copies and egress checks support the intended protection.",
+    "The connector is meant to reach just one destination. What would show that an ordinary settings change couldn’t expand that access silently?"
+  ],
+  "26": [
+    "A deployment goes live and sign-in starts failing. Which different decisions does that one alarm put in front of Alder?",
+    "The incident lead needs to restore the service quickly. Who can approve the rollback, and what should the response timeline capture?",
+    "Login works again and two causes are still plausible. What should the team do with that uncertainty after restoration?",
+    "The service owner wants to know what customers experienced. What should count as a sign-in attempt in the service report?",
+    "Reports can be queried from the new database. What does the receiving operations team still need before taking the pager?",
+    "Let’s put the receiving operator on the next shift and trigger a synthetic alarm. They should get a chance to demonstrate the handover themselves.",
+    "How would the receiving owner phrase the acceptance decision if the exercise passes? What would they document if it fails?",
+    "The provider promptly acknowledged the ticket and the export is still broken. Which commitment did they meet, and which outcome is open?"
+  ],
+  "27": [
+    "The network has spare equipment, but only one person can restore private name resolution. Can we put the recovery dependency on the drawing?",
+    "A second operator watched the rehearsal. What should they be able to do independently before Alder relies on that backup?",
+    "Turn that capability gap into a decision request. Put what the sponsor can approve, for whom and by when up front.",
+    "The sponsor approves a pilot. What gets recorded now, and which expected outcomes need a later measurement before we can claim them?"
+  ],
+  "28": [
+    "Think back to your capstone. Which decision would you still hesitate to make if a real project handed it to you tomorrow?",
+    "You can explain the example you practiced. What would show that you can use the same method when the failing boundary moves?",
+    "Azure architecture, FinOps and ITIL each test something different. How would you choose which one belongs in your plan right now?",
+    "Suppose a mentor sees this plan next week. Which artifact, date and follow-up check will tell them whether the practice helped?"
+  ],
+  "29": [
+    "East needs a new release by week three while the source still accepts writes. What decision does the delivery panel actually need to make?",
+    "The release engineer asks what a private design means for this workload. Can you turn the requirement into repeatable checks?",
+    "Follow one authorized user operation through the new path, then show what protects both the application and its data during the transition.",
+    "One exception is for synthetic staging and another affects production. What would you need to approve, condition or reject each request?",
+    "The supplier has a delivery constraint we need to hear. Which shared test could help both sides choose an acceptable path?"
+  ],
+  "30": [
+    "The monthly bill fell. Which useful service outcome should we count before calling that change an improvement?",
+    "Baseline and candidate handled different volumes. Please put both costs against the same number of completed cases.",
+    "Finance found a shared egress charge outside the first estimate. How does putting it back change the comparison?",
+    "The candidate still looks cheaper, but the pilot missed its tail-latency target. What would make the next decision safe to reverse?"
+  ]
+}

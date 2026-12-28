@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.536
+<v Maya>Maya: Design the environment boundary before the first workload deployment.</v>
+
+00:00:03.886 --> 00:00:10.172
+<v Rowan>Rowan: Repeatable onboarding avoids every workload inventing a different network, identity model, and evidence</v>
+
+00:00:10.172 --> 00:00:16.031
+<v Rowan>process. Start from the decisions that protect the estate and provide an operating model you can</v>
+
+00:00:16.031 --> 00:00:16.581
+<v Rowan>maintain.</v>
+
+00:00:16.931 --> 00:00:23.731
+<v Rowan>Cloud Adoption Framework (CAF). Microsoft guidance for adopting cloud technology across strategy,</v>
+
+00:00:23.731 --> 00:00:26.535
+<v Rowan>organizational readiness and operations.</v>
+
+00:00:26.885 --> 00:00:33.013
+<v Rowan>Work backwards from a realistic first request. Decide where environments sit, how the workload team</v>
+
+00:00:33.013 --> 00:00:39.203
+<v Rowan>proves identity, how clients connect, where logs arrive, and who recovers the service. Encode common</v>
+
+00:00:39.203 --> 00:00:42.236
+<v Rowan>answers in the platform baseline and let workload</v>
+
+00:00:42.236 --> 00:00:48.313
+<v Rowan>teams own the resources they operate. Version what is shared so you can pilot changes separately from</v>
+
+00:00:48.313 --> 00:00:49.758
+<v Rowan>the workloads' releases.</v>
+
+00:00:50.108 --> 00:00:53.660
+<v Maya>Maya: What minimal foundation would you require for an internal service?</v>
+
+00:00:54.010 --> 00:00:59.854
+<v Rowan>Rowan: Small foundation with explicit defaults. Gives an early workload clear ownership and repeatable</v>
+
+00:00:59.854 --> 00:01:06.191
+<v Rowan>decisions. Here's the trade-off. Some shared capabilities will need later investment. When does it fit?</v>
+
+00:01:06.191 --> 00:01:09.451
+<v Rowan>A first workload has limited scope and a known growth</v>
+
+00:01:09.451 --> 00:01:10.025
+<v Rowan>path.</v>
+
+00:01:10.375 --> 00:01:16.423
+<v Rowan>Shared landing-zone platform before broad rollout. Lets multiple teams reuse common networking,</v>
+
+00:01:16.423 --> 00:01:22.979
+<v Rowan>governance and monitoring. Here's the trade-off. The platform service becomes an operational dependency</v>
+
+00:01:22.979 --> 00:01:26.480
+<v Rowan>and needs a support model. When does it fit? Many teams</v>
+
+00:01:26.480 --> 00:01:29.065
+<v Rowan>share connectivity or compliance needs.</v>
+
+00:01:29.415 --> 00:01:35.490
+<v Rowan>Alder begins with one internal workload and two environments. It creates the smallest shared hub,</v>
+
+00:01:35.490 --> 00:01:41.440
+<v Rowan>governed subscriptions and one diagnostics destination needed for private use. It records which</v>
+
+00:01:41.440 --> 00:01:45.198
+<v Rowan>capabilities require shared ownership and leaves the Records</v>
+
+00:01:45.198 --> 00:01:48.983
+<v Rowan>team responsible for its application release and service health.</v>
+
+00:01:49.533 --> 00:01:55.339
+<v Maya>Maya: A demo deploys successfully from a subscription with no accountable owner, no monitoring route and no</v>
+
+00:01:55.339 --> 00:01:56.546
+<v Maya>restoration evidence.</v>
+
+00:01:56.896 --> 00:02:01.882
+<v Maya>What would you do? Do you accept the demo as a production landing zone? Name the evidence that would</v>
+
+00:02:01.882 --> 00:02:02.829
+<v Maya>change your answer.</v>
+
+00:02:07.329 --> 00:02:13.802
+<v Rowan>Rowan: Use the demo as proof that code deploys. Hold production handoff until the subscription has an owner and</v>
+
+00:02:13.802 --> 00:02:19.590
+<v Rowan>governance, a representative log arrives, and the recovery owner shows the required evidence.</v>
+
+00:02:19.940 --> 00:02:24.705
+<v Maya>Maya: One team needs a shared service that the platform cannot support. What is your next decision?</v>
+
+00:02:25.055 --> 00:02:30.940
+<v Rowan>Rowan: Compare local ownership with funding a shared supported capability and document the interface. Confirm</v>
+
+00:02:30.940 --> 00:02:33.074
+<v Rowan>who can operate it through a failure.</v>
+
+00:02:33.424 --> 00:02:39.702
+<v Rowan>A landing zone is a prepared Azure foundation with defined governance, shared capabilities, and workload</v>
+
+00:02:39.702 --> 00:02:40.305
+<v Rowan>ownership.</v>
+
+00:02:40.655 --> 00:02:46.245
+<v Maya>Maya: Define landing zone in one sentence, draw platform and workload boundaries, then give two pieces of</v>
+
+00:02:46.245 --> 00:02:47.205
+<v Maya>handoff evidence.</v>

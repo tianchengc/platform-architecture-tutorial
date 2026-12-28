@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.150
+<v Maya>Maya: Balance real measurements against documented data and operating boundaries.</v>
+
+00:00:05.500 --> 00:00:13.670
+<v Rowan>Rowan: A local primary endpoint can coexist with out-of-scope diagnostic processing, replication or privileged</v>
+
+00:00:13.670 --> 00:00:14.225
+<v Rowan>access.</v>
+
+00:00:14.575 --> 00:00:21.700
+<v Rowan>Data residency. Where data is stored or processed, within the locations and scope of a specific</v>
+
+00:00:21.700 --> 00:00:22.600
+<v Rowan>requirement.</v>
+
+00:00:22.950 --> 00:00:30.560
+<v Rowan>Translate approved constraints into data-class, service and location requirements. Inventory primary</v>
+
+00:00:30.560 --> 00:00:38.018
+<v Rowan>data, replication, backups, telemetry, identity layers and support access. Verify service-specific</v>
+
+00:00:38.018 --> 00:00:41.975
+<v Rowan>behaviours, contractual scope and permitted recovery</v>
+
+00:00:41.975 --> 00:00:49.526
+<v Rowan>sites with accountable owners. Test representative client latency and recovery from all supported sites</v>
+
+00:00:49.526 --> 00:00:52.825
+<v Rowan>before claiming the design meets the targets.</v>
+
+00:00:53.175 --> 00:00:57.125
+<v Maya>Maya: What evidence belongs in a hybrid residency decision?</v>
+
+00:00:57.475 --> 00:01:04.745
+<v Rowan>Rowan: Local processing and recovery. May meet strict geography and latency constraints. Here's the trade-off.</v>
+
+00:01:04.745 --> 00:01:11.733
+<v Rowan>Fewer independent regions or features may be available. When does it fit? When required by approved</v>
+
+00:01:11.733 --> 00:01:15.050
+<v Rowan>constraints and tested recovery is supportable.</v>
+
+00:01:15.400 --> 00:01:23.156
+<v Rowan>Approved multi-region service. Can reduce geographical outage concentration. Here's the trade-off. More</v>
+
+00:01:23.156 --> 00:01:30.460
+<v Rowan>data movement, replication and handling obligations. When does it fit? When the designated owners</v>
+
+00:01:30.460 --> 00:01:34.150
+<v Rowan>confirm both locations and services meet required</v>
+
+00:01:34.150 --> 00:01:35.550
+<v Rowan>terms.</v>
+
+00:01:35.900 --> 00:01:44.102
+<v Rowan>Alder’s synthetic constraint requires record payloads and backups to stay inside approved locations.</v>
+
+00:01:44.102 --> 00:01:52.467
+<v Rowan>Logging may include record identifiers, so classify telemetry too. Measure p95 user-to-service latency</v>
+
+00:01:52.467 --> 00:01:56.650
+<v Rowan>across both approved connectivity paths and require</v>
+
+00:01:56.650 --> 00:02:02.375
+<v Rowan>the policy owner to verify permitted backup and diagnostics handling.</v>
+
+00:02:02.925 --> 00:02:09.997
+<v Maya>Maya: The application is in an approved geography, but a newly enabled telemetry export sends record fields to</v>
+
+00:02:09.997 --> 00:02:11.425
+<v Maya>a different endpoint.</v>
+
+00:02:11.775 --> 00:02:18.554
+<v Maya>What would you do? Identify data class and target, activate the agreed mitigation and consult the</v>
+
+00:02:18.554 --> 00:02:21.350
+<v Maya>responsible privacy and security owners.</v>
+
+00:02:25.850 --> 00:02:32.985
+<v Rowan>Rowan: Remove or sanitise the payload as authorised, demonstrate the final flow and add checks to the</v>
+
+00:02:32.985 --> 00:02:34.200
+<v Rowan>deployment gate.</v>
+
+00:02:34.550 --> 00:02:38.225
+<v Maya>Maya: Can fast DNS make the application itself fast?</v>
+
+00:02:38.575 --> 00:02:46.825
+<v Rowan>Rowan: No. Resolution delay and application connection, backend and transfer delays are distinct observations.</v>
+
+00:02:47.175 --> 00:02:51.375
+<v Rowan>Measure representative user-to-service latency.</v>
+
+00:02:51.725 --> 00:02:58.475
+<v Maya>Maya: Map three copies of the record and explain where latency and approved handling need separate evidence.</v>

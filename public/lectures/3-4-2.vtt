@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.300
+<v Maya>Maya: Make placement decisions against consequences, not slogans.</v>
+
+00:00:04.650 --> 00:00:12.371
+<v Rowan>Rowan: A well-run hybrid estate can intentionally keep selected components on-premises. A change from a file</v>
+
+00:00:12.371 --> 00:00:17.875
+<v Rowan>share to an object API may be valuable and still belong in a later wave.</v>
+
+00:00:18.225 --> 00:00:24.700
+<v Rowan>Rehost. Move a workload to another host environment with minimal application change.</v>
+
+00:00:25.050 --> 00:00:33.022
+<v Rowan>Classify data and verify the allowed locations with the accountable owner. Include backup, replication,</v>
+
+00:00:33.022 --> 00:00:40.840
+<v Rowan>caches, diagnostics and support access in the analysis where applicable. Compare latency to consumers</v>
+
+00:00:40.840 --> 00:00:44.400
+<v Rowan>and dependencies, vendor support, skills, cost</v>
+
+00:00:44.400 --> 00:00:51.895
+<v Rowan>and lifecycle. Retain with a review date if a constraint blocks migration, or choose the smallest viable</v>
+
+00:00:51.895 --> 00:00:54.850
+<v Rowan>move first and record when to reconsider.</v>
+
+00:00:55.200 --> 00:00:58.600
+<v Maya>Maya: How would you prove an old batch job can be retired?</v>
+
+00:00:58.950 --> 00:01:06.184
+<v Rowan>Rowan: Retain the dependent legacy store. Avoids a risky interface or residency change today. Here's the</v>
+
+00:01:06.184 --> 00:01:13.717
+<v Rowan>trade-off. Leaves hybrid latency and on-premises operation. When does it fit? The contract or latency</v>
+
+00:01:13.717 --> 00:01:16.700
+<v Rowan>budget cannot be met at a tested target.</v>
+
+00:01:17.050 --> 00:01:24.579
+<v Rowan>Rehost with a supported target. Can remove a hardware dependency quickly. Here's the trade-off. Carries</v>
+
+00:01:24.579 --> 00:01:31.670
+<v Rowan>patching, licenses and architecture debt. When does it fit? The application can boot, connect and</v>
+
+00:01:31.670 --> 00:01:34.375
+<v Rowan>recover without material code change.</v>
+
+00:01:34.725 --> 00:01:42.205
+<v Rowan>Retain the unsupported local indexing appliance with a review date. Rehost a compatible batch VM.</v>
+
+00:01:42.205 --> 00:01:50.071
+<v Rowan>Replatform new export writes to object storage after validating that retention and access meet Alder’s</v>
+
+00:01:50.071 --> 00:01:53.850
+<v Rowan>internal requirements. Retire the duplicate daily</v>
+
+00:01:53.850 --> 00:01:57.675
+<v Rowan>export job only after checking consumers.</v>
+
+00:01:58.225 --> 00:02:04.758
+<v Maya>Maya: A proposed cloud region is approved for primary records, but the chosen backup configuration would</v>
+
+00:02:04.758 --> 00:02:06.625
+<v Maya>replicate to another region.</v>
+
+00:02:06.975 --> 00:02:10.800
+<v Maya>Who decides whether this design satisfies the requirement?</v>
+
+00:02:15.300 --> 00:02:22.775
+<v Rowan>Rowan: Have the accountable policy or data owner interpret the documented requirement. Verify backups and</v>
+
+00:02:22.775 --> 00:02:30.326
+<v Rowan>related telemetry locations for the exact configuration, then redesign or obtain a formal exception</v>
+
+00:02:30.326 --> 00:02:31.775
+<v Rowan>before moving data.</v>
+
+00:02:32.125 --> 00:02:37.875
+<v Maya>Maya: A private data path is fast but logs include restricted fields. What needs review?</v>
+
+00:02:38.225 --> 00:02:46.227
+<v Rowan>Rowan: Log content, destination, retention, support access and any secondary copies. Verify the applicable</v>
+
+00:02:46.227 --> 00:02:48.975
+<v Rowan>policy with the accountable owner.</v>
+
+00:02:49.325 --> 00:02:55.925
+<v Rowan>Retain keeps a workload where it runs, while retire removes it after dependency checks.</v>
+
+00:02:56.275 --> 00:03:02.225
+<v Maya>Maya: Choose and defend placement for three tiers. Name an observation that would change each choice.</v>

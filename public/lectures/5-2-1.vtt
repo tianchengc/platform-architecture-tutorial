@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.730
+<v Maya>Maya: Distinguish intended outcomes from procedures and test reconciliation twice.</v>
+
+00:00:05.080 --> 00:00:11.913
+<v Rowan>Rowan: A long creation script can succeed once and fail on retry. Reliable automation needs a clear answer when</v>
+
+00:00:11.913 --> 00:00:13.818
+<v Rowan>half its work already exists.</v>
+
+00:00:14.168 --> 00:00:18.096
+<v Rowan>Desired state. The properties an operator intends to hold.</v>
+
+00:00:18.446 --> 00:00:24.815
+<v Rowan>Give an object a stable logical name and declare the properties the team owns. Read the live object and</v>
+
+00:00:24.815 --> 00:00:30.998
+<v Rowan>compare those properties. Choose a bounded action and verify the result. Run the same reconciliation</v>
+
+00:00:30.998 --> 00:00:31.369
+<v Rowan>again.</v>
+
+00:00:31.719 --> 00:00:38.437
+<v Rowan>A CLI that checks whether an object already exists can be idempotent, while a declarative deployment can</v>
+
+00:00:38.437 --> 00:00:42.183
+<v Rowan>still repeat work when inputs or external behavior change.</v>
+
+00:00:42.533 --> 00:00:44.900
+<v Maya>Maya: Design a convergence check for one setting.</v>
+
+00:00:45.250 --> 00:00:51.501
+<v Rowan>Rowan: Declare managed properties. Planning makes the requested end condition visible to reviewers. Here's the</v>
+
+00:00:51.501 --> 00:00:57.753
+<v Rowan>trade-off. Providers may treat some changed properties as replacement. When does it fit? A provider can</v>
+
+00:00:57.753 --> 00:00:59.391
+<v Rowan>compare the relevant state.</v>
+
+00:00:59.741 --> 00:01:05.907
+<v Rowan>Write ordered operations with preconditions. Controls timing for actions such as draining traffic.</v>
+
+00:01:05.907 --> 00:01:12.450
+<v Rowan>Here's the trade-off. Must explicitly handle partial completion and retry. When does it fit? There is an</v>
+
+00:01:12.450 --> 00:01:15.470
+<v Rowan>operation sequence a resource declaration cannot</v>
+
+00:01:15.470 --> 00:01:16.354
+<v Rowan>express.</v>
+
+00:01:16.704 --> 00:01:23.539
+<v Rowan>Alder declares 30 days of retention on the audit workspace. The live value is 14. The preview shows an</v>
+
+00:01:23.539 --> 00:01:30.374
+<v Rowan>update from 14 to 30. With the same input after a successful update and a fresh live read, the preview</v>
+
+00:01:30.374 --> 00:01:31.111
+<v Rowan>is a no-op.</v>
+
+00:01:31.661 --> 00:01:36.560
+<v Maya>Maya: A resource name is derived from the current timestamp. Every run offers a new object.</v>
+
+00:01:36.910 --> 00:01:39.958
+<v Maya>Which part of the system makes idempotency fail here?</v>
+
+00:01:44.458 --> 00:01:51.209
+<v Rowan>Rowan: The input changes each time, so the intended name is not stable. Use a stable identity and express any</v>
+
+00:01:51.209 --> 00:01:55.643
+<v Rowan>desired rolling resource creation as a deliberate lifecycle change.</v>
+
+00:01:55.993 --> 00:02:00.084
+<v Maya>Maya: A retry unexpectedly wants another resource. What would you compare first?</v>
+
+00:02:00.434 --> 00:02:06.319
+<v Rowan>Rowan: Check changing inputs, resource address or state binding, and whether the previous apply completed.</v>
+
+00:02:06.669 --> 00:02:11.297
+<v Rowan>A declarative configuration states the intended properties of a resource.</v>
+
+00:02:11.647 --> 00:02:16.917
+<v Maya>Maya: Contrast the retention declaration with an ordered runbook that drains an endpoint, changes it and</v>
+
+00:02:16.917 --> 00:02:17.831
+<v Maya>restores traffic.</v>

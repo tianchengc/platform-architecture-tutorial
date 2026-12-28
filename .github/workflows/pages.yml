@@ -23,9 +23,11 @@ jobs:
       - run: npm ci
       - run: npm run check
         env:
+          TUTORIAL_REQUIRE_MEDIA: '1'
           TUTORIAL_SITE: ${{ steps.pages.outputs.origin }}
           TUTORIAL_BASE: ${{ steps.pages.outputs.base_path }}
           ASTRO_TELEMETRY_DISABLED: '1'
+      - run: npm run check:references
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

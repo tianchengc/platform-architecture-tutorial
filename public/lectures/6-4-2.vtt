@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.725
+<v Maya>Maya: Test recovery of state outside the failed or compromised boundary.</v>
+
+00:00:05.075 --> 00:00:11.475
+<v Rowan>Rowan: Deletion, corruption, or compromised access can affect primary and replica together.</v>
+
+00:00:11.825 --> 00:00:16.300
+<v Rowan>Restore point. Version of state selected for recovery.</v>
+
+00:00:16.650 --> 00:00:23.578
+<v Rowan>Protect recovery points and credentials from the production failure domain. Restore to a fenced</v>
+
+00:00:23.578 --> 00:00:31.016
+<v Rowan>environment, validate state and integrity at the application layer, and record elapsed time, point age</v>
+
+00:00:31.016 --> 00:00:35.100
+<v Rowan>and any manual steps. Retention and access controls must</v>
+
+00:00:35.100 --> 00:00:39.025
+<v Rowan>be tested using the expected threat and failure.</v>
+
+00:00:39.375 --> 00:00:42.200
+<v Maya>Maya: What would your minimal restore drill include?</v>
+
+00:00:42.550 --> 00:00:49.996
+<v Rowan>Rowan: Independent backup. Recover older state after logical damage. Here's the trade-off. Storage, restore</v>
+
+00:00:49.996 --> 00:00:56.400
+<v Rowan>time and handling cost. When does it fit? Need protection from deletion or corruption.</v>
+
+00:00:56.750 --> 00:01:04.606
+<v Rowan>Replication. Reduces state lag in a clean failover. Here's the trade-off. Can replicate harmful changes.</v>
+
+00:01:04.606 --> 00:01:10.875
+<v Rowan>When does it fit? Combine with independent recovery where loss scenarios demand it.</v>
+
+00:01:11.225 --> 00:01:19.618
+<v Rowan>The recovery team restores an isolated export containing 97 expected intake IDs. The audit queue lists</v>
+
+00:01:19.618 --> 00:01:27.436
+<v Rowan>100 expected IDs. Compare the sets and check that the recovered API returns records with intact</v>
+
+00:01:27.436 --> 00:01:31.550
+<v Rowan>attachments and appropriate access. Mark the three</v>
+
+00:01:31.550 --> 00:01:34.775
+<v Rowan>missing IDs for controlled backfill.</v>
+
+00:01:35.325 --> 00:01:42.200
+<v Maya>Maya: A database restore completes but attachments are in another store and the new identity cannot access it.</v>
+
+00:01:42.550 --> 00:01:44.550
+<v Maya>Is the service restored?</v>
+
+00:01:49.050 --> 00:01:56.446
+<v Rowan>Rowan: Hold write enablement. Restore or reconnect the authorized attachment path, test a representative</v>
+
+00:01:56.446 --> 00:02:02.850
+<v Rowan>request, reconcile expected IDs, and update the runbook with the skipped dependency.</v>
+
+00:02:03.200 --> 00:02:08.925
+<v Maya>Maya: The recovered API lists records but cannot download attachments. What is missing?</v>
+
+00:02:09.275 --> 00:02:16.000
+<v Rowan>Rowan: A usable end-to-end restore. Find and validate the object dependency and identity.</v>
+
+00:02:16.350 --> 00:02:21.725
+<v Rowan>A completed backup job shows that a copy was attempted and recorded.</v>
+
+00:02:22.075 --> 00:02:28.825
+<v Maya>Maya: Walk from selecting a trustworthy restore point to proving a client can safely read restored records.</v>

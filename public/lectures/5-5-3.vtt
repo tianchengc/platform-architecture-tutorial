@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.045
+<v Maya>Maya: Trace a synthetic catalog and pipeline through consumer experience, authorization, verification, and</v>
+
+00:00:07.045 --> 00:00:07.750
+<v Maya>operation.</v>
+
+00:00:08.100 --> 00:00:15.431
+<v Rowan>Rowan: A catalog can improve discovery without providing an approved, verified way to create and run a</v>
+
+00:00:15.431 --> 00:00:16.125
+<v Rowan>workload.</v>
+
+00:00:16.475 --> 00:00:23.575
+<v Rowan>Service catalog. Discoverable information about supported capabilities, owners and requests.</v>
+
+00:00:23.925 --> 00:00:31.746
+<v Rowan>Alder’s catalog shows service ownership. A request workflow takes scope and a pipeline checks policy and</v>
+
+00:00:31.746 --> 00:00:39.492
+<v Rowan>permissions. A readiness test verifies access. Map each step to a responsible owner and distinguish the</v>
+
+00:00:39.492 --> 00:00:42.500
+<v Rowan>UI’s task acceptance from the operator’s</v>
+
+00:00:42.500 --> 00:00:44.350
+<v Rowan>proven handoff.</v>
+
+00:00:44.700 --> 00:00:48.100
+<v Maya>Maya: How would you explain a tool contribution honestly?</v>
+
+00:00:48.450 --> 00:00:55.961
+<v Rowan>Rowan: Integrate familiar tools. Preserves known ownership and reduces migration. Here's the trade-off. Needs</v>
+
+00:00:55.961 --> 00:01:03.251
+<v Rowan>stable handoff contracts and evidence. When does it fit? With well-understood catalog, pipeline and</v>
+
+00:01:03.251 --> 00:01:04.650
+<v Rowan>support boundaries.</v>
+
+00:01:05.000 --> 00:01:12.270
+<v Rowan>Unify interfaces. Can simplify common consumer entry points. Here's the trade-off. Can increase</v>
+
+00:01:12.270 --> 00:01:20.075
+<v Rowan>migration and still leave ownership gaps. When does it fit? When fragmentation is a measured obstacle.</v>
+
+00:01:20.425 --> 00:01:27.315
+<v Rowan>The catalog displays the target and owner. The scoped pipeline holds deployment permission, and a</v>
+
+00:01:27.315 --> 00:01:34.561
+<v Rowan>readiness check confirms access. Label each step rather than calling the catalog itself a provisioning</v>
+
+00:01:34.561 --> 00:01:35.200
+<v Rowan>platform.</v>
+
+00:01:35.750 --> 00:01:39.500
+<v Maya>Maya: A success banner appears before provisioning checks run.</v>
+
+00:01:39.850 --> 00:01:46.325
+<v Maya>What would you do? Separate accepted, provisioning, verified, and failed statuses with next actions.</v>
+
+00:01:50.825 --> 00:01:56.200
+<v Rowan>Rowan: The consumer gets accurate state and knows who to contact at each boundary.</v>
+
+00:01:56.550 --> 00:02:00.425
+<v Maya>Maya: A vendor offers a replacement catalog. What matters?</v>
+
+00:02:00.775 --> 00:02:08.500
+<v Rowan>Rowan: Consumer outcomes, integration, scope boundaries, maintenance cost, migration and evidence retention.</v>
+
+00:02:08.850 --> 00:02:12.900
+<v Rowan>Start from a consumer job and owned capability.</v>
+
+00:02:13.250 --> 00:02:19.774
+<v Maya>Maya: Explain who starts the workflow, where the control is enforced, and how the consumer knows the service</v>
+
+00:02:19.774 --> 00:02:20.350
+<v Maya>is ready.</v>

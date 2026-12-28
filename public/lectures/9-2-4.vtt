@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.127
+<v Maya>Maya: Identify when the person in the room lacks an authority, capability, or decision needed by the response</v>
+
+00:00:07.127 --> 00:00:07.750
+<v Maya>deadline.</v>
+
+00:00:08.100 --> 00:00:15.531
+<v Rowan>Rowan: A generic request for help leaves an expert guessing what to do and can cause overlapping production</v>
+
+00:00:15.531 --> 00:00:16.125
+<v Rowan>changes.</v>
+
+00:00:16.475 --> 00:00:24.325
+<v Rowan>Escalation trigger. An observed condition requiring additional authority, coordination, or expertise.</v>
+
+00:00:24.675 --> 00:00:32.088
+<v Rowan>Route missing rollback validation to the on-call resolver owner. Route a requested policy exception to</v>
+
+00:00:32.088 --> 00:00:39.427
+<v Rowan>the authority listed in the approved incident playbook. Send scope, evidence, constraints, exact ask,</v>
+
+00:00:39.427 --> 00:00:42.625
+<v Rowan>decision time, and present fallback. Require</v>
+
+00:00:42.625 --> 00:00:46.525
+<v Rowan>receipt or escalate through the designated backup.</v>
+
+00:00:46.875 --> 00:00:50.000
+<v Maya>Maya: What would you include in a supplier escalation?</v>
+
+00:00:50.350 --> 00:00:57.640
+<v Rowan>Rowan: Technical escalation. Brings specialist evidence and supported diagnostics. Here's the trade-off. Can</v>
+
+00:00:57.640 --> 00:01:05.003
+<v Rowan>overload specialists without a focused question. When does it fit? When the next check needs expertise</v>
+
+00:01:05.003 --> 00:01:05.725
+<v Rowan>or access.</v>
+
+00:01:06.075 --> 00:01:13.822
+<v Rowan>Authority escalation. Settles a decision the incident team cannot authorize. Here's the trade-off. May</v>
+
+00:01:13.822 --> 00:01:21.720
+<v Rowan>add response time and documentation. When does it fit? When action crosses delegated control or accepted</v>
+
+00:01:21.720 --> 00:01:22.100
+<v Rowan>risk.</v>
+
+00:01:22.450 --> 00:01:31.729
+<v Rowan>“East has 18 timeouts in 60 checks since 09:00. Please validate previous private resolver target and</v>
+
+00:01:31.729 --> 00:01:41.100
+<v Rowan>approve or reject East-only rollback by 09:17. Expansion is paused. Evidence is in the incident log.”</v>
+
+00:01:41.650 --> 00:01:46.225
+<v Maya>Maya: Operations posts “anyone help with DNS?” in a broad channel.</v>
+
+00:01:46.575 --> 00:01:52.922
+<v Maya>What would you do? Send a named owner the check, approved boundaries, expected output, and time. Publish</v>
+
+00:01:52.922 --> 00:01:54.875
+<v Maya>where the result must be logged.</v>
+
+00:01:59.375 --> 00:02:05.375
+<v Rowan>Rowan: Specialists can answer decisively while operational work remains coordinated.</v>
+
+00:02:05.725 --> 00:02:09.875
+<v Maya>Maya: A director requests public-path bypass. Who can assess it?</v>
+
+00:02:10.225 --> 00:02:17.484
+<v Rowan>Rowan: Use the risk or security authority in the runbook. A leadership request alone does not establish</v>
+
+00:02:17.484 --> 00:02:19.525
+<v Rowan>delegated control approval.</v>
+
+00:02:19.875 --> 00:02:23.825
+<v Rowan>Escalate as soon as the dependency is material.</v>
+
+00:02:24.175 --> 00:02:30.712
+<v Maya>Maya: Give the escalation recipient enough information to make one decision without taking over the entire</v>
+
+00:02:30.712 --> 00:02:31.300
+<v Maya>incident.</v>

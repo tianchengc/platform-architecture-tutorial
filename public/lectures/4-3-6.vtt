@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.450
+<v Maya>Maya: Choose the right signal, find it in the right scope, and prove the alert reaches an action.</v>
+
+00:00:05.800 --> 00:00:13.327
+<v Rowan>Rowan: A green aggregate or silent inbox can hide impact at one branch. Mapping evidence through collection,</v>
+
+00:00:13.327 --> 00:00:17.500
+<v Rowan>evaluation and delivery determines the next safe action.</v>
+
+00:00:17.850 --> 00:00:25.559
+<v Rowan>Azure Monitor. Azure’s collection, analysis and response capabilities for supported metrics, logs,</v>
+
+00:00:25.559 --> 00:00:26.975
+<v Rowan>traces and events.</v>
+
+00:00:27.325 --> 00:00:34.412
+<v Rowan>For Alder’s Records API, compare a platform metric with request rows by branch and code, and use</v>
+
+00:00:34.412 --> 00:00:42.089
+<v Rowan>application traces only when they are instrumented and available. A diagnostic setting routes applicable</v>
+
+00:00:42.089 --> 00:00:44.525
+<v Rowan>provider logs separately. Build a</v>
+
+00:00:44.525 --> 00:00:51.603
+<v Rowan>three-errors-and-20%-error condition within a five-minute window and monitor for a missing expected</v>
+
+00:00:51.603 --> 00:00:58.681
+<v Rowan>branch signal. Verify firing, the applicable action group, suppression rules and acknowledgement as</v>
+
+00:00:58.681 --> 00:00:59.825
+<v Rowan>distinct events.</v>
+
+00:01:00.175 --> 00:01:03.525
+<v Maya>Maya: How would you design a branch availability signal?</v>
+
+00:01:03.875 --> 00:01:11.112
+<v Rowan>Rowan: Use a platform metric alert. Good fit for a supported numeric signal with appropriate frequency and</v>
+
+00:01:11.112 --> 00:01:18.714
+<v Rowan>scope. Here's the trade-off. Dimensions and provider semantics may lack the app, user or branch context.</v>
+
+00:01:18.714 --> 00:01:22.150
+<v Rowan>When does it fit? A clearly defined time series</v>
+
+00:01:22.150 --> 00:01:24.250
+<v Rowan>answers the question.</v>
+
+00:01:24.600 --> 00:01:32.454
+<v Rowan>Use a log search alert. Uses KQL to filter, correlate and aggregate detailed observations. Here's the</v>
+
+00:01:32.454 --> 00:01:40.542
+<v Rowan>trade-off. Query design, retention, ingestion timing, volume and permissions matter. When does it fit? A</v>
+
+00:01:40.542 --> 00:01:44.275
+<v Rowan>symptom depends on specific conditions or custom</v>
+
+00:01:44.275 --> 00:01:46.000
+<v Rowan>grouped events.</v>
+
+00:01:46.350 --> 00:01:54.200
+<v Rowan>Alder’s East branch returns three errors in five observed requests. West shows four successes and North</v>
+
+00:01:54.200 --> 00:02:01.821
+<v Rowan>emits no rows in the window. East fires its rule, but the receiver has no acknowledgement. A correct</v>
+
+00:02:01.821 --> 00:02:05.250
+<v Rowan>investigation branches into East notification</v>
+
+00:02:05.250 --> 00:02:08.225
+<v Rowan>routing and North signal freshness.</v>
+
+00:02:08.775 --> 00:02:13.600
+<v Maya>Maya: The portal shows a firing but the expected engineer never received it.</v>
+
+00:02:13.950 --> 00:02:18.175
+<v Maya>Which layers do you verify before adjusting the alert threshold?</v>
+
+00:02:22.675 --> 00:02:30.114
+<v Rowan>Rowan: Read alert scope and time, then check the configured action group, applicable processing rules, receiver</v>
+
+00:02:30.114 --> 00:02:37.552
+<v Rowan>integration and delivery or acknowledgement history. Separately verify raw telemetry where another group</v>
+
+00:02:37.552 --> 00:02:38.625
+<v Rowan>has no samples.</v>
+
+00:02:38.975 --> 00:02:45.425
+<v Maya>Maya: The rule fired once but a later healthy query returns no matching errors. What can explain it?</v>
+
+00:02:45.775 --> 00:02:53.157
+<v Rowan>Rowan: The query may use a different window, scope, data available at evaluation or dimensions. Align the</v>
+
+00:02:53.157 --> 00:02:57.150
+<v Rowan>historical conditions and check actual alert history.</v>
+
+00:02:57.500 --> 00:03:04.714
+<v Rowan>A resource metric can describe a platform condition, while provider resource logs, guest observations</v>
+
+00:03:04.714 --> 00:03:08.500
+<v Rowan>and instrumented requests answer different questions.</v>
+
+00:03:08.850 --> 00:03:15.118
+<v Maya>Maya: Explain the collection-to-action sequence with one scope mistake, one no-data condition, and a known</v>
+
+00:03:15.118 --> 00:03:17.625
+<v Maya>firing that did not reach its responder.</v>

@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.650
+<v Maya>Maya: State exactly what a test supports.</v>
+
+00:00:03.000 --> 00:00:10.190
+<v Rowan>Rowan: A green screenshot can prove a setting on one day. It may not prove enforcement in all environments,</v>
+
+00:00:10.190 --> 00:00:13.425
+<v Rowan>during all weeks, or for all relevant actors.</v>
+
+00:00:13.775 --> 00:00:20.425
+<v Rowan>Requirement. A documented obligation or internal decision the assessment is checking.</v>
+
+00:00:20.775 --> 00:00:28.528
+<v Rowan>Map each requirement to one or more controls and owners. Select design evidence, operating evidence or</v>
+
+00:00:28.528 --> 00:00:36.357
+<v Rowan>both appropriate to the claim. Use scoped inspection, interviews and tests. Retain reproducible details</v>
+
+00:00:36.357 --> 00:00:39.550
+<v Rowan>such as time, identity, action, source and</v>
+
+00:00:39.550 --> 00:00:41.000
+<v Rowan>result.</v>
+
+00:00:41.350 --> 00:00:47.700
+<v Rowan>Record negative tests and exceptions, and state the definition of any sampling window.</v>
+
+00:00:48.050 --> 00:00:52.100
+<v Maya>Maya: What is a minimal attestation for a sampled access test?</v>
+
+00:00:52.450 --> 00:00:59.656
+<v Rowan>Rowan: Configuration evidence. Can show policy or role assignment and intended scope. Here's the trade-off.</v>
+
+00:00:59.656 --> 00:01:06.791
+<v Rowan>Does not alone show that real requests or exceptions followed the design. When does it fit? You are</v>
+
+00:01:06.791 --> 00:01:10.250
+<v Rowan>verifying the presence and version of a control.</v>
+
+00:01:10.600 --> 00:01:18.101
+<v Rowan>Runtime sampling and replay tests. Can show observable behavior and repeatability for the sample. Here's</v>
+
+00:01:18.101 --> 00:01:25.098
+<v Rowan>the trade-off. Sample coverage and time limits constrain the claim. When does it fit? You need to</v>
+
+00:01:25.098 --> 00:01:27.550
+<v Rowan>evaluate how the control operates.</v>
+
+00:01:27.900 --> 00:01:35.488
+<v Rowan>Alder’s internal requirement limits support diagnostics to authorised roles. The reviewer verifies the</v>
+
+00:01:35.488 --> 00:01:42.556
+<v Rowan>policy version, logs testing two scoped roles, and records dated successes and denials for both</v>
+
+00:01:42.556 --> 00:01:46.350
+<v Rowan>production instances. The conclusion identifies the</v>
+
+00:01:46.350 --> 00:01:48.650
+<v Rowan>tested service and date.</v>
+
+00:01:49.200 --> 00:01:54.275
+<v Maya>Maya: A clean staging screenshot is attached to a production attestation request.</v>
+
+00:01:54.625 --> 00:01:57.950
+<v Maya>What can you truthfully state from the available evidence?</v>
+
+00:02:02.450 --> 00:02:09.154
+<v Rowan>Rowan: State what was observed in staging and what remains unknown for production. Obtain production</v>
+
+00:02:09.154 --> 00:02:14.200
+<v Rowan>configuration and suitable test evidence or mark the claim incomplete.</v>
+
+00:02:14.550 --> 00:02:19.650
+<v Maya>Maya: A control works today but the question covers last quarter. What should be checked?</v>
+
+00:02:20.000 --> 00:02:27.941
+<v Rowan>Rowan: Evidence of operation or monitoring from the actual period, including detected deviations and coverage</v>
+
+00:02:27.941 --> 00:02:28.875
+<v Rowan>limitations.</v>
+
+00:02:29.225 --> 00:02:33.950
+<v Rowan>A requirement defines a desired outcome and where it applies.</v>
+
+00:02:34.300 --> 00:02:40.700
+<v Maya>Maya: State one requirement, the control it maps to, a passing and failing test, and the precise conclusion.</v>

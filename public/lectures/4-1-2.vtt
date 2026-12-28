@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.690
+<v Maya>Maya: Explain permission, configuration compliance and privileged activation with three different pieces of</v>
+
+00:00:05.690 --> 00:00:06.197
+<v Maya>evidence.</v>
+
+00:00:06.547 --> 00:00:12.833
+<v Rowan>Rowan: Separating identity, resource rules and elevation makes it easier to fix the actual cause of a failed</v>
+
+00:00:12.833 --> 00:00:18.621
+<v Rowan>deployment. Blanket privilege can enlarge the blast radius and leave the root cause in place.</v>
+
+00:00:18.971 --> 00:00:25.154
+<v Rowan>Principal. A user, group, service principal or managed identity that can receive Azure permissions.</v>
+
+00:00:25.504 --> 00:00:31.816
+<v Rowan>Read the intended request as principal → action → scope → configuration. Check inherited and direct</v>
+
+00:00:31.816 --> 00:00:38.065
+<v Rowan>roles for the required action. If Azure Policy denied a matching write, inspect the assignment and</v>
+
+00:00:38.065 --> 00:00:41.190
+<v Rowan>resource properties even if the role is otherwise</v>
+
+00:00:41.190 --> 00:00:48.010
+<v Rowan>sufficient. A human can activate an eligible maintenance role as approved, while a deployment workload</v>
+
+00:00:48.010 --> 00:00:52.557
+<v Rowan>identity uses only the narrowly scoped actions its automation needs.</v>
+
+00:00:52.907 --> 00:00:57.808
+<v Maya>Maya: Give maintenance staff enough access for urgent changes without standing administration.</v>
+
+00:00:58.158 --> 00:01:04.479
+<v Rowan>Rowan: App-scoped deployment role. Contains pipeline writes to app resources. Here's the trade-off. Platform</v>
+
+00:01:04.479 --> 00:01:10.361
+<v Rowan>setup needs separate scoped permissions and coordination. When does it fit? A service releases</v>
+
+00:01:10.361 --> 00:01:12.426
+<v Rowan>independently into a known scope.</v>
+
+00:01:12.776 --> 00:01:19.252
+<v Rowan>Eligible human maintenance role. Reduces standing human privileges and provides activation evidence.</v>
+
+00:01:19.252 --> 00:01:25.469
+<v Rowan>Here's the trade-off. Activation can add time and depends on the identity service and configured</v>
+
+00:01:25.469 --> 00:01:29.160
+<v Rowan>controls. When does it fit? Privileged work is occasional</v>
+
+00:01:29.160 --> 00:01:31.751
+<v Rowan>and can follow an operational procedure.</v>
+
+00:01:32.101 --> 00:01:38.717
+<v Rowan>A Records managed identity has a custom deployment role on the app resource group. A request to enable</v>
+
+00:01:38.717 --> 00:01:45.463
+<v Rowan>public ingress fails against the inherited deny policy. A platform operator uses time-limited activation</v>
+
+00:01:45.463 --> 00:01:48.512
+<v Rowan>to investigate the assignment at its own scope.</v>
+
+00:01:48.512 --> 00:01:52.476
+<v Rowan>Neither action needs a permanent broad role for the app identity.</v>
+
+00:01:53.026 --> 00:01:58.550
+<v Maya>Maya: A maintenance engineer can browse the resource and receives a forbidden operation when updating</v>
+
+00:01:58.550 --> 00:01:59.713
+<v Maya>diagnostic settings.</v>
+
+00:02:00.063 --> 00:02:03.673
+<v Maya>What evidence would separate missing permission from a policy denial?</v>
+
+00:02:08.173 --> 00:02:14.549
+<v Rowan>Rowan: Capture the exact action, target scope, error and correlation ID. Check current effective permissions,</v>
+
+00:02:14.549 --> 00:02:20.862
+<v Rowan>including any inactive eligible assignment. If the error identifies policy denial, examine assignment</v>
+
+00:02:20.862 --> 00:02:23.300
+<v Rowan>and matching conditions before changing</v>
+
+00:02:23.300 --> 00:02:24.235
+<v Rowan>permissions.</v>
+
+00:02:24.585 --> 00:02:29.216
+<v Maya>Maya: A runtime identity needs to read blob data only. What scope and action matter?</v>
+
+00:02:29.566 --> 00:02:36.029
+<v Rowan>Rowan: Grant the appropriate data role at the narrowest feasible storage scope. A management-plane role to edit</v>
+
+00:02:36.029 --> 00:02:39.758
+<v Rowan>resources does not establish the runtime data access needed.</v>
+
+00:02:40.108 --> 00:02:45.246
+<v Rowan>Azure role-based access control grants an identity a set of actions at a scope.</v>
+
+00:02:45.596 --> 00:02:50.912
+<v Maya>Maya: Explain whether a caller can make a given request, whether the requested state can exist, and when</v>
+
+00:02:50.912 --> 00:02:52.973
+<v Maya>limited-time elevation is appropriate.</v>

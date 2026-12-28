@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.280
+<v Maya>Maya: Show both that the user can work again and that a specific detector or release change reduces a</v>
+
+00:00:06.280 --> 00:00:07.800
+<v Maya>recurring failure mode.</v>
+
+00:00:08.150 --> 00:00:15.219
+<v Rowan>Rowan: A recovery statement earns trust when it is tied to the intended workflow. A prevention statement earns</v>
+
+00:00:15.219 --> 00:00:18.925
+<v Rowan>trust when it is demonstrated under a known condition.</v>
+
+00:00:19.275 --> 00:00:26.675
+<v Rowan>Restoration evidence. A fresh measurement that the affected workflow meets its agreed acceptable state.</v>
+
+00:00:27.025 --> 00:00:34.577
+<v Rowan>Validate East and West with agreed samples. Track rollback to successful checks under the same metrics.</v>
+
+00:00:34.577 --> 00:00:41.982
+<v Rowan>Later exercise the rollout pause in a synthetic environment and confirm the canary signal reaches the</v>
+
+00:00:41.982 --> 00:00:45.575
+<v Rowan>responsible operator. Keep the exercise count and</v>
+
+00:00:45.575 --> 00:00:50.350
+<v Rowan>approximate lag separate from the operational incident window.</v>
+
+00:00:50.700 --> 00:00:53.950
+<v Maya>Maya: How do you measure benefit from one follow-up drill?</v>
+
+00:00:54.300 --> 00:01:01.425
+<v Rowan>Rowan: Incident scorecard. Gives a closure basis for user recovery. Here's the trade-off. May not cover</v>
+
+00:01:01.425 --> 00:01:06.100
+<v Rowan>long-term risk. When does it fit? Immediately after mitigation.</v>
+
+00:01:06.450 --> 00:01:13.809
+<v Rowan>Staged follow-up drill. Tests detection and response safely. Here's the trade-off. May differ from real</v>
+
+00:01:13.809 --> 00:01:21.025
+<v Rowan>demand and failure modes. When does it fit? Before attesting that a new control can handle this case.</v>
+
+00:01:21.375 --> 00:01:29.045
+<v Rowan>Within the two comparable 10-minute windows, East timeouts were 1 of 60 and then 0 of 60 with expected</v>
+
+00:01:29.045 --> 00:01:36.339
+<v Rowan>private answers. A later staged forwarding fault paused promotion after two consecutive synthetic</v>
+
+00:01:36.339 --> 00:01:40.325
+<v Rowan>failures. Record both evidence sets and their limits.</v>
+
+00:01:40.875 --> 00:01:45.875
+<v Maya>Maya: The improvement card says “monitoring added” with no exercise output.</v>
+
+00:01:46.225 --> 00:01:52.821
+<v Maya>What would you do? Ask the owner to induce a scoped failure safely and collect trigger time, recipient,</v>
+
+00:01:52.821 --> 00:01:54.550
+<v Maya>action, and reset evidence.</v>
+
+00:01:59.050 --> 00:02:05.525
+<v Rowan>Rowan: Closure uses a demonstrated effect and keeps residual production unknowns visible.</v>
+
+00:02:05.875 --> 00:02:12.050
+<v Maya>Maya: The canary detects failure but sends no message to the on-call owner. Is the action closed?</v>
+
+00:02:12.400 --> 00:02:19.675
+<v Rowan>Rowan: No. Detection alone misses the response handoff. Fix and retest notification and ownership.</v>
+
+00:02:20.025 --> 00:02:23.950
+<v Rowan>Verify the end-to-end task in the affected path.</v>
+
+00:02:24.300 --> 00:02:30.200
+<v Maya>Maya: State baseline, recovery sample, improvement trial and its limits in separate sentences.</v>

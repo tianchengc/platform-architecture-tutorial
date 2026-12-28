@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.487
+<v Maya>Maya: Publish reusable infrastructure with a scoped contract and a safe upgrade path.</v>
+
+00:00:04.837 --> 00:00:11.434
+<v Rowan>Rowan: A widely used module amplifies good defaults and hidden assumptions. An unexpected rename or provider</v>
+
+00:00:11.434 --> 00:00:15.354
+<v Rowan>change can turn a small parameter update into a replacement.</v>
+
+00:00:15.704 --> 00:00:21.433
+<v Rowan>Module interface. The accepted inputs, outputs and behavior that consumers rely on.</v>
+
+00:00:21.783 --> 00:00:28.310
+<v Rowan>Start with a repeated pattern, such as private diagnostics, and document input validation and output</v>
+
+00:00:28.310 --> 00:00:35.033
+<v Rowan>meanings. Keep environment values in the caller. Verify permitted and rejected cases. Publish a version</v>
+
+00:00:35.033 --> 00:00:37.643
+<v Rowan>and describe required provider versions.</v>
+
+00:00:37.993 --> 00:00:44.330
+<v Rowan>Consumers pin and select upgrades explicitly. Preview the consumer’s real plan before rollout, and</v>
+
+00:00:44.330 --> 00:00:49.437
+<v Rowan>follow the tool’s state-address migration process for any intentional refactor.</v>
+
+00:00:49.787 --> 00:00:51.638
+<v Maya>Maya: What should a module release include?</v>
+
+00:00:51.988 --> 00:00:58.399
+<v Rowan>Rowan: Shared pinned module. Speeds repeatable builds and reduces variation. Here's the trade-off. Requires</v>
+
+00:00:58.399 --> 00:01:04.361
+<v Rowan>owner, changelog and release cadence. When does it fit? Several teams need the same baseline.</v>
+
+00:01:04.711 --> 00:01:10.722
+<v Rowan>Separate local module. Fits a particular workload without expanding shared API scope. Here's the</v>
+
+00:01:10.722 --> 00:01:17.110
+<v Rowan>trade-off. Duplicates work if every team solves the same problem. When does it fit? A supported shared</v>
+
+00:01:17.110 --> 00:01:19.615
+<v Rowan>contract would obscure real differences.</v>
+
+00:01:19.965 --> 00:01:26.696
+<v Rowan>Alder publishes private diagnostic defaults in version 1.2. The proposed next major version changes a</v>
+
+00:01:26.696 --> 00:01:33.293
+<v Rowan>required destination input and renames a resource address. The pilot consumer reviews its migration</v>
+
+00:01:33.293 --> 00:01:36.226
+<v Rowan>instructions and sees whether any unexpected</v>
+
+00:01:36.226 --> 00:01:37.745
+<v Rowan>replacement is planned.</v>
+
+00:01:38.295 --> 00:01:44.077
+<v Maya>Maya: A maintainer changes the module default and deploys client projects from a moving branch reference. Some</v>
+
+00:01:44.077 --> 00:01:46.524
+<v Maya>consumers receive an unreviewed replacement.</v>
+
+00:01:46.874 --> 00:01:49.420
+<v Maya>What boundary should change before the next upgrade?</v>
+
+00:01:53.920 --> 00:01:59.990
+<v Rowan>Rowan: Publish immutable release versions and pin consumers. Reproduce the old and new plan in a canary</v>
+
+00:01:59.990 --> 00:02:05.871
+<v Rowan>environment, investigate the replacement and document the address migration before promotion.</v>
+
+00:02:06.221 --> 00:02:10.687
+<v Maya>Maya: A workload needs an unsupported new flag. Should you widen the module immediately?</v>
+
+00:02:11.037 --> 00:02:17.154
+<v Rowan>Rowan: Understand the use case and whether it belongs in the shared interface. A separate, bounded design may</v>
+
+00:02:17.154 --> 00:02:20.272
+<v Rowan>be safer than weakening the default for all callers.</v>
+
+00:02:20.622 --> 00:02:25.069
+<v Rowan>A module groups resources behind documented inputs and outputs.</v>
+
+00:02:25.419 --> 00:02:31.261
+<v Maya>Maya: Describe a module’s stable contract and a method for releasing a change that affects existing callers.</v>

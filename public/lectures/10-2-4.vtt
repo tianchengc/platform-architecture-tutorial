@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.875
+<v Maya>Maya: Document why a technically promising option cannot support the present adoption decision.</v>
+
+00:00:06.225 --> 00:00:12.801
+<v Rowan>Rowan: An architecture record should help the next reviewer understand which limits mattered and whether they</v>
+
+00:00:12.801 --> 00:00:13.575
+<v Rowan>still apply.</v>
+
+00:00:13.925 --> 00:00:21.619
+<v Rowan>Reference option. The alternative the proposal must improve upon, often the current system or a narrow</v>
+
+00:00:21.619 --> 00:00:22.750
+<v Rowan>process change.</v>
+
+00:00:23.100 --> 00:00:30.270
+<v Rowan>Alder compares a write-enabled remediation agent with a checked, versioned support playbook. In a</v>
+
+00:00:30.270 --> 00:00:37.735
+<v Rowan>15-case synthetic exercise three agent proposals named the wrong target scope. The playbook meets the</v>
+
+00:00:37.735 --> 00:00:41.800
+<v Rowan>time limit in the tested scenarios and its execution is</v>
+
+00:00:41.800 --> 00:00:43.600
+<v Rowan>tightly scoped.</v>
+
+00:00:43.950 --> 00:00:46.850
+<v Maya>Maya: How would you compare a new tool and a runbook?</v>
+
+00:00:47.200 --> 00:00:54.611
+<v Rowan>Rowan: Defer automated write actions. Preserves the demonstrated operational boundary and keeps exit simple.</v>
+
+00:00:54.611 --> 00:01:02.243
+<v Rowan>Here's the trade-off. An operator performs the recorded action manually. When does it fit? Evidence does</v>
+
+00:01:02.243 --> 00:01:05.325
+<v Rowan>not yet support the breadth of automation.</v>
+
+00:01:05.675 --> 00:01:13.015
+<v Rowan>Evaluate read-only triage first. Measures utility without granting production mutation. Here's the</v>
+
+00:01:13.015 --> 00:01:20.654
+<v Rowan>trade-off. Cannot establish write safety or recovery behavior. When does it fit? The first decision is</v>
+
+00:01:20.654 --> 00:01:23.650
+<v Rowan>whether help with diagnosis is valuable.</v>
+
+00:01:24.000 --> 00:01:32.382
+<v Rowan>Decision record A-16 retains the tested cases, exceptions and a new threshold covering wrong targets,</v>
+
+00:01:32.382 --> 00:01:35.950
+<v Rowan>time to validate and operational ownership.</v>
+
+00:01:36.500 --> 00:01:40.675
+<v Maya>Maya: Leadership asks for immediate adoption after a polished demo.</v>
+
+00:01:41.025 --> 00:01:43.750
+<v Maya>Which decision can the evidence support?</v>
+
+00:01:48.250 --> 00:01:56.165
+<v Rowan>Rowan: Approve a read-only evaluation if its scope is useful. Defer writes until tests, authorization, audit</v>
+
+00:01:56.165 --> 00:01:59.300
+<v Rowan>and safe recovery support that proposal.</v>
+
+00:01:59.650 --> 00:02:03.825
+<v Maya>Maya: Six months later the measured cost drops. What should you revisit?</v>
+
+00:02:04.175 --> 00:02:11.000
+<v Rowan>Rowan: The original assumptions, operational evidence, residual exposure and decision authority.</v>
+
+00:02:11.350 --> 00:02:16.550
+<v Rowan>Compare the proposed technology with the smallest existing improvement.</v>
+
+00:02:16.900 --> 00:02:23.075
+<v Maya>Maya: Present the baseline, adverse evidence and reopen trigger without dismissing the technology.</v>

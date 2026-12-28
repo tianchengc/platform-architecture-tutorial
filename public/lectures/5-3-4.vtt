@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.587
+<v Maya>Maya: Grant the deployment job only the identity and scope it needs.</v>
+
+00:00:03.937 --> 00:00:10.776
+<v Rowan>Rowan: A reusable client credential can be used long after the job ends. An overly broad federated identity can</v>
+
+00:00:10.776 --> 00:00:14.589
+<v Rowan>still make large changes during the lifetime of its token.</v>
+
+00:00:14.939 --> 00:00:21.437
+<v Rowan>OpenID Connect (OIDC). A standard used to present identity assertions from a trusted issuer.</v>
+
+00:00:21.787 --> 00:00:28.220
+<v Rowan>Create a dedicated Microsoft Entra application or supported user-assigned managed identity for the</v>
+
+00:00:28.220 --> 00:00:34.719
+<v Rowan>deploy scope. Match the trusted issuer, audience and subject for the intended CI context. In GitHub</v>
+
+00:00:34.719 --> 00:00:38.067
+<v Rowan>Actions, grant token-request permission only to the</v>
+
+00:00:38.067 --> 00:00:44.549
+<v Rowan>deployment job that needs it and enforce protected environment rules. Assign a scope-limited Azure role</v>
+
+00:00:44.549 --> 00:00:45.241
+<v Rowan>separately.</v>
+
+00:00:45.591 --> 00:00:51.951
+<v Rowan>Separate planning and production apply rights where practical. Store identifiers as configuration and</v>
+
+00:00:51.951 --> 00:00:55.477
+<v Rowan>keep plan artifacts and runtime secret access protected.</v>
+
+00:00:55.827 --> 00:00:58.510
+<v Maya>Maya: Design a safe boundary for test and production.</v>
+
+00:00:58.860 --> 00:01:05.636
+<v Rowan>Rowan: Federation with separate apply identity. Avoids a reusable Azure client secret in the workflow. Here's</v>
+
+00:01:05.636 --> 00:01:12.346
+<v Rowan>the trade-off. Trust, role scope and workflow protections still need management. When does it fit? CI</v>
+
+00:01:12.346 --> 00:01:15.203
+<v Rowan>can issue assertions and the Azure identity</v>
+
+00:01:15.203 --> 00:01:17.110
+<v Rowan>accepts the intended subject.</v>
+
+00:01:17.460 --> 00:01:23.651
+<v Rowan>Hosted runtime managed identity. Azure can supply a token to supported assigned compute. Here's the</v>
+
+00:01:23.651 --> 00:01:29.531
+<v Rowan>trade-off. Only suitable where the runner and assignment model support it. When does it fit? A</v>
+
+00:01:29.531 --> 00:01:33.096
+<v Rowan>controlled Azure-hosted worker can use a scoped identity.</v>
+
+00:01:33.446 --> 00:01:39.780
+<v Rowan>Alder’s public contributor validation does not request an Azure token. Its protected production apply</v>
+
+00:01:39.780 --> 00:01:45.737
+<v Rowan>job requests an assertion limited to the approved environment. The deployment identity receives</v>
+
+00:01:45.737 --> 00:01:48.936
+<v Rowan>resource-specific writes and no authority to assign</v>
+
+00:01:48.936 --> 00:01:49.707
+<v Rowan>roles.</v>
+
+00:01:50.257 --> 00:01:54.927
+<v Maya>Maya: An identity exchange succeeds, but a resource update returns authorization denied.</v>
+
+00:01:55.277 --> 00:01:57.561
+<v Maya>Which two decisions should you inspect separately?</v>
+
+00:02:02.061 --> 00:02:08.205
+<v Rowan>Rowan: Inspect whether the accepted identity is the intended principal. Then check its Azure role assignment</v>
+
+00:02:08.205 --> 00:02:14.350
+<v Rowan>and effective scope, along with applicable policy and the denied operation. Token exchange alone does</v>
+
+00:02:14.350 --> 00:02:15.810
+<v Rowan>not prove authorization.</v>
+
+00:02:16.160 --> 00:02:21.370
+<v Maya>Maya: A new environment does not match the configured subject. Should you expand trust to all branches?</v>
+
+00:02:21.720 --> 00:02:28.297
+<v Rowan>Rowan: No. Create an appropriate narrow trust entry and protection rules for the specific approved environment.</v>
+
+00:02:28.647 --> 00:02:35.395
+<v Rowan>OpenID Connect federation can exchange an approved workflow assertion for a short-lived Azure access</v>
+
+00:02:35.395 --> 00:02:35.800
+<v Rowan>token.</v>
+
+00:02:36.150 --> 00:02:41.845
+<v Maya>Maya: Trace how a trusted job obtains identity, and explain what prevents it from writing to an unrelated</v>
+
+00:02:41.845 --> 00:02:42.593
+<v Maya>subscription.</v>

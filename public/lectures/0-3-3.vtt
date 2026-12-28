@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.687
+<v Maya>Maya: Present a near-term path and longer-term direction with honest dependencies, limited commitments, and</v>
+
+00:00:06.687 --> 00:00:08.475
+<v Maya>evidence-based transitions.</v>
+
+00:00:08.825 --> 00:00:16.419
+<v Rowan>Rowan: A compelling end-state diagram can conceal migration tasks and reversibility. A staged plan makes the</v>
+
+00:00:16.419 --> 00:00:18.675
+<v Rowan>path to the target governable.</v>
+
+00:00:19.025 --> 00:00:26.441
+<v Rowan>Target state. A desired operating and architecture condition to reach, described using observable</v>
+
+00:00:26.441 --> 00:00:28.200
+<v Rowan>outcomes and ownership.</v>
+
+00:00:28.550 --> 00:00:35.460
+<v Rowan>Show today’s app-only check, East experimental evidence, a staged second-branch cohort, then a</v>
+
+00:00:35.460 --> 00:00:42.957
+<v Rowan>separately approved production wave. Gate progress on private path, alert receipt, bounded gate delay,</v>
+
+00:00:42.957 --> 00:00:47.000
+<v Rowan>and reversal rehearsal. Attach stage owner and evidence</v>
+
+00:00:47.000 --> 00:00:54.775
+<v Rowan>packet. Let an unproven dependency or false pause lead back to diagnosis and updated roadmap.</v>
+
+00:00:55.125 --> 00:00:58.575
+<v Maya>Maya: How would you demonstrate the final operating outcome?</v>
+
+00:00:58.925 --> 00:01:05.725
+<v Rowan>Rowan: Phased roadmap with evidence gates. Limits early blast radius and surfaces learning. Here's the</v>
+
+00:01:05.725 --> 00:01:13.170
+<v Rowan>trade-off. Needs ownership at each handoff and can alter timing. When does it fit? For new controls with</v>
+
+00:01:13.170 --> 00:01:15.675
+<v Rowan>incomplete representative evidence.</v>
+
+00:01:16.025 --> 00:01:23.529
+<v Rowan>Single cutover. Shortens dual-operation periods. Here's the trade-off. Concentrates exposure and needs</v>
+
+00:01:23.529 --> 00:01:30.666
+<v Rowan>stronger rehearsal. When does it fit? Where phased operation is impossible and approved risks are</v>
+
+00:01:30.666 --> 00:01:31.475
+<v Rowan>acceptable.</v>
+
+00:01:31.825 --> 00:01:38.899
+<v Rowan>The team commits to a one-week staged trial if a matching branch test environment is available. A</v>
+
+00:01:38.899 --> 00:01:46.191
+<v Rowan>production phase is a conditional option after a successful operations rehearsal and a release-owner</v>
+
+00:01:46.191 --> 00:01:50.275
+<v Rowan>decision. The roadmap labels the environment and rota as</v>
+
+00:01:50.275 --> 00:01:52.075
+<v Rowan>dependencies.</v>
+
+00:01:52.625 --> 00:01:58.897
+<v Maya>Maya: A visual marks the final target “complete next quarter” even though branch ownership has not been</v>
+
+00:01:58.897 --> 00:01:59.350
+<v Maya>agreed.</v>
+
+00:01:59.700 --> 00:02:06.192
+<v Maya>What would you do? Change the record to a staged plan with explicit timing assumptions and approval</v>
+
+00:02:06.192 --> 00:02:08.750
+<v Maya>gates. Assign a named dependency owner.</v>
+
+00:02:13.250 --> 00:02:21.050
+<v Rowan>Rowan: Leadership can approve near-term work and assess what evidence or resources would be required to firm up</v>
+
+00:02:21.050 --> 00:02:22.025
+<v Rowan>later phases.</v>
+
+00:02:22.375 --> 00:02:26.925
+<v Maya>Maya: The supplier dependency moves by two weeks. What do you communicate?</v>
+
+00:02:27.275 --> 00:02:34.850
+<v Rowan>Rowan: Which stages depend on it, which work can continue, new decision timing assumptions, and any required</v>
+
+00:02:34.850 --> 00:02:36.275
+<v Rowan>stakeholder action.</v>
+
+00:02:36.625 --> 00:02:40.025
+<v Rowan>Show current, intermediate, and target states.</v>
+
+00:02:40.375 --> 00:02:46.650
+<v Maya>Maya: Explain one measurable outcome per stage, what can stop it, and who decides whether to move.</v>

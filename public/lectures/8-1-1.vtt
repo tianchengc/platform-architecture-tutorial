@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.175
+<v Maya>Maya: Turn a recovery outcome into a requirement a supplier can quote, demonstrate and repeat.</v>
+
+00:00:06.525 --> 00:00:13.025
+<v Rowan>Rowan: Vague requirements become disputed scope when someone has to sign off the implementation.</v>
+
+00:00:13.375 --> 00:00:21.275
+<v Rowan>RFP. Request for proposal. It defines the outcome sought and the evidence required to compare offers.</v>
+
+00:00:21.625 --> 00:00:28.845
+<v Rowan>State the scenario and boundary, eligible traffic and baseline load, target and measurement method,</v>
+
+00:00:28.845 --> 00:00:35.918
+<v Rowan>acceptable exclusions and who witnesses acceptance. During the exercise use synthetic traffic and</v>
+
+00:00:35.918 --> 00:00:40.075
+<v Rowan>reconcile acknowledged writes against recovered data. Ask</v>
+
+00:00:40.075 --> 00:00:43.975
+<v Rowan>for a priced exception where an outcome cannot be met.</v>
+
+00:00:44.325 --> 00:00:49.125
+<v Maya>Maya: How do you support bid comparability and leave implementation choice open?</v>
+
+00:00:49.475 --> 00:00:56.743
+<v Rowan>Rowan: Outcome-based requirement. Allows different workable designs. Here's the trade-off. Needs a carefully</v>
+
+00:00:56.743 --> 00:01:02.500
+<v Rowan>specified test. When does it fit? When multiple mechanisms can meet the outcome.</v>
+
+00:01:02.850 --> 00:01:09.787
+<v Rowan>Prescriptive requirement. Supports a mandatory compatibility boundary. Here's the trade-off. Can</v>
+
+00:01:09.787 --> 00:01:17.230
+<v Rowan>suppress better options and needs justification. When does it fit? When an existing interface is a hard</v>
+
+00:01:17.230 --> 00:01:18.025
+<v Rowan>constraint.</v>
+
+00:01:18.375 --> 00:01:25.798
+<v Rowan>Alder Records asks the supplier to withdraw either application site during a 200 requests/second</v>
+
+00:01:25.798 --> 00:01:33.297
+<v Rowan>synthetic test. Independent probes must show five consecutive one-minute bins with at least 99.9%</v>
+
+00:01:33.297 --> 00:01:37.550
+<v Rowan>eligible requests succeeding, with the recovered period</v>
+
+00:01:37.550 --> 00:01:44.849
+<v Rowan>beginning within 15 minutes of withdrawal. Acknowledged writes more than five minutes before withdrawal</v>
+
+00:01:44.849 --> 00:01:46.975
+<v Rowan>must reconcile after recovery.</v>
+
+00:01:47.525 --> 00:01:52.850
+<v Maya>Maya: A bidder promises “high availability” and offers a normally functioning demo.</v>
+
+00:01:53.200 --> 00:01:59.057
+<v Maya>What would you do? Keep the recovery criterion and require a witnessed fault test under equal</v>
+
+00:01:59.057 --> 00:01:59.750
+<v Maya>conditions.</v>
+
+00:02:04.250 --> 00:02:12.060
+<v Rowan>Rowan: Attach the probe timeline, request denominator, workload generator logs and write reconciliation to the</v>
+
+00:02:12.060 --> 00:02:13.425
+<v Rowan>acceptance record.</v>
+
+00:02:13.775 --> 00:02:17.525
+<v Maya>Maya: What should be captured when approval depends on an endpoint?</v>
+
+00:02:17.875 --> 00:02:25.246
+<v Rowan>Rowan: Probe identity, test start, eligible request totals, success counts and sustained recovery using the</v>
+
+00:02:25.246 --> 00:02:26.425
+<v Rowan>agreed endpoint.</v>
+
+00:02:26.775 --> 00:02:31.250
+<v Rowan>Use a failure condition, target and observation point.</v>
+
+00:02:31.600 --> 00:02:37.225
+<v Maya>Maya: Turn “it must recover quickly” into a pass or fail clause with one test witness.</v>

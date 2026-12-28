@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.475
+<v Maya>Maya: Budget the cutover window and protect the data authority boundary.</v>
+
+00:00:04.825 --> 00:00:11.200
+<v Rowan>Rowan: Routing an application back while newer data lives on the target can create silent loss.</v>
+
+00:00:11.550 --> 00:00:18.400
+<v Rowan>Abort threshold. A timed or technical condition that triggers a hold or recovery decision.</v>
+
+00:00:18.750 --> 00:00:25.780
+<v Rowan>Use a minute-by-minute runbook with an owner, evidence and timeout for every critical step. Warm the</v>
+
+00:00:25.780 --> 00:00:32.951
+<v Rowan>target, freeze and drain source writes, compare a checkpoint and resume writes on one side only. Set a</v>
+
+00:00:32.951 --> 00:00:36.325
+<v Rowan>latest decision time that leaves enough recovery</v>
+
+00:00:36.325 --> 00:00:42.850
+<v Rowan>and verification time. Rehearse data restoration and communication with the same roles.</v>
+
+00:00:43.200 --> 00:00:46.025
+<v Maya>Maya: What would prevent split-brain during cutover?</v>
+
+00:00:46.375 --> 00:00:53.793
+<v Rowan>Rowan: Freeze and promote. Constrains divergent writes. Here's the trade-off. Consumers experience a bounded</v>
+
+00:00:53.793 --> 00:00:58.200
+<v Rowan>outage. When does it fit? Freeze fits the approved downtime.</v>
+
+00:00:58.550 --> 00:01:05.801
+<v Rowan>Staged traffic with fenced write path. Limits exposure and allows evidence from a small cohort. Here's</v>
+
+00:01:05.801 --> 00:01:12.767
+<v Rowan>the trade-off. Requires separate cohort controls and a compatible data path. When does it fit? The</v>
+
+00:01:12.767 --> 00:01:16.250
+<v Rowan>platform can attribute outcomes to the cohort and</v>
+
+00:01:16.250 --> 00:01:18.825
+<v Rowan>preserve one write authority.</v>
+
+00:01:19.175 --> 00:01:26.505
+<v Rowan>Alder has 40 minutes of outage. Returning and verifying the source takes 12 minutes in rehearsal, and</v>
+
+00:01:26.505 --> 00:01:34.052
+<v Rowan>the team sets aside 3 minutes of margin. At 25 minutes the cutover authority must either have successful</v>
+
+00:01:34.052 --> 00:01:37.100
+<v Rowan>pre-promotion checks or start the approved</v>
+
+00:01:37.100 --> 00:01:39.050
+<v Rowan>return procedure.</v>
+
+00:01:39.600 --> 00:01:47.118
+<v Maya>Maya: Six new intake records committed on the target after promotion. Read errors are rising and a vendor says</v>
+
+00:01:47.118 --> 00:01:48.275
+<v Maya>change DNS back.</v>
+
+00:01:48.625 --> 00:01:50.400
+<v Maya>Do you switch the route?</v>
+
+00:01:54.900 --> 00:02:02.787
+<v Rowan>Rowan: Declare the incident and control both write paths; assess reverse sync or durable record reconciliation.</v>
+
+00:02:02.787 --> 00:02:08.550
+<v Rowan>Return only with approved authority, preserved records and verified clients.</v>
+
+00:02:08.900 --> 00:02:13.750
+<v Maya>Maya: The target accepted new writes before a fault. What must recovery prove?</v>
+
+00:02:14.100 --> 00:02:20.811
+<v Rowan>Rowan: Where the latest writes are preserved and how the restored service handles them without conflict or</v>
+
+00:02:20.811 --> 00:02:21.150
+<v Rowan>loss.</v>
+
+00:02:21.500 --> 00:02:26.700
+<v Rowan>A rehearsal tests the sequence, timing, observers and abort path.</v>
+
+00:02:27.050 --> 00:02:32.725
+<v Maya>Maya: Calculate the decision deadline and explain how rollback changes once target writes start.</v>

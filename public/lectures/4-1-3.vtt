@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.250
+<v Maya>Maya: Separate stable resource identifiers from metadata and check how metadata reaches billing.</v>
+
+00:00:06.600 --> 00:00:13.700
+<v Rowan>Rowan: Incomplete cost metadata obscures accountability even when the platform operates normally.</v>
+
+00:00:14.050 --> 00:00:21.850
+<v Rowan>Azure resource name. A service-specific identifier with format, scope and rename constraints that depend</v>
+
+00:00:21.850 --> 00:00:23.125
+<v Rowan>on resource type.</v>
+
+00:00:23.475 --> 00:00:30.711
+<v Rowan>Alder applies versioned owner, environment and costCentre values in its deployment template. Finance</v>
+
+00:00:30.711 --> 00:00:37.802
+<v Rowan>samples actual cost lines. The reporting owner uses an agreed split to allocate the shared network</v>
+
+00:00:37.802 --> 00:00:41.275
+<v Rowan>gateway while leaving unsupported lines visible.</v>
+
+00:00:41.625 --> 00:00:44.175
+<v Maya>Maya: How do you prove a tagging design works?</v>
+
+00:00:44.525 --> 00:00:52.464
+<v Rowan>Rowan: Tag workload resources individually. Provides more granular operational groupings. Here's the trade-off.</v>
+
+00:00:52.464 --> 00:00:59.945
+<v Rowan>Coverage varies by resource and cost type; enforcement needs pipeline or policy. When does it fit?</v>
+
+00:00:59.945 --> 00:01:03.075
+<v Rowan>Resources have distinct owners or expense</v>
+
+00:01:03.075 --> 00:01:04.750
+<v Rowan>categories.</v>
+
+00:01:05.100 --> 00:01:12.032
+<v Rowan>Introduce supported billing inheritance. Fills relevant usage metadata from a subscription or group</v>
+
+00:01:12.032 --> 00:01:18.754
+<v Rowan>where configured and supported. Here's the trade-off. Does not change resource configuration and</v>
+
+00:01:18.754 --> 00:01:22.675
+<v Rowan>eligibility depends on scope and billing data. When does</v>
+
+00:01:22.675 --> 00:01:28.125
+<v Rowan>it fit? Most spending shares a parent allocation, with tested exceptions.</v>
+
+00:01:28.475 --> 00:01:35.926
+<v Rowan>The tagging rule rejects values outside the approved environment list, but an existing resource uses a</v>
+
+00:01:35.926 --> 00:01:39.725
+<v Rowan>deprecated owner label until the team remediates it.</v>
+
+00:01:40.275 --> 00:01:46.125
+<v Maya>Maya: A resource group has a cost tag but individual bills still show unallocated charges.</v>
+
+00:01:46.475 --> 00:01:48.400
+<v Maya>How do you investigate?</v>
+
+00:01:52.900 --> 00:02:00.809
+<v Rowan>Rowan: Check the line item’s resource identifier, tag and usage metadata, configured inheritance and ingestion</v>
+
+00:02:00.809 --> 00:02:04.725
+<v Rowan>window, then test the allocation path with finance.</v>
+
+00:02:05.075 --> 00:02:08.750
+<v Maya>Maya: A tag contains an account token. What should happen?</v>
+
+00:02:09.100 --> 00:02:16.850
+<v Rowan>Rowan: Treat it as exposed, follow the credential handling process and replace the tag with harmless metadata.</v>
+
+00:02:17.200 --> 00:02:25.075
+<v Rowan>Use resource names for stable identifiers and tag keys for changing ownership and environment metadata.</v>
+
+00:02:25.425 --> 00:02:30.575
+<v Maya>Maya: Explain where names, tags and billing rules are separately applied and observed.</v>

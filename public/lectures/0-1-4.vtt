@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.325
+<v Maya>Maya: Make it easy for a reviewer to distinguish measured facts from planning premises and material gaps.</v>
+
+00:00:06.675 --> 00:00:13.730
+<v Rowan>Rowan: Assumptions silently turn into promises when design documents omit where they came from and when to</v>
+
+00:00:13.730 --> 00:00:14.300
+<v Rowan>recheck.</v>
+
+00:00:14.650 --> 00:00:20.175
+<v Rowan>Known. An observation supported with a source and clearly scoped conditions.</v>
+
+00:00:20.525 --> 00:00:27.772
+<v Rowan>Write a three-column evidence ledger. Record test results under known, representative coverage as an</v>
+
+00:00:27.772 --> 00:00:35.019
+<v Rowan>assumption, and measured production alert response under unknown. Give each assumption or unknown an</v>
+
+00:00:35.019 --> 00:00:38.425
+<v Rowan>owner, test, deadline, and what decision it may</v>
+
+00:00:38.425 --> 00:00:42.100
+<v Rowan>block. State a safe fallback if the check is late.</v>
+
+00:00:42.450 --> 00:00:44.650
+<v Maya>Maya: How do you keep the ledger current?</v>
+
+00:00:45.000 --> 00:00:52.500
+<v Rowan>Rowan: Early bounded approval. Allows a reversible pilot despite incomplete coverage. Here's the trade-off.</v>
+
+00:00:52.500 --> 00:00:59.850
+<v Rowan>Requires explicit scope and stop conditions. When does it fit? When remaining gaps are outside the</v>
+
+00:00:59.850 --> 00:01:01.650
+<v Rowan>initial safety boundary.</v>
+
+00:01:02.000 --> 00:01:09.623
+<v Rowan>Await verification. Reduces risk from a key unknown. Here's the trade-off. Delays learning and relief.</v>
+
+00:01:09.623 --> 00:01:16.200
+<v Rowan>When does it fit? When the unknown affects an essential access control or reversal path.</v>
+
+00:01:16.550 --> 00:01:23.875
+<v Rowan>Known: the two East staging faults triggered the gate. Assumed: West’s staged check crosses the same</v>
+
+00:01:23.875 --> 00:01:31.492
+<v Rowan>kinds of forwarding boundary. Unknown: the West on-call role receives a usable alarm. Verify both before</v>
+
+00:01:31.492 --> 00:01:33.250
+<v Rowan>an extra branch rollout.</v>
+
+00:01:33.800 --> 00:01:39.950
+<v Maya>Maya: A background slide labels West coverage green based on an untested design similarity.</v>
+
+00:01:40.300 --> 00:01:46.016
+<v Maya>What would you do? Move the claim into the assumption ledger and schedule a West-path check and</v>
+
+00:01:46.016 --> 00:01:47.400
+<v Maya>notification rehearsal.</v>
+
+00:01:51.900 --> 00:01:58.250
+<v Rowan>Rowan: Stakeholders can approve current scope and see exactly what wider approval depends on.</v>
+
+00:01:58.600 --> 00:02:02.650
+<v Maya>Maya: Which item changes approval if private routing is unchecked?</v>
+
+00:02:03.000 --> 00:02:10.277
+<v Rowan>Rowan: The proof that the pilot uses the approved private path is gating. Run the controlled check before the</v>
+
+00:02:10.277 --> 00:02:11.775
+<v Rowan>pilot starts or hold.</v>
+
+00:02:12.125 --> 00:02:15.925
+<v Rowan>Use known for a scoped observation with evidence.</v>
+
+00:02:16.275 --> 00:02:22.520
+<v Maya>Maya: Say what is observed, what premise you are using for planning, and which evidence would turn the next</v>
+
+00:02:22.520 --> 00:02:24.375
+<v Maya>gap into a verified statement.</v>

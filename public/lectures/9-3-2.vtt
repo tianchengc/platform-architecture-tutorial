@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.657
+<v Maya>Maya: Give legitimate dissent time to be understood, then record the accountable choice, resulting actions,</v>
+
+00:00:06.657 --> 00:00:07.975
+<v Maya>and revisit trigger.</v>
+
+00:00:08.325 --> 00:00:15.825
+<v Rowan>Rowan: Unrecorded dissent can cause teams to revisit an old debate or quietly execute different plans.</v>
+
+00:00:16.175 --> 00:00:22.250
+<v Rowan>Dissent. A reasoned concern or alternate option with a prediction worth capturing.</v>
+
+00:00:22.600 --> 00:00:29.917
+<v Rowan>One operations team favours a tighter canary while delivery is concerned about release latency. The</v>
+
+00:00:29.917 --> 00:00:37.235
+<v Rowan>owner asks each group which failure or delay it expects. Compare options against private-access and</v>
+
+00:00:37.235 --> 00:00:41.300
+<v Rowan>timing bounds. Date the decision, link evidence, record</v>
+
+00:00:41.300 --> 00:00:47.050
+<v Rowan>remaining objections, and set an owner, trial period, and trigger to revisit.</v>
+
+00:00:47.400 --> 00:00:50.450
+<v Maya>Maya: Design a short record for the canary choice.</v>
+
+00:00:50.800 --> 00:00:58.056
+<v Rowan>Rowan: Consensus after discussion. Can improve adoption when positions converge. Here's the trade-off. May</v>
+
+00:00:58.056 --> 00:01:05.092
+<v Rowan>delay action through a wide meeting. When does it fit? When policy time and impact allow broader</v>
+
+00:01:05.092 --> 00:01:05.825
+<v Rowan>agreement.</v>
+
+00:01:06.175 --> 00:01:13.632
+<v Rowan>Owner decides after consultation. Gives clarity and allows timely action. Here's the trade-off. Needs</v>
+
+00:01:13.632 --> 00:01:21.089
+<v Rowan>transparent rationale and escalation boundaries. When does it fit? When accountability and a deadline</v>
+
+00:01:21.089 --> 00:01:21.975
+<v Rowan>are defined.</v>
+
+00:01:22.325 --> 00:01:29.661
+<v Rowan>The owner chooses two consecutive checks on affected paths. The delivery objection is recorded with a</v>
+
+00:01:29.661 --> 00:01:36.125
+<v Rowan>ten-minute release-delay trigger, reviewed after two applicable staged release exercises.</v>
+
+00:01:36.675 --> 00:01:42.075
+<v Maya>Maya: A participant disagrees after the decision and suppresses a guard during rollout.</v>
+
+00:01:42.425 --> 00:01:49.239
+<v Maya>What would you do? Clarify the present decision and the authorized exception process. Invite a reopening</v>
+
+00:01:49.239 --> 00:01:53.825
+<v Maya>proposal based on the agreed trigger and preserve the safety boundary.</v>
+
+00:01:58.325 --> 00:02:04.425
+<v Rowan>Rowan: Teams follow one approved decision while retaining a way to respond to new evidence.</v>
+
+00:02:04.775 --> 00:02:08.925
+<v Maya>Maya: What if a team’s dissent concerns an unresolved safety breach?</v>
+
+00:02:09.275 --> 00:02:16.747
+<v Rowan>Rowan: Use the established authority or escalation route. Routine commitment does not bypass agreed safety</v>
+
+00:02:16.747 --> 00:02:17.200
+<v Rowan>stops.</v>
+
+00:02:17.550 --> 00:02:20.775
+<v Rowan>Restate each position before deciding.</v>
+
+00:02:21.125 --> 00:02:27.558
+<v Maya>Maya: Show the losing option fairly, which constraint decided the result, who owns it, and what will trigger</v>
+
+00:02:27.558 --> 00:02:28.000
+<v Maya>review.</v>

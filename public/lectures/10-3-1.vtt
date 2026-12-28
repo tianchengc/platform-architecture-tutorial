@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.175
+<v Maya>Maya: Define the role task, measure the baseline, then train what actually needs work.</v>
+
+00:00:05.525 --> 00:00:12.238
+<v Rowan>Rowan: A generic training list can consume study time while the learner still cannot make the decision an</v>
+
+00:00:12.238 --> 00:00:14.225
+<v Rowan>architect is accountable for.</v>
+
+00:00:14.575 --> 00:00:22.612
+<v Rowan>Role task. A concrete action in context, such as designing two branch access paths with verifiable</v>
+
+00:00:22.612 --> 00:00:23.350
+<v Rowan>failover.</v>
+
+00:00:23.700 --> 00:00:31.309
+<v Rowan>Alder reviews three work samples. The learner draws the healthy private path, estimates monthly spend,</v>
+
+00:00:31.309 --> 00:00:38.993
+<v Rowan>and describes an on-call escalation. On a changed branch fault, they misidentify the DNS owner and have</v>
+
+00:00:38.993 --> 00:00:42.425
+<v Rowan>no independent alert acknowledgement. The team</v>
+
+00:00:42.425 --> 00:00:48.400
+<v Rowan>uses four binary criteria and plans the most urgent missing evidence first.</v>
+
+00:00:48.750 --> 00:00:51.650
+<v Maya>Maya: How would you build a 30-day growth plan?</v>
+
+00:00:52.000 --> 00:00:58.966
+<v Rowan>Rowan: Use self-rating for a first inventory. Fast and cheap for identifying likely problems. Here's the</v>
+
+00:00:58.966 --> 00:01:06.292
+<v Rowan>trade-off. Confidence does not demonstrate the expected behavior. When does it fit? You need to decide</v>
+
+00:01:06.292 --> 00:01:07.800
+<v Rowan>what to assess first.</v>
+
+00:01:08.150 --> 00:01:15.238
+<v Rowan>Review a bounded work sample. Directly tests decisions, evidence and communication. Here's the</v>
+
+00:01:15.238 --> 00:01:23.081
+<v Rowan>trade-off. Needs a realistic scenario, clear rubric and reviewer time. When does it fit? A skill affects</v>
+
+00:01:23.081 --> 00:01:26.625
+<v Rowan>a release, recovery path or operating decision.</v>
+
+00:01:26.975 --> 00:01:34.362
+<v Rowan>An architect records one hour for a DNS counterexample and 30 minutes for review. The reviewer changes</v>
+
+00:01:34.362 --> 00:01:41.531
+<v Rowan>the affected branch and asks for one allowed and one denied request, the owner of the repair, and a</v>
+
+00:01:41.531 --> 00:01:42.400
+<v Rowan>repeat test.</v>
+
+00:01:42.950 --> 00:01:48.575
+<v Maya>Maya: The learner can repeat their memorized diagram but cannot diagnose the changed branch.</v>
+
+00:01:48.925 --> 00:01:50.675
+<v Maya>Do you close the gap?</v>
+
+00:01:55.175 --> 00:02:02.235
+<v Rowan>Rowan: Preserve the first pass as scenario-specific. Revise the exercise toward resolver placement,</v>
+
+00:02:02.235 --> 00:02:07.300
+<v Rowan>affected-scope evidence and ownership, then test another topology.</v>
+
+00:02:07.650 --> 00:02:11.000
+<v Maya>Maya: A reviewer can spend ten minutes. How do you use it?</v>
+
+00:02:11.350 --> 00:02:18.394
+<v Rowan>Rowan: Give one rubric and a concrete artifact with the question requiring the most judgement; capture one</v>
+
+00:02:18.394 --> 00:02:19.675
+<v Rowan>corrective action.</v>
+
+00:02:20.025 --> 00:02:28.100
+<v Rowan>Prioritize gaps by effect on delivery and operations, frequency and uncertainty of the current evidence.</v>
+
+00:02:28.450 --> 00:02:34.800
+<v Maya>Maya: Describe your target decision, baseline, missing proof, practice and transfer check in two minutes.</v>

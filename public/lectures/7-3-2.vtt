@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.875
+<v Maya>Maya: Pick telemetry that answers a question about impact and mechanism.</v>
+
+00:00:05.225 --> 00:00:11.575
+<v Rowan>Rowan: Alerting and dashboards cost attention. Design them around actions somebody can take.</v>
+
+00:00:11.925 --> 00:00:16.975
+<v Rowan>Metric. A numerical measurement aggregated or sampled over time.</v>
+
+00:00:17.325 --> 00:00:24.680
+<v Rowan>Start with outcome and population, then narrow with a trace and inspect contextual logs. Agree when</v>
+
+00:00:24.680 --> 00:00:32.108
+<v Rowan>sampling, clock skew or a missing signal may bias the conclusion. Use bounded labels for metrics and</v>
+
+00:00:32.108 --> 00:00:35.600
+<v Rowan>retain a trace or request ID in controlled logs</v>
+
+00:00:35.600 --> 00:00:39.175
+<v Rowan>instead of making each ID a metric label.</v>
+
+00:00:39.525 --> 00:00:41.550
+<v Maya>Maya: What should your alert supply?</v>
+
+00:00:41.900 --> 00:00:48.830
+<v Rowan>Rowan: Service metrics. Fast impact and trend detection. Here's the trade-off. Aggregation can hide</v>
+
+00:00:48.830 --> 00:00:53.575
+<v Rowan>individuals. When does it fit? Alerting and capacity decisions.</v>
+
+00:00:53.925 --> 00:01:01.561
+<v Rowan>Trace plus selected logs. Shows where work waited and why. Here's the trade-off. Sampling, privacy and</v>
+
+00:01:01.561 --> 00:01:07.775
+<v Rowan>ingestion cost. When does it fit? Debugging specific failures and verifying design.</v>
+
+00:01:08.125 --> 00:01:17.260
+<v Rowan>The 95th percentile latency rises from 430 ms to 1.8 s after 09:00. Failed request traces show a long</v>
+
+00:01:17.260 --> 00:01:26.667
+<v Rowan>storage wait, then a storage log reports queue pressure. A controlled reversal reduces both. Correlation</v>
+
+00:01:26.667 --> 00:01:30.375
+<v Rowan>alone supported the hypothesis, while the</v>
+
+00:01:30.375 --> 00:01:33.400
+<v Rowan>reversal added causal evidence.</v>
+
+00:01:33.950 --> 00:01:40.850
+<v Maya>Maya: A dashboard has nine failing infrastructure checks but every valid user probe succeeds within target.</v>
+
+00:01:41.200 --> 00:01:43.025
+<v Maya>What should page the team?</v>
+
+00:01:47.525 --> 00:01:55.171
+<v Rowan>Rowan: Treat the checks as warning or diagnosis unless they signal credible harm ahead. Keep paging focused on</v>
+
+00:01:55.171 --> 00:01:59.625
+<v Rowan>user symptoms or a validated prediction with a clear action.</v>
+
+00:01:59.975 --> 00:02:04.700
+<v Maya>Maya: A trace says the slow step is at a dependency. Is root cause proven?</v>
+
+00:02:05.050 --> 00:02:11.250
+<v Rowan>Rowan: No. Validate surrounding load, sampling and evidence from the dependency itself.</v>
+
+00:02:11.600 --> 00:02:16.325
+<v Rowan>Metrics show how much behavior changes across a population.</v>
+
+00:02:16.675 --> 00:02:23.000
+<v Maya>Maya: Give one precise troubleshooting question for each signal and one example of misleading telemetry.</v>

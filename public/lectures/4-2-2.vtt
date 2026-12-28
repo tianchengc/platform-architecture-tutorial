@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.160
+<v Maya>Maya: Read the topology as a set of ownership, routing, and inspection decisions.</v>
+
+00:00:04.510 --> 00:00:10.626
+<v Rowan>Rowan: The same hub that centralizes connectivity also concentrates incidents. Without an explicit path and</v>
+
+00:00:10.626 --> 00:00:16.802
+<v Rowan>ownership boundary, a team can misdiagnose a missing route as an application failure or miss a direct</v>
+
+00:00:16.802 --> 00:00:18.209
+<v Rowan>path around inspection.</v>
+
+00:00:18.559 --> 00:00:24.216
+<v Rowan>Virtual network (VNet). An Azure network with its own address space and subnets.</v>
+
+00:00:24.566 --> 00:00:30.988
+<v Rowan>When a campus client retrieves a record, it resolves the name first, then opens an HTTPS session to the</v>
+
+00:00:30.988 --> 00:00:37.472
+<v Rowan>private listener. In this design, a route on the hub gateway subnet sends the production spoke prefix to</v>
+
+00:00:37.472 --> 00:00:40.340
+<v Rowan>the hub firewall. The application subnet sends</v>
+
+00:00:40.340 --> 00:00:46.338
+<v Rowan>the campus prefix back through that same firewall. Verify effective routes because a learned route can</v>
+
+00:00:46.338 --> 00:00:48.514
+<v Rowan>take precedence over a broader route.</v>
+
+00:00:48.864 --> 00:00:54.869
+<v Rowan>Peering and gateway transit provide connectivity. Firewall rules determine which flows may cross the</v>
+
+00:00:54.869 --> 00:01:01.055
+<v Rowan>inspection point. A management group places subscriptions under common rules, while the virtual network</v>
+
+00:01:01.055 --> 00:01:02.616
+<v Rowan>and gateway carry packets.</v>
+
+00:01:02.966 --> 00:01:05.890
+<v Maya>Maya: When might direct peering beat a central inspection path?</v>
+
+00:01:06.240 --> 00:01:12.859
+<v Rowan>Rowan: Shared inspected hub. Centralizes hybrid connectivity and admission rules. Here's the trade-off. Shared</v>
+
+00:01:12.859 --> 00:01:18.964
+<v Rowan>gateways and firewalls introduce capacity, cost and outage dependencies. When does it fit? Many</v>
+
+00:01:18.964 --> 00:01:21.727
+<v Rowan>workloads need a common private entry path.</v>
+
+00:01:22.077 --> 00:01:28.563
+<v Rowan>Direct approved spoke peering. Can reduce latency and shared firewall processing for an allowed flow.</v>
+
+00:01:28.563 --> 00:01:35.048
+<v Rowan>Here's the trade-off. Requires its own access controls and can bypass shared inspection expectations.</v>
+
+00:01:35.048 --> 00:01:38.258
+<v Rowan>When does it fit? A low-risk, high-volume flow has</v>
+
+00:01:38.258 --> 00:01:41.209
+<v Rowan>a specific approval and observable controls.</v>
+
+00:01:41.559 --> 00:01:52.881
+<v Rowan>Records production uses 10.42.16.0/24. Records test uses 10.42.17.0/24. A campus test client resolves</v>
+
+00:01:52.881 --> 00:02:03.530
+<v Rowan>records.alder.example to 10.42.16.20, starts HTTPS, and reaches production only by the intended</v>
+
+00:02:03.530 --> 00:02:09.808
+<v Rowan>inspected route. The platform owner monitors the gateway</v>
+
+00:02:09.808 --> 00:02:12.729
+<v Rowan>and firewall, while Records verifies the listener.</v>
+
+00:02:13.279 --> 00:02:22.438
+<v Maya>Maya: DNS returns 10.42.16.20 and the hub firewall logs an allowed SYN. The client still receives no response.</v>
+
+00:02:22.788 --> 00:02:28.064
+<v Maya>Which three observations distinguish a blocked return path from an application listener failure?</v>
+
+00:02:32.564 --> 00:02:38.584
+<v Rowan>Rowan: Check the listener and a capture or workload connection record, the effective return route, and the</v>
+
+00:02:38.584 --> 00:02:44.786
+<v Rowan>firewall's flow state. Use matching timestamps and endpoints to identify the first missing event. Keep</v>
+
+00:02:44.786 --> 00:02:47.705
+<v Rowan>private DNS settings unchanged unless the lookup</v>
+
+00:02:47.705 --> 00:02:49.012
+<v Rowan>evidence changes.</v>
+
+00:02:49.362 --> 00:02:52.295
+<v Maya>Maya: A forward rule allows traffic but the app times out.</v>
+
+00:02:52.645 --> 00:02:59.089
+<v Rowan>Rowan: Verify the listener and return path as well as the outbound selection. A forward allow event only proves</v>
+
+00:02:59.089 --> 00:03:00.142
+<v Rowan>part of the flow.</v>
+
+00:03:00.492 --> 00:03:05.218
+<v Rowan>The platform team can operate shared connectivity in a hub virtual network.</v>
+
+00:03:05.568 --> 00:03:10.786
+<v Maya>Maya: Redraw the campus, hub and two spokes. Name the evidence you would collect for DNS resolution, the</v>
+
+00:03:10.786 --> 00:03:15.099
+<v Maya>forward route, and the return route. Point to the team that owns each checkpoint.</v>

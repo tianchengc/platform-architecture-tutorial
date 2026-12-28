@@ -700,12 +700,12 @@
     },
     {
       "id": "residency",
-      "title": "Data residency in Azure",
-      "publisher": "Microsoft Azure",
-      "url": "https://azure.microsoft.com/en-us/explore/global-infrastructure/data-residency/",
-      "section": "Data residency and data location information for selected Azure services",
-      "minutes": 5,
-      "why": "Shows why service-specific handling must be verified in addition to the region choice.",
+      "title": "Select Azure regions",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-setup-guide/regions#check-data-residency-and-compliance",
+      "section": "Check data residency and compliance",
+      "minutes": 3,
+      "why": "Shows how to map data to regions and confirm the residency guarantees of the selected services.",
       "type": "reading"
     }
   ],

@@ -1,0 +1,152 @@
+{
+  "1": {
+    "hook": "Alder wants to change how branch records are collected. The proposal looks small until you draw who uses those records.",
+    "challenge": "If the workload lead can approve a local change, when does that decision have to go to a design authority?",
+    "answer": "I start with the boundaries in the decision record. If the change touches shared ingestion or changes another team's recovery commitments, I need those owners involved. The authority gets a defined decision with a review trigger and evidence to check."
+  },
+  "2": {
+    "hook": "Alder can create a subscription in minutes. The hard part starts when its branch users need the private service inside it.",
+    "challenge": "The name resolves and the hub firewall sees the request. What path would you draw before changing any rule?",
+    "answer": "I would draw the return path from the spoke and mark the stateful inspection point. The name answer identifies the destination. A firewall log identifies one observed leg. Neither observation establishes where the reply goes."
+  },
+  "3": {
+    "hook": "An infrastructure change can fit neatly into a pull request and still surprise the people who operate the service.",
+    "challenge": "A preview says an existing object will be replaced. What do you want the reviewer to understand before anyone clicks apply?",
+    "answer": "I want the old and new resource identities, the reason the tool chose replacement, and the user effect while the transition happens. Then I ask how we would keep the service working, recover the data and prove the switch succeeded."
+  },
+  "4": {
+    "hook": "A night-shift engineer repairs a live service from the console. At nine the next morning the deployment plan wants to undo it.",
+    "challenge": "Would you put the console change into code or revert it right away?",
+    "answer": "I would first identify the owner, the reason for the emergency change and its scope. I might adopt a deliberate repair into the desired configuration, or restore the approved state if the change was accidental. The choice needs evidence and a fresh preview."
+  },
+  "5": {
+    "hook": "Picture a laptop in a branch. It can sign in, and it can resolve the Records name. The HTTPS request still times out.",
+    "challenge": "Which two observations would tell you whether the reply is going through the wrong firewall?",
+    "answer": "I would correlate the listener's reply and a packet or flow log at the return inspection point using the same connection and time window. Then I would compare the effective return route with the firewall that accepted the forward flow."
+  },
+  "6": {
+    "hook": "A service can fit on a virtual machine and still be a poor candidate for a quick move. Think about all the storage hidden behind the hostname.",
+    "challenge": "How do you tell if a storage path is actually redundant when the operating system displays two devices?",
+    "answer": "I would trace the paths to the same logical unit through the fabric and storage ports, then identify which components they share. A controlled path failure and measured service behavior can verify the intended protection."
+  },
+  "7": {
+    "hook": "A team shows you a page full of security controls. You still need to know who can act when the control fails.",
+    "challenge": "A reviewer sees a dashboard full of green checks. What has to be in the evidence before they can close the risk?",
+    "answer": "I want the control owner, actual tested scope, date, evidence and exceptions. I would trace the remaining exposure to a decision owner and an expiry or follow-up condition."
+  },
+  "8": {
+    "hook": "Alder is back online in twenty-one minutes. The most recent proven recovery point is four minutes before the outage.",
+    "challenge": "Why do those two clocks matter to the people reconciling real intake cases?",
+    "answer": "The outage clock measures how long eligible users lacked service. The recovery point clock measures the age of recovered state when impact started. Reconciliation then identifies the actual records affected within that interval."
+  },
+  "9": {
+    "hook": "The migration window is forty minutes. At some point the operators have to stop troubleshooting and decide whether they can return safely.",
+    "challenge": "What changes once six new records have committed on the target?",
+    "answer": "A route reversal alone could strand those records. I would preserve the committed writes, establish the active write owner and use the rehearsed reconciliation or recovery procedure before enabling the other side."
+  },
+  "10": {
+    "hook": "Finance wants to know whether a platform is getting cheaper. The traffic mix changed while the bill was falling.",
+    "challenge": "What would you put on the first page before choosing a supplier or committing to more cloud spend?",
+    "answer": "I would put the measured units of work, the attributed cost boundaries, the assumptions that make comparisons fair and the operating thresholds we need to preserve. Then I can compare risks, effective rates and the rules for exit."
+  },
+  "11": {
+    "hook": "The intake service looks healthy everywhere except one branch. The pressure is on to change the shared platform while the incident is still unfolding.",
+    "challenge": "How would you keep that decision from turning into a guess about which team caused the failure?",
+    "answer": "I would write the current observations and gaps, assign a next check to each relevant owner, and define a reversible change. A test from the affected branch can distinguish a shared outage from a path that fails locally."
+  },
+  "12": {
+    "hook": "An architecture review asks you to defend your choice with no slides. You have time to draw one path and explain one failure clearly.",
+    "challenge": "Where should an AI assistant fit in that preparation?",
+    "answer": "It can generate candidate questions and help identify assumptions to test. The evidence and decision remain with the architect. We check sources, use safe synthetic material, and distinguish what was observed from what the assistant inferred."
+  },
+  "13": {
+    "hook": "A reviewer has one minute for your architecture explanation. A long list of services will fill that minute before you get to the decision.",
+    "challenge": "How do you know which details to keep when you redraw the path from memory?",
+    "answer": "Keep the details that change a decision or isolate a failure. State the outcome, boundary, observed evidence and owner. Put the rest in the supporting record for people who need to reproduce it."
+  },
+  "14": {
+    "hook": "Two reviewers heard the same proposal. One understood the decision. The other thought the team had demonstrated every assumption.",
+    "challenge": "What phrase makes it easier to say that an important point still needs testing?",
+    "answer": "I say what we measured and describe the untested scope in the next sentence. Then I give the owner and the evidence that would change the recommendation. That lets listeners act without assuming certainty."
+  },
+  "15": {
+    "hook": "Alder and Briar have merged. Each estate already uses the same internal address range, and each team thinks theirs is authoritative.",
+    "challenge": "How can a valuable cross-estate workflow go ahead while the rest of the routes remain separate?",
+    "answer": "Choose a bounded application exchange with a precise permission and operating owner. Test how clients reach it and how records stay authoritative. Give the temporary bridge an expiry and a measured exit."
+  },
+  "16": {
+    "hook": "You join in the middle of a migration and people want a new platform standard by the end of the week.",
+    "challenge": "What would you spend the first month learning before promising a much wider rollout?",
+    "answer": "I would follow one real service journey, ask who can approve risk and staffing, then baseline outcomes and support gaps. Those facts determine where a small controlled pilot can actually be useful."
+  },
+  "17": {
+    "hook": "A drawing says submit a case and store an attachment. Operations wants to know which resolver and firewall actually carry that path.",
+    "challenge": "How do the logical and deployed views make different parts of that conversation easier?",
+    "answer": "The logical view identifies responsibilities and interactions. The deployment view places them on real links, identity and failure boundaries. Together they let us trace a user request, write an observable acceptance criterion and route the decision to the right owner."
+  },
+  "18": {
+    "hook": "A supplier can show that a feature works in a lab. The roadmap still needs to explain who can support it during a regional outage.",
+    "challenge": "What evidence turns a roadmap choice into an investment decision people can review later?",
+    "answer": "Show the business reason, delivery dependency, owner, cost and a proof for the earliest useful stage. Make the operating commitments visible and give the decision a checkpoint tied to observations."
+  },
+  "19": {
+    "hook": "An application is local for one user and across a slow WAN for another. The topology and identity risks are different for each cohort.",
+    "challenge": "Where do you start if the remote cohort is slower but both have the same application permissions?",
+    "answer": "I would compare the actual paths and latency at the user boundary. Check circuit and routing decisions, enforcement points and data location. Then isolate which handoff added delay before changing capacity or access."
+  },
+  "20": {
+    "hook": "A network upgrade looks urgent on a lifecycle chart. The estate has two cohorts and each has different support dates and recovery options.",
+    "challenge": "What makes a device group ready apart from appearing in a support table?",
+    "answer": "I want exact hardware and software coverage, a supported upgrade path, a configuration backup and evidence for rollback. I also need an owner who can rehearse a representative change and handle the responder window."
+  },
+  "21": {
+    "hook": "An Azure service shows a private endpoint and managed identity on the diagram. The first real request still has several independent decisions to clear.",
+    "challenge": "How would you test what the workload identity actually permits?",
+    "answer": "Run a representative operation with the intended identity and an equivalent negative probe. Confirm the path and access destination first, then inspect narrowly scoped authorization and the resulting service response."
+  },
+  "22": {
+    "hook": "A dashboard groups branches together. One branch shows three failures, another none, and the third has stopped emitting telemetry.",
+    "challenge": "How should an alert treat a missing branch series?",
+    "answer": "I would surface the missing coverage explicitly. Observing no failures in existing events is different from having no events for one branch. Define the eligibility window, expected population and action when a source disappears."
+  },
+  "23": {
+    "hook": "A team wants a safe self-service landing zone. A reusable template cannot help much if nothing tests the policy or the recovery workflow.",
+    "challenge": "What would you ask somebody new to the platform to prove in a local drill?",
+    "answer": "Ask them to show an approved plan, a denied harmful change, a no-change result and a safe teardown. Give them a failure to recover and make them record the exact evidence they used at each step."
+  },
+  "24": {
+    "hook": "A successful lab screenshot tells you it worked once. Another operator needs a record showing what failed and what to test next.",
+    "challenge": "How do you write a lab note that still makes sense without the original author in the room?",
+    "answer": "Give the scope, starting condition, symptom, causal evidence, repair and verification. State which behavior is synthetic and what production evidence would be needed to make the same claim."
+  },
+  "25": {
+    "hook": "A service says traffic is encrypted and private. An auditor asks who rotates the identity and how the team knows an old key stopped working.",
+    "challenge": "What does a certificate rotation drill need to verify between the service and the clients?",
+    "answer": "Test both the new path and the retirement of the previous credential. Check client trust, automation rights, deployment overlap, expiry signals and recovery if the replacement cannot be validated."
+  },
+  "26": {
+    "hook": "A managed service has a fast response commitment. Operations still needs a support arrangement for a failure outside the provider's boundary.",
+    "challenge": "How do you distinguish the service-level agreement from the runbook you need at two in the morning?",
+    "answer": "The agreement defines the provider's commitment and measurement. The runbook assigns actions, access and escalation across customer and provider boundaries. A synthetic handoff can prove someone will see and act on the incident."
+  },
+  "27": {
+    "hook": "One operator can restore the branch's private DNS path. The documentation is in place, but nobody else has tried the recovery.",
+    "challenge": "What makes the second person real coverage when you present the case for funding?",
+    "answer": "Check authorized access, availability and an independent drill under the service tolerance. Show the planned commitment and the measured result separately. The sponsor can then decide whether to expand training or buy additional support."
+  },
+  "28": {
+    "hook": "There are more architecture credentials than anyone can study for at once. A short development plan needs a gap the learner can demonstrate.",
+    "challenge": "If a tool or certification changes, what parts of the plan still hold up?",
+    "answer": "Keep the evidence objective stable: a design the learner can explain and verify under real constraints. Use credentials for their current tested scope, and let a reviewed work sample show the applied behavior."
+  },
+  "29": {
+    "hook": "The architecture board is waiting for a decision. A supplier is pushing a deadline, and the briefing packet is missing one key dependency.",
+    "challenge": "What would make an exception workable when the reviewer has only fifteen minutes?",
+    "answer": "Show a defined scope and expiry, the accountable risk owner, the compensating controls and evidence required before any expansion. If those conditions cannot be met, document a bounded alternative."
+  },
+  "30": {
+    "hook": "The pilot makes each intake cheaper. A representative branch test is also slower than the threshold the service owner agreed to.",
+    "challenge": "What changes once you find another three hundred dollars in shared costs?",
+    "answer": "Recompute the monthly gap at the same demand and revise the modeled payback. Keep the latency guardrail visible. The sponsor can test a changed capacity floor before expanding."
+  }
+}

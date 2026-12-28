@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.900
+<v Maya>Maya: Plan support and entitlement transitions with a tested software and configuration recovery path.</v>
+
+00:00:07.250 --> 00:00:15.035
+<v Rowan>Rowan: An otherwise healthy device can become unmaintainable when a fix, replacement or contractual response is</v>
+
+00:00:15.035 --> 00:00:20.425
+<v Rowan>no longer available. A rushed upgrade can add avoidable business impact.</v>
+
+00:00:20.775 --> 00:00:27.912
+<v Rowan>End of sale. The end of ordering under the applicable vendor notice. It is a different milestone from</v>
+
+00:00:27.912 --> 00:00:29.325
+<v Rowan>support termination.</v>
+
+00:00:29.675 --> 00:00:37.548
+<v Rowan>Inventory product IDs, running releases, topology roles, spares, licence and agreement scope. Match them</v>
+
+00:00:37.548 --> 00:00:45.269
+<v Rowan>to specific notices and independently track device lifecycle, approved trains and licence obligations.</v>
+
+00:00:45.269 --> 00:00:48.600
+<v Rowan>Back-plan refresh and maintenance waves from</v>
+
+00:00:48.600 --> 00:00:56.153
+<v Rowan>the earliest relevant deadline, adding acquisition, staging, validation and organisational buffer.</v>
+
+00:00:56.153 --> 00:01:02.550
+<v Rowan>Validate supported upgrade intermediates, features and downgrade for exact devices.</v>
+
+00:01:02.900 --> 00:01:10.192
+<v Rowan>Protect actual baseline backups separately from intended config in Git, and rehearse restore using a</v>
+
+00:01:10.192 --> 00:01:17.558
+<v Rowan>vendor-supported procedure and known access. Launch from a bounded pilot with user traffic, permitted</v>
+
+00:01:17.558 --> 00:01:21.350
+<v Rowan>and denied policy checks, telemetry and a stop rule.</v>
+
+00:01:21.700 --> 00:01:26.250
+<v Maya>Maya: Design a refresh gate for two sites with paired network devices.</v>
+
+00:01:26.600 --> 00:01:33.818
+<v Rowan>Rowan: Timed refresh. Re-establishes support horizon and can remove compatibility constraints. Here's the</v>
+
+00:01:33.818 --> 00:01:41.183
+<v Rowan>trade-off. Requires capital, downtime and validated onboarding. When does it fit? When the supported</v>
+
+00:01:41.183 --> 00:01:44.350
+<v Rowan>runway is too short or risk is intolerable.</v>
+
+00:01:44.700 --> 00:01:51.855
+<v Rowan>Time-limited exception. Can bridge a short supply gap. Here's the trade-off. Requires constrained</v>
+
+00:01:51.855 --> 00:01:59.378
+<v Rowan>exposure, owner, expiry and a credible replacement plan. When does it fit? When risk authority accepts</v>
+
+00:01:59.378 --> 00:02:01.075
+<v Rowan>measured residual risk.</v>
+
+00:02:01.425 --> 00:02:11.890
+<v Rowan>Synthetic plan date 2030-01-01. Alder access cohort A has 272 days to its chosen support milestone and</v>
+
+00:02:11.890 --> 00:02:22.150
+<v Rowan>needs 180 days with buffer. Its LAB-A1 → LAB-A2 → LAB-A3 path was rehearsed. Branch cohort B has 120</v>
+
+00:02:22.150 --> 00:02:27.075
+<v Rowan>days remaining but needs 140. Rehearsal began at</v>
+
+00:02:27.075 --> 00:02:35.185
+<v Rowan>LAB-B2 even though devices run LAB-B1, with entitlement and restore evidence outstanding. Hold B and</v>
+
+00:02:35.185 --> 00:02:40.700
+<v Rowan>bring the 20-day minimum schedule gap and access needs to the owner.</v>
+
+00:02:41.250 --> 00:02:48.458
+<v Maya>Maya: A network team upgrades a branch device directly because the target image has current fixes. Interfaces</v>
+
+00:02:48.458 --> 00:02:55.385
+<v Maya>forward locally but the WAN adjacency fails after activation, and the former syntax is missing from</v>
+
+00:02:55.385 --> 00:02:56.925
+<v Maya>running configuration.</v>
+
+00:02:57.275 --> 00:03:03.605
+<v Maya>What would you do? Stop rollout. Use verified independent access and decide between the supported</v>
+
+00:03:03.605 --> 00:03:08.500
+<v Maya>downgrade and forward repair based on compatibility and the tested runbook.</v>
+
+00:03:13.000 --> 00:03:20.937
+<v Rowan>Rowan: Verify route exchange, bidirectional user traffic, ACL outcomes and monitoring before permitting the</v>
+
+00:03:20.937 --> 00:03:27.525
+<v Rowan>next wave. Capture the new known state and reconcile actual versus intended config.</v>
+
+00:03:27.875 --> 00:03:32.850
+<v Maya>Maya: Non-disruptive upgrade is mentioned in the guide. Can you promise zero loss?</v>
+
+00:03:33.200 --> 00:03:40.748
+<v Rowan>Rowan: No. Eligibility and limits depend on exact hardware, software path, topology and features. Validate</v>
+
+00:03:40.748 --> 00:03:45.475
+<v Rowan>under representative traffic and plan disruption if uncertain.</v>
+
+00:03:45.825 --> 00:03:50.775
+<v Rowan>Track exact hardware, software and contractual entitlement.</v>
+
+00:03:51.125 --> 00:03:58.051
+<v Maya>Maya: Explain why a valid vendor image, a licensing dashboard and a Git diff still do not prove that one</v>
+
+00:03:58.051 --> 00:04:00.100
+<v Maya>cohort can be changed safely.</v>

@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.725
+<v Maya>Maya: Distinguish an isolated test from a production switch of authority.</v>
+
+00:00:05.075 --> 00:00:12.556
+<v Rowan>Rowan: Tool readiness shows the replication workflow is ready for a next step. It does not prove that users,</v>
+
+00:00:12.556 --> 00:00:17.000
+<v Rowan>workloads, downstream dependencies or recovery can function.</v>
+
+00:00:17.350 --> 00:00:25.157
+<v Rowan>Azure Catalyst. Microsoft’s discovery, assessment, planning and migration experience formerly called</v>
+
+00:00:25.157 --> 00:00:26.250
+<v Rowan>Azure Migrate.</v>
+
+00:00:26.600 --> 00:00:34.230
+<v Rowan>Discover and assess the source, provision the supported migration path, seed replication and confirm</v>
+
+00:00:34.230 --> 00:00:42.089
+<v Rowan>delta capacity. Run a test migration on an isolated virtual network, exercise application and identity,</v>
+
+00:00:42.089 --> 00:00:45.675
+<v Rowan>record checks, and clean up the test resources.</v>
+
+00:00:45.675 --> 00:00:53.655
+<v Rowan>Before final cutover, stop writers, reconcile the data, and run the agreed checks. If target writes have</v>
+
+00:00:53.655 --> 00:00:58.950
+<v Rowan>started, rollback needs a deliberate reconciliation or recovery plan.</v>
+
+00:00:59.300 --> 00:01:05.400
+<v Rowan>The VM migration service does not automatically fail back to on-premises.</v>
+
+00:01:05.750 --> 00:01:08.375
+<v Maya>Maya: What belongs in a go or no-go gate?</v>
+
+00:01:08.725 --> 00:01:16.370
+<v Rowan>Rowan: Replicate and rehearse an isolated target. Reduces uncertainty about boot, identity and data. Here's the</v>
+
+00:01:16.370 --> 00:01:23.941
+<v Rowan>trade-off. Creates test resources and needs careful isolation and cleanup. When does it fit? The source</v>
+
+00:01:23.941 --> 00:01:27.175
+<v Rowan>type and target configuration are supported.</v>
+
+00:01:27.525 --> 00:01:35.164
+<v Rowan>Delay final migration. Preserves the current source authority and avoids an unsafe switch. Here's the</v>
+
+00:01:35.164 --> 00:01:42.273
+<v Rowan>trade-off. Extends dual-operation costs and migration schedules. When does it fit? Validation,</v>
+
+00:01:42.273 --> 00:01:45.525
+<v Rowan>replication lag or fallback evidence fails.</v>
+
+00:01:45.875 --> 00:01:53.869
+<v Rowan>Alder migrates a supported VMware batch VM for a rehearsal into an isolated Azure network. It performs a</v>
+
+00:01:53.869 --> 00:02:01.863
+<v Rowan>dry batch run with outbound integrations disabled, verifies a sample output and leaves source production</v>
+
+00:02:01.863 --> 00:02:03.400
+<v Rowan>authority untouched.</v>
+
+00:02:03.950 --> 00:02:10.010
+<v Maya>Maya: Final migration to Azure succeeded, and orders were accepted at the target before the source was</v>
+
+00:02:10.010 --> 00:02:11.525
+<v Maya>considered for rollback.</v>
+
+00:02:11.875 --> 00:02:15.575
+<v Maya>Can you turn the old VM back on and redirect writes?</v>
+
+00:02:20.075 --> 00:02:28.041
+<v Rowan>Rowan: Avoid dual writers. Fence one side, preserve target changes and invoke a rehearsed reconciliation or</v>
+
+00:02:28.041 --> 00:02:34.175
+<v Rowan>forward-recovery plan. Record any business decisions about data kept or lost.</v>
+
+00:02:34.525 --> 00:02:37.850
+<v Maya>Maya: Why is the point when the target accepts writes special?</v>
+
+00:02:38.200 --> 00:02:46.025
+<v Rowan>Rowan: The source may no longer contain the authoritative dataset. Any fallback must reconcile target changes,</v>
+
+00:02:46.025 --> 00:02:48.000
+<v Rowan>not just redirect traffic.</v>
+
+00:02:48.350 --> 00:02:54.600
+<v Rowan>Azure Catalyst is the current Microsoft documentation name for Azure Migrate.</v>
+
+00:02:54.950 --> 00:03:01.200
+<v Maya>Maya: Name the steps from supported discovery to test, guarded cutover and post-write recovery.</v>

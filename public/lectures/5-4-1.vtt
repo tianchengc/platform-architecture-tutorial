@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.156
+<v Maya>Maya: Find differences in managed settings and separate incidents from blind spots.</v>
+
+00:00:04.506 --> 00:00:10.749
+<v Rowan>Rowan: A drift report can reveal a dangerous edit or merely a mismatch in ownership. A missed read can leave a</v>
+
+00:00:10.749 --> 00:00:14.567
+<v Rowan>critical configuration invisible while dashboards look healthy.</v>
+
+00:00:14.917 --> 00:00:20.401
+<v Rowan>Drift. Divergence from the approved desired state or an agreed runtime expectation.</v>
+
+00:00:20.751 --> 00:00:27.622
+<v Rowan>Read scoped inventory and watch control-plane change evidence. Compare known managed properties with the</v>
+
+00:00:27.622 --> 00:00:34.361
+<v Rowan>desired profile. Separate pending reviewed changes and refresh-only observations from real deviations.</v>
+
+00:00:34.361 --> 00:00:37.334
+<v Rowan>In a Terraform automation using detailed exit</v>
+
+00:00:37.334 --> 00:00:42.858
+<v Rowan>codes, 0 means no changes, 2 means a nonempty plan, and 1 means an error.</v>
+
+00:00:43.208 --> 00:00:49.464
+<v Rowan>Classify plan content before treating it as drift. Do not treat errors as clean. Monitor completion of</v>
+
+00:00:49.464 --> 00:00:53.880
+<v Rowan>checks as well as findings and assign an owner when results are missing.</v>
+
+00:00:54.230 --> 00:00:57.042
+<v Maya>Maya: Set an appropriate high-risk drift service objective.</v>
+
+00:00:57.392 --> 00:01:03.674
+<v Rowan>Rowan: Periodic preview. Repeatable comparison with versioned input. Here's the trade-off. May not detect</v>
+
+00:01:03.674 --> 00:01:10.085
+<v Rowan>changes until the next run, and provider errors can create gaps. When does it fit? Live reads can be</v>
+
+00:01:10.085 --> 00:01:11.431
+<v Rowan>scoped and scheduled.</v>
+
+00:01:11.781 --> 00:01:17.982
+<v Rowan>Event evidence plus scoped follow-up. Reduces time to notice high-risk writes. Here's the trade-off.</v>
+
+00:01:17.982 --> 00:01:24.122
+<v Rowan>Event coverage and properties vary; events alone do not establish state. When does it fit? Critical</v>
+
+00:01:24.122 --> 00:01:26.230
+<v Rowan>settings require quicker response.</v>
+
+00:01:26.580 --> 00:01:33.184
+<v Rowan>Alder’s private-access profile expected disabled public access. A successful read shows it enabled. The</v>
+
+00:01:33.184 --> 00:01:39.852
+<v Rowan>operator correlates the activity record, determines the change was an incident action and opens a scoped</v>
+
+00:01:39.852 --> 00:01:42.545
+<v Rowan>review. A failed read on another workspace</v>
+
+00:01:42.545 --> 00:01:45.443
+<v Rowan>becomes a separate task instead of zero drift.</v>
+
+00:01:45.993 --> 00:01:50.862
+<v Maya>Maya: A dashboard reports zero differences, but half the subscriptions now deny the read role.</v>
+
+00:01:51.212 --> 00:01:52.482
+<v Maya>What should the status say?</v>
+
+00:01:56.982 --> 00:02:03.311
+<v Rowan>Rowan: Mark the affected scope unknown. Record the read error and owner, restore minimum read coverage, and</v>
+
+00:02:03.311 --> 00:02:06.855
+<v Rowan>verify a successful comparison before claiming no drift.</v>
+
+00:02:07.205 --> 00:02:11.496
+<v Maya>Maya: An exception is active and explains drift. Should it disappear from monitoring?</v>
+
+00:02:11.846 --> 00:02:17.205
+<v Rowan>Rowan: No. Track the exception and expiry even when the current deviation is authorized.</v>
+
+00:02:17.555 --> 00:02:23.364
+<v Rowan>Drift is a live behavior or setting that differs from the reviewed intent for a managed object.</v>
+
+00:02:23.714 --> 00:02:28.070
+<v Maya>Maya: Explain how to detect a meaningful deviation and how to report a blind spot.</v>

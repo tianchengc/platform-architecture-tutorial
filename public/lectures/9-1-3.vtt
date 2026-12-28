@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.781
+<v Maya>Maya: Propose competing explanations for the failed workflow and give each a distinguishing observation before</v>
+
+00:00:06.781 --> 00:00:08.150
+<v Maya>you gather more logs.</v>
+
+00:00:08.500 --> 00:00:15.600
+<v Rowan>Rowan: A diagnosis becomes more dependable when it makes predictions that differ from plausible alternatives.</v>
+
+00:00:15.950 --> 00:00:23.425
+<v Rowan>Discriminator. Evidence with meaningfully different expected outcomes under two competing explanations.</v>
+
+00:00:23.775 --> 00:00:30.983
+<v Rowan>If East recursive DNS fails for the private name while West can resolve it, investigate where their</v>
+
+00:00:30.983 --> 00:00:37.973
+<v Rowan>paths differ. If an approved East synthetic probe succeeds with a recorded private target, while</v>
+
+00:00:37.973 --> 00:00:42.050
+<v Rowan>preserving the application hostname, TLS validation, and</v>
+
+00:00:42.050 --> 00:00:49.831
+<v Rowan>identity, the tested application path remains viable. Compare upstream logs and cache status before</v>
+
+00:00:49.831 --> 00:00:52.425
+<v Rowan>narrowing to a specific resolver.</v>
+
+00:00:52.775 --> 00:00:58.550
+<v Maya>Maya: How do you distinguish a routing or firewall difference from an upstream resolver problem?</v>
+
+00:00:58.900 --> 00:01:06.276
+<v Rowan>Rowan: Passive timeline. Quick and low impact. Here's the trade-off. Can confuse correlation with causation.</v>
+
+00:01:06.276 --> 00:01:10.000
+<v Rowan>When does it fit? To prioritize which tests to run.</v>
+
+00:01:10.350 --> 00:01:17.838
+<v Rowan>Controlled synthetic comparison. Provides stronger boundary evidence. Here's the trade-off. Requires</v>
+
+00:01:17.838 --> 00:01:25.551
+<v Rowan>equivalent identity, targets, and timing. When does it fit? For a consequential attribution or rollback</v>
+
+00:01:25.551 --> 00:01:26.225
+<v Rowan>decision.</v>
+
+00:01:26.575 --> 00:01:33.613
+<v Rowan>The East forwarder reports upstream timeouts. An approved pinned-target probe succeeds. An upstream</v>
+
+00:01:33.613 --> 00:01:40.935
+<v Rowan>query log for the East source and matching times would help distinguish a forwarding-path issue from an</v>
+
+00:01:40.935 --> 00:01:42.925
+<v Rowan>upstream refusal or absence.</v>
+
+00:01:43.475 --> 00:01:48.975
+<v Maya>Maya: Investigators use a bare IP address in a browser and get a certificate error.</v>
+
+00:01:49.325 --> 00:01:55.704
+<v Maya>What would you do? Preserve the hostname and certificate verification in an approved probe or use an</v>
+
+00:01:55.704 --> 00:01:58.575
+<v Maya>existing synthetic check with that behaviour.</v>
+
+00:02:03.075 --> 00:02:10.661
+<v Rowan>Rowan: The resulting control check tests the intended application path and leaves documented gaps about other</v>
+
+00:02:10.661 --> 00:02:12.000
+<v Rowan>clients and sites.</v>
+
+00:02:12.350 --> 00:02:16.175
+<v Maya>Maya: A revert restores East service. What is still unknown?</v>
+
+00:02:16.525 --> 00:02:24.128
+<v Rowan>Rowan: A scoped change was useful. The detailed mechanism and potential coincident recovery of upstream</v>
+
+00:02:24.128 --> 00:02:26.900
+<v Rowan>dependencies can remain unresolved.</v>
+
+00:02:27.250 --> 00:02:31.250
+<v Rowan>State an expected observation for each hypothesis.</v>
+
+00:02:31.600 --> 00:02:37.900
+<v Maya>Maya: Use “I expected this, I observed this, and this different result would send me down another path.”</v>

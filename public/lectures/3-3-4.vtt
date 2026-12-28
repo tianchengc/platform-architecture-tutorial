@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.375
+<v Maya>Maya: Treat rendered device changes as reviewed, observed deployments.</v>
+
+00:00:04.725 --> 00:00:10.450
+<v Rowan>Rowan: Automation multiplies the effect of both correct intent and a bad default.</v>
+
+00:00:10.800 --> 00:00:17.125
+<v Rowan>Desired state. Reviewed representation of intended configuration and policy.</v>
+
+00:00:17.475 --> 00:00:25.391
+<v Rowan>Version source, inventory and templates, validate vendor syntax and map expected diffs by device. Verify</v>
+
+00:00:25.391 --> 00:00:33.002
+<v Rowan>permissions and out-of-band access. Capture protected backups and dry-run where supported. Deploy by</v>
+
+00:00:33.002 --> 00:00:36.275
+<v Rowan>reviewed scope, prove expected positive and</v>
+
+00:00:36.275 --> 00:00:39.525
+<v Rowan>negative flows, and stop on mismatches.</v>
+
+00:00:39.875 --> 00:00:43.850
+<v Rowan>An emergency change should be reconciled to intent.</v>
+
+00:00:44.200 --> 00:00:47.350
+<v Maya>Maya: Design a canary gate for ACL changes.</v>
+
+00:00:47.700 --> 00:00:55.213
+<v Rowan>Rowan: Manual one-device change. Easy to reason about one immediate action. Here's the trade-off. Harder to</v>
+
+00:00:55.213 --> 00:01:02.650
+<v Rowan>repeat and drift may follow. When does it fit? Emergency or initial diagnosis under change control.</v>
+
+00:01:03.000 --> 00:01:10.468
+<v Rowan>Staged automation. Repeatable with versioned intent and smaller controlled waves. Here's the trade-off.</v>
+
+00:01:10.468 --> 00:01:17.355
+<v Rowan>Requires reliable inventory, tooling and fallback. When does it fit? Recurring estate work with</v>
+
+00:01:17.355 --> 00:01:18.950
+<v Rowan>measurable boundaries.</v>
+
+00:01:19.300 --> 00:01:27.116
+<v Rowan>The rendered ACL change for B01 should allow the corporate resolver and preserve the isolated guest</v>
+
+00:01:27.116 --> 00:01:35.248
+<v Rowan>boundary. A selector set to all sites would widen impact. Compare expected device count and diff, run a</v>
+
+00:01:35.248 --> 00:01:39.275
+<v Rowan>B01 pilot and test both allowed and rejected flows.</v>
+
+00:01:39.825 --> 00:01:46.775
+<v Maya>Maya: The network automation reports success but drops branch telemetry and users stop resolving records.</v>
+
+00:01:47.125 --> 00:01:53.579
+<v Maya>What would you do? Stop the rollout. Use a separate management path and restore the verified version for</v>
+
+00:01:53.579 --> 00:01:54.200
+<v Maya>the pilot.</v>
+
+00:01:58.700 --> 00:02:06.348
+<v Rowan>Rowan: Inspect the render and inventory, reproduce both positive and negative tests and resume only after</v>
+
+00:02:06.348 --> 00:02:07.050
+<v Rowan>approval.</v>
+
+00:02:07.400 --> 00:02:09.600
+<v Maya>Maya: Why test a denied flow too?</v>
+
+00:02:09.950 --> 00:02:15.600
+<v Rowan>Rowan: A change can restore reachability while unintentionally widening access.</v>
+
+00:02:15.950 --> 00:02:18.650
+<v Rowan>Keep desired intent versioned.</v>
+
+00:02:19.000 --> 00:02:24.600
+<v Maya>Maya: Explain why a successful config command does not prove correct packet forwarding.</v>

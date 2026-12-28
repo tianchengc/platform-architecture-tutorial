@@ -20,8 +20,10 @@ jobs:
       - run: npm ci
       - run: npm run check
         env:
+          TUTORIAL_REQUIRE_MEDIA: '1'
           ASTRO_TELEMETRY_DISABLED: '1'
           TUTORIAL_BASE: /${{ github.event.repository.name }}
           TUTORIAL_SITE: https://${{ github.repository_owner }}.github.io
+      - run: npm run check:references
       - name: Scan commit contents for secrets
         run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.24.3 git --redact /repo

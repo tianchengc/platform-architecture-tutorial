@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.950
+<v Maya>Maya: Match control, scaling and operational responsibility to the seven-day support model.</v>
+
+00:00:06.300 --> 00:00:13.281
+<v Rowan>Rowan: The cheapest-looking host can be the most expensive to run when it shifts patching, upgrades and on-call</v>
+
+00:00:13.281 --> 00:00:14.825
+<v Rowan>work to the wrong team.</v>
+
+00:00:15.175 --> 00:00:23.337
+<v Rowan>Virtual machine scale set. Azure capability for managing a group of VMs, with choices for orchestration,</v>
+
+00:00:23.337 --> 00:00:24.750
+<v Rowan>rollout and scale.</v>
+
+00:00:25.100 --> 00:00:32.950
+<v Rowan>Alder places a supported stateless Records HTTP API in App Service after confirming networking and</v>
+
+00:00:32.950 --> 00:00:41.040
+<v Rowan>scaling. A legacy importer with a specialised kernel driver remains on VMs. A scale set is considered</v>
+
+00:00:41.040 --> 00:00:44.725
+<v Rowan>when the workload can tolerate replacement and</v>
+
+00:00:44.725 --> 00:00:47.725
+<v Rowan>externalize required job state.</v>
+
+00:00:48.075 --> 00:00:50.475
+<v Maya>Maya: What is a meaningful hosting proof?</v>
+
+00:00:50.825 --> 00:00:58.450
+<v Rowan>Rowan: Use managed web application hosting. Avoids managing guest operating systems and standardizes serving</v>
+
+00:00:58.450 --> 00:01:06.150
+<v Rowan>the API. Here's the trade-off. Plan capabilities, configuration and workload limits still matter. When</v>
+
+00:01:06.150 --> 00:01:09.925
+<v Rowan>does it fit? The service fits compatible runtimes,</v>
+
+00:01:09.925 --> 00:01:13.750
+<v Rowan>deployment and required network integrations.</v>
+
+00:01:14.100 --> 00:01:22.000
+<v Rowan>Choose VM or scale set. Provides guest control and a repeatable grouping option. Here's the trade-off.</v>
+
+00:01:22.000 --> 00:01:29.280
+<v Rowan>Own the OS, image, resilience and maintenance behavior. When does it fit? An unavoidable guest</v>
+
+00:01:29.280 --> 00:01:33.075
+<v Rowan>dependency or repeatable VM workload requires it.</v>
+
+00:01:33.425 --> 00:01:41.332
+<v Rowan>The team tests terminating one importer instance during a synthetic job before treating multiple VMs as</v>
+
+00:01:41.332 --> 00:01:42.100
+<v Rowan>resilient.</v>
+
+00:01:42.650 --> 00:01:46.675
+<v Maya>Maya: App Service is returning high latency as load rises.</v>
+
+00:01:47.025 --> 00:01:50.475
+<v Maya>What should you verify before switching to Kubernetes?</v>
+
+00:01:54.975 --> 00:02:02.479
+<v Rowan>Rowan: Measure app dependencies, plan saturation, scale behavior and state placement. Evaluate whether the</v>
+
+00:02:02.479 --> 00:02:06.800
+<v Rowan>actual bottleneck or ownership model changes with a move.</v>
+
+00:02:07.150 --> 00:02:12.575
+<v Maya>Maya: A containerized web API needs no Kubernetes APIs. What do you assess?</v>
+
+00:02:12.925 --> 00:02:20.800
+<v Rowan>Rowan: Managed web or container hosting options that satisfy the service requirements with simpler operations.</v>
+
+00:02:21.150 --> 00:02:29.300
+<v Rowan>Use a VM when guest OS capabilities matter and consider scale sets for a deliberately repeatable group.</v>
+
+00:02:29.650 --> 00:02:36.439
+<v Maya>Maya: Recommend one compute option and name the next smaller option you considered, the failure mechanism and</v>
+
+00:02:36.439 --> 00:02:37.625
+<v Maya>operational owner.</v>

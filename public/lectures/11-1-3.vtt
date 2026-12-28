@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.875
+<v Maya>Maya: Make each team’s constraint testable, compare choices and assign the acceptance decisions.</v>
+
+00:00:06.225 --> 00:00:13.820
+<v Rowan>Rowan: A team can agree on a visible route and still disagree about the service impact, authority and ownership</v>
+
+00:00:13.820 --> 00:00:14.550
+<v Rowan>behind it.</v>
+
+00:00:14.900 --> 00:00:22.776
+<v Rowan>Decision lens. The outcome or obligation a stakeholder is accountable for, such as data access or</v>
+
+00:00:22.776 --> 00:00:24.075
+<v Rowan>recovery timing.</v>
+
+00:00:24.425 --> 00:00:32.477
+<v Rowan>Alder’s service owner wants rapid rollout. The operations team needs tested paging and security requires</v>
+
+00:00:32.477 --> 00:00:40.064
+<v Rowan>approved diagnostic scope. All three agree to one branch pilot using synthetic data, tested denied</v>
+
+00:00:40.064 --> 00:00:43.625
+<v Rowan>access and a verified sender-to-receiver event</v>
+
+00:00:43.625 --> 00:00:45.925
+<v Rowan>before real expansion.</v>
+
+00:00:46.275 --> 00:00:49.525
+<v Maya>Maya: How would you document disagreement at handover?</v>
+
+00:00:49.875 --> 00:00:57.401
+<v Rowan>Rowan: Bounded pilot. Lets teams keep moving while essential requirements remain gates. Here's the trade-off.</v>
+
+00:00:57.401 --> 00:01:05.001
+<v Rowan>Needs visible boundaries and a scoped pause condition. When does it fit? The pilot itself satisfies all</v>
+
+00:01:05.001 --> 00:01:06.550
+<v Rowan>mandatory conditions.</v>
+
+00:01:06.900 --> 00:01:14.805
+<v Rowan>Hold exposure until validation. Prevents a new uncontrolled path. Here's the trade-off. Delays benefit</v>
+
+00:01:14.805 --> 00:01:22.400
+<v Rowan>and uses time for remediation. When does it fit? No bounded option can meet a mandatory condition.</v>
+
+00:01:22.750 --> 00:01:29.699
+<v Rowan>The approval record names operations for the page, security for negative access evidence, and the</v>
+
+00:01:29.699 --> 00:01:32.350
+<v Rowan>service owner for release acceptance.</v>
+
+00:01:32.900 --> 00:01:38.025
+<v Maya>Maya: Stakeholders agree politically, but a test disproves a required protection.</v>
+
+00:01:38.375 --> 00:01:39.875
+<v Maya>What do you do?</v>
+
+00:01:44.375 --> 00:01:51.961
+<v Rowan>Rowan: Respect the controlling obligation, present the evidence, stop the affected stage and ask the authorised</v>
+
+00:01:51.961 --> 00:01:55.025
+<v Rowan>owners to decide among valid alternatives.</v>
+
+00:01:55.375 --> 00:02:00.000
+<v Maya>Maya: A compromise expires before the repair can deploy. How do you proceed?</v>
+
+00:02:00.350 --> 00:02:07.825
+<v Rowan>Rowan: Use the agreed fallback or seek a fresh decision under the applicable authority with current evidence.</v>
+
+00:02:08.175 --> 00:02:11.925
+<v Rowan>Ask each stakeholder which outcome it must protect.</v>
+
+00:02:12.275 --> 00:02:18.175
+<v Maya>Maya: Use one sentence per team’s responsibility. Then state the choice and measured compromise.</v>

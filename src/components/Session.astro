@@ -2,18 +2,27 @@
 import Answer from './Answer.astro';
 import DefinitionList from './DefinitionList.astro';
 import Diagram from './Diagram.astro';
+import LearningMedia from './LearningMedia.astro';
 import References from './References.astro';
 import SectionLinks from './SectionLinks.astro';
+import SessionLab from './SessionLab.astro';
 import SessionQuiz from './SessionQuiz.astro';
 import StudyList from './StudyList.astro';
 import StudyNav from './StudyNav.astro';
 import { getCatalog, hasSessionAudio, sessionAudioPath } from '../lib/catalog.mjs';
-import { assetHref, curriculumSlug, lessonSlug, sessionSlug, siteHref } from '../lib/routes.mjs';
+import { getSessionNarration } from '../lib/media.mjs';
+import { curriculumSlug, lessonSlug, sessionSlug, siteHref } from '../lib/routes.mjs';
 const { session } = Astro.props;
 const { availableByNumber } = getCatalog();
 const previousSession = availableByNumber.get(session.number - 1);
 const nextSession = availableByNumber.get(session.number + 1);
-const audio = hasSessionAudio(session.number);
+const episode = getSessionNarration(session.number) ?? {
+  audio: hasSessionAudio(session.number) ? sessionAudioPath(session.number) : null,
+  approximate: true,
+  durationSeconds: session.audio.minutes * 60,
+  transcript: session.audio.sections.flatMap(({ title, text }) =>
+    text.split('\n\n').map((part, index) => ({ title: index === 0 ? title : undefined, text: part }))),
+};
 const base = import.meta.env.BASE_URL;
 const firstLesson = siteHref(base, lessonSlug(session.nodes[0].id));
 const sections = [
@@ -22,7 +31,7 @@ const sections = [
   ...(session.lab ? [{ id: 'lab', title: 'Lab' }] : []),
   { id: 'quiz', title: 'Quiz' },
   { id: 'flashcards', title: 'Flashcards' },
-  { id: 'audio', title: audio ? 'Audio' : 'Transcript' },
+  { id: 'audio', title: episode.audio ? 'Audio' : 'Transcript' },
   { id: 'teach-back', title: 'Teach-back' },
 ];
 const minutes = session.minutes.reduce((sum, segment) => sum + segment.minutes, 0);
@@ -46,25 +55,13 @@ const cardsUrl = 'data:text/tab-separated-values;charset=utf-8,' + encodeURIComp
 }))} />
 <h2 id="diagrams">Trace the mechanism</h2>
 {session.diagrams.map((diagram) => <Diagram diagram={diagram} />)}
-{session.lab && <section>
-  <h2 id="lab">Lab · {session.lab.title}</h2>
-  <p class="fw-callout"><strong>Cost and scope:</strong> {session.lab.cost}</p>
-  {[
-    ['Setup', session.lab.setup], ['Steps', session.lab.steps], ['Expected result', session.lab.expected],
-    ['Break it and fix it', session.lab.breakFix], ['Teardown', session.lab.teardown],
-  ].map(([heading, steps]) => <><h3>{heading}</h3><ol>{steps.map((step) => <li>{step}</li>)}</ol></>)}
-  {session.lab.files && <ul>{session.lab.files.map((file) => <li><a href={assetHref(base, file.path)} download>{file.name}</a></li>)}</ul>}
-</section>}
+{session.lab && <SessionLab lab={session.lab} number={session.number} />}
 <SessionQuiz questions={session.quiz} />
 <h2 id="flashcards">Flashcards</h2>
 <p><a href={cardsUrl} download={'session-' + session.number + '-flashcards.tsv'}>Export flashcards (TSV)</a></p>
 {session.flashcards.map((card) => <Answer label={card.front}><p>{card.back}</p></Answer>)}
-<h2 id="audio">Audio script and transcript</h2>
-<p>Approximately {session.audio.minutes} minutes with the recall pauses.</p>
-{audio && <audio controls preload="none" src={assetHref(base, sessionAudioPath(session.number))} aria-label={'Session ' + session.number + ' episode'}></audio>}
-<details><summary>Open episode transcript</summary>
-  {session.audio.sections.map((section) => <><h3>{section.title}</h3>{section.text.split('\n\n').map((part) => <p>{part}</p>)}</>)}
-</details>
+<h2 id="audio">{episode.audio ? 'Session audio and transcript' : 'Session transcript'}</h2>
+<LearningMedia media={episode} label={'Session ' + session.number + ' episode'} />
 <h2 id="teach-back">Teach back in 3–5 minutes</h2>
 <p class="fw-callout">{session.teachback.prompt}</p>
 <DefinitionList entries={session.teachback.criteria.map(({ label, standard }) => ({ term: label, meaning: standard }))} />

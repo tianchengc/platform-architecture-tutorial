@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.197
+<v Maya>Maya: Hear the supplier’s delivery constraint, protect the enterprise boundary, and assign the next agreed</v>
+
+00:00:06.197 --> 00:00:07.375
+<v Maya>proof and fallback.</v>
+
+00:00:07.725 --> 00:00:15.538
+<v Rowan>Rowan: An unsupported technical compromise may create dependence on an undocumented route, weak support, or</v>
+
+00:00:15.538 --> 00:00:18.975
+<v Rowan>recovery that fails outside a supplier demo.</v>
+
+00:00:19.325 --> 00:00:26.384
+<v Rowan>Supplier assurance. Evidence that the supplier can meet an applicable requirement and support it in the</v>
+
+00:00:26.384 --> 00:00:27.275
+<v Rowan>agreed scope.</v>
+
+00:00:27.625 --> 00:00:35.140
+<v Rowan>Ask why the private package cannot be delivered sooner and what version and operating support it needs.</v>
+
+00:00:35.140 --> 00:00:42.363
+<v Rowan>Hold the public production option as ineligible. Agree a joint private proof with source, identity,</v>
+
+00:00:42.363 --> 00:00:45.500
+<v Rowan>expected and denied cases, recovery after a</v>
+
+00:00:45.500 --> 00:00:52.625
+<v Rowan>controlled fault, evidence and delivery date. The technical decision goes to the agreed owner.</v>
+
+00:00:52.975 --> 00:00:59.525
+<v Rowan>Timing or terms changing the agreement go to the commercial owner through the approved process.</v>
+
+00:00:59.875 --> 00:01:03.525
+<v Maya>Maya: Design one supplier proof with clear pass and fallback.</v>
+
+00:01:03.875 --> 00:01:11.180
+<v Rowan>Rowan: Joint supported private rehearsal. Turns different assertions into shared scoped evidence. Here's the</v>
+
+00:01:11.180 --> 00:01:18.485
+<v Rowan>trade-off. Requires supplier time and delays the final decision until proof. When does it fit? When a</v>
+
+00:01:18.485 --> 00:01:20.800
+<v Rowan>safe supported candidate exists.</v>
+
+00:01:21.150 --> 00:01:28.455
+<v Rowan>Stage demonstration while production stays on source. Lets teams learn and preserves authorised service.</v>
+
+00:01:28.455 --> 00:01:35.549
+<v Rowan>Here's the trade-off. Maintains overlap support and does not prove production readiness. When does it</v>
+
+00:01:35.549 --> 00:01:38.850
+<v Rowan>fit? When the supported private package is late</v>
+
+00:01:38.850 --> 00:01:41.100
+<v Rowan>or no proof exists.</v>
+
+00:01:41.450 --> 00:01:48.397
+<v Rowan>The supplier owns delivery and version support evidence for the private adapter. Operations owns a</v>
+
+00:01:48.397 --> 00:01:55.131
+<v Rowan>branch path and receipt rehearsal. Architecture judges technical fitness, product owns timeline</v>
+
+00:01:55.131 --> 00:01:59.100
+<v Rowan>trade-offs, and the commercial lead addresses any agreed</v>
+
+00:01:59.100 --> 00:02:04.975
+<v Rowan>change to dates or scope. The production source remains active if proof is late.</v>
+
+00:02:05.525 --> 00:02:10.925
+<v Maya>Maya: Someone escalates the disagreement to leadership as “supplier refuses security.”</v>
+
+00:02:11.275 --> 00:02:17.549
+<v Maya>What would you do? State the work constraints and evidence requests. Document the supplier’s viable</v>
+
+00:02:17.549 --> 00:02:23.950
+<v Maya>options, distinguish contractual and technical choices, and preserve the private production boundary.</v>
+
+00:02:28.450 --> 00:02:35.911
+<v Rowan>Rowan: The escalation asks the right owners to decide milestone and resources with technical acceptance still</v>
+
+00:02:35.911 --> 00:02:36.350
+<v Rowan>gated.</v>
+
+00:02:36.700 --> 00:02:42.150
+<v Maya>Maya: Supplier and product both want the earlier milestone. What authority does that create?</v>
+
+00:02:42.500 --> 00:02:49.441
+<v Rowan>Rowan: They can work toward a scoped milestone if approved. It does not grant authority to alter production</v>
+
+00:02:49.441 --> 00:02:52.425
+<v Rowan>boundaries or bypass the acceptance checks.</v>
+
+00:02:52.775 --> 00:02:57.550
+<v Rowan>Restate what each side needs without personalizing the dispute.</v>
+
+00:02:57.900 --> 00:03:04.173
+<v Maya>Maya: Give the competing objectives, non-negotiable control, specific joint test, owners, commercial</v>
+
+00:03:04.173 --> 00:03:05.775
+<v Maya>escalation and fallback.</v>

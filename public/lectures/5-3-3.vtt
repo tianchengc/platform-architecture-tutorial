@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.754
+<v Maya>Maya: Use pipeline checks for fast feedback and resource-side policy for the governed scope.</v>
+
+00:00:05.104 --> 00:00:11.552
+<v Rowan>Rowan: A rule in a central document is hard to enforce unless decision makers can see what it actually inspects</v>
+
+00:00:11.552 --> 00:00:12.855
+<v Rowan>and where it can act.</v>
+
+00:00:13.205 --> 00:00:19.601
+<v Rowan>Policy as code. Versioning policy logic and tests so changes can be reviewed and reproduced.</v>
+
+00:00:19.951 --> 00:00:26.557
+<v Rowan>Translate a standard into testable examples at the desired level. Evaluate planned configuration before</v>
+
+00:00:26.557 --> 00:00:32.779
+<v Rowan>apply for fast feedback. OPA-style evaluators can check a structured representation passed from a</v>
+
+00:00:32.779 --> 00:00:36.050
+<v Rowan>pipeline. Decide what to do with missing or unknown</v>
+
+00:00:36.050 --> 00:00:38.549
+<v Rowan>facts before approving a sensitive change.</v>
+
+00:00:38.899 --> 00:00:45.350
+<v Rowan>At the Azure scope, use Azure Policy assignments to assess or enforce supported properties. An audit</v>
+
+00:00:45.350 --> 00:00:51.995
+<v Rowan>result does not enforce a deny, and a deny assignment does not automatically repair existing resources.</v>
+
+00:00:51.995 --> 00:00:55.092
+<v Rowan>Track exemptions separately and verify when they</v>
+
+00:00:55.092 --> 00:00:55.763
+<v Rowan>close.</v>
+
+00:00:56.113 --> 00:00:59.068
+<v Maya>Maya: Design a public-access control with one exception.</v>
+
+00:00:59.418 --> 00:01:06.055
+<v Rowan>Rowan: Pipeline check. Provides immediate context and helps a requester fix their change. Here's the trade-off.</v>
+
+00:01:06.055 --> 00:01:12.627
+<v Rowan>Does not cover a request that bypasses that pipeline. When does it fit? A planned property is available</v>
+
+00:01:12.627 --> 00:01:13.138
+<v Rowan>as data.</v>
+
+00:01:13.488 --> 00:01:19.971
+<v Rowan>Azure Policy at the right scope. Can assess existing resources and enforce applicable API changes.</v>
+
+00:01:19.971 --> 00:01:26.652
+<v Rowan>Here's the trade-off. Effects, supported properties and remediation have distinct prerequisites. When</v>
+
+00:01:26.652 --> 00:01:30.224
+<v Rowan>does it fit? Platform governance needs coverage beyond</v>
+
+00:01:30.224 --> 00:01:31.720
+<v Rowan>one repository.</v>
+
+00:01:32.070 --> 00:01:38.382
+<v Rowan>Alder rejects a proposal that enables public access on a workspace intended for private clients. The</v>
+
+00:01:38.382 --> 00:01:44.568
+<v Rowan>pre-apply check gives a specific reason, while the Azure assignment covers eligible changes at the</v>
+
+00:01:44.568 --> 00:01:48.040
+<v Rowan>workload scope. An inventory check still finds an older</v>
+
+00:01:48.040 --> 00:01:52.174
+<v Rowan>noncompliant object, which gets its own remediation decision.</v>
+
+00:01:52.724 --> 00:01:58.511
+<v Maya>Maya: A pipeline tests a private-access flag and passes. A separate approved tool changes a live object at a</v>
+
+00:01:58.511 --> 00:01:59.759
+<v Maya>different Azure scope.</v>
+
+00:02:00.109 --> 00:02:03.028
+<v Maya>What would prove the standard covers the affected object?</v>
+
+00:02:07.528 --> 00:02:13.755
+<v Rowan>Rowan: Check the effective assignment, parameters and exclusions at that scope. Verify which effect applies and</v>
+
+00:02:13.755 --> 00:02:19.743
+<v Rowan>observe the result in compliance evidence. Tighten scope or assign a supported rule where necessary.</v>
+
+00:02:20.093 --> 00:02:24.182
+<v Maya>Maya: A preview passes an evaluator, but apply is denied. What should you inspect?</v>
+
+00:02:24.532 --> 00:02:30.904
+<v Rowan>Rowan: Compare the actual request, effective Azure assignment and scope with the policy version and values the</v>
+
+00:02:30.904 --> 00:02:32.080
+<v Rowan>pipeline evaluated.</v>
+
+00:02:32.430 --> 00:02:37.184
+<v Rowan>Policy as code expresses reviewable rules over machine-readable inputs.</v>
+
+00:02:37.534 --> 00:02:43.213
+<v Maya>Maya: Explain how organizational policy, pipeline evaluation and provider enforcement cooperate.</v>

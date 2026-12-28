@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.900
+<v Maya>Maya: Document who can accept the residual exposure and how the exception ends.</v>
+
+00:00:05.250 --> 00:00:13.075
+<v Rowan>Rowan: An exception that silently renews or applies to a much wider scope can replace the baseline by accident.</v>
+
+00:00:13.425 --> 00:00:20.150
+<v Rowan>Residual exposure. What remains possible after the controls that will actually be in force.</v>
+
+00:00:20.500 --> 00:00:27.345
+<v Rowan>Define the exact requirement, scope, time, reason and alternatives. Gather evidence about the</v>
+
+00:00:27.345 --> 00:00:34.853
+<v Rowan>compensating controls, name the owner and review the remaining risk against delegated limits. Escalate</v>
+
+00:00:34.853 --> 00:00:38.975
+<v Rowan>when the approver lacks authority or the baseline cannot</v>
+
+00:00:38.975 --> 00:00:46.838
+<v Rowan>be waived. Implement time-bound controls, watch for conditions that invalidate the decision, and record</v>
+
+00:00:46.838 --> 00:00:48.975
+<v Rowan>a tested exit before expiry.</v>
+
+00:00:49.325 --> 00:00:52.625
+<v Maya>Maya: How would you design an exit that can be verified?</v>
+
+00:00:52.975 --> 00:01:00.733
+<v Rowan>Rowan: Decline and redesign. Keeps the baseline and avoids taking the residual exposure. Here's the trade-off.</v>
+
+00:01:00.733 --> 00:01:08.566
+<v Rowan>Can delay delivery or require a smaller service scope. When does it fit? The impact is outside tolerance</v>
+
+00:01:08.566 --> 00:01:10.825
+<v Rowan>or the protection is unproven.</v>
+
+00:01:11.175 --> 00:01:18.521
+<v Rowan>Approve a bounded exception. Can support a necessary temporary operation while remediation proceeds.</v>
+
+00:01:18.521 --> 00:01:26.088
+<v Rowan>Here's the trade-off. Requires monitoring and escalation if conditions fail; risk remains. When does it</v>
+
+00:01:26.088 --> 00:01:29.100
+<v Rowan>fit? The authority can make the decision,</v>
+
+00:01:29.100 --> 00:01:33.300
+<v Rowan>alternatives are considered and the end is credible.</v>
+
+00:01:33.650 --> 00:01:41.361
+<v Rowan>Alder keeps a managed supplier read route for diagnostics for 14 days while migrating the integration.</v>
+
+00:01:41.361 --> 00:01:48.544
+<v Rowan>Only sanitised logs are accessible within the approved scope. The service owner tests denial of</v>
+
+00:01:48.544 --> 00:01:52.475
+<v Rowan>restricted data, the access owner configures the end</v>
+
+00:01:52.475 --> 00:01:57.350
+<v Rowan>time, and the risk authority approves the specific residual risk.</v>
+
+00:01:57.900 --> 00:02:04.050
+<v Maya>Maya: At expiry the replacement is unready and the supplier asks to “keep it open until later.”</v>
+
+00:02:04.400 --> 00:02:08.500
+<v Maya>What changes have to be demonstrated before any new decision?</v>
+
+00:02:13.000 --> 00:02:20.183
+<v Rowan>Rowan: Check the original expiry terms and enforce the safe fallback unless a newly scoped and authorised</v>
+
+00:02:20.183 --> 00:02:27.585
+<v Rowan>decision approves fresh conditions. Revalidate evidence and record an identified date and accountable</v>
+
+00:02:27.585 --> 00:02:28.025
+<v Rowan>owner.</v>
+
+00:02:28.375 --> 00:02:33.150
+<v Maya>Maya: Monitoring stops on day three of a time-bound exception. What would you do?</v>
+
+00:02:33.500 --> 00:02:41.390
+<v Rowan>Rowan: Apply the pre-agreed hold or disable action, fix monitoring and reassess whether the original conditions</v>
+
+00:02:41.390 --> 00:02:42.300
+<v Rowan>still apply.</v>
+
+00:02:42.650 --> 00:02:47.075
+<v Rowan>A risk exception limits who, what, where and when it covers.</v>
+
+00:02:47.425 --> 00:02:53.783
+<v Maya>Maya: Explain an exception through requirement, scope, evidence, authority, expiry and what happens if</v>
+
+00:02:53.783 --> 00:02:54.975
+<v Maya>replacement slips.</v>

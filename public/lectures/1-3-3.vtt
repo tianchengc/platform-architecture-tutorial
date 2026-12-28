@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.050
+<v Maya>Maya: Learn how the estate works, agree one path and measure change.</v>
+
+00:00:04.400 --> 00:00:11.975
+<v Rowan>Rowan: A team that arrives with a preferred architecture can create a parallel process before diagnosing the</v>
+
+00:00:11.975 --> 00:00:12.350
+<v Rowan>work.</v>
+
+00:00:12.700 --> 00:00:19.175
+<v Rowan>Evidence baseline. A recorded reference across a known population and time window.</v>
+
+00:00:19.525 --> 00:00:26.970
+<v Rowan>Start with a representative service and listen to service owners, platform engineers, on-call staff, and</v>
+
+00:00:26.970 --> 00:00:33.842
+<v Rowan>risk owners. Compare inventories, recent incidents and setup timelines. Publish the gaps you can</v>
+
+00:00:33.842 --> 00:00:37.350
+<v Rowan>reproduce. Pick one repeated delay or risk with a</v>
+
+00:00:37.350 --> 00:00:44.700
+<v Rowan>measurable outcome, agree a guardrail and operational owner, deliver a small pilot and compare new</v>
+
+00:00:44.700 --> 00:00:46.650
+<v Rowan>evidence against baseline.</v>
+
+00:00:47.000 --> 00:00:49.250
+<v Maya>Maya: What would you report at day 90?</v>
+
+00:00:49.600 --> 00:00:57.377
+<v Rowan>Rowan: Discovery and scoped pilot. Bases change on evidence and tests adoption. Here's the trade-off. Measuring</v>
+
+00:00:57.377 --> 00:01:05.154
+<v Rowan>the baseline and listening take calendar time. When does it fit? Estate has undocumented constraints and</v>
+
+00:01:05.154 --> 00:01:06.350
+<v Rowan>mixed workflows.</v>
+
+00:01:06.700 --> 00:01:14.420
+<v Rowan>Apply an existing standard immediately. Can contain a verified urgent exposure. Here's the trade-off.</v>
+
+00:01:14.420 --> 00:01:21.911
+<v Rowan>Can cause unnecessary outages or local bypass. When does it fit? Urgent scoped risk and reversible</v>
+
+00:01:21.911 --> 00:01:23.975
+<v Rowan>mitigation are established.</v>
+
+00:01:24.325 --> 00:01:32.616
+<v Rowan>Days 1–30: Alder selects intake and measures 10 comparable team requests. Days 31–60: agree approved</v>
+
+00:01:32.616 --> 00:01:40.740
+<v Rowan>private resolution and an owning team. Days 61–90: pilot one template, test a denied case, measure</v>
+
+00:01:40.740 --> 00:01:45.300
+<v Rowan>comparable readiness time and decide whether to broaden</v>
+
+00:01:45.300 --> 00:01:46.625
+<v Rowan>use.</v>
+
+00:01:47.175 --> 00:01:51.300
+<v Maya>Maya: Stakeholders ask for a standard before the inventory is usable.</v>
+
+00:01:51.650 --> 00:01:54.375
+<v Maya>How can you move without false confidence?</v>
+
+00:01:58.875 --> 00:02:06.483
+<v Rowan>Rowan: Scope a reversible baseline for one known workflow, keep unresolved assumptions visible and agree when</v>
+
+00:02:06.483 --> 00:02:07.900
+<v Rowan>review will happen.</v>
+
+00:02:08.250 --> 00:02:12.500
+<v Maya>Maya: A broad rule would break a known critical exception. What do you do?</v>
+
+00:02:12.850 --> 00:02:20.450
+<v Rowan>Rowan: Scope rollout, document the exception and owner, and agree a tested compensating control and expiry.</v>
+
+00:02:20.800 --> 00:02:25.050
+<v Rowan>Begin with people, service boundaries and current evidence.</v>
+
+00:02:25.400 --> 00:02:31.600
+<v Maya>Maya: Describe the first three milestones with an owner and one decision you would delay pending evidence.</v>

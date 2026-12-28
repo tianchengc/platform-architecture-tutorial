@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.150
+<v Maya>Maya: Describe stabilization, decision-making under uncertainty and follow-through.</v>
+
+00:00:05.500 --> 00:00:12.000
+<v Rowan>Rowan: When several signals arrive at once, the clearest symptom is not automatically the cause.</v>
+
+00:00:12.350 --> 00:00:20.138
+<v Rowan>Stabilization. A reversible action that reduces impact or prevents it spreading while investigation</v>
+
+00:00:20.138 --> 00:00:20.925
+<v Rowan>continues.</v>
+
+00:00:21.275 --> 00:00:28.571
+<v Rowan>Alder pauses the next branch wave after DNS timeouts. The technical lead checks resolver answers from</v>
+
+00:00:28.571 --> 00:00:35.722
+<v Rowan>one affected and one healthy client. An older answer appears only on the branch pilot. They fix the</v>
+
+00:00:35.722 --> 00:00:39.550
+<v Rowan>scoped forwarder and observe fresh lookup and request</v>
+
+00:00:39.550 --> 00:00:41.125
+<v Rowan>behavior.</v>
+
+00:00:41.475 --> 00:00:43.650
+<v Maya>Maya: Which improvement would you track?</v>
+
+00:00:44.000 --> 00:00:51.621
+<v Rowan>Rowan: Hold the pilot boundary. Protects other branches and preserves useful comparison. Here's the trade-off.</v>
+
+00:00:51.621 --> 00:00:59.316
+<v Rowan>Pilot users can still need a safe temporary alternative. When does it fit? Impact maps to one controlled</v>
+
+00:00:59.316 --> 00:01:00.500
+<v Rowan>deployment wave.</v>
+
+00:01:00.850 --> 00:01:08.007
+<v Rowan>Broadly roll back where safe. Can restore known conditions quickly. Here's the trade-off. Sends all</v>
+
+00:01:08.007 --> 00:01:15.019
+<v Rowan>cohorts through old dependencies and may conflict with new writes or changes. When does it fit? A</v>
+
+00:01:15.019 --> 00:01:18.850
+<v Rowan>verified, wide impact requires a controlled reversal.</v>
+
+00:01:19.200 --> 00:01:26.932
+<v Rowan>The incident log separates the symptom, the hypothesis, tested resolver output, approved change and</v>
+
+00:01:26.932 --> 00:01:29.275
+<v Rowan>observed customer transaction.</v>
+
+00:01:29.825 --> 00:01:33.400
+<v Maya>Maya: Errors disappear before the team changes anything.</v>
+
+00:01:33.750 --> 00:01:35.900
+<v Maya>How do you report recovery?</v>
+
+00:01:40.400 --> 00:01:47.703
+<v Rowan>Rowan: Confirm a real transaction and observe stability; mark the cause as unconfirmed and preserve the</v>
+
+00:01:47.703 --> 00:01:49.225
+<v Rowan>timeline for review.</v>
+
+00:01:49.575 --> 00:01:54.100
+<v Maya>Maya: The team fixed the symptom without finding the trigger. How do you record it?</v>
+
+00:01:54.450 --> 00:02:00.750
+<v Rowan>Rowan: Describe verified recovery and keep the unresolved causal hypothesis explicit.</v>
+
+00:02:01.100 --> 00:02:06.950
+<v Rowan>Assign operational roles and establish impact before changing settings.</v>
+
+00:02:07.300 --> 00:02:14.375
+<v Maya>Maya: Explain the first safe action, deciding evidence, resulting verification and one systemic follow-up.</v>

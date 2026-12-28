@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.600
+<v Maya>Maya: Measure service success and guardrails after the shift.</v>
+
+00:00:03.950 --> 00:00:11.150
+<v Rowan>Rowan: The first responsive endpoint can hide blocked workflows, overnight backlog or long-tail latency.</v>
+
+00:00:11.500 --> 00:00:19.100
+<v Rowan>Verification window. A period long enough to observe relevant traffic, events and delayed failures.</v>
+
+00:00:19.450 --> 00:00:26.238
+<v Rowan>Verify smoke checks immediately, then evaluate the agreed population and threshold through a</v>
+
+00:00:26.238 --> 00:00:33.542
+<v Rowan>representative window. Compare active cohort against an agreed baseline or equivalent control where</v>
+
+00:00:33.542 --> 00:00:37.600
+<v Rowan>practical. Observe delayed jobs and integrity; document</v>
+
+00:00:37.600 --> 00:00:44.775
+<v Rowan>confounders like traffic changes. Continue, tune or hold the next wave based on that evidence.</v>
+
+00:00:45.125 --> 00:00:47.650
+<v Maya>Maya: Which signals justify expansion?</v>
+
+00:00:48.000 --> 00:00:55.545
+<v Rowan>Rowan: Early smoke test. Fast evidence for critical failures. Here's the trade-off. Sparse or synthetic traffic</v>
+
+00:00:55.545 --> 00:01:00.550
+<v Rowan>hides some behaviours. When does it fit? Immediately after switching.</v>
+
+00:01:00.900 --> 00:01:07.928
+<v Rowan>Representative observation. Captures tail latency, long jobs and real support load. Here's the</v>
+
+00:01:07.928 --> 00:01:15.255
+<v Rowan>trade-off. Extends period with both systems supported. When does it fit? Before expanding scope or</v>
+
+00:01:15.255 --> 00:01:16.750
+<v Rowan>retiring the source.</v>
+
+00:01:17.100 --> 00:01:26.652
+<v Rowan>Alder’s new branch path returns 98.6% eligible success vs a 99.5% threshold across 1,000 attempts. Only</v>
+
+00:01:26.652 --> 00:01:36.019
+<v Rowan>986 succeeded, so the permitted five failures were exceeded by nine. Compare errors by route and role</v>
+
+00:01:36.019 --> 00:01:40.100
+<v Rowan>and investigate before increasing the pilot.</v>
+
+00:01:40.650 --> 00:01:47.860
+<v Maya>Maya: The success average looks acceptable across branches but one low-volume location remains unable to</v>
+
+00:01:47.860 --> 00:01:48.375
+<v Maya>upload.</v>
+
+00:01:48.725 --> 00:01:50.475
+<v Maya>Should you expand?</v>
+
+00:01:54.975 --> 00:02:02.907
+<v Rowan>Rowan: Use the agreed branch guardrail, quantify the affected cohort and diagnose that path. Record an explicit</v>
+
+00:02:02.907 --> 00:02:06.950
+<v Rowan>hold or accepted scoped exception with a named owner.</v>
+
+00:02:07.300 --> 00:02:13.050
+<v Maya>Maya: All interactive checks pass but the overnight file never arrives. What is the status?</v>
+
+00:02:13.400 --> 00:02:18.775
+<v Rowan>Rowan: Verify delayed dependencies before declaring end-to-end success.</v>
+
+00:02:19.125 --> 00:02:24.425
+<v Rowan>Cutover success and sustained benefit are different evidence windows.</v>
+
+00:02:24.775 --> 00:02:30.050
+<v Maya>Maya: Explain how you distinguish first checks from whether the promised outcome actually held.</v>

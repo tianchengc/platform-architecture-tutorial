@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.725
+<v Maya>Maya: Show how a question, experiment and trade-off led to an accountable choice.</v>
+
+00:00:05.075 --> 00:00:12.425
+<v Rowan>Rowan: Good architectural learning changes what a team does or makes the remaining uncertainty easier to test.</v>
+
+00:00:12.775 --> 00:00:19.925
+<v Rowan>Decision ledger. A dated record tying the action to evidence, limits and responsible owners.</v>
+
+00:00:20.275 --> 00:00:27.475
+<v Rowan>Alder wondered whether a write-enabled assistant would improve incident recovery. A representative test</v>
+
+00:00:27.475 --> 00:00:34.395
+<v Rowan>showed a read-only assistant saved two minutes on ticket summarization but issued three wrong-scope</v>
+
+00:00:34.395 --> 00:00:37.750
+<v Rowan>write suggestions. The team trials the read-only</v>
+
+00:00:37.750 --> 00:00:42.675
+<v Rowan>capability and keeps change execution in existing controls.</v>
+
+00:00:43.025 --> 00:00:45.800
+<v Maya>Maya: How would you share a disputed conclusion?</v>
+
+00:00:46.150 --> 00:00:53.465
+<v Rowan>Rowan: Share a limited adoption and denial. Preserves leverage and exposes why the wider proposal did not meet</v>
+
+00:00:53.465 --> 00:01:00.780
+<v Rowan>the threshold. Here's the trade-off. Needs control of scope and eventual review. When does it fit? Some</v>
+
+00:01:00.780 --> 00:01:03.550
+<v Rowan>measured benefit appears within a valid</v>
+
+00:01:03.550 --> 00:01:05.100
+<v Rowan>boundary.</v>
+
+00:01:05.450 --> 00:01:13.000
+<v Rowan>Reject the entire proposal. Avoids operational burden and complexity. Here's the trade-off. Foregoes a</v>
+
+00:01:13.000 --> 00:01:20.624
+<v Rowan>potentially helpful narrow use. When does it fit? Even the bounded option misses acceptance or requires</v>
+
+00:01:20.624 --> 00:01:22.400
+<v Rowan>disproportionate effort.</v>
+
+00:01:22.750 --> 00:01:30.296
+<v Rowan>Alder updates the diagnostic playbook with accepted use, three failure cases, an owner and a</v>
+
+00:01:30.296 --> 00:01:32.100
+<v Rowan>verification exercise.</v>
+
+00:01:32.650 --> 00:01:37.925
+<v Maya>Maya: The exercise results favour adoption only in a low-impact environment.</v>
+
+00:01:38.275 --> 00:01:40.450
+<v Maya>How do you present that finding?</v>
+
+00:01:44.950 --> 00:01:52.220
+<v Rowan>Rowan: Describe the scope, retain examples where it failed and give a separate decision and test plan for any</v>
+
+00:01:52.220 --> 00:01:53.075
+<v Rowan>broader use.</v>
+
+00:01:53.425 --> 00:01:58.975
+<v Maya>Maya: Your team’s confidence increases after a vendor demo. What evidence is still needed?</v>
+
+00:01:59.325 --> 00:02:06.675
+<v Rowan>Rowan: Representative performance under your conditions, failure behavior, authority and operations checks.</v>
+
+00:02:07.025 --> 00:02:11.275
+<v Rowan>Start with an outcome that mattered and a moving assumption.</v>
+
+00:02:11.625 --> 00:02:17.000
+<v Maya>Maya: Tell the story in two minutes with one credible result for a listener to reproduce.</v>

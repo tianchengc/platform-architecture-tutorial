@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.500
+<v Maya>Maya: Walk desired state, plan, approval and operational evidence.</v>
+
+00:00:04.850 --> 00:00:11.150
+<v Rowan>Rowan: Approval of a plan is not unlimited authority to run a later or wider change.</v>
+
+00:00:11.500 --> 00:00:17.875
+<v Rowan>Plan artifact. A particular set of proposed operations tied to inputs and state.</v>
+
+00:00:18.225 --> 00:00:25.749
+<v Rowan>Alder checks the intended environment and state before generating a plan. It inspects unexpected deletes</v>
+
+00:00:25.749 --> 00:00:32.911
+<v Rowan>and validates policy. The team approves the exact candidate and applies in a bounded scope. It then</v>
+
+00:00:32.911 --> 00:00:35.950
+<v Rowan>observes workload behavior and records the</v>
+
+00:00:35.950 --> 00:00:39.675
+<v Rowan>effective state, ownership and undo boundary.</v>
+
+00:00:40.025 --> 00:00:45.550
+<v Rowan>If new drift invalidates assumptions, produce and approve a fresh plan.</v>
+
+00:00:45.900 --> 00:00:48.950
+<v Maya>Maya: How do you close the IaC change?</v>
+
+00:00:49.300 --> 00:00:56.255
+<v Rowan>Rowan: Plan and rehearse a scoped change. Reduces surprise and gives concrete review evidence. Here's the</v>
+
+00:00:56.255 --> 00:01:03.352
+<v Rowan>trade-off. Small environments can hide production limits and are not a substitute for a canary. When</v>
+
+00:01:03.352 --> 00:01:06.900
+<v Rowan>does it fit? The platform has a representative and</v>
+
+00:01:06.900 --> 00:01:09.075
+<v Rowan>isolated test scope.</v>
+
+00:01:09.425 --> 00:01:16.279
+<v Rowan>Manual emergency correction with follow-up. Can temporarily restore service quickly. Here's the</v>
+
+00:01:16.279 --> 00:01:23.205
+<v Rowan>trade-off. May introduce drift and competing changes. When does it fit? Incident authority and a</v>
+
+00:01:23.205 --> 00:01:25.875
+<v Rowan>reconciliation deadline are explicit.</v>
+
+00:01:26.225 --> 00:01:33.388
+<v Rowan>The local capstone Terraform artifact models an Azure-style intent record with a restricted ingress</v>
+
+00:01:33.388 --> 00:01:40.914
+<v Rowan>setting. Its plan shows what would be stored locally. Since it uses no Azure provider or credentials, it</v>
+
+00:01:40.914 --> 00:01:44.025
+<v Rowan>cannot prove a live Azure rule is enforced.</v>
+
+00:01:44.575 --> 00:01:51.300
+<v Maya>Maya: The plan correctly restricts ingress, but the deployed application evidence still shows a public path.</v>
+
+00:01:51.650 --> 00:01:54.525
+<v Maya>Which claim did the plan fail to establish?</v>
+
+00:01:59.025 --> 00:02:06.937
+<v Rowan>Rowan: It recorded intended operations, not the behaviour of every ingress path. Inspect the applied scope and</v>
+
+00:02:06.937 --> 00:02:11.700
+<v Rowan>actual network and application paths, then contain and retest.</v>
+
+00:02:12.050 --> 00:02:16.150
+<v Maya>Maya: What do you do if a verified plan includes an unapproved destroy?</v>
+
+00:02:16.500 --> 00:02:23.100
+<v Rowan>Rowan: Stop. Inspect the state, scope and contract and resolve the discrepancy before proceeding.</v>
+
+00:02:23.450 --> 00:02:29.000
+<v Rowan>Infrastructure as code expresses a versioned desired configuration.</v>
+
+00:02:29.350 --> 00:02:35.871
+<v Maya>Maya: Explain desired state, plan evidence, exact approval, application evidence and the change you would</v>
+
+00:02:35.871 --> 00:02:36.200
+<v Maya>stop.</v>

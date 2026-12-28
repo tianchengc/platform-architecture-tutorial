@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.700
+<v Maya>Maya: Use the same facts to prepare five concise briefings that answer a different decision and evidence need.</v>
+
+00:00:07.050 --> 00:00:14.060
+<v Rowan>Rowan: Repeating the same slide to every audience can leave decisions unmade because each role assesses</v>
+
+00:00:14.060 --> 00:00:16.250
+<v Rowan>different risks and authority.</v>
+
+00:00:16.600 --> 00:00:23.000
+<v Rowan>Decision lens. The choice or acceptance a particular role is accountable for making.</v>
+
+00:00:23.350 --> 00:00:30.781
+<v Rowan>Start with the same staged results. The executive decides whether to allocate scope and people. Product</v>
+
+00:00:30.781 --> 00:00:37.707
+<v Rowan>accepts the planned cohort effect and user fallback. Security judges private access evidence and</v>
+
+00:00:37.707 --> 00:00:39.150
+<v Rowan>exception authority.</v>
+
+00:00:39.500 --> 00:00:47.615
+<v Rowan>Operations takes ownership only after alert, runbook and reversal evidence. Delivery commits sequencing,</v>
+
+00:00:47.615 --> 00:00:51.750
+<v Rowan>dependencies, guard implementation, and test results.</v>
+
+00:00:52.100 --> 00:00:55.475
+<v Maya>Maya: How do you keep a resource decision short for leadership?</v>
+
+00:00:55.825 --> 00:01:02.869
+<v Rowan>Rowan: Single decision record with role briefings. Keeps claims aligned and gives each role a direct ask.</v>
+
+00:01:02.869 --> 00:01:09.984
+<v Rowan>Here's the trade-off. Needs maintenance as constraints or evidence change. When does it fit? Across</v>
+
+00:01:09.984 --> 00:01:11.350
+<v Rowan>accountable groups.</v>
+
+00:01:11.700 --> 00:01:19.124
+<v Rowan>Joint review meeting. Enables rapid trade-off resolution across roles. Here's the trade-off. Decision</v>
+
+00:01:19.124 --> 00:01:25.887
+<v Rowan>responsibilities can blur unless explicit. When does it fit? When choices depend on multiple</v>
+
+00:01:25.887 --> 00:01:27.725
+<v Rowan>interlocking constraints.</v>
+
+00:01:28.075 --> 00:01:35.791
+<v Rowan>Ask product to select a low-impact representative branch cohort and approve fallback communications. Ask</v>
+
+00:01:35.791 --> 00:01:43.062
+<v Rowan>operations to verify the receiving queue and exercise reversal. Neither message describes the same</v>
+
+00:01:43.062 --> 00:01:46.475
+<v Rowan>decision as the executive’s staffing approval.</v>
+
+00:01:47.025 --> 00:01:54.218
+<v Maya>Maya: An executive approves a trial and delivery assumes security and operations also accepted their own</v>
+
+00:01:54.218 --> 00:01:55.025
+<v Maya>conditions.</v>
+
+00:01:55.375 --> 00:02:01.758
+<v Maya>What would you do? Record the actual scope of executive approval, create role-specific checks, and</v>
+
+00:02:01.758 --> 00:02:05.275
+<v Maya>confirm each responsible owner accepts their decision.</v>
+
+00:02:09.775 --> 00:02:15.650
+<v Rowan>Rowan: The program can prepare the trial while holding anything gated by other approvals.</v>
+
+00:02:16.000 --> 00:02:22.225
+<v Maya>Maya: A delivery partner asks for a generic architecture overview. What useful content do you add?</v>
+
+00:02:22.575 --> 00:02:29.687
+<v Rowan>Rowan: The tasks they own, dependency contracts, inputs, acceptance tests, deadlines, and who can settle</v>
+
+00:02:29.687 --> 00:02:30.200
+<v Rowan>issues.</v>
+
+00:02:30.550 --> 00:02:35.125
+<v Rowan>Identify who owns which decision and what action you need.</v>
+
+00:02:35.475 --> 00:02:41.342
+<v Maya>Maya: Given a role, say which action you need, the evidence that matters to that role, and where their</v>
+
+00:02:41.342 --> 00:02:42.625
+<v Maya>decision is captured.</v>

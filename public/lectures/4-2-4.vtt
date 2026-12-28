@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.803
+<v Maya>Maya: Pair preventive controls with evidence that diagnostics, networking, and recovery work.</v>
+
+00:00:05.153 --> 00:00:11.647
+<v Rowan>Rowan: The highest-risk gap is often a check marked green without a verified outcome. Deploying a configuration</v>
+
+00:00:11.647 --> 00:00:17.266
+<v Rowan>can succeed while the intended diagnostics, connectivity, or recovery mechanism is broken.</v>
+
+00:00:17.616 --> 00:00:23.564
+<v Rowan>Guardrail. A centrally maintained restriction or default that reduces risk during routine work.</v>
+
+00:00:23.914 --> 00:00:30.435
+<v Rowan>Use a matching deny to stop forbidden public configuration at write time. Use a targeted diagnostic</v>
+
+00:00:30.435 --> 00:00:37.022
+<v Rowan>assignment or template to set required destinations, then send a sample event and query its receipt.</v>
+
+00:00:37.022 --> 00:00:40.382
+<v Rowan>Configure recovery for supported resource types and</v>
+
+00:00:40.382 --> 00:00:46.624
+<v Rowan>verify a restored sample separately. Prove expected networking from a representative client, including a</v>
+
+00:00:46.624 --> 00:00:48.425
+<v Rowan>client that should be blocked.</v>
+
+00:00:48.775 --> 00:00:50.630
+<v Maya>Maya: What are your production handoff checks?</v>
+
+00:00:50.980 --> 00:00:57.174
+<v Rowan>Rowan: Deny immediately for proven prohibited settings. Stops matching writes from creating or updating</v>
+
+00:00:57.174 --> 00:01:03.497
+<v Rowan>resources into a prohibited state. Existing noncompliance still needs a separate remediation plan.</v>
+
+00:01:03.497 --> 00:01:06.723
+<v Rowan>Here's the trade-off. A false match can block safe</v>
+
+00:01:06.723 --> 00:01:13.221
+<v Rowan>deployments and needs a clear support path. When does it fit? The rule is clear and validated against</v>
+
+00:01:13.221 --> 00:01:15.151
+<v Rowan>representative resource types.</v>
+
+00:01:15.501 --> 00:01:21.623
+<v Rowan>Pilot with audit and narrow rollout. Shows actual impact before enforcement. Here's the trade-off.</v>
+
+00:01:21.623 --> 00:01:28.119
+<v Rowan>Leaves an interim exposure that requires an owner and deadline. When does it fit? You are learning which</v>
+
+00:01:28.119 --> 00:01:30.617
+<v Rowan>existing resources match a new baseline.</v>
+
+00:01:30.967 --> 00:01:37.286
+<v Rowan>Alder requires private access, logs arriving in the management subscription, and a workload recovery</v>
+
+00:01:37.286 --> 00:01:43.731
+<v Rowan>rehearsal. A valid app deployment succeeds, a public mutation is blocked, a synthetic diagnostic event</v>
+
+00:01:43.731 --> 00:01:46.954
+<v Rowan>is found at the destination, and the team records a</v>
+
+00:01:46.954 --> 00:01:50.072
+<v Rowan>sample restore with time and owner before handoff.</v>
+
+00:01:50.622 --> 00:01:56.279
+<v Maya>Maya: A diagnostic-setting template reports success. The monitoring team cannot find the sample application</v>
+
+00:01:56.279 --> 00:01:56.616
+<v Maya>event.</v>
+
+00:01:56.966 --> 00:01:59.958
+<v Maya>What would you inspect before waiving the diagnostic gate?</v>
+
+00:02:04.458 --> 00:02:10.657
+<v Rowan>Rowan: Confirm the exact resource and supported log category, expected destination, workload emission,</v>
+
+00:02:10.657 --> 00:02:17.118
+<v Rowan>ingestion delay and query time range. Isolate routing, identity or permissions if required for that</v>
+
+00:02:17.118 --> 00:02:20.968
+<v Rowan>path. Keep the handoff blocked until evidence arrives or an</v>
+
+00:02:20.968 --> 00:02:23.511
+<v Rowan>accountable scoped exception is approved.</v>
+
+00:02:23.861 --> 00:02:27.646
+<v Maya>Maya: Production denied a legitimate release after a baseline update.</v>
+
+00:02:27.996 --> 00:02:34.283
+<v Rowan>Rowan: Check the exact assignment and matching properties, test the baseline against a representative case, and</v>
+
+00:02:34.283 --> 00:02:39.361
+<v Rowan>review whether a scoped time-limited exception or versioned correction is warranted.</v>
+
+00:02:39.711 --> 00:02:45.892
+<v Rowan>Provisioning is an opportunity to apply repeatable policy, network, logging and recovery defaults.</v>
+
+00:02:46.242 --> 00:02:52.502
+<v Maya>Maya: Explain one preventive rule, one detection or remediation mechanism, and one probe that proves an actual</v>
+
+00:02:52.502 --> 00:02:53.705
+<v Maya>operational outcome.</v>

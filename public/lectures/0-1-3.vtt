@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.375
+<v Maya>Maya: Turn counts into appropriately bounded claims and distinguish an observed result from a forecast.</v>
+
+00:00:06.725 --> 00:00:13.300
+<v Rowan>Rowan: A broad percentage can communicate far more certainty than two small staged trials support.</v>
+
+00:00:13.650 --> 00:00:19.425
+<v Rowan>Baseline. A comparable reference measurement before the change or test variant.</v>
+
+00:00:19.775 --> 00:00:27.157
+<v Rowan>Count faults detected before promotion per injected staged fault, using the same scripted failure</v>
+
+00:00:27.157 --> 00:00:34.920
+<v Rowan>conditions and evidence window. Compare 0 of 2 under baseline to 2 of 2 under pilot. Report added wait</v>
+
+00:00:34.920 --> 00:00:38.725
+<v Rowan>in each pilot run and keep the small staged sample</v>
+
+00:00:38.725 --> 00:00:45.050
+<v Rowan>visible. Measure additional production observations before claiming service improvement.</v>
+
+00:00:45.400 --> 00:00:48.300
+<v Maya>Maya: How would you state an extra-cost estimate?</v>
+
+00:00:48.650 --> 00:00:55.832
+<v Rowan>Rowan: Counts and denominators. Expose how little or how much was sampled. Here's the trade-off. Harder to</v>
+
+00:00:55.832 --> 00:01:01.925
+<v Rowan>compare many cohorts quickly. When does it fit? When sample sizes are small or vary.</v>
+
+00:01:02.275 --> 00:01:09.204
+<v Rowan>Percentages paired with counts. Compact comparison with visible sample size. Here's the trade-off.</v>
+
+00:01:09.204 --> 00:01:16.204
+<v Rowan>Percentage wording may still imply precision without scope. When does it fit? When denominators and</v>
+
+00:01:16.204 --> 00:01:18.325
+<v Rowan>windows can be shown together.</v>
+
+00:01:18.675 --> 00:01:26.362
+<v Rowan>In paired Tuesday staging runs, the old probe caught 0 of 2 injected DNS faults before promotion. The</v>
+
+00:01:26.362 --> 00:01:34.202
+<v Rowan>new workflow caught 2 of 2. Both pilot runs added six minutes of gate time. The change in those samples</v>
+
+00:01:34.202 --> 00:01:37.475
+<v Rowan>establishes test behaviour, with production</v>
+
+00:01:37.475 --> 00:01:39.925
+<v Rowan>impact still unmeasured.</v>
+
+00:01:40.475 --> 00:01:46.475
+<v Maya>Maya: A deck says “100% better availability and six minutes average deployment delay.”</v>
+
+00:01:46.825 --> 00:01:53.650
+<v Maya>What would you do? Ask for the baseline definition and exact durations. State the staging observation</v>
+
+00:01:53.650 --> 00:01:56.150
+<v Maya>and keep the availability claim open.</v>
+
+00:02:00.650 --> 00:02:07.817
+<v Rowan>Rowan: Reviewers can take a decision based on the actual sample, while a production plan sets a measured target</v>
+
+00:02:07.817 --> 00:02:08.575
+<v Rowan>separately.</v>
+
+00:02:08.925 --> 00:02:13.950
+<v Maya>Maya: One pilot added six minutes and another nine. Can you report both as six?</v>
+
+00:02:14.300 --> 00:02:21.276
+<v Rowan>Rowan: No. Give six and nine minutes or describe the measured range and sample. Check comparable timing</v>
+
+00:02:21.276 --> 00:02:22.075
+<v Rowan>boundaries.</v>
+
+00:02:22.425 --> 00:02:27.250
+<v Rowan>Attach the baseline, result, unit, population, and period.</v>
+
+00:02:27.600 --> 00:02:34.422
+<v Maya>Maya: Give metric, unit, comparison, time, and scope in one sentence, then state the implication or the next</v>
+
+00:02:34.422 --> 00:02:35.225
+<v Maya>measurement.</v>

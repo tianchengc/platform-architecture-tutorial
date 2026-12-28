@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.450
+<v Maya>Maya: Define authority, data checks and proof that the old estate can go.</v>
+
+00:00:04.800 --> 00:00:12.380
+<v Rowan>Rowan: The transition is an architecture with its own risks, duration, owners and exit. Legacy hosts can</v>
+
+00:00:12.380 --> 00:00:15.350
+<v Rowan>persist indefinitely without criteria.</v>
+
+00:00:15.700 --> 00:00:23.275
+<v Rowan>Coexistence. Bounded time when both the old and new environments provide complete or partial service.</v>
+
+00:00:23.625 --> 00:00:31.351
+<v Rowan>List per wave the active writer, read paths, replication direction and expected delay. Use counts and</v>
+
+00:00:31.351 --> 00:00:39.153
+<v Rowan>sampled semantic comparisons under each data contract. Track cost and access of the temporary path and</v>
+
+00:00:39.153 --> 00:00:42.825
+<v Rowan>define rollback limits. To retire, prove clients</v>
+
+00:00:42.825 --> 00:00:50.094
+<v Rowan>and schedulers no longer depend on the old path, verify retained records and recovery, remove</v>
+
+00:00:50.094 --> 00:00:55.175
+<v Rowan>access/routes per change plan, and observe shared-service impact.</v>
+
+00:00:55.525 --> 00:00:58.025
+<v Maya>Maya: How would you prove retirement is safe?</v>
+
+00:00:58.375 --> 00:01:05.733
+<v Rowan>Rowan: Parallel read validation. Tests behavior while preserving one writer. Here's the trade-off. Temporary</v>
+
+00:01:05.733 --> 00:01:12.800
+<v Rowan>duplicate cost and exposure. When does it fit? Can compare old and new with equivalent contracts.</v>
+
+00:01:13.150 --> 00:01:20.800
+<v Rowan>Short controlled transition. Reduces dual-run days. Here's the trade-off. Needs stronger rehearsal and</v>
+
+00:01:20.800 --> 00:01:26.875
+<v Rowan>outage tolerance. When does it fit? Consumers can stop or move in a known window.</v>
+
+00:01:27.225 --> 00:01:34.149
+<v Rowan>Alder keeps the old attachment store read-only for two weeks while verifying download parity and</v>
+
+00:01:34.149 --> 00:01:41.650
+<v Rowan>scheduler logs. The storage owner confirms retention approvals, access removal and a recoverable archive</v>
+
+00:01:41.650 --> 00:01:45.400
+<v Rowan>before deleting the serving copy. Cost savings start</v>
+
+00:01:45.400 --> 00:01:48.700
+<v Rowan>after these dependencies actually clear.</v>
+
+00:01:49.250 --> 00:01:55.150
+<v Maya>Maya: A nightly job still uses the old private address but no interactive traffic reaches it.</v>
+
+00:01:55.500 --> 00:01:57.625
+<v Maya>Can you remove the old path?</v>
+
+00:02:02.125 --> 00:02:09.358
+<v Rowan>Rowan: Migrate and verify the scheduled client, preserve required archives, then retire only after an</v>
+
+00:02:09.358 --> 00:02:13.975
+<v Rowan>observation window long enough to detect its periodic calls.</v>
+
+00:02:14.325 --> 00:02:19.525
+<v Maya>Maya: A legal hold applies to one dataset. What should the retirement plan include?</v>
+
+00:02:19.875 --> 00:02:28.101
+<v Rowan>Rowan: Confirm authorized retention obligations and preserve and verify accessible held records before changing</v>
+
+00:02:28.101 --> 00:02:29.525
+<v Rowan>serving resources.</v>
+
+00:02:29.875 --> 00:02:35.425
+<v Rowan>Parallel serving increases the number of paths and controls to operate.</v>
+
+00:02:35.775 --> 00:02:42.689
+<v Maya>Maya: Draw a transition state with current writer, read routes, sync direction, data invariant and retirement</v>
+
+00:02:42.689 --> 00:02:43.025
+<v Maya>gate.</v>

@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.400
+<v Maya>Maya: Preserve the evidence that changed your understanding.</v>
+
+00:00:03.750 --> 00:00:11.177
+<v Rowan>Rowan: The next responder may repeat an expensive investigation if the failed attempt and its limits disappear</v>
+
+00:00:11.177 --> 00:00:12.475
+<v Rowan>from the handover.</v>
+
+00:00:12.825 --> 00:00:18.125
+<v Rowan>Hypothesis. An explanation that predicts a specific observation.</v>
+
+00:00:18.475 --> 00:00:25.935
+<v Rowan>Write your expectation, action, observation and interpretation in order. Explain whether the failure</v>
+
+00:00:25.935 --> 00:00:33.694
+<v Rowan>contradicted the hypothesis, whether the test itself was invalid, or whether ambiguity remains. Link the</v>
+
+00:00:33.694 --> 00:00:37.350
+<v Rowan>next test to that distinction. Mark what was only</v>
+
+00:00:37.350 --> 00:00:41.450
+<v Rowan>a theory and report the operational change separately.</v>
+
+00:00:41.800 --> 00:00:44.525
+<v Maya>Maya: How do you make failure learning reusable?</v>
+
+00:00:44.875 --> 00:00:52.285
+<v Rowan>Rowan: Add a timed entry to the investigation log. Allows responders to inspect contradictory observations.</v>
+
+00:00:52.285 --> 00:00:59.695
+<v Rowan>Here's the trade-off. Requires discipline under pressure. When does it fit? Several responders might</v>
+
+00:00:59.695 --> 00:01:01.325
+<v Rowan>otherwise repeat work.</v>
+
+00:01:01.675 --> 00:01:08.423
+<v Rowan>Write a short learning review afterward. Captures reusable reasoning and follow-up. Here's the</v>
+
+00:01:08.423 --> 00:01:15.530
+<v Rowan>trade-off. Hindsight can distort the original decision. When does it fit? You preserve the original</v>
+
+00:01:15.530 --> 00:01:17.325
+<v Rowan>timeline and its context.</v>
+
+00:01:17.675 --> 00:01:25.580
+<v Rowan>Alder expected a route-specific outage. The client resolved a retired IP, and forcing the intended IP</v>
+
+00:01:25.580 --> 00:01:33.564
+<v Rowan>while holding the HTTPS name constant worked. The log records the original guess and the evidence that</v>
+
+00:01:33.564 --> 00:01:34.425
+<v Rowan>changed it.</v>
+
+00:01:34.975 --> 00:01:39.650
+<v Maya>Maya: Changing firewall and resolver settings together made the check pass.</v>
+
+00:01:40.000 --> 00:01:43.150
+<v Maya>How do you describe cause without overstating it?</v>
+
+00:01:47.650 --> 00:01:55.572
+<v Rowan>Rowan: Say both changes coincided with recovery and the individual cause is unproven. When service is stable,</v>
+
+00:01:55.572 --> 00:01:59.300
+<v Rowan>isolate the changes against the earlier symptom.</v>
+
+00:01:59.650 --> 00:02:04.300
+<v Maya>Maya: A probe had the wrong test identity. Which conclusion is invalid?</v>
+
+00:02:04.650 --> 00:02:11.025
+<v Rowan>Rowan: Anything claiming the intended caller’s experience. Correct the identity and rerun.</v>
+
+00:02:11.375 --> 00:02:16.225
+<v Rowan>An unsuccessful trial can eliminate a specific hypothesis.</v>
+
+00:02:16.575 --> 00:02:22.325
+<v Maya>Maya: Give a 30-second account of a failed prediction, its observation and its next test.</v>

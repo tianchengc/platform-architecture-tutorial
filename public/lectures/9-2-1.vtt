@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.383
+<v Maya>Maya: Choose proportionate actions by weighing current user impact, potential spread, and the safety of</v>
+
+00:00:06.383 --> 00:00:06.975
+<v Maya>reversal.</v>
+
+00:00:07.325 --> 00:00:14.935
+<v Rowan>Rowan: Fast containment reduces affected demand. A rushed reversal with stale assumptions can compound the</v>
+
+00:00:14.935 --> 00:00:15.550
+<v Rowan>problem.</v>
+
+00:00:15.900 --> 00:00:21.875
+<v Rowan>Containment. An action that reduces ongoing impact or prevents expansion.</v>
+
+00:00:22.225 --> 00:00:29.357
+<v Rowan>Freeze promotion to West. Establish an incident lead and confirm the approved East rollback and the</v>
+
+00:00:29.357 --> 00:00:36.704
+<v Rowan>intended endpoint are still valid. Capture the changed setting and counters if doing so does not delay</v>
+
+00:00:36.704 --> 00:00:40.450
+<v Rowan>critical containment. Permit the authorized operator</v>
+
+00:00:40.450 --> 00:00:43.700
+<v Rowan>to revert the East block and check the guard.</v>
+
+00:00:44.050 --> 00:00:47.025
+<v Maya>Maya: Design an abort rule for an East rollback.</v>
+
+00:00:47.375 --> 00:00:55.091
+<v Rowan>Rowan: Freeze expansion. Stops a known path for impact to spread. Here's the trade-off. Provides no immediate</v>
+
+00:00:55.091 --> 00:01:02.050
+<v Rowan>relief to already affected users. When does it fit? When exposure can grow before diagnosis.</v>
+
+00:01:02.400 --> 00:01:10.221
+<v Rowan>Scoped rollback. May quickly restore service. Here's the trade-off. Can undo a useful change or rely on</v>
+
+00:01:10.221 --> 00:01:16.600
+<v Rowan>obsolete dependencies. When does it fit? When configuration and dependencies verify.</v>
+
+00:01:16.950 --> 00:01:25.860
+<v Rowan>The next change is scheduled for 09:20. The lead pauses it at 09:12 and makes a 09:17 decision after</v>
+
+00:01:25.860 --> 00:01:32.275
+<v Rowan>confirming the previous private resolver target is healthy and approved.</v>
+
+00:01:32.825 --> 00:01:39.525
+<v Maya>Maya: A lead asks for a site-wide reset while the team investigates a forwarding timeout isolated to East.</v>
+
+00:01:39.875 --> 00:01:46.368
+<v Maya>What would you do? Freeze spread and select the narrowest authorized action expected to help with</v>
+
+00:01:46.368 --> 00:01:48.175
+<v Maya>verified reversal evidence.</v>
+
+00:01:52.675 --> 00:02:00.424
+<v Rowan>Rowan: East stabilizes without changing the healthy comparison path, and the broader mechanism is investigated</v>
+
+00:02:00.424 --> 00:02:00.875
+<v Rowan>later.</v>
+
+00:02:01.225 --> 00:02:05.425
+<v Maya>Maya: When is preserving diagnostic evidence worth delaying a change?</v>
+
+00:02:05.775 --> 00:02:12.792
+<v Rowan>Rowan: When user and safety risk allow a bounded delay and missing evidence would affect a consequential</v>
+
+00:02:12.792 --> 00:02:14.600
+<v Rowan>choice. Set a time limit.</v>
+
+00:02:14.950 --> 00:02:18.750
+<v Rowan>Limit spread while you validate recovery options.</v>
+
+00:02:19.100 --> 00:02:25.452
+<v Maya>Maya: Describe the current impact and the smallest action that controls its growth. Say which prerequisites</v>
+
+00:02:25.452 --> 00:02:27.150
+<v Maya>must hold for the rollback.</v>

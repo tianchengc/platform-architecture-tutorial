@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.932
+<v Maya>Maya: Describe selected migration waves, who owns reads and writes at each stage, acceptable recovery, and</v>
+
+00:00:06.932 --> 00:00:09.150
+<v Maya>independent retirement approval.</v>
+
+00:00:09.500 --> 00:00:17.312
+<v Rowan>Rowan: A successful read cutover can coexist with unsafe writes or a scheduled job still using the legacy</v>
+
+00:00:17.312 --> 00:00:23.450
+<v Rowan>store. Retiring on a schedule alone can remove the only usable recovery path.</v>
+
+00:00:23.800 --> 00:00:32.292
+<v Rowan>Transition state. A temporary configuration with its own owners, user path, data authority, support, and</v>
+
+00:00:32.292 --> 00:00:32.700
+<v Rowan>exit.</v>
+
+00:00:33.050 --> 00:00:40.576
+<v Rowan>Begin adversarially with E4. Check nightly export and month-end jobs before assigning removal. Move</v>
+
+00:00:40.576 --> 00:00:47.570
+<v Rowan>through synthetic staging, an approved production read-only cohort, prepared writer cutover,</v>
+
+00:00:47.570 --> 00:00:51.675
+<v Rowan>stabilization, then approved retirement. Before writer</v>
+
+00:00:51.675 --> 00:00:59.225
+<v Rowan>cutover, freeze and reconcile the last source state, predefine recovery and who makes each decision.</v>
+
+00:00:59.575 --> 00:01:06.570
+<v Rowan>If new writes have been acknowledged on target, prohibit traffic-only reversal until these writes can be</v>
+
+00:01:06.570 --> 00:01:10.000
+<v Rowan>preserved and reconciled through approved recovery.</v>
+
+00:01:10.350 --> 00:01:14.900
+<v Maya>Maya: How would a planned temporary retention overlap be made governable?</v>
+
+00:01:15.250 --> 00:01:22.500
+<v Rowan>Rowan: Read-first transition. Confirms user flow while limiting change to the writer. Here's the trade-off.</v>
+
+00:01:22.500 --> 00:01:29.460
+<v Rowan>Adds duplicate operation and data freshness constraints. When does it fit? When viable read-only</v>
+
+00:01:29.460 --> 00:01:31.925
+<v Rowan>replication is part of the design.</v>
+
+00:01:32.275 --> 00:01:39.844
+<v Rowan>Single guarded cutover. Minimizes time running two stacks. Here's the trade-off. Concentrates disruption</v>
+
+00:01:39.844 --> 00:01:47.050
+<v Rowan>and requires thorough recovery preparation. When does it fit? When the work cannot be split safely.</v>
+
+00:01:47.400 --> 00:01:54.664
+<v Rowan>The roadmap labels week three as synthetic rehearsal, with the production source still authoritative.</v>
+
+00:01:54.664 --> 00:02:01.569
+<v Rowan>Week five depends on a delivered supported private adapter and an accepted rehearsal. Retirement</v>
+
+00:02:01.569 --> 00:02:05.525
+<v Rowan>requires evidence across the agreed observation window,</v>
+
+00:02:05.525 --> 00:02:10.825
+<v Rowan>verified job rerouting, archive restore and service owner approval.</v>
+
+00:02:11.375 --> 00:02:17.614
+<v Maya>Maya: The DNS rollback worked in eight minutes in one rehearsal, then target-side writes were acknowledged</v>
+
+00:02:17.614 --> 00:02:18.550
+<v Maya>during cutover.</v>
+
+00:02:18.900 --> 00:02:25.565
+<v Maya>What would you do? Use the agreed data recovery path with the accountable data owner before switching</v>
+
+00:02:25.565 --> 00:02:31.900
+<v Maya>back. Preserve confirmed writes and verify both stores consistently under controlled conditions.</v>
+
+00:02:36.400 --> 00:02:41.775
+<v Rowan>Rowan: The running route and data state reach an acceptable, evidenced single-writer mode.</v>
+
+00:02:42.125 --> 00:02:49.350
+<v Maya>Maya: A target has accepted unique writes and application errors spike. Is a DNS reversal safe by itself?</v>
+
+00:02:49.700 --> 00:02:57.019
+<v Rowan>Rowan: No. Use the current approved data recovery path and authority. Reconcile or otherwise preserve</v>
+
+00:02:57.019 --> 00:03:00.600
+<v Rowan>acknowledged writes before normalising access.</v>
+
+00:03:00.950 --> 00:03:05.050
+<v Rowan>Give each stage entry, exit and hold criteria.</v>
+
+00:03:05.400 --> 00:03:12.322
+<v Maya>Maya: Explain stage, cohort, writer, check and decision owner. Name the condition that would stop or change</v>
+
+00:03:12.322 --> 00:03:13.350
+<v Maya>route reversal.</v>

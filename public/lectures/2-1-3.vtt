@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.375
+<v Maya>Maya: Write measurable quality constraints and distinguish acceptance from aspirations.</v>
+
+00:00:05.725 --> 00:00:12.775
+<v Rowan>Rowan: “Secure and resilient” can mean arbitrary decisions during delivery without a shared test.</v>
+
+00:00:13.125 --> 00:00:19.825
+<v Rowan>Quality scenario. The initiating condition, scope and expected measurable behavior.</v>
+
+00:00:20.175 --> 00:00:27.669
+<v Rowan>Start from an outcome and define measurement source, population, load, time window and fallbacks. Set</v>
+
+00:00:27.669 --> 00:00:35.385
+<v Rowan>clear success, security denial and recovery conditions. For cost include expected load, billing rates or</v>
+
+00:00:35.385 --> 00:00:38.650
+<v Rowan>unit economics and bounds. For observability</v>
+
+00:00:38.650 --> 00:00:43.500
+<v Rowan>specify what the operator sees, where and within what time.</v>
+
+00:00:43.850 --> 00:00:47.800
+<v Rowan>Assign owner and decide how conflicts are handled.</v>
+
+00:00:48.150 --> 00:00:52.125
+<v Maya>Maya: Which dimensions are required for a good testable objective?</v>
+
+00:00:52.475 --> 00:00:59.583
+<v Rowan>Rowan: Single default threshold. Easy to teach and automate. Here's the trade-off. Can misfit different</v>
+
+00:00:59.583 --> 00:01:06.025
+<v Rowan>workload risks. When does it fit? Many applications share genuine outcome expectations.</v>
+
+00:01:06.375 --> 00:01:13.631
+<v Rowan>Risk-tiered thresholds. Spends effort in proportion to business need. Here's the trade-off. Requires</v>
+
+00:01:13.631 --> 00:01:20.452
+<v Rowan>classification and reevaluation. When does it fit? Workflows have clearly different impact and</v>
+
+00:01:20.452 --> 00:01:21.250
+<v Rowan>objectives.</v>
+
+00:01:21.600 --> 00:01:29.594
+<v Rowan>Alder accepts 500 eligible branch submissions in 30 minutes at p95 under two seconds, retrieves all</v>
+
+00:01:29.594 --> 00:01:37.911
+<v Rowan>accepted IDs and denies a test persona absent an allowed role. Alert verification checks that sustained</v>
+
+00:01:37.911 --> 00:01:41.625
+<v Rowan>failures reach the on-call contact within five</v>
+
+00:01:41.625 --> 00:01:43.000
+<v Rowan>minutes.</v>
+
+00:01:43.550 --> 00:01:50.675
+<v Maya>Maya: A quote promises 99.9% availability with undefined traffic and no measurement point.</v>
+
+00:01:51.025 --> 00:01:52.675
+<v Maya>What is missing?</v>
+
+00:01:57.175 --> 00:02:04.504
+<v Rowan>Rowan: Specify eligible events, success and allowed omissions, time window, measurement and owner. Clarify</v>
+
+00:02:04.504 --> 00:02:08.650
+<v Rowan>whether the number is a target or contractual agreement.</v>
+
+00:02:09.000 --> 00:02:13.700
+<v Maya>Maya: Keeping all logs doubles projected cost. How choose retention?</v>
+
+00:02:14.050 --> 00:02:22.105
+<v Rowan>Rowan: Use applicable obligations and diagnostic needs, tier data appropriately and verify both retrieval and</v>
+
+00:02:22.105 --> 00:02:22.500
+<v Rowan>cost.</v>
+
+00:02:22.850 --> 00:02:27.925
+<v Rowan>A quality requirement names a scenario and measurable response.</v>
+
+00:02:28.275 --> 00:02:35.075
+<v Maya>Maya: Write a testable latency, access or recovery requirement with a failure signal and acceptance owner.</v>

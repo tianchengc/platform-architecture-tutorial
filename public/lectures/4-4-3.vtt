@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.950
+<v Maya>Maya: Prove the migrated service owns the job before removing the old estate.</v>
+
+00:00:05.300 --> 00:00:13.210
+<v Rowan>Rowan: An early cleanup may save visible cost and eliminate the only working recovery or reconciliation path.</v>
+
+00:00:13.210 --> 00:00:18.250
+<v Rowan>An indefinite cleanup delay leaves a risky duplicate environment.</v>
+
+00:00:18.600 --> 00:00:26.100
+<v Rowan>Hypercare. A bounded period of heightened observation and faster cross-team response after cutover.</v>
+
+00:00:26.450 --> 00:00:33.984
+<v Rowan>Compare target load, latency and error distributions with the agreed baseline. Observe at least one</v>
+
+00:00:33.984 --> 00:00:41.594
+<v Rowan>meaningful processing cycle. Verify alert routing, backups, restore and access ownership. Check DNS,</v>
+
+00:00:41.594 --> 00:00:45.475
+<v Rowan>time-based jobs, management agents and last traffic</v>
+
+00:00:45.475 --> 00:00:48.525
+<v Rowan>before stopping legacy replication.</v>
+
+00:00:48.875 --> 00:00:56.192
+<v Rowan>Remove old permissions, credentials and infrastructure under the change plan only after the retention</v>
+
+00:00:56.192 --> 00:00:58.800
+<v Rowan>and recovery decisions are recorded.</v>
+
+00:00:59.150 --> 00:01:01.475
+<v Maya>Maya: What closes a source retirement?</v>
+
+00:01:01.825 --> 00:01:09.571
+<v Rowan>Rowan: Bounded parallel retention. Keeps a recovery or reconciliation option while confidence improves. Here's</v>
+
+00:01:09.571 --> 00:01:17.015
+<v Rowan>the trade-off. Dual cost, data exposure and risk of the old writer returning. When does it fit? The</v>
+
+00:01:17.015 --> 00:01:20.700
+<v Rowan>migration plan requires a short acceptance period</v>
+
+00:01:20.700 --> 00:01:22.700
+<v Rowan>with strict fencing.</v>
+
+00:01:23.050 --> 00:01:30.444
+<v Rowan>Decommission the source. Removes duplicate capacity and obsolete access. Here's the trade-off. Can be</v>
+
+00:01:30.444 --> 00:01:37.838
+<v Rowan>irreversible if records or dependencies were missed. When does it fit? Acceptance, retention, restore</v>
+
+00:01:37.838 --> 00:01:40.400
+<v Rowan>and consumer evidence are complete.</v>
+
+00:01:40.750 --> 00:01:48.126
+<v Rowan>After a full month-end reconciliation and test restore succeed, Alder’s owner signs off. The team</v>
+
+00:01:48.126 --> 00:01:55.730
+<v Rowan>revokes stale integration credentials, retires old jobs and replication, and updates inventories and</v>
+
+00:01:55.730 --> 00:01:59.000
+<v Rowan>monitoring so operations know what remains.</v>
+
+00:01:59.550 --> 00:02:05.550
+<v Maya>Maya: The source VM has no interactive logins, but an old month-end task still queries it.</v>
+
+00:02:05.900 --> 00:02:09.750
+<v Maya>Do you retire at the end of a seven-day monitoring window?</v>
+
+00:02:14.250 --> 00:02:21.955
+<v Rowan>Rowan: No. Verify or migrate the remaining dependency and observe its successful cycle. Update rollback,</v>
+
+00:02:21.955 --> 00:02:25.450
+<v Rowan>retention and owner evidence before removal.</v>
+
+00:02:25.800 --> 00:02:29.650
+<v Maya>Maya: What do you do with source access after the target takes writes?</v>
+
+00:02:30.000 --> 00:02:37.784
+<v Rowan>Rowan: Fence writes, restrict to authorised recovery or reconciliation access and remove credentials once the</v>
+
+00:02:37.784 --> 00:02:40.150
+<v Rowan>approved retention window ends.</v>
+
+00:02:40.500 --> 00:02:46.150
+<v Rowan>Use a hypercare window to observe user behavior, costs and operations.</v>
+
+00:02:46.500 --> 00:02:52.750
+<v Maya>Maya: Explain the acceptance boundary, the operational metrics and the minimum evidence for retirement.</v>

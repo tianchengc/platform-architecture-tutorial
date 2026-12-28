@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.775
+<v Maya>Maya: Choose where to place isolation, state and lifecycle responsibility.</v>
+
+00:00:05.125 --> 00:00:12.717
+<v Rowan>Rowan: Alder must retain a vendor-supported legacy runtime while improving how it deploys the API. Applying the</v>
+
+00:00:12.717 --> 00:00:17.900
+<v Rowan>same packaging to both would transfer different risks to migration day.</v>
+
+00:00:18.250 --> 00:00:25.525
+<v Rowan>Hypervisor. Software that allocates physical compute and device capacity to virtual machines.</v>
+
+00:00:25.875 --> 00:00:33.478
+<v Rowan>A hypervisor schedules virtual CPU and memory onto hardware and presents virtual network and disk</v>
+
+00:00:33.478 --> 00:00:41.396
+<v Rowan>devices. A container runtime on a Linux worker creates isolated process views and enforces configured</v>
+
+00:00:41.396 --> 00:00:45.550
+<v Rowan>limits. Both can scale by replacement, but a VM image</v>
+
+00:00:45.550 --> 00:00:52.695
+<v Rowan>includes an operating system while a container image relies on a compatible host kernel. In either</v>
+
+00:00:52.695 --> 00:00:56.850
+<v Rowan>model, preserve data separately and rehearse replacement.</v>
+
+00:00:57.200 --> 00:01:01.475
+<v Maya>Maya: How would you migrate two application tiers with different constraints?</v>
+
+00:01:01.825 --> 00:01:09.539
+<v Rowan>Rowan: Rehost the legacy VM. Preserves a known OS and installer contract. Here's the trade-off. Guest patches,</v>
+
+00:01:09.539 --> 00:01:16.504
+<v Rowan>licenses and drift remain with the team. When does it fit? The vendor supports that guest and</v>
+
+00:01:16.504 --> 00:01:19.500
+<v Rowan>refactoring would jeopardize the window.</v>
+
+00:01:19.850 --> 00:01:27.892
+<v Rowan>Package the stateless API as a container. Makes API instances repeatable and quick to replace. Here's</v>
+
+00:01:27.892 --> 00:01:36.093
+<v Rowan>the trade-off. Adds image, runtime and orchestration operations. When does it fit? Sessions and records</v>
+
+00:01:36.093 --> 00:01:38.800
+<v Rowan>already sit outside API instances.</v>
+
+00:01:39.150 --> 00:01:47.342
+<v Rowan>Keep a hardware-independent vendor runtime in a VM. Run the HTTP workers as replicas of one promoted</v>
+
+00:01:47.342 --> 00:01:52.175
+<v Rowan>image and read records from the authorised storage service.</v>
+
+00:01:52.725 --> 00:01:57.925
+<v Maya>Maya: A replacement container starts but its record export directory is empty.</v>
+
+00:01:58.275 --> 00:02:03.575
+<v Maya>Was the image promotion wrong, or was the export directory stored in the instance?</v>
+
+00:02:08.075 --> 00:02:14.970
+<v Rowan>Rowan: Check the old and new volume mounts and the export job receipt. Add durable storage with explicit</v>
+
+00:02:14.970 --> 00:02:19.875
+<v Rowan>permissions, and replace another replica to prove the state persists.</v>
+
+00:02:20.225 --> 00:02:23.500
+<v Maya>Maya: Why can removing a container destroy an export?</v>
+
+00:02:23.850 --> 00:02:31.210
+<v Rowan>Rowan: Its writable layer is disposable. Confirm whether the export was stored in a persistent volume or</v>
+
+00:02:31.210 --> 00:02:32.500
+<v Rowan>external service.</v>
+
+00:02:32.850 --> 00:02:38.350
+<v Rowan>A hypervisor presents virtual hardware to each guest operating system.</v>
+
+00:02:38.700 --> 00:02:45.900
+<v Maya>Maya: Draw host, VM guest, container runtime and separate data. Explain what is replaced in each model.</v>

@@ -8,12 +8,13 @@
     "dev": "npm run prepare:pages && node scripts/astro.mjs dev",
     "build": "npm run prepare:pages && node scripts/astro.mjs build",
     "preview": "node scripts/astro.mjs preview",
-    "check:prebuild": "node scripts/check.mjs && npm run check:coverage && markdownlint-cli2 && cspell lint --no-progress --no-summary 'README.md' 'content/session-*.json'",
+    "check:prebuild": "node scripts/check.mjs && npm run check:coverage && node scripts/check-diagrams.mjs && node scripts/check-media.mjs && markdownlint-cli2 && cspell lint --no-progress --no-summary 'README.md' 'content/session-*.json'",
     "check": "npm run check:prebuild && npm run build && node scripts/check-links.mjs",
-    "check:coverage": "node scripts/check-coverage.mjs"
+    "check:coverage": "node scripts/check-coverage.mjs",
+    "check:references": "node scripts/check-references.mjs"
   },
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.23.4"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.0",
@@ -25,7 +26,20 @@
   },
   "devDependencies": {
     "cspell": "^9.3.0",
-    "markdownlint-cli2": "^0.20.0",
+    "dagre-d3-es": "7.0.14",
+    "jsdom": "27.4.0",
+    "markdownlint-cli2": "0.25.0",
     "parse5": "^8.0.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": {
+        ".": "7.0.0",
+        "domutils": "4.1.2",
+        "css-what": "8.1.0"
+      },
+      "css-what": "8.1.0"
+    },
+    "katex": "0.18.2"
   }
 }

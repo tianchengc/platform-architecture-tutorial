@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.450
+<v Maya>Maya: Stabilize the service, manage decisions and communicate evidence as it changes.</v>
+
+00:00:05.800 --> 00:00:12.050
+<v Rowan>Rowan: Clear authority matters when two teams could make conflicting changes to the same system.</v>
+
+00:00:12.400 --> 00:00:19.650
+<v Rowan>Incident commander. Coordinates response priorities, assigns roles and decides when to escalate.</v>
+
+00:00:20.000 --> 00:00:27.707
+<v Rowan>Declare when the threshold is met, identify a coordinator and scope impact. Assign one operator for each</v>
+
+00:00:27.707 --> 00:00:34.821
+<v Rowan>potentially conflicting action. Choose a reversible containment option, observe the outcome, and</v>
+
+00:00:34.821 --> 00:00:38.600
+<v Rowan>communicate facts and assumptions separately. Close</v>
+
+00:00:38.600 --> 00:00:43.600
+<v Rowan>only when the affected customer path meets the agreed criteria.</v>
+
+00:00:43.950 --> 00:00:46.450
+<v Maya>Maya: What would make escalation necessary?</v>
+
+00:00:46.800 --> 00:00:54.249
+<v Rowan>Rowan: Central incident command. Coordinates multiple teams and competing mitigations. Here's the trade-off.</v>
+
+00:00:54.249 --> 00:01:01.550
+<v Rowan>Adds handoffs for small incidents. When does it fit? Cross-team dependency or material user impact.</v>
+
+00:01:01.900 --> 00:01:09.220
+<v Rowan>Local ownership with escalation. Faster for scoped, well-understood events. Here's the trade-off. Can</v>
+
+00:01:09.220 --> 00:01:16.323
+<v Rowan>hide broader shared impacts. When does it fit? One team can bound the problem and state escalation</v>
+
+00:01:16.323 --> 00:01:16.975
+<v Rowan>triggers.</v>
+
+00:01:17.325 --> 00:01:25.677
+<v Rowan>Alder declares at 09:07 after branch intake failures across two sites. The commander pauses unrelated</v>
+
+00:01:25.677 --> 00:01:34.277
+<v Rowan>changes, assigns the retry containment action, and sets a ten-minute update cadence. Operations captures</v>
+
+00:01:34.277 --> 00:01:37.750
+<v Rowan>before and after queue age. Communications</v>
+
+00:01:37.750 --> 00:01:44.825
+<v Rowan>states two sites impacted and that timing for recovery is unknown until a client probe passes.</v>
+
+00:01:45.375 --> 00:01:51.200
+<v Maya>Maya: A vendor asks for a restart and the platform team proposes a rollback at the same time.</v>
+
+00:01:51.550 --> 00:01:54.425
+<v Maya>Who decides and how do you sequence them?</v>
+
+00:01:58.925 --> 00:02:06.412
+<v Rowan>Rowan: The commander coordinates the mitigation with the accountable technical owner. Choose one reversible</v>
+
+00:02:06.412 --> 00:02:12.925
+<v Rowan>action first, identify expected evidence, and avoid simultaneous contradictory changes.</v>
+
+00:02:13.275 --> 00:02:15.850
+<v Maya>Maya: How do you communicate uncertain scope?</v>
+
+00:02:16.200 --> 00:02:22.675
+<v Rowan>Rowan: State confirmed impact, current assumptions, checks underway, and the time of the next update.</v>
+
+00:02:23.025 --> 00:02:27.100
+<v Rowan>Incident severity expresses impact and urgency.</v>
+
+00:02:27.450 --> 00:02:33.900
+<v Maya>Maya: Describe declaration, containment, communication and evidence for closing in four sentences.</v>

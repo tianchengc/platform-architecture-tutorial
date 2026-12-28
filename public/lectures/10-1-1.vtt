@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.025
+<v Maya>Maya: Ask a question whose answer changes a choice.</v>
+
+00:00:03.375 --> 00:00:10.325
+<v Rowan>Rowan: Reading every platform page can delay a decision without resolving the constraint that blocks it.</v>
+
+00:00:10.675 --> 00:00:17.500
+<v Rowan>Decision uncertainty. A missing fact or relationship that could change the recommended action.</v>
+
+00:00:17.850 --> 00:00:25.205
+<v Rowan>Alder needs to know whether a job can process a second copy safely in an isolated rehearsal. The team</v>
+
+00:00:25.205 --> 00:00:32.778
+<v Rowan>checks documented test behavior, reviews the application’s outbound integration list with its owner, and</v>
+
+00:00:32.778 --> 00:00:36.200
+<v Rowan>runs a controlled dry job to see what it really</v>
+
+00:00:36.200 --> 00:00:37.575
+<v Rowan>emits.</v>
+
+00:00:37.925 --> 00:00:41.425
+<v Maya>Maya: How would you investigate whether to replace a service?</v>
+
+00:00:41.775 --> 00:00:49.449
+<v Rowan>Rowan: Read primary documentation first. Clarifies supported interfaces and failure assumptions. Here's the</v>
+
+00:00:49.449 --> 00:00:57.200
+<v Rowan>trade-off. Cannot prove local configuration behaves as documented. When does it fit? The unknown is a</v>
+
+00:00:57.200 --> 00:00:59.425
+<v Rowan>supported product capability.</v>
+
+00:00:59.775 --> 00:01:07.210
+<v Rowan>Test then consult the owner. Resolves local behavior and exposes historical exceptions. Here's the</v>
+
+00:01:07.210 --> 00:01:14.949
+<v Rowan>trade-off. Needs realistic inputs and a safe environment. When does it fit? The unknown concerns local</v>
+
+00:01:14.949 --> 00:01:17.225
+<v Rowan>integrations or runtime state.</v>
+
+00:01:17.575 --> 00:01:24.988
+<v Rowan>An engineer asks whether the import touches a supplier. The owner names a scheduled export not shown in</v>
+
+00:01:24.988 --> 00:01:32.329
+<v Rowan>the current inventory. The team exercises the import with supplier egress disabled and verifies it can</v>
+
+00:01:32.329 --> 00:01:34.200
+<v Rowan>finish without the export.</v>
+
+00:01:34.750 --> 00:01:38.300
+<v Maya>Maya: Three sources disagree about an endpoint default.</v>
+
+00:01:38.650 --> 00:01:42.450
+<v Maya>What facts need verification before changing production?</v>
+
+00:01:46.950 --> 00:01:54.204
+<v Rowan>Rowan: Check the installed version and relevant official defaults, inspect the effective configuration, and</v>
+
+00:01:54.204 --> 00:01:56.525
+<v Rowan>test on a representative target.</v>
+
+00:01:56.875 --> 00:02:01.075
+<v Maya>Maya: A test contradicts an expert recollection. How do you respond?</v>
+
+00:02:01.425 --> 00:02:08.575
+<v Rowan>Rowan: Check whether the test and expert describe the same conditions. Share the evidence and reconcile scope.</v>
+
+00:02:08.925 --> 00:02:13.275
+<v Rowan>Name the pending decision before collecting information.</v>
+
+00:02:13.625 --> 00:02:17.875
+<v Maya>Maya: State the decision, the unknown and which evidence could resolve it.</v>

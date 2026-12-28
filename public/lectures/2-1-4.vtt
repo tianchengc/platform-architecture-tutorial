@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.975
+<v Maya>Maya: Choose the artifact that makes a desired decision repeatable.</v>
+
+00:00:04.325 --> 00:00:12.090
+<v Rowan>Rowan: A diagram labeled mandatory can force teams to guess what to preserve and which technology choices are</v>
+
+00:00:12.090 --> 00:00:12.775
+<v Rowan>examples.</v>
+
+00:00:13.125 --> 00:00:19.125
+<v Rowan>Pattern. Reusable solution shape for a recurring problem under specific conditions.</v>
+
+00:00:19.475 --> 00:00:26.930
+<v Rowan>Write outcomes and applicability in the standard with owner, test, review cycle and exception. Publish a</v>
+
+00:00:26.930 --> 00:00:34.099
+<v Rowan>reference path showing trade-offs and non-target cases. Provide scoped template or instructions with</v>
+
+00:00:34.099 --> 00:00:37.325
+<v Rowan>version and upgrades. Track adopters, failure</v>
+
+00:00:37.325 --> 00:00:40.850
+<v Rowan>modes and issues through maintenance feedback.</v>
+
+00:00:41.200 --> 00:00:45.800
+<v Rowan>Permit alternatives that meet requirements through approved evidence.</v>
+
+00:00:46.150 --> 00:00:49.150
+<v Maya>Maya: How do you prevent standards from becoming stale?</v>
+
+00:00:49.500 --> 00:00:56.336
+<v Rowan>Rowan: Outcome-focused standard. Lets teams meet a control with different healthy mechanisms. Here's the</v>
+
+00:00:56.336 --> 00:01:03.313
+<v Rowan>trade-off. Requires precise tests and reviewer judgment. When does it fit? Effect matters more than</v>
+
+00:01:03.313 --> 00:01:04.300
+<v Rowan>vendor choice.</v>
+
+00:01:04.650 --> 00:01:12.053
+<v Rowan>Prescriptive supported building block. Reduces setup and maintenance variance. Here's the trade-off. Can</v>
+
+00:01:12.053 --> 00:01:19.456
+<v Rowan>constrain reasonable variation or tie choices together. When does it fit? A recurring workload genuinely</v>
+
+00:01:19.456 --> 00:01:22.375
+<v Rowan>benefits from homogeneous implementation.</v>
+
+00:01:22.725 --> 00:01:30.334
+<v Rowan>Alder requires access to intake to be authenticated and observable with one tested non-authorized role.</v>
+
+00:01:30.334 --> 00:01:37.647
+<v Rowan>The reference uses a private endpoint and a specific access chain. A second product proves the same</v>
+
+00:01:37.647 --> 00:01:40.750
+<v Rowan>external outcome on an approved path using</v>
+
+00:01:40.750 --> 00:01:42.975
+<v Rowan>different infrastructure.</v>
+
+00:01:43.525 --> 00:01:48.425
+<v Maya>Maya: Two product teams fork the approved building block to change one interface.</v>
+
+00:01:48.775 --> 00:01:50.875
+<v Maya>What can the platform team do?</v>
+
+00:01:55.375 --> 00:02:02.947
+<v Rowan>Rowan: Measure the underlying need, add a supported parameter or alternate usage with versioning, and agree an</v>
+
+00:02:02.947 --> 00:02:05.300
+<v Rowan>upgrade path for existing forks.</v>
+
+00:02:05.650 --> 00:02:09.475
+<v Maya>Maya: A team has another equivalent solution. How assess it?</v>
+
+00:02:09.825 --> 00:02:16.600
+<v Rowan>Rowan: Evaluate the standard’s testable outcomes and boundaries, then approve under the published process.</v>
+
+00:02:16.950 --> 00:02:22.225
+<v Rowan>A standard specifies an enforceable requirement and where it applies.</v>
+
+00:02:22.575 --> 00:02:28.900
+<v Maya>Maya: Choose one requirement and illustrate it as a standard, reference diagram and supported block.</v>

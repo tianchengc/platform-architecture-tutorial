@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.518
+<v Maya>Maya: Choose the scope that fits shared governance, ownership, and lifecycle.</v>
+
+00:00:03.868 --> 00:00:09.928
+<v Rowan>Rowan: A misplaced subscription can inherit an unexpected policy or role. A resource group that mixes</v>
+
+00:00:09.928 --> 00:00:15.408
+<v Rowan>lifecycles makes cleanup risky because deleting it targets the resources it contains.</v>
+
+00:00:15.758 --> 00:00:21.361
+<v Rowan>Management group. A scope above subscriptions for grouping environments by shared governance</v>
+
+00:00:21.361 --> 00:00:22.153
+<v Rowan>requirements.</v>
+
+00:00:22.503 --> 00:00:29.123
+<v Rowan>Start with required controls. Alder assigns its internal workload baseline to the Internal parent, then</v>
+
+00:00:29.123 --> 00:00:35.808
+<v Rowan>places Records production and test beneath it. The same controls now apply to both environments, subject</v>
+
+00:00:35.808 --> 00:00:38.572
+<v Rowan>to applicability and exclusions. Assign the</v>
+
+00:00:38.572 --> 00:00:42.061
+<v Rowan>release team's write role only to the app resource group.</v>
+
+00:00:42.411 --> 00:00:48.357
+<v Rowan>Different landing zones can share policy without sharing a deployment team or a deletion boundary.</v>
+
+00:00:48.707 --> 00:00:52.264
+<v Maya>Maya: Would you create a management group for one team's organization chart?</v>
+
+00:00:52.614 --> 00:00:58.559
+<v Rowan>Rowan: One subscription per environment for Records. Separates production and test administration and quota</v>
+
+00:00:58.559 --> 00:01:04.623
+<v Rowan>consumption. Here's the trade-off. Adds subscription setup, reporting, and cross-scope work. When does</v>
+
+00:01:04.623 --> 00:01:07.120
+<v Rowan>it fit? Production and test have different</v>
+
+00:01:07.120 --> 00:01:09.012
+<v Rowan>operational obligations.</v>
+
+00:01:09.362 --> 00:01:15.238
+<v Rowan>Shared subscription with separate resource groups. Lower setup effort and simple shared reporting.</v>
+
+00:01:15.238 --> 00:01:21.353
+<v Rowan>Here's the trade-off. Subscription-level roles and limits still affect all groups. When does it fit? A</v>
+
+00:01:21.353 --> 00:01:24.411
+<v Rowan>small group of low-risk applications belongs to one</v>
+
+00:01:24.411 --> 00:01:26.769
+<v Rowan>owner and shares platform requirements.</v>
+
+00:01:27.119 --> 00:01:33.318
+<v Rowan>Alder assigns private-access rules to Internal, places records-prod and records-test under that parent,</v>
+
+00:01:33.318 --> 00:01:39.277
+<v Rowan>and puts the shared firewall in a Platform connectivity subscription. The Records release group can</v>
+
+00:01:39.277 --> 00:01:42.166
+<v Rowan>deploy into the app resource group. The platform</v>
+
+00:01:42.166 --> 00:01:48.081
+<v Rowan>team can update the firewall without granting the Records team rights in the connectivity subscription.</v>
+
+00:01:48.631 --> 00:01:54.499
+<v Maya>Maya: A subscription move puts records-test under Sandbox. A configuration that should be rejected now</v>
+
+00:01:54.499 --> 00:01:55.049
+<v Maya>succeeds.</v>
+
+00:01:55.399 --> 00:02:00.063
+<v Maya>Which scope and change history do you inspect before modifying the policy definition?</v>
+
+00:02:04.563 --> 00:02:10.416
+<v Rowan>Rowan: Check the subscription's actual parent, applicable assignments and any exemptions. Check the change</v>
+
+00:02:10.416 --> 00:02:16.446
+<v Rowan>record for the move. Return the subscription to its intended parent only after assessing the inherited</v>
+
+00:02:16.446 --> 00:02:19.283
+<v Rowan>effects. Re-run one permitted and one prohibited</v>
+
+00:02:19.283 --> 00:02:21.490
+<v Rowan>deployment to verify the result.</v>
+
+00:02:21.840 --> 00:02:25.257
+<v Maya>Maya: Who's affected if you grant the release group access at Internal?</v>
+
+00:02:25.607 --> 00:02:31.365
+<v Rowan>Rowan: The role can apply in descendant subscriptions and resources. Verify the intended scope and move</v>
+
+00:02:31.365 --> 00:02:34.843
+<v Rowan>day-to-day deployment rights to the appropriate app group.</v>
+
+00:02:35.193 --> 00:02:39.225
+<v Rowan>Management groups organize subscriptions under common governance.</v>
+
+00:02:39.575 --> 00:02:44.866
+<v Maya>Maya: Name each scope, give an example of an assignment that inherits, and explain how you would reduce its</v>
+
+00:02:44.866 --> 00:02:45.181
+<v Maya>reach.</v>

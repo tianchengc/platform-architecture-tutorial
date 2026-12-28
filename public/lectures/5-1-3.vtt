@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.984
+<v Maya>Maya: Keep review, execution, support and recovery connected over time.</v>
+
+00:00:04.334 --> 00:00:10.766
+<v Rowan>Rowan: When teams use both repository changes and untracked console actions, reviewers cannot tell which</v>
+
+00:00:10.766 --> 00:00:13.683
+<v Rowan>configuration actually governs the workload.</v>
+
+00:00:14.033 --> 00:00:19.407
+<v Rowan>Source of intent. The reviewed configuration used by the authorized change process.</v>
+
+00:00:19.757 --> 00:00:26.469
+<v Rowan>Ask the platform owner for the canonical repository, targeted environment and apply identity. Link each</v>
+
+00:00:26.469 --> 00:00:33.051
+<v Rowan>approved change to a review, execution and operating check. Prevent unnecessary broad writes; allow a</v>
+
+00:00:33.051 --> 00:00:35.788
+<v Rowan>separately governed emergency path. During</v>
+
+00:00:35.788 --> 00:00:40.300
+<v Rowan>follow-up, record what changed and decide whether to codify or revert it.</v>
+
+00:00:40.650 --> 00:00:44.672
+<v Rowan>Remove abandoned resource ownership only after retirement checks.</v>
+
+00:00:45.022 --> 00:00:47.312
+<v Maya>Maya: Design the handoff for a retention setting.</v>
+
+00:00:47.662 --> 00:00:54.292
+<v Rowan>Rowan: Run an infrastructure job on demand. Quick initial delivery. Here's the trade-off. Leaves ownership and</v>
+
+00:00:54.292 --> 00:00:58.669
+<v Rowan>drift handling implicit. When does it fit? A short-lived experiment.</v>
+
+00:00:59.019 --> 00:01:05.533
+<v Rowan>Govern the lifecycle. Gives changes, evidence and recovery consistent ownership. Here's the trade-off.</v>
+
+00:01:05.533 --> 00:01:11.919
+<v Rowan>Requires path design and maintenance. When does it fit? An infrastructure service has repeat use and</v>
+
+00:01:11.919 --> 00:01:13.452
+<v Rowan>operational commitments.</v>
+
+00:01:13.802 --> 00:01:19.894
+<v Rowan>Alder moves log retention from a platform spreadsheet into reviewed environment inputs. Platform</v>
+
+00:01:19.894 --> 00:01:26.240
+<v Rowan>operations subscribes to drift results and keeps a monthly restore receipt. A change record includes</v>
+
+00:01:26.240 --> 00:01:29.159
+<v Rowan>which service owner verifies the new behavior.</v>
+
+00:01:29.709 --> 00:01:35.873
+<v Maya>Maya: A retention value was changed under emergency approval. The next ordinary apply would silently undo it.</v>
+
+00:01:36.223 --> 00:01:39.889
+<v Maya>Which owner decides what should happen before routine change resumes?</v>
+
+00:01:44.389 --> 00:01:50.638
+<v Rowan>Rowan: The accountable risk and service owners evaluate the business reason and the current control. Preserve</v>
+
+00:01:50.638 --> 00:01:56.458
+<v Rowan>the evidence, then codify the authorized replacement or schedule a verified revert under normal</v>
+
+00:01:56.458 --> 00:01:57.071
+<v Rowan>ownership.</v>
+
+00:01:57.421 --> 00:02:01.967
+<v Maya>Maya: The job uses the same identity in test and production. What changes?</v>
+
+00:02:02.317 --> 00:02:08.333
+<v Rowan>Rowan: The shared authority expands the effect of a mistake. Scope identities and approvals by environment.</v>
+
+00:02:08.683 --> 00:02:11.347
+<v Rowan>A deploy tool can change a resource once.</v>
+
+00:02:11.697 --> 00:02:16.840
+<v Maya>Maya: Contrast a script that deploys an object with the process that can account for it six months later.</v>

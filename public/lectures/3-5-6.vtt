@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.200
+<v Maya>Maya: Show which component permits a path and which component selects it.</v>
+
+00:00:04.550 --> 00:00:12.675
+<v Rowan>Rowan: A pretty dual-link diagram is not evidence of independent fabrics or successful I/O after one fails.</v>
+
+00:00:13.025 --> 00:00:21.667
+<v Rowan>Fibre Channel. A storage networking family. SCSI over Fibre Channel is common, and supported fabrics can</v>
+
+00:00:21.667 --> 00:00:24.575
+<v Rowan>also carry NVMe over Fibre Channel.</v>
+
+00:00:24.925 --> 00:00:32.886
+<v Rowan>An iSCSI or Fibre Channel initiator reaches a target through a supported path. In a Fibre Channel</v>
+
+00:00:32.886 --> 00:00:41.257
+<v Rowan>fabric, Cisco MDS switches can apply zones to member communication. The array still decides whether to</v>
+
+00:00:41.257 --> 00:00:45.525
+<v Rowan>expose a LUN to that initiator. The host’s multipath</v>
+
+00:00:45.525 --> 00:00:52.527
+<v Rowan>stack recognizes equivalent paths to the same storage device, selects among them according to a</v>
+
+00:00:52.527 --> 00:00:56.950
+<v Rowan>supported policy, and switches paths on qualifying failures.</v>
+
+00:00:57.300 --> 00:01:01.825
+<v Rowan>Verify each physical and logical path independently.</v>
+
+00:01:02.175 --> 00:01:07.075
+<v Maya>Maya: How do you prove path resilience without risking production unnecessarily?</v>
+
+00:01:07.425 --> 00:01:15.034
+<v Rowan>Rowan: Two independent Fibre Channel fabrics. Isolates storage traffic and can survive loss of either fabric.</v>
+
+00:01:15.034 --> 00:01:22.643
+<v Rowan>Here's the trade-off. Dedicated switching, expertise and duplicated failure testing. When does it fit?</v>
+
+00:01:22.643 --> 00:01:26.000
+<v Rowan>The workload benefits from managed FC and the</v>
+
+00:01:26.000 --> 00:01:28.425
+<v Rowan>host and array support it.</v>
+
+00:01:28.775 --> 00:01:37.369
+<v Rowan>Segmented IP storage paths. Can reuse managed Ethernet and standard IP operations. Here's the trade-off.</v>
+
+00:01:37.369 --> 00:01:45.799
+<v Rowan>Shared congestion, path selection and failure domains require deliberate design. When does it fit? The</v>
+
+00:01:45.799 --> 00:01:49.600
+<v Rowan>estate can operate the iSCSI or NVMe transport</v>
+
+00:01:49.600 --> 00:01:52.975
+<v Rowan>to its performance and isolation targets.</v>
+
+00:01:53.325 --> 00:02:01.331
+<v Rowan>Troubleshoot one path from UCS to an MDS fabric to an array port. Verify its world wide port names, zone</v>
+
+00:02:01.331 --> 00:02:09.336
+<v Rowan>activation, array mapping to the host group and host multipath state. Repeat on the other fabric instead</v>
+
+00:02:09.336 --> 00:02:12.800
+<v Rowan>of assuming two ports mean independent paths.</v>
+
+00:02:13.350 --> 00:02:20.574
+<v Maya>Maya: A maintenance change removes Fabric A, and the datastore becomes inaccessible despite two visible cable</v>
+
+00:02:20.574 --> 00:02:20.925
+<v Maya>runs.</v>
+
+00:02:21.275 --> 00:02:28.000
+<v Maya>What is the shortest evidence chain that distinguishes physical redundancy from a usable second path?</v>
+
+00:02:32.500 --> 00:02:40.269
+<v Rowan>Rowan: Check Fabric B link and login, zoning, target volume mapping, then multipath state and an approved I/O</v>
+
+00:02:40.269 --> 00:02:47.200
+<v Rowan>test. Restore service within the change procedure before investigating shared dependencies.</v>
+
+00:02:47.550 --> 00:02:52.700
+<v Maya>Maya: Two paths use the same upstream switch. What failure can still take both out?</v>
+
+00:02:53.050 --> 00:03:00.875
+<v Rowan>Rowan: A switch failure or shared power loss can remove both. Verify path diversity, not just port count.</v>
+
+00:03:01.225 --> 00:03:04.950
+<v Rowan>Fibre Channel SANs carry storage over a fabric.</v>
+
+00:03:05.300 --> 00:03:12.025
+<v Maya>Maya: Describe a block write from host through the selected FC path and explain how path failure is handled.</v>

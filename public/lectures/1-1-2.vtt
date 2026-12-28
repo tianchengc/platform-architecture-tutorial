@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.475
+<v Maya>Maya: Map the service value stream before optimizing parts of the estate.</v>
+
+00:00:04.825 --> 00:00:12.550
+<v Rowan>Rowan: Faster VM creation cannot fix a week of approval waiting or a branch name-resolution failure.</v>
+
+00:00:12.900 --> 00:00:18.800
+<v Rowan>Capability. A repeatable ability such as receiving and reviewing case records.</v>
+
+00:00:19.150 --> 00:00:26.748
+<v Rowan>Start with user demand. Identify service steps, owners and waiting time. Draw dependency edges through</v>
+
+00:00:26.748 --> 00:00:33.900
+<v Rowan>identity, connectivity, applications and data. Separate time spent processing from time waiting.</v>
+
+00:00:34.250 --> 00:00:40.675
+<v Rowan>Where a bottleneck exists, ask which intervention changes its outcome and how to observe it.</v>
+
+00:00:41.025 --> 00:00:44.775
+<v Maya>Maya: How would you decide whether to invest in a shared workflow?</v>
+
+00:00:45.125 --> 00:00:52.483
+<v Rowan>Rowan: Service-path improvement. Targets user impact and crosses ownership boundaries. Here's the trade-off.</v>
+
+00:00:52.483 --> 00:00:59.549
+<v Rowan>Needs evidence and coordination across teams. When does it fit? A shared journey has a measurable</v>
+
+00:00:59.549 --> 00:01:00.350
+<v Rowan>bottleneck.</v>
+
+00:01:00.700 --> 00:01:08.229
+<v Rowan>Component optimization. Can quickly relieve a well-isolated limit. Here's the trade-off. May leave the</v>
+
+00:01:08.229 --> 00:01:15.684
+<v Rowan>critical wait unchanged. When does it fit? Trace evidence identifies the resource as constraining the</v>
+
+00:01:15.684 --> 00:01:16.275
+<v Rowan>outcome.</v>
+
+00:01:16.625 --> 00:01:24.402
+<v Rowan>Alder takes six hours from intake acceptance to downstream availability. The application takes seconds.</v>
+
+00:01:24.402 --> 00:01:31.952
+<v Rowan>An export queues until a nightly transfer and one file is rejected silently. Tracking queue time and</v>
+
+00:01:31.952 --> 00:01:35.425
+<v Rowan>rejected IDs provides a better investment case</v>
+
+00:01:35.425 --> 00:01:38.725
+<v Rowan>than changing the application compute tier.</v>
+
+00:01:39.275 --> 00:01:46.550
+<v Maya>Maya: A platform team reports provisioning took 5 minutes instead of 10 but total delivery still takes 8 days.</v>
+
+00:01:46.900 --> 00:01:48.825
+<v Maya>What would you measure next?</v>
+
+00:01:53.325 --> 00:02:00.545
+<v Rowan>Rowan: Find the approval, integration and testing handoffs and compare their wait against active work before</v>
+
+00:02:00.545 --> 00:02:02.975
+<v Rowan>expanding provisioning investment.</v>
+
+00:02:03.325 --> 00:02:05.825
+<v Maya>Maya: Where would you measure adoption value?</v>
+
+00:02:06.175 --> 00:02:13.053
+<v Rowan>Rowan: At a consumer outcome such as accepted service changes with evidence, measured in comparable</v>
+
+00:02:13.053 --> 00:02:13.950
+<v Rowan>populations.</v>
+
+00:02:14.300 --> 00:02:18.475
+<v Rowan>A capability describes what an organization can do.</v>
+
+00:02:18.825 --> 00:02:25.100
+<v Maya>Maya: Map an outcome to steps, dependencies, owners, and one measure that would change the decision.</v>

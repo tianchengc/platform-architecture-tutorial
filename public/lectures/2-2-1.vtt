@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.257
+<v Maya>Maya: Connect decision rights, standards, evidence and responses to deviations.</v>
+
+00:00:04.607 --> 00:00:10.683
+<v Rowan>Rowan: Teams need consistent controls and enough authority to keep moving. Review every change centrally and</v>
+
+00:00:10.683 --> 00:00:16.098
+<v Rowan>the queue grows. Leave thresholds implicit and teams can interpret compliance differently.</v>
+
+00:00:16.448 --> 00:00:20.993
+<v Rowan>Governance. The decision rules and accountability system for changes.</v>
+
+00:00:21.343 --> 00:00:27.414
+<v Rowan>Start from a business or risk outcome. Translate it into a testable requirement and assign a control and</v>
+
+00:00:27.414 --> 00:00:33.192
+<v Rowan>its owner. Run the check at the point where failure can still prevent release. Record the result by</v>
+
+00:00:33.192 --> 00:00:34.418
+<v Rowan>workload and version.</v>
+
+00:00:34.768 --> 00:00:40.478
+<v Rowan>Route deviations to the authorized owner and monitor follow-through. Review cycle time, repeat</v>
+
+00:00:40.478 --> 00:00:43.941
+<v Rowan>exceptions and control failures to improve the mechanism.</v>
+
+00:00:44.291 --> 00:00:47.170
+<v Maya>Maya: Design one check and one review for audit delivery.</v>
+
+00:00:47.520 --> 00:00:54.299
+<v Rowan>Rowan: Automated check on routine work. Fast feedback and consistent evidence. Here's the trade-off. May check</v>
+
+00:00:54.299 --> 00:01:01.077
+<v Rowan>configuration without proving live behavior. When does it fit? Rules are unambiguous and can be tested.</v>
+
+00:01:01.427 --> 00:01:07.865
+<v Rowan>Evidence review for material decisions. Surfaces cross-team or unusual consequences. Here's the</v>
+
+00:01:07.865 --> 00:01:14.913
+<v Rowan>trade-off. Consumes reviewer and team time. When does it fit? Impact extends beyond the normal policy or</v>
+
+00:01:14.913 --> 00:01:15.523
+<v Rowan>workload.</v>
+
+00:01:15.873 --> 00:01:22.993
+<v Rowan>Alder defines a pilot threshold: 99 of 100 generated events become searchable within five minutes under</v>
+
+00:01:22.993 --> 00:01:30.183
+<v Rowan>normal connectivity, and all 100 expected IDs are searchable within 15 minutes of restoring connectivity</v>
+
+00:01:30.183 --> 00:01:33.224
+<v Rowan>in a separate outage rehearsal. A configured</v>
+
+00:01:33.224 --> 00:01:39.383
+<v Rowan>export interval tells reviewers where to look. The synthetic probe and reconciliation show what actually</v>
+
+00:01:39.383 --> 00:01:39.916
+<v Rowan>happened.</v>
+
+00:01:40.466 --> 00:01:46.014
+<v Maya>Maya: A dashboard calls every branch green whenever a log export schedule exists. The pilot source emits</v>
+
+00:01:46.014 --> 00:01:48.958
+<v Maya>events but operators cannot search for some of them.</v>
+
+00:01:49.308 --> 00:01:52.665
+<v Maya>Would you accept the dashboard, and what additional check would you require?</v>
+
+00:01:57.165 --> 00:02:03.612
+<v Rowan>Rowan: Keep the configuration signal and add a runtime probe with emitted and searchable timestamps, unique IDs</v>
+
+00:02:03.612 --> 00:02:09.811
+<v Rowan>and a known expected set. Assign a verification owner and use the probe result for the rollout gate.</v>
+
+00:02:10.161 --> 00:02:14.542
+<v Maya>Maya: A test branch asks for an alternate path. What information decides how you route it?</v>
+
+00:02:14.892 --> 00:02:20.889
+<v Rowan>Rowan: Determine what standard applies, whether it permits the variance, affected data and services, and who</v>
+
+00:02:20.889 --> 00:02:22.849
+<v Rowan>can accept the residual exposure.</v>
+
+00:02:23.199 --> 00:02:28.742
+<v Rowan>Architecture governance defines who can make a decision, what applies and what they need to prove.</v>
+
+00:02:29.092 --> 00:02:34.334
+<v Maya>Maya: Start with one outcome, turn it into a measured requirement, identify the decision owner and say what</v>
+
+00:02:34.334 --> 00:02:35.320
+<v Maya>happens on failure.</v>

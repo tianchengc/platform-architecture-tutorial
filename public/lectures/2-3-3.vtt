@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.425
+<v Maya>Maya: Prioritise identifiable debt with cost, trigger and a verified exit rule.</v>
+
+00:00:05.775 --> 00:00:12.575
+<v Rowan>Rowan: A list of vague frustrations leaves no owner to decide whether the team should invest in repayment.</v>
+
+00:00:12.925 --> 00:00:20.784
+<v Rowan>Debt item. A traceable technical compromise that increases future effort, risk or cost compared with an</v>
+
+00:00:20.784 --> 00:00:21.700
+<v Rowan>alternative.</v>
+
+00:00:22.050 --> 00:00:29.690
+<v Rowan>Describe the affected config or service, cause and business impact. Estimate observed ongoing interest</v>
+
+00:00:29.690 --> 00:00:37.030
+<v Rowan>and expected repayment effort separately. Identify related roadmaps and risks, prioritise based on</v>
+
+00:00:37.030 --> 00:00:40.925
+<v Rowan>impact and choose owned mitigation or repayment with</v>
+
+00:00:40.925 --> 00:00:46.050
+<v Rowan>a review trigger. Run a verification check before changing status.</v>
+
+00:00:46.400 --> 00:00:49.350
+<v Maya>Maya: What fields make a register decision-ready?</v>
+
+00:00:49.700 --> 00:00:56.947
+<v Rowan>Rowan: Accept temporarily. Protects near-term delivery capacity. Here's the trade-off. Interest and risk</v>
+
+00:00:56.947 --> 00:01:02.625
+<v Rowan>continue. When does it fit? When exposure is bounded and expiry is explicit.</v>
+
+00:01:02.975 --> 00:01:10.246
+<v Rowan>Pay down during a planned wave. Can reuse access, maintenance and validation. Here's the trade-off.</v>
+
+00:01:10.246 --> 00:01:17.444
+<v Rowan>Competes for the wave’s capacity and enlarges scope. When does it fit? When dependency and benefit</v>
+
+00:01:17.444 --> 00:01:19.500
+<v Rowan>justify the combined change.</v>
+
+00:01:19.850 --> 00:01:27.745
+<v Rowan>Alder’s 24 legacy branch ACLs need manual customer exemption edits. Last quarter this consumed nine</v>
+
+00:01:27.745 --> 00:01:35.958
+<v Rowan>engineering hours. Replacing the pattern takes an estimated 25 hours plus validation. The network owner</v>
+
+00:01:35.958 --> 00:01:40.025
+<v Rowan>records a review upon the third deviation or before</v>
+
+00:01:40.025 --> 00:01:45.500
+<v Rowan>the next wave, and closes only after rendered rules and probes agree.</v>
+
+00:01:46.050 --> 00:01:50.875
+<v Maya>Maya: A quarter passes and the entry still says “legacy network needs cleanup.”</v>
+
+00:01:51.225 --> 00:01:57.992
+<v Maya>What would you do? Link each concrete item to inventory, incident or versioned config, with a decision</v>
+
+00:01:57.992 --> 00:01:59.850
+<v Maya>owner and repayment trigger.</v>
+
+00:02:04.350 --> 00:02:12.110
+<v Rowan>Rowan: Track lower manual effort and confirm traffic protection after the change. Keep unresolved exceptions</v>
+
+00:02:12.110 --> 00:02:12.725
+<v Rowan>visible.</v>
+
+00:02:13.075 --> 00:02:17.450
+<v Maya>Maya: A fix reduces work but temporarily widens access. Close?</v>
+
+00:02:17.800 --> 00:02:24.800
+<v Rowan>Rowan: Retain or reclassify the item until security evidence and approval support the new state.</v>
+
+00:02:25.150 --> 00:02:29.325
+<v Rowan>Record the compromised artefact and recurring impact.</v>
+
+00:02:29.675 --> 00:02:34.400
+<v Maya>Maya: Describe the evidence that makes a debt entry worth putting on a roadmap.</v>

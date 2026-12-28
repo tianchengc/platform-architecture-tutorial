@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.650
+<v Maya>Maya: Select a bounded action based on constraints, reversibility, and the value of the evidence it collects.</v>
+
+00:00:07.000 --> 00:00:14.227
+<v Rowan>Rowan: A narrowly reversible action limits potential harm while preserving time to consider a durable</v>
+
+00:00:14.227 --> 00:00:15.150
+<v Rowan>improvement.</v>
+
+00:00:15.500 --> 00:00:22.150
+<v Rowan>Reversibility. Ability to return within an acceptable time to a verified safe state.</v>
+
+00:00:22.500 --> 00:00:29.805
+<v Rowan>Pause expansion first. Compare a scoped, authorized rollback, a short hold with diagnostics, and a</v>
+
+00:00:29.805 --> 00:00:37.110
+<v Rowan>region-wide reset. Check rollback config, dependencies, owner, and verification. Choose the scoped</v>
+
+00:00:37.110 --> 00:00:38.675
+<v Rowan>rollback if verified.</v>
+
+00:00:39.025 --> 00:00:45.875
+<v Rowan>Write the action and abort signal into the timeline, then preserve the lower-impact comparator.</v>
+
+00:00:46.225 --> 00:00:49.200
+<v Maya>Maya: How would you rank eligible options quickly?</v>
+
+00:00:49.550 --> 00:00:57.208
+<v Rowan>Rowan: East-only rollback. Targeted restoration with a direct verification path. Here's the trade-off. Requires</v>
+
+00:00:57.208 --> 00:01:04.718
+<v Rowan>current proof that the previous config is valid. When does it fit? When the rollback and authorization</v>
+
+00:01:04.718 --> 00:01:05.675
+<v Rowan>are verified.</v>
+
+00:01:06.025 --> 00:01:13.791
+<v Rowan>Pause and collect. Avoids a blind change and limits rollout expansion. Here's the trade-off. Existing</v>
+
+00:01:13.791 --> 00:01:21.250
+<v Rowan>East impact continues. When does it fit? When the rollback dependency or authority is unresolved.</v>
+
+00:01:21.600 --> 00:01:28.555
+<v Rowan>Rollback only the approved East forwarding block. If application checks still fail or the response</v>
+
+00:01:28.555 --> 00:01:34.375
+<v Rowan>ceases to be the expected private address, stop and escalate to the incident lead.</v>
+
+00:01:34.925 --> 00:01:40.475
+<v Maya>Maya: An engineer offers to switch both branches to a public resolver in one command.</v>
+
+00:01:40.825 --> 00:01:47.099
+<v Maya>What would you do? Screen the option against private access and data boundaries and choose between the</v>
+
+00:01:47.099 --> 00:01:48.575
+<v Maya>eligible scoped options.</v>
+
+00:01:53.075 --> 00:02:00.325
+<v Rowan>Rowan: The incident team preserves the private path while reducing scope and obtaining recovery evidence.</v>
+
+00:02:00.675 --> 00:02:03.800
+<v Maya>Maya: What benefit comes from leaving West unchanged?</v>
+
+00:02:04.150 --> 00:02:11.275
+<v Rowan>Rowan: It avoids expanding the blast radius and preserves a comparator while East recovery is tested.</v>
+
+00:02:11.625 --> 00:02:15.075
+<v Rowan>Reject options that breach a hard constraint.</v>
+
+00:02:15.425 --> 00:02:21.675
+<v Maya>Maya: Lead with the constraint, range of options, scoped choice, reversal path, and success condition.</v>

@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.125
+<v Maya>Maya: Constrain who can act, which operation they can use and where.</v>
+
+00:00:04.475 --> 00:00:12.021
+<v Rowan>Rowan: Anyone who can change roles, networking or deployment can change the security behavior of an entire</v>
+
+00:00:12.021 --> 00:00:16.900
+<v Rowan>service. Privilege governance needs evidence beyond a login log.</v>
+
+00:00:17.250 --> 00:00:25.075
+<v Rowan>RBAC. Role-based access control grants access based on a role definition, principal and scope.</v>
+
+00:00:25.425 --> 00:00:33.119
+<v Rowan>Inventory distinct staff, deployment, runtime and emergency identities. Grant narrow scopes and avoid</v>
+
+00:00:33.119 --> 00:00:40.584
+<v Rowan>broad inherited rights when possible. Keep privileged maintenance eligibility separate from active</v>
+
+00:00:40.584 --> 00:00:43.250
+<v Rowan>access. Log activation and actions.</v>
+
+00:00:43.600 --> 00:00:50.867
+<v Rowan>For recurring access reviews, compare entitlement with current responsibility and review scope, and</v>
+
+00:00:50.867 --> 00:00:57.914
+<v Rowan>follow through on removing access. Test a forbidden access and a permitted use with the expected</v>
+
+00:00:57.914 --> 00:00:58.575
+<v Rowan>identity.</v>
+
+00:00:58.925 --> 00:01:01.525
+<v Maya>Maya: How do you design emergency access?</v>
+
+00:01:01.875 --> 00:01:08.653
+<v Rowan>Rowan: Scoped automated identity. Provides stable ownership and auditable service actions. Here's the</v>
+
+00:01:08.653 --> 00:01:15.937
+<v Rowan>trade-off. Needs careful role design and rotation or lifecycle management for applicable credentials.</v>
+
+00:01:15.937 --> 00:01:19.975
+<v Rowan>When does it fit? A repeatable pipeline or service needs</v>
+
+00:01:19.975 --> 00:01:22.225
+<v Rowan>limited operations.</v>
+
+00:01:22.575 --> 00:01:29.738
+<v Rowan>Eligible privileged human access. Reduces standing privilege and improves attribution. Here's the</v>
+
+00:01:29.738 --> 00:01:37.196
+<v Rowan>trade-off. Adds activation time and support requirements. When does it fit? Maintenance is occasional</v>
+
+00:01:37.196 --> 00:01:40.150
+<v Rowan>and an emergency procedure is available.</v>
+
+00:01:40.500 --> 00:01:47.694
+<v Rowan>Alder grants the release identity permission to deploy the API resource group. The running API gets a</v>
+
+00:01:47.694 --> 00:01:55.031
+<v Rowan>separate scoped data read role. Security reviews both assignments and includes a negative test that the</v>
+
+00:01:55.031 --> 00:01:58.450
+<v Rowan>release identity cannot read production records.</v>
+
+00:01:59.000 --> 00:02:05.000
+<v Maya>Maya: A supplier leaves the project but still belongs to a group with eligible maintenance access.</v>
+
+00:02:05.350 --> 00:02:09.325
+<v Maya>Is checking the last sign-in sufficient evidence of removal?</v>
+
+00:02:13.825 --> 00:02:21.172
+<v Rowan>Rowan: No. End eligibility and group membership where applicable, account for tokens and active sessions under</v>
+
+00:02:21.172 --> 00:02:26.950
+<v Rowan>the documented procedure, and verify a subsequent access check and owner receipt.</v>
+
+00:02:27.300 --> 00:02:33.450
+<v Maya>Maya: An access review shows stale names, but a team fears removing them. What evidence helps?</v>
+
+00:02:33.800 --> 00:02:41.521
+<v Rowan>Rowan: Confirm scope, current duties and recent usage with owners; stage removals and verify recovery and</v>
+
+00:02:41.521 --> 00:02:43.175
+<v Rowan>emergency procedures.</v>
+
+00:02:43.525 --> 00:02:46.825
+<v Rowan>Authentication establishes identity.</v>
+
+00:02:47.175 --> 00:02:53.050
+<v Maya>Maya: Name the principal, role, scope, duration and review evidence for a maintenance request.</v>

@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.146
+<v Maya>Maya: Measure service recovery as the ability to recreate, restore and verify a workload.</v>
+
+00:00:05.496 --> 00:00:11.951
+<v Rowan>Rowan: An untested backup or pipeline may only look useful until the primary environment is unavailable. A</v>
+
+00:00:11.951 --> 00:00:17.036
+<v Rowan>drill exposes shared dependencies and stale access before they delay recovery.</v>
+
+00:00:17.386 --> 00:00:23.648
+<v Rowan>Recovery time objective (RTO). The target time within which the service should be restored after</v>
+
+00:00:23.648 --> 00:00:24.366
+<v Rowan>disruption.</v>
+
+00:00:24.716 --> 00:00:30.686
+<v Rowan>Number the steps that are manual, repeatable in a pipeline, or reproducible without the primary</v>
+
+00:00:30.686 --> 00:00:37.223
+<v Rowan>environment. Run a recovery drill in an independent scope. Restore data to a known checkpoint and verify</v>
+
+00:00:37.223 --> 00:00:39.925
+<v Rowan>ability to read it. Check identity, policy,</v>
+
+00:00:39.925 --> 00:00:43.205
+<v Rowan>connectivity and DNS before opening traffic.</v>
+
+00:00:43.555 --> 00:00:49.593
+<v Rowan>Measure from the agreed incident start to usable service, and compare data age with the recovery point</v>
+
+00:00:49.593 --> 00:00:50.008
+<v Rowan>target.</v>
+
+00:00:50.358 --> 00:00:52.969
+<v Maya>Maya: What belongs in a meaningful rehearsal report?</v>
+
+00:00:53.319 --> 00:00:59.687
+<v Rowan>Rowan: Manual documented recovery. Can recover one-off dependencies under pressure. Here's the trade-off.</v>
+
+00:00:59.687 --> 00:01:06.184
+<v Rowan>Knowledge, permissions and timings may differ by operator. When does it fit? A contained exercise or</v>
+
+00:01:06.184 --> 00:01:07.419
+<v Rowan>emergency fallback.</v>
+
+00:01:07.769 --> 00:01:14.266
+<v Rowan>Automated infrastructure recreation. Reduces ordering errors and preserves the change history. Here's</v>
+
+00:01:14.266 --> 00:01:20.891
+<v Rowan>the trade-off. May still depend on a primary region or an absent backup. When does it fit? A service is</v>
+
+00:01:20.891 --> 00:01:22.821
+<v Rowan>beginning recovery rehearsals.</v>
+
+00:01:23.171 --> 00:01:30.814
+<v Rowan>In a synthetic drill the rebuilt network is ready at minute 12. The oldest required key is restored at</v>
+
+00:01:30.814 --> 00:01:38.234
+<v Rowan>minute 24 and the first authorized request succeeds at minute 37, against a 45-minute RTO. Restored</v>
+
+00:01:38.234 --> 00:01:42.056
+<v Rowan>records are 31 minutes old against a 15-minute RPO.</v>
+
+00:01:42.056 --> 00:01:45.185
+<v Rowan>The time target passes; the data target fails.</v>
+
+00:01:45.735 --> 00:01:51.545
+<v Maya>Maya: A team calls the regional rebuild complete when its deployment job is green. Test callers cannot resolve</v>
+
+00:01:51.545 --> 00:01:52.718
+<v Maya>the private endpoint.</v>
+
+00:01:53.068 --> 00:01:55.230
+<v Maya>Should you report the service as recovered?</v>
+
+00:01:59.730 --> 00:02:06.277
+<v Rowan>Rowan: Keep recovery open. Verify that the resolver links the correct private zone, that traffic reaches the</v>
+
+00:02:06.277 --> 00:02:12.694
+<v Rowan>endpoint, and that an authorized request returns restored data. The platform deployment is only one</v>
+
+00:02:12.694 --> 00:02:13.342
+<v Rowan>milestone.</v>
+
+00:02:13.692 --> 00:02:19.319
+<v Maya>Maya: The recovery runner obtains its only credential from the region being restored. What risk is hidden?</v>
+
+00:02:19.669 --> 00:02:25.977
+<v Rowan>Rowan: The recovery mechanism depends on the failed area. Exercise an independent credential path and keep</v>
+
+00:02:25.977 --> 00:02:28.526
+<v Rowan>evidence it is appropriately controlled.</v>
+
+00:02:28.876 --> 00:02:32.544
+<v Rowan>A successful deployment can recreate the infrastructure shell.</v>
+
+00:02:32.894 --> 00:02:38.409
+<v Maya>Maya: Explain why code, backup and an operating probe provide three different kinds of recovery evidence.</v>

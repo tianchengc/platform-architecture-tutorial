@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.775
+<v Maya>Maya: Make two evidence-based variance decisions with distinct authority, scope, residual risk and limits.</v>
+
+00:00:07.125 --> 00:00:15.294
+<v Rowan>Rowan: An unbounded waiver can become an undocumented permanent architecture and expose data or accountability</v>
+
+00:00:15.294 --> 00:00:16.325
+<v Rowan>across teams.</v>
+
+00:00:16.675 --> 00:00:24.250
+<v Rowan>Architecture exception. A time-bounded, explicitly authorized deviation from a standard for a defined</v>
+
+00:00:24.250 --> 00:00:24.700
+<v Rowan>scope.</v>
+
+00:00:25.050 --> 00:00:32.526
+<v Rowan>For QA, the delegated standard owner may approve exactly one isolated stage sandbox with generated</v>
+
+00:00:32.526 --> 00:00:40.383
+<v Rowan>records for up to 48 hours. Keep access limited and make the owner check deletion and baseline reset by</v>
+
+00:00:40.383 --> 00:00:44.350
+<v Rowan>expiry. For supplier live traffic, refuse the public</v>
+
+00:00:44.350 --> 00:00:50.898
+<v Rowan>bridge for production data because the case board lacks power to waive the boundary. Offer a</v>
+
+00:00:50.898 --> 00:00:56.450
+<v Rowan>generated-data demo or supported private rehearsal and record the next review.</v>
+
+00:00:56.800 --> 00:00:59.575
+<v Maya>Maya: What evidence would close the staging waiver?</v>
+
+00:00:59.925 --> 00:01:06.865
+<v Rowan>Rowan: Narrow staged waiver. Supports a bounded learning need with known data classification. Here's the</v>
+
+00:01:06.865 --> 00:01:14.091
+<v Rowan>trade-off. Requires tracking, enforcement and closure. When does it fit? When the authority expressly</v>
+
+00:01:14.091 --> 00:01:17.525
+<v Rowan>permits it and compensating control is testable.</v>
+
+00:01:17.875 --> 00:01:25.216
+<v Rowan>Refuse and redirect. Keeps the production boundary and clarifies eligible work. Here's the trade-off.</v>
+
+00:01:25.216 --> 00:01:32.412
+<v Rowan>Can delay a promised date and needs stakeholder communication. When does it fit? When risk or scope</v>
+
+00:01:32.412 --> 00:01:34.375
+<v Rowan>exceeds delegated approval.</v>
+
+00:01:34.725 --> 00:01:42.761
+<v Rowan>Approve generated-data sandbox expiry 48 hours from approval, restricted exercise team, no external</v>
+
+00:01:42.761 --> 00:01:51.041
+<v Rowan>access, owner verifies scheduled deletion and submits evidence by expiry. Refuse any public production</v>
+
+00:01:51.041 --> 00:01:54.775
+<v Rowan>routing on the grounds recorded in the ADR and</v>
+
+00:01:54.775 --> 00:01:58.125
+<v Rowan>propose to retain the current private source.</v>
+
+00:01:58.675 --> 00:02:03.825
+<v Maya>Maya: The exception record expires, but the target configuration was left changed.</v>
+
+00:02:04.175 --> 00:02:11.497
+<v Maya>What would you do? Treat the expiry and remediation as distinct. Assignment or record expiry may restore</v>
+
+00:02:11.497 --> 00:02:17.975
+<v Maya>evaluation, but owners still verify actual desired controls and route remediation if needed.</v>
+
+00:02:22.475 --> 00:02:29.900
+<v Rowan>Rowan: The accepted exception is closed only after the underlying setting or data disposition is verified.</v>
+
+00:02:30.250 --> 00:02:37.216
+<v Maya>Maya: The supplier asks to extend an unapproved live public bridge for one weekend. Can added logging make it</v>
+
+00:02:37.216 --> 00:02:37.825
+<v Maya>eligible?</v>
+
+00:02:38.175 --> 00:02:45.534
+<v Rowan>Rowan: The scope remains prohibited by a hard case control regardless of duration and logging. Offer a</v>
+
+00:02:45.534 --> 00:02:49.175
+<v Rowan>compliant demonstration or later private trial.</v>
+
+00:02:49.525 --> 00:02:53.125
+<v Rowan>Check scope and authority before negotiating.</v>
+
+00:02:53.475 --> 00:03:00.447
+<v Maya>Maya: Lead with accept or refuse, authority, precise scope, residual condition, closure evidence, and safe</v>
+
+00:03:00.447 --> 00:03:02.050
+<v Maya>alternative if refused.</v>

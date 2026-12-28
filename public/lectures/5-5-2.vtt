@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.950
+<v Maya>Maya: Design measures that separate use, consumer results, operator effort and compliance.</v>
+
+00:00:06.300 --> 00:00:14.276
+<v Rowan>Rowan: Rising portal usage and fewer tickets can mask support requests shifted elsewhere or unmeasured blocked</v>
+
+00:00:14.276 --> 00:00:15.050
+<v Rowan>workloads.</v>
+
+00:00:15.400 --> 00:00:21.625
+<v Rowan>Adoption. Use within the eligible population, with a denominator and period.</v>
+
+00:00:21.975 --> 00:00:29.495
+<v Rowan>Compare a month with 4 uses out of 10 eligible requests to another with 7 out of 10. Show numerator,</v>
+
+00:00:29.495 --> 00:00:36.940
+<v Rowan>denominator, comparability and period. Pair with elapsed handoff and its variation, active help and</v>
+
+00:00:36.940 --> 00:00:40.775
+<v Rowan>guard actions. Keep changes in staffing and request</v>
+
+00:00:40.775 --> 00:00:45.525
+<v Rowan>mix visible before attributing movement to a platform feature.</v>
+
+00:00:45.875 --> 00:00:49.050
+<v Maya>Maya: What measures guard against speed-only incentives?</v>
+
+00:00:49.400 --> 00:00:57.182
+<v Rowan>Rowan: Handoff and effort metrics. Reflect actual consumer and operator jobs. Here's the trade-off. Depend on</v>
+
+00:00:57.182 --> 00:01:04.125
+<v Rowan>consistent eligibility and timestamps. When does it fit? For platform product improvements.</v>
+
+00:01:04.475 --> 00:01:11.957
+<v Rowan>Software delivery metrics. Show broader service delivery outcomes. Here's the trade-off. Can move for</v>
+
+00:01:11.957 --> 00:01:18.550
+<v Rowan>reasons unrelated to the platform. When does it fit? For longer-term contextual evidence.</v>
+
+00:01:18.900 --> 00:01:26.652
+<v Rowan>Observed active operator time fell from 25 to 14 minutes for a sampled standard request type. State</v>
+
+00:01:26.652 --> 00:01:34.325
+<v Rowan>effort timing conditions and count separately any access requests redirected outside the platform.</v>
+
+00:01:34.875 --> 00:01:38.875
+<v Maya>Maya: A report calls nine gate blocks nine avoided incidents.</v>
+
+00:01:39.225 --> 00:01:46.173
+<v Maya>What would you do? State nine observed blocks, audit the policy reason, and keep counterfactual incident</v>
+
+00:01:46.173 --> 00:01:47.175
+<v Maya>reduction open.</v>
+
+00:01:51.675 --> 00:01:58.175
+<v Rowan>Rowan: Leadership gets a measured indicator and can compare it with outcome and incident evidence.</v>
+
+00:01:58.525 --> 00:02:02.975
+<v Maya>Maya: Does one blocked policy proposal establish an incident avoided?</v>
+
+00:02:03.325 --> 00:02:10.975
+<v Rowan>Rowan: It shows a control acted. Evidence of what would otherwise happen is needed to support a causal claim.</v>
+
+00:02:11.325 --> 00:02:15.075
+<v Rowan>Count eligible requests and completed uses.</v>
+
+00:02:15.425 --> 00:02:20.725
+<v Maya>Maya: Give the unit, period, counts, and a limitation before drawing a conclusion.</v>

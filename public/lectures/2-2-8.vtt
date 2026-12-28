@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.350
+<v Maya>Maya: Assign decision rights and verify partner work through evidence.</v>
+
+00:00:04.700 --> 00:00:11.766
+<v Rowan>Rowan: A partner can deliver changes while the service owner remains accountable for impact, exception</v>
+
+00:00:11.766 --> 00:00:13.700
+<v Rowan>acceptance and continuity.</v>
+
+00:00:14.050 --> 00:00:21.688
+<v Rowan>Retained service owner. The internal role accountable for the service outcome, authorising material risk</v>
+
+00:00:21.688 --> 00:00:24.625
+<v Rowan>or delegating within an agreed boundary.</v>
+
+00:00:24.975 --> 00:00:32.754
+<v Rowan>Split the roles for proposing, reviewing, approving, executing and observing change. Use identities with</v>
+
+00:00:32.754 --> 00:00:40.534
+<v Rowan>time-bound access and a recorded work order. Material changes need an authorisation path. Run review and</v>
+
+00:00:40.534 --> 00:00:43.900
+<v Rowan>escalation against service evidence, maintain</v>
+
+00:00:43.900 --> 00:00:50.075
+<v Rowan>customer-held artefacts and practise handover while both operators are available.</v>
+
+00:00:50.425 --> 00:00:55.225
+<v Maya>Maya: How would you let a supplier move quickly without approving every deployment?</v>
+
+00:00:55.575 --> 00:01:03.498
+<v Rowan>Rowan: Retained approval for every change. High direct oversight. Here's the trade-off. Queues routine work and</v>
+
+00:01:03.498 --> 00:01:10.125
+<v Rowan>may delay repair. When does it fit? For unusual changes or early supplier mobilisation.</v>
+
+00:01:10.475 --> 00:01:18.137
+<v Rowan>Delegated standard-change catalogue. Faster repeatable execution. Here's the trade-off. Needs explicit</v>
+
+00:01:18.137 --> 00:01:25.499
+<v Rowan>boundaries, monitoring and review. When does it fit? For low-risk repeatable actions with verified</v>
+
+00:01:25.499 --> 00:01:26.175
+<v Rowan>recovery.</v>
+
+00:01:26.525 --> 00:01:34.246
+<v Rowan>Alder’s partner Cedar Delivery proposes refreshing three branches. The owner permits read-only initial</v>
+
+00:01:34.246 --> 00:01:41.968
+<v Rowan>checks and an approved pilot at branch B01. The partner executes. Alder sees endpoint evidence and can</v>
+
+00:01:41.968 --> 00:01:45.450
+<v Rowan>pause further branches if session setup fails.</v>
+
+00:01:46.000 --> 00:01:51.800
+<v Maya>Maya: A subcontractor asks for persistent global admin rights during the first branch test.</v>
+
+00:01:52.150 --> 00:01:59.111
+<v Maya>What would you do? Keep the pilot scoped, identify named operators and use approved time-limited access</v>
+
+00:01:59.111 --> 00:02:00.800
+<v Maya>and independent evidence.</v>
+
+00:02:05.300 --> 00:02:12.661
+<v Rowan>Rowan: Record the declined scope request, assign an access owner, verify expiry and confirm the next change</v>
+
+00:02:12.661 --> 00:02:14.575
+<v Rowan>starts at a single branch.</v>
+
+00:02:14.925 --> 00:02:20.000
+<v Maya>Maya: A subcontractor leaves the engagement mid-wave. What evidence do you need?</v>
+
+00:02:20.350 --> 00:02:28.238
+<v Rowan>Rowan: Remove their identities and access, transfer open work and validate a replacement operator can reproduce</v>
+
+00:02:28.238 --> 00:02:29.300
+<v Rowan>the procedure.</v>
+
+00:02:29.650 --> 00:02:33.250
+<v Rowan>Delegate execution under named approvals.</v>
+
+00:02:33.600 --> 00:02:40.406
+<v Maya>Maya: Name who can propose, approve, run and stop the change. Point to where the real user evidence comes</v>
+
+00:02:40.406 --> 00:02:40.750
+<v Maya>from.</v>

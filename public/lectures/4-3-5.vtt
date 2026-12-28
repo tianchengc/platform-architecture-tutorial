@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.350
+<v Maya>Maya: Separate application identity, target authorization, network path and credential rotation.</v>
+
+00:00:06.700 --> 00:00:14.080
+<v Rowan>Rowan: A successful deploy and a valid token do not establish the production runtime can get the necessary</v>
+
+00:00:14.080 --> 00:00:14.900
+<v Rowan>credential.</v>
+
+00:00:15.250 --> 00:00:22.751
+<v Rowan>Managed identity. An Azure workload identity with token acquisition that avoids embedding service</v>
+
+00:00:22.751 --> 00:00:25.225
+<v Rowan>credentials in application code.</v>
+
+00:00:25.575 --> 00:00:33.347
+<v Rowan>Alder authorizes the API identity to access its database directly where Microsoft Entra authentication</v>
+
+00:00:33.347 --> 00:00:40.662
+<v Rowan>fits. For a legacy importer password, the runtime identity can read the intended vault secret. A</v>
+
+00:00:40.662 --> 00:00:44.700
+<v Rowan>different pipeline identity has deployment rights and</v>
+
+00:00:44.700 --> 00:00:47.500
+<v Rowan>no appointed secret read role.</v>
+
+00:00:47.850 --> 00:00:51.175
+<v Maya>Maya: How would you validate secrets in production safely?</v>
+
+00:00:51.525 --> 00:00:58.957
+<v Rowan>Rowan: Use managed identity directly. Avoids distributing a standing password for supported services. Here's</v>
+
+00:00:58.957 --> 00:01:06.462
+<v Rowan>the trade-off. Needs correct identity scope, token audience and service support. When does it fit? The</v>
+
+00:01:06.462 --> 00:01:09.700
+<v Rowan>target can authorize the caller by identity.</v>
+
+00:01:10.050 --> 00:01:16.765
+<v Rowan>Use Key Vault to retrieve a legacy secret. Keeps the credential separate from source and deploy</v>
+
+00:01:16.765 --> 00:01:23.974
+<v Rowan>artifacts. Here's the trade-off. Still needs rotation, target acceptance, network reachability, scoped</v>
+
+00:01:23.974 --> 00:01:27.225
+<v Rowan>authorization and audit. When does it fit? The</v>
+
+00:01:27.225 --> 00:01:30.775
+<v Rowan>dependency requires a key or password.</v>
+
+00:01:31.125 --> 00:01:38.964
+<v Rowan>One application fails after rotation because a version was pinned. Another keeps an old runtime value</v>
+
+00:01:38.964 --> 00:01:46.726
+<v Rowan>until its documented refresh behavior takes effect. Alder tests positive access, negative access and</v>
+
+00:01:46.726 --> 00:01:49.675
+<v Rowan>real dependency calls during rotation.</v>
+
+00:01:50.225 --> 00:01:55.225
+<v Maya>Maya: A pipeline run succeeded, but the app receives a vault authorization error.</v>
+
+00:01:55.575 --> 00:01:57.300
+<v Maya>What do you check first?</v>
+
+00:02:01.800 --> 00:02:09.717
+<v Rowan>Rowan: Confirm the App Service runtime identity, vault permission model, exact data-plane permission and caller</v>
+
+00:02:09.717 --> 00:02:13.600
+<v Rowan>evidence, then confirm required networking and DNS.</v>
+
+00:02:13.950 --> 00:02:19.925
+<v Maya>Maya: Rotation added a newer secret version but the app sees the old one. What can explain it?</v>
+
+00:02:20.275 --> 00:02:27.672
+<v Rowan>Rowan: A pinned version, configured caching or refresh, a wrong vault, or the dependent service not accepting</v>
+
+00:02:27.672 --> 00:02:29.050
+<v Rowan>the new credential.</v>
+
+00:02:29.400 --> 00:02:36.225
+<v Rowan>Use managed identity for supported service authentication and limit its target privileges.</v>
+
+00:02:36.575 --> 00:02:42.650
+<v Maya>Maya: Explain how the network path, principal and secret version each affect the observed result.</v>

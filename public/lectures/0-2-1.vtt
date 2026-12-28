@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.417
+<v Maya>Maya: Practise responses that show a concrete contribution, evidence that changed your view, a low-risk</v>
+
+00:00:06.417 --> 00:00:08.600
+<v Maya>action, and a measurable outcome.</v>
+
+00:00:08.950 --> 00:00:16.411
+<v Rowan>Rowan: Follow-up questions test whether others can inspect and correct a design when the initial explanation is</v>
+
+00:00:16.411 --> 00:00:17.200
+<v Rowan>incomplete.</v>
+
+00:00:17.550 --> 00:00:25.552
+<v Rowan>Personal verification. An identifiable check you performed or reviewed, with the operation, result, and</v>
+
+00:00:25.552 --> 00:00:26.950
+<v Rowan>evidence location.</v>
+
+00:00:27.300 --> 00:00:34.788
+<v Rowan>Use separate answers. “I reproduced two staged timeouts” shows verification. “The app-only gate stayed</v>
+
+00:00:34.788 --> 00:00:42.275
+<v Rowan>healthy during failures” changes the comparison. “Limit trial to East staged promotion” defines scope.</v>
+
+00:00:42.625 --> 00:00:49.857
+<v Rowan>“Catch each scripted fault and pause promotion while keeping the healthy control path successful” is a</v>
+
+00:00:49.857 --> 00:00:51.700
+<v Rowan>measurable pass criterion.</v>
+
+00:00:52.050 --> 00:00:55.575
+<v Maya>Maya: How would you design a useful healthy-control test?</v>
+
+00:00:55.925 --> 00:01:03.131
+<v Rowan>Rowan: Live answer with one example. Shows ownership and reasoning quickly. Here's the trade-off. May need a</v>
+
+00:01:03.131 --> 00:01:08.625
+<v Rowan>link or transcript for audit. When does it fit? During an interactive review.</v>
+
+00:01:08.975 --> 00:01:15.849
+<v Rowan>Trade-off matrix and trial evidence. Supports detailed inspection and repeated review. Here's the</v>
+
+00:01:15.849 --> 00:01:22.794
+<v Rowan>trade-off. Needs preparation and current artifact ownership. When does it fit? For a decision with</v>
+
+00:01:22.794 --> 00:01:25.700
+<v Rowan>significant maintenance or failure costs.</v>
+
+00:01:26.050 --> 00:01:32.312
+<v Rowan>When asked what would change my view, I would say repeated false pauses or missed faults in</v>
+
+00:01:32.312 --> 00:01:39.124
+<v Rowan>representative staged checks would cause me to revisit the two-failure threshold and test different</v>
+
+00:01:39.124 --> 00:01:40.225
+<v Rowan>guard placement.</v>
+
+00:01:40.775 --> 00:01:45.400
+<v Maya>Maya: A presenter answers every question by repeating “we use monitoring.”</v>
+
+00:01:45.750 --> 00:01:51.875
+<v Maya>What would you do? Identify exactly which test they ran, what changed their choice, and what they can</v>
+
+00:01:51.875 --> 00:01:52.300
+<v Maya>revert.</v>
+
+00:01:56.800 --> 00:02:03.875
+<v Rowan>Rowan: The review surfaces a case-specific mechanism, and the owner can approve the next pause condition.</v>
+
+00:02:04.225 --> 00:02:07.850
+<v Maya>Maya: What if the preferred trial has no tested reversal?</v>
+
+00:02:08.200 --> 00:02:16.323
+<v Rowan>Rowan: Pause or redesign the trial with bounded scope and a validated reversal mechanism before relying on its</v>
+
+00:02:16.323 --> 00:02:16.875
+<v Rowan>safety.</v>
+
+00:02:17.225 --> 00:02:20.900
+<v Rowan>Describe your verification action and result.</v>
+
+00:02:21.250 --> 00:02:27.692
+<v Maya>Maya: Lead with an observation or bounded action, then add the trade-off and evidence only as far as the</v>
+
+00:02:27.692 --> 00:02:28.875
+<v Maya>question requires.</v>

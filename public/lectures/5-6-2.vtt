@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.950
+<v Maya>Maya: Inject independent state, policy and networking faults, then choose and verify the recovery for each.</v>
+
+00:00:07.300 --> 00:00:14.350
+<v Rowan>Rowan: State, policy and networking can cause related symptoms but require distinct checks and owners.</v>
+
+00:00:14.700 --> 00:00:21.350
+<v Rowan>State binding fault. The recorded address refers to an incorrect or unverified object.</v>
+
+00:00:21.700 --> 00:00:29.197
+<v Rowan>For state, stop and compare the intended object and authorized snapshot before simulating single-owner</v>
+
+00:00:29.197 --> 00:00:36.768
+<v Rowan>restoration. For policy, revise the blocked proposal and make a fresh reviewed plan. For runtime drift,</v>
+
+00:00:36.768 --> 00:00:40.075
+<v Rowan>compare private link and expected address and</v>
+
+00:00:40.075 --> 00:00:47.402
+<v Rowan>simulate a scoped approved restore. Repeat the original failing assertion on the same fixture after the</v>
+
+00:00:47.402 --> 00:00:47.900
+<v Rowan>action.</v>
+
+00:00:48.250 --> 00:00:50.700
+<v Maya>Maya: What makes before and after useful?</v>
+
+00:00:51.050 --> 00:00:58.412
+<v Rowan>Rowan: Ownership hold. Prevents unintended duplicate or destructive change. Here's the trade-off. Requires</v>
+
+00:00:58.412 --> 00:01:05.550
+<v Rowan>independent identity evidence and owner. When does it fit? When binding or freshness is invalid.</v>
+
+00:01:05.900 --> 00:01:12.984
+<v Rowan>Scoped runtime recovery. Returns one affected path to the private baseline. Here's the trade-off.</v>
+
+00:01:12.984 --> 00:01:20.214
+<v Rowan>Requires checks for other changes and impacted callers. When does it fit? When runtime is the first</v>
+
+00:01:20.214 --> 00:01:21.675
+<v Rowan>verified divergence.</v>
+
+00:01:22.025 --> 00:01:29.817
+<v Rowan>The network fixture reports DRIFT at runtime. The recovery mode restores the modeled link and expected</v>
+
+00:01:29.817 --> 00:01:37.610
+<v Rowan>address and passes the same observation. No actual DNS query or Terraform state rewrite occurs in this</v>
+
+00:01:37.610 --> 00:01:38.450
+<v Rowan>simulation.</v>
+
+00:01:39.000 --> 00:01:43.675
+<v Maya>Maya: An operator proposes changing state because the name lookup fails.</v>
+
+00:01:44.025 --> 00:01:50.173
+<v Maya>What would you do? Check whether the binding is intact and gather runtime observations. Assign the</v>
+
+00:01:50.173 --> 00:01:53.875
+<v Maya>networking action to its owner if the fault is in the link.</v>
+
+00:01:58.375 --> 00:02:03.200
+<v Rowan>Rowan: The response preserves ownership and acts where the evidence changed.</v>
+
+00:02:03.550 --> 00:02:07.100
+<v Maya>Maya: Should the lab repair replace a production state runbook?</v>
+
+00:02:07.450 --> 00:02:14.951
+<v Rowan>Rowan: No. Production recovery needs trusted backups, authority, serialization, independent identity and</v>
+
+00:02:14.951 --> 00:02:16.575
+<v Rowan>supported procedures.</v>
+
+00:02:16.925 --> 00:02:20.300
+<v Rowan>Hold a mismatched binding before applying.</v>
+
+00:02:20.650 --> 00:02:26.175
+<v Maya>Maya: Name first divergent boundary, cautious action, owner and acceptance evidence.</v>

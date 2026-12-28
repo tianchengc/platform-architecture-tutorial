@@ -1,0 +1,86 @@
+---
+import { assetHref } from '../lib/routes.mjs';
+
+const { media, label } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const asset = (path) => assetHref(base, path);
+const formatTime = (value) => {
+  const seconds = Math.floor(value);
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+};
+const chapters = [];
+for (const part of media.transcript) {
+  if (part.title || chapters.length === 0) {
+    chapters.push({ title: part.title, time: part.time, passages: [] });
+  }
+  chapters.at(-1).passages.push(part);
+}
+---
+<div class="learning-media" data-learning-media>
+  <p class="media-duration">{media.approximate ? 'About ' : ''}{formatTime(media.durationSeconds)} <span aria-hidden="true">·</span> {
+    media.video ? 'English captions and transcript' : media.approximate ? 'Session transcript' : 'Two presenters and a transcript'
+  }</p>
+  {media.video ? (
+    <video controls playsinline preload="none" poster={asset(media.poster)} aria-label={label}>
+      <source src={asset(media.video)} type="video/mp4" />
+      <track kind="captions" src={asset(media.captions)} srclang="en" label="English" />
+      <a href={asset(media.video)}>Open lecture video</a>
+    </video>
+  ) : media.audio ? (
+    <audio controls preload="none" aria-label={label}>
+      <source src={asset(media.audio)} type="audio/mp4" />
+      <a href={asset(media.audio)}>Open session audio</a>
+    </audio>
+  ) : null}
+  <details>
+    <summary>Read the transcript</summary>
+    {chapters.map(({ title, time, passages }) => <section class="media-chapter">
+      {title && <h3>{title}</h3>}
+      {Number.isFinite(time) && (
+        <a class="media-seek" href={asset(media.video ?? media.audio) + '#t=' + Math.floor(time)}
+          data-media-seek={time} aria-label={`Go to ${formatTime(time)} in ${label}`}>{formatTime(time)}</a>
+      )}
+      {passages.map(({ speaker, text }) => <p>{speaker && <><strong>{speaker}</strong>{' '}</>}{text}</p>)}
+    </section>)}
+  </details>
+</div>
+
+<style>
+  .media-duration {
+    color: var(--sl-color-gray-2);
+    font-variant-numeric: tabular-nums;
+  }
+  video, audio {
+    display: block;
+    width: 100%;
+    margin-block: 0.75rem 1rem;
+  }
+  video {
+    aspect-ratio: 16 / 9;
+    background: #102432;
+    border-radius: 0.5rem;
+  }
+  .media-chapter {
+    margin-block: 1rem;
+  }
+  .media-seek {
+    display: inline-block;
+    min-block-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+
+<script>
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element) || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest<HTMLAnchorElement>('[data-media-seek]');
+    const player = link?.closest('[data-learning-media]')?.querySelector('video, audio');
+    if (!link || !(player instanceof HTMLMediaElement) || player.error) return;
+    const time = Number(link.dataset.mediaSeek);
+    if (!Number.isFinite(time)) return;
+    event.preventDefault();
+    player.currentTime = time;
+    player.focus();
+  });
+</script>

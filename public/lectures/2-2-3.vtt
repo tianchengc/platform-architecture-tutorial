@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.200
+<v Maya>Maya: Spend scarce human attention on changes that need judgment.</v>
+
+00:00:04.550 --> 00:00:12.600
+<v Rowan>Rowan: An opaque review queue can train teams to split work or bypass consultation rather than improve design.</v>
+
+00:00:12.950 --> 00:00:19.400
+<v Rowan>Risk tier. Category determining required reviewers, proof and decision authority.</v>
+
+00:00:19.750 --> 00:00:27.754
+<v Rowan>Classify by affected users, data, shared dependencies, irreversible state changes and new obligations.</v>
+
+00:00:27.754 --> 00:00:35.522
+<v Rowan>Allow routine designs to present machine-verifiable evidence. Request written context, diagrams and</v>
+
+00:00:35.522 --> 00:00:38.975
+<v Rowan>alternatives for high-risk changes and agree</v>
+
+00:00:38.975 --> 00:00:45.625
+<v Rowan>response targets. Provide feedback with rationale and validate outcomes after approval.</v>
+
+00:00:45.975 --> 00:00:48.250
+<v Maya>Maya: How would you measure review health?</v>
+
+00:00:48.600 --> 00:00:55.860
+<v Rowan>Rowan: Routine review with proof. Keeps known low-risk work moving. Here's the trade-off. Depends on useful</v>
+
+00:00:55.860 --> 00:01:03.193
+<v Rowan>tests and correctly scoped classification. When does it fit? Same controls and failure boundaries are</v>
+
+00:01:03.193 --> 00:01:04.500
+<v Rowan>already validated.</v>
+
+00:01:04.850 --> 00:01:12.138
+<v Rowan>Structured high-risk review. Surfaces residual risk and cross-team conditions. Here's the trade-off.</v>
+
+00:01:12.138 --> 00:01:19.499
+<v Rowan>Consumes staffed reviewer time. When does it fit? Change impairs shared systems, carries exception or</v>
+
+00:01:19.499 --> 00:01:21.175
+<v Rowan>changes data ownership.</v>
+
+00:01:21.525 --> 00:01:28.503
+<v Rowan>Alder approves standard namespace deployment on lint and planned policy proof. A new shared egress</v>
+
+00:01:28.503 --> 00:01:35.268
+<v Rowan>design triggers a staffed review for identity, inspection throughput and failure boundary. Both</v>
+
+00:01:35.268 --> 00:01:38.900
+<v Rowan>processes are recorded, with different evidence and</v>
+
+00:01:38.900 --> 00:01:40.475
+<v Rowan>authority.</v>
+
+00:01:41.025 --> 00:01:47.775
+<v Maya>Maya: A program asks reviewers to classify 16 independent changes to the same gateway as routine.</v>
+
+00:01:48.125 --> 00:01:51.675
+<v Maya>What would be missing from single-change classification?</v>
+
+00:01:56.175 --> 00:02:03.005
+<v Rowan>Rowan: Assess cumulative and concurrency impact on the common gateway and review at the scope where failure</v>
+
+00:02:03.005 --> 00:02:03.825
+<v Rowan>would occur.</v>
+
+00:02:04.175 --> 00:02:08.150
+<v Maya>Maya: An emergency needs a bypass. What should be documented?</v>
+
+00:02:08.500 --> 00:02:14.425
+<v Rowan>Rowan: Authority, scope, expiry, compensating measures and review after the event.</v>
+
+00:02:14.775 --> 00:02:19.675
+<v Rowan>Review depth should follow impact, novelty and reversibility.</v>
+
+00:02:20.025 --> 00:02:25.700
+<v Maya>Maya: Classify a design’s blast radius and explain what evidence and authority it needs.</v>

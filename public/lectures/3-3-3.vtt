@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.075
+<v Maya>Maya: Distinguish DNS naming, load balancing, tunnel reachability and trust decisions.</v>
+
+00:00:06.425 --> 00:00:14.074
+<v Rowan>Rowan: A correct DNS result, healthy load balancer or open firewall can each be necessary without being</v>
+
+00:00:14.074 --> 00:00:14.950
+<v Rowan>sufficient.</v>
+
+00:00:15.300 --> 00:00:24.350
+<v Rowan>DNS. Domain Name System. A distributed mechanism for resolving names to records, including IP addresses.</v>
+
+00:00:24.700 --> 00:00:32.572
+<v Rowan>Check from a real client segment using its configured resolver. Identify the returned address, route and</v>
+
+00:00:32.572 --> 00:00:40.444
+<v Rowan>policy to the front end, then check transport, TLS, listener and backend health. Tie identity and device</v>
+
+00:00:40.444 --> 00:00:43.850
+<v Rowan>evidence to the intended resource access. Use</v>
+
+00:00:43.850 --> 00:00:50.150
+<v Rowan>record timestamps and policy logs instead of guessing from a single proxy signal.</v>
+
+00:00:50.500 --> 00:00:54.575
+<v Maya>Maya: What does a resource-centric control add to subnet filtering?</v>
+
+00:00:54.925 --> 00:01:02.454
+<v Rowan>Rowan: One shared resolver path. Centralises conditional forwarding and evidence. Here's the trade-off. Creates</v>
+
+00:01:02.454 --> 00:01:09.260
+<v Rowan>a common failure domain if not made resilient. When does it fit? When forwarding ownership and</v>
+
+00:01:09.260 --> 00:01:10.925
+<v Rowan>reachability are clear.</v>
+
+00:01:11.275 --> 00:01:18.612
+<v Rowan>Local caching or redundant resolver nodes. Can improve failure tolerance and latency. Here's the</v>
+
+00:01:18.612 --> 00:01:26.026
+<v Rowan>trade-off. Adds consistency and failover concerns. When does it fit? When tested from each active</v>
+
+00:01:26.026 --> 00:01:27.325
+<v Rowan>workload or site.</v>
+
+00:01:27.675 --> 00:01:36.362
+<v Rowan>The corporate resolver returns 10.42.16.20 for records.alder.example. The application front end can</v>
+
+00:01:36.362 --> 00:01:45.400
+<v Rowan>still return an error if its configured backend health checks fail or the application rejects identity.</v>
+
+00:01:45.950 --> 00:01:53.600
+<v Maya>Maya: DNS returns the expected private address and TCP connects but a proxy returns 503.</v>
+
+00:01:53.950 --> 00:02:00.589
+<v Maya>What would you do? Inspect frontend route matching, probe state and backend availability. Check server</v>
+
+00:02:00.589 --> 00:02:01.500
+<v Maya>response logs.</v>
+
+00:02:06.000 --> 00:02:14.293
+<v Rowan>Rowan: Verify both backend service and user-level success. A healthy probe alone does not confirm identity or</v>
+
+00:02:14.293 --> 00:02:16.000
+<v Rowan>application workflow.</v>
+
+00:02:16.350 --> 00:02:20.800
+<v Maya>Maya: Private path works and the app returns 403. Where next?</v>
+
+00:02:21.150 --> 00:02:29.425
+<v Rowan>Rowan: Inspect application entitlement, token claims and policy decisions, using request IDs where available.</v>
+
+00:02:29.775 --> 00:02:32.975
+<v Rowan>DNS returns records for a name.</v>
+
+00:02:33.325 --> 00:02:40.175
+<v Maya>Maya: Name four evidence checks between a correct DNS reply and a user successfully opening a record.</v>

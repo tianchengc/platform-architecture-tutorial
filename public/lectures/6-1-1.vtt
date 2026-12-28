@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.850
+<v Maya>Maya: Trace a path from trust boundary to business consequence.</v>
+
+00:00:04.200 --> 00:00:11.842
+<v Rowan>Rowan: A network drawing alone can hide a second supplier or job path. Threat modeling makes the alternate path</v>
+
+00:00:11.842 --> 00:00:15.075
+<v Rowan>visible before the team designs enforcement.</v>
+
+00:00:15.425 --> 00:00:21.225
+<v Rowan>Asset. Data, access or service capability whose loss has a consequence.</v>
+
+00:00:21.575 --> 00:00:29.312
+<v Rowan>Diagram staff, support, workload and data paths, including control-plane operations. Mark every place</v>
+
+00:00:29.312 --> 00:00:37.048
+<v Rowan>where credentials or inputs change trust. Ask what could be read, altered, denied or misattributed at</v>
+
+00:00:37.048 --> 00:00:40.725
+<v Rowan>each edge. Prioritise credible consequences with</v>
+
+00:00:40.725 --> 00:00:42.350
+<v Rowan>the owners.</v>
+
+00:00:42.700 --> 00:00:50.025
+<v Rowan>Translate mitigations into small checks and revisit the model when the path or dependency changes.</v>
+
+00:00:50.375 --> 00:00:52.750
+<v Maya>Maya: How would you keep the model current?</v>
+
+00:00:53.100 --> 00:01:00.367
+<v Rowan>Rowan: Model data and control paths together. Exposes administration and real workload access in the same</v>
+
+00:01:00.367 --> 00:01:07.709
+<v Rowan>review. Here's the trade-off. Larger drawing may need layers to stay readable. When does it fit? An</v>
+
+00:01:07.709 --> 00:01:10.675
+<v Rowan>identity or change can cross both paths.</v>
+
+00:01:11.025 --> 00:01:17.801
+<v Rowan>Model one critical flow first. Gets ownership and a usable threat exercise quickly. Here's the</v>
+
+00:01:17.801 --> 00:01:25.153
+<v Rowan>trade-off. May miss indirect paths if the scope is not labelled. When does it fit? The team can expand</v>
+
+00:01:25.153 --> 00:01:28.325
+<v Rowan>after reviewing the highest-impact use case.</v>
+
+00:01:28.675 --> 00:01:35.629
+<v Rowan>Alder wants staff to search only assigned cases. An authenticated search with a separately permitted</v>
+
+00:01:35.629 --> 00:01:42.862
+<v Rowan>record identifier is the allowed path. Check that the same caller receives a denial for a record outside</v>
+
+00:01:42.862 --> 00:01:46.200
+<v Rowan>the assignment, and confirm that the data access</v>
+
+00:01:46.200 --> 00:01:48.150
+<v Rowan>is attributable.</v>
+
+00:01:48.700 --> 00:01:55.075
+<v Maya>Maya: A design protects the staff login, but supplier diagnostics include full record content.</v>
+
+00:01:55.425 --> 00:01:59.250
+<v Maya>Which trust boundary and control verification are missing?</v>
+
+00:02:03.750 --> 00:02:10.831
+<v Rowan>Rowan: Add the support boundary and remove restricted fields from logs. Replay a representative event, then</v>
+
+00:02:10.831 --> 00:02:17.275
+<v Rowan>confirm that a support account can read the approved fields without reading record content.</v>
+
+00:02:17.625 --> 00:02:22.700
+<v Maya>Maya: A new job sends exports to a supplier. What is the first model change?</v>
+
+00:02:23.050 --> 00:02:30.470
+<v Rowan>Rowan: Add the new principal, destination, data class and crossing, then check the contract, access and audit</v>
+
+00:02:30.470 --> 00:02:31.125
+<v Rowan>evidence.</v>
+
+00:02:31.475 --> 00:02:36.125
+<v Rowan>Threat modeling starts with assets and expected data flows.</v>
+
+00:02:36.475 --> 00:02:43.550
+<v Maya>Maya: Redraw the normal access and support flows and identify one distinct control and test at each crossing.</v>

@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.348
+<v Maya>Maya: Distinguish reusable configuration and policy from isolated target inputs, identities and state across</v>
+
+00:00:07.348 --> 00:00:09.725
+<v Maya>development, test and production.</v>
+
+00:00:10.075 --> 00:00:18.333
+<v Rowan>Rowan: Copying credentials or reusing a saved plan across environments collapses isolation and undermines what</v>
+
+00:00:18.333 --> 00:00:19.375
+<v Rowan>was approved.</v>
+
+00:00:19.725 --> 00:00:27.150
+<v Rowan>Environment parity. Similarity in controls and behaviour with documented intentional differences.</v>
+
+00:00:27.500 --> 00:00:34.362
+<v Rowan>Pin implementation versions and test the same private access intent in each target. Give each</v>
+
+00:00:34.362 --> 00:00:41.887
+<v Rowan>environment distinct state access and deployment identity. Express address and capacity differences as</v>
+
+00:00:41.887 --> 00:00:45.650
+<v Rowan>controlled inputs. Resolve secrets using authorized</v>
+
+00:00:45.650 --> 00:00:49.850
+<v Rowan>runtime access and protect plan/state artifacts.</v>
+
+00:00:50.200 --> 00:00:53.700
+<v Rowan>Review the fresh preview for the actual target.</v>
+
+00:00:54.050 --> 00:00:56.550
+<v Maya>Maya: How would you make promotion traceable?</v>
+
+00:00:56.900 --> 00:01:04.292
+<v Rowan>Rowan: Smaller staging environment with matching controls. Lower cost while exercising private workflow and</v>
+
+00:01:04.292 --> 00:01:11.611
+<v Rowan>release controls. Here's the trade-off. May omit production load or topology. When does it fit? For</v>
+
+00:01:11.611 --> 00:01:14.050
+<v Rowan>workflow and policy verification.</v>
+
+00:01:14.400 --> 00:01:22.026
+<v Rowan>Higher-fidelity staging. Exercises closer topology and traffic assumptions. Here's the trade-off. Adds</v>
+
+00:01:22.026 --> 00:01:29.053
+<v Rowan>maintenance, data restrictions, and cost. When does it fit? When behaviour depends on scale or</v>
+
+00:01:29.053 --> 00:01:30.025
+<v Rowan>dependencies.</v>
+
+00:01:30.375 --> 00:01:37.997
+<v Rowan>Alder promotes slice-v4. Production has distinct addresses and service identity and a fresh plan that</v>
+
+00:01:37.997 --> 00:01:45.694
+<v Rowan>references its own state binding. The verified test path informs the design without proving production</v>
+
+00:01:45.694 --> 00:01:46.600
+<v Rowan>performance.</v>
+
+00:01:47.150 --> 00:01:51.550
+<v Maya>Maya: The deployment job picks up a dev saved plan when targeting prod.</v>
+
+00:01:51.900 --> 00:01:58.920
+<v Maya>What would you do? Hold and verify scope, plan origin, credential and state. Generate and review a fresh</v>
+
+00:01:58.920 --> 00:02:00.000
+<v Maya>production plan.</v>
+
+00:02:04.500 --> 00:02:08.975
+<v Rowan>Rowan: Approval then refers to the intended production actions.</v>
+
+00:02:09.325 --> 00:02:13.100
+<v Maya>Maya: A secret appears in a saved plan. How do you respond?</v>
+
+00:02:13.450 --> 00:02:21.025
+<v Rowan>Rowan: Limit artifact access, assess exposure and possible rotation, and fix handling and retention.</v>
+
+00:02:21.375 --> 00:02:24.650
+<v Rowan>Promote a version of module and policy.</v>
+
+00:02:25.000 --> 00:02:30.950
+<v Maya>Maya: Name what must stay common and what must stay isolated before describing the next release step.</v>

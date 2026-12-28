@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.021
+<v Maya>Maya: Respond to a difficult question while preserving the decision record and creating an explicit</v>
+
+00:00:06.021 --> 00:00:07.575
+<v Maya>verification commitment.</v>
+
+00:00:07.925 --> 00:00:15.326
+<v Rowan>Rowan: An early unsupported answer can become a design dependency even when a reviewer asked about an edge</v>
+
+00:00:15.326 --> 00:00:15.700
+<v Rowan>case.</v>
+
+00:00:16.050 --> 00:00:21.775
+<v Rowan>Proof boundary. Where the current observation stops supporting additional statements.</v>
+
+00:00:22.125 --> 00:00:29.220
+<v Rowan>If asked whether West on-call receives alarms, mention East’s tested acknowledgement and that West</v>
+
+00:00:29.220 --> 00:00:36.315
+<v Rowan>remains unchecked. Ask the West operations lead to perform a staged notification test by an agreed</v>
+
+00:00:36.315 --> 00:00:40.225
+<v Rowan>deadline. Record the gap under the promotion condition</v>
+
+00:00:40.225 --> 00:00:44.925
+<v Rowan>and update the shared decision record when evidence arrives.</v>
+
+00:00:45.275 --> 00:00:49.625
+<v Maya>Maya: How would you handle an unknown that does not block the current pilot?</v>
+
+00:00:49.975 --> 00:00:57.198
+<v Rowan>Rowan: Bounded direct answer. Maintains momentum and gives a clear follow-up. Here's the trade-off. Requires</v>
+
+00:00:57.198 --> 00:01:04.350
+<v Rowan>discipline to avoid generalizing. When does it fit? When the initial decision can fit current proof.</v>
+
+00:01:04.700 --> 00:01:12.249
+<v Rowan>Defer affected approval. Preserves a critical dependency. Here's the trade-off. Requires another review</v>
+
+00:01:12.249 --> 00:01:18.625
+<v Rowan>or authorization. When does it fit? When the missing proof changes eligibility or risk.</v>
+
+00:01:18.975 --> 00:01:26.331
+<v Rowan>“I checked the route to the East queue in staging. The West rota and escalation were outside that trial.</v>
+
+00:01:26.331 --> 00:01:33.193
+<v Rowan>I’ll ask West operations to inject a test and attach receipt and handoff evidence before Friday’s</v>
+
+00:01:33.193 --> 00:01:33.900
+<v Rowan>sign-off.”</v>
+
+00:01:34.450 --> 00:01:41.294
+<v Maya>Maya: A reviewer asks whether every branch is supported. The speaker says yes because the synthetic checker is</v>
+
+00:01:41.294 --> 00:01:42.150
+<v Maya>configurable.</v>
+
+00:01:42.500 --> 00:01:48.738
+<v Maya>What would you do? Separate product extensibility from verified site readiness and state which branch</v>
+
+00:01:48.738 --> 00:01:50.900
+<v Maya>checks gate any further deployment.</v>
+
+00:01:55.400 --> 00:02:01.875
+<v Rowan>Rowan: The immediate decision has a bounded scope, and the record shows how coverage claims will grow.</v>
+
+00:02:02.225 --> 00:02:05.950
+<v Maya>Maya: You find your earlier answer was inaccurate. What now?</v>
+
+00:02:06.300 --> 00:02:13.596
+<v Rowan>Rowan: Correct the record promptly, link current evidence, notify affected decision-makers, and reassess</v>
+
+00:02:13.596 --> 00:02:15.175
+<v Rowan>dependent conditions.</v>
+
+00:02:15.525 --> 00:02:18.550
+<v Rowan>Answer the exact scope you can support.</v>
+
+00:02:18.900 --> 00:02:25.175
+<v Maya>Maya: Use known scope, open question, evidence plan, and a decision you can support in the meantime.</v>

@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.300
+<v Maya>Maya: Learn safely about dependencies and move cohorts when ready.</v>
+
+00:00:04.650 --> 00:00:12.207
+<v Rowan>Rowan: Migrating independent hostnames in the same window can still overload support or split tightly coupled</v>
+
+00:00:12.207 --> 00:00:12.800
+<v Rowan>systems.</v>
+
+00:00:13.150 --> 00:00:18.475
+<v Rowan>Pilot. A limited migration selected to test meaningful assumptions.</v>
+
+00:00:18.825 --> 00:00:26.190
+<v Rowan>Map data and service dependencies, including DNS resolvers, identity and support teams. Pick a</v>
+
+00:00:26.190 --> 00:00:34.339
+<v Rowan>lower-impact representative slice. Test coexistence and record whether it exposes dependencies. Sequence</v>
+
+00:00:34.339 --> 00:00:38.100
+<v Rowan>tightly coupled workloads as a group or supply a</v>
+
+00:00:38.100 --> 00:00:39.975
+<v Rowan>reviewed bridge.</v>
+
+00:00:40.325 --> 00:00:46.525
+<v Rowan>Limit overlapping waves by responder capacity and verify exit each time.</v>
+
+00:00:46.875 --> 00:00:50.925
+<v Maya>Maya: How would you plan three branches with different identity routes?</v>
+
+00:00:51.275 --> 00:00:58.789
+<v Rowan>Rowan: Capability-led waves. Protect coupled workflows and shared data. Here's the trade-off. Might require a</v>
+
+00:00:58.789 --> 00:01:05.050
+<v Rowan>larger first group. When does it fit? Service cannot operate across split deployment.</v>
+
+00:01:05.400 --> 00:01:12.738
+<v Rowan>Site-led waves. Align local comms, support and user training. Here's the trade-off. Shared backend</v>
+
+00:01:12.738 --> 00:01:20.376
+<v Rowan>dependencies can persist across many waves. When does it fit? Clients can safely use either transition</v>
+
+00:01:20.376 --> 00:01:20.750
+<v Rowan>path.</v>
+
+00:01:21.100 --> 00:01:28.751
+<v Rowan>Alder chooses a small branch with federated identity and attachment uploads. The pilot reveals a DNS</v>
+
+00:01:28.751 --> 00:01:36.479
+<v Rowan>latency threshold breached during resolver failover. The next wave waits on resolver readiness, a new</v>
+
+00:01:36.479 --> 00:01:40.075
+<v Rowan>smoke test and proof of the existing operations</v>
+
+00:01:40.075 --> 00:01:41.775
+<v Rowan>escalation.</v>
+
+00:01:42.325 --> 00:01:48.500
+<v Maya>Maya: The pilot office uses a distinct local authentication path and tests only plain forms.</v>
+
+00:01:48.850 --> 00:01:50.650
+<v Maya>What does it establish?</v>
+
+00:01:55.150 --> 00:02:02.558
+<v Rowan>Rowan: It validates its narrow path. Add a cohort that exercises federated auth and attachments before</v>
+
+00:02:02.558 --> 00:02:03.650
+<v Rowan>extrapolating.</v>
+
+00:02:04.000 --> 00:02:08.375
+<v Maya>Maya: Pilot reveals a new firewall dependency. What changes?</v>
+
+00:02:08.725 --> 00:02:14.000
+<v Rowan>Rowan: Add it to inventory, ownership and readiness criteria, then retest.</v>
+
+00:02:14.350 --> 00:02:19.725
+<v Rowan>A pilot exercises material failure modes with bounded impact.</v>
+
+00:02:20.075 --> 00:02:25.675
+<v Maya>Maya: Draw two waves, their shared dependency, and the fixed condition that blocks the second.</v>

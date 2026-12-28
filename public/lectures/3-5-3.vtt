@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.490
+<v Maya>Maya: Locate the transport, tunnel and routing endpoints for an SD-WAN overlay, a site-to-site VPN and</v>
+
+00:00:06.490 --> 00:00:08.450
+<v Maya>ExpressRoute private peering.</v>
+
+00:00:08.800 --> 00:00:15.953
+<v Rowan>Rowan: A link light, a learned route and a working service measure different things. Drawing ownership at both</v>
+
+00:00:15.953 --> 00:00:20.050
+<v Rowan>ends makes future failover and firewall problems tractable.</v>
+
+00:00:20.400 --> 00:00:28.738
+<v Rowan>WAN edge. The customer device or virtual router at the edge of a site. An estate may include legacy ISR-</v>
+
+00:00:28.738 --> 00:00:36.674
+<v Rowan>or ASR-class Cisco devices. Verify whether a particular model and release supports the intended WAN</v>
+
+00:00:36.674 --> 00:00:37.075
+<v Rowan>role.</v>
+
+00:00:37.425 --> 00:00:44.621
+<v Rowan>A branch edge can send an inner application packet across a logical overlay tunnel. For that to work,</v>
+
+00:00:44.621 --> 00:00:51.817
+<v Rowan>the underlay must reach the remote edge and the overlay needs an eligible service route and live data</v>
+
+00:00:51.817 --> 00:00:55.450
+<v Rowan>path. Controllers can coordinate policy and routes.</v>
+
+00:00:55.450 --> 00:01:00.350
+<v Rowan>The WAN edges forward user traffic across the selected path.</v>
+
+00:01:00.700 --> 00:01:07.581
+<v Rowan>A public link can answer a probe while the overlay service route is absent or in the wrong routing</v>
+
+00:01:07.581 --> 00:01:14.674
+<v Rowan>context. A direct branch-to-Azure tunnel is a different choice. In the illustrated option, compatible</v>
+
+00:01:14.674 --> 00:01:18.325
+<v Rowan>customer equipment establishes a site-to-site tunnel</v>
+
+00:01:18.325 --> 00:01:26.499
+<v Rowan>with Azure VPN Gateway. In the campus ExpressRoute option, a provider circuit reaches the Microsoft edge</v>
+
+00:01:26.499 --> 00:01:30.900
+<v Rowan>and private peering exchanges approved network prefixes.</v>
+
+00:01:31.250 --> 00:01:38.517
+<v Rowan>The Azure ExpressRoute gateway connects that circuit path to the virtual network. Direct transit, a</v>
+
+00:01:38.517 --> 00:01:45.711
+<v Rowan>provider design and vendor virtual appliances have different endpoint ownership. Confirm the exact</v>
+
+00:01:45.711 --> 00:01:48.500
+<v Rowan>architecture before incident response.</v>
+
+00:01:48.850 --> 00:01:53.175
+<v Maya>Maya: When might routing cloud traffic through a data centre be justified?</v>
+
+00:01:53.525 --> 00:02:01.123
+<v Rowan>Rowan: Branch SD-WAN through a regional edge. Multiple transports and consistent regional control can improve</v>
+
+00:02:01.123 --> 00:02:08.722
+<v Rowan>path options. Here's the trade-off. Requires policy, edge and control-plane operations plus a regional</v>
+
+00:02:08.722 --> 00:02:11.925
+<v Rowan>dependency. When does it fit? Many branches</v>
+
+00:02:11.925 --> 00:02:15.875
+<v Rowan>sharing traffic priorities and operational standards.</v>
+
+00:02:16.225 --> 00:02:23.752
+<v Rowan>Direct site-to-site VPN to Azure. Can provide a straightforward encrypted path over available internet</v>
+
+00:02:23.752 --> 00:02:30.909
+<v Rowan>transport. Here's the trade-off. Quality and throughput depend on the chosen internet path, edge,</v>
+
+00:02:30.909 --> 00:02:34.525
+<v Rowan>gateway and sizing. When does it fit? Sites whose</v>
+
+00:02:34.525 --> 00:02:37.550
+<v Rowan>workloads tolerate the measured path.</v>
+
+00:02:37.900 --> 00:02:45.418
+<v Rowan>During a migration Alder keeps branch-to-DC Records on its overlay. Campus traffic for the new Records</v>
+
+00:02:45.418 --> 00:02:53.011
+<v Rowan>Azure listener uses ExpressRoute via the customer and Microsoft edges. A small branch pilot reaches the</v>
+
+00:02:53.011 --> 00:02:56.475
+<v Rowan>same private listener over a separate Azure VPN</v>
+
+00:02:56.475 --> 00:03:04.278
+<v Rowan>gateway. Operations records one expected forward route and one return route for each scenario. It tests</v>
+
+00:03:04.278 --> 00:03:11.626
+<v Rowan>latency, loss, path preference and application response on the surviving path after removing each</v>
+
+00:03:11.626 --> 00:03:14.050
+<v Rowan>intended transport in the pilot.</v>
+
+00:03:14.600 --> 00:03:20.784
+<v Maya>Maya: The broadband line and the site-to-site tunnel both show as up. The branch cannot open the private</v>
+
+00:03:20.784 --> 00:03:23.750
+<v Maya>Records listener after a routing policy change.</v>
+
+00:03:24.100 --> 00:03:30.913
+<v Maya>Should operations declare a healthy WAN, change tunnel settings, or check selected routes and policy at</v>
+
+00:03:30.913 --> 00:03:31.575
+<v Maya>both ends?</v>
+
+00:03:36.075 --> 00:03:43.137
+<v Rowan>Rowan: Check the branch forwarding table and Azure effective route for the source and destination prefixes,</v>
+
+00:03:43.137 --> 00:03:50.269
+<v Rowan>then inspect VPN and firewall flow evidence. An established tunnel confirms endpoint connectivity for</v>
+
+00:03:50.269 --> 00:03:53.800
+<v Rowan>the tunnel, but it can carry no usable route or no</v>
+
+00:03:53.800 --> 00:03:55.925
+<v Rowan>allowed service flow.</v>
+
+00:03:56.275 --> 00:04:01.175
+<v Maya>Maya: Two branch transports share a building entry. What failure does this reveal?</v>
+
+00:04:01.525 --> 00:04:08.619
+<v Rowan>Rowan: A cut at the shared entry could kill both. Verify diversity at circuits, edge power, carriers and</v>
+
+00:04:08.619 --> 00:04:13.300
+<v Rowan>relevant regional handoffs, then rehearse the outage assumption.</v>
+
+00:04:13.650 --> 00:04:20.500
+<v Rowan>The underlay carries packets between WAN edges, and an overlay selects service paths across it.</v>
+
+00:04:20.850 --> 00:04:27.467
+<v Maya>Maya: Describe the same branch request over the data centre overlay and the Azure VPN alternative, then</v>
+
+00:04:27.467 --> 00:04:31.150
+<v Maya>explain what ExpressRoute changes for the campus path.</v>

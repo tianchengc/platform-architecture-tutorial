@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.625
+<v Maya>Maya: Allocate direction, delivery design and people decisions using actual delegated authority.</v>
+
+00:00:06.975 --> 00:00:14.484
+<v Rowan>Rowan: Project disputes stall when a person with expertise is assumed to control staff, budget or risks they</v>
+
+00:00:14.484 --> 00:00:15.525
+<v Rowan>cannot decide.</v>
+
+00:00:15.875 --> 00:00:23.000
+<v Rowan>Delegated authority. A clearly assigned right to make a specified decision within defined bounds.</v>
+
+00:00:23.350 --> 00:00:30.531
+<v Rowan>Start with the recurring conflict and identify which rights are needed. Locate technology direction with</v>
+
+00:00:30.531 --> 00:00:37.021
+<v Rowan>the architecture sponsor, final risk acceptance with the authorized owner, and allocation with</v>
+
+00:00:37.021 --> 00:00:40.750
+<v Rowan>engineering leadership. Use a named solution owner for</v>
+
+00:00:40.750 --> 00:00:48.201
+<v Rowan>a bounded design. Make the dependency and trade-off clear, invite dissent and escalate time-sensitive</v>
+
+00:00:48.201 --> 00:00:49.750
+<v Rowan>choices with options.</v>
+
+00:00:50.100 --> 00:00:54.925
+<v Maya>Maya: How can a principal drive a shared decision while others control staffing?</v>
+
+00:00:55.275 --> 00:01:02.733
+<v Rowan>Rowan: Principal-led alignment. Advances a shared choice across services. Here's the trade-off. Consensus and</v>
+
+00:01:02.733 --> 00:01:09.825
+<v Rowan>evidence collection take time. When does it fit? Common direction affects multiple service teams.</v>
+
+00:01:10.175 --> 00:01:17.550
+<v Rowan>Delegated solution design. Closes smaller choices promptly with the builders. Here's the trade-off. Can</v>
+
+00:01:17.550 --> 00:01:24.926
+<v Rowan>diverge if a boundary or precedent is misread. When does it fit? Solution fits the published guardrails</v>
+
+00:01:24.926 --> 00:01:26.000
+<v Rowan>and risk scope.</v>
+
+00:01:26.350 --> 00:01:33.834
+<v Rowan>Alder has redundant access patterns. The principal proposes an enterprise direction and shared proof;</v>
+
+00:01:33.834 --> 00:01:41.393
+<v Rowan>the senior leads the pilot for intake; the engineering manager commits operator time. A delegated risk</v>
+
+00:01:41.393 --> 00:01:44.950
+<v Rowan>owner decides whether to retain a temporary gap.</v>
+
+00:01:45.500 --> 00:01:50.800
+<v Maya>Maya: A principal asks an engineering team to add an unplanned cutover this month.</v>
+
+00:01:51.150 --> 00:01:53.750
+<v Maya>What needs to happen before the commitment?</v>
+
+00:01:58.250 --> 00:02:05.825
+<v Rowan>Rowan: Identify the accountable manager and service owner. Show capacity and risk options, then record their</v>
+
+00:02:05.825 --> 00:02:08.225
+<v Rowan>decision and any dependent date.</v>
+
+00:02:08.575 --> 00:02:12.175
+<v Maya>Maya: Two teams disagree about the standard. Who decides?</v>
+
+00:02:12.525 --> 00:02:20.030
+<v Rowan>Rowan: Consult the documented authority; convene product and engineering owners with options rather than infer</v>
+
+00:02:20.030 --> 00:02:21.050
+<v Rowan>it from title.</v>
+
+00:02:21.400 --> 00:02:26.375
+<v Rowan>A principal typically handles ambiguity and cross-team direction.</v>
+
+00:02:26.725 --> 00:02:31.775
+<v Maya>Maya: Explain the scope and decision rights for each role with one cross-team example.</v>

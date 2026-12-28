@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.625
+<v Maya>Maya: Treat missing operational skill coverage as a service dependency.</v>
+
+00:00:04.975 --> 00:00:12.800
+<v Rowan>Rowan: A service may have redundancy on paper and still depend on one person to restore access under pressure.</v>
+
+00:00:13.150 --> 00:00:20.419
+<v Rowan>Capability coverage. The number and distribution of authorized people who can deliver a critical</v>
+
+00:00:20.419 --> 00:00:21.025
+<v Rowan>outcome.</v>
+
+00:00:21.375 --> 00:00:28.790
+<v Rowan>Map actions to service risks, staffing coverage, access scopes and current capability. Choose why the</v>
+
+00:00:28.790 --> 00:00:35.765
+<v Rowan>organization needs hiring, training, rotation, specialist support or elimination of that manual</v>
+
+00:00:35.765 --> 00:00:39.950
+<v Rowan>dependency. Pair one backup with the expert and have them</v>
+
+00:00:39.950 --> 00:00:47.565
+<v Rowan>write operating notes. Observe an independent drill, then track stale instructions after system changes</v>
+
+00:00:47.565 --> 00:00:48.600
+<v Rowan>and attrition.</v>
+
+00:00:48.950 --> 00:00:52.300
+<v Maya>Maya: How would you recommend training versus contracting?</v>
+
+00:00:52.650 --> 00:01:00.016
+<v Rowan>Rowan: Pair and rehearse. Transfers context and tests operation in the current estate. Here's the trade-off.</v>
+
+00:01:00.016 --> 00:01:07.527
+<v Rowan>Uses expert time and must be repeated after changes. When does it fit? The action is recurring or fails</v>
+
+00:01:07.527 --> 00:01:09.350
+<v Rowan>within a short tolerance.</v>
+
+00:01:09.700 --> 00:01:17.187
+<v Rowan>Specialist support contract. Provides scarce capability without immediate hiring. Here's the trade-off.</v>
+
+00:01:17.187 --> 00:01:24.747
+<v Rowan>Escalation time and access controls can exceed the objective. When does it fit? An approved contract and</v>
+
+00:01:24.747 --> 00:01:27.000
+<v Rowan>rehearsal demonstrate coverage.</v>
+
+00:01:27.350 --> 00:01:34.961
+<v Rowan>Only one operator at Alder can restore a synthetic branch private resolution path. A second operator</v>
+
+00:01:34.961 --> 00:01:42.497
+<v Rowan>gets scoped access and rehearses using the documented health and negative probes. Recovery takes 17</v>
+
+00:01:42.497 --> 00:01:46.150
+<v Rowan>minutes against a 20 minute criterion. A manager</v>
+
+00:01:46.150 --> 00:01:51.150
+<v Rowan>schedules an independent repeat after a resolver version change.</v>
+
+00:01:51.700 --> 00:01:58.625
+<v Maya>Maya: The primary responder leaves and three colleagues have the runbook URL but lack recovery role access.</v>
+
+00:01:58.975 --> 00:02:00.725
+<v Maya>What should be changed?</v>
+
+00:02:05.225 --> 00:02:12.632
+<v Rowan>Rowan: Provision and test scoped access, assign coverage, and rehearse in a safe environment. Escalate any</v>
+
+00:02:12.632 --> 00:02:15.625
+<v Rowan>remaining time gap to the service owner.</v>
+
+00:02:15.975 --> 00:02:20.600
+<v Maya>Maya: Providers offer phone-only help during an expiry. What should you test?</v>
+
+00:02:20.950 --> 00:02:28.325
+<v Rowan>Rowan: Eligible response and permissions under the agreement, availability and total elapsed time to restore.</v>
+
+00:02:28.675 --> 00:02:34.575
+<v Rowan>Inventory who can perform critical actions within the service tolerance window.</v>
+
+00:02:34.925 --> 00:02:41.725
+<v Maya>Maya: Name one human dependency, a development or sourcing choice, and a result that proves true coverage.</v>

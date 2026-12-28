@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.575
+<v Maya>Maya: Use four service practices to act at the right time in one operational story.</v>
+
+00:00:05.925 --> 00:00:13.820
+<v Rowan>Rowan: The same outage creates multiple decisions. Treating diagnosis, emergency repair and future prevention</v>
+
+00:00:13.820 --> 00:00:19.625
+<v Rowan>as one status can delay restoration or lose ownership of the permanent fix.</v>
+
+00:00:19.975 --> 00:00:27.525
+<v Rowan>Incident management. Restore normal service as quickly as appropriate and minimise negative impact.</v>
+
+00:00:27.875 --> 00:00:35.567
+<v Rowan>Use a service signal with a defined customer scope to identify impact. Name an incident lead and start</v>
+
+00:00:35.567 --> 00:00:42.882
+<v Rowan>the response timeline. A low-risk mitigation may use a documented standard-change path; an urgent</v>
+
+00:00:42.882 --> 00:00:46.200
+<v Rowan>higher-risk action uses the agreed emergency</v>
+
+00:00:46.200 --> 00:00:52.850
+<v Rowan>authority. Verify service with customer observations before closing the restore phase.</v>
+
+00:00:53.200 --> 00:01:00.878
+<v Rowan>Track the cause and corrective actions separately, then review trends and objectives with the service</v>
+
+00:01:00.878 --> 00:01:08.784
+<v Rowan>owner. PeopleCert publishes ITIL (Version 5) with a transition alongside ITIL 4 resources. Check current</v>
+
+00:01:08.784 --> 00:01:11.825
+<v Rowan>terminology for qualification and course</v>
+
+00:01:11.825 --> 00:01:13.325
+<v Rowan>choices.</v>
+
+00:01:13.675 --> 00:01:17.075
+<v Maya>Maya: How would you connect a service level to this scenario?</v>
+
+00:01:17.425 --> 00:01:24.838
+<v Rowan>Rowan: Standard change. Fast handling of a proven and repeatable low-risk action. Here's the trade-off. Works</v>
+
+00:01:24.838 --> 00:01:32.396
+<v Rowan>only inside stated bounds and documented procedure. When does it fit? When the action meets a previously</v>
+
+00:01:32.396 --> 00:01:33.850
+<v Rowan>approved definition.</v>
+
+00:01:34.200 --> 00:01:41.924
+<v Rowan>Emergency change. Allows prompt authorised action during material impact. Here's the trade-off. Less</v>
+
+00:01:41.924 --> 00:01:49.571
+<v Rowan>time for validation can raise residual risk. When does it fit? When urgency justifies the expedited</v>
+
+00:01:49.571 --> 00:01:52.275
+<v Rowan>process and approval is documented.</v>
+
+00:01:52.625 --> 00:02:00.352
+<v Rowan>Alder login errors jump after enabling a new connector. Customer probes are at 87% success before</v>
+
+00:02:00.352 --> 00:02:08.558
+<v Rowan>rollback. The incident lead uses the agreed emergency path, restores above the acceptance threshold and</v>
+
+00:02:08.558 --> 00:02:12.700
+<v Rowan>publishes a timeline. Problem management later links</v>
+
+00:02:12.700 --> 00:02:20.150
+<v Rowan>recurrence to an expired dependency credential and opens a durable monitoring and rotation change.</v>
+
+00:02:20.700 --> 00:02:27.288
+<v Maya>Maya: The response team delays fallback while arguing whether the incident’s trigger is a connection rule or</v>
+
+00:02:27.288 --> 00:02:28.450
+<v Maya>credential expiry.</v>
+
+00:02:28.800 --> 00:02:35.455
+<v Maya>What would you do? Restore within the authorised path and preserve vital evidence. Assign a separate</v>
+
+00:02:35.455 --> 00:02:38.650
+<v Maya>problem owner to investigate outstanding causes.</v>
+
+00:02:43.150 --> 00:02:50.998
+<v Rowan>Rowan: Verify expected login, document the recovery time and later validate whether permanent remediation</v>
+
+00:02:50.998 --> 00:02:52.600
+<v Rowan>prevents recurrence.</v>
+
+00:02:52.950 --> 00:02:56.475
+<v Maya>Maya: Can emergency change mean someone skips authority?</v>
+
+00:02:56.825 --> 00:03:03.475
+<v Rowan>Rowan: No. Use the defined expedited authority and validation appropriate to the situation.</v>
+
+00:03:03.825 --> 00:03:08.325
+<v Rowan>Incident management restores service and handles impact.</v>
+
+00:03:08.675 --> 00:03:15.225
+<v Maya>Maya: Explain the incident, change, problem and service-level decisions for the same login failure.</v>

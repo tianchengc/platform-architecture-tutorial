@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.125
+<v Maya>Maya: Give each reader the decision they need and the evidence to make it.</v>
+
+00:00:04.475 --> 00:00:11.125
+<v Rowan>Rowan: A comprehensive technical narrative can still leave a reader unaware of what they must decide.</v>
+
+00:00:11.475 --> 00:00:19.525
+<v Rowan>Decision record. A durable account of context, options, rationale, consequences and decision status.</v>
+
+00:00:19.875 --> 00:00:27.271
+<v Rowan>Start with audience, requested action, decision authority and deadline. Give enough context for a reader</v>
+
+00:00:27.271 --> 00:00:34.596
+<v Rowan>new to the issue. Compare feasible options and any total cost shifts, qualify evidence and assumptions,</v>
+
+00:00:34.596 --> 00:00:37.725
+<v Rowan>name affected services and state rollback or</v>
+
+00:00:37.725 --> 00:00:43.200
+<v Rowan>review point. Keep implementation detail accessible in a linked record.</v>
+
+00:00:43.550 --> 00:00:48.725
+<v Rowan>When approved, capture decision date, conditions, owner and future checks.</v>
+
+00:00:49.075 --> 00:00:53.325
+<v Maya>Maya: How would you brief leadership and preserve a technical audit trail?</v>
+
+00:00:53.675 --> 00:01:00.694
+<v Rowan>Rowan: One-page leadership recommendation. Speeds a specific decision and preserves attention. Here's the</v>
+
+00:01:00.694 --> 00:01:08.071
+<v Rowan>trade-off. Detailed assumptions and designs need accessible backup. When does it fit? Audience has time</v>
+
+00:01:08.071 --> 00:01:09.575
+<v Rowan>or scope constraints.</v>
+
+00:01:09.925 --> 00:01:17.832
+<v Rowan>Linked ADR and investment analysis. Supports defensibility, evidence reuse and finance scrutiny. Here's</v>
+
+00:01:17.832 --> 00:01:25.509
+<v Rowan>the trade-off. Needs review and version ownership. When does it fit? Decision has technical and cost</v>
+
+00:01:25.509 --> 00:01:27.275
+<v Rowan>consequences over time.</v>
+
+00:01:27.625 --> 00:01:34.752
+<v Rowan>Alder requests two weeks to pilot a jointly supported DNS path. The business case includes current</v>
+
+00:01:34.752 --> 00:01:41.807
+<v Rowan>delay, staff cost and risk of retention. The ADR compares shared routing with a scoped bridge and</v>
+
+00:01:41.807 --> 00:01:46.025
+<v Rowan>describes the approved decision, support owner and test. A</v>
+
+00:01:46.025 --> 00:01:53.275
+<v Rowan>short recommendation gives the delegated sponsor a clear approval amount, date and evidence checkpoint.</v>
+
+00:01:53.825 --> 00:01:58.600
+<v Maya>Maya: A slide ends with detailed route tables and says leadership should align.</v>
+
+00:01:58.950 --> 00:02:00.675
+<v Maya>What would you change?</v>
+
+00:02:05.175 --> 00:02:13.009
+<v Rowan>Rowan: Specify approval or denial requested, why it matters, the decision owner and date, the alternatives and</v>
+
+00:02:13.009 --> 00:02:17.725
+<v Rowan>observable acceptance. Put route details in the linked design.</v>
+
+00:02:18.075 --> 00:02:23.725
+<v Maya>Maya: The preferred option depends on uncertain pilot performance. What should the request be?</v>
+
+00:02:24.075 --> 00:02:32.100
+<v Rowan>Rowan: Ask for a bounded trial with pass, hold and revisit criteria instead of unsupported full commitment.</v>
+
+00:02:32.450 --> 00:02:39.050
+<v Rowan>An architecture decision record preserves decision context and selected trade-offs.</v>
+
+00:02:39.400 --> 00:02:45.475
+<v Maya>Maya: Summarize one decision and its alternatives in four sentences a sponsor can act on.</v>

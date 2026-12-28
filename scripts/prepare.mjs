@@ -12,7 +12,7 @@ for (const folder of generated) {
 
 const quoteYaml = (value) => JSON.stringify(value);
 function writePage(filename, heading, description, body, template) {
-  const page = `---\ntitle: ${quoteYaml(heading)}\ndescription: ${quoteYaml(description)}\ntemplate: ${template}\ntableOfContents: false\n---\n\n${body}\n`;
+  const page = `---\ntitle: ${quoteYaml(heading)}\ndescription: ${quoteYaml(description)}\ntemplate: ${template}\ntableOfContents: false\nprev: false\nnext: false\n---\n\n${body}\n`;
   writeFileSync(path.join(root, filename), page);
 }
 

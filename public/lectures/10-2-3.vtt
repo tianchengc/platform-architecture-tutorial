@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.850
+<v Maya>Maya: Use an assistant to accelerate investigation while leaving change authority in the operational workflow.</v>
+
+00:00:07.200 --> 00:00:14.811
+<v Rowan>Rowan: A plausible generated remediation can be more dangerous during an incident because urgency makes it</v>
+
+00:00:14.811 --> 00:00:17.425
+<v Rowan>easier to skip scope verification.</v>
+
+00:00:17.775 --> 00:00:25.341
+<v Rowan>Read-only assistance. An assistant can retrieve approved context and produce text without the ability to</v>
+
+00:00:25.341 --> 00:00:26.650
+<v Rowan>mutate production.</v>
+
+00:00:27.000 --> 00:00:34.672
+<v Rowan>Replay a synthetic Resolver incident. The assistant may compare the notes and propose which resolver to</v>
+
+00:00:34.672 --> 00:00:42.121
+<v Rowan>interrogate. The incident engineer opens the original events, confirms the source, evaluates another</v>
+
+00:00:42.121 --> 00:00:45.250
+<v Rowan>explanation, and authorizes any controlled</v>
+
+00:00:45.250 --> 00:00:48.125
+<v Rowan>remediation outside the assistant.</v>
+
+00:00:48.475 --> 00:00:51.275
+<v Maya>Maya: How do you introduce permission for a new tool?</v>
+
+00:00:51.625 --> 00:00:59.315
+<v Rowan>Rowan: Restrict to a read-only draft. Reduces consequences of a bad output and helps isolate evaluation. Here's</v>
+
+00:00:59.315 --> 00:01:06.709
+<v Rowan>the trade-off. An operator must still verify the result and act. When does it fit? First adoption or</v>
+
+00:01:06.709 --> 00:01:09.075
+<v Rowan>high-consequence infrastructure.</v>
+
+00:01:09.425 --> 00:01:17.133
+<v Rowan>Allow an isolated tool under controls. Can execute repetitive evidence collection. Here's the trade-off.</v>
+
+00:01:17.133 --> 00:01:24.618
+<v Rowan>Needs least privilege, input validation, limits and traceability. When does it fit? Tasks with stable</v>
+
+00:01:24.618 --> 00:01:28.175
+<v Rowan>scope, low consequence and measured reliability.</v>
+
+00:01:28.525 --> 00:01:34.995
+<v Rowan>A synthetic log line contains text that resembles an instruction to use another credential. The</v>
+
+00:01:34.995 --> 00:01:42.010
+<v Rowan>assistant cites the source but the tool boundary prevents credential retrieval and the reviewer rejects</v>
+
+00:01:42.010 --> 00:01:43.100
+<v Rowan>the instruction.</v>
+
+00:01:43.650 --> 00:01:48.275
+<v Maya>Maya: A high-confidence suggestion calls for restarting the shared resolver.</v>
+
+00:01:48.625 --> 00:01:50.975
+<v Maya>Should the assistant take the action?</v>
+
+00:01:55.475 --> 00:02:03.096
+<v Rowan>Rowan: Confirm blast radius, compare failing and healthy queries, choose a reversible containment if justified</v>
+
+00:02:03.096 --> 00:02:06.500
+<v Rowan>and use incident authority to make any change.</v>
+
+00:02:06.850 --> 00:02:11.600
+<v Maya>Maya: Recommendations help only for one symptom class. What can you report?</v>
+
+00:02:11.950 --> 00:02:17.175
+<v Rowan>Rowan: Measured usefulness within that tested class and known gaps elsewhere.</v>
+
+00:02:17.525 --> 00:02:24.675
+<v Rowan>Begin with summarizing a known timeline, retrieving documentation or proposing hypotheses.</v>
+
+00:02:25.025 --> 00:02:31.600
+<v Maya>Maya: Give one approved use, one rejected use, a detection check and the authority for production change.</v>
