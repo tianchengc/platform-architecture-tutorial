@@ -40,7 +40,7 @@ const exists = (file) => stat(file).then((info) => info.isFile(), () => false);
 const readJSON = async (file) => JSON.parse(await readFile(file, 'utf8'));
 const writeJSON = (file, value) => writeFile(file, JSON.stringify(value) + '\n');
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-const version = 6;
+const version = 7;
 const diagramCache = new Map();
 
 function run(command, options) {
@@ -169,7 +169,8 @@ async function render(job, info) {
     await run(encoder, [
       ...encoderArgs(), '-f', 'concat', '-safe', '0', '-i', frameList, '-i', voice,
       '-map', '0:v', '-map', '1:a', '-t', durationSeconds.toFixed(3),
-      '-r', '8', '-c:v', 'libx264', '-threads', '2', '-preset', 'veryfast', '-crf', '25',
+      '-vf', 'fps=8:start_time=0,tpad=stop_mode=clone:stop=-1',
+      '-c:v', 'libx264', '-threads', '2', '-preset', 'veryfast', '-crf', '25',
       '-pix_fmt', 'yuv420p', '-tune', 'stillimage', '-g', '240',
       '-c:a', 'aac', '-b:a', '38k', '-ar', '24000', '-movflags', '+faststart', video,
     ]);

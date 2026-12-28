@@ -37,6 +37,67 @@ function verifySource(entry, slug) {
   }
 }
 
+function mp4Boxes(data, parent = { start: 0, end: data.length }) {
+  const boxes = [];
+  for (let position = parent.start; position < parent.end;) {
+    const name = data.toString('ascii', position + 4, position + 8);
+    let size = data.readUInt32BE(position);
+    let header = 8;
+    if (size === 1) {
+      size = Number(data.readBigUInt64BE(position + 8));
+      header = 16;
+    } else if (size === 0) {
+      size = parent.end - position;
+    }
+    if (size < header || size > parent.end - position) {
+      throw new Error(`Invalid MP4 container box ${name}.`);
+    }
+    boxes.push({ name, start: position + header, end: position + size });
+    position += size;
+  }
+  return boxes;
+}
+
+function mediaDuration(data, header) {
+  const version = data[header.start];
+  if (version !== 0 && version !== 1) throw new Error('Unsupported MP4 time header.');
+  const offset = header.start + (version === 1 ? 20 : 12);
+  const scale = data.readUInt32BE(offset);
+  const ticks = version === 1 ? Number(data.readBigUInt64BE(offset + 4)) : data.readUInt32BE(offset + 4);
+  if (!scale || !ticks) throw new Error('Missing MP4 track duration.');
+  return ticks / scale;
+}
+
+function verifyMedia(path, duration, video) {
+  const data = readFileSync(resolve(root, path));
+  const boxes = mp4Boxes(data);
+  const movie = boxes.find(({ name }) => name === 'moov');
+  const payload = boxes.find(({ name }) => name === 'mdat');
+  if (!movie || !payload || movie.start > payload.start) {
+    throw new Error(`Media is missing its streaming metadata in ${path}.`);
+  }
+  const tracks = new Map();
+  for (const track of mp4Boxes(data, movie).filter(({ name }) => name === 'trak')) {
+    const media = mp4Boxes(data, track).find(({ name }) => name === 'mdia');
+    if (!media) throw new Error(`Missing MP4 track metadata in ${path}.`);
+    const headers = mp4Boxes(data, media);
+    const timing = headers.find(({ name }) => name === 'mdhd');
+    const handler = headers.find(({ name }) => name === 'hdlr');
+    if (!timing || !handler) throw new Error(`Missing MP4 track header in ${path}.`);
+    const type = data.toString('ascii', handler.start + 8, handler.start + 12);
+    if (tracks.has(type)) throw new Error(`Unexpected duplicate MP4 track in ${path}.`);
+    tracks.set(type, mediaDuration(data, timing));
+  }
+  const audio = tracks.get('soun');
+  if (audio === undefined || Math.abs(audio - duration) > 1) {
+    throw new Error(`Incorrect audio duration in ${path}.`);
+  }
+  const picture = tracks.get('vide');
+  if (video && (picture === undefined || Math.abs(picture - audio) > 0.2)) {
+    throw new Error(`Lecture picture and narration end at different times in ${path}.`);
+  }
+}
+
 function seconds(value) {
   const [hours, minutes, rest] = value.split(':').map(Number);
   return hours * 3600 + minutes * 60 + rest;
@@ -93,6 +154,7 @@ for (const [id, lecture] of Object.entries(lessons)) {
     asset(lecture.poster, stem + '.jpg');
     asset(lecture.captions, stem + '.vtt');
     verifyTranscript(lecture, false);
+    verifyMedia(lecture.video, lecture.durationSeconds, true);
     verifyCaptions(lecture.captions, lecture.durationSeconds);
   } catch (error) {
     errors.push(`Lecture ${id}: ${error.message}`);
@@ -103,6 +165,7 @@ for (const [number, episode] of Object.entries(sessions)) {
     verifySource(episode, `session-${number}`);
     asset(episode.audio, `audio/session-${number}.m4a`);
     verifyTranscript(episode, true);
+    verifyMedia(episode.audio, episode.durationSeconds, false);
   } catch (error) {
     errors.push(`Session ${number}: ${error.message}`);
   }
