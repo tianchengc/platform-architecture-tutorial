@@ -93,7 +93,12 @@ await Promise.all(Array.from({ length: 12 }, async () => {
       const status = await check(new URL(reference.url));
       if (status >= 200 && status < 300) continue;
       const attestation = manual[reference.url];
-      if ([403, 429].includes(status) && attestation?.verifiedOn && attestation?.checkedWith) {
+      const exactVideo = reference.type !== 'video' ||
+        (attestation?.title === reference.title && attestation?.publisher === reference.publisher &&
+          attestation?.section === reference.section &&
+          Number.isInteger(attestation?.durationSeconds) && attestation.durationSeconds > 0);
+      if ([403, 429].includes(status) && status === (attestation?.status ?? 403) &&
+          attestation?.verifiedOn && attestation?.checkedWith && exactVideo) {
         console.warn(`HTTP ${status} automated retrieval: ${reference.title}. Manual verification recorded ${attestation.verifiedOn}.`);
         continue;
       }

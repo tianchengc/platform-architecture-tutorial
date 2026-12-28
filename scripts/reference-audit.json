@@ -38,5 +38,68 @@
   "https://community.cisco.com/t5/security-knowledge-base/ise-secure-wired-access-prescriptive-deployment-guide/ta-p/3641515": {
     "verifiedOn": "2026-12-27",
     "checkedWith": "Official Cisco documentation rendered and inspected in the web index."
+  },
+  "https://www.youtube.com/watch?v=Akv39MNdR1M&t=223s": {
+    "status": 429,
+    "verifiedOn": "2026-12-28",
+    "title": "[VDBUH2025] Piet Van Dongen - Creating effective and objective architectural decision records (ADRs)",
+    "publisher": "Devoxx",
+    "durationSeconds": 926,
+    "checkedWith": "YouTube player playability, title, publisher, full runtime and excerpt timestamps.",
+    "section": "3:43–9:14, refining trade-off analysis through the process tips (full talk 15:26)"
+  },
+  "https://www.youtube.com/watch?v=mluS8ovuBKg&t=1987s": {
+    "status": 429,
+    "verifiedOn": "2026-12-28",
+    "title": "Azure Landing Zones Overview",
+    "publisher": "John Savill's Technical Training",
+    "durationSeconds": 2696,
+    "checkedWith": "YouTube player playability, title, publisher, full runtime and excerpt timestamps.",
+    "section": "33:07–36:07, Enterprise-ready architecture (full runtime 44:56)"
+  },
+  "https://www.youtube.com/watch?v=rYodcvhh7b8&t=103s": {
+    "status": 429,
+    "verifiedOn": "2026-12-28",
+    "title": "Packet Traveling - How Packets Move Through a Network",
+    "publisher": "Practical Networking",
+    "durationSeconds": 878,
+    "checkedWith": "YouTube player playability, title, publisher, full runtime and excerpt timestamps.",
+    "section": "1:43–11:18, ARP tables, MAC address tables and routing tables through the forward packet walk (full runtime 14:38)"
+  },
+  "https://www.youtube.com/watch?v=QnAYoadYiGY": {
+    "status": 429,
+    "verifiedOn": "2026-12-28",
+    "title": "Assess your Windows and Linux servers for Lift & Shift to Azure VM with Azure Migrate",
+    "publisher": "Microsoft Azure",
+    "durationSeconds": 282,
+    "checkedWith": "YouTube player playability, title, publisher, full runtime and excerpt timestamps.",
+    "section": "Complete 4:42 assessment walkthrough"
+  },
+  "https://www.youtube.com/watch?v=Wry2get_RRc": {
+    "status": 429,
+    "verifiedOn": "2026-12-28",
+    "title": "STRIDE Threat Modeling using Microsoft Threat Modeling Tool",
+    "publisher": "Z. Cliffe Schreuders",
+    "durationSeconds": 746,
+    "checkedWith": "YouTube player playability, title, publisher, full runtime and excerpt timestamps.",
+    "section": "Full 12:26 tool demonstration"
+  },
+  "https://www.youtube.com/watch?v=3gQIH-Sai6s": {
+    "status": 429,
+    "verifiedOn": "2026-12-28",
+    "title": "Learn release management best-practices with Azure Well-Architected Framework",
+    "publisher": "Microsoft Developer",
+    "durationSeconds": 654,
+    "checkedWith": "YouTube player playability, title, publisher, full runtime and excerpt timestamps.",
+    "section": "Full 10:54 release-management discussion"
+  },
+  "https://www.youtube.com/watch?v=VoPs26G0vVM": {
+    "status": 429,
+    "verifiedOn": "2026-12-28",
+    "title": "Get Started with Azure Monitor Log Analytics",
+    "publisher": "Microsoft Azure",
+    "durationSeconds": 87,
+    "checkedWith": "YouTube player playability, title, publisher, full runtime and excerpt timestamps.",
+    "section": "Full 1:27 demonstration"
   }
 }
