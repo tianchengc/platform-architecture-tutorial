@@ -19,7 +19,7 @@
     },
     {
       "label": "Read the worked lessons",
-      "minutes": 24
+      "minutes": 36
     },
     {
       "label": "Complete the supplier and unit-cost exercise",
@@ -211,6 +211,7 @@
       "diagram": "supplier-loop",
       "diagramFocus": "At bid proof, follow each dependency needed for recovery and identify who can supply the evidence.",
       "example": "Supplier A has two application sites with a shared data dependency untested during site withdrawal. Supplier B provides timestamped probe evidence from a trial and reconciles writes. Ask B whether the trial used representative data volume and require A to close the shared data evidence gap before any approval.",
+      "exercise": "Use the two sample suppliers. Write what each has proven about the shared data dependency, then propose a comparable failover observation for both. Score only the acceptance evidence after both runs and keep any remaining uncertainty visible.",
       "explain": "Explain why the data dependency can dominate the recovery result for duplicated compute.",
       "references": [
         "sourcing",
@@ -539,6 +540,7 @@
       "diagram": "cost-loop",
       "diagramFocus": "At the meter, check that the quantities and rates are in compatible units before adding costs.",
       "example": "Synthetic CAD monthly model for Alder: 1,000 compute hours × $0.30 = $300, 2,000 GB-month × $0.04 = $80, 500 outbound GB × $0.08 = $40, $120 fixed licensing and $60 standby, total $600. All quantities, rates and line allocations are invented.",
+      "exercise": "Starting from the $600 example, double outbound data and keep the rate and other quantities fixed. Recalculate the total and identify the line that changed. Then name a separate observation that would prove standby capacity can serve the required load during a failover.",
       "explain": "Explain what drove the $600 synthetic total and which payment protects recovery.",
       "references": [
         "model",
@@ -794,6 +796,7 @@
       "diagram": "cost-loop",
       "diagramFocus": "Follow from attributed cost to the denominator and verify that changed outcomes still meet the service guardrails.",
       "example": "The synthetic cost limit is CAD $0.012 per successful unique record at 50,000 completed records/month, p95 under 300 ms, and the same recovery requirements. At $600 and 50,000, cost is $0.012. At a low-volume month with $500 and 30,000 completed records, the ratio rises to roughly $0.0167 despite lower spend.",
+      "exercise": "Compare two equal-duration months with the same currency and cost scope. Month A costs $600 for 50,000 unique completions. Month B costs $500 for 30,000 completions and records 4,000 retries. Calculate comparable unit costs, explain the effect of counting retries and name one service-quality gate an optimization must still meet.",
       "explain": "Explain why the $500 month is less efficient per completed record and what design alternatives deserve review.",
       "references": [
         "units",

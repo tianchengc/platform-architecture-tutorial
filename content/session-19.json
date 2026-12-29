@@ -219,7 +219,8 @@
       "prerequisites": [],
       "checklist": [
         "Say which address changes at the next router and which identifies the original destination."
-      ]
+      ],
+      "exercise": "Draw the first Ethernet header for a branch client sending to an off-subnet service. Label the remote destination IP, the local gateway MAC, and where that MAC changes."
     },
     {
       "id": "3.3.2",
@@ -304,7 +305,8 @@
       "prerequisites": [],
       "checklist": [
         "Explain what dual connectivity buys and identify one dependency both paths may still share."
-      ]
+      ],
+      "exercise": "Create a two-row comparison for the primary circuit and VPN fallback. Give each a success threshold and one observation for the forward path and the reply."
     },
     {
       "id": "3.3.3",
@@ -389,7 +391,8 @@
       "prerequisites": [],
       "checklist": [
         "Name four evidence checks between a correct DNS reply and a user successfully opening a record."
-      ]
+      ],
+      "exercise": "Create four observations for one failed HTTPS request: resolver answer, selected path, listener result, and backend result. Mark the boundary where evidence first diverges."
     },
     {
       "id": "3.3.4",
@@ -474,7 +477,8 @@
       "prerequisites": [],
       "checklist": [
         "Explain why a successful config command does not prove correct packet forwarding."
-      ]
+      ],
+      "exercise": "Write a pilot plan for one trunk change with a versioned diff, an independent management path, and an exact client probe that triggers a stop."
     },
     {
       "id": "3.4.1",
@@ -559,7 +563,8 @@
       "prerequisites": [],
       "checklist": [
         "Name the different evidence you would collect for a stale user object and a service-wide sign-in failure."
-      ]
+      ],
+      "exercise": "Separate a missing new group membership from a failed sign-in by listing one observation for sync, authentication, and app authorization."
     },
     {
       "id": "3.4.3",
@@ -644,7 +649,8 @@
       "prerequisites": [],
       "checklist": [
         "Map three copies of the record and explain where latency and approved handling need separate evidence."
-      ]
+      ],
+      "exercise": "Sketch where primary data, copies and logs can land. Add the approved jurisdictions, one boundary measurement and the owner who must approve each exception."
     }
   ],
   "references": [

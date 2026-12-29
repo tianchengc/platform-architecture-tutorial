@@ -1,6 +1,7 @@
 ---
 import ProgressCheck from './ProgressCheck.astro';
 import { getCatalog } from '../lib/catalog.mjs';
+import { networkLabs, networkingSlug } from '../lib/networking.mjs';
 import { groupAnchor, lessonSlug, siteHref } from '../lib/routes.mjs';
 
 const { curriculum, topics, lessonIds } = getCatalog();
@@ -8,6 +9,7 @@ const base = import.meta.env.BASE_URL;
 ---
 <p>Mark topics you can explain, redraw, defend, and demonstrate. These self-checks are saved in this browser.</p>
 <p><output id="checklist-count" data-progress-count="curriculum" aria-live="polite">0</output> of {topics.length} topics self-checked · {lessonIds.size} lessons available</p>
+<p>Build and diagnose network paths in the <a href={siteHref(base, networkingSlug)}>{networkLabs.length} networking field labs</a>.</p>
 <p role="status" data-progress-storage></p>
 <details>
   <summary>Jump to a curriculum category</summary>

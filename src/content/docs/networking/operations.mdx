@@ -1,0 +1,65 @@
+---
+title: Network changes and assurance
+description: Correlate network intent, deployed state, device telemetry, and client-path evidence.
+template: doc
+prev: false
+next: false
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import Answer from '../../../components/Answer.astro';
+
+export const diagram = {
+  title: 'Evidence from intended network to tested service',
+  alt: 'Inventory and approved intent feed a proposed change. A limited rollout creates observable switch and route state. Representative client tests verify the result and determine whether to continue or revert.',
+  mermaid: `flowchart LR
+    intent["Inventory and approved intent"] --> diff["Proposed device diff"]
+    diff --> pilot["Pilot device"]
+    pilot --> state["Observed device state"]
+    pilot --> probe["Client-path probes"]
+    state --> decide["Promote or revert"]
+    probe --> decide`,
+  steps: [
+    { title: 'Capture the baseline', detail: 'Pin the inventory scope, configuration revision, expected service and baseline measurements. Identify which team owns the approved network intent.', focusNodes: ['intent', 'diff'] },
+    { title: 'Verify the pilot', detail: 'A successful command tells you what the automation attempted. Compare observed device state and a representative user or workflow probe to the planned acceptance criteria.', focusNodes: ['pilot', 'state', 'probe'] },
+    { title: 'Choose whether to expand', detail: 'Halt the rollout on the agreed threshold. Reapply the known-good change with the correct ordering and verify the original service from the same source.', focusNodes: ['state', 'probe', 'decide'] },
+  ],
+};
+
+## Observe three different things
+
+Alder is moving a guest link behind an explicitly allowed VLAN list. The network team plans the change on one branch pair and wants a recovery decision it can make within five minutes.
+
+<Diagram diagram={diagram} />
+
+| Evidence | Example tool or observation | What it establishes |
+| --- | --- | --- |
+| Desired state | NetBox device, interface, VLAN and IP address management records, plus the approved versioned configuration | The device and service scope the team meant to change |
+| Observed state | Read-only CLI or Ansible collection, device counters, timestamped logs, or streaming telemetry | The configuration, forwarding state and events visible on the device |
+| User path | Repeatable DNS, HTTPS and loss or latency probes from the affected location | The service and path that the tested client actually experiences |
+
+Read the platform and version before using a device command. A Catalyst trunk check such as `show interfaces trunk` exposes per-VLAN evidence on many IOS XE switches. Use both ends, then check the relevant counters and route state. Use synchronized time and collect the same windows before and after.
+
+Catalyst Center can gather topology and device assurance evidence where its model and software support the path. ThousandEyes can compare an instrumented path from a chosen vantage point, including measurements from both directions when agents exist at both ends. Keep a real workflow probe because topology, sampled telemetry and the observed user transaction each answer different questions.
+
+Use a versioned, reviewed diff and a scoped pilot. Collect a known-good baseline and agree a stopping condition with the service owner. Confirm success with permitted and denied probes. Save enough evidence for a second operator to repeat the check. Include a supported software and rollback path when planning lifecycle changes.
+
+## Make the next check
+
+The deployment tool reports success. The pre-change comparison had guest VLAN 20 allowed and forwarding on both ends of the trunk. After the pilot, one switch omits VLAN 20 from its allowed list. Local guest peers on that switch can still communicate. The same guest client can no longer reach its gateway, while the staff VLAN and a distant Internet probe both look healthy.
+
+What should halt the rollout, and what evidence would justify resuming?
+
+<Answer>
+
+Halt because the guest probe failed and one endpoint’s effective trunk policy differs from the approved intent. Confirm the correct switch pair and interface scopes. Compare the trunk’s allowed, active and forwarding VLANs on both sides, then test a fresh gateway lookup and approved guest service from the same access port. Roll back or correct the scoped pilot using the agreed process. Resume after the original guest path works, the expected staff path and denied guest flow still behave correctly, and the change owner has recorded before-and-after evidence.
+
+</Answer>
+
+## Read further
+
+- [NetBox documentation](https://netbox.readthedocs.io/en/stable/) · inventory and IP address management data.
+- [Ansible network command output guide](https://docs.ansible.com/projects/ansible/latest/network/user_guide/network_working_with_command_output.html) · querying device state and collecting observations.
+- [Cisco Catalyst Center path trace guide](https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center-assurance/3-1-x/b_cisco_catalyst_assurance_3_1_x_ug.pdf#page=417) · topology evidence and supported boundaries.
+- [ThousandEyes agent-to-agent test overview](https://docs.thousandeyes.com/product-documentation/tests/network-tests/agent-to-agent-test-overview) · directional test measurements.
+- [Networking lab overview](../)

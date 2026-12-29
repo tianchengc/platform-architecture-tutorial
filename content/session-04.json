@@ -16,7 +16,7 @@
     },
     {
       "label": "Learn the eight nodes and read the decision flows",
-      "minutes": 35
+      "minutes": 40
     },
     {
       "label": "Apply the local release and adoption decision cases",
@@ -531,6 +531,7 @@
         }
       ],
       "example": "Alder’s public contributor validation does not request an Azure token. Its protected production apply job requests an assertion limited to the approved environment. The deployment identity receives resource-specific writes and no authority to assign roles.",
+      "exercise": "Sketch separate validation and production apply jobs. Write which one can request a workload token, the intended issuer, audience and subject conditions, and the Azure actions it may perform. Then change the job’s environment on paper and identify what should refuse the request.",
       "failure": {
         "scenario": "An identity exchange succeeds, but a resource update returns authorization denied.",
         "decision": "Which two decisions should you inspect separately?",
@@ -630,6 +631,7 @@
         }
       ],
       "example": "Alder’s private-access profile expected disabled public access. A successful read shows it enabled. The operator correlates the activity record, determines the change was an incident action and opens a scoped review. A failed read on another workspace becomes a separate task instead of zero drift.",
+      "exercise": "Use the release lab’s drift and observation-error cases. Record the value observed, the object and scope, or why the observer has no result. Write the next check for each case before deciding whether any configuration needs a change.",
       "failure": {
         "scenario": "A dashboard reports zero differences, but half the subscriptions now deny the read role.",
         "decision": "What should the status say?",

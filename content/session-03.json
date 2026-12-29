@@ -299,6 +299,7 @@
         }
       ],
       "example": "In a synthetic drill the rebuilt network is ready at minute 12. The oldest required key is restored at minute 24 and the first authorized request succeeds at minute 37, against a 45-minute RTO. Restored records are 31 minutes old against a 15-minute RPO. The time target passes; the data target fails.",
+      "exercise": "In the tabletop, the new service starts in a fenced environment but returns only 97 of 100 expected record IDs. Write down what the successful deployment proves, the evidence that blocks recovery acceptance and the check that would verify a controlled backfill.",
       "failure": {
         "scenario": "A team calls the regional rebuild complete when its deployment job is green. Test callers cannot resolve the private endpoint.",
         "decision": "Should you report the service as recovered?",

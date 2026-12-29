@@ -10,10 +10,12 @@ import Diagram from './Diagram.astro';
 import References from './References.astro';
 import { getLessonLecture } from '../lib/media.mjs';
 import { decisionPrompt } from '../lib/learning-decision.mjs';
+import { getRelatedNetworkLab, networkingSlug } from '../lib/networking.mjs';
 const { session, index } = Astro.props;
 const node = session.nodes[index];
 const decision = decisionPrompt(node.failure.decision);
 const lecture = getLessonLecture(node.id);
+const networkLab = getRelatedNetworkLab(node.id);
 const diagram = session.diagrams.find(({ id }) => id === node.diagram);
 const previous = session.nodes[index - 1];
 const next = session.nodes[index + 1];
@@ -50,6 +52,7 @@ const sections = [
 <h2 id="example">Worked example</h2>
 <p>{node.example}</p>
 {node.exercise && <><h2 id="exercise">Apply it</h2><p>{node.exercise}</p></>}
+{networkLab && <p class="fw-callout"><a href={siteHref(base, `${networkingSlug}/${networkLab.slug}`)}>{networkLab.title} field lab</a> · {networkLab.minutes} min</p>}
 <h2 id="failure">Failure scenario</h2>
 <p>{node.failure.scenario}</p>
 <p class="fw-callout"><strong>Make a decision:</strong> {decision.question}</p>

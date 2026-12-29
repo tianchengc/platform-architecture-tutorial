@@ -666,6 +666,7 @@
         }
       ],
       "example": "Alder request alder-002 asks for a production internal subscription for the Records team. The platform workflow chooses an Internal scope, reserves 10.42.16.0/24, grants an app-scoped deployment role, and checks network and diagnostics. It records the ready state alongside the scope and verification evidence.",
+      "exercise": "On paper, replay request alder-002 after the subscription exists and before diagnostics verification finishes. Sketch what the workflow reads, what it can safely reuse and what remains blocked. Use the same request ID and write one check that would prevent a second address reservation.",
       "failure": {
         "scenario": "The workflow created a subscription, then the connectivity API timed out. The requester sees no ready environment and resubmits.",
         "decision": "How should the next run distinguish an unknown outcome from a request that needs a fresh subscription?",
@@ -770,6 +771,7 @@
         }
       ],
       "example": "Alder requires private access, logs arriving in the management subscription, and a workload recovery rehearsal. A valid app deployment succeeds, a public mutation is blocked, a synthetic diagnostic event is found at the destination, and the team records a sample restore with time and owner before handoff.",
+      "exercise": "Draw three columns for deployment, runtime and recovery evidence. An internal app passes policy, a synthetic log never reaches the approved destination, and the recovery team has a backup job record. Put each observation in its column and name the missing verification before handoff.",
       "failure": {
         "scenario": "A diagnostic-setting template reports success. The monitoring team cannot find the sample application event.",
         "decision": "What would you inspect before waiving the diagnostic gate?",

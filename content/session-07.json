@@ -220,6 +220,7 @@
         }
       ],
       "example": "Alder wants staff to search only assigned cases. An authenticated search with a separately permitted record identifier is the allowed path. Check that the same caller receives a denial for a record outside the assignment, and confirm that the data access is attributable.",
+      "exercise": "Draw the branch user, Records API, store and supplier support role. Mark one trust crossing that affects record access. Write one allowed request and one denied request from a representative role, then name the observation that identifies which control made each decision.",
       "failure": {
         "scenario": "A design protects the staff login, but supplier diagnostics include full record content.",
         "decision": "Which trust boundary and control verification are missing?",
@@ -405,6 +406,7 @@
         }
       ],
       "example": "Alder denies supported configurations that expose the Records endpoint publicly. A private build must pass from the release identity, a public mutation must fail, and only approved branch traffic should complete a live request. The platform owns the rule. The service owner tests record authorization separately.",
+      "exercise": "For a private endpoint requirement, separate checks on the proposed resource properties, deployed network path and the user’s access to an individual record. For each check, identify the owner, one positive or negative result and the evidence you would retain.",
       "failure": {
         "scenario": "A new Azure resource type is absent from the current policy rule and is needed for a service launch.",
         "decision": "Who decides how to cover the gap and when to hold the launch?",
@@ -681,6 +683,7 @@
         }
       ],
       "example": "Alder needs a representative export and restore within four business hours for a synthetic batch interface. The supplier provides an export test for the used service tier and involvement of the upstream operator. Alder independently tests that the export works without the production credentials being permanently shared.",
+      "exercise": "A supplier presents a four-hour recovery result from staging after withdrawing one app node. Your service must recover from losing a site. List two differences that affect the claim and specify one joint test with the workload, fault, timing and acceptance evidence held constant.",
       "failure": {
         "scenario": "The supplier offers a 99.99 percent uptime statement, but no recovery test for Alder’s data path.",
         "decision": "Can you accept the four-hour recovery objective from that statement?",

@@ -183,7 +183,8 @@
       "prerequisites": [],
       "checklist": [
         "Describe which hop a client’s TLS connection protects and why rotation needs a separate backup question."
-      ]
+      ],
+      "exercise": "Draw each encrypted connection for the Records service. Mark its termination, who rotates each certificate or key, and the first check after a restore."
     },
     {
       "id": "6.1.4",
@@ -268,7 +269,8 @@
       "prerequisites": [],
       "checklist": [
         "Explain how a name resolution result, public access setting and workload identity each influence the same data request."
-      ]
+      ],
+      "exercise": "Write one positive and one negative probe to prove a workload-only private data path. Record source identity, name, route, and policy verdict."
     },
     {
       "id": "6.3.2",
@@ -354,7 +356,8 @@
       "prerequisites": [],
       "checklist": [
         "Specify evidence you would accept to close a network exposure finding and identify who judges it."
-      ]
+      ],
+      "exercise": "Write a closure test for the exposed support endpoint. Identify the original source, known-good control, actual denial record, and independent reviewer."
     },
     {
       "id": "6.3.3",
@@ -440,7 +443,8 @@
       "prerequisites": [],
       "checklist": [
         "Connect an approved control objective to the topology and explain how a reviewer can retrieve evidence a year later."
-      ]
+      ],
+      "exercise": "Turn one scoped data location requirement into a testable control. Name the topology boundary, evidence retention, and review owner."
     }
   ],
   "references": [

@@ -2,6 +2,7 @@
 import DecisionPlate from './DecisionPlate.astro';
 import StudyList from './StudyList.astro';
 import { getCatalog } from '../lib/catalog.mjs';
+import { networkingSlug } from '../lib/networking.mjs';
 import { curriculumSlug, lessonSlug, sessionSlug, siteHref } from '../lib/routes.mjs';
 
 const { curriculum, topics, available, availableByNumber, lessonIds } = getCatalog();
@@ -25,6 +26,7 @@ const depthEntries = available.filter(({ number }) => number > curriculum.sessio
       <h1 id="_top">Learn to design infrastructure you can defend.</h1>
       <p class="body-intro">Follow a system through a worked design decision. Trace the request, test what fails, then explain the design in your own words.</p>
       {publishedEntries[0] && <p class="hero-start"><a class="fw-primary" href={publishedEntries[0].href}>Start Session {available[0].number} <span aria-hidden="true">→</span></a><span>{publishedEntries[0].meta} · No account required</span></p>}
+      <p><a href={siteHref(base, networkingSlug)}>Build your networking fundamentals</a></p>
     </div>
     {lessonIds.has('1.3.1') && <DecisionPlate href={siteHref(base, lessonSlug('1.3.1'))} />}
   </section>

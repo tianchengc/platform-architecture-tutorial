@@ -179,7 +179,8 @@
       "prerequisites": [],
       "checklist": [
         "Show the numerator, denominator, normalization and service guardrail. Explain what result changes the decision."
-      ]
+      ],
+      "exercise": "Recalculate the pilot after adding the missing shared egress. Keep the workload denominator fixed and write one sentence explaining the expansion decision under the latency guardrail."
     }
   ],
   "references": [

@@ -1,6 +1,6 @@
 {
   "number": 24,
-  "title": "IaC & platform-engineering operating model",
+  "title": "Write a reproducible platform fault report",
   "description": "Turn a local platform or IaC fault drill into a reproducible write-up with an owned next test.",
   "connection": "Use Session 23’s separate binding, proposal, and runtime evidence. Apply the same structure when documenting more complex simulated or approved drills later.",
   "objectives": [

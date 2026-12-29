@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { loadCatalog } from './src/lib/catalog.mjs';
+import { networkLabs, networkingSlug } from './src/lib/networking.mjs';
 import { curriculumSlug, groupAnchor, lessonSlug, sessionSlug, siteHref } from './src/lib/routes.mjs';
 
 const { curriculum, available, lessonIds } = loadCatalog();
@@ -23,6 +24,10 @@ export default defineConfig({
       { label: 'Start here', slug: '' },
       { label: 'Curriculum checklist', slug: curriculumSlug },
       { label: 'Fast-track sessions', items: core },
+      { label: 'Networking field labs', collapsed: true, items: [
+        { label: 'Lab overview', slug: networkingSlug },
+        ...networkLabs.map(({ slug, title }) => ({ label: title, slug: `${networkingSlug}/${slug}` })),
+      ] },
       ...(depth.length ? [{ label: 'In-depth sessions', collapsed: true, items: depth }] : []),
       { label: 'Knowledge map', collapsed: true, items: curriculum.categories.map((category) => ({
         label: `${category.id}. ${category.title}`, collapsed: true,

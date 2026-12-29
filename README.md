@@ -2,7 +2,7 @@
 
 <!-- cspell:words Kokoro NumPy ONNX Misaki spaCy safetensors espeakng phonemizer num2words -->
 
-An interactive tutorial for engineers learning to design and operate hybrid infrastructure. Start with the 12 fast-track sessions, then study the 18 in-depth sessions. Together they cover all 173 curriculum topics. Examples use synthetic organizations, workloads, identifiers and numbers.
+An interactive tutorial for engineers learning to design and operate hybrid infrastructure. The 12 fast-track and 18 in-depth sessions cover the 173 topics in the knowledge map. Eight networking field labs add practice with campus, branch, data centre and Azure forwarding decisions. Examples use synthetic organizations, workloads, identifiers and numbers.
 
 ## Run locally
 

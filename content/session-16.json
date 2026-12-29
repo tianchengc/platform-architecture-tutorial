@@ -158,7 +158,8 @@
       "prerequisites": [],
       "checklist": [
         "Explain the scope and decision rights for each role with one cross-team example."
-      ]
+      ],
+      "exercise": "Draft a four-row decision table for one proposed device standard. Name who proposes, who implements, who can accept the risk, and which record proves that authority."
     },
     {
       "id": "1.3.3",
@@ -239,7 +240,8 @@
       "prerequisites": [],
       "checklist": [
         "Describe the first three milestones with an owner and one decision you would delay pending evidence."
-      ]
+      ],
+      "exercise": "Choose one service to study in the first month. Write the baseline you need, one reversible change to propose next, and an observation that would make you stop the change."
     },
     {
       "id": "1.3.4",
@@ -320,7 +322,8 @@
       "prerequisites": [],
       "checklist": [
         "Choose one target capability, work sample, feedback owner, and result that will show improvement."
-      ]
+      ],
+      "exercise": "Pick one skill that your current evidence cannot establish. Design a 30-minute demonstration, name the reviewer, and define a pass condition you can observe."
     }
   ],
   "references": [

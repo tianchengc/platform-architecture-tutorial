@@ -1,0 +1,31 @@
+---
+title: Enterprise networking field labs
+description: Practise the campus, branch, data centre, and Azure forwarding decisions that infrastructure architects need to defend.
+template: doc
+prev: false
+next: false
+---
+
+import { networkLabs, networkingSlug } from '../../../lib/networking.mjs';
+import { lessonSlug, siteHref } from '../../../lib/routes.mjs';
+
+Start here if you can design the application but want more confidence tracing the network underneath it. Use one lab at a time. Draw the path, predict the evidence at the next boundary, then compare your reasoning with the worked answer.
+
+<dl>
+  {networkLabs.map(({ slug, title, summary, minutes }) => (
+    <>
+      <dt><a href={siteHref(import.meta.env.BASE_URL, networkingSlug + '/' + slug)}>{title}</a> · {minutes} min</dt>
+      <dd>{summary}</dd>
+    </>
+  ))}
+</dl>
+
+## Connect the paths
+
+Use the same question at every boundary. Which device receives the frame or packet, what decision does it make, and what would prove it? Begin at the desk or radio, follow the gateway across the branch or campus, then identify the data centre or Azure service listener. Trace the reply independently.
+
+The <a href={siteHref(import.meta.env.BASE_URL, lessonSlug('3.5.1'))}>campus-to-workload video</a> is a short model for the technique. Use the <a href={siteHref(import.meta.env.BASE_URL, lessonSlug('3.5.7'))}>extended packet walk</a> to connect access, routing, policy, and application evidence.
+
+## Show what you learned
+
+Sketch one proposed branch connection to a private service. Label the primary and fallback paths, access and inspection boundaries, forward and return routes, and one supported observation per hop. Then choose one failure to rehearse and name the measurement that would justify accepting the design. Use synthetic addresses, hostnames, traffic, and costs.

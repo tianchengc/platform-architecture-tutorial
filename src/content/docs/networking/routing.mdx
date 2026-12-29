@@ -1,0 +1,98 @@
+---
+title: Read a route before changing the network
+description: Separate route learning, installation, forwarding, and return-path evidence in an Alder branch incident.
+template: doc
+prev: false
+next: false
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import Answer from '../../../components/Answer.astro';
+
+export const routedPath = {
+  title: 'Alder’s branch routing boundaries and competing paths',
+  alt: 'A branch client sends a Records request to its local router. Two internal paths lead to separate WAN edges. Each edge can receive routes from a provider peer. A legacy site still uses EIGRP, so policy controls which routes cross into the OSPF domain during migration.',
+  mermaid: [
+    'flowchart LR',
+    '  client["Branch client"] -->|"Default gateway"| branch["Branch router"]',
+    '  legacy["Legacy EIGRP site"] -.->|"Controlled redistribution"| branch',
+    '  branch -->|"OSPF path A"| edgea["WAN edge A"]',
+    '  branch -->|"OSPF path B"| edgeb["WAN edge B"]',
+    '  edgea -->|"Provider BGP peer"| records["Records network"]',
+    '  edgeb -->|"Provider BGP peer"| records',
+  ].join('\n'),
+  steps: [
+    {
+      title: 'Read the route at the failing source',
+      detail: 'Find the branch routing instance and the most specific installed route that matches the Records service at 198.51.100.80. Record the candidate next hop and forwarding state.',
+      focusNodes: ['client', 'branch'],
+    },
+    {
+      title: 'Correlate interior paths',
+      detail: 'Open Shortest Path First supplies interior reachability in this design. If two eligible paths for a prefix are installed, equal-cost multipath can put different flows on different edges.',
+      focusNodes: ['branch', 'edgea', 'edgeb'],
+    },
+    {
+      title: 'Prove the external route and return path',
+      detail: 'At each Border Gateway Protocol peer, compare the exact expected prefix, accepted advertisement, resolved next hop and route back to the branch.',
+      focusNodes: ['edgea', 'edgeb', 'records'],
+    },
+    {
+      title: 'Constrain the migration boundary',
+      detail: 'Choose which legacy Enhanced Interior Gateway Routing Protocol prefixes enter OSPF. Keep an explicit boundary rule and test route withdrawal and retention.',
+      focusNodes: ['legacy', 'branch'],
+    },
+  ],
+};
+
+**13 minutes** · 5 to read the table, 5 to diagnose an adjacency, and 3 to explain the return path.
+
+Alder uses Open Shortest Path First (OSPF) within the branch estate, Border Gateway Protocol (BGP) at provider handoffs, and Enhanced Interior Gateway Routing Protocol (EIGRP) at an inherited site. Records is reached at the example address `198.51.100.80`. Selecting the route is a separate problem from delivering traffic through a firewall and receiving its reply.
+
+<Diagram diagram={routedPath} />
+
+## Follow selection in the right order
+
+1. Routing processes produce candidate routes in a routing instance. Each protocol chooses its own best path or paths using its own metric or policy. Cisco administrative distance helps decide between eligible sources of the same prefix. An OSPF cost and an EIGRP metric describe different inputs to path selection.
+2. The selected routes install into the routing table. The forwarding information base uses the **longest matching prefix** for the exact destination. Verify the installed path and its next-hop resolution.
+3. Observe forwarding for a test flow in both directions. With equal-cost multipath (ECMP), a forwarding implementation often hashes flow identifiers across eligible paths. Two equal-cost routes can carry unequal traffic, and the return path can differ.
+
+| Installed prefix at the branch | Source in this example | Next hop |
+| --- | --- | --- |
+| `0.0.0.0/0` | Static default | Internet edge |
+| `198.51.100.0/24` | Static summary | WAN edge A |
+| `198.51.100.64/26` | OSPF | WAN edge B |
+
+A packet for `.80` uses WAN edge B because it lies in the `.64–.127` block. A packet for `.40` uses WAN edge A because its most specific match is the `/24`. If the `/26` disappears, the `/24` still matches `.80`. Confirm that its next hop can actually deliver Records traffic before treating the summary as a safe fallback.
+
+## Pick what to inspect
+
+| Mechanism | Where it helps | Evidence that can change your next step |
+| --- | --- | --- |
+| Static routes | A simple stub or explicit fallback where the intended next hop rarely changes. | Check the route and recursion to a usable next hop. Test what happens when the remote path fails while the local link remains up. |
+| OSPF | Interior routing where a shared link-state view and convergence matter. | In this point-to-point design, expect a full adjacency. Read interface and neighbor state on both sides, area, timers, authentication and network type. Capture database exchange evidence if adjacency stalls there. |
+| EIGRP | Maintain or migrate an existing interior domain. | Check the neighbor table, intended participating interfaces, autonomous system and metric settings. Compare the learned prefix on both sides of a boundary before attributing a missing route to forwarding. |
+| BGP | Exchange reachability and apply import and export policy between routing domains. | Compare peer state, selected address family, expected advertisement, accepted prefix, resolved next hop and installed route. An established peer can exchange zero useful routes for a service. |
+
+Useful read-only IOS XE examples include `show ip route 198.51.100.80`, `show ip cef 198.51.100.80`, `show ip ospf neighbor`, `show ip eigrp neighbors` and `show bgp ipv4 unicast summary`. Check platform and release syntax, and run each command in the routing instance that serves the actual source.
+
+### Bound the migration
+
+Prefer one-way redistribution or a deliberate default at the boundary when the required reachability allows it. When both sides need redistribution, document prefix filters, route tagging, metrics and which paths must be rejected on return. Prepare for one protocol to feed a route back through another. Keep a before-and-after route table and withdrawal test, and verify that summaries only attract traffic that the advertising domain can deliver.
+
+## Diagnose the stalled neighbor
+
+The edge B point-to-point OSPF neighbor remains in **ExStart/Exchange** after an approved change. The physical interface is up and the BGP provider session at B reports Established. The `/26` is missing at the branch and users hit the summary path instead. What would you compare first? What evidence would establish recovery?
+
+<Answer label="Reveal the route investigation">
+  <p>Check the OSPF adjacency at both ends of the affected link. Compare the interface IP maximum transmission unit and database description exchange along with the expected area and network type. ExStart/Exchange narrows attention to database exchange, with an MTU mismatch one plausible cause. Restore the approved setting only after you identify the divergence. Then confirm Full on the point-to-point link, the expected /26 in the correct routing and forwarding tables, and an actual Records request and reply over the intended path. Use the independent BGP peer state as a control.</p>
+</Answer>
+
+Continue with [hybrid connectivity and route evidence](../../lessons/3-3-2/) or the [wireless path](../wireless/).
+
+## References
+
+- [Cisco administrative distance and packet forwarding](https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html)
+- [Cisco OSPF neighbor troubleshooting](https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/13699-29.html)
+- [IETF EIGRP protocol description](https://www.rfc-editor.org/rfc/rfc7868.html)
+- [IETF Border Gateway Protocol](https://www.rfc-editor.org/rfc/rfc4271.html)

@@ -1,0 +1,97 @@
+---
+title: Follow a client from cable to gateway
+description: Use a synthetic Catalyst access path to check media, VLAN learning, addressing, and the next hop.
+template: doc
+prev: false
+next: false
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import Answer from '../../../components/Answer.astro';
+
+export const onboarding = {
+  title: 'Alder campus onboarding and first routed hop',
+  alt: 'A wired laptop attaches to a Catalyst access switch in staff VLAN 10. The switch participates in admission with an identity service and carries staff traffic to a distribution gateway. After receiving its address and resolving the service name, the laptop sends an off-link packet through that gateway toward Records.',
+  mermaid: [
+    'flowchart LR',
+    '  laptop["Alder laptop"] -->|"Copper access port"| access["Catalyst access switch"]',
+    '  access -.->|"RADIUS"| identity["Admission service"]',
+    '  access -->|"Staff VLAN 10"| gateway["Distribution gateway"]',
+    '  gateway -.->|"Relay to DHCP service"| dhcp["Address service"]',
+    '  gateway -->|"Route toward Records"| records["Records service"]',
+  ].join('\n'),
+  steps: [
+    {
+      title: 'Prove the link',
+      detail: 'Check the intended ports, cable or optics, negotiated speed, and change in error counters. The desk laptop uses its own power. A separate supported AP port draws from the switch PoE budget.',
+      focusNodes: ['laptop', 'access'],
+    },
+    {
+      title: 'Prove admission and the VLAN',
+      detail: 'Read the local access session and the identity verdict. This lab admits the laptop to staff VLAN 10 before allowing its normal address and service traffic.',
+      focusNodes: ['laptop', 'access', 'identity'],
+    },
+    {
+      title: 'Prove the address and route',
+      detail: 'Verify the IPv4 lease and mask, and read the IPv6 router advertisement separately. Each address family has its own route and next-hop resolution.',
+      focusNodes: ['gateway', 'dhcp'],
+    },
+    {
+      title: 'Send the first off-link packet',
+      detail: 'Put the service IP in the packet and the first-hop router MAC in the local Ethernet frame. Follow DNS lookup and the application request as separate transactions.',
+      focusNodes: ['laptop', 'gateway', 'records'],
+    },
+  ],
+};
+
+**12 minutes** · 4 to trace the path, 5 to compare the observations, and 3 to explain your next check.
+
+Alder’s staff laptop has IPv4 address `192.0.2.22/26`, IPv4 gateway `192.0.2.1`, and an IPv6 address in `2001:db8:4100:10::/64`. Both address ranges are reserved for examples. The Records service is in a separate network, with example addresses `198.51.100.80` and `2001:db8:4100:80::80`.
+
+<Diagram diagram={onboarding} />
+
+## Check what each layer proves
+
+| Observation | What to verify on the synthetic access path |
+| --- | --- |
+| An interface reports link up. | Match the physical port and negotiated speed. Compare changes in errors at both ends during the symptom. Check the patch lead and optics before moving an upper-layer service. |
+| An AP on another port keeps restarting. | Confirm the per-port Power over Ethernet (PoE) allocation, the AP’s requirements, and the usable switch power budget after a power supply loss. A port with sufficient link speed can still have insufficient power. |
+| An uplink is dark following an optic change. | Check the supported optic and port speed, the fiber type, wavelength pairing where required, polarity and compatible reach. Use optical receive levels and an approved known-good pair to distinguish the physical path from switching. |
+| The neighbor is unfamiliar. | Link Layer Discovery Protocol (LLDP) or Cisco Discovery Protocol (CDP) can identify an advertised adjacent device and port when enabled. Confirm its physical mapping and approved role with independent evidence. |
+| Admission succeeds. | Match the assigned VLAN with the access interface and learned source MAC in that VLAN. The switch uses a destination MAC lookup to forward known unicast frames. |
+
+Copper is convenient at powered desks and APs. A fiber uplink can reach a different closet or building, with reach and loss depending on the optic and cable. An architect should also check whether both proposed “redundant” uplinks share a cable tray and whether the remaining power supply can run the essential APs.
+
+## Trace what admission authorized
+
+In this lab the switch acts as the 802.1X authenticator and relays the laptop’s authentication exchange to Cisco Identity Services Engine (ISE) in Remote Authentication Dial-In User Service (RADIUS). Compare the server's verdict with the switch's applied result. On a supported Catalyst switch, `show access-session interface Gi1/0/7 details` can expose the method, status and applied policy.
+
+Alder gives a badge reader that cannot run 802.1X a restricted role using its inventoried Media Access Control (MAC) address and MAC Authentication Bypass (MAB). That address is a weak identity signal. A managed device’s posture result can separately affect its authorization. When a TrustSec design uses Security Group Tags (SGTs), check both the applied group and the enforcement decision. Use a permitted flow and a denied flow to verify the boundary.
+
+## Calculate the first routed hop
+
+A `/26` leaves six host bits, so each block contains 64 addresses. Here the subnet is `192.0.2.0–192.0.2.63`. In this conventional LAN, `192.0.2.0` is the network address, `192.0.2.63` is the broadcast address, and `.1–.62` are the usable host addresses. A working host at `.55` can be on link. A destination at `.70` belongs to the next block, so this laptop uses its default gateway unless a more specific route applies.
+
+| Address family | Local next-hop evidence |
+| --- | --- |
+| IPv4 | The host uses its route to choose `192.0.2.1` for Records. It uses Address Resolution Protocol (ARP) to learn the gateway’s MAC on VLAN 10. A DHCPv4 lease can supply the address, mask, default router and resolver. In this lab a gateway relay connects the client subnet to the central DHCP service. |
+| IPv6 | Check the Router Advertisement (RA), advertised on-link prefix, and default router lifetime. The lab uses `fe80::1` as the router’s link-local address. Neighbor Discovery uses ICMPv6 for functions including router discovery and IPv6-to-MAC resolution. Stateless Address Autoconfiguration (SLAAC) and DHCPv6 can provide address configuration depending on the network. The RA supplies the learned default router in this design. |
+
+At the first routed boundary the gateway removes the arriving Layer 2 framing and builds framing for the next link. The IP destination still identifies Records in this design. Keep the DNS response, next-hop reachability and the HTTPS test as separate pieces of evidence.
+
+## Make the next check
+
+The laptop’s staff admission, IPv4 lease and IPv4 HTTPS test all pass. Under IPv6 it has a global address and can reach another staff host, but its route output has no default router. Both service address records are correct. Which observation would narrow the problem, and what would you retest after an approved fix?
+
+<Answer label="Reveal the diagnosis">
+  <p>Inspect IPv6 Router Advertisements on VLAN 10 and the laptop’s interface. Confirm that the correct router advertises a usable lifetime and that the host installs the default route. A global address and a working on-link neighbor can coexist with a missing default route. Compare a known-good dual-stack host on the same VLAN and verify reachability to the selected router. Then retest the actual Records hostname over IPv6 and IPv4 and record the selected routes, responses and elapsed time.</p>
+</Answer>
+
+Continue with [campus redundancy](../campus/) or replay the full [Records packet walk](../../lessons/3-5-7/).
+
+## References
+
+- [Cisco ISE secure wired access deployment guide](https://community.cisco.com/t5/security-knowledge-base/ise-secure-wired-access-prescriptive-deployment-guide/ta-p/3641515)
+- [Cisco Catalyst 9300 Power over Ethernet](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/int_hw/b_1717_int_and_hw_9300_cg/configuring_poe.html)
+- [IETF IPv6 Neighbor Discovery](https://www.rfc-editor.org/rfc/rfc4861.html)
+- [IETF IPv6 stateless address autoconfiguration](https://www.rfc-editor.org/rfc/rfc4862.html)

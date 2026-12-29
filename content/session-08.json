@@ -187,6 +187,7 @@
         }
       ],
       "example": "Intake loses service at 09:05 and verifies recovery at 09:26. The last known recoverable commit is 09:01. Observed recovery is 21 minutes and four minutes of potentially missing work. For a 30-minute RTO and five-minute RPO this drill meets both. Reconcile missing IDs rather than assuming all work in the interval was lost.",
+      "exercise": "Alder loses service at 09:10 and completes its verified application recovery at 09:27. The latest usable copy is from 09:02. Calculate both observed intervals against a 30-minute RTO and a five-minute RPO, then name the evidence needed to identify which records require reconciliation.",
       "failure": {
         "scenario": "A standby returns writes in eight minutes, but the replica is 12 minutes behind.",
         "decision": "Would you report success against 30 minutes RTO and five minutes RPO?",
@@ -275,6 +276,7 @@
         }
       ],
       "example": "The recovery team restores an isolated export containing 97 expected intake IDs. The audit queue lists 100 expected IDs. Compare the sets and check that the recovered API returns records with intact attachments and appropriate access. Mark the three missing IDs for controlled backfill.",
+      "exercise": "An isolated restore opens successfully, and its audit comparison shows two expected records absent and one attachment unreadable. Write a release decision, one authorized read and one denied read to exercise, and how you would prove the corrective restore preserved the expected data.",
       "failure": {
         "scenario": "A database restore completes but attachments are in another store and the new identity cannot access it.",
         "decision": "Is the service restored?",
@@ -446,6 +448,7 @@
         }
       ],
       "example": "A client can attempt up to three times and a gateway can attempt each of those up to three times, creating up to nine downstream attempts per original request. Removing one retry layer and adding a per-tenant queue bound cuts the worst-case load and stops one tenant from consuming every worker.",
+      "exercise": "Draw a loop from downstream delay to queued work to more delay. If a client makes at most two total attempts and the gateway makes up to three per client attempt, calculate the maximum downstream attempts per original request. Pick a bound and use queue depth and user success to test whether it helps under the same load.",
       "failure": {
         "scenario": "A storage dependency slows after regional failover. Operators propose doubling every timeout.",
         "decision": "Does that contain the incident?",
@@ -534,6 +537,7 @@
         }
       ],
       "example": "For 20,000 eligible requests and a 99.9% SLO, up to 20 unsuccessful requests fit the window budget. With 16 unsuccessful requests, 80% is consumed. An additional five would exceed the budget. Alert on consumption rate as well as count.",
+      "exercise": "A 99.9% request SLO applies to 5,000 eligible requests in a fixed window. Four failed so far, and a proposed release pilot adds two failures in the same window. Calculate the budget and remaining capacity, then state which release action the result supports under your stated policy.",
       "failure": {
         "scenario": "A dashboard shows 100% success for gateway HTTP responses while background retrieval fails.",
         "decision": "Can the team claim the intake experience met its objective?",
@@ -621,6 +625,7 @@
         }
       ],
       "example": "The 95th percentile latency rises from 430 ms to 1.8 s after 09:00. Failed request traces show a long storage wait, then a storage log reports queue pressure. A controlled reversal reduces both. Correlation alone supported the hypothesis, while the reversal added causal evidence.",
+      "exercise": "A branch reports slow lookups while overall latency looks stable. Choose a per-branch metric to establish scope, a trace to isolate where time accumulates, and a correlated log to verify the proposed cause. Name one observation that would invalidate the explanation.",
       "failure": {
         "scenario": "A dashboard has nine failing infrastructure checks but every valid user probe succeeds within target.",
         "decision": "What should page the team?",

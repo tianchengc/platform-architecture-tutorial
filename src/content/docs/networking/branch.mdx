@@ -1,0 +1,63 @@
+---
+title: Branch WAN and policy
+description: Compare SD-WAN underlay, overlay, application path selection, and branch breakout.
+template: doc
+prev: false
+next: false
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import Answer from '../../../components/Answer.astro';
+
+export const diagram = {
+  title: 'Alder branch paths',
+  alt: 'The branch edge sends Records through an overlay to the hub. The overlay can use either of two WAN transports. Public SaaS follows the local inspection and NAT path in this design.',
+  mermaid: `flowchart LR
+    client["Branch client"] --> edge["WAN edge"]
+    edge -->|"Private Records"| tunnel["Encrypted overlay"]
+    tunnel -.-> fibre["Fibre underlay"]
+    tunnel -.-> broadband["Broadband underlay"]
+    tunnel --> hub["Hub edge and firewall"]
+    hub --> records["Private Records listener"]
+    edge -->|"Public SaaS"| breakout["Local policy and NAT"]
+    breakout --> saas["SaaS listener"]`,
+  steps: [
+    { title: 'Select the private service path', detail: 'The branch edge matches the private destination and selects the overlay toward the hub. The branch and hub edges terminate the tunnel. Transit providers carry the outer traffic.', focusNodes: ['edge', 'tunnel', 'hub', 'records'] },
+    { title: 'Measure usable transports', detail: 'An overlay path may stay up while latency, loss or jitter exceed an application threshold. Compare tunnel health and probes for both transports before attributing a failure.', focusNodes: ['tunnel', 'fibre', 'broadband'] },
+    { title: 'Prove the public egress decision', detail: 'The public SaaS path uses local inspection and source NAT in this design. Check the translated address, allowed rule and application result. Confirm where return traffic meets the saved translation and firewall state.', focusNodes: ['edge', 'breakout', 'saas'] },
+  ],
+};
+
+## Choose a path by service requirement
+
+Alder needs private Records access, including a help-desk voice stream to the hub, and a low-latency path to a separate public collaboration service. Use the diagram to predict which control point sees each session. Use **underlay** for the transport that carries outer packets and **overlay** for the tunnels and routes that carry site traffic.
+
+<Diagram diagram={diagram} />
+
+| Decision | Mechanism | Evidence and trade-off |
+| --- | --- | --- |
+| Prefer one tunnel for Records | Match the class and select an eligible path using measured loss, latency and jitter. Define what policy does when no path meets the objective. | Record the actual path for a fresh workflow. Rerouting can interrupt stateful sessions or move too much load onto the surviving link. |
+| Break out approved SaaS locally | Enforce egress rules and translate approved private sources to a suitable public address or use the approved security service. | Check the rule, translated tuple and public source address. Each branch needs observable policy and a support owner. |
+| Backhaul public traffic | Route to a hub that centralizes inspection and Internet egress. | Confirm upstream capacity, return state and peak path delay. Central enforcement adds a shared failure and latency dependency. |
+
+For a Cisco Catalyst SD-WAN estate, inventory the managed WAN edges and supported software. Catalyst 8000, ISR and ASR fit depends on the model, throughput and services. Cisco Meraki MX with Auto VPN can suit branches that benefit from a simpler operating model. Compare policy expressiveness, failover evidence, support limits and who can troubleshoot locally. Validate those details on the platform and software being purchased.
+
+A security product choice still leaves a placement decision. An ASA or a Secure Firewall Threat Defense deployment can provide stateful inspection when it sees the relevant directions. Every design needs to identify the device that owns policy, session state and any NAT. Record the order and address views for the actual platform configuration.
+
+## Make the next check
+
+Records and the SaaS service both work at 09:00. At 09:05 only Records voice traffic breaks up. Both underlays and the overlay report up. The primary fibre tunnel measured 4% loss while broadband measured 0.2%. The voice policy allows at most 1% loss and both paths are otherwise eligible.
+
+Which path would you expect a new voice session to use, and what evidence would establish whether the policy took effect?
+
+<Answer>
+
+Expect broadband once the configured measurement window, policy, and transitions classify the fibre path as ineligible. Confirm the class match and measured path state on the branch edge. Capture the chosen tunnel for a new voice session and repeat the same workflow from the receiver. Check return direction and available broadband capacity. Keep the successful public SaaS flow as a useful control for its separate egress path. Record any differences between the result for new and established sessions.
+
+</Answer>
+
+## Read further
+
+- [Cisco Catalyst SD-WAN Design Guide](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html) · architecture components and application-aware routing.
+- [Cisco Meraki SD-WAN and Traffic Shaping](https://documentation.meraki.com/SASE_and_SD-WAN/MX/Design_and_Configure/Configuration_Guides/Firewall_and_Traffic_Shaping/SD-WAN_and_Traffic_Shaping) · uplink selection and performance classes.
+- [Networking lab overview](../)

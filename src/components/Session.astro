@@ -13,7 +13,7 @@ import { getCatalog, hasSessionAudio, sessionAudioPath } from '../lib/catalog.mj
 import { getSessionNarration } from '../lib/media.mjs';
 import { curriculumSlug, lessonSlug, sessionSlug, siteHref } from '../lib/routes.mjs';
 const { session } = Astro.props;
-const { availableByNumber } = getCatalog();
+const { availableByNumber, curriculum } = getCatalog();
 const previousSession = availableByNumber.get(session.number - 1);
 const nextSession = availableByNumber.get(session.number + 1);
 const episode = getSessionNarration(session.number) ?? {
@@ -38,7 +38,7 @@ const minutes = session.minutes.reduce((sum, segment) => sum + segment.minutes, 
 const tsv = ['Front\tBack', ...session.flashcards.map(({ front, back }) => [front, back].map((item) => item.replace(/[\t\r\n]+/g, ' ')).join('\t'))].join('\n');
 const cardsUrl = 'data:text/tab-separated-values;charset=utf-8,' + encodeURIComponent(tsv);
 ---
-<p class="fw-eyebrow">{session.number <= 12 ? 'Fast track' : 'In depth'} · Session {session.number} · About {minutes} minutes</p>
+<p class="fw-eyebrow">{session.number <= curriculum.sessions.length ? 'Fast track' : 'In depth'} · Session {session.number} · About {minutes} minutes</p>
 <p class="lesson-deck">{session.description}</p>
 <p>{session.connection}</p>
 <p class="study-start"><a class="fw-primary" href={firstLesson}>Start lesson 1 <span aria-hidden="true">→</span></a><span>{session.nodes.length} lessons · {session.quiz.length} quiz questions</span></p>
@@ -49,9 +49,10 @@ const cardsUrl = 'data:text/tab-separated-values;charset=utf-8,' + encodeURIComp
 <div class="time-strip" aria-label={minutes + ' minute study plan'}>
   {session.minutes.map((part) => <div><strong>{part.minutes} min</strong><span>{part.label}</span></div>)}
 </div>
+<p>Use the written lesson or its lecture for the lesson block. Use the session audio as a recap and jump to the chapters you want to review.</p>
 <h2 id="lessons">Lessons in order</h2>
 <StudyList entries={session.nodes.map((node) => ({
-  marker: node.id, title: node.title, href: siteHref(base, lessonSlug(node.id)), meta: node.readingMinutes + ' min',
+  marker: node.id, title: node.title, href: siteHref(base, lessonSlug(node.id)), meta: node.readingMinutes + ' min read',
 }))} />
 <h2 id="diagrams">Trace the mechanism</h2>
 {session.diagrams.map((diagram) => <Diagram diagram={diagram} />)}
@@ -68,6 +69,6 @@ const cardsUrl = 'data:text/tab-separated-values;charset=utf-8,' + encodeURIComp
 <h2 id="references">Watch and read</h2>
 <References references={session.references} resourceNote={session.resourceNote} />
 <StudyNav label="Session navigation"
-  previous={previousSession ? { href: siteHref(base, sessionSlug(previousSession.number)), title: 'Previous session' } : { href: siteHref(base, curriculumSlug), title: 'Curriculum checklist' }}
-  next={nextSession ? { href: siteHref(base, sessionSlug(nextSession.number)), title: 'Next session' } : undefined}
+  previous={previousSession ? { href: siteHref(base, sessionSlug(previousSession.number)), title: `Session ${previousSession.number} · ${previousSession.title}` } : { href: siteHref(base, curriculumSlug), title: 'Curriculum checklist' }}
+  next={nextSession ? { href: siteHref(base, sessionSlug(nextSession.number)), title: `Session ${nextSession.number} · ${nextSession.title}` } : undefined}
   endNote={nextSession ? undefined : 'You reached the final available session.'} />

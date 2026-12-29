@@ -262,7 +262,8 @@
       ],
       "references": [
         "tags"
-      ]
+      ],
+      "exercise": "A resource has the expected cost-centre tag. Explain how you would match its resource ID to a billed-period export and investigate an unallocated line."
     },
     {
       "id": "4.3.1",
@@ -357,7 +358,8 @@
       ],
       "references": [
         "compute"
-      ]
+      ],
+      "exercise": "Choose hosting for a stateless API and an importer that needs a specialized driver. Give the support boundary and a recovery proof for each."
     },
     {
       "id": "4.3.2",
@@ -453,7 +455,8 @@
       "references": [
         "redundancy",
         "datastore"
-      ]
+      ],
+      "exercise": "Identify the object, mounted share and guest block volume in the Records case. State a restore test and its time limit for one of them."
     },
     {
       "id": "4.3.3",
@@ -552,7 +555,8 @@
       ],
       "references": [
         "app-delivery"
-      ]
+      ],
+      "exercise": "Draw the public status page and the private Records path on separate lines. Mark which client tests DNS, routing, and the service response on each."
     },
     {
       "id": "4.3.4",
@@ -641,7 +645,8 @@
       ],
       "references": [
         "datastore"
-      ]
+      ],
+      "exercise": "Choose a primary store for a multi-record approval and a derived store for branch lookups. Name the invariant and the query measurements you would take."
     },
     {
       "id": "4.3.5",
@@ -730,7 +735,8 @@
       ],
       "references": [
         "keyvault"
-      ]
+      ],
+      "exercise": "For a failed secret read after rotation, list evidence for resolver and next hop, workload principal, permission scope, and requested version."
     }
   ],
   "quiz": [

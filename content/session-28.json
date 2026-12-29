@@ -194,7 +194,8 @@
       "references": [
         "nice",
         "applied"
-      ]
+      ],
+      "exercise": "Choose one failed capstone observation. Write a dated practice task and the output a reviewer will accept as evidence of transfer."
     },
     {
       "id": "10.3.2",
@@ -296,7 +297,8 @@
         "azure-admin",
         "finance-study",
         "service-study"
-      ]
+      ],
+      "exercise": "Compare one official credential outline with a role outcome. Attach a work sample the credential alone cannot provide and name the review date."
     }
   ],
   "quiz": [

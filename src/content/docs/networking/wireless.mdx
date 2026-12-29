@@ -1,0 +1,85 @@
+---
+title: Diagnose a wireless roam and follow the data path
+description: Separate radio, authentication, controller reachability and service evidence on an Alder branch WLAN.
+template: doc
+prev: false
+next: false
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import Answer from '../../../components/Answer.astro';
+
+export const wirelessPath = {
+  title: 'Identical radio edge with two possible client data paths',
+  alt: 'A staff device roams between two access points. Both access points use a controller control path. With central switching the access point tunnels the client’s data to a controller before routed delivery. With local switching the access point bridges the client’s data onto an approved branch VLAN.',
+  mermaid: [
+    'flowchart LR',
+    '  client["Staff wireless client"] -->|"802.11 association"| ap["Branch access point"]',
+    '  ap -.->|"CAPWAP control"| wlc["Catalyst 9800 controller"]',
+    '  ap -->|"Central data tunnel"| wlc',
+    '  ap -->|"Local switching option"| vlan["Approved branch VLAN"]',
+    '  wlc -->|"Central egress option"| service["Records service path"]',
+    '  vlan -->|"Branch gateway and policy"| service',
+  ].join('\n'),
+  steps: [
+    {
+      title: 'Observe the radio and client transition',
+      detail: 'Record which access point and band serve the actual client, plus signal, noise, retries and event times along the walking route.',
+      focusNodes: ['client', 'ap'],
+    },
+    {
+      title: 'Verify the centrally switched path',
+      detail: 'For a centrally switched WLAN, the client’s traffic has a data tunnel to the controller. Follow the controller-side egress for the named network and check its gateway and policy.',
+      focusNodes: ['ap', 'wlc', 'service'],
+    },
+    {
+      title: 'Verify the locally switched path',
+      detail: 'For this FlexConnect locally switched WLAN, the access point bridges data to the branch VLAN while the controller can still handle central authentication and normal management.',
+      focusNodes: ['ap', 'vlan', 'service'],
+    },
+  ],
+};
+
+**14 minutes** · 4 to trace the path, 5 to read the measurements, and 5 to choose the next observation.
+
+Alder’s branch publishes staff and guest wireless LANs (WLANs) through two APs. One staff device maintains a call while moving between rooms. The design uses central switching for staff today and evaluates Cisco FlexConnect local switching because the controller is across the WAN.
+
+<Diagram diagram={wirelessPath} />
+
+## Read radio evidence at the test location
+
+Received Signal Strength Indicator (RSSI) is a received-signal measurement. Signal-to-noise ratio (SNR) compares received signal with the noise floor. For measurements taken at the same radio and location in dBm, subtract the noise-floor reading from the signal reading to obtain SNR in dB.
+
+| Synthetic 5 GHz observation | Signal | Noise floor | SNR |
+| --- | ---: | ---: | ---: |
+| Near the meeting-room door | −62 dBm | −90 dBm | 28 dB |
+| In the neighboring corridor | −62 dBm | −76 dBm | 14 dB |
+
+The second point has the same reported signal level and **14 dB less SNR**. Compare retries and channel utilization with actual voice loss before changing the layout. A wider channel can increase potential single-client throughput and occupies more spectrum. In a dense office, a narrower design can improve channel reuse and reduce interference between cells. Pilot the permitted channels and channel widths for your regulatory domain with representative client types and measured busy-hour load.
+
+## Separate roaming, authentication, and forwarding
+
+| Boundary | Mechanism to check | Evidence to collect |
+| --- | --- | --- |
+| Client to access point (AP) | The client normally decides when to roam. 802.11k neighbor information and 802.11v transition recommendations can assist selection. 802.11r Fast Transition can shorten key setup for compatible clients. | Match the actual client and the old and new AP Basic Service Set Identifiers (BSSIDs). Check scan, association, keying and packet-gap timestamps. Pilot with legacy and new clients before a blanket policy change. |
+| Client and identity service | In the design, staff devices use enterprise Wi‑Fi authentication through 802.1X and EAP-TLS certificates. The infrastructure passes authentication to RADIUS and places accepted sessions in the authorized segment. | Check certificate and identity results, selected WLAN policy, segment assignment and the time spent authenticating. Guest data uses a separate approved segment and its own internet and private-access policy. |
+| AP and controller | Control and Provisioning of Wireless Access Points (CAPWAP) supports AP-to-controller control. In central switching, the user’s data follows a tunnel to the controller. In the local switching option, user data exits the AP onto a local branch VLAN. | Check AP/controller state and WLAN mode, then inspect the actual client VLAN and where data begins following normal routing. Test a WAN loss for both existing clients and new authentication events with the selected mode. |
+
+Central switching can simplify consistent egress and policy evidence, but adds a data dependency on the controller path. Local switching can keep eligible branch traffic local, with policy, VLAN and fault isolation work at each site. Decide separately where data exits and how authentication should behave during a WAN outage. Validate a permitted staff request and a guest request that must be denied.
+
+## Diagnose the call gap
+
+A lab walk shows a **360 ms** voice gap during the roam. The client’s association changes APs in **25 ms** and the RF retries are low. The controller event log shows an **approximately 320 ms** certificate authentication step. The Records HTTPS test from the same settled client works. Would you change channel width first, and what acceptance evidence would you require?
+
+<Answer label="Reveal the roaming investigation">
+  <p>Compare the roam, certificate exchange and actual packet-loss timestamps for this client. In this fixture the timeline puts the authentication exchange close to the user-visible gap, so check whether this client supports the intended fast-transition mode and verify the WLAN and mobility settings before changing the channel plan. Run comparable walks with supporting and legacy clients, recording association and authentication duration, call interruption, and the post-roam data path. A separate outage drill should test new and existing clients when controller or RADIUS connectivity is lost under the selected switching mode.</p>
+</Answer>
+
+Follow the related [admission and enforcement lesson](../../lessons/3-5-4/) or continue to the [branch WAN lab](../branch/).
+
+## References
+
+- [Cisco campus wireless LAN design guide](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html)
+- [Cisco Catalyst 9800 access point modes and local switching](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-17/config-guide/b_wl_17_17_cg/m-sniffer-cg.html)
+- [Cisco guide to 802.11r, 802.11k and 802.11v](https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/221671-understand-802-11r-11k-11v-fast-roams-on.html)
+- [Cisco Catalyst 9800 configuration and radio best practices](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/c9800-best-practices.html)

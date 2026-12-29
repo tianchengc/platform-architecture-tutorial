@@ -263,6 +263,7 @@
         }
       ],
       "example": "Alder Public Services runs a synthetic branch intake service. The workload lead can select a supported audit client for a single branch. Changing the shared collector to accept a new ingestion protocol changes support, monitoring and security assumptions for other workloads, so the decision goes to the architecture review board. Platform operations owns the collector after deployment.",
+      "exercise": "Draw three decision boxes for a routine app change, a shared DNS change and a temporary departure from a mandatory control. Give each an owner, the scope of their authority and one piece of evidence they would need. Then move the app change onto the shared path and identify which decision changes hands.",
       "failure": {
         "scenario": "The collector supplier emails support for a new ingestion protocol and the workload lead wants to enable it for all tenants that afternoon.",
         "decision": "Who decides, and what facts do you collect before the decision moves?",

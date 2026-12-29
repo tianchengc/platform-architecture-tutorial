@@ -17,7 +17,7 @@
     },
     {
       "label": "Read lessons and trace four diagrams",
-      "minutes": 30
+      "minutes": 45
     },
     {
       "label": "Timed design and decision exercise",
@@ -815,6 +815,7 @@
         }
       ],
       "example": "A synthetic log line contains text that resembles an instruction to use another credential. The assistant cites the source but the tool boundary prevents credential retrieval and the reviewer rejects the instruction.",
+      "exercise": "Write a two-column evidence table for the assistant’s allowed read-only task and a production change that requires an operator. Add a synthetic retrieved log that contains an apparent instruction unrelated to diagnosis. Record the source, why its content carries no authority and who verifies the safe next action.",
       "failure": {
         "scenario": "A high-confidence suggestion calls for restarting the shared resolver.",
         "decision": "Should the assistant take the action?",
@@ -1325,6 +1326,7 @@
         }
       ],
       "example": "The incident log separates the symptom, the hypothesis, tested resolver output, approved change and observed customer transaction.",
+      "exercise": "Use the incident case to write five timestamped entries for impact, hypothesis, evidence, authorized action and observed recovery. Give the hypothesis one check that could disprove it. Then say which part can close if the customer workflow recovers while the detailed failure mechanism remains unknown.",
       "failure": {
         "scenario": "Errors disappear before the team changes anything.",
         "decision": "How do you report recovery?",

@@ -1,0 +1,63 @@
+---
+title: Data centre fabrics
+description: Trace leaf–spine forwarding, VXLAN and EVPN reachability, Cisco ACI policy, and server attachment.
+template: doc
+prev: false
+next: false
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import Answer from '../../../components/Answer.astro';
+
+export const diagram = {
+  title: 'Two routed layers in Alder’s fabric',
+  alt: 'A client reaches border leaf A. Leaf A tunnels the packet to leaf B over a routed spine path. Leaf B removes the overlay header and forwards toward the service. EVPN advertises overlay reachability between leaves.',
+  mermaid: `flowchart LR
+    src["Campus client"] --> border["Border leaf A and VTEP"]
+    border -->|"Outer IP and VXLAN"| spine["Routed spine transit"]
+    spine --> leaf["Workload leaf B and VTEP"]
+    leaf -->|"Tenant forwarding"| app["Service segment"]
+    leaf -.->|"Advertise Records reachability"| border`,
+  steps: [
+    { title: 'Check the physical path', detail: 'The underlay must reach the destination tunnel endpoint and carry the encapsulated packet at the required size. Leaf–spine links provide multiple routed paths. An individual flow generally follows one hash-selected path.', focusNodes: ['border', 'spine', 'leaf'] },
+    { title: 'Check overlay reachability', detail: 'A VXLAN tunnel endpoint, or VTEP, adds and removes the overlay header. EVPN advertises reachability using BGP. The outer IP packet crosses the spine toward the destination VTEP.', focusNodes: ['border', 'spine', 'leaf'] },
+    { title: 'Check the tenant and service boundary', detail: 'The receiving leaf looks up traffic in the relevant segment or virtual routing and forwarding instance. Identify where inspection and application authorization are enforced before accepting the flow.', focusNodes: ['leaf', 'app'] },
+  ],
+};
+
+## Identify the forwarding job before the product
+
+Alder moves the Records service behind a two-spine fabric. Trace the connection from an external client to a workload leaf, then explain which control or forwarding evidence belongs to each layer.
+
+<Diagram diagram={diagram} />
+
+| Item | What it controls | What to ask for |
+| --- | --- | --- |
+| Routed underlay | IP reachability between VTEPs and available paths across spines | Route and next hop to the remote VTEP, interface health and packet size supported across the path |
+| VXLAN data plane | Encapsulation over the underlay and the VXLAN network identifier, or VNI | Capture showing the expected outer endpoints and VNI. Check bridge or routed context at both ends. |
+| EVPN control plane | BGP distribution of endpoint or prefix reachability in the deployed design | The expected MAC and IP advertisement or IP prefix, its origin and resulting forwarding entry |
+| Tenant routing | The virtual routing and forwarding instance, or VRF, isolates route tables | The tenant context used for the destination. Confirm any authorized route exchange or external handoff. |
+
+An EVPN/VXLAN fabric on Cisco Nexus can suit an estate that needs standards-based interoperation and distributed reachability. A straightforward routed leaf–spine design can suit an estate with few segmentation requirements and no Layer 2 extension needs. Compare operating skill, troubleshooting tooling and recovery before adding an overlay.
+
+Cisco ACI uses application policy objects. A VRF supplies routing context, a bridge domain describes a forwarding domain, an endpoint group classifies endpoints, and contracts can permit selected inter-group flows under the deployed policy. Identify the tenancy, group membership and policy verdict before interpreting a failed flow. Compare the ACI model with the EVPN example above using their separate configuration and operating workflows.
+
+In a Cisco UCS deployment, trace the server network adapter to the fabric interconnect and its upstream connections. The fabric interconnect is part of server attachment and managed I/O. Record which fabric and uplink carry the affected service. Confirm the physical and logical handoff to the Nexus or ACI leaf.
+
+## Make the next check
+
+The campus client reaches another workload through the same border. The underlay route to leaf B’s VTEP works. A replacement Records workload is reachable from a VM on its local leaf but fails from the campus. The border still has the previous endpoint location for the workload.
+
+Which evidence would distinguish stale overlay reachability from a filter that is blocking the new flow?
+
+<Answer>
+
+Record the source, destination, tenant context and test time. Compare the workload’s local attachment with the border’s EVPN record and forwarding entry. A record pointing to the former leaf predicts traffic encapsulated to the former VTEP. Check a fresh capture or counter at the border and receiving leaf. If traffic arrives at the new leaf in the correct context, check the relevant policy and return path. Re-run the same client test after an approved correction so the verification exercises the original boundary.
+
+</Answer>
+
+## Read further
+
+- [Cisco Nexus 9000 VXLAN BGP EVPN design and implementation guide](https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-vxlan-bgp-evpn-design-and-implementation-guide.html) · control plane and border connectivity.
+- [Cisco ACI design guide](https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-application-centric-infrastructure-design-guide.html) · policy model and endpoint groups.
+- [Networking lab overview](../)

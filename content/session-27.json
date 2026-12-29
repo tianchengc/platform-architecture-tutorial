@@ -158,7 +158,8 @@
       "prerequisites": [],
       "checklist": [
         "Name one human dependency, a development or sourcing choice, and a result that proves true coverage."
-      ]
+      ],
+      "exercise": "Choose a critical network recovery action with a single operator. Define the smallest supervised exercise and the evidence that proves a second operator can recover it."
     },
     {
       "id": "9.3.4",
@@ -239,7 +240,8 @@
       "prerequisites": [],
       "checklist": [
         "Summarize one decision and its alternatives in four sentences a sponsor can act on."
-      ]
+      ],
+      "exercise": "Write a four-sentence request for a scoped DNS pilot. Lead with the requested decision, and include an alternative, a measured acceptance condition and an owner."
     }
   ],
   "references": [

@@ -389,6 +389,7 @@
       "diagram": "cutover",
       "diagramFocus": "Find the last point when routing back is safe without reconciling new writes.",
       "example": "Alder has 40 minutes of outage. Returning and verifying the source takes 12 minutes in rehearsal, and the team sets aside 3 minutes of margin. At 25 minutes the cutover authority must either have successful pre-promotion checks or start the approved return procedure.",
+      "exercise": "Given a 40-minute window, a 12-minute rehearsed return and three minutes of margin, write the latest start time for reversal. Then add a three-minute validation step to the return and recompute the gate. Identify the decision owner and where you would record the new threshold.",
       "explain": "Calculate the decision deadline and explain how rollback changes once target writes start.",
       "references": [
         "execute",
@@ -470,6 +471,7 @@
       "diagram": "delivery",
       "diagramFocus": "In the final handoff, accept evidence a responder can reproduce.",
       "example": "Before Alder’s pilot ends, a synthetic dependency failure pages the intake operator. They locate the service dashboard, check queue age, use a scoped account and confirm a known replay. The development team observes, and the service owner signs once the escalation is independently demonstrated.",
+      "exercise": "Hand one colleague a mock alert, a dashboard identifier and the intended rollback condition. Ask them to name or perform the next safe observation from the handoff materials alone. Record the missing dependency, access path or authority if they need to call the project team.",
       "explain": "Define an operational acceptance check with a trigger, responder, evidence and escalation threshold.",
       "references": [
         "launch",
@@ -713,6 +715,7 @@
       "diagram": "cutover",
       "diagramFocus": "Mark when write authority and retirement readiness actually change.",
       "example": "Alder keeps the old attachment store read-only for two weeks while verifying download parity and scheduler logs. The storage owner confirms retention approvals, access removal and a recoverable archive before deleting the serving copy. Cost savings start after these dependencies actually clear.",
+      "exercise": "After a pilot moves to the target, list the authoritative write owner and expected read path for the first pilot cohort and for everyone else. Add an overnight reader that still queries the source. Write one exact piece of evidence that would allow that dependency to be retired.",
       "explain": "Draw a transition state with current writer, read routes, sync direction, data invariant and retirement gate.",
       "references": [
         "execute",

@@ -201,6 +201,7 @@
       "diagram": "mandate",
       "diagramFocus": "Draw the connection from a user step to two distinct infrastructure dependencies.",
       "example": "Alder takes six hours from intake acceptance to downstream availability. The application takes seconds. An export queues until a nightly transfer and one file is rejected silently. Tracking queue time and rejected IDs provides a better investment case than changing the application compute tier.",
+      "exercise": "Draw intake approval, queued export, transfer and successful downstream receipt. Mark processing time and waiting time separately. Write which two timestamps and which record identifier you would compare before recommending more compute.",
       "explain": "Map an outcome to steps, dependencies, owners, and one measure that would change the decision.",
       "references": [
         "delivery",
@@ -444,6 +445,7 @@
       "diagram": "product",
       "diagramFocus": "Follow feedback from operators back to an engineering investment.",
       "example": "Alder offers an approved intake environment with network and audit defaults. The team owns subscription vending and escalation. The intake developers still own application authorization and acceptance. Review monthly time to first approved deployment and no-override success.",
+      "exercise": "Write a first consumer request for Alder’s approved intake environment. Assign an owner for the shared capability, an owner for application authorization, and a time or outcome that proves the handoff is usable. Add one deviation your review path must handle.",
       "explain": "State the platform contract, workload team boundary, and one metric connecting the product to consumer outcomes.",
       "references": [
         "product",
@@ -525,6 +527,7 @@
       "diagram": "product",
       "diagramFocus": "Find the shared capability and show where application-level ownership remains.",
       "example": "Alder must leave a facility by June. Its first Azure environment requires controlled private connectivity, centralized logging and a tested workload approval path. It pilots a low-impact app and preserves fallback while site and identity dependencies are mapped.",
+      "exercise": "Work backward from Alder’s facility exit date. Identify one dependency that constrains timing, one landing-zone capability it needs and one small test that can prove the dependency. Draw the pilot decision gate and state what evidence would keep the legacy path active.",
       "explain": "Describe one cloud adoption driver, a shared platform control, a workload responsibility, and a measurable result.",
       "references": [
         "landing",

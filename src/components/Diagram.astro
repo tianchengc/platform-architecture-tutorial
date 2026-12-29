@@ -6,7 +6,7 @@ const { diagram, focus } = Astro.props;
   <p class="diagram-alt">{diagram.alt}</p>
   {focus && <p class="diagram-focus"><strong>Follow this part:</strong> {focus}</p>}
   <div class="walk-controls" hidden>
-    <button type="button" data-back aria-label="Previous diagram step"><span aria-hidden="true">← </span>Back</button>
+    <button type="button" data-back aria-label="Back one diagram step"><span aria-hidden="true">← </span>Back</button>
     <span data-position role="status"></span>
     <button type="button" data-next aria-label="Next diagram step">Next<span aria-hidden="true"> →</span></button>
   </div>
@@ -82,7 +82,7 @@ const { diagram, focus } = Astro.props;
     const mounted = walks.map(mountDiagram).filter((item) => item !== undefined);
     if (!mounted.length) return;
     const showError = (canvas: HTMLElement) => {
-      canvas.textContent = 'The diagram could not render. Open its source or follow the steps below.';
+      canvas.textContent = 'The diagram could not render. Follow the written steps or open the diagram source.';
       canvas.dataset.renderError = 'true';
     };
     try {

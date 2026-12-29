@@ -320,6 +320,7 @@
         }
       ],
       "example": "At peak demand of 180 requests per second, three tested replicas do 90 each under the p95 goal. One unavailable replica leaves exactly 180 capacity and no margin. Four leave three available and 270 tested capacity, if the database also copes.",
+      "exercise": "Use the Session 6 readiness case. Compare capacity and required reserve with one failed replica at 180 requests per second. Name one measurement that would support adding a replica and one that would instead send you to the database or storage team.",
       "failure": {
         "scenario": "p95 doubles while average CPU stays low. Storage queue time rises only on the writer.",
         "decision": "Do you add a faster CPU or inspect I/O and write batching first?",
@@ -506,6 +507,7 @@
         }
       ],
       "example": "Use disks for a Windows guest, an SMB share for existing operator workflows, and object storage for the API’s generated exports. A cold archive tier is for infrequent access after you verify retrieval time against the need.",
+      "exercise": "Choose an interface for a database that expects a disk, a workflow whose users share and lock files, and a service that retrieves immutable exports by key. For each one name the access operation that drives the choice, then choose a small workload sample that would test the decision.",
       "failure": {
         "scenario": "A file-copy job succeeded, but two operators now overwrite one another’s changes.",
         "decision": "Did the destination preserve the application’s file-locking and share semantics?",
@@ -1150,6 +1152,7 @@
         }
       ],
       "example": "Alder migrates a supported VMware batch VM for a rehearsal into an isolated Azure network. It performs a dry batch run with outbound integrations disabled, verifies a sample output and leaves source production authority untouched.",
+      "exercise": "Sketch the active writer before rehearsal, at the promotion gate and after the first confirmed target write. At each point mark what data a return procedure must preserve and who can authorize it. Compare the recovery steps before and after target writes begin.",
       "failure": {
         "scenario": "Final migration to Azure succeeded, and orders were accepted at the target before the source was considered for rollback.",
         "decision": "Can you turn the old VM back on and redirect writes?",

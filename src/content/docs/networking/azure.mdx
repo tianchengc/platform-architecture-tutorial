@@ -1,0 +1,69 @@
+---
+title: Private access and failover in Azure
+description: Prove private DNS, forward and return routing, and the failure domains of Azure hybrid connectivity.
+template: doc
+prev: false
+next: false
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import Answer from '../../../components/Answer.astro';
+
+export const diagram = {
+  title: 'Alder’s hybrid name lookup and application path',
+  alt: 'The branch resolver forwards a DNS query to the permitted Azure inbound endpoint. Separately, the branch client sends HTTPS via a customer edge, a hybrid gateway, inspection and a private endpoint. ExpressRoute and VPN are alternate connection paths in this design.',
+  mermaid: `flowchart LR
+    client["Branch client"]
+    client -.->|"Name query"| dns["Branch resolver"]
+    dns -.-> resolver["Azure Resolver inbound endpoint"]
+    resolver -.-> zone["Private DNS zone"]
+    client -->|"HTTPS"| edge["Customer WAN edge"]
+    edge --> er["ExpressRoute private peering"]
+    edge --> vpn["Site-to-site VPN"]
+    er --> hub["Azure hub routing and inspection"]
+    vpn --> hub
+    hub --> pe["Spoke private endpoint"]
+    pe --> svc["Managed service"]`,
+  steps: [
+    { title: 'Resolve from the actual branch', detail: 'The resolver handles the name lookup. Record the resolver, the private answer and the path used to obtain it. A correct answer supplies the destination for a separate HTTPS connection.', focusNodes: ['client', 'dns', 'resolver', 'zone'] },
+    { title: 'Follow the selected private path', detail: 'Inspect the on-premises route, Azure gateway and effective routing at the relevant network interfaces. Confirm whether the packet crosses the intended inspection point.', focusNodes: ['client', 'edge', 'er', 'hub', 'pe', 'svc'] },
+    { title: 'Prove the return and fallback', detail: 'Check the selected reply path and stateful enforcement. Rehearse a failure and verify a new HTTPS session over the surviving connection before accepting the design.', focusNodes: ['edge', 'vpn', 'hub', 'pe', 'svc'] },
+  ],
+};
+
+## Review one name and one workflow
+
+Alder uses ExpressRoute private peering for the primary path and a separate site-to-site VPN over a distinct Internet service for the fallback. A Border Gateway Protocol (BGP) session can advertise reachable prefixes. Effective route selection and policy still determine whether a particular request succeeds.
+
+<Diagram diagram={diagram} />
+
+| Boundary | Record before accepting the design |
+| --- | --- |
+| Name resolution | Query the actual branch resolver for the service’s normal name. Confirm the intended alias and private IP. Verify forwarding, zone links and the permitted path to the Azure inbound resolver. |
+| Network path | Record the selected prefix and next hop in both directions. Check peering, transit and inspection for the actual path. More-specific routes can defeat the intended placement even if a broader route is configured. |
+| Private endpoint and identity | Confirm the endpoint connection and correct target subresource. Then verify TLS using the expected hostname and the application response under an authorized identity. Test public exposure separately for services that support disabling or restricting it. |
+| Failover | Identify common customer edges, circuits, providers, gateways, power and conduits. Confirm that the backup is independent where it needs to be and sized for required workflows. Exercise loss of the primary path and measure convergence and service recovery. |
+
+ExpressRoute can provide private provider connectivity and committed capacity depending on the service arrangement. Plan encryption separately according to workload requirements. A site-to-site VPN uses IPsec over the chosen transport and is often a smaller deployment, with a different performance and operating envelope. Compare measured service performance and recovery, plus costs for the circuit, provider connection, gateways, data movement and operations.
+
+## Make the next check
+
+An approved test VM in the production spoke can reach the private endpoint at `10.80.20.14`. The branch client `10.64.10.23` gets the right DNS answer. The branch packet passes through an Azure Firewall network rule that preserves the original source address. The client never receives a reply. On the inspected return segment, the expected `10.64.0.0/16` route points toward inspection. A learned `10.64.10.0/24` points straight toward the gateway.
+
+Which route would you expect to win, and what would prove the return packet followed it?
+
+<Answer>
+
+Check which routes are actually present at the Azure forwarding boundary used by the reply. Given those effective routes, the more-specific `10.64.10.0/24` wins. That can send the reply to the gateway without the intended stateful inspection. Compare the same connection’s listener and firewall evidence, with timestamps and exact addresses and ports, against the effective route and next hop. Verify whether the reply was emitted and where it is next observed. After an approved correction, repeat the branch test and confirm both directions and the authorized application result.
+
+</Answer>
+
+Confirm the observed source address when tracing a reply. Azure Firewall application rules translate the source through the proxy. [Azure Firewall source NAT behavior](https://learn.microsoft.com/en-us/azure/firewall/snat-private-range)
+
+## Read further
+
+- [Microsoft Azure hub-spoke topology](https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke) · topology and gateway transit.
+- [Microsoft Azure virtual network traffic routing](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview) · route sources and selection.
+- [Microsoft Azure Private Endpoint DNS integration](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns-integration) · on-premises resolution patterns.
+- [Microsoft ExpressRoute disaster recovery design](https://learn.microsoft.com/en-us/azure/expressroute/designing-for-disaster-recovery-with-expressroute-privatepeering) · shared risks and circuit diversity.
+- [Networking lab overview](../)

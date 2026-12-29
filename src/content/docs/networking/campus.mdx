@@ -1,0 +1,80 @@
+---
+title: Design and verify resilient campus switching
+description: Walk one Catalyst campus topology through a trunk fault, member failure, gateway takeover, and congestion.
+template: doc
+prev: false
+next: false
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import Answer from '../../../components/Answer.astro';
+
+export const campus = {
+  title: 'Alder’s staff VLAN across a redundant access block',
+  alt: 'A client attaches through a VLAN 10 access port. The access switch reaches distribution A on a two-member LACP port channel and can reach distribution B over a separate trunk. The distribution switches share a VLAN 10 interconnect and both have an uplink to the routed core. Distribution A is the initial spanning-tree root and active first-hop router.',
+  mermaid: [
+    'flowchart LR',
+    '  laptop["Staff laptop"] -->|"Access VLAN 10"| access["Access switch"]',
+    '  access -->|"Port-channel 1 · two links"| dista["Distribution A · active gateway"]',
+    '  access -.->|"Separate trunk · initially alternate"| distb["Distribution B · standby gateway"]',
+    '  dista ---|"VLAN 10 interconnect"| distb',
+    '  dista -->|"Routed link"| core["Campus core"]',
+    '  distb -->|"Routed link"| core',
+  ].join('\n'),
+  steps: [
+    {
+      title: 'Give VLAN 10 a clear path',
+      detail: 'The access port classifies an ordinary untagged staff frame into VLAN 10. The upstream 802.1Q trunks carry the VLAN with tags in this design.',
+      focusNodes: ['laptop', 'access', 'dista'],
+    },
+    {
+      title: 'Make a loop-free Layer 2 topology',
+      detail: 'For VLAN 10, distribution A is the root. The port channel is the access switch’s initial root port. The independent backup trunk has an alternate port on the access switch and initially discards VLAN 10 traffic.',
+      focusNodes: ['access', 'dista', 'distb'],
+    },
+    {
+      title: 'Keep the first-hop address stable',
+      detail: 'The host uses the shared virtual gateway at 192.0.2.1. Distribution A initially forwards for it. Distribution B can take over, provided the access path and its routed upstream both work.',
+      focusNodes: ['dista', 'distb', 'core'],
+    },
+  ],
+};
+
+**14 minutes** · 5 to trace normal forwarding, 5 to diagnose a degraded state, and 4 to defend your design.
+
+Alder’s staff VLAN 10 uses `192.0.2.0/26`. Distribution A and B have switch virtual interface (SVI) addresses `192.0.2.2` and `192.0.2.3`. Hosts use virtual gateway `192.0.2.1`. Guest traffic is in a separate VLAN with its own policy and forwarding checks.
+
+<Diagram diagram={campus} />
+
+## Separate the three recovery mechanisms
+
+| Mechanism | What it protects | What to verify on these devices |
+| --- | --- | --- |
+| Rapid Spanning Tree Protocol (RSTP), here tracked per VLAN with Rapid PVST+ | Chooses a loop-free Layer 2 topology. On this access switch, an alternate port can become eligible to forward when the path toward the root fails. | Read `show spanning-tree vlan 10`. Compare root bridge, root port, alternate port and forwarding state at both ends. Check VLAN allowance and per-VLAN state even when an uplink is physically up. |
+| Link Aggregation Control Protocol (LACP) | Negotiates eligible parallel links into an EtherChannel. If one member fails, the bundle can remain up on the remaining eligible members, subject to its minimum-links policy. | Compare `show etherchannel summary`, member state and errors at both ends. Validate speed, trunk settings, member consistency and surviving capacity. Across independent switches, separate bundles are required unless the receiving design presents a supported shared aggregation system. |
+| Hot Standby Router Protocol (HSRP) or Virtual Router Redundancy Protocol (VRRP) | Lets routers on the same subnet share a gateway address. The serving router can change while endpoints keep that gateway. | Confirm active or standby state, shared VLAN reachability, and a working route beyond the serving router. In this HSRP lab, `show standby brief` identifies the active device. Check the tracking policy for an upstream-only failure. |
+
+A trunk follows its configured allowed VLAN list. A native VLAN can handle untagged traffic on an 802.1Q trunk, depending on platform configuration. Verify the native VLAN and tagging settings on both ends. Give each layer of redundancy its own expected behavior, test and owner.
+
+### Reserve headroom where contention occurs
+
+Alder’s access block sends a peak of **1.4 Gb/s** toward Port-channel 1, which consists of two 1 Gb/s physical links. With both members available, hardware typically hashes traffic across them. A single flow generally follows one member, and traffic can be unevenly distributed. Losing one member leaves at most **1 Gb/s line rate**. That is below the offered peak before overhead and bursts.
+
+Quality of service (QoS) can classify traffic and map trusted Differentiated Services Code Point (DSCP) values to queues at a congested egress. Give approved voice traffic a bounded priority treatment and measure drops, delay and quality for each class. Size the surviving link for the accepted demand and define which traffic can queue or shed load. A QoS policy changes the order in which traffic is served within available capacity.
+
+## Choose the first intervention
+
+One member of Port-channel 1 goes down. The remaining member carries the bundle. The staff gateway and test HTTPS handshake still work, but calls break up whenever backups resume. The active gateway and spanning-tree root are still distribution A. Which hypothesis fits, what would you measure, and when would you choose routed access instead?
+
+<Answer label="Reveal the design review">
+  <p>Start with capacity and egress queue drops on the surviving member. Compare interface state, class counters, packet loss and call delay with the backup schedule under measured demand. Keep gateway and spanning-tree evidence as controls. The usable design is one that meets the voice objective during a member failure, whether by adding capacity, scheduling backup demand or using bounded priority treatment. Routed access can constrain Layer 2 failure domains to individual closets and provide Layer 3 convergence, while applications that need VLAN extension may need a different placement or additional design work. Test a complete bundle or gateway loss separately.</p>
+</Answer>
+
+Compare the placement of access, distribution and core in [device roles from campus to workload](../../lessons/3-5-1/), then apply the same boundary checks to [routing](../routing/).
+
+## References
+
+- [Cisco campus LAN and wireless LAN design guide](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html)
+- [Cisco Catalyst 9300 EtherChannel configuration guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/lyr2/b_1717_lyr2_9300_cg/configuring_etherchannels.html)
+- [Cisco Catalyst 9300 HSRP configuration guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/ip/b_1717_ip_9300_cg/configuring___hsrp.html)
+- [Cisco Catalyst 9300 QoS configuration guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/qos/b_1717_qos_9300_cg.html)

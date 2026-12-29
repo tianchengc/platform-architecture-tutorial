@@ -180,7 +180,8 @@
       "prerequisites": [],
       "checklist": [
         "Name who can propose, approve, run and stop the change. Point to where the real user evidence comes from."
-      ]
+      ],
+      "exercise": "Sketch an approved partner pilot with one target device, temporary access, and an independent service check. Identify who can authorize expanding the scope."
     },
     {
       "id": "2.3.1",
@@ -265,7 +266,8 @@
       "prerequisites": [],
       "checklist": [
         "Sketch a three-wave roadmap and explain which checks are hard gates and why."
-      ]
+      ],
+      "exercise": "Place inventory, a recovery rehearsal, contract commitment and the first rollout wave on a dependency diagram. Circle the evidence gate before an irreversible decision."
     },
     {
       "id": "2.3.2",
@@ -350,7 +352,8 @@
       "prerequisites": [],
       "checklist": [
         "In one minute, give a decision request and name the assumption most likely to reverse the cost-only ranking."
-      ]
+      ],
+      "exercise": "Sketch a three-year comparison for keeping or replacing 24 devices. Give both options the same boundary and mark one uncertain cost that could reverse your decision."
     },
     {
       "id": "2.3.3",
@@ -435,7 +438,8 @@
       "prerequisites": [],
       "checklist": [
         "Describe the evidence that makes a debt entry worth putting on a roadmap."
-      ]
+      ],
+      "exercise": "Write one debt item for an unsupported edge device. Include observed service impact, the owner, a retirement trigger and the evidence that would close the item."
     }
   ],
   "references": [

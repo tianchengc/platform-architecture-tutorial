@@ -193,7 +193,8 @@
       "prerequisites": [],
       "checklist": [
         "Explain the incident, change, problem and service-level decisions for the same login failure."
-      ]
+      ],
+      "exercise": "Put restoration, root-cause review and permanent repair on one timeline. Assign an owner and observable completion to each decision."
     },
     {
       "id": "7.3.6",
@@ -279,7 +280,8 @@
       "prerequisites": [],
       "checklist": [
         "Give the proof you require before accepting on-call ownership from the delivery team."
-      ]
+      ],
+      "exercise": "Write three handover checks the receiving operator must perform. Cover a service alert, approved diagnostics access and a provider escalation."
     }
   ],
   "references": [

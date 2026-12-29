@@ -188,7 +188,8 @@
       "prerequisites": [],
       "checklist": [
         "Walk one request and one failure through the logical and deployment views, naming who observes each."
-      ]
+      ],
+      "exercise": "Draw the same Records request twice. Show the workflow and trust boundaries in the logical view, then place the resolver, private endpoint, and policy in the deployed view."
     },
     {
       "id": "2.1.3",
@@ -269,7 +270,8 @@
       "prerequisites": [],
       "checklist": [
         "Write a testable latency, access or recovery requirement with a failure signal and acceptance owner."
-      ]
+      ],
+      "exercise": "Rewrite “recovery should be fast” as an acceptance check for a failed branch link. State the affected workflows, measurement start and end, and evidence owner."
     },
     {
       "id": "2.1.4",
@@ -355,7 +357,8 @@
       "prerequisites": [],
       "checklist": [
         "Choose one requirement and illustrate it as a standard, reference diagram and supported block."
-      ]
+      ],
+      "exercise": "Draft a private-access standard, a preferred implementation pattern, and a reusable template check. Identify which artifact a team would change if its operating model differs."
     },
     {
       "id": "2.2.3",
@@ -436,7 +439,8 @@
       "prerequisites": [],
       "checklist": [
         "Classify a design’s blast radius and explain what evidence and authority it needs."
-      ]
+      ],
+      "exercise": "Two releases each remove half of a shared fallback. Decide who reviews them together and name one outcome the combined rehearsal must prove."
     },
     {
       "id": "2.2.6",
@@ -517,7 +521,8 @@
       "prerequisites": [],
       "checklist": [
         "Describe how you would turn a recurring issue into a tested pattern and an approved change."
-      ]
+      ],
+      "exercise": "Turn one office-hours finding about DNS drift into a reusable example. Identify the reviewer, how to test the proposed standard, and where to record the decision."
     },
     {
       "id": "2.2.7",
@@ -598,7 +603,8 @@
       "prerequisites": [],
       "checklist": [
         "Contrast what the automated check proves with which risk remains for a delegated reviewer."
-      ]
+      ],
+      "exercise": "Draft one control a pipeline can evaluate from a request and one that needs a reviewer to inspect runtime evidence. Name the owner for failures in each case."
     }
   ],
   "references": [
