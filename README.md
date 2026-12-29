@@ -2,9 +2,32 @@
 
 <!-- cspell:words Kokoro NumPy ONNX Misaki spaCy safetensors espeakng phonemizer num2words -->
 
-An interactive tutorial for engineers learning to design and operate hybrid infrastructure. The 12 fast-track and 18 in-depth sessions cover the 173 topics in the knowledge map. Eight networking field labs add practice with campus, branch, data centre and Azure forwarding decisions. Examples use synthetic organizations, workloads, identifiers and numbers.
+An interactive course for software, platform, and infrastructure engineers growing into architecture roles. Practise tracing systems, diagnosing failures from evidence, and explaining design trade-offs in a review.
 
-## Run locally
+**[Open the free course](https://tianchengc.github.io/platform-architecture-tutorial/)** in your browser. No account or local setup required.
+
+## What you’ll learn
+
+The course has **12 fast-track sessions, 18 in-depth sessions, 173 captioned lesson videos, and 8 enterprise networking field labs**. Lessons use synthetic cases, interactive diagrams, worked examples, and questions with answers you can reveal after trying them.
+
+| Area | What you’ll practise |
+| --- | --- |
+| [Architecture practice and governance](https://tianchengc.github.io/platform-architecture-tutorial/sessions/1/) | Turn an ambiguous request into a design decision, document trade-offs, and defend the decision in a review. |
+| [Infrastructure and enterprise networking](https://tianchengc.github.io/platform-architecture-tutorial/networking/) | Trace packets through Cisco campus, wireless, branch WAN, and data centre networks. Connect the network path to compute, storage, and hybrid workload design. |
+| [Azure and hybrid cloud](https://tianchengc.github.io/platform-architecture-tutorial/sessions/2/) | Design landing zones and reason through governance, identity, private connectivity, and migration. |
+| [Infrastructure as code and platform engineering](https://tianchengc.github.io/platform-architecture-tutorial/sessions/23/) | Plan versioned infrastructure changes, review pipeline controls, and diagnose drift. |
+| [Security, resilience, and operations](https://tianchengc.github.io/platform-architecture-tutorial/sessions/7/) | Choose security controls, rehearse recovery, and connect monitoring and audit evidence to operating decisions. |
+| [Delivery, commercial decisions, and capstones](https://tianchengc.github.io/platform-architecture-tutorial/sessions/29/) | Plan migrations, evaluate supplier and cost trade-offs, and defend an end-to-end design in a worked case. |
+
+## Where to start
+
+- **Follow the course in order.** [Start Session 1](https://tianchengc.github.io/platform-architecture-tutorial/sessions/1/) to work through a decision from requirements to evidence.
+- **Try a sample lesson.** [Follow a request from campus access to a workload](https://tianchengc.github.io/platform-architecture-tutorial/lessons/3-5-1/) with a captioned video, diagram, and a troubleshooting exercise.
+- **Find a specific topic.** [Browse the curriculum checklist](https://tianchengc.github.io/platform-architecture-tutorial/curriculum/) or [pick a networking lab](https://tianchengc.github.io/platform-architecture-tutorial/networking/).
+
+## Develop and contribute
+
+Astro and Starlight turn session JSON and MDX into static pages. Shared Astro components handle the lesson layout, media, and navigation. Browser scripts run the interactive exercises and save self-check progress on the device.
 
 Use Node.js 24. The minimum supported version is 22.23.4.
 
@@ -14,23 +37,9 @@ npm run dev
 npm run check
 ```
 
-Serve the production build with `npm run preview`. GitHub project Pages typically uses a repository subpath. Set `TUTORIAL_SITE` to the origin and `TUTORIAL_BASE` to the subpath to preview that build.
+Run `npm run check` to build and validate the site, then `npm run preview` to serve that build locally. Set `TUTORIAL_SITE` to the origin and `TUTORIAL_BASE` to the repository subpath when previewing a GitHub project Pages build.
 
-## Framework choice
-
-| Framework | Fit |
-| --- | --- |
-| Astro Starlight | Automatic static Pagefind search, dark mode, nested sidebar, MDX and Astro components. The quiz, Mermaid walk, flashcards and checklist use small browser scripts on static pages. |
-| Docusaurus | Nested sidebars, dark mode, MDX, Mermaid integration and React extensions. For offline static search it needs a community adapter, while its first-party search integration uses Algolia. Its versioned documentation features suit versioned products. |
-| Material for MkDocs | Built-in search, theme palettes and Markdown diagrams. Quiz, browser state and step controls would use additional custom JavaScript and templates alongside the Python toolchain. |
-
-Starlight supplies the documentation shell and search. Session JSON uses a shared, checked page template. Browser code runs only for controls on the page.
-
-- [Starlight sidebar](https://starlight.astro.build/guides/sidebar/)
-- [Docusaurus search](https://docusaurus.io/docs/search)
-- [Material for MkDocs search](https://squidfunk.github.io/mkdocs-material/setup/setting-up-site-search/)
-
-## Add or review content
+### Add or review content
 
 Copy the structure of an existing file in `content/`. Each session lists its lessons in teaching order. Each lesson includes its own mechanism, diagram focus, worked example, failure decision, five review questions, sources and checklist. Use stable curriculum IDs from `content/curriculum.json`. Use the diagram component for text-based flows and provide a readable text equivalent. The site builds session and lesson routes from the JSON.
 
@@ -42,7 +51,7 @@ The dependency overrides select patched releases for SVG selectors and math rend
 
 The Pages workflow deploys a successful build from the default branch. Configure GitHub Pages to use GitHub Actions. The nightly merge workflow accepts a same-repository nightly pull request whose checks pass and whose changed files belong to the named session. It dispatches the Pages deployment after merging.
 
-## Lecture video and session audio
+### Lecture video and session audio
 
 Each lesson includes a short video, English captions and a transcript. Videos use the lesson content and diagrams, with worked cases and a pause before the diagnostic answer. Session audio follows two synthetic presenters through a worked example and recall prompts.
 
@@ -62,5 +71,7 @@ To review a single lesson, pass `--only 3-5-7` to both commands and `--preview` 
 On Apple Silicon, give the narration command `--backend mlx --processes 1 --model-file kokoro-v1_0.safetensors` with a local [Kokoro MLX checkpoint](https://huggingface.co/mlx-community/Kokoro-82M-bf16/tree/a71e4d38b236d968966a2002c4c895dbd12b1c3c). The checkpoint directory needs `config.json`, `kokoro-v1_0.safetensors` and the `af_heart` and `am_michael` voice files in `voices/`. The checkpoint file’s SHA-256 is `4e9ecdf03b8b6cf906070390237feda473dc13327cb8d56a43deaa374c02acd8`.
 
 Install `mlx-audio==0.6.13`, `misaki==0.9.4`, `spacy==3.8.21`, `espeakng-loader==0.2.4`, `phonemizer-fork==3.3.2` and `num2words==0.5.14` in the narration environment for this backend. Install the [small English spaCy model](https://github.com/explosion/spacy-models/releases/tag/en_core_web_sm-3.8.0) so pronunciation can run locally.
+
+## License
 
 Tutorial content is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Application and lab code use the MIT license in [LICENSE](./LICENSE).
