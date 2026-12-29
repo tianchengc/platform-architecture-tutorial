@@ -1,0 +1,38 @@
+name: Report an issue or suggest an improvement
+description: Share a lesson correction, playback problem, site or lab bug, or learning suggestion.
+body:
+  - type: markdown
+    attributes:
+      value: This report will be public. Use synthetic examples and remove credentials and private information from any evidence you share.
+
+  - type: dropdown
+    id: report-type
+    attributes:
+      label: Report type
+      options:
+        - Lesson or reference correction
+        - Video playback or accessibility
+        - Site or lab problem
+        - Learning suggestion
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Where did you see it?
+      description: Share the public page URL and, if helpful, the lesson ID, heading, or video timestamp.
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What should change?
+      description: Describe what you observed and what you expected, or explain what you would like to learn.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence
+      description: Add a public source for a factual correction or steps to reproduce a technical problem. Include the browser or device if it helps.
