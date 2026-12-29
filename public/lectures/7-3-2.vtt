@@ -1,73 +1,154 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.875
-<v Maya>Maya: Pick telemetry that answers a question about impact and mechanism.</v>
+00:00:00.000 --> 00:00:03.021 line:88%
+<v Maya>Maya: Pick telemetry that answers a question</v>
 
-00:00:05.225 --> 00:00:11.575
-<v Rowan>Rowan: Alerting and dashboards cost attention. Design them around actions somebody can take.</v>
+00:00:03.021 --> 00:00:04.875 line:88%
+<v Maya>about impact and mechanism.</v>
 
-00:00:11.925 --> 00:00:16.975
-<v Rowan>Metric. A numerical measurement aggregated or sampled over time.</v>
+00:00:05.225 --> 00:00:08.435 line:88%
+<v Rowan>Rowan: Alerting and dashboards cost attention.</v>
 
-00:00:17.325 --> 00:00:24.680
-<v Rowan>Start with outcome and population, then narrow with a trace and inspect contextual logs. Agree when</v>
+00:00:08.435 --> 00:00:11.575 line:88%
+<v Rowan>Design them around actions somebody can take.</v>
 
-00:00:24.680 --> 00:00:32.108
-<v Rowan>sampling, clock skew or a missing signal may bias the conclusion. Use bounded labels for metrics and</v>
+00:00:11.925 --> 00:00:15.532 line:88%
+<v Rowan>Metric. A numerical measurement aggregated or</v>
 
-00:00:32.108 --> 00:00:35.600
+00:00:15.532 --> 00:00:16.975 line:88%
+<v Rowan>sampled over time.</v>
+
+00:00:17.325 --> 00:00:20.813 line:88%
+<v Rowan>Start with outcome and population, then narrow</v>
+
+00:00:20.813 --> 00:00:22.632 line:88%
+<v Rowan>with a trace and inspect</v>
+
+00:00:22.632 --> 00:00:24.680 line:88%
+<v Rowan>contextual logs. Agree when</v>
+
+00:00:24.680 --> 00:00:28.015 line:88%
+<v Rowan>sampling, clock skew or a missing signal may</v>
+
+00:00:28.015 --> 00:00:30.441 line:88%
+<v Rowan>bias the conclusion. Use bounded</v>
+
+00:00:30.441 --> 00:00:32.108 line:88%
+<v Rowan>labels for metrics and</v>
+
+00:00:32.108 --> 00:00:35.600 line:88%
 <v Rowan>retain a trace or request ID in controlled logs</v>
 
-00:00:35.600 --> 00:00:39.175
+00:00:35.600 --> 00:00:39.175 line:88%
 <v Rowan>instead of making each ID a metric label.</v>
 
-00:00:39.525 --> 00:00:41.550
+00:00:39.525 --> 00:00:41.550 line:88%
 <v Maya>Maya: What should your alert supply?</v>
 
-00:00:41.900 --> 00:00:48.830
-<v Rowan>Rowan: Service metrics. Fast impact and trend detection. Here's the trade-off. Aggregation can hide</v>
+00:00:41.900 --> 00:00:45.115 line:88%
+<v Rowan>Rowan: Service metrics. Fast impact and trend</v>
 
-00:00:48.830 --> 00:00:53.575
-<v Rowan>individuals. When does it fit? Alerting and capacity decisions.</v>
+00:00:45.115 --> 00:00:47.401 line:88%
+<v Rowan>detection. Here's the trade-off.</v>
 
-00:00:53.925 --> 00:01:01.561
-<v Rowan>Trace plus selected logs. Shows where work waited and why. Here's the trade-off. Sampling, privacy and</v>
+00:00:47.401 --> 00:00:48.830 line:88%
+<v Rowan>Aggregation can hide</v>
 
-00:01:01.561 --> 00:01:07.775
-<v Rowan>ingestion cost. When does it fit? Debugging specific failures and verifying design.</v>
+00:00:48.830 --> 00:00:52.121 line:88%
+<v Rowan>individuals. When does it fit? Alerting and</v>
 
-00:01:08.125 --> 00:01:17.260
-<v Rowan>The 95th percentile latency rises from 430 ms to 1.8 s after 09:00. Failed request traces show a long</v>
+00:00:52.121 --> 00:00:53.575 line:88%
+<v Rowan>capacity decisions.</v>
 
-00:01:17.260 --> 00:01:26.667
-<v Rowan>storage wait, then a storage log reports queue pressure. A controlled reversal reduces both. Correlation</v>
+00:00:53.925 --> 00:00:57.132 line:88%
+<v Rowan>Trace plus selected logs. Shows where work</v>
 
-00:01:26.667 --> 00:01:30.375
+00:00:57.132 --> 00:00:59.958 line:88%
+<v Rowan>waited and why. Here's the trade-off.</v>
+
+00:00:59.958 --> 00:01:01.561 line:88%
+<v Rowan>Sampling, privacy and</v>
+
+00:01:01.561 --> 00:01:04.820 line:88%
+<v Rowan>ingestion cost. When does it fit? Debugging</v>
+
+00:01:04.820 --> 00:01:07.775 line:88%
+<v Rowan>specific failures and verifying design.</v>
+
+00:01:08.125 --> 00:01:12.554 line:88%
+<v Rowan>The 95th percentile latency rises from 430 ms to</v>
+
+00:01:12.554 --> 00:01:15.599 line:88%
+<v Rowan>1.8 s after 09:00. Failed request</v>
+
+00:01:15.599 --> 00:01:17.260 line:88%
+<v Rowan>traces show a long</v>
+
+00:01:17.260 --> 00:01:21.502 line:88%
+<v Rowan>storage wait, then a storage log reports queue</v>
+
+00:01:21.502 --> 00:01:24.361 line:88%
+<v Rowan>pressure. A controlled reversal</v>
+
+00:01:24.361 --> 00:01:26.667 line:88%
+<v Rowan>reduces both. Correlation</v>
+
+00:01:26.667 --> 00:01:30.375 line:88%
 <v Rowan>alone supported the hypothesis, while the</v>
 
-00:01:30.375 --> 00:01:33.400
+00:01:30.375 --> 00:01:33.400 line:88%
 <v Rowan>reversal added causal evidence.</v>
 
-00:01:33.950 --> 00:01:40.850
-<v Maya>Maya: A dashboard has nine failing infrastructure checks but every valid user probe succeeds within target.</v>
+00:01:33.950 --> 00:01:36.184 line:88%
+<v Maya>Maya: A dashboard has nine failing</v>
 
-00:01:41.200 --> 00:01:43.025
+00:01:36.184 --> 00:01:39.339 line:88%
+<v Maya>infrastructure checks but every valid user probe</v>
+
+00:01:39.339 --> 00:01:40.850 line:88%
+<v Maya>succeeds within target.</v>
+
+00:01:41.200 --> 00:01:43.025 line:88%
 <v Maya>What should page the team?</v>
 
-00:01:47.525 --> 00:01:55.171
-<v Rowan>Rowan: Treat the checks as warning or diagnosis unless they signal credible harm ahead. Keep paging focused on</v>
+00:01:47.525 --> 00:01:50.852 line:88%
+<v Rowan>Rowan: Treat the checks as warning or diagnosis</v>
 
-00:01:55.171 --> 00:01:59.625
-<v Rowan>user symptoms or a validated prediction with a clear action.</v>
+00:01:50.852 --> 00:01:53.613 line:88%
+<v Rowan>unless they signal credible harm ahead.</v>
 
-00:01:59.975 --> 00:02:04.700
-<v Maya>Maya: A trace says the slow step is at a dependency. Is root cause proven?</v>
+00:01:53.613 --> 00:01:55.171 line:88%
+<v Rowan>Keep paging focused on</v>
 
-00:02:05.050 --> 00:02:11.250
-<v Rowan>Rowan: No. Validate surrounding load, sampling and evidence from the dependency itself.</v>
+00:01:55.171 --> 00:01:58.115 line:88%
+<v Rowan>user symptoms or a validated prediction</v>
 
-00:02:11.600 --> 00:02:16.325
-<v Rowan>Metrics show how much behavior changes across a population.</v>
+00:01:58.115 --> 00:01:59.625 line:88%
+<v Rowan>with a clear action.</v>
 
-00:02:16.675 --> 00:02:23.000
-<v Maya>Maya: Give one precise troubleshooting question for each signal and one example of misleading telemetry.</v>
+00:01:59.975 --> 00:02:02.564 line:88%
+<v Maya>Maya: A trace says the slow step is at a</v>
+
+00:02:02.564 --> 00:02:04.700 line:88%
+<v Maya>dependency. Is root cause proven?</v>
+
+00:02:05.050 --> 00:02:08.366 line:88%
+<v Rowan>Rowan: No. Validate surrounding load, sampling</v>
+
+00:02:08.366 --> 00:02:11.250 line:88%
+<v Rowan>and evidence from the dependency itself.</v>
+
+00:02:11.600 --> 00:02:14.696 line:88%
+<v Rowan>Metrics show how much behavior changes</v>
+
+00:02:14.696 --> 00:02:16.325 line:88%
+<v Rowan>across a population.</v>
+
+00:02:16.675 --> 00:02:19.589 line:88%
+<v Maya>Maya: Give one precise troubleshooting question</v>
+
+00:02:19.589 --> 00:02:21.698 line:88%
+<v Maya>for each signal and one example of</v>
+
+00:02:21.698 --> 00:02:23.000 line:88%
+<v Maya>misleading telemetry.</v>

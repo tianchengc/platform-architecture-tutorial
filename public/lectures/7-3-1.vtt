@@ -1,76 +1,169 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.050
-<v Maya>Maya: Measure the customer outcome and use the budget to make an operating decision.</v>
+00:00:00.000 --> 00:00:02.799 line:88%
+<v Maya>Maya: Measure the customer outcome and use the</v>
 
-00:00:05.400 --> 00:00:12.284
-<v Rowan>Rowan: These terms answer different decisions. A dashboard number without a scope cannot settle whether a</v>
+00:00:02.799 --> 00:00:05.050 line:88%
+<v Maya>budget to make an operating decision.</v>
 
-00:00:12.284 --> 00:00:13.900
+00:00:05.400 --> 00:00:08.608 line:88%
+<v Rowan>Rowan: These terms answer different decisions. A</v>
+
+00:00:08.608 --> 00:00:10.747 line:88%
+<v Rowan>dashboard number without a scope</v>
+
+00:00:10.747 --> 00:00:12.284 line:88%
+<v Rowan>cannot settle whether a</v>
+
+00:00:12.284 --> 00:00:13.900 line:88%
 <v Rowan>service met its target.</v>
 
-00:00:14.250 --> 00:00:22.225
-<v Rowan>SLI. Service level indicator, such as the fraction of eligible intake attempts acknowledged correctly.</v>
+00:00:14.250 --> 00:00:17.520 line:88%
+<v Rowan>SLI. Service level indicator, such as the</v>
 
-00:00:22.575 --> 00:00:29.968
-<v Rowan>Count successful eligible events over all eligible events at a representative boundary. Set the target</v>
+00:00:17.520 --> 00:00:20.391 line:88%
+<v Rowan>fraction of eligible intake attempts</v>
 
-00:00:29.968 --> 00:00:37.361
-<v Rowan>and window before an incident. Use consumption and burn to make agreed release, monitoring or capacity</v>
+00:00:20.391 --> 00:00:22.225 line:88%
+<v Rowan>acknowledged correctly.</v>
 
-00:00:37.361 --> 00:00:40.550
+00:00:22.575 --> 00:00:25.606 line:88%
+<v Rowan>Count successful eligible events over all</v>
+
+00:00:25.606 --> 00:00:28.194 line:88%
+<v Rowan>eligible events at a representative</v>
+
+00:00:28.194 --> 00:00:29.968 line:88%
+<v Rowan>boundary. Set the target</v>
+
+00:00:29.968 --> 00:00:33.369 line:88%
+<v Rowan>and window before an incident. Use consumption</v>
+
+00:00:33.369 --> 00:00:35.734 line:88%
+<v Rowan>and burn to make agreed release,</v>
+
+00:00:35.734 --> 00:00:37.361 line:88%
+<v Rowan>monitoring or capacity</v>
+
+00:00:37.361 --> 00:00:40.550 line:88%
 <v Rowan>decisions. Record agreement terms separately</v>
 
-00:00:40.550 --> 00:00:44.950
-<v Rowan>because they may measure a different population or time window.</v>
+00:00:40.550 --> 00:00:43.105 line:88%
+<v Rowan>because they may measure a different</v>
 
-00:00:45.300 --> 00:00:47.225
+00:00:43.105 --> 00:00:44.950 line:88%
+<v Rowan>population or time window.</v>
+
+00:00:45.300 --> 00:00:47.225 line:88%
 <v Maya>Maya: Who owns the trade-off?</v>
 
-00:00:47.575 --> 00:00:55.087
-<v Rowan>Rowan: Request outcome indicator. Connects measurement to user-visible success. Here's the trade-off. Needs</v>
+00:00:47.575 --> 00:00:50.580 line:88%
+<v Rowan>Rowan: Request outcome indicator. Connects</v>
 
-00:00:55.087 --> 00:01:02.675
-<v Rowan>stable eligibility and state evidence. When does it fit? Online service with identifiable operations.</v>
+00:00:50.580 --> 00:00:53.656 line:88%
+<v Rowan>measurement to user-visible success. Here's</v>
 
-00:01:03.025 --> 00:01:10.866
-<v Rowan>Synthetic probe. Covers idle periods and can target regions. Here's the trade-off. Samples scenarios</v>
+00:00:53.656 --> 00:00:55.087 line:88%
+<v Rowan>the trade-off. Needs</v>
 
-00:01:10.866 --> 00:01:18.550
-<v Rowan>rather than all real demand. When does it fit? Use alongside request indicators or for low volume.</v>
+00:00:55.087 --> 00:00:58.766 line:88%
+<v Rowan>stable eligibility and state evidence. When does</v>
 
-00:01:18.900 --> 00:01:28.195
-<v Rowan>For 20,000 eligible requests and a 99.9% SLO, up to 20 unsuccessful requests fit the window budget. With</v>
+00:00:58.766 --> 00:01:00.836 line:88%
+<v Rowan>it fit? Online service with</v>
 
-00:01:28.195 --> 00:01:36.686
-<v Rowan>16 unsuccessful requests, 80% is consumed. An additional five would exceed the budget. Alert on</v>
+00:01:00.836 --> 00:01:02.675 line:88%
+<v Rowan>identifiable operations.</v>
 
-00:01:36.686 --> 00:01:39.725
+00:01:03.025 --> 00:01:06.545 line:88%
+<v Rowan>Synthetic probe. Covers idle periods and can</v>
+
+00:01:06.545 --> 00:01:08.626 line:88%
+<v Rowan>target regions. Here's the</v>
+
+00:01:08.626 --> 00:01:10.866 line:88%
+<v Rowan>trade-off. Samples scenarios</v>
+
+00:01:10.866 --> 00:01:14.548 line:88%
+<v Rowan>rather than all real demand. When does it fit?</v>
+
+00:01:14.548 --> 00:01:17.109 line:88%
+<v Rowan>Use alongside request indicators</v>
+
+00:01:17.109 --> 00:01:18.550 line:88%
+<v Rowan>or for low volume.</v>
+
+00:01:18.900 --> 00:01:23.274 line:88%
+<v Rowan>For 20,000 eligible requests and a 99.9% SLO, up</v>
+
+00:01:23.274 --> 00:01:26.464 line:88%
+<v Rowan>to 20 unsuccessful requests fit the</v>
+
+00:01:26.464 --> 00:01:28.195 line:88%
+<v Rowan>window budget. With</v>
+
+00:01:28.195 --> 00:01:32.304 line:88%
+<v Rowan>16 unsuccessful requests, 80% is consumed. An</v>
+
+00:01:32.304 --> 00:01:34.860 line:88%
+<v Rowan>additional five would exceed</v>
+
+00:01:34.860 --> 00:01:36.686 line:88%
+<v Rowan>the budget. Alert on</v>
+
+00:01:36.686 --> 00:01:39.725 line:88%
 <v Rowan>consumption rate as well as count.</v>
 
-00:01:40.275 --> 00:01:47.975
-<v Maya>Maya: A dashboard shows 100% success for gateway HTTP responses while background retrieval fails.</v>
+00:01:40.275 --> 00:01:44.125 line:88%
+<v Maya>Maya: A dashboard shows 100% success for gateway</v>
 
-00:01:48.325 --> 00:01:52.000
-<v Maya>Can the team claim the intake experience met its objective?</v>
+00:01:44.125 --> 00:01:47.975 line:88%
+<v Maya>HTTP responses while background retrieval fails.</v>
 
-00:01:56.500 --> 00:02:03.455
-<v Rowan>Rowan: Check the objective’s success definition. If it includes retrievability, gateway status codes are</v>
+00:01:48.325 --> 00:01:50.859 line:88%
+<v Maya>Can the team claim the intake experience</v>
 
-00:02:03.455 --> 00:02:09.550
-<v Rowan>incomplete. Measure the required outcome and state limits while evidence is repaired.</v>
+00:01:50.859 --> 00:01:52.000 line:88%
+<v Maya>met its objective?</v>
 
-00:02:09.900 --> 00:02:14.100
-<v Maya>Maya: A misclassified client error is excluded. What should you audit?</v>
+00:01:56.500 --> 00:01:59.773 line:88%
+<v Rowan>Rowan: Check the objective’s success definition.</v>
 
-00:02:14.450 --> 00:02:21.575
-<v Rowan>Rowan: Eligibility rule, whether the error is genuinely client-caused, and the impact of reopening the</v>
+00:01:59.773 --> 00:02:01.819 line:88%
+<v Rowan>If it includes retrievability,</v>
 
-00:02:21.575 --> 00:02:22.475
+00:02:01.819 --> 00:02:03.455 line:88%
+<v Rowan>gateway status codes are</v>
+
+00:02:03.455 --> 00:02:06.648 line:88%
+<v Rowan>incomplete. Measure the required outcome and</v>
+
+00:02:06.648 --> 00:02:09.550 line:88%
+<v Rowan>state limits while evidence is repaired.</v>
+
+00:02:09.900 --> 00:02:12.761 line:88%
+<v Maya>Maya: A misclassified client error is excluded.</v>
+
+00:02:12.761 --> 00:02:14.100 line:88%
+<v Maya>What should you audit?</v>
+
+00:02:14.450 --> 00:02:17.656 line:88%
+<v Rowan>Rowan: Eligibility rule, whether the error is</v>
+
+00:02:17.656 --> 00:02:19.936 line:88%
+<v Rowan>genuinely client-caused, and the</v>
+
+00:02:19.936 --> 00:02:21.575 line:88%
+<v Rowan>impact of reopening the</v>
+
+00:02:21.575 --> 00:02:22.475 line:88%
 <v Rowan>denominator.</v>
 
-00:02:22.825 --> 00:02:26.675
+00:02:22.825 --> 00:02:26.675 line:88%
 <v Rowan>A service level indicator measures behavior.</v>
 
-00:02:27.025 --> 00:02:32.500
-<v Maya>Maya: Define one indicator, denominator, objective, window and spending decision.</v>
+00:02:27.025 --> 00:02:29.763 line:88%
+<v Maya>Maya: Define one indicator, denominator,</v>
+
+00:02:29.763 --> 00:02:32.500 line:88%
+<v Maya>objective, window and spending decision.</v>

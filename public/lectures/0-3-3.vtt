@@ -1,97 +1,211 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.687
-<v Maya>Maya: Present a near-term path and longer-term direction with honest dependencies, limited commitments, and</v>
+00:00:00.000 --> 00:00:02.930 line:88%
+<v Maya>Maya: Present a near-term path and longer-term</v>
 
-00:00:06.687 --> 00:00:08.475
+00:00:02.930 --> 00:00:05.159 line:88%
+<v Maya>direction with honest dependencies,</v>
+
+00:00:05.159 --> 00:00:06.687 line:88%
+<v Maya>limited commitments, and</v>
+
+00:00:06.687 --> 00:00:08.475 line:88%
 <v Maya>evidence-based transitions.</v>
 
-00:00:08.825 --> 00:00:16.419
-<v Rowan>Rowan: A compelling end-state diagram can conceal migration tasks and reversibility. A staged plan makes the</v>
+00:00:08.825 --> 00:00:11.762 line:88%
+<v Rowan>Rowan: A compelling end-state diagram can</v>
 
-00:00:16.419 --> 00:00:18.675
+00:00:11.762 --> 00:00:14.915 line:88%
+<v Rowan>conceal migration tasks and reversibility. A</v>
+
+00:00:14.915 --> 00:00:16.419 line:88%
+<v Rowan>staged plan makes the</v>
+
+00:00:16.419 --> 00:00:18.675 line:88%
 <v Rowan>path to the target governable.</v>
 
-00:00:19.025 --> 00:00:26.441
-<v Rowan>Target state. A desired operating and architecture condition to reach, described using observable</v>
+00:00:19.025 --> 00:00:21.914 line:88%
+<v Rowan>Target state. A desired operating and</v>
 
-00:00:26.441 --> 00:00:28.200
+00:00:21.914 --> 00:00:24.412 line:88%
+<v Rowan>architecture condition to reach,</v>
+
+00:00:24.412 --> 00:00:26.441 line:88%
+<v Rowan>described using observable</v>
+
+00:00:26.441 --> 00:00:28.200 line:88%
 <v Rowan>outcomes and ownership.</v>
 
-00:00:28.550 --> 00:00:35.460
-<v Rowan>Show today’s app-only check, East experimental evidence, a staged second-branch cohort, then a</v>
+00:00:28.550 --> 00:00:31.968 line:88%
+<v Rowan>Show today’s app-only check, East experimental</v>
 
-00:00:35.460 --> 00:00:42.957
-<v Rowan>separately approved production wave. Gate progress on private path, alert receipt, bounded gate delay,</v>
+00:00:31.968 --> 00:00:35.460 line:88%
+<v Rowan>evidence, a staged second-branch cohort, then a</v>
 
-00:00:42.957 --> 00:00:47.000
-<v Rowan>and reversal rehearsal. Attach stage owner and evidence</v>
+00:00:35.460 --> 00:00:38.534 line:88%
+<v Rowan>separately approved production wave. Gate</v>
 
-00:00:47.000 --> 00:00:54.775
-<v Rowan>packet. Let an unproven dependency or false pause lead back to diagnosis and updated roadmap.</v>
+00:00:38.534 --> 00:00:41.533 line:88%
+<v Rowan>progress on private path, alert receipt,</v>
 
-00:00:55.125 --> 00:00:58.575
-<v Maya>Maya: How would you demonstrate the final operating outcome?</v>
+00:00:41.533 --> 00:00:42.957 line:88%
+<v Rowan>bounded gate delay,</v>
 
-00:00:58.925 --> 00:01:05.725
-<v Rowan>Rowan: Phased roadmap with evidence gates. Limits early blast radius and surfaces learning. Here's the</v>
+00:00:42.957 --> 00:00:45.652 line:88%
+<v Rowan>and reversal rehearsal. Attach stage</v>
 
-00:01:05.725 --> 00:01:13.170
-<v Rowan>trade-off. Needs ownership at each handoff and can alter timing. When does it fit? For new controls with</v>
+00:00:45.652 --> 00:00:47.000 line:88%
+<v Rowan>owner and evidence</v>
 
-00:01:13.170 --> 00:01:15.675
+00:00:47.000 --> 00:00:50.674 line:88%
+<v Rowan>packet. Let an unproven dependency or false</v>
+
+00:00:50.674 --> 00:00:53.066 line:88%
+<v Rowan>pause lead back to diagnosis</v>
+
+00:00:53.066 --> 00:00:54.775 line:88%
+<v Rowan>and updated roadmap.</v>
+
+00:00:55.125 --> 00:00:57.522 line:88%
+<v Maya>Maya: How would you demonstrate the final</v>
+
+00:00:57.522 --> 00:00:58.575 line:88%
+<v Maya>operating outcome?</v>
+
+00:00:58.925 --> 00:01:01.781 line:88%
+<v Rowan>Rowan: Phased roadmap with evidence gates.</v>
+
+00:01:01.781 --> 00:01:04.365 line:88%
+<v Rowan>Limits early blast radius and surfaces</v>
+
+00:01:04.365 --> 00:01:05.725 line:88%
+<v Rowan>learning. Here's the</v>
+
+00:01:05.725 --> 00:01:09.083 line:88%
+<v Rowan>trade-off. Needs ownership at each handoff and</v>
+
+00:01:09.083 --> 00:01:11.637 line:88%
+<v Rowan>can alter timing. When does it fit?</v>
+
+00:01:11.637 --> 00:01:13.170 line:88%
+<v Rowan>For new controls with</v>
+
+00:01:13.170 --> 00:01:15.675 line:88%
 <v Rowan>incomplete representative evidence.</v>
 
-00:01:16.025 --> 00:01:23.529
-<v Rowan>Single cutover. Shortens dual-operation periods. Here's the trade-off. Concentrates exposure and needs</v>
+00:01:16.025 --> 00:01:19.627 line:88%
+<v Rowan>Single cutover. Shortens dual-operation periods.</v>
 
-00:01:23.529 --> 00:01:30.666
-<v Rowan>stronger rehearsal. When does it fit? Where phased operation is impossible and approved risks are</v>
+00:01:19.627 --> 00:01:22.179 line:88%
+<v Rowan>Here's the trade-off. Concentrates</v>
 
-00:01:30.666 --> 00:01:31.475
+00:01:22.179 --> 00:01:23.529 line:88%
+<v Rowan>exposure and needs</v>
+
+00:01:23.529 --> 00:01:26.759 line:88%
+<v Rowan>stronger rehearsal. When does it fit? Where</v>
+
+00:01:26.759 --> 00:01:29.314 line:88%
+<v Rowan>phased operation is impossible and</v>
+
+00:01:29.314 --> 00:01:30.666 line:88%
+<v Rowan>approved risks are</v>
+
+00:01:30.666 --> 00:01:31.475 line:88%
 <v Rowan>acceptable.</v>
 
-00:01:31.825 --> 00:01:38.899
-<v Rowan>The team commits to a one-week staged trial if a matching branch test environment is available. A</v>
+00:01:31.825 --> 00:01:35.362 line:88%
+<v Rowan>The team commits to a one-week staged trial if a</v>
 
-00:01:38.899 --> 00:01:46.191
-<v Rowan>production phase is a conditional option after a successful operations rehearsal and a release-owner</v>
+00:01:35.362 --> 00:01:38.899 line:88%
+<v Rowan>matching branch test environment is available. A</v>
 
-00:01:46.191 --> 00:01:50.275
-<v Rowan>decision. The roadmap labels the environment and rota as</v>
+00:01:38.899 --> 00:01:42.471 line:88%
+<v Rowan>production phase is a conditional option after a</v>
 
-00:01:50.275 --> 00:01:52.075
+00:01:42.471 --> 00:01:44.777 line:88%
+<v Rowan>successful operations rehearsal</v>
+
+00:01:44.777 --> 00:01:46.191 line:88%
+<v Rowan>and a release-owner</v>
+
+00:01:46.191 --> 00:01:48.567 line:88%
+<v Rowan>decision. The roadmap labels the</v>
+
+00:01:48.567 --> 00:01:50.275 line:88%
+<v Rowan>environment and rota as</v>
+
+00:01:50.275 --> 00:01:52.075 line:88%
 <v Rowan>dependencies.</v>
 
-00:01:52.625 --> 00:01:58.897
-<v Maya>Maya: A visual marks the final target “complete next quarter” even though branch ownership has not been</v>
+00:01:52.625 --> 00:01:55.544 line:88%
+<v Maya>Maya: A visual marks the final target “complete</v>
 
-00:01:58.897 --> 00:01:59.350
+00:01:55.544 --> 00:01:57.531 line:88%
+<v Maya>next quarter” even though branch</v>
+
+00:01:57.531 --> 00:01:58.897 line:88%
+<v Maya>ownership has not been</v>
+
+00:01:58.897 --> 00:01:59.350 line:88%
 <v Maya>agreed.</v>
 
-00:01:59.700 --> 00:02:06.192
-<v Maya>What would you do? Change the record to a staged plan with explicit timing assumptions and approval</v>
+00:01:59.700 --> 00:02:02.004 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:06.192 --> 00:02:08.750
-<v Maya>gates. Assign a named dependency owner.</v>
+00:02:02.004 --> 00:02:03.082 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:13.250 --> 00:02:21.050
-<v Rowan>Rowan: Leadership can approve near-term work and assess what evidence or resources would be required to firm up</v>
+00:02:07.582 --> 00:02:10.326 line:88%
+<v Rowan>Rowan: Change the record to a staged plan with</v>
 
-00:02:21.050 --> 00:02:22.025
+00:02:10.326 --> 00:02:12.713 line:88%
+<v Rowan>explicit timing assumptions and approval</v>
+
+00:02:12.713 --> 00:02:13.966 line:88%
+<v Rowan>gates. Assign a named</v>
+
+00:02:13.966 --> 00:02:15.030 line:88%
+<v Rowan>dependency owner.</v>
+
+00:02:15.380 --> 00:02:19.050 line:88%
+<v Rowan>Leadership can approve near-term work and assess</v>
+
+00:02:19.050 --> 00:02:21.727 line:88%
+<v Rowan>what evidence or resources would be</v>
+
+00:02:21.727 --> 00:02:23.180 line:88%
+<v Rowan>required to firm up</v>
+
+00:02:23.180 --> 00:02:24.155 line:88%
 <v Rowan>later phases.</v>
 
-00:02:22.375 --> 00:02:26.925
-<v Maya>Maya: The supplier dependency moves by two weeks. What do you communicate?</v>
+00:02:24.505 --> 00:02:27.122 line:88%
+<v Maya>Maya: The supplier dependency moves by two</v>
 
-00:02:27.275 --> 00:02:34.850
-<v Rowan>Rowan: Which stages depend on it, which work can continue, new decision timing assumptions, and any required</v>
+00:02:27.122 --> 00:02:29.055 line:88%
+<v Maya>weeks. What do you communicate?</v>
 
-00:02:34.850 --> 00:02:36.275
+00:02:29.405 --> 00:02:32.835 line:88%
+<v Rowan>Rowan: Which stages depend on it, which work can</v>
+
+00:02:32.835 --> 00:02:34.907 line:88%
+<v Rowan>continue, new decision timing</v>
+
+00:02:34.907 --> 00:02:36.980 line:88%
+<v Rowan>assumptions, and any required</v>
+
+00:02:36.980 --> 00:02:38.405 line:88%
 <v Rowan>stakeholder action.</v>
 
-00:02:36.625 --> 00:02:40.025
+00:02:38.755 --> 00:02:42.155 line:88%
 <v Rowan>Show current, intermediate, and target states.</v>
 
-00:02:40.375 --> 00:02:46.650
-<v Maya>Maya: Explain one measurable outcome per stage, what can stop it, and who decides whether to move.</v>
+00:02:42.505 --> 00:02:45.577 line:88%
+<v Maya>Maya: Explain one measurable outcome per stage,</v>
+
+00:02:45.577 --> 00:02:47.211 line:88%
+<v Maya>what can stop it, and who</v>
+
+00:02:47.211 --> 00:02:48.780 line:88%
+<v Maya>decides whether to move.</v>

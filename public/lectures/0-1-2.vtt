@@ -1,70 +1,175 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.000
-<v Maya>Maya: Give accurate ownership and contribution in a review without obscuring the contributions of other roles.</v>
+00:00:00.000 --> 00:00:02.981 line:88%
+<v Maya>Maya: Give accurate ownership and contribution</v>
 
-00:00:07.350 --> 00:00:15.018
-<v Rowan>Rowan: Vague ownership makes it hard for reviewers to verify claims and for operators to know who owns response</v>
+00:00:02.981 --> 00:00:05.120 line:88%
+<v Maya>in a review without obscuring the</v>
 
-00:00:15.018 --> 00:00:16.050
+00:00:05.120 --> 00:00:07.000 line:88%
+<v Maya>contributions of other roles.</v>
+
+00:00:07.350 --> 00:00:10.164 line:88%
+<v Rowan>Rowan: Vague ownership makes it hard for</v>
+
+00:00:10.164 --> 00:00:13.470 line:88%
+<v Rowan>reviewers to verify claims and for operators to</v>
+
+00:00:13.470 --> 00:00:15.018 line:88%
+<v Rowan>know who owns response</v>
+
+00:00:15.018 --> 00:00:16.050 line:88%
 <v Rowan>after release.</v>
 
-00:00:16.400 --> 00:00:22.300
-<v Rowan>Accountable owner. The named role that accepts a particular outcome or decision.</v>
+00:00:16.400 --> 00:00:19.985 line:88%
+<v Rowan>Accountable owner. The named role that accepts a</v>
 
-00:00:22.650 --> 00:00:29.742
-<v Rowan>Write the design owner, implementing team, operator, and your role in separate clauses. For each claim,</v>
+00:00:19.985 --> 00:00:22.300 line:88%
+<v Rowan>particular outcome or decision.</v>
 
-00:00:29.742 --> 00:00:36.765
-<v Rowan>choose “recommended,” “accepted,” “implemented,” “verified,” or “carries the pager.” Use “we” once the</v>
+00:00:22.650 --> 00:00:25.599 line:88%
+<v Rowan>Write the design owner, implementing team,</v>
 
-00:00:36.765 --> 00:00:39.450
+00:00:25.599 --> 00:00:28.057 line:88%
+<v Rowan>operator, and your role in separate</v>
+
+00:00:28.057 --> 00:00:29.742 line:88%
+<v Rowan>clauses. For each claim,</v>
+
+00:00:29.742 --> 00:00:33.113 line:88%
+<v Rowan>choose “recommended,” “accepted,” “implemented,”</v>
+
+00:00:33.113 --> 00:00:35.009 line:88%
+<v Rowan>“verified,” or “carries the</v>
+
+00:00:35.009 --> 00:00:36.765 line:88%
+<v Rowan>pager.” Use “we” once the</v>
+
+00:00:36.765 --> 00:00:39.450 line:88%
 <v Rowan>group is defined for truly shared work.</v>
 
-00:00:39.800 --> 00:00:44.600
-<v Maya>Maya: How can a small team record roles when one person wears several hats?</v>
+00:00:39.800 --> 00:00:42.914 line:88%
+<v Maya>Maya: How can a small team record roles when one</v>
 
-00:00:44.950 --> 00:00:52.288
-<v Rowan>Rowan: Role-based account. Clear authority and handoff with little personal detail. Here's the trade-off. May</v>
+00:00:42.914 --> 00:00:44.600 line:88%
+<v Maya>person wears several hats?</v>
 
-00:00:52.288 --> 00:00:59.625
-<v Rowan>need names in a private working decision log. When does it fit? For a broadly shared design narrative.</v>
+00:00:44.950 --> 00:00:48.104 line:88%
+<v Rowan>Rowan: Role-based account. Clear authority and</v>
 
-00:00:59.975 --> 00:01:07.463
-<v Rowan>Individual contribution account. Shows evidence of personal practice. Here's the trade-off. Can obscure</v>
+00:00:48.104 --> 00:00:51.053 line:88%
+<v Rowan>handoff with little personal detail. Here's</v>
 
-00:01:07.463 --> 00:01:13.425
-<v Rowan>collaboration if used alone. When does it fit? When asked what you personally did.</v>
+00:00:51.053 --> 00:00:52.288 line:88%
+<v Rowan>the trade-off. May</v>
 
-00:01:13.775 --> 00:01:21.093
-<v Rowan>The architecture owner accepted the pilot. Delivery implemented the promotion gate. I reproduced the two</v>
+00:00:52.288 --> 00:00:55.589 line:88%
+<v Rowan>need names in a private working decision log.</v>
 
-00:01:21.093 --> 00:01:28.200
-<v Rowan>staged faults and reviewed timestamps. Operations took the alarm and maintains the response playbook.</v>
+00:00:55.589 --> 00:00:57.864 line:88%
+<v Rowan>When does it fit? For a broadly</v>
 
-00:01:28.750 --> 00:01:34.700
-<v Maya>Maya: A candidate says “I led the full implementation” while their contribution was test review.</v>
+00:00:57.864 --> 00:00:59.625 line:88%
+<v Rowan>shared design narrative.</v>
 
-00:01:35.050 --> 00:01:41.506
-<v Maya>What would you do? Replace the broad claim with the exact tests reviewed, the recommendation made, and</v>
+00:00:59.975 --> 00:01:03.460 line:88%
+<v Rowan>Individual contribution account. Shows evidence</v>
 
-00:01:41.506 --> 00:01:43.975
-<v Maya>the roles that decided and implemented.</v>
+00:01:03.460 --> 00:01:05.832 line:88%
+<v Rowan>of personal practice. Here's the</v>
 
-00:01:48.475 --> 00:01:55.400
-<v Rowan>Rowan: The evidence can now be traced to the responsible roles without undercutting the candidate’s real work.</v>
+00:01:05.832 --> 00:01:07.463 line:88%
+<v Rowan>trade-off. Can obscure</v>
 
-00:01:55.750 --> 00:02:00.000
-<v Maya>Maya: You co-designed a gate with an engineer. How do you explain your part?</v>
+00:01:07.463 --> 00:01:10.849 line:88%
+<v Rowan>collaboration if used alone. When does it fit?</v>
 
-00:02:00.350 --> 00:02:07.561
-<v Rowan>Rowan: Say which constraint and tests you specified, which design decisions were shared, and who implemented</v>
+00:01:10.849 --> 00:01:13.425 line:88%
+<v Rowan>When asked what you personally did.</v>
 
-00:02:07.561 --> 00:02:09.275
+00:01:13.775 --> 00:01:16.788 line:88%
+<v Rowan>The architecture owner accepted the pilot.</v>
+
+00:01:16.788 --> 00:01:19.802 line:88%
+<v Rowan>Delivery implemented the promotion gate. I</v>
+
+00:01:19.802 --> 00:01:21.093 line:88%
+<v Rowan>reproduced the two</v>
+
+00:01:21.093 --> 00:01:23.821 line:88%
+<v Rowan>staged faults and reviewed timestamps.</v>
+
+00:01:23.821 --> 00:01:26.908 line:88%
+<v Rowan>Operations took the alarm and maintains the</v>
+
+00:01:26.908 --> 00:01:28.200 line:88%
+<v Rowan>response playbook.</v>
+
+00:01:28.750 --> 00:01:31.155 line:88%
+<v Maya>Maya: A candidate says “I led the full</v>
+
+00:01:31.155 --> 00:01:32.864 line:88%
+<v Maya>implementation” while their</v>
+
+00:01:32.864 --> 00:01:34.700 line:88%
+<v Maya>contribution was test review.</v>
+
+00:01:35.050 --> 00:01:37.354 line:88%
+<v Maya>What would you do next, and what evidence would</v>
+
+00:01:37.354 --> 00:01:38.432 line:88%
+<v Maya>justify your decision?</v>
+
+00:01:42.932 --> 00:01:45.497 line:88%
+<v Rowan>Rowan: Replace the broad claim with the exact</v>
+
+00:01:45.497 --> 00:01:47.777 line:88%
+<v Rowan>tests reviewed, the recommendation made,</v>
+
+00:01:47.777 --> 00:01:48.803 line:88%
+<v Rowan>and the roles that</v>
+
+00:01:48.803 --> 00:01:50.241 line:88%
+<v Rowan>decided and implemented.</v>
+
+00:01:50.591 --> 00:01:53.128 line:88%
+<v Rowan>The evidence can now be traced to the</v>
+
+00:01:53.128 --> 00:01:56.007 line:88%
+<v Rowan>responsible roles without undercutting the</v>
+
+00:01:56.007 --> 00:01:57.516 line:88%
+<v Rowan>candidate’s real work.</v>
+
+00:01:57.866 --> 00:02:00.473 line:88%
+<v Maya>Maya: You co-designed a gate with an engineer.</v>
+
+00:02:00.473 --> 00:02:02.116 line:88%
+<v Maya>How do you explain your part?</v>
+
+00:02:02.466 --> 00:02:05.255 line:88%
+<v Rowan>Rowan: Say which constraint and tests you</v>
+
+00:02:05.255 --> 00:02:08.385 line:88%
+<v Rowan>specified, which design decisions were shared,</v>
+
+00:02:08.385 --> 00:02:09.677 line:88%
+<v Rowan>and who implemented</v>
+
+00:02:09.677 --> 00:02:11.391 line:88%
 <v Rowan>and accepted the result.</v>
 
-00:02:09.625 --> 00:02:13.350
-<v Rowan>Match the action verb to the role that performed it.</v>
+00:02:11.741 --> 00:02:14.151 line:88%
+<v Rowan>Match the action verb to the role</v>
 
-00:02:13.700 --> 00:02:19.900
-<v Maya>Maya: Name who decided, who did the engineering work, who runs it, and the exact part you verified.</v>
+00:02:14.151 --> 00:02:15.466 line:88%
+<v Rowan>that performed it.</v>
+
+00:02:15.816 --> 00:02:18.820 line:88%
+<v Maya>Maya: Name who decided, who did the engineering</v>
+
+00:02:18.820 --> 00:02:20.865 line:88%
+<v Maya>work, who runs it, and the exact</v>
+
+00:02:20.865 --> 00:02:22.016 line:88%
+<v Maya>part you verified.</v>

@@ -1,79 +1,169 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.375
-<v Maya>Maya: Treat rendered device changes as reviewed, observed deployments.</v>
+00:00:00.000 --> 00:00:03.043 line:88%
+<v Maya>Maya: Treat rendered device changes as reviewed,</v>
 
-00:00:04.725 --> 00:00:10.450
-<v Rowan>Rowan: Automation multiplies the effect of both correct intent and a bad default.</v>
+00:00:03.043 --> 00:00:04.375 line:88%
+<v Maya>observed deployments.</v>
 
-00:00:10.800 --> 00:00:17.125
-<v Rowan>Desired state. Reviewed representation of intended configuration and policy.</v>
+00:00:04.725 --> 00:00:08.088 line:88%
+<v Rowan>Rowan: Automation multiplies the effect of both</v>
 
-00:00:17.475 --> 00:00:25.391
-<v Rowan>Version source, inventory and templates, validate vendor syntax and map expected diffs by device. Verify</v>
+00:00:08.088 --> 00:00:10.450 line:88%
+<v Rowan>correct intent and a bad default.</v>
 
-00:00:25.391 --> 00:00:33.002
-<v Rowan>permissions and out-of-band access. Capture protected backups and dry-run where supported. Deploy by</v>
+00:00:10.800 --> 00:00:14.258 line:88%
+<v Rowan>Desired state. Reviewed representation of</v>
 
-00:00:33.002 --> 00:00:36.275
+00:00:14.258 --> 00:00:17.125 line:88%
+<v Rowan>intended configuration and policy.</v>
+
+00:00:17.475 --> 00:00:20.579 line:88%
+<v Rowan>Version source, inventory and templates,</v>
+
+00:00:20.579 --> 00:00:23.606 line:88%
+<v Rowan>validate vendor syntax and map expected</v>
+
+00:00:23.606 --> 00:00:25.391 line:88%
+<v Rowan>diffs by device. Verify</v>
+
+00:00:25.391 --> 00:00:28.730 line:88%
+<v Rowan>permissions and out-of-band access. Capture</v>
+
+00:00:28.730 --> 00:00:31.449 line:88%
+<v Rowan>protected backups and dry-run where</v>
+
+00:00:31.449 --> 00:00:33.002 line:88%
+<v Rowan>supported. Deploy by</v>
+
+00:00:33.002 --> 00:00:36.275 line:88%
 <v Rowan>reviewed scope, prove expected positive and</v>
 
-00:00:36.275 --> 00:00:39.525
+00:00:36.275 --> 00:00:39.525 line:88%
 <v Rowan>negative flows, and stop on mismatches.</v>
 
-00:00:39.875 --> 00:00:43.850
-<v Rowan>An emergency change should be reconciled to intent.</v>
+00:00:39.875 --> 00:00:42.181 line:88%
+<v Rowan>An emergency change should be</v>
 
-00:00:44.200 --> 00:00:47.350
+00:00:42.181 --> 00:00:43.850 line:88%
+<v Rowan>reconciled to intent.</v>
+
+00:00:44.200 --> 00:00:47.350 line:88%
 <v Maya>Maya: Design a canary gate for ACL changes.</v>
 
-00:00:47.700 --> 00:00:55.213
-<v Rowan>Rowan: Manual one-device change. Easy to reason about one immediate action. Here's the trade-off. Harder to</v>
+00:00:47.700 --> 00:00:51.063 line:88%
+<v Rowan>Rowan: Manual one-device change. Easy to reason</v>
 
-00:00:55.213 --> 00:01:02.650
-<v Rowan>repeat and drift may follow. When does it fit? Emergency or initial diagnosis under change control.</v>
+00:00:51.063 --> 00:00:53.782 line:88%
+<v Rowan>about one immediate action. Here's the</v>
 
-00:01:03.000 --> 00:01:10.468
-<v Rowan>Staged automation. Repeatable with versioned intent and smaller controlled waves. Here's the trade-off.</v>
+00:00:53.782 --> 00:00:55.213 line:88%
+<v Rowan>trade-off. Harder to</v>
 
-00:01:10.468 --> 00:01:17.355
-<v Rowan>Requires reliable inventory, tooling and fallback. When does it fit? Recurring estate work with</v>
+00:00:55.213 --> 00:00:58.740 line:88%
+<v Rowan>repeat and drift may follow. When does it fit?</v>
 
-00:01:17.355 --> 00:01:18.950
+00:00:58.740 --> 00:01:01.040 line:88%
+<v Rowan>Emergency or initial diagnosis</v>
+
+00:01:01.040 --> 00:01:02.650 line:88%
+<v Rowan>under change control.</v>
+
+00:01:03.000 --> 00:01:06.253 line:88%
+<v Rowan>Staged automation. Repeatable with versioned</v>
+
+00:01:06.253 --> 00:01:08.915 line:88%
+<v Rowan>intent and smaller controlled waves.</v>
+
+00:01:08.915 --> 00:01:10.468 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:10.468 --> 00:01:13.430 line:88%
+<v Rowan>Requires reliable inventory, tooling and</v>
+
+00:01:13.430 --> 00:01:15.429 line:88%
+<v Rowan>fallback. When does it fit?</v>
+
+00:01:15.429 --> 00:01:17.355 line:88%
+<v Rowan>Recurring estate work with</v>
+
+00:01:17.355 --> 00:01:18.950 line:88%
 <v Rowan>measurable boundaries.</v>
 
-00:01:19.300 --> 00:01:27.116
-<v Rowan>The rendered ACL change for B01 should allow the corporate resolver and preserve the isolated guest</v>
+00:01:19.300 --> 00:01:23.168 line:88%
+<v Rowan>The rendered ACL change for B01 should allow the</v>
 
-00:01:27.116 --> 00:01:35.248
-<v Rowan>boundary. A selector set to all sites would widen impact. Compare expected device count and diff, run a</v>
+00:01:23.168 --> 00:01:25.666 line:88%
+<v Rowan>corporate resolver and preserve</v>
 
-00:01:35.248 --> 00:01:39.275
-<v Rowan>B01 pilot and test both allowed and rejected flows.</v>
+00:01:25.666 --> 00:01:27.116 line:88%
+<v Rowan>the isolated guest</v>
 
-00:01:39.825 --> 00:01:46.775
-<v Maya>Maya: The network automation reports success but drops branch telemetry and users stop resolving records.</v>
+00:01:27.116 --> 00:01:30.578 line:88%
+<v Rowan>boundary. A selector set to all sites would</v>
 
-00:01:47.125 --> 00:01:53.579
-<v Maya>What would you do? Stop the rollout. Use a separate management path and restore the verified version for</v>
+00:01:30.578 --> 00:01:33.558 line:88%
+<v Rowan>widen impact. Compare expected device</v>
 
-00:01:53.579 --> 00:01:54.200
-<v Maya>the pilot.</v>
+00:01:33.558 --> 00:01:35.248 line:88%
+<v Rowan>count and diff, run a</v>
 
-00:01:58.700 --> 00:02:06.348
-<v Rowan>Rowan: Inspect the render and inventory, reproduce both positive and negative tests and resume only after</v>
+00:01:35.248 --> 00:01:37.745 line:88%
+<v Rowan>B01 pilot and test both allowed</v>
 
-00:02:06.348 --> 00:02:07.050
+00:01:37.745 --> 00:01:39.275 line:88%
+<v Rowan>and rejected flows.</v>
+
+00:01:39.825 --> 00:01:43.064 line:88%
+<v Maya>Maya: The network automation reports success but</v>
+
+00:01:43.064 --> 00:01:45.560 line:88%
+<v Maya>drops branch telemetry and users stop</v>
+
+00:01:45.560 --> 00:01:46.775 line:88%
+<v Maya>resolving records.</v>
+
+00:01:47.125 --> 00:01:49.429 line:88%
+<v Maya>What would you do next, and what evidence would</v>
+
+00:01:49.429 --> 00:01:50.507 line:88%
+<v Maya>justify your decision?</v>
+
+00:01:55.007 --> 00:01:57.229 line:88%
+<v Rowan>Rowan: Stop the rollout. Use a separate</v>
+
+00:01:57.229 --> 00:01:59.508 line:88%
+<v Rowan>management path and restore the verified</v>
+
+00:01:59.508 --> 00:02:00.761 line:88%
+<v Rowan>version for the pilot.</v>
+
+00:02:01.111 --> 00:02:04.935 line:88%
+<v Rowan>Inspect the render and inventory, reproduce both</v>
+
+00:02:04.935 --> 00:02:07.086 line:88%
+<v Rowan>positive and negative tests</v>
+
+00:02:07.086 --> 00:02:08.759 line:88%
+<v Rowan>and resume only after</v>
+
+00:02:08.759 --> 00:02:09.461 line:88%
 <v Rowan>approval.</v>
 
-00:02:07.400 --> 00:02:09.600
+00:02:09.811 --> 00:02:12.011 line:88%
 <v Maya>Maya: Why test a denied flow too?</v>
 
-00:02:09.950 --> 00:02:15.600
-<v Rowan>Rowan: A change can restore reachability while unintentionally widening access.</v>
+00:02:12.361 --> 00:02:15.693 line:88%
+<v Rowan>Rowan: A change can restore reachability while</v>
 
-00:02:15.950 --> 00:02:18.650
+00:02:15.693 --> 00:02:18.011 line:88%
+<v Rowan>unintentionally widening access.</v>
+
+00:02:18.361 --> 00:02:21.061 line:88%
 <v Rowan>Keep desired intent versioned.</v>
 
-00:02:19.000 --> 00:02:24.600
-<v Maya>Maya: Explain why a successful config command does not prove correct packet forwarding.</v>
+00:02:21.411 --> 00:02:24.341 line:88%
+<v Maya>Maya: Explain why a successful config command</v>
+
+00:02:24.341 --> 00:02:27.011 line:88%
+<v Maya>does not prove correct packet forwarding.</v>

@@ -1,79 +1,175 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.900
-<v Maya>Maya: Identify the forwarding decision at each boundary in a branch-to-Azure path.</v>
+00:00:00.000 --> 00:00:02.783 line:88%
+<v Maya>Maya: Identify the forwarding decision at each</v>
 
-00:00:05.250 --> 00:00:12.891
-<v Rowan>Rowan: You can localise a failure faster by seeing which device must learn a MAC address and which must know a</v>
+00:00:02.783 --> 00:00:04.900 line:88%
+<v Maya>boundary in a branch-to-Azure path.</v>
 
-00:00:12.891 --> 00:00:14.300
+00:00:05.250 --> 00:00:08.292 line:88%
+<v Rowan>Rowan: You can localise a failure faster by</v>
+
+00:00:08.292 --> 00:00:11.405 line:88%
+<v Rowan>seeing which device must learn a MAC address</v>
+
+00:00:11.405 --> 00:00:12.891 line:88%
+<v Rowan>and which must know a</v>
+
+00:00:12.891 --> 00:00:14.300 line:88%
 <v Rowan>destination prefix.</v>
 
-00:00:14.650 --> 00:00:21.575
-<v Rowan>LAN. Local area network, typically joining nearby endpoints with switching and local routing.</v>
+00:00:14.650 --> 00:00:17.846 line:88%
+<v Rowan>LAN. Local area network, typically joining</v>
 
-00:00:21.925 --> 00:00:29.630
-<v Rowan>For a remote destination, the client resolves the configured gateway’s Ethernet address with IPv4 ARP</v>
+00:00:17.846 --> 00:00:20.205 line:88%
+<v Rowan>nearby endpoints with switching</v>
 
-00:00:29.630 --> 00:00:37.563
-<v Rowan>and places the remote IP in the packet. The access switch learns and forwards frame addresses within the</v>
+00:00:20.205 --> 00:00:21.575 line:88%
+<v Rowan>and local routing.</v>
 
-00:00:37.563 --> 00:00:41.225
+00:00:21.925 --> 00:00:25.427 line:88%
+<v Rowan>For a remote destination, the client resolves</v>
+
+00:00:25.427 --> 00:00:27.995 line:88%
+<v Rowan>the configured gateway’s Ethernet</v>
+
+00:00:27.995 --> 00:00:29.630 line:88%
+<v Rowan>address with IPv4 ARP</v>
+
+00:00:29.630 --> 00:00:32.974 line:88%
+<v Rowan>and places the remote IP in the packet. The</v>
+
+00:00:32.974 --> 00:00:36.008 line:88%
+<v Rowan>access switch learns and forwards frame</v>
+
+00:00:36.008 --> 00:00:37.563 line:88%
+<v Rowan>addresses within the</v>
+
+00:00:37.563 --> 00:00:41.225 line:88%
 <v Rowan>VLAN. Each router chooses a route and builds the</v>
 
-00:00:41.225 --> 00:00:48.500
-<v Rowan>outgoing link-layer frame as appropriate. Explicit controls govern whether traffic crosses routed</v>
+00:00:41.225 --> 00:00:44.365 line:88%
+<v Rowan>outgoing link-layer frame as appropriate.</v>
 
-00:00:48.500 --> 00:00:49.175
+00:00:44.365 --> 00:00:46.815 line:88%
+<v Rowan>Explicit controls govern whether</v>
+
+00:00:46.815 --> 00:00:48.500 line:88%
+<v Rowan>traffic crosses routed</v>
+
+00:00:48.500 --> 00:00:49.175 line:88%
 <v Rowan>segments.</v>
 
-00:00:49.525 --> 00:00:51.800
+00:00:49.525 --> 00:00:51.800 line:88%
 <v Maya>Maya: How would you bound guest traffic?</v>
 
-00:00:52.150 --> 00:01:00.027
-<v Rowan>Rowan: Switched VLAN extension. Preserves local address adjacency. Here's the trade-off. Spreads the fault and</v>
+00:00:52.150 --> 00:00:55.578 line:88%
+<v Rowan>Rowan: Switched VLAN extension. Preserves local</v>
 
-00:01:00.027 --> 00:01:06.375
-<v Rowan>broadcast domain. When does it fit? Only with a demonstrated adjacency requirement.</v>
+00:00:55.578 --> 00:00:58.496 line:88%
+<v Rowan>address adjacency. Here's the trade-off.</v>
 
-00:01:06.725 --> 00:01:14.357
-<v Rowan>Routed boundary. Contains Layer 2 failures and enables clear policy. Here's the trade-off. Requires</v>
+00:00:58.496 --> 00:01:00.027 line:88%
+<v Rowan>Spreads the fault and</v>
 
-00:01:14.357 --> 00:01:21.912
-<v Rowan>address and path design on both sides. When does it fit? For independently operated sites or trust</v>
+00:01:00.027 --> 00:01:03.666 line:88%
+<v Rowan>broadcast domain. When does it fit? Only with a</v>
 
-00:01:21.912 --> 00:01:22.375
+00:01:03.666 --> 00:01:06.375 line:88%
+<v Rowan>demonstrated adjacency requirement.</v>
+
+00:01:06.725 --> 00:01:10.344 line:88%
+<v Rowan>Routed boundary. Contains Layer 2 failures and</v>
+
+00:01:10.344 --> 00:01:12.862 line:88%
+<v Rowan>enables clear policy. Here's the</v>
+
+00:01:12.862 --> 00:01:14.357 line:88%
+<v Rowan>trade-off. Requires</v>
+
+00:01:14.357 --> 00:01:18.135 line:88%
+<v Rowan>address and path design on both sides. When does</v>
+
+00:01:18.135 --> 00:01:20.102 line:88%
+<v Rowan>it fit? For independently</v>
+
+00:01:20.102 --> 00:01:21.912 line:88%
+<v Rowan>operated sites or trust</v>
+
+00:01:21.912 --> 00:01:22.375 line:88%
 <v Rowan>zones.</v>
 
-00:01:22.725 --> 00:01:34.527
-<v Rowan>Alder branch client 10.11.10.23/24 sends a packet to 10.42.16.20. Its Ethernet first hop is 10.11.10.1’s</v>
+00:01:22.725 --> 00:01:27.585 line:88%
+<v Rowan>Alder branch client 10.11.10.23/24 sends a</v>
 
-00:01:34.527 --> 00:01:46.101
-<v Rowan>MAC, while the packet destination remains 10.42.16.20 in this no-NAT example. The cloud does not learn</v>
+00:01:27.585 --> 00:01:32.328 line:88%
+<v Rowan>packet to 10.42.16.20. Its Ethernet first</v>
 
-00:01:46.101 --> 00:01:50.300
+00:01:32.328 --> 00:01:34.527 line:88%
+<v Rowan>hop is 10.11.10.1’s</v>
+
+00:01:34.527 --> 00:01:39.272 line:88%
+<v Rowan>MAC, while the packet destination remains</v>
+
+00:01:39.272 --> 00:01:43.786 line:88%
+<v Rowan>10.42.16.20 in this no-NAT example. The</v>
+
+00:01:43.786 --> 00:01:46.101 line:88%
+<v Rowan>cloud does not learn</v>
+
+00:01:46.101 --> 00:01:50.300 line:88%
 <v Rowan>the client’s LAN MAC through routing.</v>
 
-00:01:50.850 --> 00:01:57.375
-<v Maya>Maya: Clients can contact local peers but fail across VLANs after a gateway policy change.</v>
+00:01:50.850 --> 00:01:54.222 line:88%
+<v Maya>Maya: Clients can contact local peers but fail</v>
 
-00:01:57.725 --> 00:02:04.048
-<v Maya>What would you do? Inspect the local gateway and its routes and policy before replacing the access</v>
+00:01:54.222 --> 00:01:57.375 line:88%
+<v Maya>across VLANs after a gateway policy change.</v>
 
-00:02:04.048 --> 00:02:04.500
-<v Maya>switch.</v>
+00:01:57.725 --> 00:02:00.029 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:09.000 --> 00:02:15.875
-<v Rowan>Rowan: Verify a permitted cross-VLAN flow and a deliberately denied one from the affected segment.</v>
+00:02:00.029 --> 00:02:01.107 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:16.225 --> 00:02:20.100
-<v Maya>Maya: Trunk config omits the staff VLAN. What would you see?</v>
+00:02:05.607 --> 00:02:08.328 line:88%
+<v Rowan>Rowan: Inspect the local gateway and its routes</v>
 
-00:02:20.450 --> 00:02:28.175
-<v Rowan>Rowan: The VLAN’s traffic may work locally but fail to cross that trunk. Verify the frame path and trunk state.</v>
+00:02:08.328 --> 00:02:10.992 line:88%
+<v Rowan>and policy before replacing the access switch.</v>
 
-00:02:28.525 --> 00:02:32.450
+00:02:11.342 --> 00:02:14.432 line:88%
+<v Rowan>Verify a permitted cross-VLAN flow and a</v>
+
+00:02:14.432 --> 00:02:16.595 line:88%
+<v Rowan>deliberately denied one from</v>
+
+00:02:16.595 --> 00:02:18.217 line:88%
+<v Rowan>the affected segment.</v>
+
+00:02:18.567 --> 00:02:21.194 line:88%
+<v Maya>Maya: Trunk config omits the staff VLAN.</v>
+
+00:02:21.194 --> 00:02:22.442 line:88%
+<v Maya>What would you see?</v>
+
+00:02:22.792 --> 00:02:26.052 line:88%
+<v Rowan>Rowan: The VLAN’s traffic may work locally but</v>
+
+00:02:26.052 --> 00:02:29.029 line:88%
+<v Rowan>fail to cross that trunk. Verify the frame</v>
+
+00:02:29.029 --> 00:02:30.517 line:88%
+<v Rowan>path and trunk state.</v>
+
+00:02:30.867 --> 00:02:34.792 line:88%
 <v Rowan>A VLAN defines a Layer 2 broadcast domain.</v>
 
-00:02:32.800 --> 00:02:38.775
-<v Maya>Maya: Say which address changes at the next router and which identifies the original destination.</v>
+00:02:35.142 --> 00:02:37.847 line:88%
+<v Maya>Maya: Say which address changes at the next</v>
+
+00:02:37.847 --> 00:02:39.796 line:88%
+<v Maya>router and which identifies the</v>
+
+00:02:39.796 --> 00:02:41.117 line:88%
+<v Maya>original destination.</v>

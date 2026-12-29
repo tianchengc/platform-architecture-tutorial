@@ -1,82 +1,193 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.425
-<v Maya>Maya: Prioritise identifiable debt with cost, trigger and a verified exit rule.</v>
+00:00:00.000 --> 00:00:03.130 line:88%
+<v Maya>Maya: Prioritise identifiable debt with cost,</v>
 
-00:00:05.775 --> 00:00:12.575
-<v Rowan>Rowan: A list of vague frustrations leaves no owner to decide whether the team should invest in repayment.</v>
+00:00:03.130 --> 00:00:05.425 line:88%
+<v Maya>trigger and a verified exit rule.</v>
 
-00:00:12.925 --> 00:00:20.784
-<v Rowan>Debt item. A traceable technical compromise that increases future effort, risk or cost compared with an</v>
+00:00:05.775 --> 00:00:08.717 line:88%
+<v Rowan>Rowan: A list of vague frustrations leaves no</v>
 
-00:00:20.784 --> 00:00:21.700
+00:00:08.717 --> 00:00:11.267 line:88%
+<v Rowan>owner to decide whether the team should</v>
+
+00:00:11.267 --> 00:00:12.575 line:88%
+<v Rowan>invest in repayment.</v>
+
+00:00:12.925 --> 00:00:16.660 line:88%
+<v Rowan>Debt item. A traceable technical compromise that</v>
+
+00:00:16.660 --> 00:00:19.150 line:88%
+<v Rowan>increases future effort, risk or</v>
+
+00:00:19.150 --> 00:00:20.784 line:88%
+<v Rowan>cost compared with an</v>
+
+00:00:20.784 --> 00:00:21.700 line:88%
 <v Rowan>alternative.</v>
 
-00:00:22.050 --> 00:00:29.690
-<v Rowan>Describe the affected config or service, cause and business impact. Estimate observed ongoing interest</v>
+00:00:22.050 --> 00:00:25.564 line:88%
+<v Rowan>Describe the affected config or service, cause</v>
 
-00:00:29.690 --> 00:00:37.030
-<v Rowan>and expected repayment effort separately. Identify related roadmaps and risks, prioritise based on</v>
+00:00:25.564 --> 00:00:27.780 line:88%
+<v Rowan>and business impact. Estimate</v>
 
-00:00:37.030 --> 00:00:40.925
-<v Rowan>impact and choose owned mitigation or repayment with</v>
+00:00:27.780 --> 00:00:29.690 line:88%
+<v Rowan>observed ongoing interest</v>
 
-00:00:40.925 --> 00:00:46.050
-<v Rowan>a review trigger. Run a verification check before changing status.</v>
+00:00:29.690 --> 00:00:32.825 line:88%
+<v Rowan>and expected repayment effort separately.</v>
 
-00:00:46.400 --> 00:00:49.350
-<v Maya>Maya: What fields make a register decision-ready?</v>
+00:00:32.825 --> 00:00:35.577 line:88%
+<v Rowan>Identify related roadmaps and risks,</v>
 
-00:00:49.700 --> 00:00:56.947
-<v Rowan>Rowan: Accept temporarily. Protects near-term delivery capacity. Here's the trade-off. Interest and risk</v>
+00:00:35.577 --> 00:00:37.030 line:88%
+<v Rowan>prioritise based on</v>
 
-00:00:56.947 --> 00:01:02.625
-<v Rowan>continue. When does it fit? When exposure is bounded and expiry is explicit.</v>
+00:00:37.030 --> 00:00:38.787 line:88%
+<v Rowan>impact and choose owned</v>
 
-00:01:02.975 --> 00:01:10.246
-<v Rowan>Pay down during a planned wave. Can reuse access, maintenance and validation. Here's the trade-off.</v>
+00:00:38.787 --> 00:00:40.925 line:88%
+<v Rowan>mitigation or repayment with</v>
 
-00:01:10.246 --> 00:01:17.444
-<v Rowan>Competes for the wave’s capacity and enlarges scope. When does it fit? When dependency and benefit</v>
+00:00:40.925 --> 00:00:44.237 line:88%
+<v Rowan>a review trigger. Run a verification check</v>
 
-00:01:17.444 --> 00:01:19.500
+00:00:44.237 --> 00:00:46.050 line:88%
+<v Rowan>before changing status.</v>
+
+00:00:46.400 --> 00:00:47.875 line:88%
+<v Maya>Maya: What fields make a</v>
+
+00:00:47.875 --> 00:00:49.350 line:88%
+<v Maya>register decision-ready?</v>
+
+00:00:49.700 --> 00:00:52.897 line:88%
+<v Rowan>Rowan: Accept temporarily. Protects near-term</v>
+
+00:00:52.897 --> 00:00:54.958 line:88%
+<v Rowan>delivery capacity. Here's the</v>
+
+00:00:54.958 --> 00:00:56.947 line:88%
+<v Rowan>trade-off. Interest and risk</v>
+
+00:00:56.947 --> 00:01:00.278 line:88%
+<v Rowan>continue. When does it fit? When exposure is</v>
+
+00:01:00.278 --> 00:01:02.625 line:88%
+<v Rowan>bounded and expiry is explicit.</v>
+
+00:01:02.975 --> 00:01:06.048 line:88%
+<v Rowan>Pay down during a planned wave. Can reuse</v>
+
+00:01:06.048 --> 00:01:08.672 line:88%
+<v Rowan>access, maintenance and validation.</v>
+
+00:01:08.672 --> 00:01:10.246 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:10.246 --> 00:01:13.620 line:88%
+<v Rowan>Competes for the wave’s capacity and enlarges</v>
+
+00:01:13.620 --> 00:01:15.794 line:88%
+<v Rowan>scope. When does it fit? When</v>
+
+00:01:15.794 --> 00:01:17.444 line:88%
+<v Rowan>dependency and benefit</v>
+
+00:01:17.444 --> 00:01:19.500 line:88%
 <v Rowan>justify the combined change.</v>
 
-00:01:19.850 --> 00:01:27.745
-<v Rowan>Alder’s 24 legacy branch ACLs need manual customer exemption edits. Last quarter this consumed nine</v>
+00:01:19.850 --> 00:01:23.187 line:88%
+<v Rowan>Alder’s 24 legacy branch ACLs need manual</v>
 
-00:01:27.745 --> 00:01:35.958
-<v Rowan>engineering hours. Replacing the pattern takes an estimated 25 hours plus validation. The network owner</v>
+00:01:23.187 --> 00:01:26.280 line:88%
+<v Rowan>customer exemption edits. Last quarter</v>
 
-00:01:35.958 --> 00:01:40.025
-<v Rowan>records a review upon the third deviation or before</v>
+00:01:26.280 --> 00:01:27.745 line:88%
+<v Rowan>this consumed nine</v>
 
-00:01:40.025 --> 00:01:45.500
-<v Rowan>the next wave, and closes only after rendered rules and probes agree.</v>
+00:01:27.745 --> 00:01:31.485 line:88%
+<v Rowan>engineering hours. Replacing the pattern takes</v>
 
-00:01:46.050 --> 00:01:50.875
-<v Maya>Maya: A quarter passes and the entry still says “legacy network needs cleanup.”</v>
+00:01:31.485 --> 00:01:33.600 line:88%
+<v Rowan>an estimated 25 hours plus</v>
 
-00:01:51.225 --> 00:01:57.992
-<v Maya>What would you do? Link each concrete item to inventory, incident or versioned config, with a decision</v>
+00:01:33.600 --> 00:01:35.958 line:88%
+<v Rowan>validation. The network owner</v>
 
-00:01:57.992 --> 00:01:59.850
-<v Maya>owner and repayment trigger.</v>
+00:01:35.958 --> 00:01:38.480 line:88%
+<v Rowan>records a review upon the third</v>
 
-00:02:04.350 --> 00:02:12.110
-<v Rowan>Rowan: Track lower manual effort and confirm traffic protection after the change. Keep unresolved exceptions</v>
+00:01:38.480 --> 00:01:40.025 line:88%
+<v Rowan>deviation or before</v>
 
-00:02:12.110 --> 00:02:12.725
+00:01:40.025 --> 00:01:43.648 line:88%
+<v Rowan>the next wave, and closes only after rendered</v>
+
+00:01:43.648 --> 00:01:45.500 line:88%
+<v Rowan>rules and probes agree.</v>
+
+00:01:46.050 --> 00:01:48.957 line:88%
+<v Maya>Maya: A quarter passes and the entry still says</v>
+
+00:01:48.957 --> 00:01:50.875 line:88%
+<v Maya>“legacy network needs cleanup.”</v>
+
+00:01:51.225 --> 00:01:53.529 line:88%
+<v Maya>What would you do next, and what evidence would</v>
+
+00:01:53.529 --> 00:01:54.607 line:88%
+<v Maya>justify your decision?</v>
+
+00:01:59.107 --> 00:02:01.821 line:88%
+<v Rowan>Rowan: Link each concrete item to inventory,</v>
+
+00:02:01.821 --> 00:02:04.597 line:88%
+<v Rowan>incident or versioned config, with a decision</v>
+
+00:02:04.597 --> 00:02:05.769 line:88%
+<v Rowan>owner and repayment</v>
+
+00:02:05.769 --> 00:02:06.287 line:88%
+<v Rowan>trigger.</v>
+
+00:02:06.637 --> 00:02:10.164 line:88%
+<v Rowan>Track lower manual effort and confirm traffic</v>
+
+00:02:10.164 --> 00:02:12.751 line:88%
+<v Rowan>protection after the change. Keep</v>
+
+00:02:12.751 --> 00:02:14.397 line:88%
+<v Rowan>unresolved exceptions</v>
+
+00:02:14.397 --> 00:02:15.012 line:88%
 <v Rowan>visible.</v>
 
-00:02:13.075 --> 00:02:17.450
-<v Maya>Maya: A fix reduces work but temporarily widens access. Close?</v>
+00:02:15.362 --> 00:02:18.231 line:88%
+<v Maya>Maya: A fix reduces work but temporarily</v>
 
-00:02:17.800 --> 00:02:24.800
-<v Rowan>Rowan: Retain or reclassify the item until security evidence and approval support the new state.</v>
+00:02:18.231 --> 00:02:19.737 line:88%
+<v Maya>widens access. Close?</v>
 
-00:02:25.150 --> 00:02:29.325
-<v Rowan>Record the compromised artefact and recurring impact.</v>
+00:02:20.087 --> 00:02:23.214 line:88%
+<v Rowan>Rowan: Retain or reclassify the item until</v>
 
-00:02:29.675 --> 00:02:34.400
-<v Maya>Maya: Describe the evidence that makes a debt entry worth putting on a roadmap.</v>
+00:02:23.214 --> 00:02:25.448 line:88%
+<v Rowan>security evidence and approval</v>
+
+00:02:25.448 --> 00:02:27.087 line:88%
+<v Rowan>support the new state.</v>
+
+00:02:27.437 --> 00:02:29.926 line:88%
+<v Rowan>Record the compromised artefact</v>
+
+00:02:29.926 --> 00:02:31.612 line:88%
+<v Rowan>and recurring impact.</v>
+
+00:02:31.962 --> 00:02:34.688 line:88%
+<v Maya>Maya: Describe the evidence that makes a debt</v>
+
+00:02:34.688 --> 00:02:36.687 line:88%
+<v Maya>entry worth putting on a roadmap.</v>

@@ -1,94 +1,211 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.773
-<v Maya>Maya: Write scoped normative requirements with pass and fail evidence, lifecycle ownership, and an accountable</v>
+00:00:00.000 --> 00:00:02.885 line:88%
+<v Maya>Maya: Write scoped normative requirements with</v>
 
-00:00:06.773 --> 00:00:07.750
+00:00:02.885 --> 00:00:05.644 line:88%
+<v Maya>pass and fail evidence, lifecycle ownership,</v>
+
+00:00:05.644 --> 00:00:06.773 line:88%
+<v Maya>and an accountable</v>
+
+00:00:06.773 --> 00:00:07.750 line:88%
 <v Maya>exception path.</v>
 
-00:00:08.100 --> 00:00:15.788
-<v Rowan>Rowan: “Services should be secure” produces inconsistent outcomes because implementers and reviewers cannot</v>
+00:00:08.100 --> 00:00:11.248 line:88%
+<v Rowan>Rowan: “Services should be secure” produces</v>
 
-00:00:15.788 --> 00:00:18.325
+00:00:11.248 --> 00:00:14.324 line:88%
+<v Rowan>inconsistent outcomes because implementers</v>
+
+00:00:14.324 --> 00:00:15.788 line:88%
+<v Rowan>and reviewers cannot</v>
+
+00:00:15.788 --> 00:00:18.325 line:88%
 <v Rowan>reproduce what being ready means.</v>
 
-00:00:18.675 --> 00:00:26.325
-<v Rowan>Normative requirement. A mandatory rule with an identifier and objectively interpretable conditions.</v>
+00:00:18.675 --> 00:00:22.344 line:88%
+<v Rowan>Normative requirement. A mandatory rule with an</v>
 
-00:00:26.675 --> 00:00:34.230
-<v Rowan>Use scoped must statements. Rule P-01: before each production promotion of Record Lookup, the release</v>
+00:00:22.344 --> 00:00:24.373 line:88%
+<v Rowan>identifier and objectively</v>
 
-00:00:34.230 --> 00:00:41.785
-<v Rowan>owner must attach the expected approved private DNS answer and verified authenticated successful read</v>
+00:00:24.373 --> 00:00:26.325 line:88%
+<v Rowan>interpretable conditions.</v>
 
-00:00:41.785 --> 00:00:45.525
-<v Rowan>from every required branch source. Show the scoped</v>
+00:00:26.675 --> 00:00:30.109 line:88%
+<v Rowan>Use scoped must statements. Rule P-01: before</v>
 
-00:00:45.525 --> 00:00:53.562
-<v Rowan>public-path and unauthorised-identity tests returning deny. Treat missing, stale or ambiguous evidence</v>
+00:00:30.109 --> 00:00:32.780 line:88%
+<v Rowan>each production promotion of Record</v>
 
-00:00:53.562 --> 00:00:54.350
+00:00:32.780 --> 00:00:34.230 line:88%
+<v Rowan>Lookup, the release</v>
+
+00:00:34.230 --> 00:00:37.817 line:88%
+<v Rowan>owner must attach the expected approved private</v>
+
+00:00:37.817 --> 00:00:39.572 line:88%
+<v Rowan>DNS answer and verified</v>
+
+00:00:39.572 --> 00:00:41.785 line:88%
+<v Rowan>authenticated successful read</v>
+
+00:00:41.785 --> 00:00:43.769 line:88%
+<v Rowan>from every required branch</v>
+
+00:00:43.769 --> 00:00:45.525 line:88%
+<v Rowan>source. Show the scoped</v>
+
+00:00:45.525 --> 00:00:48.981 line:88%
+<v Rowan>public-path and unauthorised-identity tests</v>
+
+00:00:48.981 --> 00:00:52.115 line:88%
+<v Rowan>returning deny. Treat missing, stale or</v>
+
+00:00:52.115 --> 00:00:53.562 line:88%
+<v Rowan>ambiguous evidence</v>
+
+00:00:53.562 --> 00:00:54.350 line:88%
 <v Rowan>as a hold.</v>
 
-00:00:54.700 --> 00:01:01.675
-<v Rowan>Define the standard owner, quarterly review and event-driven review after boundary changes.</v>
+00:00:54.700 --> 00:00:58.343 line:88%
+<v Rowan>Define the standard owner, quarterly review and</v>
 
-00:01:02.025 --> 00:01:06.675
-<v Maya>Maya: How could a learner make a standard test robust to different tool choices?</v>
+00:00:58.343 --> 00:01:01.675 line:88%
+<v Rowan>event-driven review after boundary changes.</v>
 
-00:01:07.025 --> 00:01:14.061
-<v Rowan>Rowan: Required outcome with equivalent approved test methods. Supports different technology choices and clear</v>
+00:01:02.025 --> 00:01:04.733 line:88%
+<v Maya>Maya: How could a learner make a standard test</v>
 
-00:01:14.061 --> 00:01:21.029
-<v Rowan>acceptance. Here's the trade-off. Reviewers need comparable measurement definitions. When does it fit?</v>
+00:01:04.733 --> 00:01:06.675 line:88%
+<v Maya>robust to different tool choices?</v>
 
-00:01:21.029 --> 00:01:23.625
+00:01:07.025 --> 00:01:10.152 line:88%
+<v Rowan>Rowan: Required outcome with equivalent approved</v>
+
+00:01:10.152 --> 00:01:12.237 line:88%
+<v Rowan>test methods. Supports different</v>
+
+00:01:12.237 --> 00:01:14.061 line:88%
+<v Rowan>technology choices and clear</v>
+
+00:01:14.061 --> 00:01:17.406 line:88%
+<v Rowan>acceptance. Here's the trade-off. Reviewers need</v>
+
+00:01:17.406 --> 00:01:18.939 line:88%
+<v Rowan>comparable measurement</v>
+
+00:01:18.939 --> 00:01:21.029 line:88%
+<v Rowan>definitions. When does it fit?</v>
+
+00:01:21.029 --> 00:01:23.625 line:88%
 <v Rowan>When the control outcome is stable but</v>
 
-00:01:23.625 --> 00:01:25.975
+00:01:23.625 --> 00:01:25.975 line:88%
 <v Rowan>implementation differs.</v>
 
-00:01:26.325 --> 00:01:33.743
-<v Rowan>Prescribed configuration and controls. Simplifies consistency in an estate with uniform tooling. Here's</v>
+00:01:26.325 --> 00:01:29.116 line:88%
+<v Rowan>Prescribed configuration and controls.</v>
 
-00:01:33.743 --> 00:01:40.801
-<v Rowan>the trade-off. Can age quickly or exclude safe equivalents. When does it fit? Where implementation</v>
+00:01:29.116 --> 00:01:32.054 line:88%
+<v Rowan>Simplifies consistency in an estate with</v>
 
-00:01:40.801 --> 00:01:43.250
+00:01:32.054 --> 00:01:33.743 line:88%
+<v Rowan>uniform tooling. Here's</v>
+
+00:01:33.743 --> 00:01:37.125 line:88%
+<v Rowan>the trade-off. Can age quickly or exclude safe</v>
+
+00:01:37.125 --> 00:01:39.331 line:88%
+<v Rowan>equivalents. When does it fit?</v>
+
+00:01:39.331 --> 00:01:40.801 line:88%
+<v Rowan>Where implementation</v>
+
+00:01:40.801 --> 00:01:43.250 line:88%
 <v Rowan>variance would defeat the control.</v>
 
-00:01:43.600 --> 00:01:51.835
-<v Rowan>P-01 defines in-scope production flows and verifies allowed users, denied users, private name and denied</v>
+00:01:43.600 --> 00:01:46.991 line:88%
+<v Rowan>P-01 defines in-scope production flows and</v>
 
-00:01:51.835 --> 00:01:59.674
-<v Rowan>public path. The platform standard owner approves only eligible waivers while security and the data</v>
+00:01:46.991 --> 00:01:49.978 line:88%
+<v Rowan>verifies allowed users, denied users,</v>
 
-00:01:59.674 --> 00:02:02.525
+00:01:49.978 --> 00:01:51.835 line:88%
+<v Rowan>private name and denied</v>
+
+00:01:51.835 --> 00:01:55.068 line:88%
+<v Rowan>public path. The platform standard owner</v>
+
+00:01:55.068 --> 00:01:57.977 line:88%
+<v Rowan>approves only eligible waivers while</v>
+
+00:01:57.977 --> 00:01:59.674 line:88%
+<v Rowan>security and the data</v>
+
+00:01:59.674 --> 00:02:02.525 line:88%
 <v Rowan>owner retain their distinct boundary</v>
 
-00:02:02.525 --> 00:02:04.600
+00:02:02.525 --> 00:02:04.600 line:88%
 <v Rowan>responsibilities.</v>
 
-00:02:05.150 --> 00:02:10.175
-<v Maya>Maya: A draft says “use private networking where possible” with no evidence fields.</v>
+00:02:05.150 --> 00:02:08.091 line:88%
+<v Maya>Maya: A draft says “use private networking where</v>
 
-00:02:10.525 --> 00:02:17.341
-<v Maya>What would you do? Rewrite the required population and test outcomes, capture how failure holds release,</v>
+00:02:08.091 --> 00:02:10.175 line:88%
+<v Maya>possible” with no evidence fields.</v>
 
-00:02:17.341 --> 00:02:20.225
-<v Maya>and add documented owner and review cadence.</v>
+00:02:10.525 --> 00:02:12.829 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:24.725 --> 00:02:32.500
-<v Rowan>Rowan: Implementers can run the same observable check needed by an approver and operators can act on failures.</v>
+00:02:12.829 --> 00:02:13.907 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:32.850 --> 00:02:38.725
-<v Maya>Maya: What if a service changes its resolver or ingress route midway through a review cycle?</v>
+00:02:18.407 --> 00:02:21.245 line:88%
+<v Rowan>Rowan: Rewrite the required population and test</v>
 
-00:02:39.075 --> 00:02:46.625
-<v Rowan>Rowan: Re-evaluate affected scope and evidence promptly, even if the periodic review date has not arrived.</v>
+00:02:21.245 --> 00:02:23.901 line:88%
+<v Rowan>outcomes, capture how failure holds release,</v>
 
-00:02:46.975 --> 00:02:51.100
-<v Rowan>Define which systems and flows the standard covers.</v>
+00:02:23.901 --> 00:02:24.988 line:88%
+<v Rowan>and add documented</v>
 
-00:02:51.450 --> 00:02:57.400
-<v Maya>Maya: Name the required outcome, scope, how it fails, evidence location, and who owns the rule.</v>
+00:02:24.988 --> 00:02:26.570 line:88%
+<v Rowan>owner and review cadence.</v>
+
+00:02:26.920 --> 00:02:30.461 line:88%
+<v Rowan>Implementers can run the same observable check</v>
+
+00:02:30.461 --> 00:02:33.155 line:88%
+<v Rowan>needed by an approver and operators</v>
+
+00:02:33.155 --> 00:02:34.695 line:88%
+<v Rowan>can act on failures.</v>
+
+00:02:35.045 --> 00:02:38.079 line:88%
+<v Maya>Maya: What if a service changes its resolver or</v>
+
+00:02:38.079 --> 00:02:40.920 line:88%
+<v Maya>ingress route midway through a review cycle?</v>
+
+00:02:41.270 --> 00:02:44.609 line:88%
+<v Rowan>Rowan: Re-evaluate affected scope and evidence</v>
+
+00:02:44.609 --> 00:02:47.295 line:88%
+<v Rowan>promptly, even if the periodic review</v>
+
+00:02:47.295 --> 00:02:48.820 line:88%
+<v Rowan>date has not arrived.</v>
+
+00:02:49.170 --> 00:02:51.645 line:88%
+<v Rowan>Define which systems and flows</v>
+
+00:02:51.645 --> 00:02:53.295 line:88%
+<v Rowan>the standard covers.</v>
+
+00:02:53.645 --> 00:02:56.556 line:88%
+<v Maya>Maya: Name the required outcome, scope, how it</v>
+
+00:02:56.556 --> 00:02:59.595 line:88%
+<v Maya>fails, evidence location, and who owns the rule.</v>

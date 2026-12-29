@@ -44,7 +44,9 @@ The Pages workflow deploys a successful build from the default branch. Configure
 
 ## Lecture video and session audio
 
-Each lesson includes a short video, English captions and a transcript. Session audio follows two synthetic presenters through a worked example and recall prompts. The video starts with the decision the learner needs to make, then uses the lesson diagram to walk through the mechanism and evidence. Each video and episode uses the same lesson content as the site.
+Each lesson includes a short video, English captions and a transcript. Videos use the lesson content and diagrams, with worked cases and a pause before the diagnostic answer. Session audio follows two synthetic presenters through a worked example and recall prompts.
+
+The video pipeline is code-based. The media plan supplies the narration and lesson diagrams. Kokoro produces the audio and caption timeline, the renderer changes the diagrams and evidence panels at narration cues, and FFmpeg packages the result as an MP4 with timeline navigation. Diagram labels use outlines from the bundled Geist font so the renderer can produce readable frames on machines without system fonts.
 
 To regenerate, use Python 3.11 with `sherpa-onnx==1.13.8` and `numpy==2.4.6`, and FFmpeg with the H.264 and AAC encoders. Download the Kokoro v1.0 archive from the [Sherpa model releases](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) and keep the unpacked model and render cache outside the checkout. The archive is named `kokoro-multi-lang-v1_0.tar.bz2` and has SHA-256 `554078e536e7f426be00f3bda601307dbc26b3baa3607af962abe61fe167c25c`.
 

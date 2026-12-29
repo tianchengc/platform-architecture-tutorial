@@ -1,79 +1,172 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.625
-<v Maya>Maya: Investigate contributing conditions and verify the actions that reduce recurrence.</v>
+00:00:00.000 --> 00:00:02.909 line:88%
+<v Maya>Maya: Investigate contributing conditions and</v>
 
-00:00:05.975 --> 00:00:13.485
-<v Rowan>Rowan: A familiar failure will recur if the system retains the same incentives, missing signals or unsafe</v>
+00:00:02.909 --> 00:00:05.625 line:88%
+<v Maya>verify the actions that reduce recurrence.</v>
 
-00:00:13.485 --> 00:00:14.175
+00:00:05.975 --> 00:00:09.110 line:88%
+<v Rowan>Rowan: A familiar failure will recur if the</v>
+
+00:00:09.110 --> 00:00:11.662 line:88%
+<v Rowan>system retains the same incentives,</v>
+
+00:00:11.662 --> 00:00:13.485 line:88%
+<v Rowan>missing signals or unsafe</v>
+
+00:00:13.485 --> 00:00:14.175 line:88%
 <v Rowan>defaults.</v>
 
-00:00:14.525 --> 00:00:21.550
-<v Rowan>Post-incident review. A structured account of impact, evidence, decisions and improvement work.</v>
+00:00:14.525 --> 00:00:17.924 line:88%
+<v Rowan>Post-incident review. A structured account of</v>
 
-00:00:21.900 --> 00:00:29.471
-<v Rowan>Build a timestamped timeline from records and participant observations. Separate facts from hypotheses,</v>
+00:00:17.924 --> 00:00:19.964 line:88%
+<v Rowan>impact, evidence, decisions</v>
 
-00:00:29.471 --> 00:00:37.041
-<v Rowan>identify the conditions that made actions reasonable, and prioritize preventive and mitigative changes.</v>
+00:00:19.964 --> 00:00:21.550 line:88%
+<v Rowan>and improvement work.</v>
 
-00:00:37.041 --> 00:00:40.275
+00:00:21.900 --> 00:00:25.273 line:88%
+<v Rowan>Build a timestamped timeline from records and</v>
+
+00:00:25.273 --> 00:00:27.821 line:88%
+<v Rowan>participant observations. Separate</v>
+
+00:00:27.821 --> 00:00:29.471 line:88%
+<v Rowan>facts from hypotheses,</v>
+
+00:00:29.471 --> 00:00:32.544 line:88%
+<v Rowan>identify the conditions that made actions</v>
+
+00:00:32.544 --> 00:00:35.617 line:88%
+<v Rowan>reasonable, and prioritize preventive and</v>
+
+00:00:35.617 --> 00:00:37.041 line:88%
+<v Rowan>mitigative changes.</v>
+
+00:00:37.041 --> 00:00:40.275 line:88%
 <v Rowan>Assign each action an owner and verification</v>
 
-00:00:40.275 --> 00:00:46.100
-<v Rowan>date. Causal uncertainty can remain while an actionable mitigation is tested.</v>
+00:00:40.275 --> 00:00:43.647 line:88%
+<v Rowan>date. Causal uncertainty can remain while an</v>
 
-00:00:46.450 --> 00:00:49.425
+00:00:43.647 --> 00:00:46.100 line:88%
+<v Rowan>actionable mitigation is tested.</v>
+
+00:00:46.450 --> 00:00:49.425 line:88%
 <v Maya>Maya: What evidence closes a retry-limit action?</v>
 
-00:00:49.775 --> 00:00:56.816
-<v Rowan>Rowan: Prevent the initiating condition. Lowers recurrence of a known trigger. Here's the trade-off. May not</v>
+00:00:49.775 --> 00:00:52.897 line:88%
+<v Rowan>Rowan: Prevent the initiating condition. Lowers</v>
 
-00:00:56.816 --> 00:01:02.950
-<v Rowan>address other triggers. When does it fit? A specific controllable source is established.</v>
+00:00:52.897 --> 00:00:55.620 line:88%
+<v Rowan>recurrence of a known trigger. Here's the</v>
 
-00:01:03.300 --> 00:01:10.936
-<v Rowan>Reduce impact of a class of failures. Limits harm even when triggers change. Here's the trade-off. Extra</v>
+00:00:55.620 --> 00:00:56.816 line:88%
+<v Rowan>trade-off. May not</v>
 
-00:01:10.936 --> 00:01:18.352
-<v Rowan>controls can change latency or availability. When does it fit? A recurrent amplification path is more</v>
+00:00:56.816 --> 00:00:59.848 line:88%
+<v Rowan>address other triggers. When does it fit? A</v>
 
-00:01:18.352 --> 00:01:20.775
+00:00:59.848 --> 00:01:02.950 line:88%
+<v Rowan>specific controllable source is established.</v>
+
+00:01:03.300 --> 00:01:06.594 line:88%
+<v Rowan>Reduce impact of a class of failures. Limits</v>
+
+00:01:06.594 --> 00:01:09.439 line:88%
+<v Rowan>harm even when triggers change. Here's</v>
+
+00:01:09.439 --> 00:01:10.936 line:88%
+<v Rowan>the trade-off. Extra</v>
+
+00:01:10.936 --> 00:01:14.232 line:88%
+<v Rowan>controls can change latency or availability.</v>
+
+00:01:14.232 --> 00:01:16.404 line:88%
+<v Rowan>When does it fit? A recurrent</v>
+
+00:01:16.404 --> 00:01:18.352 line:88%
+<v Rowan>amplification path is more</v>
+
+00:01:18.352 --> 00:01:20.775 line:88%
 <v Rowan>valuable than one-off prevention.</v>
 
-00:01:21.125 --> 00:01:29.164
-<v Rowan>Alder’s postmortem links low worker capacity to retry fan-out and missing queue-age visibility. Platform</v>
+00:01:21.125 --> 00:01:24.829 line:88%
+<v Rowan>Alder’s postmortem links low worker capacity to</v>
 
-00:01:29.164 --> 00:01:36.740
-<v Rowan>operations owns a bounded retry rule. The service owner owns an outcome probe. The team closes the</v>
+00:01:24.829 --> 00:01:27.588 line:88%
+<v Rowan>retry fan-out and missing queue-age</v>
 
-00:01:36.740 --> 00:01:40.450
+00:01:27.588 --> 00:01:29.164 line:88%
+<v Rowan>visibility. Platform</v>
+
+00:01:29.164 --> 00:01:32.400 line:88%
+<v Rowan>operations owns a bounded retry rule. The</v>
+
+00:01:32.400 --> 00:01:35.240 line:88%
+<v Rowan>service owner owns an outcome probe.</v>
+
+00:01:35.240 --> 00:01:36.740 line:88%
+<v Rowan>The team closes the</v>
+
+00:01:36.740 --> 00:01:40.450 line:88%
 <v Rowan>actions only after a safe replay shows less than</v>
 
-00:01:40.450 --> 00:01:45.825
-<v Rowan>two minutes of backlog growth and stable completion for unaffected sites.</v>
+00:01:40.450 --> 00:01:43.436 line:88%
+<v Rowan>two minutes of backlog growth and stable</v>
 
-00:01:46.375 --> 00:01:51.725
-<v Maya>Maya: The write-up says a responder caused the incident by executing the approved runbook.</v>
+00:01:43.436 --> 00:01:45.825 line:88%
+<v Rowan>completion for unaffected sites.</v>
 
-00:01:52.075 --> 00:01:54.175
+00:01:46.375 --> 00:01:49.140 line:88%
+<v Maya>Maya: The write-up says a responder caused the</v>
+
+00:01:49.140 --> 00:01:51.725 line:88%
+<v Maya>incident by executing the approved runbook.</v>
+
+00:01:52.075 --> 00:01:54.175 line:88%
 <v Maya>What is a stronger next step?</v>
 
-00:01:58.675 --> 00:02:05.893
-<v Rowan>Rowan: Investigate why the runbook appeared safe, reproduce the conditions and revise the guard and evidence</v>
+00:01:58.675 --> 00:02:01.603 line:88%
+<v Rowan>Rowan: Investigate why the runbook appeared</v>
 
-00:02:05.893 --> 00:02:11.325
-<v Rowan>checks. Assign ownership and verify the change without penalizing reporting.</v>
+00:02:01.603 --> 00:02:04.668 line:88%
+<v Rowan>safe, reproduce the conditions and revise the</v>
 
-00:02:11.675 --> 00:02:15.700
-<v Maya>Maya: Reviewers have conflicting timelines. How do you record them?</v>
+00:02:04.668 --> 00:02:05.893 line:88%
+<v Rowan>guard and evidence</v>
 
-00:02:16.050 --> 00:02:22.925
-<v Rowan>Rowan: Preserve dates, provenance and uncertainty; prioritize checks that can distinguish the accounts.</v>
+00:02:05.893 --> 00:02:09.225 line:88%
+<v Rowan>checks. Assign ownership and verify the change</v>
 
-00:02:23.275 --> 00:02:26.225
+00:02:09.225 --> 00:02:11.325 line:88%
+<v Rowan>without penalizing reporting.</v>
+
+00:02:11.675 --> 00:02:14.541 line:88%
+<v Maya>Maya: Reviewers have conflicting timelines. How</v>
+
+00:02:14.541 --> 00:02:15.700 line:88%
+<v Maya>do you record them?</v>
+
+00:02:16.050 --> 00:02:18.569 line:88%
+<v Rowan>Rowan: Preserve dates, provenance and</v>
+
+00:02:18.569 --> 00:02:21.223 line:88%
+<v Rowan>uncertainty; prioritize checks that can</v>
+
+00:02:21.223 --> 00:02:22.925 line:88%
+<v Rowan>distinguish the accounts.</v>
+
+00:02:23.275 --> 00:02:26.225 line:88%
 <v Rowan>Incident response restores service.</v>
 
-00:02:26.575 --> 00:02:33.375
-<v Maya>Maya: Explain the timeline, contributing conditions, prevention versus mitigation, and closure evidence.</v>
+00:02:26.575 --> 00:02:29.242 line:88%
+<v Maya>Maya: Explain the timeline, contributing</v>
+
+00:02:29.242 --> 00:02:31.975 line:88%
+<v Maya>conditions, prevention versus mitigation,</v>
+
+00:02:31.975 --> 00:02:33.375 line:88%
+<v Maya>and closure evidence.</v>

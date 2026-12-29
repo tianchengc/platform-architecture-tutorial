@@ -1,82 +1,178 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.775
-<v Maya>Maya: Order the work using real dependencies, evidence, risk and value.</v>
+00:00:00.000 --> 00:00:03.070 line:88%
+<v Maya>Maya: Order the work using real dependencies,</v>
 
-00:00:05.125 --> 00:00:12.754
-<v Rowan>Rowan: A calendar becomes expensive when it sends a contractor into a rollout before support, connectivity or</v>
+00:00:03.070 --> 00:00:04.775 line:88%
+<v Maya>evidence, risk and value.</v>
 
-00:00:12.754 --> 00:00:14.100
+00:00:05.125 --> 00:00:08.191 line:88%
+<v Rowan>Rowan: A calendar becomes expensive when it</v>
+
+00:00:08.191 --> 00:00:11.043 line:88%
+<v Rowan>sends a contractor into a rollout before</v>
+
+00:00:11.043 --> 00:00:12.754 line:88%
+<v Rowan>support, connectivity or</v>
+
+00:00:12.754 --> 00:00:14.100 line:88%
 <v Rowan>rollback is ready.</v>
 
-00:00:14.450 --> 00:00:21.350
-<v Rowan>Dependency. A prerequisite capability, asset, decision or condition needed to proceed.</v>
+00:00:14.450 --> 00:00:18.103 line:88%
+<v Rowan>Dependency. A prerequisite capability, asset,</v>
 
-00:00:21.700 --> 00:00:29.401
-<v Rowan>Start with outcomes and list options. Identify hard dependencies, order irreversible commitments after</v>
+00:00:18.103 --> 00:00:21.350 line:88%
+<v Rowan>decision or condition needed to proceed.</v>
 
-00:00:29.401 --> 00:00:37.102
-<v Rowan>evidence, and parallelise reversible preparation where capacity allows. Choose a representative pilot,</v>
+00:00:21.700 --> 00:00:25.243 line:88%
+<v Rowan>Start with outcomes and list options. Identify</v>
 
-00:00:37.102 --> 00:00:40.500
+00:00:25.243 --> 00:00:27.091 line:88%
+<v Rowan>hard dependencies, order</v>
+
+00:00:27.091 --> 00:00:29.401 line:88%
+<v Rowan>irreversible commitments after</v>
+
+00:00:29.401 --> 00:00:33.098 line:88%
+<v Rowan>evidence, and parallelise reversible preparation</v>
+
+00:00:33.098 --> 00:00:35.485 line:88%
+<v Rowan>where capacity allows. Choose a</v>
+
+00:00:35.485 --> 00:00:37.102 line:88%
+<v Rowan>representative pilot,</v>
+
+00:00:37.102 --> 00:00:40.500 line:88%
 <v Rowan>define operational gates and map each wave to</v>
 
-00:00:40.500 --> 00:00:44.150
+00:00:40.500 --> 00:00:44.150 line:88%
 <v Rowan>funded staff, support and a rollback window.</v>
 
-00:00:44.500 --> 00:00:46.875
+00:00:44.500 --> 00:00:46.875 line:88%
 <v Maya>Maya: What should a leadership roadmap show?</v>
 
-00:00:47.225 --> 00:00:54.584
-<v Rowan>Rowan: Date-led sequencing. Coordinates vendors and calendar deadlines. Here's the trade-off. Can obscure hard</v>
+00:00:47.225 --> 00:00:50.428 line:88%
+<v Rowan>Rowan: Date-led sequencing. Coordinates vendors</v>
 
-00:00:54.584 --> 00:01:00.800
-<v Rowan>dependencies. When does it fit? When preconditions are known and tracked independently.</v>
+00:00:50.428 --> 00:00:52.744 line:88%
+<v Rowan>and calendar deadlines. Here's the</v>
 
-00:01:01.150 --> 00:01:08.440
-<v Rowan>Evidence-gated sequencing. Reduces scaled exposure to surprises. Here's the trade-off. Makes dates</v>
+00:00:52.744 --> 00:00:54.584 line:88%
+<v Rowan>trade-off. Can obscure hard</v>
 
-00:01:08.440 --> 00:01:15.730
-<v Rowan>conditional on readiness evidence. When does it fit? When production risk or unproven dependencies</v>
+00:00:54.584 --> 00:00:57.217 line:88%
+<v Rowan>dependencies. When does it fit? When</v>
 
-00:01:15.730 --> 00:01:16.400
+00:00:57.217 --> 00:00:59.191 line:88%
+<v Rowan>preconditions are known and</v>
+
+00:00:59.191 --> 00:01:00.800 line:88%
+<v Rowan>tracked independently.</v>
+
+00:01:01.150 --> 00:01:04.264 line:88%
+<v Rowan>Evidence-gated sequencing. Reduces scaled</v>
+
+00:01:04.264 --> 00:01:06.770 line:88%
+<v Rowan>exposure to surprises. Here's the</v>
+
+00:01:06.770 --> 00:01:08.440 line:88%
+<v Rowan>trade-off. Makes dates</v>
+
+00:01:08.440 --> 00:01:12.009 line:88%
+<v Rowan>conditional on readiness evidence. When does it</v>
+
+00:01:12.009 --> 00:01:14.136 line:88%
+<v Rowan>fit? When production risk or</v>
+
+00:01:14.136 --> 00:01:15.731 line:88%
+<v Rowan>unproven dependencies</v>
+
+00:01:15.731 --> 00:01:16.400 line:88%
 <v Rowan>dominate.</v>
 
-00:01:16.750 --> 00:01:23.385
-<v Rowan>Alder can inventory branches and confirm commercial terms in parallel. Out-of-band access and</v>
+00:01:16.750 --> 00:01:19.666 line:88%
+<v Rowan>Alder can inventory branches and confirm</v>
 
-00:01:23.385 --> 00:01:30.662
-<v Rowan>independent monitoring are hard prerequisites for the router pilot. Funding for the remaining branches</v>
+00:01:19.666 --> 00:01:21.781 line:88%
+<v Rowan>commercial terms in parallel.</v>
 
-00:01:30.662 --> 00:01:34.800
-<v Rowan>is released only after the pilot completes initial checks,</v>
+00:01:21.781 --> 00:01:23.385 line:88%
+<v Rowan>Out-of-band access and</v>
 
-00:01:34.800 --> 00:01:38.025
+00:01:23.385 --> 00:01:26.660 line:88%
+<v Rowan>independent monitoring are hard prerequisites</v>
+
+00:01:26.660 --> 00:01:29.352 line:88%
+<v Rowan>for the router pilot. Funding for the</v>
+
+00:01:29.352 --> 00:01:30.662 line:88%
+<v Rowan>remaining branches</v>
+
+00:01:30.662 --> 00:01:32.985 line:88%
+<v Rowan>is released only after the pilot</v>
+
+00:01:32.985 --> 00:01:34.800 line:88%
+<v Rowan>completes initial checks,</v>
+
+00:01:34.800 --> 00:01:38.025 line:88%
 <v Rowan>rollback and successful client traffic.</v>
 
-00:01:38.575 --> 00:01:44.700
-<v Maya>Maya: The calendar says countrywide deployment next week, but remote rollback still needs the path being</v>
+00:01:38.575 --> 00:01:41.337 line:88%
+<v Maya>Maya: The calendar says countrywide deployment</v>
 
-00:01:44.700 --> 00:01:45.200
+00:01:41.337 --> 00:01:43.499 line:88%
+<v Maya>next week, but remote rollback still</v>
+
+00:01:43.499 --> 00:01:44.700 line:88%
+<v Maya>needs the path being</v>
+
+00:01:44.700 --> 00:01:45.200 line:88%
 <v Maya>changed.</v>
 
-00:01:45.550 --> 00:01:51.919
-<v Maya>What would you do? Hold rollout, fix or prove a separate recovery path, and communicate the decision</v>
+00:01:45.550 --> 00:01:47.854 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:01:51.919 --> 00:01:53.575
-<v Maya>owner and schedule effect.</v>
+00:01:47.854 --> 00:01:48.932 line:88%
+<v Maya>justify your decision?</v>
 
-00:01:58.075 --> 00:02:04.225
-<v Rowan>Rowan: Repeat the pilot with the original path unavailable before opening another wave.</v>
+00:01:53.432 --> 00:01:55.953 line:88%
+<v Rowan>Rowan: Hold rollout, fix or prove a separate</v>
 
-00:02:04.575 --> 00:02:07.450
+00:01:55.953 --> 00:01:58.417 line:88%
+<v Rowan>recovery path, and communicate the decision</v>
+
+00:01:58.417 --> 00:01:59.449 line:88%
+<v Rowan>owner and schedule</v>
+
+00:01:59.449 --> 00:01:59.870 line:88%
+<v Rowan>effect.</v>
+
+00:02:00.220 --> 00:02:03.256 line:88%
+<v Rowan>Repeat the pilot with the original path</v>
+
+00:02:03.256 --> 00:02:06.370 line:88%
+<v Rowan>unavailable before opening another wave.</v>
+
+00:02:06.720 --> 00:02:09.595 line:88%
 <v Maya>Maya: Who owns the go decision after a pilot?</v>
 
-00:02:07.800 --> 00:02:15.300
-<v Rowan>Rowan: The named accountable decision owner uses technical and service evidence within delegated authority.</v>
+00:02:09.945 --> 00:02:13.374 line:88%
+<v Rowan>Rowan: The named accountable decision owner uses</v>
 
-00:02:15.650 --> 00:02:20.150
-<v Rowan>Separate what must happen first from what can run in parallel.</v>
+00:02:13.374 --> 00:02:16.017 line:88%
+<v Rowan>technical and service evidence within</v>
 
-00:02:20.500 --> 00:02:25.125
-<v Maya>Maya: Sketch a three-wave roadmap and explain which checks are hard gates and why.</v>
+00:02:16.017 --> 00:02:17.445 line:88%
+<v Rowan>delegated authority.</v>
+
+00:02:17.795 --> 00:02:20.820 line:88%
+<v Rowan>Separate what must happen first from what</v>
+
+00:02:20.820 --> 00:02:22.295 line:88%
+<v Rowan>can run in parallel.</v>
+
+00:02:22.645 --> 00:02:25.215 line:88%
+<v Maya>Maya: Sketch a three-wave roadmap and explain</v>
+
+00:02:25.215 --> 00:02:27.270 line:88%
+<v Maya>which checks are hard gates and why.</v>

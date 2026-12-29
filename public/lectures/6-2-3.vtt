@@ -1,97 +1,211 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.825
-<v Maya>Maya: Ask which dependency can fail and what evidence shows it can recover.</v>
+00:00:00.000 --> 00:00:02.869 line:88%
+<v Maya>Maya: Ask which dependency can fail and what</v>
 
-00:00:05.175 --> 00:00:12.414
-<v Rowan>Rowan: Alder might depend on an export service to complete record recovery. A broad uptime number does not show</v>
+00:00:02.869 --> 00:00:04.825 line:88%
+<v Maya>evidence shows it can recover.</v>
 
-00:00:12.414 --> 00:00:17.425
-<v Rowan>that a representative export can be restored within the business target.</v>
+00:00:05.175 --> 00:00:08.230 line:88%
+<v Rowan>Rowan: Alder might depend on an export service</v>
 
-00:00:17.775 --> 00:00:25.207
-<v Rowan>Service scope. The specific service, region, tier, integrations and subcontractors covered by an</v>
+00:00:08.230 --> 00:00:11.085 line:88%
+<v Rowan>to complete record recovery. A broad uptime</v>
 
-00:00:25.207 --> 00:00:26.600
+00:00:11.085 --> 00:00:12.414 line:88%
+<v Rowan>number does not show</v>
+
+00:00:12.414 --> 00:00:15.519 line:88%
+<v Rowan>that a representative export can be restored</v>
+
+00:00:15.519 --> 00:00:17.425 line:88%
+<v Rowan>within the business target.</v>
+
+00:00:17.775 --> 00:00:21.254 line:88%
+<v Rowan>Service scope. The specific service, region,</v>
+
+00:00:21.254 --> 00:00:22.993 line:88%
+<v Rowan>tier, integrations and</v>
+
+00:00:22.993 --> 00:00:25.207 line:88%
+<v Rowan>subcontractors covered by an</v>
+
+00:00:25.207 --> 00:00:26.600 line:88%
 <v Rowan>assertion or test.</v>
 
-00:00:26.950 --> 00:00:34.290
-<v Rowan>Define the business service and separate its availability from the supplier’s availability claim. Ask</v>
+00:00:26.950 --> 00:00:30.212 line:88%
+<v Rowan>Define the business service and separate its</v>
 
-00:00:34.290 --> 00:00:41.484
-<v Rowan>who operates upstream dependencies and how notice, recovery and customer participation work. Review</v>
+00:00:30.212 --> 00:00:32.585 line:88%
+<v Rowan>availability from the supplier’s</v>
 
-00:00:41.484 --> 00:00:44.900
+00:00:32.585 --> 00:00:34.290 line:88%
+<v Rowan>availability claim. Ask</v>
+
+00:00:34.290 --> 00:00:37.405 line:88%
+<v Rowan>who operates upstream dependencies and how</v>
+
+00:00:37.405 --> 00:00:39.556 line:88%
+<v Rowan>notice, recovery and customer</v>
+
+00:00:39.556 --> 00:00:41.484 line:88%
+<v Rowan>participation work. Review</v>
+
+00:00:41.484 --> 00:00:44.900 line:88%
 <v Rowan>scoped reports and confirm controls left to the</v>
 
-00:00:44.900 --> 00:00:52.525
-<v Rowan>customer. Where justified, test export and restore with the actual data format and security boundaries.</v>
+00:00:44.900 --> 00:00:48.071 line:88%
+<v Rowan>customer. Where justified, test export and</v>
 
-00:00:52.875 --> 00:00:56.725
-<v Rowan>Record assumptions, alternative routes and owner.</v>
+00:00:48.071 --> 00:00:51.015 line:88%
+<v Rowan>restore with the actual data format and</v>
 
-00:00:57.075 --> 00:01:01.125
-<v Maya>Maya: Which supplier threshold would you add for an important service?</v>
+00:00:51.015 --> 00:00:52.525 line:88%
+<v Rowan>security boundaries.</v>
 
-00:01:01.475 --> 00:01:08.515
-<v Rowan>Rowan: Use current scoped independent evidence. Can reduce repeat work and reveal broad control coverage.</v>
+00:00:52.875 --> 00:00:54.399 line:88%
+<v Rowan>Record assumptions,</v>
 
-00:01:08.515 --> 00:01:15.771
-<v Rowan>Here's the trade-off. May exclude the relevant tier, period, customer control or subservice provider.</v>
+00:00:54.399 --> 00:00:56.725 line:88%
+<v Rowan>alternative routes and owner.</v>
 
-00:01:15.771 --> 00:01:19.075
+00:00:57.075 --> 00:00:59.892 line:88%
+<v Maya>Maya: Which supplier threshold would you add for</v>
+
+00:00:59.892 --> 00:01:01.125 line:88%
+<v Maya>an important service?</v>
+
+00:01:01.475 --> 00:01:04.687 line:88%
+<v Rowan>Rowan: Use current scoped independent evidence.</v>
+
+00:01:04.687 --> 00:01:06.943 line:88%
+<v Rowan>Can reduce repeat work and reveal</v>
+
+00:01:06.943 --> 00:01:08.515 line:88%
+<v Rowan>broad control coverage.</v>
+
+00:01:08.515 --> 00:01:11.886 line:88%
+<v Rowan>Here's the trade-off. May exclude the relevant</v>
+
+00:01:11.886 --> 00:01:14.305 line:88%
+<v Rowan>tier, period, customer control or</v>
+
+00:01:14.305 --> 00:01:15.771 line:88%
+<v Rowan>subservice provider.</v>
+
+00:01:15.771 --> 00:01:19.075 line:88%
 <v Rowan>When does it fit? The scope and exceptions are</v>
 
-00:01:19.075 --> 00:01:22.275
+00:01:19.075 --> 00:01:22.275 line:88%
 <v Rowan>understood and adequate for the decision.</v>
 
-00:01:22.625 --> 00:01:30.489
-<v Rowan>Run a joint failure or exit exercise. Tests the actual interface, ownership and elapsed recovery. Here's</v>
+00:01:22.625 --> 00:01:26.249 line:88%
+<v Rowan>Run a joint failure or exit exercise. Tests the</v>
 
-00:01:30.489 --> 00:01:38.127
-<v Rowan>the trade-off. Needs time, sample data and operational coordination. When does it fit? The service is</v>
+00:01:26.249 --> 00:01:28.639 line:88%
+<v Rowan>actual interface, ownership and</v>
 
-00:01:38.127 --> 00:01:41.000
+00:01:28.639 --> 00:01:30.489 line:88%
+<v Rowan>elapsed recovery. Here's</v>
+
+00:01:30.489 --> 00:01:33.729 line:88%
+<v Rowan>the trade-off. Needs time, sample data and</v>
+
+00:01:33.729 --> 00:01:36.661 line:88%
+<v Rowan>operational coordination. When does it</v>
+
+00:01:36.661 --> 00:01:38.127 line:88%
+<v Rowan>fit? The service is</v>
+
+00:01:38.127 --> 00:01:41.000 line:88%
 <v Rowan>critical or a report leaves a material</v>
 
-00:01:41.000 --> 00:01:42.800
+00:01:41.000 --> 00:01:42.800 line:88%
 <v Rowan>uncertainty.</v>
 
-00:01:43.150 --> 00:01:49.769
-<v Rowan>Alder needs a representative export and restore within four business hours for a synthetic batch</v>
+00:01:43.150 --> 00:01:46.425 line:88%
+<v Rowan>Alder needs a representative export and restore</v>
 
-00:01:49.769 --> 00:01:56.388
-<v Rowan>interface. The supplier provides an export test for the used service tier and involvement of the</v>
+00:01:46.425 --> 00:01:49.769 line:88%
+<v Rowan>within four business hours for a synthetic batch</v>
 
-00:01:56.388 --> 00:02:00.525
-<v Rowan>upstream operator. Alder independently tests that the export</v>
+00:01:49.769 --> 00:01:53.044 line:88%
+<v Rowan>interface. The supplier provides an export test</v>
 
-00:02:00.525 --> 00:02:05.000
-<v Rowan>works without the production credentials being permanently shared.</v>
+00:01:53.044 --> 00:01:56.388 line:88%
+<v Rowan>for the used service tier and involvement of the</v>
 
-00:02:05.550 --> 00:02:13.325
-<v Maya>Maya: The supplier offers a 99.99 percent uptime statement, but no recovery test for Alder’s data path.</v>
+00:01:56.388 --> 00:01:59.053 line:88%
+<v Rowan>upstream operator. Alder independently</v>
 
-00:02:13.675 --> 00:02:17.975
-<v Maya>Can you accept the four-hour recovery objective from that statement?</v>
+00:01:59.053 --> 00:02:00.525 line:88%
+<v Rowan>tests that the export</v>
 
-00:02:22.475 --> 00:02:30.603
-<v Rowan>Rowan: No. Check service scope and planned versus observed downtime definitions. Ask for actual recovery data</v>
+00:02:00.525 --> 00:02:03.692 line:88%
+<v Rowan>works without the production credentials being</v>
 
-00:02:30.603 --> 00:02:37.775
-<v Rowan>and run or agree a scoped test. Record the remaining uncertainty before any risk decision.</v>
+00:02:03.692 --> 00:02:05.000 line:88%
+<v Rowan>permanently shared.</v>
 
-00:02:38.125 --> 00:02:42.825
-<v Maya>Maya: A report covers the vendor’s primary region only. How should you use it?</v>
+00:02:05.550 --> 00:02:09.245 line:88%
+<v Maya>Maya: The supplier offers a 99.99 percent uptime</v>
 
-00:02:43.175 --> 00:02:50.266
-<v Rowan>Rowan: Use it for the primary region claims and seek separate evidence for the scenario and region outside that</v>
+00:02:09.245 --> 00:02:11.939 line:88%
+<v Maya>statement, but no recovery test for</v>
 
-00:02:50.266 --> 00:02:50.675
+00:02:11.939 --> 00:02:13.325 line:88%
+<v Maya>Alder’s data path.</v>
+
+00:02:13.675 --> 00:02:16.691 line:88%
+<v Maya>Can you accept the four-hour recovery objective</v>
+
+00:02:16.691 --> 00:02:17.975 line:88%
+<v Maya>from that statement?</v>
+
+00:02:22.475 --> 00:02:25.665 line:88%
+<v Rowan>Rowan: No. Check service scope and planned</v>
+
+00:02:25.665 --> 00:02:29.084 line:88%
+<v Rowan>versus observed downtime definitions. Ask for</v>
+
+00:02:29.084 --> 00:02:30.603 line:88%
+<v Rowan>actual recovery data</v>
+
+00:02:30.603 --> 00:02:33.988 line:88%
+<v Rowan>and run or agree a scoped test. Record the</v>
+
+00:02:33.988 --> 00:02:37.775 line:88%
+<v Rowan>remaining uncertainty before any risk decision.</v>
+
+00:02:38.125 --> 00:02:40.689 line:88%
+<v Maya>Maya: A report covers the vendor’s primary</v>
+
+00:02:40.689 --> 00:02:42.825 line:88%
+<v Maya>region only. How should you use it?</v>
+
+00:02:43.175 --> 00:02:46.233 line:88%
+<v Rowan>Rowan: Use it for the primary region claims and</v>
+
+00:02:46.233 --> 00:02:49.030 line:88%
+<v Rowan>seek separate evidence for the scenario and</v>
+
+00:02:49.030 --> 00:02:50.266 line:88%
+<v Rowan>region outside that</v>
+
+00:02:50.266 --> 00:02:50.675 line:88%
 <v Rowan>scope.</v>
 
-00:02:51.025 --> 00:02:56.775
-<v Rowan>Supplier resilience depends on the actual service and dependency chain.</v>
+00:02:51.025 --> 00:02:54.393 line:88%
+<v Rowan>Supplier resilience depends on the actual</v>
 
-00:02:57.125 --> 00:03:04.125
-<v Maya>Maya: Distinguish the contractual measure, actual resilience test, who owns recovery, and a real exit path.</v>
+00:02:54.393 --> 00:02:56.775 line:88%
+<v Rowan>service and dependency chain.</v>
+
+00:02:57.125 --> 00:02:59.925 line:88%
+<v Maya>Maya: Distinguish the contractual measure,</v>
+
+00:02:59.925 --> 00:03:02.725 line:88%
+<v Maya>actual resilience test, who owns recovery,</v>
+
+00:03:02.725 --> 00:03:04.125 line:88%
+<v Maya>and a real exit path.</v>

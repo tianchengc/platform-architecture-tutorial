@@ -1,130 +1,292 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.324
-<v Maya>Maya: Use the forwarding path to identify where a client attaches, where routing begins, where policy is</v>
+00:00:00.000 --> 00:00:02.914 line:88%
+<v Maya>Maya: Use the forwarding path to identify where</v>
 
-00:00:06.324 --> 00:00:10.325
-<v Maya>enforced and which device delivers traffic to the application.</v>
+00:00:02.914 --> 00:00:04.898 line:88%
+<v Maya>a client attaches, where routing</v>
 
-00:00:10.675 --> 00:00:17.992
-<v Rowan>Rowan: Hardware often combines roles. Naming the function first helps you trace ownership without guessing from</v>
+00:00:04.898 --> 00:00:06.324 line:88%
+<v Maya>begins, where policy is</v>
 
-00:00:17.992 --> 00:00:22.425
-<v Rowan>the badge on the device or assuming all packets pass every box.</v>
+00:00:06.324 --> 00:00:09.079 line:88%
+<v Maya>enforced and which device delivers traffic</v>
 
-00:00:22.775 --> 00:00:30.016
-<v Rowan>Access switch and access point. Edge attachment for wired Ethernet and wireless clients. In some</v>
+00:00:09.079 --> 00:00:10.325 line:88%
+<v Maya>to the application.</v>
 
-00:00:30.016 --> 00:00:36.050
-<v Rowan>wireless designs an access point tunnels client data to a controller or gateway.</v>
+00:00:10.675 --> 00:00:13.897 line:88%
+<v Rowan>Rowan: Hardware often combines roles. Naming the</v>
 
-00:00:36.400 --> 00:00:43.550
-<v Rowan>Start with the first place an endpoint can send a frame. A campus access switch can learn the endpoint's</v>
+00:00:13.897 --> 00:00:16.583 line:88%
+<v Rowan>function first helps you trace ownership</v>
 
-00:00:43.550 --> 00:00:50.631
-<v Rowan>source MAC address in a VLAN, which is a logical Ethernet segment. When that endpoint wants to reach an</v>
+00:00:16.583 --> 00:00:17.992 line:88%
+<v Rowan>without guessing from</v>
 
-00:00:50.631 --> 00:00:53.725
+00:00:17.992 --> 00:00:20.781 line:88%
+<v Rowan>the badge on the device or assuming all</v>
+
+00:00:20.781 --> 00:00:22.425 line:88%
+<v Rowan>packets pass every box.</v>
+
+00:00:22.775 --> 00:00:26.357 line:88%
+<v Rowan>Access switch and access point. Edge attachment</v>
+
+00:00:26.357 --> 00:00:30.016 line:88%
+<v Rowan>for wired Ethernet and wireless clients. In some</v>
+
+00:00:30.016 --> 00:00:33.606 line:88%
+<v Rowan>wireless designs an access point tunnels client</v>
+
+00:00:33.606 --> 00:00:36.050 line:88%
+<v Rowan>data to a controller or gateway.</v>
+
+00:00:36.400 --> 00:00:39.695 line:88%
+<v Rowan>Start with the first place an endpoint can send</v>
+
+00:00:39.695 --> 00:00:42.148 line:88%
+<v Rowan>a frame. A campus access switch can</v>
+
+00:00:42.148 --> 00:00:43.550 line:88%
+<v Rowan>learn the endpoint's</v>
+
+00:00:43.550 --> 00:00:46.915 line:88%
+<v Rowan>source MAC address in a VLAN, which is a logical</v>
+
+00:00:46.915 --> 00:00:48.808 line:88%
+<v Rowan>Ethernet segment. When that</v>
+
+00:00:48.808 --> 00:00:50.631 line:88%
+<v Rowan>endpoint wants to reach an</v>
+
+00:00:50.631 --> 00:00:53.725 line:88%
 <v Rowan>off-subnet destination, it sends the frame to</v>
 
-00:00:53.725 --> 00:00:59.125
-<v Rowan>its local gateway. In Alder's design, the gateway is at distribution.</v>
+00:00:53.725 --> 00:00:56.981 line:88%
+<v Rowan>its local gateway. In Alder's design, the</v>
 
-00:00:59.475 --> 00:01:06.386
-<v Rowan>The core selects the next routed segment toward the data centre. A path into the data centre crosses an</v>
+00:00:56.981 --> 00:00:59.125 line:88%
+<v Rowan>gateway is at distribution.</v>
 
-00:01:06.386 --> 00:01:13.028
-<v Rowan>inspection point selected by architecture and routing. The border leaf connects the external routed</v>
+00:00:59.475 --> 00:01:02.691 line:88%
+<v Rowan>The core selects the next routed segment toward</v>
 
-00:01:13.028 --> 00:01:16.450
-<v Rowan>network to the fabric. A spine can carry the fabric</v>
+00:01:02.691 --> 00:01:04.880 line:88%
+<v Rowan>the data centre. A path into the</v>
 
-00:01:16.450 --> 00:01:19.700
+00:01:04.880 --> 00:01:06.386 line:88%
+<v Rowan>data centre crosses an</v>
+
+00:01:06.386 --> 00:01:09.467 line:88%
+<v Rowan>inspection point selected by architecture and</v>
+
+00:01:09.467 --> 00:01:11.727 line:88%
+<v Rowan>routing. The border leaf connects</v>
+
+00:01:11.727 --> 00:01:13.028 line:88%
+<v Rowan>the external routed</v>
+
+00:01:13.028 --> 00:01:15.081 line:88%
+<v Rowan>network to the fabric. A spine</v>
+
+00:01:15.081 --> 00:01:16.450 line:88%
+<v Rowan>can carry the fabric</v>
+
+00:01:16.450 --> 00:01:19.700 line:88%
 <v Rowan>path between the border and workload leaf.</v>
 
-00:01:20.050 --> 00:01:27.427
-<v Rowan>At the selected service front end, an application proxy can accept one connection and make another to a</v>
+00:01:20.050 --> 00:01:22.752 line:88%
+<v Rowan>At the selected service front end, an</v>
 
-00:01:27.427 --> 00:01:34.803
-<v Rowan>backend. A simpler load balancer can use other delivery and translation modes. Establish which mode the</v>
+00:01:22.752 --> 00:01:25.893 line:88%
+<v Rowan>application proxy can accept one connection</v>
 
-00:01:34.803 --> 00:01:37.525
+00:01:25.893 --> 00:01:27.427 line:88%
+<v Rowan>and make another to a</v>
+
+00:01:27.427 --> 00:01:30.786 line:88%
+<v Rowan>backend. A simpler load balancer can use other</v>
+
+00:01:30.786 --> 00:01:33.051 line:88%
+<v Rowan>delivery and translation modes.</v>
+
+00:01:33.051 --> 00:01:34.803 line:88%
+<v Rowan>Establish which mode the</v>
+
+00:01:34.803 --> 00:01:37.525 line:88%
 <v Rowan>design uses before interpreting packet</v>
 
-00:01:37.525 --> 00:01:39.050
+00:01:37.525 --> 00:01:39.050 line:88%
 <v Rowan>captures.</v>
 
-00:01:39.400 --> 00:01:41.750
+00:01:39.400 --> 00:01:41.750 line:88%
 <v Maya>Maya: When would you choose a collapsed core?</v>
 
-00:01:42.100 --> 00:01:49.275
-<v Rowan>Rowan: Collapsed core and distribution. Fewer devices and operational boundaries. Here's the trade-off. A</v>
+00:01:42.100 --> 00:01:45.235 line:88%
+<v Rowan>Rowan: Collapsed core and distribution. Fewer</v>
 
-00:01:49.275 --> 00:01:56.889
-<v Rowan>combined change or failure may affect multiple functions. When does it fit? A smaller campus with tested</v>
+00:01:45.235 --> 00:01:47.673 line:88%
+<v Rowan>devices and operational boundaries.</v>
 
-00:01:56.889 --> 00:01:58.500
+00:01:47.673 --> 00:01:49.275 line:88%
+<v Rowan>Here's the trade-off. A</v>
+
+00:01:49.275 --> 00:01:52.709 line:88%
+<v Rowan>combined change or failure may affect multiple</v>
+
+00:01:52.709 --> 00:01:55.546 line:88%
+<v Rowan>functions. When does it fit? A smaller</v>
+
+00:01:55.546 --> 00:01:56.889 line:88%
+<v Rowan>campus with tested</v>
+
+00:01:56.889 --> 00:01:58.500 line:88%
 <v Rowan>capacity and failover.</v>
 
-00:01:58.850 --> 00:02:06.254
-<v Rowan>Separate access, distribution and core. Clear aggregation blocks and options to limit local failures.</v>
+00:01:58.850 --> 00:02:02.215 line:88%
+<v Rowan>Separate access, distribution and core. Clear</v>
 
-00:02:06.254 --> 00:02:13.658
-<v Rowan>Here's the trade-off. More links, route policy and operations to maintain. When does it fit? A larger</v>
+00:02:02.215 --> 00:02:04.683 line:88%
+<v Rowan>aggregation blocks and options to</v>
 
-00:02:13.658 --> 00:02:17.250
-<v Rowan>campus with multiple buildings or distinct change</v>
+00:02:04.683 --> 00:02:06.254 line:88%
+<v Rowan>limit local failures.</v>
 
-00:02:17.250 --> 00:02:18.875
+00:02:06.254 --> 00:02:09.694 line:88%
+<v Rowan>Here's the trade-off. More links, route policy</v>
+
+00:02:09.694 --> 00:02:12.087 line:88%
+<v Rowan>and operations to maintain. When</v>
+
+00:02:12.087 --> 00:02:13.658 line:88%
+<v Rowan>does it fit? A larger</v>
+
+00:02:13.658 --> 00:02:15.903 line:88%
+<v Rowan>campus with multiple buildings</v>
+
+00:02:15.903 --> 00:02:17.250 line:88%
+<v Rowan>or distinct change</v>
+
+00:02:17.250 --> 00:02:18.875 line:88%
 <v Rowan>domains.</v>
 
-00:02:19.225 --> 00:02:29.894
-<v Rowan>At Alder, laptop 10.10.10.23 reaches the Records DC front end at 10.40.16.20. Its first frame goes to</v>
+00:02:19.225 --> 00:02:24.398 line:88%
+<v Rowan>At Alder, laptop 10.10.10.23 reaches the Records</v>
 
-00:02:29.894 --> 00:02:40.668
-<v Rowan>the distribution gateway at 10.10.10.1. The expected intranet path then crosses the campus core and DC</v>
+00:02:24.398 --> 00:02:27.846 line:88%
+<v Rowan>DC front end at 10.40.16.20. Its</v>
 
-00:02:40.668 --> 00:02:45.950
-<v Rowan>firewall, enters a border leaf, and takes a fabric</v>
+00:02:27.846 --> 00:02:29.894 line:88%
+<v Rowan>first frame goes to</v>
 
-00:02:45.950 --> 00:02:54.891
-<v Rowan>path to the workload leaf. The firewall rule admits TCP 443 from staff networks. The front end can still</v>
+00:02:29.894 --> 00:02:34.527 line:88%
+<v Rowan>the distribution gateway at 10.10.10.1. The</v>
 
-00:02:54.891 --> 00:02:59.275
-<v Rowan>reject a connection or have all backends unhealthy.</v>
+00:02:34.527 --> 00:02:38.729 line:88%
+<v Rowan>expected intranet path then crosses the</v>
 
-00:02:59.825 --> 00:03:06.674
-<v Maya>Maya: Alder's staff can reach the Records front end, but it returns a gateway error. The campus core and</v>
+00:02:38.729 --> 00:02:40.668 line:88%
+<v Rowan>campus core and DC</v>
 
-00:03:06.674 --> 00:03:09.400
+00:02:40.668 --> 00:02:44.010 line:88%
+<v Rowan>firewall, enters a border leaf,</v>
+
+00:02:44.010 --> 00:02:45.950 line:88%
+<v Rowan>and takes a fabric</v>
+
+00:02:45.950 --> 00:02:49.807 line:88%
+<v Rowan>path to the workload leaf. The firewall rule</v>
+
+00:02:49.807 --> 00:02:53.225 line:88%
+<v Rowan>admits TCP 443 from staff networks. The</v>
+
+00:02:53.225 --> 00:02:54.891 line:88%
+<v Rowan>front end can still</v>
+
+00:02:54.891 --> 00:02:57.609 line:88%
+<v Rowan>reject a connection or have all</v>
+
+00:02:57.609 --> 00:02:59.275 line:88%
+<v Rowan>backends unhealthy.</v>
+
+00:02:59.825 --> 00:03:02.981 line:88%
+<v Maya>Maya: Alder's staff can reach the Records front</v>
+
+00:03:02.981 --> 00:03:05.398 line:88%
+<v Maya>end, but it returns a gateway error.</v>
+
+00:03:05.398 --> 00:03:06.674 line:88%
+<v Maya>The campus core and</v>
+
+00:03:06.674 --> 00:03:09.400 line:88%
 <v Maya>firewall can see a live TCP connection.</v>
 
-00:03:09.750 --> 00:03:15.325
-<v Maya>Do you change the campus uplinks or move the investigation to the listener and backends?</v>
+00:03:09.750 --> 00:03:12.570 line:88%
+<v Maya>Do you change the campus uplinks or move the</v>
 
-00:03:19.825 --> 00:03:27.149
-<v Rowan>Rowan: Verify the listener and backend health first. A TCP connection to a front end establishes reachability</v>
+00:03:12.570 --> 00:03:15.325 line:88%
+<v Maya>investigation to the listener and backends?</v>
 
-00:03:27.149 --> 00:03:34.400
-<v Rowan>to that front end. It says little about its next connection to a backend, so check the second leg and</v>
+00:03:19.825 --> 00:03:22.905 line:88%
+<v Rowan>Rowan: Verify the listener and backend health</v>
 
-00:03:34.400 --> 00:03:37.775
+00:03:22.905 --> 00:03:25.506 line:88%
+<v Rowan>first. A TCP connection to a front end</v>
+
+00:03:25.506 --> 00:03:27.149 line:88%
+<v Rowan>establishes reachability</v>
+
+00:03:27.149 --> 00:03:30.665 line:88%
+<v Rowan>to that front end. It says little about its next</v>
+
+00:03:30.665 --> 00:03:33.082 line:88%
+<v Rowan>connection to a backend, so check</v>
+
+00:03:33.082 --> 00:03:34.400 line:88%
+<v Rowan>the second leg and</v>
+
+00:03:34.400 --> 00:03:37.775 line:88%
 <v Rowan>health criteria before changing campus routing.</v>
 
-00:03:38.125 --> 00:03:45.700
-<v Maya>Maya: A front end answers TCP, but its backend pool is unhealthy. Which observations separate the two legs?</v>
+00:03:38.125 --> 00:03:41.444 line:88%
+<v Maya>Maya: A front end answers TCP, but its backend</v>
 
-00:03:46.050 --> 00:03:52.553
-<v Rowan>Rowan: Take the front-end connection result and the load balancer's backend connection, health and routing</v>
+00:03:41.444 --> 00:03:44.113 line:88%
+<v Maya>pool is unhealthy. Which observations</v>
 
-00:03:52.553 --> 00:03:58.400
-<v Rowan>evidence separately. The first connection cannot establish the health of the second path.</v>
+00:03:44.113 --> 00:03:45.700 line:88%
+<v Maya>separate the two legs?</v>
 
-00:03:58.750 --> 00:04:03.775
-<v Rowan>Access gives wired endpoints and access points a place to attach.</v>
+00:03:46.050 --> 00:03:48.989 line:88%
+<v Rowan>Rowan: Take the front-end connection result and</v>
 
-00:04:04.125 --> 00:04:10.819
-<v Maya>Maya: Describe the job of each role in order for the wired client and name one boundary whose location can</v>
+00:03:48.989 --> 00:03:51.428 line:88%
+<v Rowan>the load balancer's backend connection,</v>
 
-00:04:10.819 --> 00:04:12.425
+00:03:51.428 --> 00:03:52.553 line:88%
+<v Rowan>health and routing</v>
+
+00:03:52.553 --> 00:03:55.742 line:88%
+<v Rowan>evidence separately. The first connection cannot</v>
+
+00:03:55.742 --> 00:03:58.400 line:88%
+<v Rowan>establish the health of the second path.</v>
+
+00:03:58.750 --> 00:04:02.362 line:88%
+<v Rowan>Access gives wired endpoints and access points</v>
+
+00:04:02.362 --> 00:04:03.775 line:88%
+<v Rowan>a place to attach.</v>
+
+00:04:04.125 --> 00:04:07.214 line:88%
+<v Maya>Maya: Describe the job of each role in order for</v>
+
+00:04:07.214 --> 00:04:09.660 line:88%
+<v Maya>the wired client and name one boundary</v>
+
+00:04:09.660 --> 00:04:10.819 line:88%
+<v Maya>whose location can</v>
+
+00:04:10.819 --> 00:04:12.425 line:88%
 <v Maya>differ in a real estate.</v>

@@ -1,145 +1,322 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.990
-<v Maya>Maya: Turn claims about redundancy, oversubscription, observability and cloud migration into checks with</v>
+00:00:00.000 --> 00:00:02.399 line:88%
+<v Maya>Maya: Turn claims about redundancy,</v>
 
-00:00:06.990 --> 00:00:10.200
+00:00:02.399 --> 00:00:05.208 line:88%
+<v Maya>oversubscription, observability and cloud</v>
+
+00:00:05.208 --> 00:00:06.990 line:88%
+<v Maya>migration into checks with</v>
+
+00:00:06.990 --> 00:00:10.200 line:88%
 <v Maya>specific failure cases and measurable impact.</v>
 
-00:00:10.550 --> 00:00:17.863
-<v Rowan>Rowan: An inventory lists parts. To approve change or migrate a service, the architect needs the failure the</v>
+00:00:10.550 --> 00:00:13.517 line:88%
+<v Rowan>Rowan: An inventory lists parts. To approve</v>
 
-00:00:17.863 --> 00:00:24.525
-<v Rowan>design can survive, the evidence that shows it, the affected users and the rollback trigger.</v>
+00:00:13.517 --> 00:00:16.414 line:88%
+<v Rowan>change or migrate a service, the architect</v>
 
-00:00:24.875 --> 00:00:31.400
-<v Rowan>Failure domain. A set of components that can fail together because they share a dependency.</v>
+00:00:16.414 --> 00:00:17.863 line:88%
+<v Rowan>needs the failure the</v>
 
-00:00:31.750 --> 00:00:39.348
-<v Rowan>Draw the path and adjacent failure domains with enough detail to name the thing you can remove. Record</v>
+00:00:17.863 --> 00:00:21.304 line:88%
+<v Rowan>design can survive, the evidence that shows it,</v>
 
-00:00:39.348 --> 00:00:46.946
-<v Rowan>normal conditions and one credible degraded condition, then verify what remains. Calculate nominal and</v>
+00:00:21.304 --> 00:00:24.525 line:88%
+<v Rowan>the affected users and the rollback trigger.</v>
 
-00:00:46.946 --> 00:00:50.075
+00:00:24.875 --> 00:00:28.065 line:88%
+<v Rowan>Failure domain. A set of components that can</v>
+
+00:00:28.065 --> 00:00:31.400 line:88%
+<v Rowan>fail together because they share a dependency.</v>
+
+00:00:31.750 --> 00:00:35.321 line:88%
+<v Rowan>Draw the path and adjacent failure domains with</v>
+
+00:00:35.321 --> 00:00:37.980 line:88%
+<v Rowan>enough detail to name the thing you</v>
+
+00:00:37.980 --> 00:00:39.348 line:88%
+<v Rowan>can remove. Record</v>
+
+00:00:39.348 --> 00:00:42.615 line:88%
+<v Rowan>normal conditions and one credible degraded</v>
+
+00:00:42.615 --> 00:00:45.351 line:88%
+<v Rowan>condition, then verify what remains.</v>
+
+00:00:45.351 --> 00:00:46.946 line:88%
+<v Rowan>Calculate nominal and</v>
+
+00:00:46.946 --> 00:00:50.075 line:88%
 <v Rowan>surviving capacity for each shared hop and</v>
 
-00:00:50.075 --> 00:00:57.530
-<v Rowan>independently measure actual load, burst patterns, queue drops, packet loss and service response. Verify</v>
+00:00:50.075 --> 00:00:52.998 line:88%
+<v Rowan>independently measure actual load, burst</v>
 
-00:00:57.530 --> 00:01:04.985
-<v Rowan>hash-based traffic distribution and per-flow constraints before treating parallel links as one bulk pool</v>
+00:00:52.998 --> 00:00:55.776 line:88%
+<v Rowan>patterns, queue drops, packet loss and</v>
 
-00:01:04.985 --> 00:01:06.275
+00:00:55.776 --> 00:00:57.530 line:88%
+<v Rowan>service response. Verify</v>
+
+00:00:57.530 --> 00:01:00.746 line:88%
+<v Rowan>hash-based traffic distribution and per-flow</v>
+
+00:01:00.746 --> 00:01:03.377 line:88%
+<v Rowan>constraints before treating parallel</v>
+
+00:01:03.377 --> 00:01:04.985 line:88%
+<v Rowan>links as one bulk pool</v>
+
+00:01:04.985 --> 00:01:06.275 line:88%
 <v Rowan>for a single flow.</v>
 
-00:01:06.625 --> 00:01:14.195
-<v Rowan>For a routing, security policy or management change, identify which locations and service classes might</v>
+00:01:06.625 --> 00:01:09.923 line:88%
+<v Rowan>For a routing, security policy or management</v>
 
-00:01:14.195 --> 00:01:21.177
-<v Rowan>be affected. Stage to a small cohort, lock down rollback steps and collect pre- and post-change</v>
+00:01:09.923 --> 00:01:12.621 line:88%
+<v Rowan>change, identify which locations and</v>
 
-00:01:21.177 --> 00:01:24.925
-<v Rowan>observations. Interface counters and telemetry show</v>
+00:01:12.621 --> 00:01:14.195 line:88%
+<v Rowan>service classes might</v>
 
-00:01:24.925 --> 00:01:31.669
-<v Rowan>different aspects of behavior. Compare them with route and policy state and a probe from the same</v>
+00:01:14.195 --> 00:01:17.686 line:88%
+<v Rowan>be affected. Stage to a small cohort, lock down</v>
 
-00:01:31.669 --> 00:01:32.225
+00:01:17.686 --> 00:01:21.177 line:88%
+<v Rowan>rollback steps and collect pre- and post-change</v>
+
+00:01:21.177 --> 00:01:23.576 line:88%
+<v Rowan>observations. Interface counters</v>
+
+00:01:23.576 --> 00:01:24.925 line:88%
+<v Rowan>and telemetry show</v>
+
+00:01:24.925 --> 00:01:28.297 line:88%
+<v Rowan>different aspects of behavior. Compare them with</v>
+
+00:01:28.297 --> 00:01:31.669 line:88%
+<v Rowan>route and policy state and a probe from the same</v>
+
+00:01:31.669 --> 00:01:32.225 line:88%
 <v Rowan>segment.</v>
 
-00:01:32.575 --> 00:01:40.300
-<v Rowan>For a cloud migration, map equivalent policy, DNS, capacity and operations responsibilities, not just</v>
+00:01:32.575 --> 00:01:36.086 line:88%
+<v Rowan>For a cloud migration, map equivalent policy,</v>
 
-00:01:40.300 --> 00:01:48.254
-<v Rowan>device names. Test disruption on the target path and plan a decision to revert based on a time limit and</v>
+00:01:36.086 --> 00:01:38.271 line:88%
+<v Rowan>DNS, capacity and operations</v>
 
-00:01:48.254 --> 00:01:50.625
+00:01:38.271 --> 00:01:40.300 line:88%
+<v Rowan>responsibilities, not just</v>
+
+00:01:40.300 --> 00:01:44.043 line:88%
+<v Rowan>device names. Test disruption on the target path</v>
+
+00:01:44.043 --> 00:01:46.772 line:88%
+<v Rowan>and plan a decision to revert based</v>
+
+00:01:46.772 --> 00:01:48.254 line:88%
+<v Rowan>on a time limit and</v>
+
+00:01:48.254 --> 00:01:50.625 line:88%
 <v Rowan>observable service degradation.</v>
 
-00:01:50.975 --> 00:01:53.800
-<v Maya>Maya: How would you make the rollback gate objective?</v>
+00:01:50.975 --> 00:01:52.496 line:88%
+<v Maya>Maya: How would you make the</v>
 
-00:01:54.150 --> 00:02:01.846
-<v Rowan>Rowan: Centralize inspection or shared routing. One operational team and policy point can simplify enforcement.</v>
+00:01:52.496 --> 00:01:53.800 line:88%
+<v Maya>rollback gate objective?</v>
 
-00:02:01.846 --> 00:02:09.245
-<v Rowan>Here's the trade-off. A capacity shortage, control error or maintenance event may affect many sites.</v>
+00:01:54.150 --> 00:01:57.468 line:88%
+<v Rowan>Rowan: Centralize inspection or shared routing.</v>
 
-00:02:09.245 --> 00:02:12.575
+00:01:57.468 --> 00:02:00.363 line:88%
+<v Rowan>One operational team and policy point can</v>
+
+00:02:00.363 --> 00:02:01.846 line:88%
+<v Rowan>simplify enforcement.</v>
+
+00:02:01.846 --> 00:02:05.017 line:88%
+<v Rowan>Here's the trade-off. A capacity shortage,</v>
+
+00:02:05.017 --> 00:02:07.886 line:88%
+<v Rowan>control error or maintenance event may</v>
+
+00:02:07.886 --> 00:02:09.245 line:88%
+<v Rowan>affect many sites.</v>
+
+00:02:09.245 --> 00:02:12.575 line:88%
 <v Rowan>When does it fit? Shared service is sized and</v>
 
-00:02:12.575 --> 00:02:15.400
+00:02:12.575 --> 00:02:15.400 line:88%
 <v Rowan>tested for degraded operation.</v>
 
-00:02:15.750 --> 00:02:22.837
-<v Rowan>Distribute by failure domain. A well-bounded change or fault can affect fewer sites. Here's the</v>
+00:02:15.750 --> 00:02:19.103 line:88%
+<v Rowan>Distribute by failure domain. A well-bounded</v>
 
-00:02:22.837 --> 00:02:30.296
-<v Rowan>trade-off. Replicated policy, management and state need verification across sites. When does it fit?</v>
+00:02:19.103 --> 00:02:21.084 line:88%
+<v Rowan>change or fault can affect</v>
 
-00:02:30.296 --> 00:02:34.250
-<v Rowan>Estate scale or outage tolerance warrants independent</v>
+00:02:21.084 --> 00:02:22.837 line:88%
+<v Rowan>fewer sites. Here's the</v>
 
-00:02:34.250 --> 00:02:35.775
+00:02:22.837 --> 00:02:26.186 line:88%
+<v Rowan>trade-off. Replicated policy, management and</v>
+
+00:02:26.186 --> 00:02:28.470 line:88%
+<v Rowan>state need verification across</v>
+
+00:02:28.470 --> 00:02:30.296 line:88%
+<v Rowan>sites. When does it fit?</v>
+
+00:02:30.296 --> 00:02:32.729 line:88%
+<v Rowan>Estate scale or outage tolerance</v>
+
+00:02:32.729 --> 00:02:34.250 line:88%
+<v Rowan>warrants independent</v>
+
+00:02:34.250 --> 00:02:35.775 line:88%
 <v Rowan>sections.</v>
 
-00:02:36.125 --> 00:02:46.025
-<v Rowan>Alder considers eight 10 Gbps access links behind two 25 Gbps uplinks. The nominal access-to-uplink</v>
+00:02:36.125 --> 00:02:40.412 line:88%
+<v Rowan>Alder considers eight 10 Gbps access links</v>
 
-00:02:46.025 --> 00:02:56.225
-<v Rowan>line-rate ratio is 80/50, or 1.6:1, under ideal use of both. With one uplink down it becomes 80/25, or</v>
+00:02:40.412 --> 00:02:43.576 line:88%
+<v Rowan>behind two 25 Gbps uplinks. The</v>
 
-00:02:56.225 --> 00:03:00.825
+00:02:43.576 --> 00:02:46.025 line:88%
+<v Rowan>nominal access-to-uplink</v>
+
+00:02:46.025 --> 00:02:50.819 line:88%
+<v Rowan>line-rate ratio is 80/50, or 1.6:1, under ideal</v>
+
+00:02:50.819 --> 00:02:54.185 line:88%
+<v Rowan>use of both. With one uplink down</v>
+
+00:02:54.185 --> 00:02:56.225 line:88%
+<v Rowan>it becomes 80/25, or</v>
+
+00:02:56.225 --> 00:03:00.825 line:88%
 <v Rowan>3.2:1. A measured busy period of 30 Gbps could</v>
 
-00:03:00.825 --> 00:03:08.410
-<v Rowan>exceed the surviving link by 5 Gbps even if it fits normal operation. The team verifies how traffic</v>
+00:03:00.825 --> 00:03:04.422 line:88%
+<v Rowan>exceed the surviving link by 5 Gbps even if it</v>
 
-00:03:08.410 --> 00:03:16.224
-<v Rowan>shares links and looks for queue loss and client request latency during a controlled failure test. The</v>
+00:03:04.422 --> 00:03:06.846 line:88%
+<v Rowan>fits normal operation. The team</v>
 
-00:03:16.224 --> 00:03:19.825
+00:03:06.846 --> 00:03:08.410 line:88%
+<v Rowan>verifies how traffic</v>
+
+00:03:08.410 --> 00:03:12.161 line:88%
+<v Rowan>shares links and looks for queue loss and client</v>
+
+00:03:12.161 --> 00:03:14.036 line:88%
+<v Rowan>request latency during a</v>
+
+00:03:14.036 --> 00:03:16.224 line:88%
+<v Rowan>controlled failure test. The</v>
+
+00:03:16.224 --> 00:03:19.825 line:88%
 <v Rowan>ratio alone predicts neither flow placement nor</v>
 
-00:03:19.825 --> 00:03:21.675
+00:03:19.825 --> 00:03:21.675 line:88%
 <v Rowan>observed loss.</v>
 
-00:03:22.225 --> 00:03:30.073
-<v Maya>Maya: A pilot dashboard reports low average utilization and all paths green. At month end, some HTTPS requests</v>
+00:03:22.225 --> 00:03:25.350 line:88%
+<v Maya>Maya: A pilot dashboard reports low average</v>
 
-00:03:30.073 --> 00:03:34.375
-<v Maya>time out during backup bursts after one uplink goes down.</v>
+00:03:25.350 --> 00:03:28.693 line:88%
+<v Maya>utilization and all paths green. At month end,</v>
 
-00:03:34.725 --> 00:03:41.100
-<v Maya>Do you keep the prior acceptance result or measure a different condition before expanding the rollout?</v>
+00:03:28.693 --> 00:03:30.073 line:88%
+<v Maya>some HTTPS requests</v>
 
-00:03:45.600 --> 00:03:52.875
-<v Rowan>Rowan: Pause expansion and replay the degraded-load case within a safe test scope. Compare queue drop counters</v>
+00:03:30.073 --> 00:03:32.762 line:88%
+<v Maya>time out during backup bursts after</v>
 
-00:03:52.875 --> 00:03:59.020
-<v Rowan>and short-interval load from the surviving link, confirm the flow's actual path and run</v>
+00:03:32.762 --> 00:03:34.375 line:88%
+<v Maya>one uplink goes down.</v>
 
-00:03:59.020 --> 00:04:02.975
-<v Rowan>customer-relevant probes. Revise capacity, scheduling or</v>
+00:03:34.725 --> 00:03:37.403 line:88%
+<v Maya>Do you keep the prior acceptance result or</v>
 
-00:04:02.975 --> 00:04:08.225
-<v Rowan>service priorities and rerun against the measured acceptance target.</v>
+00:03:37.403 --> 00:03:39.698 line:88%
+<v Maya>measure a different condition before</v>
 
-00:04:08.575 --> 00:04:15.500
-<v Maya>Maya: The new hub path passes a test from a campus but a branch is isolated. Is it ready for a branch rollout?</v>
+00:03:39.698 --> 00:03:41.100 line:88%
+<v Maya>expanding the rollout?</v>
 
-00:04:15.850 --> 00:04:23.875
-<v Rowan>Rowan: No. Test each intended source segment, accepted and rejected flows, reply routing and the degraded path.</v>
+00:03:45.600 --> 00:03:48.092 line:88%
+<v Rowan>Rowan: Pause expansion and replay the</v>
 
-00:04:23.875 --> 00:04:28.350
-<v Rowan>Use the existing pilot result only for its measured scope.</v>
+00:03:48.092 --> 00:03:51.056 line:88%
+<v Rowan>degraded-load case within a safe test scope.</v>
 
-00:04:28.700 --> 00:04:34.550
-<v Rowan>Redundant boxes can still share power, fiber, software, state or people.</v>
+00:03:51.056 --> 00:03:52.875 line:88%
+<v Rowan>Compare queue drop counters</v>
 
-00:04:34.900 --> 00:04:42.055
-<v Maya>Maya: Use the ratio example and name one shared fate, one useful evidence source and one rollback trigger in a</v>
+00:03:52.875 --> 00:03:56.305 line:88%
+<v Rowan>and short-interval load from the surviving link,</v>
 
-00:04:42.055 --> 00:04:43.225
+00:03:56.305 --> 00:03:59.020 line:88%
+<v Rowan>confirm the flow's actual path and run</v>
+
+00:03:59.020 --> 00:04:01.321 line:88%
+<v Rowan>customer-relevant probes. Revise</v>
+
+00:04:01.321 --> 00:04:02.975 line:88%
+<v Rowan>capacity, scheduling or</v>
+
+00:04:02.975 --> 00:04:06.109 line:88%
+<v Rowan>service priorities and rerun against the</v>
+
+00:04:06.109 --> 00:04:08.225 line:88%
+<v Rowan>measured acceptance target.</v>
+
+00:04:08.575 --> 00:04:11.332 line:88%
+<v Maya>Maya: The new hub path passes a test from a</v>
+
+00:04:11.332 --> 00:04:14.153 line:88%
+<v Maya>campus but a branch is isolated. Is it ready</v>
+
+00:04:14.153 --> 00:04:15.500 line:88%
+<v Maya>for a branch rollout?</v>
+
+00:04:15.850 --> 00:04:19.163 line:88%
+<v Rowan>Rowan: No. Test each intended source segment,</v>
+
+00:04:19.163 --> 00:04:22.550 line:88%
+<v Rowan>accepted and rejected flows, reply routing and</v>
+
+00:04:22.550 --> 00:04:23.875 line:88%
+<v Rowan>the degraded path.</v>
+
+00:04:23.875 --> 00:04:26.858 line:88%
+<v Rowan>Use the existing pilot result only for</v>
+
+00:04:26.858 --> 00:04:28.350 line:88%
+<v Rowan>its measured scope.</v>
+
+00:04:28.700 --> 00:04:32.408 line:88%
+<v Rowan>Redundant boxes can still share power, fiber,</v>
+
+00:04:32.408 --> 00:04:34.550 line:88%
+<v Rowan>software, state or people.</v>
+
+00:04:34.900 --> 00:04:38.014 line:88%
+<v Maya>Maya: Use the ratio example and name one shared</v>
+
+00:04:38.014 --> 00:04:40.664 line:88%
+<v Maya>fate, one useful evidence source and one</v>
+
+00:04:40.664 --> 00:04:42.055 line:88%
+<v Maya>rollback trigger in a</v>
+
+00:04:42.055 --> 00:04:43.225 line:88%
 <v Maya>migration review.</v>

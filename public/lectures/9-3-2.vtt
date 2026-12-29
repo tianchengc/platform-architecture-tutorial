@@ -1,82 +1,187 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.657
-<v Maya>Maya: Give legitimate dissent time to be understood, then record the accountable choice, resulting actions,</v>
+00:00:00.000 --> 00:00:02.536 line:88%
+<v Maya>Maya: Give legitimate dissent time to be</v>
 
-00:00:06.657 --> 00:00:07.975
+00:00:02.536 --> 00:00:05.516 line:88%
+<v Maya>understood, then record the accountable choice,</v>
+
+00:00:05.516 --> 00:00:06.657 line:88%
+<v Maya>resulting actions,</v>
+
+00:00:06.657 --> 00:00:07.975 line:88%
 <v Maya>and revisit trigger.</v>
 
-00:00:08.325 --> 00:00:15.825
-<v Rowan>Rowan: Unrecorded dissent can cause teams to revisit an old debate or quietly execute different plans.</v>
+00:00:08.325 --> 00:00:11.625 line:88%
+<v Rowan>Rowan: Unrecorded dissent can cause teams to</v>
 
-00:00:16.175 --> 00:00:22.250
-<v Rowan>Dissent. A reasoned concern or alternate option with a prediction worth capturing.</v>
+00:00:11.625 --> 00:00:14.025 line:88%
+<v Rowan>revisit an old debate or quietly</v>
 
-00:00:22.600 --> 00:00:29.917
-<v Rowan>One operations team favours a tighter canary while delivery is concerned about release latency. The</v>
+00:00:14.025 --> 00:00:15.825 line:88%
+<v Rowan>execute different plans.</v>
 
-00:00:29.917 --> 00:00:37.235
-<v Rowan>owner asks each group which failure or delay it expects. Compare options against private-access and</v>
+00:00:16.175 --> 00:00:19.700 line:88%
+<v Rowan>Dissent. A reasoned concern or alternate option</v>
 
-00:00:37.235 --> 00:00:41.300
-<v Rowan>timing bounds. Date the decision, link evidence, record</v>
+00:00:19.700 --> 00:00:22.250 line:88%
+<v Rowan>with a prediction worth capturing.</v>
 
-00:00:41.300 --> 00:00:47.050
-<v Rowan>remaining objections, and set an owner, trial period, and trigger to revisit.</v>
+00:00:22.600 --> 00:00:25.919 line:88%
+<v Rowan>One operations team favours a tighter canary</v>
 
-00:00:47.400 --> 00:00:50.450
-<v Maya>Maya: Design a short record for the canary choice.</v>
+00:00:25.919 --> 00:00:28.409 line:88%
+<v Rowan>while delivery is concerned about</v>
 
-00:00:50.800 --> 00:00:58.056
-<v Rowan>Rowan: Consensus after discussion. Can improve adoption when positions converge. Here's the trade-off. May</v>
+00:00:28.409 --> 00:00:29.917 line:88%
+<v Rowan>release latency. The</v>
 
-00:00:58.056 --> 00:01:05.092
-<v Rowan>delay action through a wide meeting. When does it fit? When policy time and impact allow broader</v>
+00:00:29.917 --> 00:00:33.463 line:88%
+<v Rowan>owner asks each group which failure or delay it</v>
 
-00:01:05.092 --> 00:01:05.825
+00:00:33.463 --> 00:00:35.877 line:88%
+<v Rowan>expects. Compare options against</v>
+
+00:00:35.877 --> 00:00:37.235 line:88%
+<v Rowan>private-access and</v>
+
+00:00:37.235 --> 00:00:39.719 line:88%
+<v Rowan>timing bounds. Date the decision,</v>
+
+00:00:39.719 --> 00:00:41.300 line:88%
+<v Rowan>link evidence, record</v>
+
+00:00:41.300 --> 00:00:44.705 line:88%
+<v Rowan>remaining objections, and set an owner, trial</v>
+
+00:00:44.705 --> 00:00:47.050 line:88%
+<v Rowan>period, and trigger to revisit.</v>
+
+00:00:47.400 --> 00:00:49.330 line:88%
+<v Maya>Maya: Design a short record for</v>
+
+00:00:49.330 --> 00:00:50.450 line:88%
+<v Maya>the canary choice.</v>
+
+00:00:50.800 --> 00:00:54.009 line:88%
+<v Rowan>Rowan: Consensus after discussion. Can improve</v>
+
+00:00:54.009 --> 00:00:56.800 line:88%
+<v Rowan>adoption when positions converge. Here's</v>
+
+00:00:56.800 --> 00:00:58.056 line:88%
+<v Rowan>the trade-off. May</v>
+
+00:00:58.056 --> 00:01:01.499 line:88%
+<v Rowan>delay action through a wide meeting. When does</v>
+
+00:01:01.499 --> 00:01:03.595 line:88%
+<v Rowan>it fit? When policy time and</v>
+
+00:01:03.595 --> 00:01:05.092 line:88%
+<v Rowan>impact allow broader</v>
+
+00:01:05.092 --> 00:01:05.825 line:88%
 <v Rowan>agreement.</v>
 
-00:01:06.175 --> 00:01:13.632
-<v Rowan>Owner decides after consultation. Gives clarity and allows timely action. Here's the trade-off. Needs</v>
+00:01:06.175 --> 00:01:09.715 line:88%
+<v Rowan>Owner decides after consultation. Gives clarity</v>
 
-00:01:13.632 --> 00:01:21.089
-<v Rowan>transparent rationale and escalation boundaries. When does it fit? When accountability and a deadline</v>
+00:01:09.715 --> 00:01:12.126 line:88%
+<v Rowan>and allows timely action. Here's</v>
 
-00:01:21.089 --> 00:01:21.975
+00:01:12.126 --> 00:01:13.632 line:88%
+<v Rowan>the trade-off. Needs</v>
+
+00:01:13.632 --> 00:01:17.248 line:88%
+<v Rowan>transparent rationale and escalation boundaries.</v>
+
+00:01:17.248 --> 00:01:18.905 line:88%
+<v Rowan>When does it fit? When</v>
+
+00:01:18.905 --> 00:01:21.089 line:88%
+<v Rowan>accountability and a deadline</v>
+
+00:01:21.089 --> 00:01:21.975 line:88%
 <v Rowan>are defined.</v>
 
-00:01:22.325 --> 00:01:29.661
-<v Rowan>The owner chooses two consecutive checks on affected paths. The delivery objection is recorded with a</v>
+00:01:22.325 --> 00:01:25.511 line:88%
+<v Rowan>The owner chooses two consecutive checks on</v>
 
-00:01:29.661 --> 00:01:36.125
-<v Rowan>ten-minute release-delay trigger, reviewed after two applicable staged release exercises.</v>
+00:01:25.511 --> 00:01:28.327 line:88%
+<v Rowan>affected paths. The delivery objection</v>
 
-00:01:36.675 --> 00:01:42.075
-<v Maya>Maya: A participant disagrees after the decision and suppresses a guard during rollout.</v>
+00:01:28.327 --> 00:01:29.661 line:88%
+<v Rowan>is recorded with a</v>
 
-00:01:42.425 --> 00:01:49.239
-<v Maya>What would you do? Clarify the present decision and the authorized exception process. Invite a reopening</v>
+00:01:29.661 --> 00:01:33.187 line:88%
+<v Rowan>ten-minute release-delay trigger, reviewed after</v>
 
-00:01:49.239 --> 00:01:53.825
-<v Maya>proposal based on the agreed trigger and preserve the safety boundary.</v>
+00:01:33.187 --> 00:01:36.125 line:88%
+<v Rowan>two applicable staged release exercises.</v>
 
-00:01:58.325 --> 00:02:04.425
-<v Rowan>Rowan: Teams follow one approved decision while retaining a way to respond to new evidence.</v>
+00:01:36.675 --> 00:01:39.689 line:88%
+<v Maya>Maya: A participant disagrees after the decision</v>
 
-00:02:04.775 --> 00:02:08.925
-<v Maya>Maya: What if a team’s dissent concerns an unresolved safety breach?</v>
+00:01:39.689 --> 00:01:42.075 line:88%
+<v Maya>and suppresses a guard during rollout.</v>
 
-00:02:09.275 --> 00:02:16.747
-<v Rowan>Rowan: Use the established authority or escalation route. Routine commitment does not bypass agreed safety</v>
+00:01:42.425 --> 00:01:44.729 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:16.747 --> 00:02:17.200
+00:01:44.729 --> 00:01:45.807 line:88%
+<v Maya>justify your decision?</v>
+
+00:01:50.307 --> 00:01:52.871 line:88%
+<v Rowan>Rowan: Clarify the present decision and the</v>
+
+00:01:52.871 --> 00:01:55.136 line:88%
+<v Rowan>authorized exception process. Invite a</v>
+
+00:01:55.136 --> 00:01:56.746 line:88%
+<v Rowan>reopening proposal based on</v>
+
+00:01:56.746 --> 00:01:58.722 line:88%
+<v Rowan>the agreed trigger and preserve</v>
+
+00:01:58.722 --> 00:01:59.997 line:88%
+<v Rowan>the safety boundary.</v>
+
+00:02:00.347 --> 00:02:03.287 line:88%
+<v Rowan>Teams follow one approved decision while</v>
+
+00:02:03.287 --> 00:02:06.447 line:88%
+<v Rowan>retaining a way to respond to new evidence.</v>
+
+00:02:06.797 --> 00:02:09.399 line:88%
+<v Maya>Maya: What if a team’s dissent concerns an</v>
+
+00:02:09.399 --> 00:02:10.947 line:88%
+<v Maya>unresolved safety breach?</v>
+
+00:02:11.297 --> 00:02:14.099 line:88%
+<v Rowan>Rowan: Use the established authority or</v>
+
+00:02:14.099 --> 00:02:17.332 line:88%
+<v Rowan>escalation route. Routine commitment does not</v>
+
+00:02:17.332 --> 00:02:18.769 line:88%
+<v Rowan>bypass agreed safety</v>
+
+00:02:18.769 --> 00:02:19.222 line:88%
 <v Rowan>stops.</v>
 
-00:02:17.550 --> 00:02:20.775
+00:02:19.572 --> 00:02:22.797 line:88%
 <v Rowan>Restate each position before deciding.</v>
 
-00:02:21.125 --> 00:02:27.558
-<v Maya>Maya: Show the losing option fairly, which constraint decided the result, who owns it, and what will trigger</v>
+00:02:23.147 --> 00:02:25.696 line:88%
+<v Maya>Maya: Show the losing option fairly, which</v>
 
-00:02:27.558 --> 00:02:28.000
+00:02:25.696 --> 00:02:28.306 line:88%
+<v Maya>constraint decided the result, who owns it,</v>
+
+00:02:28.306 --> 00:02:29.581 line:88%
+<v Maya>and what will trigger</v>
+
+00:02:29.581 --> 00:02:30.022 line:88%
 <v Maya>review.</v>

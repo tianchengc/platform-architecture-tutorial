@@ -1,109 +1,241 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.450
-<v Maya>Maya: Choose the right signal, find it in the right scope, and prove the alert reaches an action.</v>
+00:00:00.000 --> 00:00:02.582 line:88%
+<v Maya>Maya: Choose the right signal, find it in the</v>
 
-00:00:05.800 --> 00:00:13.327
-<v Rowan>Rowan: A green aggregate or silent inbox can hide impact at one branch. Mapping evidence through collection,</v>
+00:00:02.582 --> 00:00:04.417 line:88%
+<v Maya>right scope, and prove the alert</v>
 
-00:00:13.327 --> 00:00:17.500
-<v Rowan>evaluation and delivery determines the next safe action.</v>
+00:00:04.417 --> 00:00:05.450 line:88%
+<v Maya>reaches an action.</v>
 
-00:00:17.850 --> 00:00:25.559
-<v Rowan>Azure Monitor. Azure’s collection, analysis and response capabilities for supported metrics, logs,</v>
+00:00:05.800 --> 00:00:08.924 line:88%
+<v Rowan>Rowan: A green aggregate or silent inbox can</v>
 
-00:00:25.559 --> 00:00:26.975
+00:00:08.924 --> 00:00:11.978 line:88%
+<v Rowan>hide impact at one branch. Mapping evidence</v>
+
+00:00:11.978 --> 00:00:13.327 line:88%
+<v Rowan>through collection,</v>
+
+00:00:13.327 --> 00:00:15.907 line:88%
+<v Rowan>evaluation and delivery determines</v>
+
+00:00:15.907 --> 00:00:17.500 line:88%
+<v Rowan>the next safe action.</v>
+
+00:00:17.850 --> 00:00:21.624 line:88%
+<v Rowan>Azure Monitor. Azure’s collection, analysis and</v>
+
+00:00:21.624 --> 00:00:23.632 line:88%
+<v Rowan>response capabilities for</v>
+
+00:00:23.632 --> 00:00:25.559 line:88%
+<v Rowan>supported metrics, logs,</v>
+
+00:00:25.559 --> 00:00:26.975 line:88%
 <v Rowan>traces and events.</v>
 
-00:00:27.325 --> 00:00:34.412
-<v Rowan>For Alder’s Records API, compare a platform metric with request rows by branch and code, and use</v>
+00:00:27.325 --> 00:00:30.567 line:88%
+<v Rowan>For Alder’s Records API, compare a platform</v>
 
-00:00:34.412 --> 00:00:42.089
-<v Rowan>application traces only when they are instrumented and available. A diagnostic setting routes applicable</v>
+00:00:30.567 --> 00:00:32.602 line:88%
+<v Rowan>metric with request rows by</v>
 
-00:00:42.089 --> 00:00:44.525
+00:00:32.602 --> 00:00:34.412 line:88%
+<v Rowan>branch and code, and use</v>
+
+00:00:34.412 --> 00:00:37.197 line:88%
+<v Rowan>application traces only when they are</v>
+
+00:00:37.197 --> 00:00:40.207 line:88%
+<v Rowan>instrumented and available. A diagnostic</v>
+
+00:00:40.207 --> 00:00:42.089 line:88%
+<v Rowan>setting routes applicable</v>
+
+00:00:42.089 --> 00:00:44.525 line:88%
 <v Rowan>provider logs separately. Build a</v>
 
-00:00:44.525 --> 00:00:51.603
-<v Rowan>three-errors-and-20%-error condition within a five-minute window and monitor for a missing expected</v>
+00:00:44.525 --> 00:00:47.809 line:88%
+<v Rowan>three-errors-and-20%-error condition within a</v>
 
-00:00:51.603 --> 00:00:58.681
-<v Rowan>branch signal. Verify firing, the applicable action group, suppression rules and acknowledgement as</v>
+00:00:47.809 --> 00:00:50.290 line:88%
+<v Rowan>five-minute window and monitor for</v>
 
-00:00:58.681 --> 00:00:59.825
+00:00:50.290 --> 00:00:51.603 line:88%
+<v Rowan>a missing expected</v>
+
+00:00:51.603 --> 00:00:54.814 line:88%
+<v Rowan>branch signal. Verify firing, the applicable</v>
+
+00:00:54.814 --> 00:00:57.368 line:88%
+<v Rowan>action group, suppression rules and</v>
+
+00:00:57.368 --> 00:00:58.681 line:88%
+<v Rowan>acknowledgement as</v>
+
+00:00:58.681 --> 00:00:59.825 line:88%
 <v Rowan>distinct events.</v>
 
-00:01:00.175 --> 00:01:03.525
-<v Maya>Maya: How would you design a branch availability signal?</v>
+00:01:00.175 --> 00:01:02.307 line:88%
+<v Maya>Maya: How would you design a branch</v>
 
-00:01:03.875 --> 00:01:11.112
-<v Rowan>Rowan: Use a platform metric alert. Good fit for a supported numeric signal with appropriate frequency and</v>
+00:01:02.307 --> 00:01:03.525 line:88%
+<v Maya>availability signal?</v>
 
-00:01:11.112 --> 00:01:18.714
-<v Rowan>scope. Here's the trade-off. Dimensions and provider semantics may lack the app, user or branch context.</v>
+00:01:03.875 --> 00:01:07.215 line:88%
+<v Rowan>Rowan: Use a platform metric alert. Good fit for</v>
 
-00:01:18.714 --> 00:01:22.150
+00:01:07.215 --> 00:01:09.372 line:88%
+<v Rowan>a supported numeric signal with</v>
+
+00:01:09.372 --> 00:01:11.112 line:88%
+<v Rowan>appropriate frequency and</v>
+
+00:01:11.112 --> 00:01:14.317 line:88%
+<v Rowan>scope. Here's the trade-off. Dimensions and</v>
+
+00:01:14.317 --> 00:01:17.373 line:88%
+<v Rowan>provider semantics may lack the app, user</v>
+
+00:01:17.373 --> 00:01:18.714 line:88%
+<v Rowan>or branch context.</v>
+
+00:01:18.714 --> 00:01:22.150 line:88%
 <v Rowan>When does it fit? A clearly defined time series</v>
 
-00:01:22.150 --> 00:01:24.250
+00:01:22.150 --> 00:01:24.250 line:88%
 <v Rowan>answers the question.</v>
 
-00:01:24.600 --> 00:01:32.454
-<v Rowan>Use a log search alert. Uses KQL to filter, correlate and aggregate detailed observations. Here's the</v>
+00:01:24.600 --> 00:01:28.012 line:88%
+<v Rowan>Use a log search alert. Uses KQL to filter,</v>
 
-00:01:32.454 --> 00:01:40.542
-<v Rowan>trade-off. Query design, retention, ingestion timing, volume and permissions matter. When does it fit? A</v>
+00:01:28.012 --> 00:01:30.550 line:88%
+<v Rowan>correlate and aggregate detailed</v>
 
-00:01:40.542 --> 00:01:44.275
+00:01:30.550 --> 00:01:32.454 line:88%
+<v Rowan>observations. Here's the</v>
+
+00:01:32.454 --> 00:01:36.023 line:88%
+<v Rowan>trade-off. Query design, retention, ingestion</v>
+
+00:01:36.023 --> 00:01:39.036 line:88%
+<v Rowan>timing, volume and permissions matter.</v>
+
+00:01:39.036 --> 00:01:40.542 line:88%
+<v Rowan>When does it fit? A</v>
+
+00:01:40.542 --> 00:01:44.275 line:88%
 <v Rowan>symptom depends on specific conditions or custom</v>
 
-00:01:44.275 --> 00:01:46.000
+00:01:44.275 --> 00:01:46.000 line:88%
 <v Rowan>grouped events.</v>
 
-00:01:46.350 --> 00:01:54.200
-<v Rowan>Alder’s East branch returns three errors in five observed requests. West shows four successes and North</v>
+00:01:46.350 --> 00:01:50.081 line:88%
+<v Rowan>Alder’s East branch returns three errors in five</v>
 
-00:01:54.200 --> 00:02:01.821
-<v Rowan>emits no rows in the window. East fires its rule, but the receiver has no acknowledgement. A correct</v>
+00:01:50.081 --> 00:01:52.723 line:88%
+<v Rowan>observed requests. West shows four</v>
 
-00:02:01.821 --> 00:02:05.250
+00:01:52.723 --> 00:01:54.200 line:88%
+<v Rowan>successes and North</v>
+
+00:01:54.200 --> 00:01:57.543 line:88%
+<v Rowan>emits no rows in the window. East fires its</v>
+
+00:01:57.543 --> 00:01:59.799 line:88%
+<v Rowan>rule, but the receiver has no</v>
+
+00:01:59.799 --> 00:02:01.821 line:88%
+<v Rowan>acknowledgement. A correct</v>
+
+00:02:01.821 --> 00:02:05.250 line:88%
 <v Rowan>investigation branches into East notification</v>
 
-00:02:05.250 --> 00:02:08.225
+00:02:05.250 --> 00:02:08.225 line:88%
 <v Rowan>routing and North signal freshness.</v>
 
-00:02:08.775 --> 00:02:13.600
-<v Maya>Maya: The portal shows a firing but the expected engineer never received it.</v>
+00:02:08.775 --> 00:02:11.863 line:88%
+<v Maya>Maya: The portal shows a firing but the expected</v>
 
-00:02:13.950 --> 00:02:18.175
-<v Maya>Which layers do you verify before adjusting the alert threshold?</v>
+00:02:11.863 --> 00:02:13.600 line:88%
+<v Maya>engineer never received it.</v>
 
-00:02:22.675 --> 00:02:30.114
-<v Rowan>Rowan: Read alert scope and time, then check the configured action group, applicable processing rules, receiver</v>
+00:02:13.950 --> 00:02:16.834 line:88%
+<v Maya>Which layers do you verify before adjusting</v>
 
-00:02:30.114 --> 00:02:37.552
-<v Rowan>integration and delivery or acknowledgement history. Separately verify raw telemetry where another group</v>
+00:02:16.834 --> 00:02:18.175 line:88%
+<v Maya>the alert threshold?</v>
 
-00:02:37.552 --> 00:02:38.625
+00:02:22.675 --> 00:02:25.951 line:88%
+<v Rowan>Rowan: Read alert scope and time, then check the</v>
+
+00:02:25.951 --> 00:02:28.339 line:88%
+<v Rowan>configured action group, applicable</v>
+
+00:02:28.339 --> 00:02:30.114 line:88%
+<v Rowan>processing rules, receiver</v>
+
+00:02:30.114 --> 00:02:33.249 line:88%
+<v Rowan>integration and delivery or acknowledgement</v>
+
+00:02:33.249 --> 00:02:36.167 line:88%
+<v Rowan>history. Separately verify raw telemetry</v>
+
+00:02:36.167 --> 00:02:37.552 line:88%
+<v Rowan>where another group</v>
+
+00:02:37.552 --> 00:02:38.625 line:88%
 <v Rowan>has no samples.</v>
 
-00:02:38.975 --> 00:02:45.425
-<v Maya>Maya: The rule fired once but a later healthy query returns no matching errors. What can explain it?</v>
+00:02:38.975 --> 00:02:41.937 line:88%
+<v Maya>Maya: The rule fired once but a later healthy</v>
 
-00:02:45.775 --> 00:02:53.157
-<v Rowan>Rowan: The query may use a different window, scope, data available at evaluation or dimensions. Align the</v>
+00:02:41.937 --> 00:02:44.109 line:88%
+<v Maya>query returns no matching errors.</v>
 
-00:02:53.157 --> 00:02:57.150
-<v Rowan>historical conditions and check actual alert history.</v>
+00:02:44.109 --> 00:02:45.425 line:88%
+<v Maya>What can explain it?</v>
 
-00:02:57.500 --> 00:03:04.714
-<v Rowan>A resource metric can describe a platform condition, while provider resource logs, guest observations</v>
+00:02:45.775 --> 00:02:48.929 line:88%
+<v Rowan>Rowan: The query may use a different window,</v>
 
-00:03:04.714 --> 00:03:08.500
-<v Rowan>and instrumented requests answer different questions.</v>
+00:02:48.929 --> 00:02:51.652 line:88%
+<v Rowan>scope, data available at evaluation or</v>
 
-00:03:08.850 --> 00:03:15.118
-<v Maya>Maya: Explain the collection-to-action sequence with one scope mistake, one no-data condition, and a known</v>
+00:02:51.652 --> 00:02:53.157 line:88%
+<v Rowan>dimensions. Align the</v>
 
-00:03:15.118 --> 00:03:17.625
+00:02:53.157 --> 00:02:55.538 line:88%
+<v Rowan>historical conditions and check</v>
+
+00:02:55.538 --> 00:02:57.150 line:88%
+<v Rowan>actual alert history.</v>
+
+00:02:57.500 --> 00:03:00.488 line:88%
+<v Rowan>A resource metric can describe a platform</v>
+
+00:03:00.488 --> 00:03:03.403 line:88%
+<v Rowan>condition, while provider resource logs,</v>
+
+00:03:03.403 --> 00:03:04.714 line:88%
+<v Rowan>guest observations</v>
+
+00:03:04.714 --> 00:03:07.044 line:88%
+<v Rowan>and instrumented requests answer</v>
+
+00:03:07.044 --> 00:03:08.500 line:88%
+<v Rowan>different questions.</v>
+
+00:03:08.850 --> 00:03:11.683 line:88%
+<v Maya>Maya: Explain the collection-to-action sequence</v>
+
+00:03:11.683 --> 00:03:13.792 line:88%
+<v Maya>with one scope mistake, one no-data</v>
+
+00:03:13.792 --> 00:03:15.118 line:88%
+<v Maya>condition, and a known</v>
+
+00:03:15.118 --> 00:03:17.625 line:88%
 <v Maya>firing that did not reach its responder.</v>

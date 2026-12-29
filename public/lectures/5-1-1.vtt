@@ -1,97 +1,211 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.836
-<v Maya>Maya: Automate ordinary landing-zone requests and keep authority visible.</v>
+00:00:00.000 --> 00:00:02.397 line:88%
+<v Maya>Maya: Automate ordinary landing-zone requests</v>
 
-00:00:04.186 --> 00:00:10.631
-<v Rowan>Rowan: A ticket queue hides inconsistent choices and puts repeated work on specialists. An approved profile can</v>
+00:00:02.397 --> 00:00:03.836 line:88%
+<v Maya>and keep authority visible.</v>
 
-00:00:10.631 --> 00:00:14.845
-<v Rowan>reduce waiting while preserving the boundaries Session 2 introduced.</v>
+00:00:04.186 --> 00:00:07.024 line:88%
+<v Rowan>Rowan: A ticket queue hides inconsistent choices</v>
 
-00:00:15.195 --> 00:00:22.459
-<v Rowan>Infrastructure as code (IaC). Representing intended infrastructure in machine-readable files that can be</v>
+00:00:07.024 --> 00:00:09.448 line:88%
+<v Rowan>and puts repeated work on specialists. An</v>
 
-00:00:22.459 --> 00:00:23.926
+00:00:09.448 --> 00:00:10.631 line:88%
+<v Rowan>approved profile can</v>
+
+00:00:10.631 --> 00:00:13.524 line:88%
+<v Rowan>reduce waiting while preserving the boundaries</v>
+
+00:00:13.524 --> 00:00:14.845 line:88%
+<v Rowan>Session 2 introduced.</v>
+
+00:00:15.195 --> 00:00:18.186 line:88%
+<v Rowan>Infrastructure as code (IaC). Representing</v>
+
+00:00:18.186 --> 00:00:20.038 line:88%
+<v Rowan>intended infrastructure in</v>
+
+00:00:20.038 --> 00:00:22.459 line:88%
+<v Rowan>machine-readable files that can be</v>
+
+00:00:22.459 --> 00:00:23.926 line:88%
 <v Rowan>reviewed and applied.</v>
 
-00:00:24.276 --> 00:00:30.605
-<v Rowan>Offer a small request contract with data class, owner, environment and region. Check eligibility before</v>
+00:00:24.276 --> 00:00:27.221 line:88%
+<v Rowan>Offer a small request contract with data class,</v>
 
-00:00:30.605 --> 00:00:36.934
-<v Rowan>provisioning. Route a deviation by impact; otherwise pin the module, plan and apply within the approved</v>
+00:00:27.221 --> 00:00:29.477 line:88%
+<v Rowan>owner, environment and region. Check</v>
 
-00:00:36.934 --> 00:00:39.577
+00:00:29.477 --> 00:00:30.605 line:88%
+<v Rowan>eligibility before</v>
+
+00:00:30.605 --> 00:00:33.237 line:88%
+<v Rowan>provisioning. Route a deviation by impact;</v>
+
+00:00:33.237 --> 00:00:35.744 line:88%
+<v Rowan>otherwise pin the module, plan and apply</v>
+
+00:00:35.744 --> 00:00:36.934 line:88%
+<v Rowan>within the approved</v>
+
+00:00:36.934 --> 00:00:39.577 line:88%
 <v Rowan>scope. Check the running service, including</v>
 
-00:00:39.577 --> 00:00:41.932
+00:00:39.577 --> 00:00:41.932 line:88%
 <v Rowan>diagnostics and authorized routes.</v>
 
-00:00:42.282 --> 00:00:49.353
-<v Rowan>Record desired and live boundaries using an inventory denominator, then give untracked resources a named</v>
+00:00:42.282 --> 00:00:45.263 line:88%
+<v Rowan>Record desired and live boundaries using an</v>
 
-00:00:49.353 --> 00:00:50.169
+00:00:45.263 --> 00:00:47.481 line:88%
+<v Rowan>inventory denominator, then give</v>
+
+00:00:47.481 --> 00:00:49.353 line:88%
+<v Rowan>untracked resources a named</v>
+
+00:00:49.353 --> 00:00:50.169 line:88%
 <v Rowan>disposition.</v>
 
-00:00:50.519 --> 00:00:52.670
-<v Maya>Maya: How would you tell whether vending is helping?</v>
+00:00:50.519 --> 00:00:51.868 line:88%
+<v Maya>Maya: How would you tell whether</v>
 
-00:00:53.020 --> 00:00:59.468
-<v Rowan>Rowan: Ticket for every request. Gives humans a place to ask questions. Here's the trade-off. Routine requests</v>
+00:00:51.868 --> 00:00:52.670 line:88%
+<v Maya>vending is helping?</v>
 
-00:00:59.468 --> 00:01:04.601
-<v Rowan>wait for the same decisions. When does it fit? Scope or policy is still unsettled.</v>
+00:00:53.020 --> 00:00:55.826 line:88%
+<v Rowan>Rowan: Ticket for every request. Gives humans a</v>
 
-00:01:04.951 --> 00:01:11.316
-<v Rowan>Approved profile. Reusable options allow work within stated constraints. Here's the trade-off. Needs</v>
+00:00:55.826 --> 00:00:57.856 line:88%
+<v Rowan>place to ask questions. Here's the</v>
 
-00:01:11.316 --> 00:01:17.236
-<v Rowan>maintenance and exception routing. When does it fit? Ownership and standard inputs are known.</v>
+00:00:57.856 --> 00:00:59.468 line:88%
+<v Rowan>trade-off. Routine requests</v>
 
-00:01:17.586 --> 00:01:23.813
-<v Rowan>Alder’s Record Lookup test subscription uses an approved internal profile. A runner records owner,</v>
+00:00:59.468 --> 00:01:02.383 line:88%
+<v Rowan>wait for the same decisions. When does it fit?</v>
 
-00:01:23.813 --> 00:01:30.421
-<v Rowan>baseline version and a diagnostic probe. An unusual request for a new external route goes through design</v>
+00:01:02.383 --> 00:01:04.601 line:88%
+<v Rowan>Scope or policy is still unsettled.</v>
 
-00:01:30.421 --> 00:01:33.344
+00:01:04.951 --> 00:01:07.874 line:88%
+<v Rowan>Approved profile. Reusable options allow work</v>
+
+00:01:07.874 --> 00:01:10.017 line:88%
+<v Rowan>within stated constraints. Here's</v>
+
+00:01:10.017 --> 00:01:11.316 line:88%
+<v Rowan>the trade-off. Needs</v>
+
+00:01:11.316 --> 00:01:14.341 line:88%
+<v Rowan>maintenance and exception routing. When does it</v>
+
+00:01:14.341 --> 00:01:17.236 line:88%
+<v Rowan>fit? Ownership and standard inputs are known.</v>
+
+00:01:17.586 --> 00:01:20.635 line:88%
+<v Rowan>Alder’s Record Lookup test subscription uses an</v>
+
+00:01:20.635 --> 00:01:22.451 line:88%
+<v Rowan>approved internal profile. A</v>
+
+00:01:22.451 --> 00:01:23.813 line:88%
+<v Rowan>runner records owner,</v>
+
+00:01:23.813 --> 00:01:26.599 line:88%
+<v Rowan>baseline version and a diagnostic probe. An</v>
+
+00:01:26.599 --> 00:01:29.190 line:88%
+<v Rowan>unusual request for a new external route</v>
+
+00:01:29.190 --> 00:01:30.421 line:88%
+<v Rowan>goes through design</v>
+
+00:01:30.421 --> 00:01:33.344 line:88%
 <v Rowan>review because the profile only serves private</v>
 
-00:01:33.344 --> 00:01:34.212
+00:01:33.344 --> 00:01:34.212 line:88%
 <v Rowan>clients.</v>
 
-00:01:34.762 --> 00:01:40.703
-<v Maya>Maya: A subscription exists and appears in inventory. Activity logs never arrive at the declared destination,</v>
+00:01:34.762 --> 00:01:37.094 line:88%
+<v Maya>Maya: A subscription exists and appears in</v>
 
-00:01:40.703 --> 00:01:43.183
+00:01:37.094 --> 00:01:39.537 line:88%
+<v Maya>inventory. Activity logs never arrive at the</v>
+
+00:01:39.537 --> 00:01:40.703 line:88%
+<v Maya>declared destination,</v>
+
+00:01:40.703 --> 00:01:43.183 line:88%
 <v Maya>but the team wants the request marked done.</v>
 
-00:01:43.533 --> 00:01:47.556
-<v Maya>What evidence must exist before handoff, and who owns the investigation?</v>
+00:01:43.533 --> 00:01:46.252 line:88%
+<v Maya>What evidence must exist before handoff, and who</v>
 
-00:01:52.056 --> 00:01:58.300
-<v Rowan>Rowan: Compare the expected assignment and destination with live diagnostic configuration. Generate a known</v>
+00:01:46.252 --> 00:01:47.556 line:88%
+<v Maya>owns the investigation?</v>
 
-00:01:58.300 --> 00:02:04.608
-<v Rowan>event and check receipt in the destination. Keep handoff pending and give the platform owner a scoped</v>
+00:01:52.056 --> 00:01:54.553 line:88%
+<v Rowan>Rowan: Compare the expected assignment and</v>
 
-00:02:04.608 --> 00:02:05.607
+00:01:54.553 --> 00:01:56.457 line:88%
+<v Rowan>destination with live diagnostic</v>
+
+00:01:56.457 --> 00:01:58.300 line:88%
+<v Rowan>configuration. Generate a known</v>
+
+00:01:58.300 --> 00:02:01.358 line:88%
+<v Rowan>event and check receipt in the destination. Keep</v>
+
+00:02:01.358 --> 00:02:03.142 line:88%
+<v Rowan>handoff pending and give the</v>
+
+00:02:03.142 --> 00:02:04.608 line:88%
+<v Rowan>platform owner a scoped</v>
+
+00:02:04.608 --> 00:02:05.607 line:88%
 <v Rowan>case to resolve.</v>
 
-00:02:05.957 --> 00:02:12.188
-<v Maya>Maya: An emergency operator changed a route outside the code. Does full IaC coverage forbid this?</v>
+00:02:05.957 --> 00:02:08.777 line:88%
+<v Maya>Maya: An emergency operator changed a route</v>
 
-00:02:12.538 --> 00:02:19.318
-<v Rowan>Rowan: Use authorized emergency access, capture the change and restore or codify it promptly. The inventory and</v>
+00:02:08.777 --> 00:02:10.810 line:88%
+<v Maya>outside the code. Does full IaC</v>
 
-00:02:19.318 --> 00:02:23.100
-<v Rowan>drift record still show the deviation until it is handled.</v>
+00:02:10.810 --> 00:02:12.188 line:88%
+<v Maya>coverage forbid this?</v>
 
-00:02:23.450 --> 00:02:27.499
-<v Rowan>Infrastructure as code describes changes in versioned files.</v>
+00:02:12.538 --> 00:02:15.461 line:88%
+<v Rowan>Rowan: Use authorized emergency access, capture</v>
 
-00:02:27.849 --> 00:02:33.204
-<v Maya>Maya: Walk a standard request and an exception through the same operating model. Include identity, evidence</v>
+00:02:15.461 --> 00:02:17.638 line:88%
+<v Rowan>the change and restore or codify it</v>
 
-00:02:33.204 --> 00:02:34.423
+00:02:17.638 --> 00:02:19.318 line:88%
+<v Rowan>promptly. The inventory and</v>
+
+00:02:19.318 --> 00:02:21.773 line:88%
+<v Rowan>drift record still show the deviation</v>
+
+00:02:21.773 --> 00:02:23.100 line:88%
+<v Rowan>until it is handled.</v>
+
+00:02:23.450 --> 00:02:26.195 line:88%
+<v Rowan>Infrastructure as code describes changes</v>
+
+00:02:26.195 --> 00:02:27.499 line:88%
+<v Rowan>in versioned files.</v>
+
+00:02:27.849 --> 00:02:30.195 line:88%
+<v Maya>Maya: Walk a standard request and an exception</v>
+
+00:02:30.195 --> 00:02:32.286 line:88%
+<v Maya>through the same operating model. Include</v>
+
+00:02:32.286 --> 00:02:33.204 line:88%
+<v Maya>identity, evidence</v>
+
+00:02:33.204 --> 00:02:34.423 line:88%
 <v Maya>and work after handoff.</v>

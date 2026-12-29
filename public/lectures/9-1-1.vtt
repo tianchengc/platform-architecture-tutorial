@@ -1,76 +1,178 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.495
-<v Maya>Maya: After a forwarding change, East staff see Record Lookup time out. Build an incident statement that an</v>
+00:00:00.000 --> 00:00:02.907 line:88%
+<v Maya>Maya: After a forwarding change, East staff see</v>
 
-00:00:06.495 --> 00:00:10.225
-<v Maya>investigator can test before choosing a service to repair.</v>
+00:00:02.907 --> 00:00:04.887 line:88%
+<v Maya>Record Lookup time out. Build an</v>
 
-00:00:10.575 --> 00:00:18.467
-<v Rowan>Rowan: A tool-first diagnosis can cause a second outage if it pushes an unnecessary application restart while</v>
+00:00:04.887 --> 00:00:06.495 line:88%
+<v Maya>incident statement that an</v>
 
-00:00:18.467 --> 00:00:21.175
+00:00:06.495 --> 00:00:09.047 line:88%
+<v Maya>investigator can test before choosing a</v>
+
+00:00:09.047 --> 00:00:10.225 line:88%
+<v Maya>service to repair.</v>
+
+00:00:10.575 --> 00:00:14.115 line:88%
+<v Rowan>Rowan: A tool-first diagnosis can cause a second</v>
+
+00:00:14.115 --> 00:00:16.623 line:88%
+<v Rowan>outage if it pushes an unnecessary</v>
+
+00:00:16.623 --> 00:00:18.467 line:88%
+<v Rowan>application restart while</v>
+
+00:00:18.467 --> 00:00:21.175 line:88%
 <v Rowan>the resolver path remains impaired.</v>
 
-00:00:21.525 --> 00:00:27.375
-<v Rowan>Symptom. A measured departure from expected behaviour, such as failed lookups.</v>
+00:00:21.525 --> 00:00:24.792 line:88%
+<v Rowan>Symptom. A measured departure from expected</v>
 
-00:00:27.725 --> 00:00:35.142
-<v Rowan>Compare 60 synthetic lookups on each branch over the same 10-minute window. Define a valid lookup as a</v>
+00:00:24.792 --> 00:00:27.375 line:88%
+<v Rowan>behaviour, such as failed lookups.</v>
 
-00:00:35.142 --> 00:00:42.123
-<v Rowan>correct private answer followed by an authenticated synthetic application result. Split a failed</v>
+00:00:27.725 --> 00:00:31.285 line:88%
+<v Rowan>Compare 60 synthetic lookups on each branch over</v>
 
-00:00:42.123 --> 00:00:46.050
-<v Rowan>workflow into name, connection, and response evidence.</v>
+00:00:31.285 --> 00:00:33.733 line:88%
+<v Rowan>the same 10-minute window. Define</v>
 
-00:00:46.050 --> 00:00:50.575
-<v Rowan>The change timeline suggests a resolver link worth testing.</v>
+00:00:33.733 --> 00:00:35.142 line:88%
+<v Rowan>a valid lookup as a</v>
 
-00:00:50.925 --> 00:00:55.175
-<v Maya>Maya: How would you measure impact if only application logs exist?</v>
+00:00:35.142 --> 00:00:37.890 line:88%
+<v Rowan>correct private answer followed by an</v>
 
-00:00:55.525 --> 00:01:03.310
-<v Rowan>Rowan: User-task framing. Expresses severity and scope in a way teams can share. Here's the trade-off. Requires</v>
+00:00:37.890 --> 00:00:40.489 line:88%
+<v Rowan>authenticated synthetic application</v>
 
-00:01:03.310 --> 00:01:08.775
-<v Rowan>a representative check. When does it fit? Early in an ambiguous incident.</v>
+00:00:40.489 --> 00:00:42.123 line:88%
+<v Rowan>result. Split a failed</v>
 
-00:01:09.125 --> 00:01:16.370
-<v Rowan>Component symptom framing. Gives a precise starting point for a specialist. Here's the trade-off. Can</v>
+00:00:42.123 --> 00:00:44.716 line:88%
+<v Rowan>workflow into name, connection, and</v>
 
-00:01:16.370 --> 00:01:22.825
-<v Rowan>omit other users or failure modes. When does it fit? After a boundary has been implicated.</v>
+00:00:44.716 --> 00:00:46.050 line:88%
+<v Rowan>response evidence.</v>
 
-00:01:23.175 --> 00:01:31.494
-<v Rowan>At 09:10, 18 of 60 East lookups timed out versus 1 of 60 West on the same route test. East failures</v>
+00:00:46.050 --> 00:00:49.093 line:88%
+<v Rowan>The change timeline suggests a resolver</v>
 
-00:01:31.494 --> 00:01:40.150
-<v Rowan>coincided with name-resolution timeouts. Mark the changed forwarding configuration under investigation.</v>
+00:00:49.093 --> 00:00:50.575 line:88%
+<v Rowan>link worth testing.</v>
 
-00:01:40.700 --> 00:01:44.825
-<v Maya>Maya: An operator declares the Records app down from a browser message.</v>
+00:00:50.925 --> 00:00:53.671 line:88%
+<v Maya>Maya: How would you measure impact if only</v>
 
-00:01:45.175 --> 00:01:51.532
-<v Maya>What would you do? Write which task failed, where, when, and how often. Assign a separate hypothesis</v>
+00:00:53.671 --> 00:00:55.175 line:88%
+<v Maya>application logs exist?</v>
 
-00:01:51.532 --> 00:01:51.850
-<v Maya>line.</v>
+00:00:55.525 --> 00:00:58.953 line:88%
+<v Rowan>Rowan: User-task framing. Expresses severity and</v>
 
-00:01:56.350 --> 00:02:03.450
-<v Rowan>Rowan: The incident record distinguishes user impact from resolver attribution, allowing a tighter check.</v>
+00:00:58.953 --> 00:01:01.953 line:88%
+<v Rowan>scope in a way teams can share. Here's the</v>
 
-00:02:03.800 --> 00:02:09.725
-<v Maya>Maya: What would distinguish a failed DNS lookup from an application-generated 503?</v>
+00:01:01.953 --> 00:01:03.310 line:88%
+<v Rowan>trade-off. Requires</v>
 
-00:02:10.075 --> 00:02:18.351
-<v Rowan>Rowan: Inspect client or resolver output and response evidence. A 503 requires receiving an HTTP response,</v>
+00:01:03.310 --> 00:01:06.878 line:88%
+<v Rowan>a representative check. When does it fit? Early</v>
 
-00:02:18.351 --> 00:02:23.450
-<v Rowan>while a name-resolution timeout can stop the attempt earlier.</v>
+00:01:06.878 --> 00:01:08.775 line:88%
+<v Rowan>in an ambiguous incident.</v>
 
-00:02:23.800 --> 00:02:26.725
+00:01:09.125 --> 00:01:12.198 line:88%
+<v Rowan>Component symptom framing. Gives a precise</v>
+
+00:01:12.198 --> 00:01:15.052 line:88%
+<v Rowan>starting point for a specialist. Here's</v>
+
+00:01:15.052 --> 00:01:16.370 line:88%
+<v Rowan>the trade-off. Can</v>
+
+00:01:16.370 --> 00:01:19.779 line:88%
+<v Rowan>omit other users or failure modes. When does it</v>
+
+00:01:19.779 --> 00:01:22.825 line:88%
+<v Rowan>fit? After a boundary has been implicated.</v>
+
+00:01:23.175 --> 00:01:27.292 line:88%
+<v Rowan>At 09:10, 18 of 60 East lookups timed out versus</v>
+
+00:01:27.292 --> 00:01:29.865 line:88%
+<v Rowan>1 of 60 West on the same route</v>
+
+00:01:29.865 --> 00:01:31.494 line:88%
+<v Rowan>test. East failures</v>
+
+00:01:31.494 --> 00:01:35.351 line:88%
+<v Rowan>coincided with name-resolution timeouts. Mark</v>
+
+00:01:35.351 --> 00:01:38.436 line:88%
+<v Rowan>the changed forwarding configuration</v>
+
+00:01:38.436 --> 00:01:40.150 line:88%
+<v Rowan>under investigation.</v>
+
+00:01:40.700 --> 00:01:43.470 line:88%
+<v Maya>Maya: An operator declares the Records app down</v>
+
+00:01:43.470 --> 00:01:44.825 line:88%
+<v Maya>from a browser message.</v>
+
+00:01:45.175 --> 00:01:47.479 line:88%
+<v Maya>What would you do next, and what evidence would</v>
+
+00:01:47.479 --> 00:01:48.557 line:88%
+<v Maya>justify your decision?</v>
+
+00:01:53.057 --> 00:01:55.782 line:88%
+<v Rowan>Rowan: Write which task failed, where, when, and</v>
+
+00:01:55.782 --> 00:01:58.336 line:88%
+<v Rowan>how often. Assign a separate hypothesis line.</v>
+
+00:01:58.686 --> 00:02:02.014 line:88%
+<v Rowan>The incident record distinguishes user impact</v>
+
+00:02:02.014 --> 00:02:03.937 line:88%
+<v Rowan>from resolver attribution,</v>
+
+00:02:03.937 --> 00:02:05.786 line:88%
+<v Rowan>allowing a tighter check.</v>
+
+00:02:06.136 --> 00:02:09.604 line:88%
+<v Maya>Maya: What would distinguish a failed DNS lookup</v>
+
+00:02:09.604 --> 00:02:12.061 line:88%
+<v Maya>from an application-generated 503?</v>
+
+00:02:12.411 --> 00:02:15.912 line:88%
+<v Rowan>Rowan: Inspect client or resolver output and</v>
+
+00:02:15.912 --> 00:02:18.538 line:88%
+<v Rowan>response evidence. A 503 requires</v>
+
+00:02:18.538 --> 00:02:20.687 line:88%
+<v Rowan>receiving an HTTP response,</v>
+
+00:02:20.687 --> 00:02:24.086 line:88%
+<v Rowan>while a name-resolution timeout can stop</v>
+
+00:02:24.086 --> 00:02:25.786 line:88%
+<v Rowan>the attempt earlier.</v>
+
+00:02:26.136 --> 00:02:29.061 line:88%
 <v Rowan>Describe the failed task and scope.</v>
 
-00:02:27.075 --> 00:02:33.525
-<v Maya>Maya: In a briefing, give the affected task, comparator, window, and planned discriminator in that order.</v>
+00:02:29.411 --> 00:02:32.166 line:88%
+<v Maya>Maya: In a briefing, give the affected task,</v>
+
+00:02:32.166 --> 00:02:34.108 line:88%
+<v Maya>comparator, window, and planned</v>
+
+00:02:34.108 --> 00:02:35.861 line:88%
+<v Maya>discriminator in that order.</v>

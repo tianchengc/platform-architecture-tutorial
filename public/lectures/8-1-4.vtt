@@ -1,82 +1,187 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.150
-<v Maya>Maya: Handle a supplier change request as a scoped decision with clear authority.</v>
+00:00:00.000 --> 00:00:02.768 line:88%
+<v Maya>Maya: Handle a supplier change request as a</v>
 
-00:00:05.500 --> 00:00:12.050
-<v Rowan>Rowan: A new scope or price accepted casually can shift risk without a clear technical owner.</v>
+00:00:02.768 --> 00:00:05.150 line:88%
+<v Maya>scoped decision with clear authority.</v>
 
-00:00:12.400 --> 00:00:18.875
-<v Rowan>Change request. A proposed alteration to agreed scope, terms, cost or schedule.</v>
+00:00:05.500 --> 00:00:08.704 line:88%
+<v Rowan>Rowan: A new scope or price accepted casually</v>
 
-00:00:19.225 --> 00:00:27.107
-<v Rowan>Record the current baseline and proposed delta. Classify defect remediation, scope change or emergency</v>
+00:00:08.704 --> 00:00:12.050 line:88%
+<v Rowan>can shift risk without a clear technical owner.</v>
 
-00:00:27.107 --> 00:00:34.989
-<v Rowan>mitigation under the agreed process. Assess schedule, costs, interfaces, security, support and failure</v>
+00:00:12.400 --> 00:00:16.302 line:88%
+<v Rowan>Change request. A proposed alteration to agreed</v>
 
-00:00:34.989 --> 00:00:38.775
-<v Rowan>domains. Get authorised approval for any baseline</v>
+00:00:16.302 --> 00:00:18.875 line:88%
+<v Rowan>scope, terms, cost or schedule.</v>
 
-00:00:38.775 --> 00:00:45.225
-<v Rowan>change, tie acceptance to evidence, and update the decision and operations records.</v>
+00:00:19.225 --> 00:00:22.929 line:88%
+<v Rowan>Record the current baseline and proposed delta.</v>
 
-00:00:45.575 --> 00:00:49.500
-<v Maya>Maya: How do you limit risk in approving a new routing integration?</v>
+00:00:22.929 --> 00:00:25.609 line:88%
+<v Rowan>Classify defect remediation, scope</v>
 
-00:00:49.850 --> 00:00:56.763
-<v Rowan>Rowan: Fixed-price scoped increment. Creates price certainty for well-bounded work. Here's the trade-off.</v>
+00:00:25.609 --> 00:00:27.107 line:88%
+<v Rowan>change or emergency</v>
 
-00:00:56.763 --> 00:01:03.677
-<v Rowan>Changes to assumptions may incur additional cost. When does it fit? When impact and acceptance are</v>
+00:00:27.107 --> 00:00:30.496 line:88%
+<v Rowan>mitigation under the agreed process. Assess</v>
 
-00:01:03.677 --> 00:01:04.100
+00:00:30.496 --> 00:00:33.491 line:88%
+<v Rowan>schedule, costs, interfaces, security,</v>
+
+00:00:33.491 --> 00:00:34.989 line:88%
+<v Rowan>support and failure</v>
+
+00:00:34.989 --> 00:00:36.803 line:88%
+<v Rowan>domains. Get authorised</v>
+
+00:00:36.803 --> 00:00:38.775 line:88%
+<v Rowan>approval for any baseline</v>
+
+00:00:38.775 --> 00:00:42.393 line:88%
+<v Rowan>change, tie acceptance to evidence, and update</v>
+
+00:00:42.393 --> 00:00:45.225 line:88%
+<v Rowan>the decision and operations records.</v>
+
+00:00:45.575 --> 00:00:48.311 line:88%
+<v Maya>Maya: How do you limit risk in approving a new</v>
+
+00:00:48.311 --> 00:00:49.500 line:88%
+<v Maya>routing integration?</v>
+
+00:00:49.850 --> 00:00:52.803 line:88%
+<v Rowan>Rowan: Fixed-price scoped increment. Creates</v>
+
+00:00:52.803 --> 00:00:55.354 line:88%
+<v Rowan>price certainty for well-bounded work.</v>
+
+00:00:55.354 --> 00:00:56.763 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:00:56.763 --> 00:00:59.860 line:88%
+<v Rowan>Changes to assumptions may incur additional</v>
+
+00:00:59.860 --> 00:01:02.380 line:88%
+<v Rowan>cost. When does it fit? When impact</v>
+
+00:01:02.380 --> 00:01:03.677 line:88%
+<v Rowan>and acceptance are</v>
+
+00:01:03.677 --> 00:01:04.100 line:88%
 <v Rowan>clear.</v>
 
-00:01:04.450 --> 00:01:11.778
-<v Rowan>Capped discovery. Obtains evidence before a large commitment. Here's the trade-off. Consumes time and</v>
+00:01:04.450 --> 00:01:07.633 line:88%
+<v Rowan>Capped discovery. Obtains evidence before a</v>
 
-00:01:11.778 --> 00:01:18.525
-<v Rowan>has an explicit spend limit. When does it fit? When dependencies and effort remain uncertain.</v>
+00:01:07.633 --> 00:01:09.705 line:88%
+<v Rowan>large commitment. Here's the</v>
 
-00:01:18.875 --> 00:01:26.005
-<v Rowan>A partner proposes replacing the independent probe with its own telemetry for a synthetic $14,000</v>
+00:01:09.705 --> 00:01:11.778 line:88%
+<v Rowan>trade-off. Consumes time and</v>
 
-00:01:26.005 --> 00:01:33.649
-<v Rowan>change. The contract owner keeps the required measurement boundary and requests a capped discovery trial</v>
+00:01:11.778 --> 00:01:15.151 line:88%
+<v Rowan>has an explicit spend limit. When does it fit?</v>
 
-00:01:33.649 --> 00:01:37.250
-<v Rowan>for a data integration that preserves independent</v>
+00:01:15.151 --> 00:01:18.525 line:88%
+<v Rowan>When dependencies and effort remain uncertain.</v>
 
-00:01:37.250 --> 00:01:39.150
+00:01:18.875 --> 00:01:22.177 line:88%
+<v Rowan>A partner proposes replacing the independent</v>
+
+00:01:22.177 --> 00:01:24.579 line:88%
+<v Rowan>probe with its own telemetry for</v>
+
+00:01:24.579 --> 00:01:26.005 line:88%
+<v Rowan>a synthetic $14,000</v>
+
+00:01:26.005 --> 00:01:29.377 line:88%
+<v Rowan>change. The contract owner keeps the required</v>
+
+00:01:29.377 --> 00:01:32.000 line:88%
+<v Rowan>measurement boundary and requests a</v>
+
+00:01:32.000 --> 00:01:33.649 line:88%
+<v Rowan>capped discovery trial</v>
+
+00:01:33.649 --> 00:01:35.674 line:88%
+<v Rowan>for a data integration that</v>
+
+00:01:35.674 --> 00:01:37.250 line:88%
+<v Rowan>preserves independent</v>
+
+00:01:37.250 --> 00:01:39.150 line:88%
 <v Rowan>verification.</v>
 
-00:01:39.700 --> 00:01:45.900
-<v Maya>Maya: A vendor wants an engineer to verbally approve a costly failover redesign during an incident.</v>
+00:01:39.700 --> 00:01:42.512 line:88%
+<v Maya>Maya: A vendor wants an engineer to verbally</v>
 
-00:01:46.250 --> 00:01:52.958
-<v Maya>What would you do? Use the previously authorised emergency mitigation if applicable and route durable</v>
+00:01:42.512 --> 00:01:44.686 line:88%
+<v Maya>approve a costly failover redesign</v>
 
-00:01:52.958 --> 00:01:55.150
-<v Maya>changes to the named authorities.</v>
+00:01:44.686 --> 00:01:45.900 line:88%
+<v Maya>during an incident.</v>
 
-00:01:59.650 --> 00:02:07.081
-<v Rowan>Rowan: Preserve the incident record, confirm costs and acceptance, and update the baseline only on approved</v>
+00:01:46.250 --> 00:01:48.554 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:07.081 --> 00:02:07.750
+00:01:48.554 --> 00:01:49.632 line:88%
+<v Maya>justify your decision?</v>
+
+00:01:54.132 --> 00:01:56.987 line:88%
+<v Rowan>Rowan: Use the previously authorised emergency</v>
+
+00:01:56.987 --> 00:01:59.594 line:88%
+<v Rowan>mitigation if applicable and route durable</v>
+
+00:01:59.594 --> 00:02:00.835 line:88%
+<v Rowan>changes to the named</v>
+
+00:02:00.835 --> 00:02:01.616 line:88%
+<v Rowan>authorities.</v>
+
+00:02:01.966 --> 00:02:05.530 line:88%
+<v Rowan>Preserve the incident record, confirm costs and</v>
+
+00:02:05.530 --> 00:02:07.501 line:88%
+<v Rowan>acceptance, and update the</v>
+
+00:02:07.501 --> 00:02:09.397 line:88%
+<v Rowan>baseline only on approved</v>
+
+00:02:09.397 --> 00:02:10.066 line:88%
 <v Rowan>evidence.</v>
 
-00:02:08.100 --> 00:02:12.425
-<v Maya>Maya: What happens to old SLA measurements after an approved change?</v>
+00:02:10.416 --> 00:02:13.515 line:88%
+<v Maya>Maya: What happens to old SLA measurements after</v>
 
-00:02:12.775 --> 00:02:19.622
-<v Rowan>Rowan: Keep historical data and document the effective date and scoring boundary so reports remain</v>
+00:02:13.515 --> 00:02:14.741 line:88%
+<v Maya>an approved change?</v>
 
-00:02:19.622 --> 00:02:20.675
+00:02:15.091 --> 00:02:18.229 line:88%
+<v Rowan>Rowan: Keep historical data and document the</v>
+
+00:02:18.229 --> 00:02:20.083 line:88%
+<v Rowan>effective date and scoring</v>
+
+00:02:20.083 --> 00:02:21.938 line:88%
+<v Rowan>boundary so reports remain</v>
+
+00:02:21.938 --> 00:02:22.991 line:88%
 <v Rowan>interpretable.</v>
 
-00:02:21.025 --> 00:02:24.350
+00:02:23.341 --> 00:02:26.666 line:88%
 <v Rowan>Compare the request to the accepted baseline.</v>
 
-00:02:24.700 --> 00:02:30.550
-<v Maya>Maya: Describe the smallest safe commercial and technical change you could authorise or escalate.</v>
+00:02:27.016 --> 00:02:29.910 line:88%
+<v Maya>Maya: Describe the smallest safe commercial and</v>
+
+00:02:29.910 --> 00:02:31.511 line:88%
+<v Maya>technical change you could</v>
+
+00:02:31.511 --> 00:02:32.866 line:88%
+<v Maya>authorise or escalate.</v>

@@ -1,184 +1,424 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.562
-<v Maya>Maya: Follow IPv4 configuration, neighbor discovery and name resolution to a listener, then trace the first</v>
+00:00:00.000 --> 00:00:02.562 line:88%
+<v Maya>Maya: Follow IPv4 configuration, neighbor</v>
 
-00:00:06.562 --> 00:00:09.291
+00:00:02.562 --> 00:00:05.312 line:88%
+<v Maya>discovery and name resolution to a listener,</v>
+
+00:00:05.312 --> 00:00:06.562 line:88%
+<v Maya>then trace the first</v>
+
+00:00:06.562 --> 00:00:09.291 line:88%
 <v Maya>reply over a campus, branch or Azure path.</v>
 
-00:00:09.641 --> 00:00:16.547
-<v Rowan>Rowan: A single failed browser request can originate in port admission, DHCP, DNS, Ethernet, route policy,</v>
+00:00:09.641 --> 00:00:12.430 line:88%
+<v Rowan>Rowan: A single failed browser request can</v>
 
-00:00:16.547 --> 00:00:23.523
-<v Rowan>firewall state or the backend. Observing the earliest unproven boundary gives a focused next action.</v>
+00:00:12.430 --> 00:00:15.020 line:88%
+<v Rowan>originate in port admission, DHCP, DNS,</v>
 
-00:00:23.873 --> 00:00:30.614
-<v Rowan>Dynamic Host Configuration Protocol (DHCP). A service that can lease an IPv4 address and provide a</v>
+00:00:15.020 --> 00:00:16.547 line:88%
+<v Rowan>Ethernet, route policy,</v>
 
-00:00:30.614 --> 00:00:37.562
-<v Rowan>subnet mask, gateway and resolver configuration. A relay can carry requests from a client subnet to a</v>
+00:00:16.547 --> 00:00:19.679 line:88%
+<v Rowan>firewall state or the backend. Observing the</v>
 
-00:00:37.562 --> 00:00:38.525
+00:00:19.679 --> 00:00:22.099 line:88%
+<v Rowan>earliest unproven boundary gives a</v>
+
+00:00:22.099 --> 00:00:23.523 line:88%
+<v Rowan>focused next action.</v>
+
+00:00:23.873 --> 00:00:27.033 line:88%
+<v Rowan>Dynamic Host Configuration Protocol (DHCP). A</v>
+
+00:00:27.033 --> 00:00:29.140 line:88%
+<v Rowan>service that can lease an IPv4</v>
+
+00:00:29.140 --> 00:00:30.614 line:88%
+<v Rowan>address and provide a</v>
+
+00:00:30.614 --> 00:00:33.983 line:88%
+<v Rowan>subnet mask, gateway and resolver configuration.</v>
+
+00:00:33.983 --> 00:00:36.299 line:88%
+<v Rowan>A relay can carry requests from a</v>
+
+00:00:36.299 --> 00:00:37.562 line:88%
+<v Rowan>client subnet to a</v>
+
+00:00:37.562 --> 00:00:38.525 line:88%
 <v Rowan>remote server.</v>
 
-00:00:38.875 --> 00:00:45.706
-<v Rowan>The managed laptop joins a closed-mode wired port in Alder's campus. After the access switch applies its</v>
+00:00:38.875 --> 00:00:41.822 line:88%
+<v Rowan>The managed laptop joins a closed-mode wired</v>
 
-00:00:45.706 --> 00:00:52.274
-<v Rowan>authorization, the laptop can request its configuration. A distribution gateway relays DHCP when the</v>
+00:00:41.822 --> 00:00:44.501 line:88%
+<v Rowan>port in Alder's campus. After the access</v>
 
-00:00:52.274 --> 00:00:55.295
+00:00:44.501 --> 00:00:45.706 line:88%
+<v Rowan>switch applies its</v>
+
+00:00:45.706 --> 00:00:48.454 line:88%
+<v Rowan>authorization, the laptop can request its</v>
+
+00:00:48.454 --> 00:00:50.934 line:88%
+<v Rowan>configuration. A distribution gateway</v>
+
+00:00:50.934 --> 00:00:52.274 line:88%
+<v Rowan>relays DHCP when the</v>
+
+00:00:52.274 --> 00:00:55.295 line:88%
 <v Rowan>server is on a different subnet. The resulting</v>
 
-00:00:55.295 --> 00:01:09.887
-<v Rowan>lease supplies 10.10.10.23/24, gateway 10.10.10.1 and resolver 10.24.0.53.</v>
+00:00:55.295 --> 00:01:02.891 line:88%
+<v Rowan>lease supplies 10.10.10.23/24, gateway</v>
 
-00:01:10.237 --> 00:01:18.270
-<v Rowan>Other access designs allow a restricted set of traffic before 802.1X completes, so this order is a</v>
+00:01:02.891 --> 00:01:09.887 line:88%
+<v Rowan>10.10.10.1 and resolver 10.24.0.53.</v>
 
-00:01:18.270 --> 00:01:26.467
-<v Rowan>property of this example. The supplied resolver is off subnet. In the cold-cache lab the laptop must</v>
+00:01:10.237 --> 00:01:14.086 line:88%
+<v Rowan>Other access designs allow a restricted set of</v>
 
-00:01:26.467 --> 00:01:30.566
-<v Rowan>resolve gateway 10.10.10.1 to a MAC address before</v>
+00:01:14.086 --> 00:01:16.764 line:88%
+<v Rowan>traffic before 802.1X completes,</v>
 
-00:01:30.566 --> 00:01:39.936
-<v Rowan>sending the DNS query. The answer for records-dc.alder.example is 10.40.16.20.</v>
+00:01:16.764 --> 00:01:18.270 line:88%
+<v Rowan>so this order is a</v>
 
-00:01:40.286 --> 00:01:49.497
-<v Rowan>When the laptop sends its TCP SYN, the first application-directed Ethernet frame reuses the gateway MAC</v>
+00:01:18.270 --> 00:01:22.201 line:88%
+<v Rowan>property of this example. The supplied resolver</v>
 
-00:01:49.497 --> 00:01:58.709
-<v Rowan>and the enclosed IPv4 packet targets 10.40.16.20. A warm ARP or DNS cache can remove an exchange from a</v>
+00:01:22.201 --> 00:01:24.878 line:88%
+<v Rowan>is off subnet. In the cold-cache</v>
 
-00:01:58.709 --> 00:02:02.644
+00:01:24.878 --> 00:01:26.467 line:88%
+<v Rowan>lab the laptop must</v>
+
+00:01:26.467 --> 00:01:29.060 line:88%
+<v Rowan>resolve gateway 10.10.10.1 to a</v>
+
+00:01:29.060 --> 00:01:30.566 line:88%
+<v Rowan>MAC address before</v>
+
+00:01:30.566 --> 00:01:35.068 line:88%
+<v Rowan>sending the DNS query. The answer for</v>
+
+00:01:35.068 --> 00:01:39.936 line:88%
+<v Rowan>records-dc.alder.example is 10.40.16.20.</v>
+
+00:01:40.286 --> 00:01:44.299 line:88%
+<v Rowan>When the laptop sends its TCP SYN, the first</v>
+
+00:01:44.299 --> 00:01:47.491 line:88%
+<v Rowan>application-directed Ethernet frame</v>
+
+00:01:47.491 --> 00:01:49.497 line:88%
+<v Rowan>reuses the gateway MAC</v>
+
+00:01:49.497 --> 00:01:52.781 line:88%
+<v Rowan>and the enclosed IPv4 packet targets</v>
+
+00:01:52.781 --> 00:01:57.067 line:88%
+<v Rowan>10.40.16.20. A warm ARP or DNS cache can remove</v>
+
+00:01:57.067 --> 00:01:58.709 line:88%
+<v Rowan>an exchange from a</v>
+
+00:01:58.709 --> 00:02:02.644 line:88%
 <v Rowan>real capture. At an ordinary routed Ethernet</v>
 
-00:02:02.644 --> 00:02:09.576
-<v Rowan>hop the router decrements IPv4 time to live and builds a new Ethernet header. With no translation, the</v>
+00:02:02.644 --> 00:02:05.902 line:88%
+<v Rowan>hop the router decrements IPv4 time to live and</v>
 
-00:02:09.576 --> 00:02:11.547
+00:02:05.902 --> 00:02:08.259 line:88%
+<v Rowan>builds a new Ethernet header. With</v>
+
+00:02:08.259 --> 00:02:09.576 line:88%
+<v Rowan>no translation, the</v>
+
+00:02:09.576 --> 00:02:11.547 line:88%
 <v Rowan>endpoint IPs remain the same.</v>
 
-00:02:11.897 --> 00:02:18.354
-<v Rowan>A tunnel adds an outer header, and a proxy can start a separate connection. On the expected DC path, the</v>
+00:02:11.897 --> 00:02:14.809 line:88%
+<v Rowan>A tunnel adds an outer header, and a proxy can</v>
 
-00:02:18.354 --> 00:02:24.688
-<v Rowan>distribution gateway selects the route toward the core, and traffic crosses the DC firewall and fabric</v>
+00:02:14.809 --> 00:02:17.025 line:88%
+<v Rowan>start a separate connection. On the</v>
 
-00:02:24.688 --> 00:02:27.544
+00:02:17.025 --> 00:02:18.354 line:88%
+<v Rowan>expected DC path, the</v>
+
+00:02:18.354 --> 00:02:21.204 line:88%
+<v Rowan>distribution gateway selects the route toward</v>
+
+00:02:21.204 --> 00:02:23.484 line:88%
+<v Rowan>the core, and traffic crosses the DC</v>
+
+00:02:23.484 --> 00:02:24.688 line:88%
+<v Rowan>firewall and fabric</v>
+
+00:02:24.688 --> 00:02:27.544 line:88%
 <v Rowan>toward a service front end. The listener sends</v>
 
-00:02:27.544 --> 00:02:34.268
-<v Rowan>a SYN-ACK. Trace a separate route toward the client and check which firewall sees that reply and whether</v>
+00:02:27.544 --> 00:02:30.444 line:88%
+<v Rowan>a SYN-ACK. Trace a separate route toward the</v>
 
-00:02:34.268 --> 00:02:36.207
+00:02:30.444 --> 00:02:32.818 line:88%
+<v Rowan>client and check which firewall sees</v>
+
+00:02:32.818 --> 00:02:34.268 line:88%
+<v Rowan>that reply and whether</v>
+
+00:02:34.268 --> 00:02:36.207 line:88%
 <v Rowan>its pending TCP state matches.</v>
 
-00:02:36.557 --> 00:02:44.298
-<v Rowan>The local model stops at the returned SYN-ACK. A real service probe still needs the final TCP ACK, TLS</v>
+00:02:36.557 --> 00:02:40.273 line:88%
+<v Rowan>The local model stops at the returned SYN-ACK. A</v>
 
-00:02:44.298 --> 00:02:52.190
-<v Rowan>and the expected HTTP response. If the front end proxies traffic, verify its backend leg separately. For</v>
+00:02:40.273 --> 00:02:42.904 line:88%
+<v Rowan>real service probe still needs the</v>
 
-00:02:52.190 --> 00:02:55.453
+00:02:42.904 --> 00:02:44.298 line:88%
+<v Rowan>final TCP ACK, TLS</v>
+
+00:02:44.298 --> 00:02:48.012 line:88%
+<v Rowan>and the expected HTTP response. If the front end</v>
+
+00:02:48.012 --> 00:02:50.720 line:88%
+<v Rowan>proxies traffic, verify its backend</v>
+
+00:02:50.720 --> 00:02:52.190 line:88%
+<v Rowan>leg separately. For</v>
+
+00:02:52.190 --> 00:02:55.453 line:88%
 <v Rowan>the Azure variant, the intended private DNS</v>
 
-00:02:55.453 --> 00:03:03.746
-<v Rowan>answer is 10.42.16.20, the route leads to the selected ExpressRoute or VPN endpoint and traffic reaches</v>
+00:02:55.453 --> 00:02:59.148 line:88%
+<v Rowan>answer is 10.42.16.20, the route leads to the</v>
 
-00:03:03.746 --> 00:03:08.013
-<v Rowan>the production spoke through the hub inspection path.</v>
+00:02:59.148 --> 00:03:02.186 line:88%
+<v Rowan>selected ExpressRoute or VPN endpoint</v>
 
-00:03:08.363 --> 00:03:14.556
-<v Rowan>For a branch-to-DC variant, the branch and DC WAN edges provide the overlay leg. In every case</v>
+00:03:02.186 --> 00:03:03.746 line:88%
+<v Rowan>and traffic reaches</v>
 
-00:03:14.556 --> 00:03:19.563
-<v Rowan>distinguish an observed device output from a path inferred from the drawing.</v>
+00:03:03.746 --> 00:03:06.371 line:88%
+<v Rowan>the production spoke through the</v>
 
-00:03:19.913 --> 00:03:23.381
-<v Maya>Maya: What would an acceptance test cover during DC-to-Azure transition?</v>
+00:03:06.371 --> 00:03:08.013 line:88%
+<v Rowan>hub inspection path.</v>
 
-00:03:23.731 --> 00:03:30.417
-<v Rowan>Rowan: Trace from the endpoint outward. Fast isolation of join, address, resolver and local neighbor problems.</v>
+00:03:08.363 --> 00:03:11.359 line:88%
+<v Rowan>For a branch-to-DC variant, the branch and DC</v>
 
-00:03:30.417 --> 00:03:37.167
-<v Rowan>Here's the trade-off. Endpoint evidence alone cannot prove the far-side response path. When does it fit?</v>
+00:03:11.359 --> 00:03:14.556 line:88%
+<v Rowan>WAN edges provide the overlay leg. In every case</v>
 
-00:03:37.167 --> 00:03:39.699
+00:03:14.556 --> 00:03:17.493 line:88%
+<v Rowan>distinguish an observed device output from a</v>
+
+00:03:17.493 --> 00:03:19.563 line:88%
+<v Rowan>path inferred from the drawing.</v>
+
+00:03:19.913 --> 00:03:22.258 line:88%
+<v Maya>Maya: What would an acceptance test cover during</v>
+
+00:03:22.258 --> 00:03:23.381 line:88%
+<v Maya>DC-to-Azure transition?</v>
+
+00:03:23.731 --> 00:03:26.455 line:88%
+<v Rowan>Rowan: Trace from the endpoint outward. Fast</v>
+
+00:03:26.455 --> 00:03:29.302 line:88%
+<v Rowan>isolation of join, address, resolver and local</v>
+
+00:03:29.302 --> 00:03:30.417 line:88%
+<v Rowan>neighbor problems.</v>
+
+00:03:30.417 --> 00:03:33.395 line:88%
+<v Rowan>Here's the trade-off. Endpoint evidence alone</v>
+
+00:03:33.395 --> 00:03:35.645 line:88%
+<v Rowan>cannot prove the far-side response</v>
+
+00:03:35.645 --> 00:03:37.167 line:88%
+<v Rowan>path. When does it fit?</v>
+
+00:03:37.167 --> 00:03:39.699 line:88%
 <v Rowan>Failures limited to one device, role or</v>
 
-00:03:39.699 --> 00:03:40.667
+00:03:39.699 --> 00:03:40.667 line:88%
 <v Rowan>location.</v>
 
-00:03:41.017 --> 00:03:47.518
-<v Rowan>Trace between matched boundary observations. Correlates transport path, firewall state and receiver</v>
+00:03:41.017 --> 00:03:43.966 line:88%
+<v Rowan>Trace between matched boundary observations.</v>
 
-00:03:47.518 --> 00:03:54.085
-<v Rowan>evidence. Here's the trade-off. Needs agreement on timestamps, flow identity and access to logs or a</v>
+00:03:43.966 --> 00:03:46.312 line:88%
+<v Rowan>Correlates transport path, firewall</v>
 
-00:03:54.085 --> 00:03:57.566
-<v Rowan>lawful capture point. When does it fit? Several users</v>
+00:03:46.312 --> 00:03:47.518 line:88%
+<v Rowan>state and receiver</v>
 
-00:03:57.566 --> 00:04:01.034
-<v Rowan>are affected or a recent routing change is suspected.</v>
+00:03:47.518 --> 00:03:50.668 line:88%
+<v Rowan>evidence. Here's the trade-off. Needs agreement</v>
 
-00:04:01.384 --> 00:04:12.204
-<v Rowan>Run the campus-to-DC baseline and identify 02:00:00:10:00:01 as the next receiver on the laptop link and</v>
+00:03:50.668 --> 00:03:52.812 line:88%
+<v Rowan>on timestamps, flow identity and</v>
 
-00:04:12.204 --> 00:04:23.024
-<v Rowan>10.40.16.20 as the IPv4 destination of the SYN. Compare the forward /24 with the separate return /24 for</v>
+00:03:52.812 --> 00:03:54.085 line:88%
+<v Rowan>access to logs or a</v>
 
-00:04:23.024 --> 00:04:27.290
+00:03:54.085 --> 00:03:56.361 line:88%
+<v Rowan>lawful capture point. When does it</v>
+
+00:03:56.361 --> 00:03:57.566 line:88%
+<v Rowan>fit? Several users</v>
+
+00:03:57.566 --> 00:03:59.700 line:88%
+<v Rowan>are affected or a recent routing</v>
+
+00:03:59.700 --> 00:04:01.034 line:88%
+<v Rowan>change is suspected.</v>
+
+00:04:01.384 --> 00:04:05.839 line:88%
+<v Rowan>Run the campus-to-DC baseline and identify</v>
+
+00:04:05.839 --> 00:04:10.188 line:88%
+<v Rowan>02:00:00:10:00:01 as the next receiver on</v>
+
+00:04:10.188 --> 00:04:12.204 line:88%
+<v Rowan>the laptop link and</v>
+
+00:04:12.204 --> 00:04:17.190 line:88%
+<v Rowan>10.40.16.20 as the IPv4 destination of the SYN.</v>
+
+00:04:17.190 --> 00:04:20.584 line:88%
+<v Rowan>Compare the forward /24 with the</v>
+
+00:04:20.584 --> 00:04:23.024 line:88%
+<v Rowan>separate return /24 for</v>
+
+00:04:23.024 --> 00:04:27.290 line:88%
 <v Rowan>the SYN-ACK. Run return-route-missing and</v>
 
-00:04:27.290 --> 00:04:32.224
-<v Rowan>asymmetric-return to distinguish the selected route from connection-state ownership.</v>
+00:04:27.290 --> 00:04:29.965 line:88%
+<v Rowan>asymmetric-return to distinguish the selected</v>
 
-00:04:32.774 --> 00:04:39.836
-<v Maya>Maya: Alder's campus laptop resolves the approved private IP for Records after a change. The access switch</v>
+00:04:29.965 --> 00:04:32.224 line:88%
+<v Rowan>route from connection-state ownership.</v>
 
-00:04:39.836 --> 00:04:47.109
-<v Maya>learns the correct client MAC and the laptop resolves its gateway. The selected forwarding entry is the</v>
+00:04:32.774 --> 00:04:35.490 line:88%
+<v Maya>Maya: Alder's campus laptop resolves the</v>
 
-00:04:47.109 --> 00:04:50.428
+00:04:35.490 --> 00:04:38.138 line:88%
+<v Maya>approved private IP for Records after a</v>
+
+00:04:38.138 --> 00:04:39.836 line:88%
+<v Maya>change. The access switch</v>
+
+00:04:39.836 --> 00:04:43.004 line:88%
+<v Maya>learns the correct client MAC and the laptop</v>
+
+00:04:43.004 --> 00:04:45.453 line:88%
+<v Maya>resolves its gateway. The selected</v>
+
+00:04:45.453 --> 00:04:47.109 line:88%
+<v Maya>forwarding entry is the</v>
+
+00:04:47.109 --> 00:04:50.428 line:88%
 <v Maya>generic 10.0.0.0/8 transit route instead of the</v>
 
-00:04:50.428 --> 00:04:52.136
+00:04:50.428 --> 00:04:52.136 line:88%
 <v Maya>expected /24.</v>
 
-00:04:52.486 --> 00:04:58.139
-<v Maya>Do you clear DNS caches, change access membership, or investigate what happened to the specific route?</v>
+00:04:52.486 --> 00:04:54.634 line:88%
+<v Maya>Do you clear DNS caches, change access</v>
 
-00:05:02.639 --> 00:05:08.853
-<v Rowan>Rowan: Check the installed route and the intended source of the specific route. The DNS, VLAN and neighbor</v>
+00:04:54.634 --> 00:04:57.065 line:88%
+<v Maya>membership, or investigate what happened to</v>
 
-00:05:08.853 --> 00:05:15.192
-<v Rowan>evidence already passed for this observation. Compare what the gateway learned, what policy accepted,</v>
+00:04:57.065 --> 00:04:58.139 line:88%
+<v Maya>the specific route?</v>
 
-00:05:15.192 --> 00:05:18.393
-<v Rowan>and what it installed. Then test the original HTTPS</v>
+00:05:02.639 --> 00:05:05.029 line:88%
+<v Rowan>Rowan: Check the installed route and the</v>
 
-00:05:18.393 --> 00:05:21.036
+00:05:05.029 --> 00:05:07.539 line:88%
+<v Rowan>intended source of the specific route. The</v>
+
+00:05:07.539 --> 00:05:08.853 line:88%
+<v Rowan>DNS, VLAN and neighbor</v>
+
+00:05:08.853 --> 00:05:11.735 line:88%
+<v Rowan>evidence already passed for this observation.</v>
+
+00:05:11.735 --> 00:05:13.848 line:88%
+<v Rowan>Compare what the gateway learned,</v>
+
+00:05:13.848 --> 00:05:15.192 line:88%
+<v Rowan>what policy accepted,</v>
+
+00:05:15.192 --> 00:05:17.241 line:88%
+<v Rowan>and what it installed. Then test</v>
+
+00:05:17.241 --> 00:05:18.393 line:88%
+<v Rowan>the original HTTPS</v>
+
+00:05:18.393 --> 00:05:21.036 line:88%
 <v Rowan>request and its return after recovery.</v>
 
-00:05:21.386 --> 00:05:28.068
-<v Maya>Maya: The server sees the SYN and replies, but the laptop never sees the SYN-ACK. What's the next evidence?</v>
+00:05:21.386 --> 00:05:24.314 line:88%
+<v Maya>Maya: The server sees the SYN and replies, but</v>
 
-00:05:28.418 --> 00:05:34.241
-<v Rowan>Rowan: Correlate the reply through the reverse forwarding path and firewall state, including translation if</v>
+00:05:24.314 --> 00:05:26.923 line:88%
+<v Maya>the laptop never sees the SYN-ACK. What's</v>
 
-00:05:34.241 --> 00:05:40.122
-<v Rowan>used. Then compare captures at a receiving endpoint and an inspection point with matching timestamps.</v>
+00:05:26.923 --> 00:05:28.068 line:88%
+<v Maya>the next evidence?</v>
 
-00:05:40.472 --> 00:05:46.352
-<v Rowan>An admitted host needs a valid lease or static configuration and the correct service address.</v>
+00:05:28.418 --> 00:05:30.969 line:88%
+<v Rowan>Rowan: Correlate the reply through the reverse</v>
 
-00:05:46.702 --> 00:05:53.187
-<v Maya>Maya: Without reading, sketch the local link, first router, firewall and listener. Describe the destination IP</v>
+00:05:30.969 --> 00:05:32.910 line:88%
+<v Rowan>forwarding path and firewall state,</v>
 
-00:05:53.187 --> 00:05:59.610
-<v Maya>and destination MAC in the Ethernet frame carrying the application's TCP SYN, and what would differ for</v>
+00:05:32.910 --> 00:05:34.241 line:88%
+<v Rowan>including translation if</v>
 
-00:05:59.610 --> 00:06:00.607
+00:05:34.241 --> 00:05:36.736 line:88%
+<v Rowan>used. Then compare captures at a receiving</v>
+
+00:05:36.736 --> 00:05:38.934 line:88%
+<v Rowan>endpoint and an inspection point with</v>
+
+00:05:38.934 --> 00:05:40.122 line:88%
+<v Rowan>matching timestamps.</v>
+
+00:05:40.472 --> 00:05:43.412 line:88%
+<v Rowan>An admitted host needs a valid lease or static</v>
+
+00:05:43.412 --> 00:05:46.352 line:88%
+<v Rowan>configuration and the correct service address.</v>
+
+00:05:46.702 --> 00:05:49.404 line:88%
+<v Maya>Maya: Without reading, sketch the local link,</v>
+
+00:05:49.404 --> 00:05:52.106 line:88%
+<v Maya>first router, firewall and listener. Describe</v>
+
+00:05:52.106 --> 00:05:53.187 line:88%
+<v Maya>the destination IP</v>
+
+00:05:53.187 --> 00:05:55.794 line:88%
+<v Maya>and destination MAC in the Ethernet frame</v>
+
+00:05:55.794 --> 00:05:58.274 line:88%
+<v Maya>carrying the application's TCP SYN, and</v>
+
+00:05:58.274 --> 00:05:59.610 line:88%
+<v Maya>what would differ for</v>
+
+00:05:59.610 --> 00:06:00.607 line:88%
 <v Maya>an on-link peer.</v>

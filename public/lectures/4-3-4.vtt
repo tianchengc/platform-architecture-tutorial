@@ -1,91 +1,199 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.675
-<v Maya>Maya: Protect data invariants first, then check query distribution, consistency and operating cost.</v>
+00:00:00.000 --> 00:00:03.234 line:88%
+<v Maya>Maya: Protect data invariants first, then check</v>
 
-00:00:07.025 --> 00:00:14.845
-<v Rowan>Rowan: Changing the storage model does not remove the application’s responsibilities for invariants, recovery</v>
+00:00:03.234 --> 00:00:05.368 line:88%
+<v Maya>query distribution, consistency</v>
 
-00:00:14.845 --> 00:00:16.225
+00:00:05.368 --> 00:00:06.675 line:88%
+<v Maya>and operating cost.</v>
+
+00:00:07.025 --> 00:00:10.095 line:88%
+<v Rowan>Rowan: Changing the storage model does not</v>
+
+00:00:10.095 --> 00:00:13.383 line:88%
+<v Rowan>remove the application’s responsibilities for</v>
+
+00:00:13.383 --> 00:00:14.845 line:88%
+<v Rowan>invariants, recovery</v>
+
+00:00:14.845 --> 00:00:16.225 line:88%
 <v Rowan>and authorization.</v>
 
-00:00:16.575 --> 00:00:23.800
-<v Rowan>Relational integrity. Structured relationships and constraints checked as part of the database model.</v>
+00:00:16.575 --> 00:00:19.932 line:88%
+<v Rowan>Relational integrity. Structured relationships</v>
 
-00:00:24.150 --> 00:00:31.725
-<v Rowan>Alder keeps authoritative approvals in Azure SQL Database because an approval and its decision record</v>
+00:00:19.932 --> 00:00:22.413 line:88%
+<v Rowan>and constraints checked as part of</v>
 
-00:00:31.725 --> 00:00:39.225
-<v Rowan>must update together under relational constraints. A branch read model might fit Cosmos DB for NoSQL</v>
+00:00:22.413 --> 00:00:23.800 line:88%
+<v Rowan>the database model.</v>
 
-00:00:39.225 --> 00:00:42.675
+00:00:24.150 --> 00:00:27.823 line:88%
+<v Rowan>Alder keeps authoritative approvals in Azure SQL</v>
+
+00:00:27.823 --> 00:00:30.271 line:88%
+<v Rowan>Database because an approval and</v>
+
+00:00:30.271 --> 00:00:31.725 line:88%
+<v Rowan>its decision record</v>
+
+00:00:31.725 --> 00:00:34.557 line:88%
+<v Rowan>must update together under relational</v>
+
+00:00:34.557 --> 00:00:37.771 line:88%
+<v Rowan>constraints. A branch read model might fit</v>
+
+00:00:37.771 --> 00:00:39.225 line:88%
+<v Rowan>Cosmos DB for NoSQL</v>
+
+00:00:39.225 --> 00:00:42.675 line:88%
 <v Rowan>only if representative query patterns and load</v>
 
-00:00:42.675 --> 00:00:46.475
+00:00:42.675 --> 00:00:46.475 line:88%
 <v Rowan>support its partition and consistency choices.</v>
 
-00:00:46.825 --> 00:00:50.325
-<v Maya>Maya: How would you justify introducing two data stores?</v>
+00:00:46.825 --> 00:00:48.543 line:88%
+<v Maya>Maya: How would you justify</v>
 
-00:00:50.675 --> 00:00:57.780
-<v Rowan>Rowan: Use Azure SQL for authoritative approvals. Supports relational modeling, integrity constraints and</v>
+00:00:48.543 --> 00:00:50.325 line:88%
+<v Maya>introducing two data stores?</v>
 
-00:00:57.780 --> 00:01:05.320
-<v Rowan>transactions for the workload. Here's the trade-off. You still own schema design, indexes, query quality</v>
+00:00:50.675 --> 00:00:53.296 line:88%
+<v Rowan>Rowan: Use Azure SQL for authoritative</v>
 
-00:01:05.320 --> 00:01:08.800
+00:00:53.296 --> 00:00:56.055 line:88%
+<v Rowan>approvals. Supports relational modeling,</v>
+
+00:00:56.055 --> 00:00:57.780 line:88%
+<v Rowan>integrity constraints and</v>
+
+00:00:57.780 --> 00:01:00.811 line:88%
+<v Rowan>transactions for the workload. Here's the</v>
+
+00:01:00.811 --> 00:01:03.694 line:88%
+<v Rowan>trade-off. You still own schema design,</v>
+
+00:01:03.694 --> 00:01:05.320 line:88%
+<v Rowan>indexes, query quality</v>
+
+00:01:05.320 --> 00:01:08.800 line:88%
 <v Rowan>and data access. When does it fit? Relations and</v>
 
-00:01:08.800 --> 00:01:12.700
-<v Rowan>cross-entity invariants are the hard requirement.</v>
+00:01:08.800 --> 00:01:10.994 line:88%
+<v Rowan>cross-entity invariants are</v>
 
-00:01:13.050 --> 00:01:20.517
-<v Rowan>Use Cosmos DB for NoSQL where document access fits. Offers partition-based horizontal scaling and</v>
+00:01:10.994 --> 00:01:12.700 line:88%
+<v Rowan>the hard requirement.</v>
 
-00:01:20.517 --> 00:01:27.599
-<v Rowan>selectable consistency. Here's the trade-off. Bad partition choices can concentrate traffic,</v>
+00:01:13.050 --> 00:01:16.587 line:88%
+<v Rowan>Use Cosmos DB for NoSQL where document access</v>
 
-00:01:27.599 --> 00:01:32.525
-<v Rowan>cross-partition queries have costs and transactional scope needs</v>
+00:01:16.587 --> 00:01:18.788 line:88%
+<v Rowan>fits. Offers partition-based</v>
 
-00:01:32.525 --> 00:01:40.078
-<v Rowan>application design. When does it fit? Measured access patterns align with partition keys and data</v>
+00:01:18.788 --> 00:01:20.517 line:88%
+<v Rowan>horizontal scaling and</v>
 
-00:01:40.078 --> 00:01:42.025
+00:01:20.517 --> 00:01:24.019 line:88%
+<v Rowan>selectable consistency. Here's the trade-off.</v>
+
+00:01:24.019 --> 00:01:27.599 line:88%
+<v Rowan>Bad partition choices can concentrate traffic,</v>
+
+00:01:27.599 --> 00:01:30.570 line:88%
+<v Rowan>cross-partition queries have costs and</v>
+
+00:01:30.570 --> 00:01:32.525 line:88%
+<v Rowan>transactional scope needs</v>
+
+00:01:32.525 --> 00:01:36.182 line:88%
+<v Rowan>application design. When does it fit? Measured</v>
+
+00:01:36.182 --> 00:01:38.250 line:88%
+<v Rowan>access patterns align with</v>
+
+00:01:38.250 --> 00:01:40.078 line:88%
+<v Rowan>partition keys and data</v>
+
+00:01:40.078 --> 00:01:42.025 line:88%
 <v Rowan>consistency expectations.</v>
 
-00:01:42.375 --> 00:01:49.174
-<v Rowan>Alder tests a skewed case where the largest branch produces most reads and tracks latency and</v>
+00:01:42.375 --> 00:01:45.588 line:88%
+<v Rowan>Alder tests a skewed case where the largest</v>
 
-00:01:49.174 --> 00:01:52.975
-<v Rowan>request-unit consumption per representative pattern.</v>
+00:01:45.588 --> 00:01:47.829 line:88%
+<v Rowan>branch produces most reads and</v>
 
-00:01:53.525 --> 00:01:58.750
-<v Maya>Maya: A pilot document store slows even though overall usage seems acceptable.</v>
+00:01:47.829 --> 00:01:49.174 line:88%
+<v Rowan>tracks latency and</v>
 
-00:01:59.100 --> 00:02:01.550
+00:01:49.174 --> 00:01:51.261 line:88%
+<v Rowan>request-unit consumption per</v>
+
+00:01:51.261 --> 00:01:52.975 line:88%
+<v Rowan>representative pattern.</v>
+
+00:01:53.525 --> 00:01:56.646 line:88%
+<v Maya>Maya: A pilot document store slows even though</v>
+
+00:01:56.646 --> 00:01:58.750 line:88%
+<v Maya>overall usage seems acceptable.</v>
+
+00:01:59.100 --> 00:02:01.550 line:88%
 <v Maya>What additional evidence do you get?</v>
 
-00:02:06.050 --> 00:02:13.122
-<v Rowan>Rowan: Look at key distribution, hot partitions, throttling, cross-partition queries and data size with</v>
+00:02:06.050 --> 00:02:09.411 line:88%
+<v Rowan>Rowan: Look at key distribution, hot partitions,</v>
 
-00:02:13.122 --> 00:02:17.100
-<v Rowan>representative requests before changing service tiers.</v>
+00:02:09.411 --> 00:02:11.862 line:88%
+<v Rowan>throttling, cross-partition queries</v>
 
-00:02:17.450 --> 00:02:24.151
-<v Maya>Maya: A team wants to turn every request into an unbounded search across the document store. What would you</v>
+00:02:11.862 --> 00:02:13.122 line:88%
+<v Rowan>and data size with</v>
 
-00:02:24.151 --> 00:02:24.350
+00:02:13.122 --> 00:02:15.374 line:88%
+<v Rowan>representative requests before</v>
+
+00:02:15.374 --> 00:02:17.100 line:88%
+<v Rowan>changing service tiers.</v>
+
+00:02:17.450 --> 00:02:20.513 line:88%
+<v Maya>Maya: A team wants to turn every request into an</v>
+
+00:02:20.513 --> 00:02:22.811 line:88%
+<v Maya>unbounded search across the document</v>
+
+00:02:22.811 --> 00:02:24.151 line:88%
+<v Maya>store. What would you</v>
+
+00:02:24.151 --> 00:02:24.350 line:88%
 <v Maya>do?</v>
 
-00:02:24.700 --> 00:02:32.336
-<v Rowan>Rowan: Benchmark cost and latency, evaluate indexing and query shapes, and consider a dedicated search or</v>
+00:02:24.700 --> 00:02:27.888 line:88%
+<v Rowan>Rowan: Benchmark cost and latency, evaluate</v>
 
-00:02:32.336 --> 00:02:34.050
+00:02:27.888 --> 00:02:30.927 line:88%
+<v Rowan>indexing and query shapes, and consider a</v>
+
+00:02:30.927 --> 00:02:32.336 line:88%
+<v Rowan>dedicated search or</v>
+
+00:02:32.336 --> 00:02:34.050 line:88%
 <v Rowan>relational read model.</v>
 
-00:02:34.400 --> 00:02:41.325
-<v Rowan>Azure SQL Database fits relational schemas, joins and transactional integrity needs.</v>
+00:02:34.400 --> 00:02:37.988 line:88%
+<v Rowan>Azure SQL Database fits relational schemas,</v>
 
-00:02:41.675 --> 00:02:47.750
-<v Maya>Maya: Describe one invariant and one query that could select different primary and derived stores.</v>
+00:02:37.988 --> 00:02:41.325 line:88%
+<v Rowan>joins and transactional integrity needs.</v>
+
+00:02:41.675 --> 00:02:44.649 line:88%
+<v Maya>Maya: Describe one invariant and one query that</v>
+
+00:02:44.649 --> 00:02:46.548 line:88%
+<v Maya>could select different primary</v>
+
+00:02:46.548 --> 00:02:47.750 line:88%
+<v Maya>and derived stores.</v>

@@ -1,82 +1,181 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.950
-<v Maya>Maya: Choose automation for stable checks and a review for contextual judgment.</v>
+00:00:00.000 --> 00:00:02.983 line:88%
+<v Maya>Maya: Choose automation for stable checks and a</v>
 
-00:00:05.300 --> 00:00:12.075
-<v Rowan>Rowan: A policy test can be green when it did not evaluate the changed path or when an exemption applied.</v>
+00:00:02.983 --> 00:00:04.950 line:88%
+<v Maya>review for contextual judgment.</v>
 
-00:00:12.425 --> 00:00:20.150
-<v Rowan>Guardrail. Automated or designed constraint that prevents or flags unwanted behavior in a defined scope.</v>
+00:00:05.300 --> 00:00:08.260 line:88%
+<v Rowan>Rowan: A policy test can be green when it did</v>
 
-00:00:20.500 --> 00:00:28.041
-<v Rowan>Evaluate whether enforcement can encode the criterion reliably and observe the required scope. Start in</v>
+00:00:08.260 --> 00:00:10.891 line:88%
+<v Rowan>not evaluate the changed path or when an</v>
 
-00:00:28.041 --> 00:00:35.436
-<v Rowan>assessment mode when impact is uncertain, then apply action modes deliberately. Attach policy results</v>
+00:00:10.891 --> 00:00:12.075 line:88%
+<v Rowan>exemption applied.</v>
 
-00:00:35.436 --> 00:00:38.950
+00:00:12.425 --> 00:00:16.060 line:88%
+<v Rowan>Guardrail. Automated or designed constraint that</v>
+
+00:00:16.060 --> 00:00:18.711 line:88%
+<v Rowan>prevents or flags unwanted behavior</v>
+
+00:00:18.711 --> 00:00:20.150 line:88%
+<v Rowan>in a defined scope.</v>
+
+00:00:20.500 --> 00:00:23.711 line:88%
+<v Rowan>Evaluate whether enforcement can encode the</v>
+
+00:00:23.711 --> 00:00:26.249 line:88%
+<v Rowan>criterion reliably and observe the</v>
+
+00:00:26.249 --> 00:00:28.041 line:88%
+<v Rowan>required scope. Start in</v>
+
+00:00:28.041 --> 00:00:31.477 line:88%
+<v Rowan>assessment mode when impact is uncertain, then</v>
+
+00:00:31.477 --> 00:00:33.867 line:88%
+<v Rowan>apply action modes deliberately.</v>
+
+00:00:33.867 --> 00:00:35.436 line:88%
+<v Rowan>Attach policy results</v>
+
+00:00:35.436 --> 00:00:38.950 line:88%
 <v Rowan>and runtime evidence. Escalate trade-offs, novel</v>
 
-00:00:38.950 --> 00:00:42.825
+00:00:38.950 --> 00:00:42.825 line:88%
 <v Rowan>patterns or exceptions to the responsible owner.</v>
 
-00:00:43.175 --> 00:00:47.650
-<v Rowan>Record time-bound waiver and verify expiry or closure.</v>
+00:00:43.175 --> 00:00:46.130 line:88%
+<v Rowan>Record time-bound waiver and verify</v>
 
-00:00:48.000 --> 00:00:50.750
+00:00:46.130 --> 00:00:47.650 line:88%
+<v Rowan>expiry or closure.</v>
+
+00:00:48.000 --> 00:00:50.750 line:88%
 <v Maya>Maya: How do you reduce approval queues safely?</v>
 
-00:00:51.100 --> 00:00:58.523
-<v Rowan>Rowan: Automated baseline. Fast and consistent within evaluated scope. Here's the trade-off. Rules may be</v>
+00:00:51.100 --> 00:00:54.415 line:88%
+<v Rowan>Rowan: Automated baseline. Fast and consistent</v>
 
-00:00:58.523 --> 00:01:05.718
-<v Rowan>narrow or miss contextual conditions. When does it fit? Known conditions with reliable resource</v>
+00:00:54.415 --> 00:00:56.865 line:88%
+<v Rowan>within evaluated scope. Here's the</v>
 
-00:01:05.718 --> 00:01:06.400
+00:00:56.865 --> 00:00:58.523 line:88%
+<v Rowan>trade-off. Rules may be</v>
+
+00:00:58.523 --> 00:01:02.121 line:88%
+<v Rowan>narrow or miss contextual conditions. When does</v>
+
+00:01:02.121 --> 00:01:05.718 line:88%
+<v Rowan>it fit? Known conditions with reliable resource</v>
+
+00:01:05.718 --> 00:01:06.400 line:88%
 <v Rowan>evidence.</v>
 
-00:01:06.750 --> 00:01:14.563
-<v Rowan>Manual review. Handles risk judgement and authority. Here's the trade-off. Adds queueing and consistency</v>
+00:01:06.750 --> 00:01:09.891 line:88%
+<v Rowan>Manual review. Handles risk judgement and</v>
 
-00:01:14.563 --> 00:01:21.550
-<v Rowan>risk. When does it fit? Novel context, conflict or an explicit exception requires a decision.</v>
+00:01:09.891 --> 00:01:12.725 line:88%
+<v Rowan>authority. Here's the trade-off. Adds</v>
 
-00:01:21.900 --> 00:01:29.110
-<v Rowan>Alder rejects new covered resources with an unapproved exposure property. Existing resources are</v>
+00:01:12.725 --> 00:01:14.563 line:88%
+<v Rowan>queueing and consistency</v>
 
-00:01:29.110 --> 00:01:36.620
-<v Rowan>separately reviewed and remediated. A migration request for a bounded path that matches an exception</v>
+00:01:14.563 --> 00:01:18.133 line:88%
+<v Rowan>risk. When does it fit? Novel context, conflict</v>
 
-00:01:36.620 --> 00:01:40.600
-<v Rowan>needs explicit risk approval and expiration; the team</v>
+00:01:18.133 --> 00:01:21.550 line:88%
+<v Rowan>or an explicit exception requires a decision.</v>
 
-00:01:40.600 --> 00:01:45.050
-<v Rowan>verifies actual routing and identity independently.</v>
+00:01:21.900 --> 00:01:25.198 line:88%
+<v Rowan>Alder rejects new covered resources with an</v>
 
-00:01:45.600 --> 00:01:52.150
-<v Maya>Maya: The Azure policy summary passes but traffic from an unauthorized branch still reaches the endpoint.</v>
+00:01:25.198 --> 00:01:27.422 line:88%
+<v Rowan>unapproved exposure property.</v>
 
-00:01:52.500 --> 00:01:54.175
+00:01:27.422 --> 00:01:29.110 line:88%
+<v Rowan>Existing resources are</v>
+
+00:01:29.110 --> 00:01:32.711 line:88%
+<v Rowan>separately reviewed and remediated. A migration</v>
+
+00:01:32.711 --> 00:01:35.087 line:88%
+<v Rowan>request for a bounded path that</v>
+
+00:01:35.087 --> 00:01:36.620 line:88%
+<v Rowan>matches an exception</v>
+
+00:01:36.620 --> 00:01:39.069 line:88%
+<v Rowan>needs explicit risk approval and</v>
+
+00:01:39.069 --> 00:01:40.600 line:88%
+<v Rowan>expiration; the team</v>
+
+00:01:40.600 --> 00:01:43.003 line:88%
+<v Rowan>verifies actual routing and</v>
+
+00:01:43.003 --> 00:01:45.050 line:88%
+<v Rowan>identity independently.</v>
+
+00:01:45.600 --> 00:01:48.207 line:88%
+<v Maya>Maya: The Azure policy summary passes but</v>
+
+00:01:48.207 --> 00:01:50.815 line:88%
+<v Maya>traffic from an unauthorized branch still</v>
+
+00:01:50.815 --> 00:01:52.150 line:88%
+<v Maya>reaches the endpoint.</v>
+
+00:01:52.500 --> 00:01:54.175 line:88%
 <v Maya>What should you check?</v>
 
-00:01:58.675 --> 00:02:05.825
-<v Rowan>Rowan: Check assignment scope, evaluation timing and exemptions, then inspect actual enforcement and the</v>
+00:01:58.675 --> 00:02:02.040 line:88%
+<v Rowan>Rowan: Check assignment scope, evaluation timing</v>
 
-00:02:05.825 --> 00:02:10.100
-<v Rowan>authorization path with a representative negative request.</v>
+00:02:02.040 --> 00:02:04.493 line:88%
+<v Rowan>and exemptions, then inspect actual</v>
 
-00:02:10.450 --> 00:02:15.100
-<v Maya>Maya: A waiver is expiring and deployment still depends on it. What happens?</v>
+00:02:04.493 --> 00:02:05.825 line:88%
+<v Rowan>enforcement and the</v>
 
-00:02:15.450 --> 00:02:23.291
-<v Rowan>Rowan: Follow the expiry enforcement and escalate remediation or justified renewal to the authorized owner</v>
+00:02:05.825 --> 00:02:07.700 line:88%
+<v Rowan>authorization path with a</v>
 
-00:02:23.291 --> 00:02:24.400
+00:02:07.700 --> 00:02:10.100 line:88%
+<v Rowan>representative negative request.</v>
+
+00:02:10.450 --> 00:02:13.364 line:88%
+<v Maya>Maya: A waiver is expiring and deployment still</v>
+
+00:02:13.364 --> 00:02:15.100 line:88%
+<v Maya>depends on it. What happens?</v>
+
+00:02:15.450 --> 00:02:18.466 line:88%
+<v Rowan>Rowan: Follow the expiry enforcement and</v>
+
+00:02:18.466 --> 00:02:21.783 line:88%
+<v Rowan>escalate remediation or justified renewal to</v>
+
+00:02:21.783 --> 00:02:23.291 line:88%
+<v Rowan>the authorized owner</v>
+
+00:02:23.291 --> 00:02:24.400 line:88%
 <v Rowan>before expiry.</v>
 
-00:02:24.750 --> 00:02:31.075
-<v Rowan>Guardrails steer or enforce allowed behavior continuously where coverage exists.</v>
+00:02:24.750 --> 00:02:28.273 line:88%
+<v Rowan>Guardrails steer or enforce allowed behavior</v>
 
-00:02:31.425 --> 00:02:37.275
-<v Maya>Maya: Contrast what the automated check proves with which risk remains for a delegated reviewer.</v>
+00:02:28.273 --> 00:02:31.075 line:88%
+<v Rowan>continuously where coverage exists.</v>
+
+00:02:31.425 --> 00:02:34.288 line:88%
+<v Maya>Maya: Contrast what the automated check proves</v>
+
+00:02:34.288 --> 00:02:36.093 line:88%
+<v Maya>with which risk remains for a</v>
+
+00:02:36.093 --> 00:02:37.275 line:88%
+<v Maya>delegated reviewer.</v>

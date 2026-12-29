@@ -1,91 +1,202 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.043
-<v Maya>Maya: Prepare a 30-second request, a 2-minute design explanation, and a 5-minute evidence walkthrough for the</v>
+00:00:00.000 --> 00:00:02.962 line:88%
+<v Maya>Maya: Prepare a 30-second request, a 2-minute</v>
 
-00:00:07.043 --> 00:00:08.000
+00:00:02.962 --> 00:00:05.792 line:88%
+<v Maya>design explanation, and a 5-minute evidence</v>
+
+00:00:05.792 --> 00:00:07.043 line:88%
+<v Maya>walkthrough for the</v>
+
+00:00:07.043 --> 00:00:08.000 line:88%
 <v Maya>same proposal.</v>
 
-00:00:08.350 --> 00:00:15.721
-<v Rowan>Rowan: Meetings rarely follow the allotted slot. A stable opening protects the decision even when discussion</v>
+00:00:08.350 --> 00:00:11.688 line:88%
+<v Rowan>Rowan: Meetings rarely follow the allotted slot.</v>
 
-00:00:15.721 --> 00:00:17.400
+00:00:11.688 --> 00:00:14.331 line:88%
+<v Rowan>A stable opening protects the decision</v>
+
+00:00:14.331 --> 00:00:15.721 line:88%
+<v Rowan>even when discussion</v>
+
+00:00:15.721 --> 00:00:17.400 line:88%
 <v Rowan>cuts the speaking time.</v>
 
-00:00:17.750 --> 00:00:25.925
-<v Rowan>Anchor claim. A decision and bounded factual observation that remain consistent across levels of detail.</v>
+00:00:17.750 --> 00:00:21.276 line:88%
+<v Rowan>Anchor claim. A decision and bounded factual</v>
 
-00:00:26.275 --> 00:00:33.197
-<v Rowan>Start with the requested approval and its next guard. Add one credible alternative, staged evidence,</v>
+00:00:21.276 --> 00:00:24.001 line:88%
+<v Rowan>observation that remain consistent</v>
 
-00:00:33.197 --> 00:00:39.843
-<v Rowan>cost, and ownership for the two-minute version. At five minutes walk the private workflow, fault</v>
+00:00:24.001 --> 00:00:25.925 line:88%
+<v Rowan>across levels of detail.</v>
 
-00:00:39.843 --> 00:00:43.650
-<v Rowan>injection control, monitoring, escalation and rollback.</v>
+00:00:26.275 --> 00:00:29.524 line:88%
+<v Rowan>Start with the requested approval and its next</v>
 
-00:00:43.650 --> 00:00:48.325
-<v Rowan>Close by restating the requested approval and decision owner.</v>
+00:00:29.524 --> 00:00:31.149 line:88%
+<v Rowan>guard. Add one credible</v>
 
-00:00:48.675 --> 00:00:52.875
-<v Maya>Maya: How would you prepare for a change from five minutes to thirty seconds?</v>
+00:00:31.149 --> 00:00:33.197 line:88%
+<v Rowan>alternative, staged evidence,</v>
 
-00:00:53.225 --> 00:01:00.445
-<v Rowan>Rowan: Lead with a compact approval request. Works within a short slot and directs the decision. Here's the</v>
+00:00:33.197 --> 00:00:36.485 line:88%
+<v Rowan>cost, and ownership for the two-minute version.</v>
 
-00:01:00.445 --> 00:01:07.375
-<v Rowan>trade-off. Cannot carry full operational mechanics. When does it fit? For executives and meeting</v>
+00:00:36.485 --> 00:00:39.843 line:88%
+<v Rowan>At five minutes walk the private workflow, fault</v>
 
-00:01:07.375 --> 00:01:08.025
+00:00:39.843 --> 00:00:41.958 line:88%
+<v Rowan>injection control, monitoring,</v>
+
+00:00:41.958 --> 00:00:43.650 line:88%
+<v Rowan>escalation and rollback.</v>
+
+00:00:43.650 --> 00:00:46.845 line:88%
+<v Rowan>Close by restating the requested approval</v>
+
+00:00:46.845 --> 00:00:48.325 line:88%
+<v Rowan>and decision owner.</v>
+
+00:00:48.675 --> 00:00:51.162 line:88%
+<v Maya>Maya: How would you prepare for a change from</v>
+
+00:00:51.162 --> 00:00:52.875 line:88%
+<v Maya>five minutes to thirty seconds?</v>
+
+00:00:53.225 --> 00:00:56.250 line:88%
+<v Rowan>Rowan: Lead with a compact approval request.</v>
+
+00:00:56.250 --> 00:00:59.069 line:88%
+<v Rowan>Works within a short slot and directs the</v>
+
+00:00:59.069 --> 00:01:00.445 line:88%
+<v Rowan>decision. Here's the</v>
+
+00:01:00.445 --> 00:01:03.394 line:88%
+<v Rowan>trade-off. Cannot carry full operational</v>
+
+00:01:03.394 --> 00:01:05.753 line:88%
+<v Rowan>mechanics. When does it fit? For</v>
+
+00:01:05.753 --> 00:01:07.375 line:88%
+<v Rowan>executives and meeting</v>
+
+00:01:07.375 --> 00:01:08.025 line:88%
 <v Rowan>openings.</v>
 
-00:01:08.375 --> 00:01:16.088
-<v Rowan>Layered evidence walkthrough. Allows a reviewer to inspect quality and edge cases. Here's the trade-off.</v>
+00:01:08.375 --> 00:01:11.929 line:88%
+<v Rowan>Layered evidence walkthrough. Allows a reviewer</v>
 
-00:01:16.088 --> 00:01:23.356
-<v Rowan>Can exceed time if repeated or unstructured. When does it fit? For a detailed design or operations</v>
+00:01:11.929 --> 00:01:14.500 line:88%
+<v Rowan>to inspect quality and edge cases.</v>
 
-00:01:23.356 --> 00:01:23.875
+00:01:14.500 --> 00:01:16.088 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:16.088 --> 00:01:19.419 line:88%
+<v Rowan>Can exceed time if repeated or unstructured.</v>
+
+00:01:19.419 --> 00:01:21.842 line:88%
+<v Rowan>When does it fit? For a detailed</v>
+
+00:01:21.842 --> 00:01:23.356 line:88%
+<v Rowan>design or operations</v>
+
+00:01:23.356 --> 00:01:23.875 line:88%
 <v Rowan>review.</v>
 
-00:01:24.225 --> 00:01:31.656
-<v Rowan>An executive grants thirty seconds. “Approve one more staged branch trial. East caught both injected</v>
+00:01:24.225 --> 00:01:27.864 line:88%
+<v Rowan>An executive grants thirty seconds. “Approve one</v>
 
-00:01:31.656 --> 00:01:39.160
-<v Rowan>resolver faults before promotion, with six minutes added in each run. Hold production expansion until</v>
+00:01:27.864 --> 00:01:30.139 line:88%
+<v Rowan>more staged branch trial. East</v>
 
-00:01:39.160 --> 00:01:42.950
-<v Rowan>that branch proves private path, alert receipt, and</v>
+00:01:30.139 --> 00:01:31.656 line:88%
+<v Rowan>caught both injected</v>
 
-00:01:42.950 --> 00:01:44.525
+00:01:31.656 --> 00:01:34.839 line:88%
+<v Rowan>resolver faults before promotion, with six</v>
+
+00:01:34.839 --> 00:01:37.189 line:88%
+<v Rowan>minutes added in each run. Hold</v>
+
+00:01:37.189 --> 00:01:39.160 line:88%
+<v Rowan>production expansion until</v>
+
+00:01:39.160 --> 00:01:41.586 line:88%
+<v Rowan>that branch proves private path,</v>
+
+00:01:41.586 --> 00:01:42.950 line:88%
+<v Rowan>alert receipt, and</v>
+
+00:01:42.950 --> 00:01:44.525 line:88%
 <v Rowan>rollback.”</v>
 
-00:01:45.075 --> 00:01:51.175
-<v Maya>Maya: A presenter spends the thirty seconds describing the full network path and never makes the ask.</v>
+00:01:45.075 --> 00:01:47.724 line:88%
+<v Maya>Maya: A presenter spends the thirty seconds</v>
 
-00:01:51.525 --> 00:01:58.137
-<v Maya>What would you do? Open with the decision, one observation, and the guard. Save the detailed trace for a</v>
+00:01:47.724 --> 00:01:49.943 line:88%
+<v Maya>describing the full network path and</v>
 
-00:01:58.137 --> 00:01:58.900
-<v Maya>longer slot.</v>
+00:01:49.943 --> 00:01:51.175 line:88%
+<v Maya>never makes the ask.</v>
 
-00:02:03.400 --> 00:02:10.450
-<v Rowan>Rowan: The approver can identify the request, evidence boundary, and scope before the chair moves on.</v>
+00:01:51.525 --> 00:01:53.829 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:10.800 --> 00:02:15.375
-<v Maya>Maya: A reviewer gives you five minutes to discuss reversal. How do you spend it?</v>
+00:01:53.829 --> 00:01:54.907 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:15.725 --> 00:02:22.966
-<v Rowan>Rowan: Trace the failure conditions and checked return path, explain who stops and restores, then connect the</v>
+00:01:59.407 --> 00:02:02.009 line:88%
+<v Rowan>Rowan: Open with the decision, one observation,</v>
 
-00:02:22.966 --> 00:02:25.450
+00:02:02.009 --> 00:02:04.113 line:88%
+<v Rowan>and the guard. Save the detailed trace</v>
+
+00:02:04.113 --> 00:02:05.110 line:88%
+<v Rowan>for a longer slot.</v>
+
+00:02:05.460 --> 00:02:09.023 line:88%
+<v Rowan>The approver can identify the request, evidence</v>
+
+00:02:09.023 --> 00:02:12.510 line:88%
+<v Rowan>boundary, and scope before the chair moves on.</v>
+
+00:02:12.860 --> 00:02:15.262 line:88%
+<v Maya>Maya: A reviewer gives you five minutes to</v>
+
+00:02:15.262 --> 00:02:17.435 line:88%
+<v Maya>discuss reversal. How do you spend it?</v>
+
+00:02:17.785 --> 00:02:20.965 line:88%
+<v Rowan>Rowan: Trace the failure conditions and checked</v>
+
+00:02:20.965 --> 00:02:23.266 line:88%
+<v Rowan>return path, explain who stops and</v>
+
+00:02:23.266 --> 00:02:25.025 line:88%
+<v Rowan>restores, then connect the</v>
+
+00:02:25.025 --> 00:02:27.510 line:88%
 <v Rowan>result to the same scoped decision.</v>
 
-00:02:25.800 --> 00:02:29.950
-<v Rowan>Keep the request, evidence boundary, and guard stable.</v>
+00:02:27.860 --> 00:02:29.896 line:88%
+<v Rowan>Keep the request, evidence</v>
 
-00:02:30.300 --> 00:02:37.416
-<v Maya>Maya: Keep the facts stable. Expand the explanation to address the extra decisions or evidence the audience</v>
+00:02:29.896 --> 00:02:32.010 line:88%
+<v Rowan>boundary, and guard stable.</v>
 
-00:02:37.416 --> 00:02:38.050
+00:02:32.360 --> 00:02:35.003 line:88%
+<v Maya>Maya: Keep the facts stable. Expand the</v>
+
+00:02:35.003 --> 00:02:38.052 line:88%
+<v Maya>explanation to address the extra decisions or</v>
+
+00:02:38.052 --> 00:02:39.476 line:88%
+<v Maya>evidence the audience</v>
+
+00:02:39.476 --> 00:02:40.110 line:88%
 <v Maya>requests.</v>

@@ -122,7 +122,7 @@
       "mechanism": "Draw users, workflows, interfaces, data and trust boundaries. Choose interaction semantics such as synchronous request, queued handoff or batch. Then map those choices to availability placement, routing, identities, monitoring points and operational owners. Trace one request and one failure across both views and label assumptions.",
       "diagram": "blueprint",
       "diagramFocus": "Trace the attachment use case from intent to route and evidence.",
-      "example": "Alder logically accepts a case, stores metadata and transfers a copy for review. In deployment, branch DNS directs a private endpoint through a governed path. A separate worker exports accepted IDs with idempotent handling and measures queue age.",
+      "example": "Alder logically accepts a case, stores metadata and transfers a copy for review. In deployment, branch DNS resolves the private endpoint address. The network routes the connection through the governed path. A separate worker exports accepted IDs with idempotent handling and measures queue age.",
       "explain": "Walk one request and one failure through the logical and deployment views, naming who observes each.",
       "references": [
         "views",

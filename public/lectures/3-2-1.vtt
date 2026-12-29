@@ -1,88 +1,187 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.500
-<v Maya>Maya: Match the access interface to how the application reads and writes.</v>
+00:00:00.000 --> 00:00:02.688 line:88%
+<v Maya>Maya: Match the access interface to how the</v>
 
-00:00:04.850 --> 00:00:12.209
-<v Rowan>Rowan: Changing the interface can break locking, update patterns or recovery even though bytes still fit on the</v>
+00:00:02.688 --> 00:00:04.500 line:88%
+<v Maya>application reads and writes.</v>
 
-00:00:12.209 --> 00:00:12.775
+00:00:04.850 --> 00:00:08.091 line:88%
+<v Rowan>Rowan: Changing the interface can break locking,</v>
+
+00:00:08.091 --> 00:00:10.724 line:88%
+<v Rowan>update patterns or recovery even though</v>
+
+00:00:10.724 --> 00:00:12.209 line:88%
+<v Rowan>bytes still fit on the</v>
+
+00:00:12.209 --> 00:00:12.775 line:88%
 <v Rowan>service.</v>
 
-00:00:13.125 --> 00:00:21.275
-<v Rowan>Logical unit number (LUN). A host-visible logical disk identifier presented by a block array.</v>
+00:00:13.125 --> 00:00:16.797 line:88%
+<v Rowan>Logical unit number (LUN). A host-visible</v>
 
-00:00:21.625 --> 00:00:29.912
-<v Rowan>An OS or database reads blocks from a disk and can format it with its own filesystem. A file client asks</v>
+00:00:16.797 --> 00:00:18.857 line:88%
+<v Rowan>logical disk identifier</v>
 
-00:00:29.912 --> 00:00:38.119
-<v Rowan>the file server to open a path and relies on protocol semantics for concurrent access. An object client</v>
+00:00:18.857 --> 00:00:21.275 line:88%
+<v Rowan>presented by a block array.</v>
 
-00:00:38.119 --> 00:00:41.625
+00:00:21.625 --> 00:00:25.362 line:88%
+<v Rowan>An OS or database reads blocks from a disk and</v>
+
+00:00:25.362 --> 00:00:28.449 line:88%
+<v Rowan>can format it with its own filesystem.</v>
+
+00:00:28.449 --> 00:00:29.912 line:88%
+<v Rowan>A file client asks</v>
+
+00:00:29.912 --> 00:00:33.487 line:88%
+<v Rowan>the file server to open a path and relies on</v>
+
+00:00:33.487 --> 00:00:36.169 line:88%
+<v Rowan>protocol semantics for concurrent</v>
+
+00:00:36.169 --> 00:00:38.119 line:88%
+<v Rowan>access. An object client</v>
+
+00:00:38.119 --> 00:00:41.625 line:88%
 <v Rowan>uses requests with a key and metadata. Match</v>
 
-00:00:41.625 --> 00:00:48.867
-<v Rowan>the interface first, then benchmark operation size, latency, throughput and retrieval cost on an</v>
+00:00:41.625 --> 00:00:45.092 line:88%
+<v Rowan>the interface first, then benchmark operation</v>
 
-00:00:48.867 --> 00:00:50.150
+00:00:45.092 --> 00:00:47.327 line:88%
+<v Rowan>size, latency, throughput and</v>
+
+00:00:47.327 --> 00:00:48.867 line:88%
+<v Rowan>retrieval cost on an</v>
+
+00:00:48.867 --> 00:00:50.150 line:88%
 <v Rowan>appropriate tier.</v>
 
-00:00:50.500 --> 00:00:53.275
+00:00:50.500 --> 00:00:53.275 line:88%
 <v Maya>Maya: How would you replatform export storage?</v>
 
-00:00:53.625 --> 00:01:01.257
-<v Rowan>Rowan: Managed block disk. Fits guest filesystems and block-oriented databases. Here's the trade-off. Capacity</v>
+00:00:53.625 --> 00:00:56.240 line:88%
+<v Rowan>Rowan: Managed block disk. Fits guest</v>
 
-00:01:01.257 --> 00:01:08.964
-<v Rowan>and performance ceilings vary. Mounting one volume in multiple hosts needs a supported clustered design.</v>
+00:00:56.240 --> 00:00:59.632 line:88%
+<v Rowan>filesystems and block-oriented databases. Here's</v>
 
-00:01:08.964 --> 00:01:12.150
+00:00:59.632 --> 00:01:01.257 line:88%
+<v Rowan>the trade-off. Capacity</v>
+
+00:01:01.257 --> 00:01:04.506 line:88%
+<v Rowan>and performance ceilings vary. Mounting one</v>
+
+00:01:04.506 --> 00:01:06.924 line:88%
+<v Rowan>volume in multiple hosts needs a</v>
+
+00:01:06.924 --> 00:01:08.964 line:88%
+<v Rowan>supported clustered design.</v>
+
+00:01:08.964 --> 00:01:12.150 line:88%
 <v Rowan>When does it fit? The application expects a</v>
 
-00:01:12.150 --> 00:01:14.625
+00:01:12.150 --> 00:01:14.625 line:88%
 <v Rowan>verified disk interface.</v>
 
-00:01:14.975 --> 00:01:22.857
-<v Rowan>Managed file share. Preserves shared directory access. Here's the trade-off. File protocol, identity and</v>
+00:01:14.975 --> 00:01:18.530 line:88%
+<v Rowan>Managed file share. Preserves shared directory</v>
 
-00:01:22.857 --> 00:01:29.375
-<v Rowan>locking require testing. When does it fit? Many authorised clients use the same paths.</v>
+00:01:18.530 --> 00:01:21.157 line:88%
+<v Rowan>access. Here's the trade-off. File</v>
 
-00:01:29.725 --> 00:01:37.881
-<v Rowan>Use disks for a Windows guest, an SMB share for existing operator workflows, and object storage for the</v>
+00:01:21.157 --> 00:01:22.857 line:88%
+<v Rowan>protocol, identity and</v>
 
-00:01:37.881 --> 00:01:45.879
-<v Rowan>API’s generated exports. A cold archive tier is for infrequent access after you verify retrieval time</v>
+00:01:22.857 --> 00:01:26.461 line:88%
+<v Rowan>locking require testing. When does it fit? Many</v>
 
-00:01:45.879 --> 00:01:47.225
+00:01:26.461 --> 00:01:29.375 line:88%
+<v Rowan>authorised clients use the same paths.</v>
+
+00:01:29.725 --> 00:01:33.520 line:88%
+<v Rowan>Use disks for a Windows guest, an SMB share for</v>
+
+00:01:33.520 --> 00:01:36.105 line:88%
+<v Rowan>existing operator workflows, and</v>
+
+00:01:36.105 --> 00:01:37.881 line:88%
+<v Rowan>object storage for the</v>
+
+00:01:37.881 --> 00:01:41.678 line:88%
+<v Rowan>API’s generated exports. A cold archive tier is</v>
+
+00:01:41.678 --> 00:01:44.182 line:88%
+<v Rowan>for infrequent access after you</v>
+
+00:01:44.182 --> 00:01:45.879 line:88%
+<v Rowan>verify retrieval time</v>
+
+00:01:45.879 --> 00:01:47.225 line:88%
 <v Rowan>against the need.</v>
 
-00:01:47.775 --> 00:01:53.400
-<v Maya>Maya: A file-copy job succeeded, but two operators now overwrite one another’s changes.</v>
+00:01:47.775 --> 00:01:50.391 line:88%
+<v Maya>Maya: A file-copy job succeeded, but two</v>
 
-00:01:53.750 --> 00:01:59.025
-<v Maya>Did the destination preserve the application’s file-locking and share semantics?</v>
+00:01:50.391 --> 00:01:53.400 line:88%
+<v Maya>operators now overwrite one another’s changes.</v>
 
-00:02:03.525 --> 00:02:10.762
-<v Rowan>Rowan: Rehearse concurrent edits with real client protocols and identities. Use an appropriate file service</v>
+00:01:53.750 --> 00:01:56.822 line:88%
+<v Maya>Did the destination preserve the application’s</v>
 
-00:02:10.762 --> 00:02:17.855
-<v Rowan>when the workflow expects shared file semantics, or change the application to use supported object</v>
+00:01:56.822 --> 00:01:59.025 line:88%
+<v Maya>file-locking and share semantics?</v>
 
-00:02:17.855 --> 00:02:19.375
+00:02:03.525 --> 00:02:06.420 line:88%
+<v Rowan>Rowan: Rehearse concurrent edits with real</v>
+
+00:02:06.420 --> 00:02:09.108 line:88%
+<v Rowan>client protocols and identities. Use an</v>
+
+00:02:09.108 --> 00:02:10.762 line:88%
+<v Rowan>appropriate file service</v>
+
+00:02:10.762 --> 00:02:14.309 line:88%
+<v Rowan>when the workflow expects shared file semantics,</v>
+
+00:02:14.309 --> 00:02:16.377 line:88%
+<v Rowan>or change the application to</v>
+
+00:02:16.377 --> 00:02:17.855 line:88%
+<v Rowan>use supported object</v>
+
+00:02:17.855 --> 00:02:19.375 line:88%
 <v Rowan>concurrency controls.</v>
 
-00:02:19.725 --> 00:02:24.475
-<v Maya>Maya: Two machines need to modify the same file. What is your first requirement?</v>
+00:02:19.725 --> 00:02:22.611 line:88%
+<v Maya>Maya: Two machines need to modify the same file.</v>
 
-00:02:24.825 --> 00:02:32.376
-<v Rowan>Rowan: Specify the supported client protocol, file-locking behavior and identity. Verify concurrent writes</v>
+00:02:22.611 --> 00:02:24.475 line:88%
+<v Maya>What is your first requirement?</v>
 
-00:02:32.376 --> 00:02:33.825
+00:02:24.825 --> 00:02:28.092 line:88%
+<v Rowan>Rowan: Specify the supported client protocol,</v>
+
+00:02:28.092 --> 00:02:30.633 line:88%
+<v Rowan>file-locking behavior and identity.</v>
+
+00:02:30.633 --> 00:02:32.376 line:88%
+<v Rowan>Verify concurrent writes</v>
+
+00:02:32.376 --> 00:02:33.825 line:88%
 <v Rowan>under the workload.</v>
 
-00:02:34.175 --> 00:02:37.725
+00:02:34.175 --> 00:02:37.725 line:88%
 <v Rowan>Block storage presents addressable disk blocks.</v>
 
-00:02:38.075 --> 00:02:43.950
-<v Maya>Maya: Explain what a client asks for on each interface and one failure from choosing the wrong one.</v>
+00:02:38.075 --> 00:02:40.740 line:88%
+<v Maya>Maya: Explain what a client asks for on each</v>
+
+00:02:40.740 --> 00:02:42.557 line:88%
+<v Maya>interface and one failure from</v>
+
+00:02:42.557 --> 00:02:43.950 line:88%
+<v Maya>choosing the wrong one.</v>

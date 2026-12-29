@@ -1,76 +1,157 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.725
-<v Maya>Maya: Show how a question, experiment and trade-off led to an accountable choice.</v>
+00:00:00.000 --> 00:00:02.422 line:88%
+<v Maya>Maya: Show how a question, experiment and</v>
 
-00:00:05.075 --> 00:00:12.425
-<v Rowan>Rowan: Good architectural learning changes what a team does or makes the remaining uncertainty easier to test.</v>
+00:00:02.422 --> 00:00:04.725 line:88%
+<v Maya>trade-off led to an accountable choice.</v>
 
-00:00:12.775 --> 00:00:19.925
-<v Rowan>Decision ledger. A dated record tying the action to evidence, limits and responsible owners.</v>
+00:00:05.075 --> 00:00:08.274 line:88%
+<v Rowan>Rowan: Good architectural learning changes what</v>
 
-00:00:20.275 --> 00:00:27.475
-<v Rowan>Alder wondered whether a write-enabled assistant would improve incident recovery. A representative test</v>
+00:00:08.274 --> 00:00:10.588 line:88%
+<v Rowan>a team does or makes the remaining</v>
 
-00:00:27.475 --> 00:00:34.395
-<v Rowan>showed a read-only assistant saved two minutes on ticket summarization but issued three wrong-scope</v>
+00:00:10.588 --> 00:00:12.425 line:88%
+<v Rowan>uncertainty easier to test.</v>
 
-00:00:34.395 --> 00:00:37.750
+00:00:12.775 --> 00:00:16.546 line:88%
+<v Rowan>Decision ledger. A dated record tying the action</v>
+
+00:00:16.546 --> 00:00:19.925 line:88%
+<v Rowan>to evidence, limits and responsible owners.</v>
+
+00:00:20.275 --> 00:00:23.697 line:88%
+<v Rowan>Alder wondered whether a write-enabled assistant</v>
+
+00:00:23.697 --> 00:00:26.120 line:88%
+<v Rowan>would improve incident recovery. A</v>
+
+00:00:26.120 --> 00:00:27.475 line:88%
+<v Rowan>representative test</v>
+
+00:00:27.475 --> 00:00:30.756 line:88%
+<v Rowan>showed a read-only assistant saved two minutes</v>
+
+00:00:30.756 --> 00:00:32.683 line:88%
+<v Rowan>on ticket summarization but</v>
+
+00:00:32.683 --> 00:00:34.395 line:88%
+<v Rowan>issued three wrong-scope</v>
+
+00:00:34.395 --> 00:00:37.750 line:88%
 <v Rowan>write suggestions. The team trials the read-only</v>
 
-00:00:37.750 --> 00:00:42.675
-<v Rowan>capability and keeps change execution in existing controls.</v>
+00:00:37.750 --> 00:00:41.147 line:88%
+<v Rowan>capability and keeps change execution in</v>
 
-00:00:43.025 --> 00:00:45.800
+00:00:41.147 --> 00:00:42.675 line:88%
+<v Rowan>existing controls.</v>
+
+00:00:43.025 --> 00:00:45.800 line:88%
 <v Maya>Maya: How would you share a disputed conclusion?</v>
 
-00:00:46.150 --> 00:00:53.465
-<v Rowan>Rowan: Share a limited adoption and denial. Preserves leverage and exposes why the wider proposal did not meet</v>
+00:00:46.150 --> 00:00:49.062 line:88%
+<v Rowan>Rowan: Share a limited adoption and denial.</v>
 
-00:00:53.465 --> 00:01:00.780
-<v Rowan>the threshold. Here's the trade-off. Needs control of scope and eventual review. When does it fit? Some</v>
+00:00:49.062 --> 00:00:52.043 line:88%
+<v Rowan>Preserves leverage and exposes why the wider</v>
 
-00:01:00.780 --> 00:01:03.550
+00:00:52.043 --> 00:00:53.465 line:88%
+<v Rowan>proposal did not meet</v>
+
+00:00:53.465 --> 00:00:56.507 line:88%
+<v Rowan>the threshold. Here's the trade-off. Needs</v>
+
+00:00:56.507 --> 00:00:59.187 line:88%
+<v Rowan>control of scope and eventual review.</v>
+
+00:00:59.187 --> 00:01:00.780 line:88%
+<v Rowan>When does it fit? Some</v>
+
+00:01:00.780 --> 00:01:03.550 line:88%
 <v Rowan>measured benefit appears within a valid</v>
 
-00:01:03.550 --> 00:01:05.100
+00:01:03.550 --> 00:01:05.100 line:88%
 <v Rowan>boundary.</v>
 
-00:01:05.450 --> 00:01:13.000
-<v Rowan>Reject the entire proposal. Avoids operational burden and complexity. Here's the trade-off. Foregoes a</v>
+00:01:05.450 --> 00:01:08.923 line:88%
+<v Rowan>Reject the entire proposal. Avoids operational</v>
 
-00:01:13.000 --> 00:01:20.624
-<v Rowan>potentially helpful narrow use. When does it fit? Even the bounded option misses acceptance or requires</v>
+00:01:08.923 --> 00:01:11.414 line:88%
+<v Rowan>burden and complexity. Here's the</v>
 
-00:01:20.624 --> 00:01:22.400
+00:01:11.414 --> 00:01:13.000 line:88%
+<v Rowan>trade-off. Foregoes a</v>
+
+00:01:13.000 --> 00:01:16.321 line:88%
+<v Rowan>potentially helpful narrow use. When does it</v>
+
+00:01:16.321 --> 00:01:18.963 line:88%
+<v Rowan>fit? Even the bounded option misses</v>
+
+00:01:18.963 --> 00:01:20.624 line:88%
+<v Rowan>acceptance or requires</v>
+
+00:01:20.624 --> 00:01:22.400 line:88%
 <v Rowan>disproportionate effort.</v>
 
-00:01:22.750 --> 00:01:30.296
-<v Rowan>Alder updates the diagnostic playbook with accepted use, three failure cases, an owner and a</v>
+00:01:22.750 --> 00:01:26.271 line:88%
+<v Rowan>Alder updates the diagnostic playbook with</v>
 
-00:01:30.296 --> 00:01:32.100
+00:01:26.271 --> 00:01:28.535 line:88%
+<v Rowan>accepted use, three failure</v>
+
+00:01:28.535 --> 00:01:30.296 line:88%
+<v Rowan>cases, an owner and a</v>
+
+00:01:30.296 --> 00:01:32.100 line:88%
 <v Rowan>verification exercise.</v>
 
-00:01:32.650 --> 00:01:37.925
-<v Maya>Maya: The exercise results favour adoption only in a low-impact environment.</v>
+00:01:32.650 --> 00:01:35.956 line:88%
+<v Maya>Maya: The exercise results favour adoption only</v>
 
-00:01:38.275 --> 00:01:40.450
+00:01:35.956 --> 00:01:37.925 line:88%
+<v Maya>in a low-impact environment.</v>
+
+00:01:38.275 --> 00:01:40.450 line:88%
 <v Maya>How do you present that finding?</v>
 
-00:01:44.950 --> 00:01:52.220
-<v Rowan>Rowan: Describe the scope, retain examples where it failed and give a separate decision and test plan for any</v>
+00:01:44.950 --> 00:01:48.211 line:88%
+<v Rowan>Rowan: Describe the scope, retain examples where</v>
 
-00:01:52.220 --> 00:01:53.075
+00:01:48.211 --> 00:01:50.793 line:88%
+<v Rowan>it failed and give a separate decision</v>
+
+00:01:50.793 --> 00:01:52.220 line:88%
+<v Rowan>and test plan for any</v>
+
+00:01:52.220 --> 00:01:53.075 line:88%
 <v Rowan>broader use.</v>
 
-00:01:53.425 --> 00:01:58.975
-<v Maya>Maya: Your team’s confidence increases after a vendor demo. What evidence is still needed?</v>
+00:01:53.425 --> 00:01:56.294 line:88%
+<v Maya>Maya: Your team’s confidence increases after a</v>
 
-00:01:59.325 --> 00:02:06.675
-<v Rowan>Rowan: Representative performance under your conditions, failure behavior, authority and operations checks.</v>
+00:01:56.294 --> 00:01:58.975 line:88%
+<v Maya>vendor demo. What evidence is still needed?</v>
 
-00:02:07.025 --> 00:02:11.275
-<v Rowan>Start with an outcome that mattered and a moving assumption.</v>
+00:01:59.325 --> 00:02:02.405 line:88%
+<v Rowan>Rowan: Representative performance under your</v>
 
-00:02:11.625 --> 00:02:17.000
-<v Maya>Maya: Tell the story in two minutes with one credible result for a listener to reproduce.</v>
+00:02:02.405 --> 00:02:05.415 line:88%
+<v Rowan>conditions, failure behavior, authority and</v>
+
+00:02:05.415 --> 00:02:06.675 line:88%
+<v Rowan>operations checks.</v>
+
+00:02:07.025 --> 00:02:09.978 line:88%
+<v Rowan>Start with an outcome that mattered and a</v>
+
+00:02:09.978 --> 00:02:11.275 line:88%
+<v Rowan>moving assumption.</v>
+
+00:02:11.625 --> 00:02:14.313 line:88%
+<v Maya>Maya: Tell the story in two minutes with one</v>
+
+00:02:14.313 --> 00:02:17.000 line:88%
+<v Maya>credible result for a listener to reproduce.</v>

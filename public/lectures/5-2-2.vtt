@@ -1,97 +1,208 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.481
-<v Maya>Maya: Select an authoring and lifecycle model using ownership, support and evidence.</v>
+00:00:00.000 --> 00:00:02.430 line:88%
+<v Maya>Maya: Select an authoring and lifecycle model</v>
 
-00:00:04.831 --> 00:00:11.301
-<v Rowan>Rowan: Picking an authoring syntax also picks how an organization reviews changes and recovers ownership. Two</v>
+00:00:02.430 --> 00:00:04.481 line:88%
+<v Maya>using ownership, support and evidence.</v>
 
-00:00:11.301 --> 00:00:14.727
-<v Rowan>tools writing the same properties can undo each other.</v>
+00:00:04.831 --> 00:00:07.552 line:88%
+<v Rowan>Rowan: Picking an authoring syntax also picks</v>
 
-00:00:15.077 --> 00:00:19.496
-<v Rowan>Provider. Terraform plug-in used to interact with a supported service.</v>
+00:00:07.552 --> 00:00:09.911 line:88%
+<v Rowan>how an organization reviews changes and</v>
 
-00:00:19.846 --> 00:00:26.585
-<v Rowan>List the resource families and owners. Compare provider or Azure API support for the exact features.</v>
+00:00:09.911 --> 00:00:11.301 line:88%
+<v Rowan>recovers ownership. Two</v>
 
-00:00:26.585 --> 00:00:33.594
-<v Rowan>Decide who owns change previews, least privilege, state and recovery evidence. Bicep uses ARM deployment</v>
+00:00:11.301 --> 00:00:13.434 line:88%
+<v Rowan>tools writing the same properties</v>
 
-00:00:33.594 --> 00:00:35.818
+00:00:13.434 --> 00:00:14.727 line:88%
+<v Rowan>can undo each other.</v>
+
+00:00:15.077 --> 00:00:17.895 line:88%
+<v Rowan>Provider. Terraform plug-in used to interact</v>
+
+00:00:17.895 --> 00:00:19.496 line:88%
+<v Rowan>with a supported service.</v>
+
+00:00:19.846 --> 00:00:23.009 line:88%
+<v Rowan>List the resource families and owners. Compare</v>
+
+00:00:23.009 --> 00:00:25.278 line:88%
+<v Rowan>provider or Azure API support for</v>
+
+00:00:25.278 --> 00:00:26.585 line:88%
+<v Rowan>the exact features.</v>
+
+00:00:26.585 --> 00:00:29.196 line:88%
+<v Rowan>Decide who owns change previews, least</v>
+
+00:00:29.196 --> 00:00:32.288 line:88%
+<v Rowan>privilege, state and recovery evidence. Bicep</v>
+
+00:00:32.288 --> 00:00:33.594 line:88%
+<v Rowan>uses ARM deployment</v>
+
+00:00:33.594 --> 00:00:35.818 line:88%
 <v Rowan>operations and what-if without an</v>
 
-00:00:35.818 --> 00:00:38.238
+00:00:35.818 --> 00:00:38.238 line:88%
 <v Rowan>operator-managed Bicep state file.</v>
 
-00:00:38.588 --> 00:00:45.284
-<v Rowan>Terraform plans from its resource configuration and state bindings with live provider observations. Give</v>
+00:00:38.588 --> 00:00:41.673 line:88%
+<v Rowan>Terraform plans from its resource configuration</v>
 
-00:00:45.284 --> 00:00:50.692
-<v Rowan>each object and property a single writer or draw an explicit boundary between tools.</v>
+00:00:41.673 --> 00:00:44.102 line:88%
+<v Rowan>and state bindings with live provider</v>
 
-00:00:51.042 --> 00:00:53.487
-<v Maya>Maya: What evidence should accompany the tool decision?</v>
+00:00:44.102 --> 00:00:45.284 line:88%
+<v Rowan>observations. Give</v>
 
-00:00:53.837 --> 00:01:00.486
-<v Rowan>Rowan: Azure-native Bicep. Uses Azure Resource Manager resource types, modules and deployment scopes. Here's</v>
+00:00:45.284 --> 00:00:48.411 line:88%
+<v Rowan>each object and property a single writer or draw</v>
 
-00:01:00.486 --> 00:01:07.267
-<v Rowan>the trade-off. Fits Azure control-plane resources and requires separate design for other services. When</v>
+00:00:48.411 --> 00:00:50.692 line:88%
+<v Rowan>an explicit boundary between tools.</v>
 
-00:01:07.267 --> 00:01:10.032
+00:00:51.042 --> 00:00:52.672 line:88%
+<v Maya>Maya: What evidence should accompany</v>
+
+00:00:52.672 --> 00:00:53.487 line:88%
+<v Maya>the tool decision?</v>
+
+00:00:53.837 --> 00:00:56.722 line:88%
+<v Rowan>Rowan: Azure-native Bicep. Uses Azure Resource</v>
+
+00:00:56.722 --> 00:00:58.918 line:88%
+<v Rowan>Manager resource types, modules and</v>
+
+00:00:58.918 --> 00:01:00.486 line:88%
+<v Rowan>deployment scopes. Here's</v>
+
+00:01:00.486 --> 00:01:03.104 line:88%
+<v Rowan>the trade-off. Fits Azure control-plane</v>
+
+00:01:03.104 --> 00:01:05.924 line:88%
+<v Rowan>resources and requires separate design for</v>
+
+00:01:05.924 --> 00:01:07.267 line:88%
+<v Rowan>other services. When</v>
+
+00:01:07.267 --> 00:01:10.032 line:88%
 <v Rowan>does it fit? A team already operates Azure</v>
 
-00:01:10.032 --> 00:01:12.837
+00:01:10.032 --> 00:01:12.837 line:88%
 <v Rowan>deployments and wants a native authoring path.</v>
 
-00:01:13.187 --> 00:01:19.396
-<v Rowan>Terraform with supported providers. Unified planning model across supported services. Here's the</v>
+00:01:13.187 --> 00:01:16.027 line:88%
+<v Rowan>Terraform with supported providers. Unified</v>
 
-00:01:19.396 --> 00:01:26.057
-<v Rowan>trade-off. Needs protected state, provider version management and operator expertise. When does it fit?</v>
+00:01:16.027 --> 00:01:18.075 line:88%
+<v Rowan>planning model across supported</v>
 
-00:01:26.057 --> 00:01:29.161
+00:01:18.075 --> 00:01:19.396 line:88%
+<v Rowan>services. Here's the</v>
+
+00:01:19.396 --> 00:01:22.166 line:88%
+<v Rowan>trade-off. Needs protected state, provider</v>
+
+00:01:22.166 --> 00:01:24.210 line:88%
+<v Rowan>version management and operator</v>
+
+00:01:24.210 --> 00:01:26.057 line:88%
+<v Rowan>expertise. When does it fit?</v>
+
+00:01:26.057 --> 00:01:29.161 line:88%
 <v Rowan>Workloads span services and the organization can</v>
 
-00:01:29.161 --> 00:01:30.753
+00:01:29.161 --> 00:01:30.753 line:88%
 <v Rowan>support that lifecycle.</v>
 
-00:01:31.103 --> 00:01:37.190
-<v Rowan>Alder’s platform team uses Bicep to provision Azure management structures. Its data team chooses</v>
+00:01:31.103 --> 00:01:34.017 line:88%
+<v Rowan>Alder’s platform team uses Bicep to provision</v>
 
-00:01:37.190 --> 00:01:43.341
-<v Rowan>Terraform for a supported Azure service and a supported external service. The interface publishes</v>
+00:01:34.017 --> 00:01:35.830 line:88%
+<v Rowan>Azure management structures.</v>
 
-00:01:43.341 --> 00:01:46.828
-<v Rowan>identifiers; neither tool writes resources owned by the</v>
+00:01:35.830 --> 00:01:37.190 line:88%
+<v Rowan>Its data team chooses</v>
 
-00:01:46.828 --> 00:01:47.435
+00:01:37.190 --> 00:01:40.104 line:88%
+<v Rowan>Terraform for a supported Azure service and a</v>
+
+00:01:40.104 --> 00:01:42.111 line:88%
+<v Rowan>supported external service. The</v>
+
+00:01:42.111 --> 00:01:43.341 line:88%
+<v Rowan>interface publishes</v>
+
+00:01:43.341 --> 00:01:45.407 line:88%
+<v Rowan>identifiers; neither tool writes</v>
+
+00:01:45.407 --> 00:01:46.828 line:88%
+<v Rowan>resources owned by the</v>
+
+00:01:46.828 --> 00:01:47.435 line:88%
 <v Rowan>other.</v>
 
-00:01:47.985 --> 00:01:54.683
-<v Maya>Maya: A Bicep deployment sets retention to 30. A Terraform plan for the same workspace changes it back to 14.</v>
+00:01:47.985 --> 00:01:50.990 line:88%
+<v Maya>Maya: A Bicep deployment sets retention to 30. A</v>
 
-00:01:55.033 --> 00:01:57.666
+00:01:50.990 --> 00:01:53.306 line:88%
+<v Maya>Terraform plan for the same workspace</v>
+
+00:01:53.306 --> 00:01:54.683 line:88%
+<v Maya>changes it back to 14.</v>
+
+00:01:55.033 --> 00:01:57.666 line:88%
 <v Maya>Is the fix to run both tools in an agreed order?</v>
 
-00:02:02.166 --> 00:02:08.357
-<v Rowan>Rowan: Assign ownership, remove overlapping authority, and verify a clean plan or what-if on both sides.</v>
+00:02:02.166 --> 00:02:04.776 line:88%
+<v Rowan>Rowan: Assign ownership, remove overlapping</v>
 
-00:02:08.357 --> 00:02:11.932
-<v Rowan>Reordering leaves two conflicting declarations in place.</v>
+00:02:04.776 --> 00:02:07.022 line:88%
+<v Rowan>authority, and verify a clean plan or</v>
 
-00:02:12.282 --> 00:02:16.778
-<v Maya>Maya: Two tools can read a workspace, but both want to change tags. Is that harmless?</v>
+00:02:07.022 --> 00:02:08.357 line:88%
+<v Rowan>what-if on both sides.</v>
 
-00:02:17.128 --> 00:02:23.095
-<v Rowan>Rowan: Shared reads are generally useful. Two writers to the same properties can oscillate. Define property</v>
+00:02:08.357 --> 00:02:10.502 line:88%
+<v Rowan>Reordering leaves two conflicting</v>
 
-00:02:23.095 --> 00:02:25.184
+00:02:10.502 --> 00:02:11.932 line:88%
+<v Rowan>declarations in place.</v>
+
+00:02:12.282 --> 00:02:14.744 line:88%
+<v Maya>Maya: Two tools can read a workspace, but both</v>
+
+00:02:14.744 --> 00:02:16.778 line:88%
+<v Maya>want to change tags. Is that harmless?</v>
+
+00:02:17.128 --> 00:02:19.686 line:88%
+<v Rowan>Rowan: Shared reads are generally useful. Two</v>
+
+00:02:19.686 --> 00:02:21.618 line:88%
+<v Rowan>writers to the same properties can</v>
+
+00:02:21.618 --> 00:02:23.095 line:88%
+<v Rowan>oscillate. Define property</v>
+
+00:02:23.095 --> 00:02:25.184 line:88%
 <v Rowan>ownership or choose a single owner.</v>
 
-00:02:25.534 --> 00:02:29.813
-<v Rowan>Terraform uses providers and a state binding for managed objects.</v>
+00:02:25.534 --> 00:02:28.476 line:88%
+<v Rowan>Terraform uses providers and a state binding</v>
 
-00:02:30.163 --> 00:02:35.673
-<v Maya>Maya: Recommend one tool for a given Azure or multi-service boundary and name its operating cost.</v>
+00:02:28.476 --> 00:02:29.813 line:88%
+<v Rowan>for managed objects.</v>
+
+00:02:30.163 --> 00:02:32.773 line:88%
+<v Maya>Maya: Recommend one tool for a given Azure or</v>
+
+00:02:32.773 --> 00:02:34.571 line:88%
+<v Maya>multi-service boundary and name</v>
+
+00:02:34.571 --> 00:02:35.673 line:88%
+<v Maya>its operating cost.</v>

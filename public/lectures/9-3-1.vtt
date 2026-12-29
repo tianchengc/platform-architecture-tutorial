@@ -1,82 +1,190 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.088
-<v Maya>Maya: Use a scoped coaching exercise and a community of practice to spread a measurable investigation habit</v>
+00:00:00.000 --> 00:00:02.835 line:88%
+<v Maya>Maya: Use a scoped coaching exercise and a</v>
 
-00:00:07.088 --> 00:00:08.000
+00:00:02.835 --> 00:00:05.805 line:88%
+<v Maya>community of practice to spread a measurable</v>
+
+00:00:05.805 --> 00:00:07.088 line:88%
+<v Maya>investigation habit</v>
+
+00:00:07.088 --> 00:00:08.000 line:88%
 <v Maya>across teams.</v>
 
-00:00:08.350 --> 00:00:15.353
-<v Rowan>Rowan: Architecture guidance often works through influence. A jointly tried practice can outlast a meeting</v>
+00:00:08.350 --> 00:00:11.582 line:88%
+<v Rowan>Rowan: Architecture guidance often works through</v>
 
-00:00:15.353 --> 00:00:17.900
+00:00:11.582 --> 00:00:13.939 line:88%
+<v Rowan>influence. A jointly tried practice</v>
+
+00:00:13.939 --> 00:00:15.353 line:88%
+<v Rowan>can outlast a meeting</v>
+
+00:00:15.353 --> 00:00:17.900 line:88%
 <v Rowan>reminder when teams see why it fits.</v>
 
-00:00:18.250 --> 00:00:24.300
-<v Rowan>Community of practice. A group of peers who share and improve a technical practice.</v>
+00:00:18.250 --> 00:00:21.423 line:88%
+<v Rowan>Community of practice. A group of peers who</v>
 
-00:00:24.650 --> 00:00:32.266
-<v Rowan>Start with the delivery team’s goal of safer release. Invite operations to show how an application check</v>
+00:00:21.423 --> 00:00:24.300 line:88%
+<v Rowan>share and improve a technical practice.</v>
 
-00:00:32.266 --> 00:00:39.662
-<v Rowan>missed branch DNS. Ask the team to propose a scoped synthetic canary. Try it once and discuss what it</v>
+00:00:24.650 --> 00:00:27.935 line:88%
+<v Rowan>Start with the delivery team’s goal of safer</v>
 
-00:00:39.662 --> 00:00:40.175
+00:00:27.935 --> 00:00:30.773 line:88%
+<v Rowan>release. Invite operations to show how</v>
+
+00:00:30.773 --> 00:00:32.266 line:88%
+<v Rowan>an application check</v>
+
+00:00:32.266 --> 00:00:35.553 line:88%
+<v Rowan>missed branch DNS. Ask the team to propose a</v>
+
+00:00:35.553 --> 00:00:38.243 line:88%
+<v Rowan>scoped synthetic canary. Try it once</v>
+
+00:00:38.243 --> 00:00:39.662 line:88%
+<v Rowan>and discuss what it</v>
+
+00:00:39.662 --> 00:00:40.175 line:88%
 <v Rowan>missed.</v>
 
-00:00:40.525 --> 00:00:47.900
-<v Rowan>Bring the artifact and before/after evidence to a community session and ask peers to adapt the checks.</v>
+00:00:40.525 --> 00:00:43.991 line:88%
+<v Rowan>Bring the artifact and before/after evidence to</v>
 
-00:00:48.250 --> 00:00:51.500
-<v Maya>Maya: How do you design a useful community session?</v>
+00:00:43.991 --> 00:00:46.425 line:88%
+<v Rowan>a community session and ask peers</v>
 
-00:00:51.850 --> 00:00:59.094
-<v Rowan>Rowan: Peer coaching. Builds judgement and alignment. Here's the trade-off. Needs time and repeated examples.</v>
+00:00:46.425 --> 00:00:47.900 line:88%
+<v Rowan>to adapt the checks.</v>
 
-00:00:59.094 --> 00:01:03.000
-<v Rowan>When does it fit? When teams own their release details.</v>
+00:00:48.250 --> 00:00:50.330 line:88%
+<v Maya>Maya: How do you design a useful</v>
 
-00:01:03.350 --> 00:01:10.947
-<v Rowan>Mandatory minimum guard. Creates a consistent decision boundary. Here's the trade-off. May need policy</v>
+00:00:50.330 --> 00:00:51.500 line:88%
+<v Maya>community session?</v>
 
-00:01:10.947 --> 00:01:17.575
-<v Rowan>authority and exceptions. When does it fit? When hazards justify common minimum controls.</v>
+00:00:51.850 --> 00:00:54.693 line:88%
+<v Rowan>Rowan: Peer coaching. Builds judgement and</v>
 
-00:01:17.925 --> 00:01:24.892
-<v Rowan>An architect has no operational authority. They help delivery improve a release runbook, invite</v>
+00:00:54.693 --> 00:00:57.875 line:88%
+<v Rowan>alignment. Here's the trade-off. Needs time and</v>
 
-00:01:24.892 --> 00:01:32.298
-<v Rowan>operations to test it and write a five-minute exercise for the community. Adoption is measured in the</v>
+00:00:57.875 --> 00:00:59.094 line:88%
+<v Rowan>repeated examples.</v>
 
-00:01:32.298 --> 00:01:34.425
-<v Rowan>next two applicable releases.</v>
+00:00:59.094 --> 00:01:01.409 line:88%
+<v Rowan>When does it fit? When teams own</v>
 
-00:01:34.975 --> 00:01:41.326
-<v Maya>Maya: A community meeting ends with agreement to “follow best practice” but the next release lacks an East</v>
+00:01:01.409 --> 00:01:03.000 line:88%
+<v Rowan>their release details.</v>
 
-00:01:41.326 --> 00:01:42.025
+00:01:03.350 --> 00:01:06.768 line:88%
+<v Rowan>Mandatory minimum guard. Creates a consistent</v>
+
+00:01:06.768 --> 00:01:08.971 line:88%
+<v Rowan>decision boundary. Here's the</v>
+
+00:01:08.971 --> 00:01:10.947 line:88%
+<v Rowan>trade-off. May need policy</v>
+
+00:01:10.947 --> 00:01:14.562 line:88%
+<v Rowan>authority and exceptions. When does it fit? When</v>
+
+00:01:14.562 --> 00:01:17.575 line:88%
+<v Rowan>hazards justify common minimum controls.</v>
+
+00:01:17.925 --> 00:01:20.454 line:88%
+<v Rowan>In Alder’s example, the architect has no</v>
+
+00:01:20.454 --> 00:01:22.478 line:88%
+<v Rowan>operational authority. They help</v>
+
+00:01:22.478 --> 00:01:24.122 line:88%
+<v Rowan>delivery improve a release</v>
+
+00:01:24.122 --> 00:01:27.093 line:88%
+<v Rowan>runbook, invite operations to test it and write</v>
+
+00:01:27.093 --> 00:01:28.989 line:88%
+<v Rowan>a five-minute exercise for the</v>
+
+00:01:28.989 --> 00:01:30.380 line:88%
+<v Rowan>community. Adoption is</v>
+
+00:01:30.380 --> 00:01:33.168 line:88%
+<v Rowan>measured in the next two applicable releases.</v>
+
+00:01:33.718 --> 00:01:36.650 line:88%
+<v Maya>Maya: A community meeting ends with agreement to</v>
+
+00:01:36.650 --> 00:01:38.787 line:88%
+<v Maya>“follow best practice” but the next</v>
+
+00:01:38.787 --> 00:01:40.070 line:88%
+<v Maya>release lacks an East</v>
+
+00:01:40.070 --> 00:01:40.768 line:88%
 <v Maya>path check.</v>
 
-00:01:42.375 --> 00:01:48.693
-<v Maya>What would you do? Ask a volunteer team to own a trial with a date and a success criterion. Show the</v>
+00:01:41.118 --> 00:01:43.422 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:01:48.693 --> 00:01:51.725
-<v Maya>evidence and feed improvements into the runbook.</v>
+00:01:43.422 --> 00:01:44.500 line:88%
+<v Maya>justify your decision?</v>
 
-00:01:56.225 --> 00:02:01.700
-<v Rowan>Rowan: The practice becomes an artifact and a visible action teams can reuse.</v>
+00:01:49.000 --> 00:01:51.682 line:88%
+<v Rowan>Rowan: Ask a volunteer team to own a trial with</v>
 
-00:02:02.050 --> 00:02:08.500
-<v Maya>Maya: A team cannot start the same check because its endpoints use a different design. What is transferable?</v>
+00:01:51.682 --> 00:01:53.736 line:88%
+<v Rowan>a date and a success criterion. Show</v>
 
-00:02:08.850 --> 00:02:15.704
-<v Rowan>Rowan: The objective, evidence quality, and rollout gate. The mechanism can vary with architecture and</v>
+00:01:53.736 --> 00:01:54.935 line:88%
+<v Rowan>the evidence and feed</v>
 
-00:02:15.704 --> 00:02:16.425
+00:01:54.935 --> 00:01:56.733 line:88%
+<v Rowan>improvements into the runbook.</v>
+
+00:01:57.083 --> 00:02:00.733 line:88%
+<v Rowan>The practice becomes an artifact and a visible</v>
+
+00:02:00.733 --> 00:02:02.558 line:88%
+<v Rowan>action teams can reuse.</v>
+
+00:02:02.908 --> 00:02:05.829 line:88%
+<v Maya>Maya: A team cannot start the same check because</v>
+
+00:02:05.829 --> 00:02:08.080 line:88%
+<v Maya>its endpoints use a different design.</v>
+
+00:02:08.080 --> 00:02:09.358 line:88%
+<v Maya>What is transferable?</v>
+
+00:02:09.708 --> 00:02:12.655 line:88%
+<v Rowan>Rowan: The objective, evidence quality, and</v>
+
+00:02:12.655 --> 00:02:15.122 line:88%
+<v Rowan>rollout gate. The mechanism can vary</v>
+
+00:02:15.122 --> 00:02:16.562 line:88%
+<v Rowan>with architecture and</v>
+
+00:02:16.562 --> 00:02:17.283 line:88%
 <v Rowan>ownership.</v>
 
-00:02:16.775 --> 00:02:21.050
-<v Rowan>Invite the delivery team to propose its own safe trial.</v>
+00:02:17.633 --> 00:02:20.404 line:88%
+<v Rowan>Invite the delivery team to propose</v>
 
-00:02:21.400 --> 00:02:27.500
-<v Maya>Maya: Explain how the proposed control helps the team’s goal and which decision remains with its owner.</v>
+00:02:20.404 --> 00:02:21.908 line:88%
+<v Rowan>its own safe trial.</v>
+
+00:02:22.258 --> 00:02:25.157 line:88%
+<v Maya>Maya: Explain how the proposed control helps the</v>
+
+00:02:25.157 --> 00:02:26.969 line:88%
+<v Maya>team’s goal and which decision</v>
+
+00:02:26.969 --> 00:02:28.358 line:88%
+<v Maya>remains with its owner.</v>

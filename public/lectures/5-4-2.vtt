@@ -1,97 +1,208 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.132
-<v Maya>Maya: Choose how to close each deviation with evidence and an accountable decision.</v>
+00:00:00.000 --> 00:00:02.268 line:88%
+<v Maya>Maya: Choose how to close each deviation with</v>
 
-00:00:04.482 --> 00:00:10.631
-<v Rowan>Rowan: Blindly applying the last code can undo incident containment. Blindly accepting what is live can turn a</v>
+00:00:02.268 --> 00:00:04.132 line:88%
+<v Maya>evidence and an accountable decision.</v>
 
-00:00:10.631 --> 00:00:12.720
+00:00:04.482 --> 00:00:07.101 line:88%
+<v Rowan>Rowan: Blindly applying the last code can undo</v>
+
+00:00:07.101 --> 00:00:09.606 line:88%
+<v Rowan>incident containment. Blindly accepting what</v>
+
+00:00:09.606 --> 00:00:10.631 line:88%
+<v Rowan>is live can turn a</v>
+
+00:00:10.631 --> 00:00:12.720 line:88%
 <v Rowan>temporary breach into the standard.</v>
 
-00:00:13.070 --> 00:00:18.243
-<v Rowan>Codify. Change versioned intent to represent an authorized live behavior.</v>
+00:00:13.070 --> 00:00:16.447 line:88%
+<v Rowan>Codify. Change versioned intent to represent an</v>
 
-00:00:18.593 --> 00:00:24.915
-<v Rowan>Preserve observed settings, recent change events and the current operating impact. Ask the service owner</v>
+00:00:16.447 --> 00:00:18.243 line:88%
+<v Rowan>authorized live behavior.</v>
 
-00:00:24.915 --> 00:00:30.871
-<v Rowan>whether the approved intent remains right. For codification, update the reviewed input or rule and</v>
+00:00:18.593 --> 00:00:21.568 line:88%
+<v Rowan>Preserve observed settings, recent change events</v>
 
-00:00:30.871 --> 00:00:33.363
+00:00:21.568 --> 00:00:23.613 line:88%
+<v Rowan>and the current operating impact.</v>
+
+00:00:23.613 --> 00:00:24.915 line:88%
+<v Rowan>Ask the service owner</v>
+
+00:00:24.915 --> 00:00:27.769 line:88%
+<v Rowan>whether the approved intent remains right. For</v>
+
+00:00:27.769 --> 00:00:29.258 line:88%
+<v Rowan>codification, update the</v>
+
+00:00:29.258 --> 00:00:30.871 line:88%
+<v Rowan>reviewed input or rule and</v>
+
+00:00:30.871 --> 00:00:33.363 line:88%
 <v Rowan>validate a new plan. For reversion, check</v>
 
-00:00:33.363 --> 00:00:36.455
-<v Rowan>dependencies and confirm the scope before applying.</v>
+00:00:33.363 --> 00:00:35.095 line:88%
+<v Rowan>dependencies and confirm the</v>
 
-00:00:36.805 --> 00:00:42.924
-<v Rowan>If neither is safe immediately, record an eligible scoped exception with controls, an owner and a</v>
+00:00:35.095 --> 00:00:36.455 line:88%
+<v Rowan>scope before applying.</v>
 
-00:00:42.924 --> 00:00:48.728
-<v Rowan>closure action. Verify the deciding property and runtime outcome before closing the finding.</v>
+00:00:36.805 --> 00:00:39.446 line:88%
+<v Rowan>If neither is safe immediately, record an</v>
 
-00:00:49.078 --> 00:00:52.037
-<v Maya>Maya: Write a clear closure criterion for a reverted setting.</v>
+00:00:39.446 --> 00:00:41.378 line:88%
+<v Rowan>eligible scoped exception with</v>
 
-00:00:52.387 --> 00:00:58.589
-<v Rowan>Rowan: Codify approved improvement. Keeps a useful finding in the normal workflow. Here's the trade-off. Can</v>
+00:00:41.378 --> 00:00:42.924 line:88%
+<v Rowan>controls, an owner and a</v>
 
-00:00:58.589 --> 00:01:04.853
-<v Rowan>legitimize a bad change if approval is shallow. When does it fit? The evidence supports new intent and</v>
+00:00:42.924 --> 00:00:45.986 line:88%
+<v Rowan>closure action. Verify the deciding property and</v>
 
-00:01:04.853 --> 00:01:06.819
+00:00:45.986 --> 00:00:48.728 line:88%
+<v Rowan>runtime outcome before closing the finding.</v>
+
+00:00:49.078 --> 00:00:51.100 line:88%
+<v Maya>Maya: Write a clear closure criterion for</v>
+
+00:00:51.100 --> 00:00:52.037 line:88%
+<v Maya>a reverted setting.</v>
+
+00:00:52.387 --> 00:00:54.903 line:88%
+<v Rowan>Rowan: Codify approved improvement. Keeps a</v>
+
+00:00:54.903 --> 00:00:57.536 line:88%
+<v Rowan>useful finding in the normal workflow. Here's</v>
+
+00:00:57.536 --> 00:00:58.589 line:88%
+<v Rowan>the trade-off. Can</v>
+
+00:00:58.589 --> 00:01:01.534 line:88%
+<v Rowan>legitimize a bad change if approval is shallow.</v>
+
+00:01:01.534 --> 00:01:03.413 line:88%
+<v Rowan>When does it fit? The evidence</v>
+
+00:01:03.413 --> 00:01:04.853 line:88%
+<v Rowan>supports new intent and</v>
+
+00:01:04.853 --> 00:01:06.819 line:88%
 <v Rowan>the authorized owner accepts it.</v>
 
-00:01:07.169 --> 00:01:13.736
-<v Rowan>Revert to the baseline. Restores reviewed behavior. Here's the trade-off. May undo a useful incident</v>
+00:01:07.169 --> 00:01:09.916 line:88%
+<v Rowan>Revert to the baseline. Restores reviewed</v>
 
-00:01:13.736 --> 00:01:20.566
-<v Rowan>mitigation or affect dependencies. When does it fit? The existing intent remains correct and recovery is</v>
+00:01:09.916 --> 00:01:12.262 line:88%
+<v Rowan>behavior. Here's the trade-off. May</v>
 
-00:01:20.566 --> 00:01:20.895
+00:01:12.262 --> 00:01:13.736 line:88%
+<v Rowan>undo a useful incident</v>
+
+00:01:13.736 --> 00:01:16.883 line:88%
+<v Rowan>mitigation or affect dependencies. When does it</v>
+
+00:01:16.883 --> 00:01:19.026 line:88%
+<v Rowan>fit? The existing intent remains</v>
+
+00:01:19.026 --> 00:01:20.566 line:88%
+<v Rowan>correct and recovery is</v>
+
+00:01:20.566 --> 00:01:20.895 line:88%
 <v Rowan>safe.</v>
 
-00:01:21.245 --> 00:01:27.702
-<v Rowan>Alder’s operator increased diagnostic retention to preserve incident evidence. The intended duration</v>
+00:01:21.245 --> 00:01:24.342 line:88%
+<v Rowan>Alder’s operator increased diagnostic retention</v>
 
-00:01:27.702 --> 00:01:34.095
-<v Rowan>still needs an accountable decision. If the new duration is authorized, the team updates the module</v>
+00:01:24.342 --> 00:01:26.318 line:88%
+<v Rowan>to preserve incident evidence.</v>
 
-00:01:34.095 --> 00:01:37.452
-<v Rowan>input and checks the plan. If it was needed only for</v>
+00:01:26.318 --> 00:01:27.702 line:88%
+<v Rowan>The intended duration</v>
 
-00:01:37.452 --> 00:01:42.393
-<v Rowan>evidence capture, they agree a protected export and time-bound return to standard.</v>
+00:01:27.702 --> 00:01:30.799 line:88%
+<v Rowan>still needs an accountable decision. If the new</v>
 
-00:01:42.943 --> 00:01:48.864
-<v Maya>Maya: A teammate applies a refresh-only plan and says the issue is resolved because state now records the new</v>
+00:01:30.799 --> 00:01:32.908 line:88%
+<v Rowan>duration is authorized, the team</v>
 
-00:01:48.864 --> 00:01:49.209
+00:01:32.908 --> 00:01:34.095 line:88%
+<v Rowan>updates the module</v>
+
+00:01:34.095 --> 00:01:36.201 line:88%
+<v Rowan>input and checks the plan. If it</v>
+
+00:01:36.201 --> 00:01:37.452 line:88%
+<v Rowan>was needed only for</v>
+
+00:01:37.452 --> 00:01:40.319 line:88%
+<v Rowan>evidence capture, they agree a protected export</v>
+
+00:01:40.319 --> 00:01:42.393 line:88%
+<v Rowan>and time-bound return to standard.</v>
+
+00:01:42.943 --> 00:01:45.599 line:88%
+<v Maya>Maya: A teammate applies a refresh-only plan and</v>
+
+00:01:45.599 --> 00:01:47.812 line:88%
+<v Maya>says the issue is resolved because state</v>
+
+00:01:47.812 --> 00:01:48.864 line:88%
+<v Maya>now records the new</v>
+
+00:01:48.864 --> 00:01:49.209 line:88%
 <v Maya>value.</v>
 
-00:01:49.559 --> 00:01:51.017
+00:01:49.559 --> 00:01:51.017 line:88%
 <v Maya>What still needs a decision?</v>
 
-00:01:55.517 --> 00:02:02.366
-<v Rowan>Rowan: Refresh-only reconciles Terraform’s recorded observations. It does not change the desired configuration</v>
+00:01:55.517 --> 00:01:58.180 line:88%
+<v Rowan>Rowan: Refresh-only reconciles Terraform’s</v>
 
-00:02:02.366 --> 00:02:09.281
-<v Rowan>or authorize the behavior. Decide whether to codify, revert or record an exception and verify the result</v>
+00:01:58.180 --> 00:02:01.034 line:88%
+<v Rowan>recorded observations. It does not change the</v>
 
-00:02:09.281 --> 00:02:10.212
+00:02:01.034 --> 00:02:02.366 line:88%
+<v Rowan>desired configuration</v>
+
+00:02:02.366 --> 00:02:05.349 line:88%
+<v Rowan>or authorize the behavior. Decide whether to</v>
+
+00:02:05.349 --> 00:02:07.858 line:88%
+<v Rowan>codify, revert or record an exception</v>
+
+00:02:07.858 --> 00:02:09.281 line:88%
+<v Rowan>and verify the result</v>
+
+00:02:09.281 --> 00:02:10.212 line:88%
 <v Rowan>independently.</v>
 
-00:02:10.562 --> 00:02:14.872
-<v Maya>Maya: An exception expires and the old workaround is still active. What should happen?</v>
+00:02:10.562 --> 00:02:12.489 line:88%
+<v Maya>Maya: An exception expires and the old</v>
 
-00:02:15.222 --> 00:02:21.568
-<v Rowan>Rowan: Follow the documented expiry action or escalate immediately to the accountable owner. Do not silently</v>
+00:02:12.489 --> 00:02:14.872 line:88%
+<v Maya>workaround is still active. What should happen?</v>
 
-00:02:21.568 --> 00:02:22.950
+00:02:15.222 --> 00:02:17.916 line:88%
+<v Rowan>Rowan: Follow the documented expiry action or</v>
+
+00:02:17.916 --> 00:02:20.251 line:88%
+<v Rowan>escalate immediately to the accountable</v>
+
+00:02:20.251 --> 00:02:21.568 line:88%
+<v Rowan>owner. Do not silently</v>
+
+00:02:21.568 --> 00:02:22.950 line:88%
 <v Rowan>extend the permission.</v>
 
-00:02:23.300 --> 00:02:26.444
+00:02:23.300 --> 00:02:26.444 line:88%
 <v Rowan>First establish the cause and expected behavior.</v>
 
-00:02:26.794 --> 00:02:30.796
-<v Maya>Maya: Explain why knowing what changed is different from agreeing that it should stay.</v>
+00:02:26.794 --> 00:02:28.724 line:88%
+<v Maya>Maya: Explain why knowing what changed is</v>
+
+00:02:28.724 --> 00:02:30.796 line:88%
+<v Maya>different from agreeing that it should stay.</v>

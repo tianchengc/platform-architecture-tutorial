@@ -560,9 +560,9 @@
       ],
       "tradeoffs": [
         {
-          "option": "Always-on reserved capacity",
-          "benefit": "Predictable headroom and recovery readiness",
-          "cost": "Potential low utilisation or sunk commitment",
+          "option": "Provisioned standby capacity",
+          "benefit": "Running standby resources provide measured recovery headroom. A billing discount does not provision capacity.",
+          "cost": "Recurring cost for resources that may sit idle",
           "when": "When measured recovery or latency needs a fixed floor"
         },
         {

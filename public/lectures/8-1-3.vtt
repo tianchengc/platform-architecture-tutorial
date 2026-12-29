@@ -1,85 +1,181 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.025
-<v Maya>Maya: Build a service review around customer impact and improvement evidence.</v>
+00:00:00.000 --> 00:00:02.909 line:88%
+<v Maya>Maya: Build a service review around customer</v>
 
-00:00:05.375 --> 00:00:12.850
-<v Rowan>Rowan: Different data sources and exclusions can turn identical user experience into conflicting reports.</v>
+00:00:02.909 --> 00:00:05.025 line:88%
+<v Maya>impact and improvement evidence.</v>
 
-00:00:13.200 --> 00:00:20.350
-<v Rowan>KPI. Key performance indicator. A measure used to track service objectives or performance.</v>
+00:00:05.375 --> 00:00:08.858 line:88%
+<v Rowan>Rowan: Different data sources and exclusions can</v>
 
-00:00:20.700 --> 00:00:28.500
-<v Rowan>Specify customer-side data, success criteria and an agreed clock/window. Report missing measurements and</v>
+00:00:08.858 --> 00:00:11.399 line:88%
+<v Rowan>turn identical user experience into</v>
 
-00:00:28.500 --> 00:00:35.775
-<v Rowan>exclusions explicitly. Divide good requests by eligible requests and show sample size and trends.</v>
+00:00:11.399 --> 00:00:12.850 line:88%
+<v Rowan>conflicting reports.</v>
 
-00:00:35.775 --> 00:00:39.525
-<v Rowan>Reconcile supplier telemetry where results differ,</v>
+00:00:13.200 --> 00:00:16.896 line:88%
+<v Rowan>KPI. Key performance indicator. A measure used</v>
 
-00:00:39.525 --> 00:00:45.300
-<v Rowan>then agree root-cause actions, owners, deadlines and how to prove improvement.</v>
+00:00:16.896 --> 00:00:20.350 line:88%
+<v Rowan>to track service objectives or performance.</v>
 
-00:00:45.650 --> 00:00:48.275
+00:00:20.700 --> 00:00:24.371 line:88%
+<v Rowan>Specify customer-side data, success criteria and</v>
+
+00:00:24.371 --> 00:00:26.665 line:88%
+<v Rowan>an agreed clock/window. Report</v>
+
+00:00:26.665 --> 00:00:28.500 line:88%
+<v Rowan>missing measurements and</v>
+
+00:00:28.500 --> 00:00:32.023 line:88%
+<v Rowan>exclusions explicitly. Divide good requests by</v>
+
+00:00:32.023 --> 00:00:34.014 line:88%
+<v Rowan>eligible requests and show</v>
+
+00:00:34.014 --> 00:00:35.775 line:88%
+<v Rowan>sample size and trends.</v>
+
+00:00:35.775 --> 00:00:37.918 line:88%
+<v Rowan>Reconcile supplier telemetry</v>
+
+00:00:37.918 --> 00:00:39.525 line:88%
+<v Rowan>where results differ,</v>
+
+00:00:39.525 --> 00:00:43.125 line:88%
+<v Rowan>then agree root-cause actions, owners, deadlines</v>
+
+00:00:43.125 --> 00:00:45.300 line:88%
+<v Rowan>and how to prove improvement.</v>
+
+00:00:45.650 --> 00:00:48.275 line:88%
 <v Maya>Maya: What goes in a monthly review action?</v>
 
-00:00:48.625 --> 00:00:55.829
-<v Rowan>Rowan: Request-success KPI. Reflects customer transaction attempts. Here's the trade-off. Can hide quiet</v>
+00:00:48.625 --> 00:00:51.803 line:88%
+<v Rowan>Rowan: Request-success KPI. Reflects customer</v>
 
-00:00:55.829 --> 00:01:03.032
-<v Rowan>periods and affected cohorts. When does it fit? For request-serving applications with trustworthy</v>
+00:00:51.803 --> 00:00:54.063 line:88%
+<v Rowan>transaction attempts. Here's the</v>
 
-00:01:03.032 --> 00:01:03.775
+00:00:54.063 --> 00:00:55.829 line:88%
+<v Rowan>trade-off. Can hide quiet</v>
+
+00:00:55.829 --> 00:00:59.393 line:88%
+<v Rowan>periods and affected cohorts. When does it fit?</v>
+
+00:00:59.393 --> 00:01:00.833 line:88%
+<v Rowan>For request-serving</v>
+
+00:01:00.833 --> 00:01:03.032 line:88%
+<v Rowan>applications with trustworthy</v>
+
+00:01:03.032 --> 00:01:03.775 line:88%
 <v Rowan>telemetry.</v>
 
-00:01:04.125 --> 00:01:11.616
-<v Rowan>Synthetic availability probes. Offer consistent coverage at low traffic. Here's the trade-off. Can miss</v>
+00:01:04.125 --> 00:01:07.611 line:88%
+<v Rowan>Synthetic availability probes. Offer consistent</v>
 
-00:01:11.616 --> 00:01:18.961
-<v Rowan>customer routes or workload effects. When does it fit? As complementary evidence for reachability and</v>
+00:01:07.611 --> 00:01:10.207 line:88%
+<v Rowan>coverage at low traffic. Here's the</v>
 
-00:01:18.961 --> 00:01:20.125
+00:01:10.207 --> 00:01:11.616 line:88%
+<v Rowan>trade-off. Can miss</v>
+
+00:01:11.616 --> 00:01:15.029 line:88%
+<v Rowan>customer routes or workload effects. When does</v>
+
+00:01:15.029 --> 00:01:17.477 line:88%
+<v Rowan>it fit? As complementary evidence</v>
+
+00:01:17.477 --> 00:01:18.961 line:88%
+<v Rowan>for reachability and</v>
+
+00:01:18.961 --> 00:01:20.125 line:88%
 <v Rowan>early detection.</v>
 
-00:01:20.475 --> 00:01:30.868
-<v Rowan>Alder sees 498,900 successes in 500,000 eligible March requests. The ratio is 99.78%, below a synthetic</v>
+00:01:20.475 --> 00:01:25.414 line:88%
+<v Rowan>Alder sees 498,900 successes in 500,000 eligible</v>
 
-00:01:30.868 --> 00:01:41.363
-<v Rowan>99.9% monthly commitment. Partition evidence by site and customer cohort, open an improvement action and</v>
+00:01:25.414 --> 00:01:28.296 line:88%
+<v Rowan>March requests. The ratio is</v>
 
-00:01:41.363 --> 00:01:45.500
+00:01:28.296 --> 00:01:30.868 line:88%
+<v Rowan>99.78%, below a synthetic</v>
+
+00:01:30.868 --> 00:01:35.704 line:88%
+<v Rowan>99.9% monthly commitment. Partition evidence by</v>
+
+00:01:35.704 --> 00:01:39.099 line:88%
+<v Rowan>site and customer cohort, open an</v>
+
+00:01:39.099 --> 00:01:41.363 line:88%
+<v Rowan>improvement action and</v>
+
+00:01:41.363 --> 00:01:45.500 line:88%
 <v Rowan>apply the agreed remedy process using the</v>
 
-00:01:45.500 --> 00:01:47.600
+00:01:45.500 --> 00:01:47.600 line:88%
 <v Rowan>actual contract.</v>
 
-00:01:48.150 --> 00:01:54.325
-<v Maya>Maya: The supplier reports green availability while authenticated users show repeated failures.</v>
+00:01:48.150 --> 00:01:51.138 line:88%
+<v Maya>Maya: The supplier reports green availability</v>
 
-00:01:54.675 --> 00:02:01.493
-<v Maya>What would you do? Reconcile endpoint, cohort, disputed exclusions and missing intervals using agreed</v>
+00:01:51.138 --> 00:01:53.130 line:88%
+<v Maya>while authenticated users show</v>
 
-00:02:01.493 --> 00:02:02.100
-<v Maya>raw data.</v>
+00:01:53.130 --> 00:01:54.325 line:88%
+<v Maya>repeated failures.</v>
 
-00:02:06.600 --> 00:02:13.596
-<v Rowan>Rowan: Trend the customer result and retest the fix at the affected boundary. Document the remedy and</v>
+00:01:54.675 --> 00:01:56.979 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:13.596 --> 00:02:16.350
+00:01:56.979 --> 00:01:58.057 line:88%
+<v Maya>justify your decision?</v>
+
+00:02:02.557 --> 00:02:05.297 line:88%
+<v Rowan>Rowan: Reconcile endpoint, cohort, disputed</v>
+
+00:02:05.297 --> 00:02:07.337 line:88%
+<v Rowan>exclusions and missing intervals</v>
+
+00:02:07.337 --> 00:02:08.739 line:88%
+<v Rowan>using agreed raw data.</v>
+
+00:02:09.089 --> 00:02:12.625 line:88%
+<v Rowan>Trend the customer result and retest the fix at</v>
+
+00:02:12.625 --> 00:02:16.085 line:88%
+<v Rowan>the affected boundary. Document the remedy and</v>
+
+00:02:16.085 --> 00:02:18.839 line:88%
 <v Rowan>investigation as separate activities.</v>
 
-00:02:16.700 --> 00:02:19.350
+00:02:19.189 --> 00:02:21.839 line:88%
 <v Maya>Maya: What if probes were disabled for an hour?</v>
 
-00:02:19.700 --> 00:02:27.108
-<v Rowan>Rowan: Surface missing coverage and apply the stated fallback or dispute rule. Do not silently count missing</v>
+00:02:22.189 --> 00:02:25.334 line:88%
+<v Rowan>Rowan: Surface missing coverage and apply the</v>
 
-00:02:27.108 --> 00:02:28.575
+00:02:25.334 --> 00:02:28.059 line:88%
+<v Rowan>stated fallback or dispute rule. Do not</v>
+
+00:02:28.059 --> 00:02:29.597 line:88%
+<v Rowan>silently count missing</v>
+
+00:02:29.597 --> 00:02:31.064 line:88%
 <v Rowan>evidence as healthy.</v>
 
-00:02:28.925 --> 00:02:33.450
-<v Rowan>Define the numerator, denominator and reporting window.</v>
+00:02:31.414 --> 00:02:34.179 line:88%
+<v Rowan>Define the numerator, denominator</v>
 
-00:02:33.800 --> 00:02:39.575
-<v Maya>Maya: Explain the 99.78% result and what you would ask for in a review.</v>
+00:02:34.179 --> 00:02:35.939 line:88%
+<v Rowan>and reporting window.</v>
+
+00:02:36.289 --> 00:02:39.919 line:88%
+<v Maya>Maya: Explain the 99.78% result and what you</v>
+
+00:02:39.919 --> 00:02:42.064 line:88%
+<v Maya>would ask for in a review.</v>

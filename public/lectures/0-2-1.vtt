@@ -1,88 +1,190 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.417
-<v Maya>Maya: Practise responses that show a concrete contribution, evidence that changed your view, a low-risk</v>
+00:00:00.000 --> 00:00:02.859 line:88%
+<v Maya>Maya: Practise responses that show a concrete</v>
 
-00:00:06.417 --> 00:00:08.600
+00:00:02.859 --> 00:00:05.083 line:88%
+<v Maya>contribution, evidence that changed</v>
+
+00:00:05.083 --> 00:00:06.417 line:88%
+<v Maya>your view, a low-risk</v>
+
+00:00:06.417 --> 00:00:08.600 line:88%
 <v Maya>action, and a measurable outcome.</v>
 
-00:00:08.950 --> 00:00:16.411
-<v Rowan>Rowan: Follow-up questions test whether others can inspect and correct a design when the initial explanation is</v>
+00:00:08.950 --> 00:00:12.099 line:88%
+<v Rowan>Rowan: Follow-up questions test whether others</v>
 
-00:00:16.411 --> 00:00:17.200
+00:00:12.099 --> 00:00:14.905 line:88%
+<v Rowan>can inspect and correct a design when the</v>
+
+00:00:14.905 --> 00:00:16.411 line:88%
+<v Rowan>initial explanation is</v>
+
+00:00:16.411 --> 00:00:17.200 line:88%
 <v Rowan>incomplete.</v>
 
-00:00:17.550 --> 00:00:25.552
-<v Rowan>Personal verification. An identifiable check you performed or reviewed, with the operation, result, and</v>
+00:00:17.550 --> 00:00:21.353 line:88%
+<v Rowan>Personal verification. An identifiable check you</v>
 
-00:00:25.552 --> 00:00:26.950
+00:00:21.353 --> 00:00:23.809 line:88%
+<v Rowan>performed or reviewed, with the</v>
+
+00:00:23.809 --> 00:00:25.552 line:88%
+<v Rowan>operation, result, and</v>
+
+00:00:25.552 --> 00:00:26.950 line:88%
 <v Rowan>evidence location.</v>
 
-00:00:27.300 --> 00:00:34.788
-<v Rowan>Use separate answers. “I reproduced two staged timeouts” shows verification. “The app-only gate stayed</v>
+00:00:27.300 --> 00:00:30.744 line:88%
+<v Rowan>Use separate answers. “I reproduced two staged</v>
 
-00:00:34.788 --> 00:00:42.275
-<v Rowan>healthy during failures” changes the comparison. “Limit trial to East staged promotion” defines scope.</v>
+00:00:30.744 --> 00:00:33.290 line:88%
+<v Rowan>timeouts” shows verification. “The</v>
 
-00:00:42.625 --> 00:00:49.857
-<v Rowan>“Catch each scripted fault and pause promotion while keeping the healthy control path successful” is a</v>
+00:00:33.290 --> 00:00:34.788 line:88%
+<v Rowan>app-only gate stayed</v>
 
-00:00:49.857 --> 00:00:51.700
+00:00:34.788 --> 00:00:38.382 line:88%
+<v Rowan>healthy during failures” changes the comparison.</v>
+
+00:00:38.382 --> 00:00:40.403 line:88%
+<v Rowan>“Limit trial to East staged</v>
+
+00:00:40.403 --> 00:00:42.275 line:88%
+<v Rowan>promotion” defines scope.</v>
+
+00:00:42.625 --> 00:00:45.952 line:88%
+<v Rowan>“Catch each scripted fault and pause promotion</v>
+
+00:00:45.952 --> 00:00:48.338 line:88%
+<v Rowan>while keeping the healthy control</v>
+
+00:00:48.338 --> 00:00:49.857 line:88%
+<v Rowan>path successful” is a</v>
+
+00:00:49.857 --> 00:00:51.700 line:88%
 <v Rowan>measurable pass criterion.</v>
 
-00:00:52.050 --> 00:00:55.575
-<v Maya>Maya: How would you design a useful healthy-control test?</v>
+00:00:52.050 --> 00:00:54.253 line:88%
+<v Maya>Maya: How would you design a useful</v>
 
-00:00:55.925 --> 00:01:03.131
-<v Rowan>Rowan: Live answer with one example. Shows ownership and reasoning quickly. Here's the trade-off. May need a</v>
+00:00:54.253 --> 00:00:55.575 line:88%
+<v Maya>healthy-control test?</v>
 
-00:01:03.131 --> 00:01:08.625
-<v Rowan>link or transcript for audit. When does it fit? During an interactive review.</v>
+00:00:55.925 --> 00:00:58.780 line:88%
+<v Rowan>Rowan: Live answer with one example. Shows</v>
 
-00:01:08.975 --> 00:01:15.849
-<v Rowan>Trade-off matrix and trial evidence. Supports detailed inspection and repeated review. Here's the</v>
+00:00:58.780 --> 00:01:01.704 line:88%
+<v Rowan>ownership and reasoning quickly. Here's the</v>
 
-00:01:15.849 --> 00:01:22.794
-<v Rowan>trade-off. Needs preparation and current artifact ownership. When does it fit? For a decision with</v>
+00:01:01.704 --> 00:01:03.131 line:88%
+<v Rowan>trade-off. May need a</v>
 
-00:01:22.794 --> 00:01:25.700
+00:01:03.131 --> 00:01:06.529 line:88%
+<v Rowan>link or transcript for audit. When does it fit?</v>
+
+00:01:06.529 --> 00:01:08.625 line:88%
+<v Rowan>During an interactive review.</v>
+
+00:01:08.975 --> 00:01:12.231 line:88%
+<v Rowan>Trade-off matrix and trial evidence. Supports</v>
+
+00:01:12.231 --> 00:01:14.547 line:88%
+<v Rowan>detailed inspection and repeated</v>
+
+00:01:14.547 --> 00:01:15.849 line:88%
+<v Rowan>review. Here's the</v>
+
+00:01:15.849 --> 00:01:18.743 line:88%
+<v Rowan>trade-off. Needs preparation and current</v>
+
+00:01:18.743 --> 00:01:21.420 line:88%
+<v Rowan>artifact ownership. When does it fit?</v>
+
+00:01:21.420 --> 00:01:22.794 line:88%
+<v Rowan>For a decision with</v>
+
+00:01:22.794 --> 00:01:25.700 line:88%
 <v Rowan>significant maintenance or failure costs.</v>
 
-00:01:26.050 --> 00:01:32.312
-<v Rowan>When asked what would change my view, I would say repeated false pauses or missed faults in</v>
+00:01:26.050 --> 00:01:29.181 line:88%
+<v Rowan>When asked what would change my view, I would</v>
 
-00:01:32.312 --> 00:01:39.124
-<v Rowan>representative staged checks would cause me to revisit the two-failure threshold and test different</v>
+00:01:29.181 --> 00:01:32.312 line:88%
+<v Rowan>say repeated false pauses or missed faults in</v>
 
-00:01:39.124 --> 00:01:40.225
+00:01:32.312 --> 00:01:35.542 line:88%
+<v Rowan>representative staged checks would cause me to</v>
+
+00:01:35.542 --> 00:01:37.860 line:88%
+<v Rowan>revisit the two-failure threshold</v>
+
+00:01:37.860 --> 00:01:39.124 line:88%
+<v Rowan>and test different</v>
+
+00:01:39.124 --> 00:01:40.225 line:88%
 <v Rowan>guard placement.</v>
 
-00:01:40.775 --> 00:01:45.400
-<v Maya>Maya: A presenter answers every question by repeating “we use monitoring.”</v>
+00:01:40.775 --> 00:01:43.499 line:88%
+<v Maya>Maya: A presenter answers every question by</v>
 
-00:01:45.750 --> 00:01:51.875
-<v Maya>What would you do? Identify exactly which test they ran, what changed their choice, and what they can</v>
+00:01:43.499 --> 00:01:45.400 line:88%
+<v Maya>repeating “we use monitoring.”</v>
 
-00:01:51.875 --> 00:01:52.300
-<v Maya>revert.</v>
+00:01:45.750 --> 00:01:48.054 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:01:56.800 --> 00:02:03.875
-<v Rowan>Rowan: The review surfaces a case-specific mechanism, and the owner can approve the next pause condition.</v>
+00:01:48.054 --> 00:01:49.132 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:04.225 --> 00:02:07.850
-<v Maya>Maya: What if the preferred trial has no tested reversal?</v>
+00:01:53.632 --> 00:01:56.026 line:88%
+<v Rowan>Rowan: Identify exactly which test they ran,</v>
 
-00:02:08.200 --> 00:02:16.323
-<v Rowan>Rowan: Pause or redesign the trial with bounded scope and a validated reversal mechanism before relying on its</v>
+00:01:56.026 --> 00:01:57.657 line:88%
+<v Rowan>what changed their choice, and</v>
 
-00:02:16.323 --> 00:02:16.875
+00:01:57.657 --> 00:01:58.800 line:88%
+<v Rowan>what they can revert.</v>
+
+00:01:59.150 --> 00:02:02.540 line:88%
+<v Rowan>The review surfaces a case-specific mechanism,</v>
+
+00:02:02.540 --> 00:02:04.677 line:88%
+<v Rowan>and the owner can approve the</v>
+
+00:02:04.677 --> 00:02:06.225 line:88%
+<v Rowan>next pause condition.</v>
+
+00:02:06.575 --> 00:02:08.970 line:88%
+<v Maya>Maya: What if the preferred trial has</v>
+
+00:02:08.970 --> 00:02:10.200 line:88%
+<v Maya>no tested reversal?</v>
+
+00:02:10.550 --> 00:02:14.085 line:88%
+<v Rowan>Rowan: Pause or redesign the trial with bounded</v>
+
+00:02:14.085 --> 00:02:17.093 line:88%
+<v Rowan>scope and a validated reversal mechanism</v>
+
+00:02:17.093 --> 00:02:18.673 line:88%
+<v Rowan>before relying on its</v>
+
+00:02:18.673 --> 00:02:19.225 line:88%
 <v Rowan>safety.</v>
 
-00:02:17.225 --> 00:02:20.900
+00:02:19.575 --> 00:02:23.250 line:88%
 <v Rowan>Describe your verification action and result.</v>
 
-00:02:21.250 --> 00:02:27.692
-<v Maya>Maya: Lead with an observation or bounded action, then add the trade-off and evidence only as far as the</v>
+00:02:23.600 --> 00:02:26.189 line:88%
+<v Maya>Maya: Lead with an observation or bounded</v>
 
-00:02:27.692 --> 00:02:28.875
+00:02:26.189 --> 00:02:28.905 line:88%
+<v Maya>action, then add the trade-off and evidence</v>
+
+00:02:28.905 --> 00:02:30.042 line:88%
+<v Maya>only as far as the</v>
+
+00:02:30.042 --> 00:02:31.225 line:88%
 <v Maya>question requires.</v>

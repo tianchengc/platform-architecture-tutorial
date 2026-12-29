@@ -1,79 +1,172 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.045
-<v Maya>Maya: Trace a synthetic catalog and pipeline through consumer experience, authorization, verification, and</v>
+00:00:00.000 --> 00:00:02.981 line:88%
+<v Maya>Maya: Trace a synthetic catalog and pipeline</v>
 
-00:00:07.045 --> 00:00:07.750
+00:00:02.981 --> 00:00:04.878 line:88%
+<v Maya>through consumer experience,</v>
+
+00:00:04.878 --> 00:00:07.045 line:88%
+<v Maya>authorization, verification, and</v>
+
+00:00:07.045 --> 00:00:07.750 line:88%
 <v Maya>operation.</v>
 
-00:00:08.100 --> 00:00:15.431
-<v Rowan>Rowan: A catalog can improve discovery without providing an approved, verified way to create and run a</v>
+00:00:08.100 --> 00:00:11.472 line:88%
+<v Rowan>Rowan: A catalog can improve discovery without</v>
 
-00:00:15.431 --> 00:00:16.125
+00:00:11.472 --> 00:00:14.038 line:88%
+<v Rowan>providing an approved, verified way</v>
+
+00:00:14.038 --> 00:00:15.431 line:88%
+<v Rowan>to create and run a</v>
+
+00:00:15.431 --> 00:00:16.125 line:88%
 <v Rowan>workload.</v>
 
-00:00:16.475 --> 00:00:23.575
-<v Rowan>Service catalog. Discoverable information about supported capabilities, owners and requests.</v>
+00:00:16.475 --> 00:00:20.142 line:88%
+<v Rowan>Service catalog. Discoverable information about</v>
 
-00:00:23.925 --> 00:00:31.746
-<v Rowan>Alder’s catalog shows service ownership. A request workflow takes scope and a pipeline checks policy and</v>
+00:00:20.142 --> 00:00:23.575 line:88%
+<v Rowan>supported capabilities, owners and requests.</v>
 
-00:00:31.746 --> 00:00:39.492
-<v Rowan>permissions. A readiness test verifies access. Map each step to a responsible owner and distinguish the</v>
+00:00:23.925 --> 00:00:27.145 line:88%
+<v Rowan>Alder’s catalog shows service ownership. A</v>
 
-00:00:39.492 --> 00:00:42.500
+00:00:27.145 --> 00:00:29.752 line:88%
+<v Rowan>request workflow takes scope and a</v>
+
+00:00:29.752 --> 00:00:31.746 line:88%
+<v Rowan>pipeline checks policy and</v>
+
+00:00:31.746 --> 00:00:35.274 line:88%
+<v Rowan>permissions. A readiness test verifies access.</v>
+
+00:00:35.274 --> 00:00:38.035 line:88%
+<v Rowan>Map each step to a responsible owner</v>
+
+00:00:38.035 --> 00:00:39.492 line:88%
+<v Rowan>and distinguish the</v>
+
+00:00:39.492 --> 00:00:42.500 line:88%
 <v Rowan>UI’s task acceptance from the operator’s</v>
 
-00:00:42.500 --> 00:00:44.350
+00:00:42.500 --> 00:00:44.350 line:88%
 <v Rowan>proven handoff.</v>
 
-00:00:44.700 --> 00:00:48.100
-<v Maya>Maya: How would you explain a tool contribution honestly?</v>
+00:00:44.700 --> 00:00:46.764 line:88%
+<v Maya>Maya: How would you explain a tool</v>
 
-00:00:48.450 --> 00:00:55.961
-<v Rowan>Rowan: Integrate familiar tools. Preserves known ownership and reduces migration. Here's the trade-off. Needs</v>
+00:00:46.764 --> 00:00:48.100 line:88%
+<v Maya>contribution honestly?</v>
 
-00:00:55.961 --> 00:01:03.251
-<v Rowan>stable handoff contracts and evidence. When does it fit? With well-understood catalog, pipeline and</v>
+00:00:48.450 --> 00:00:51.819 line:88%
+<v Rowan>Rowan: Integrate familiar tools. Preserves known</v>
 
-00:01:03.251 --> 00:01:04.650
+00:00:51.819 --> 00:00:54.557 line:88%
+<v Rowan>ownership and reduces migration. Here's</v>
+
+00:00:54.557 --> 00:00:55.961 line:88%
+<v Rowan>the trade-off. Needs</v>
+
+00:00:55.961 --> 00:00:59.568 line:88%
+<v Rowan>stable handoff contracts and evidence. When does</v>
+
+00:00:59.568 --> 00:01:01.673 line:88%
+<v Rowan>it fit? With well-understood</v>
+
+00:01:01.673 --> 00:01:03.251 line:88%
+<v Rowan>catalog, pipeline and</v>
+
+00:01:03.251 --> 00:01:04.650 line:88%
 <v Rowan>support boundaries.</v>
 
-00:01:05.000 --> 00:01:12.270
-<v Rowan>Unify interfaces. Can simplify common consumer entry points. Here's the trade-off. Can increase</v>
+00:01:05.000 --> 00:01:08.557 line:88%
+<v Rowan>Unify interfaces. Can simplify common consumer</v>
 
-00:01:12.270 --> 00:01:20.075
-<v Rowan>migration and still leave ownership gaps. When does it fit? When fragmentation is a measured obstacle.</v>
+00:01:08.557 --> 00:01:12.270 line:88%
+<v Rowan>entry points. Here's the trade-off. Can increase</v>
 
-00:01:20.425 --> 00:01:27.315
-<v Rowan>The catalog displays the target and owner. The scoped pipeline holds deployment permission, and a</v>
+00:01:12.270 --> 00:01:15.860 line:88%
+<v Rowan>migration and still leave ownership gaps. When</v>
 
-00:01:27.315 --> 00:01:34.561
-<v Rowan>readiness check confirms access. Label each step rather than calling the catalog itself a provisioning</v>
+00:01:15.860 --> 00:01:18.670 line:88%
+<v Rowan>does it fit? When fragmentation is a</v>
 
-00:01:34.561 --> 00:01:35.200
+00:01:18.670 --> 00:01:20.075 line:88%
+<v Rowan>measured obstacle.</v>
+
+00:01:20.425 --> 00:01:23.761 line:88%
+<v Rowan>The catalog displays the target and owner. The</v>
+
+00:01:23.761 --> 00:01:25.284 line:88%
+<v Rowan>scoped pipeline holds</v>
+
+00:01:25.284 --> 00:01:27.315 line:88%
+<v Rowan>deployment permission, and a</v>
+
+00:01:27.315 --> 00:01:30.793 line:88%
+<v Rowan>readiness check confirms access. Label each step</v>
+
+00:01:30.793 --> 00:01:33.039 line:88%
+<v Rowan>rather than calling the catalog</v>
+
+00:01:33.039 --> 00:01:34.561 line:88%
+<v Rowan>itself a provisioning</v>
+
+00:01:34.561 --> 00:01:35.200 line:88%
 <v Rowan>platform.</v>
 
-00:01:35.750 --> 00:01:39.500
-<v Maya>Maya: A success banner appears before provisioning checks run.</v>
+00:01:35.750 --> 00:01:38.025 line:88%
+<v Maya>Maya: A success banner appears before</v>
 
-00:01:39.850 --> 00:01:46.325
-<v Maya>What would you do? Separate accepted, provisioning, verified, and failed statuses with next actions.</v>
+00:01:38.025 --> 00:01:39.500 line:88%
+<v Maya>provisioning checks run.</v>
 
-00:01:50.825 --> 00:01:56.200
-<v Rowan>Rowan: The consumer gets accurate state and knows who to contact at each boundary.</v>
+00:01:39.850 --> 00:01:42.154 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:01:56.550 --> 00:02:00.425
-<v Maya>Maya: A vendor offers a replacement catalog. What matters?</v>
+00:01:42.154 --> 00:01:43.232 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:00.775 --> 00:02:08.500
-<v Rowan>Rowan: Consumer outcomes, integration, scope boundaries, maintenance cost, migration and evidence retention.</v>
+00:01:47.732 --> 00:01:50.000 line:88%
+<v Rowan>Rowan: Separate accepted, provisioning,</v>
 
-00:02:08.850 --> 00:02:12.900
+00:01:50.000 --> 00:01:52.791 line:88%
+<v Rowan>verified, and failed statuses with next actions.</v>
+
+00:01:53.141 --> 00:01:56.483 line:88%
+<v Rowan>The consumer gets accurate state and knows who</v>
+
+00:01:56.483 --> 00:01:58.516 line:88%
+<v Rowan>to contact at each boundary.</v>
+
+00:01:58.866 --> 00:02:01.246 line:88%
+<v Maya>Maya: A vendor offers a replacement</v>
+
+00:02:01.246 --> 00:02:02.741 line:88%
+<v Maya>catalog. What matters?</v>
+
+00:02:03.091 --> 00:02:06.298 line:88%
+<v Rowan>Rowan: Consumer outcomes, integration, scope</v>
+
+00:02:06.298 --> 00:02:09.432 line:88%
+<v Rowan>boundaries, maintenance cost, migration and</v>
+
+00:02:09.432 --> 00:02:10.816 line:88%
+<v Rowan>evidence retention.</v>
+
+00:02:11.166 --> 00:02:15.216 line:88%
 <v Rowan>Start from a consumer job and owned capability.</v>
 
-00:02:13.250 --> 00:02:19.774
-<v Maya>Maya: Explain who starts the workflow, where the control is enforced, and how the consumer knows the service</v>
+00:02:15.566 --> 00:02:18.521 line:88%
+<v Maya>Maya: Explain who starts the workflow, where the</v>
 
-00:02:19.774 --> 00:02:20.350
+00:02:18.521 --> 00:02:20.490 line:88%
+<v Maya>control is enforced, and how the</v>
+
+00:02:20.490 --> 00:02:22.091 line:88%
+<v Maya>consumer knows the service</v>
+
+00:02:22.091 --> 00:02:22.666 line:88%
 <v Maya>is ready.</v>

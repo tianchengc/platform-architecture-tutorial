@@ -1,88 +1,193 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.000
-<v Maya>Maya: Distinguish backups, replicas and snapshots using a recovery timeline.</v>
+00:00:00.000 --> 00:00:02.600 line:88%
+<v Maya>Maya: Distinguish backups, replicas and</v>
 
-00:00:05.350 --> 00:00:13.032
-<v Rowan>Rowan: A mirrored deletion can close two access paths at once. An independent restore proves whether a valid</v>
+00:00:02.600 --> 00:00:05.000 line:88%
+<v Maya>snapshots using a recovery timeline.</v>
 
-00:00:13.032 --> 00:00:16.075
+00:00:05.350 --> 00:00:08.756 line:88%
+<v Rowan>Rowan: A mirrored deletion can close two access</v>
+
+00:00:08.756 --> 00:00:11.438 line:88%
+<v Rowan>paths at once. An independent restore</v>
+
+00:00:11.438 --> 00:00:13.032 line:88%
+<v Rowan>proves whether a valid</v>
+
+00:00:13.032 --> 00:00:16.075 line:88%
 <v Rowan>copy exists and how long recovery takes.</v>
 
-00:00:16.425 --> 00:00:24.538
-<v Rowan>Recovery point objective (RPO). The maximum acceptable amount of data loss measured in time for the</v>
+00:00:16.425 --> 00:00:20.021 line:88%
+<v Rowan>Recovery point objective (RPO). The maximum</v>
 
-00:00:24.538 --> 00:00:25.275
+00:00:20.021 --> 00:00:22.530 line:88%
+<v Rowan>acceptable amount of data loss</v>
+
+00:00:22.530 --> 00:00:24.538 line:88%
+<v Rowan>measured in time for the</v>
+
+00:00:24.538 --> 00:00:25.275 line:88%
 <v Rowan>scenario.</v>
 
-00:00:25.625 --> 00:00:33.011
-<v Rowan>Match the mechanism to the loss. Replication can support failover when a site goes offline, but it can</v>
+00:00:25.625 --> 00:00:29.170 line:88%
+<v Rowan>Match the mechanism to the loss. Replication can</v>
 
-00:00:33.011 --> 00:00:40.324
-<v Rowan>also carry the same corrupt write. A point-in-time snapshot can help undo an error if it predates the</v>
+00:00:29.170 --> 00:00:31.608 line:88%
+<v Rowan>support failover when a site goes</v>
 
-00:00:40.324 --> 00:00:43.800
+00:00:31.608 --> 00:00:33.011 line:88%
+<v Rowan>offline, but it can</v>
+
+00:00:33.011 --> 00:00:35.670 line:88%
+<v Rowan>also carry the same corrupt write. A</v>
+
+00:00:35.670 --> 00:00:38.995 line:88%
+<v Rowan>point-in-time snapshot can help undo an error</v>
+
+00:00:38.995 --> 00:00:40.324 line:88%
+<v Rowan>if it predates the</v>
+
+00:00:40.324 --> 00:00:43.800 line:88%
 <v Rowan>loss and survives. Keep protected, independently</v>
 
-00:00:43.800 --> 00:00:47.075
+00:00:43.800 --> 00:00:47.075 line:88%
 <v Rowan>accessible backups for destructive events.</v>
 
-00:00:47.425 --> 00:00:55.265
-<v Rowan>Restore in isolation, reconcile the selected data and exercise login, permissions and transactions</v>
+00:00:47.425 --> 00:00:51.018 line:88%
+<v Rowan>Restore in isolation, reconcile the selected</v>
 
-00:00:55.265 --> 00:00:57.425
+00:00:51.018 --> 00:00:52.978 line:88%
+<v Rowan>data and exercise login,</v>
+
+00:00:52.978 --> 00:00:55.265 line:88%
+<v Rowan>permissions and transactions</v>
+
+00:00:55.265 --> 00:00:57.425 line:88%
 <v Rowan>before you report recovery.</v>
 
-00:00:57.775 --> 00:01:01.300
-<v Maya>Maya: How would you test an RTO for a business process?</v>
+00:00:57.775 --> 00:01:00.060 line:88%
+<v Maya>Maya: How would you test an RTO for</v>
 
-00:01:01.650 --> 00:01:08.556
-<v Rowan>Rowan: Fail over to a healthy replica. Can restore access quickly with small lag. Here's the trade-off.</v>
+00:01:00.060 --> 00:01:01.300 line:88%
+<v Maya>a business process?</v>
 
-00:01:08.556 --> 00:01:16.037
-<v Rowan>Mirrored corruption and split-brain need separate controls. When does it fit? The standby still contains</v>
+00:01:01.650 --> 00:01:04.522 line:88%
+<v Rowan>Rowan: Fail over to a healthy replica. Can</v>
 
-00:01:16.037 --> 00:01:16.900
+00:01:04.522 --> 00:01:07.120 line:88%
+<v Rowan>restore access quickly with small lag.</v>
+
+00:01:07.120 --> 00:01:08.556 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:08.556 --> 00:01:11.489 line:88%
+<v Rowan>Mirrored corruption and split-brain need</v>
+
+00:01:11.489 --> 00:01:14.423 line:88%
+<v Rowan>separate controls. When does it fit? The</v>
+
+00:01:14.423 --> 00:01:16.037 line:88%
+<v Rowan>standby still contains</v>
+
+00:01:16.037 --> 00:01:16.900 line:88%
 <v Rowan>valid state.</v>
 
-00:01:17.250 --> 00:01:24.547
-<v Rowan>Restore a known clean backup. Can recover earlier versions after the live copies are affected. Here's</v>
+00:01:17.250 --> 00:01:20.272 line:88%
+<v Rowan>Restore a known clean backup. Can recover</v>
 
-00:01:24.547 --> 00:01:31.988
-<v Rowan>the trade-off. Restore, replay and acceptance can take longer. When does it fit? The protected copy and</v>
+00:01:20.272 --> 00:01:23.073 line:88%
+<v Rowan>earlier versions after the live copies</v>
 
-00:01:31.988 --> 00:01:34.300
+00:01:23.073 --> 00:01:24.547 line:88%
+<v Rowan>are affected. Here's</v>
+
+00:01:24.547 --> 00:01:27.862 line:88%
+<v Rowan>the trade-off. Restore, replay and acceptance</v>
+
+00:01:27.862 --> 00:01:30.662 line:88%
+<v Rowan>can take longer. When does it fit? The</v>
+
+00:01:30.662 --> 00:01:31.988 line:88%
+<v Rowan>protected copy and</v>
+
+00:01:31.988 --> 00:01:34.300 line:88%
 <v Rowan>credentials survive the failure.</v>
 
-00:01:34.650 --> 00:01:43.265
-<v Rowan>Alder targets 30 minutes of data loss and two hours to restore service. The clean 08:00 recovery point</v>
+00:01:34.650 --> 00:01:38.527 line:88%
+<v Rowan>Alder targets 30 minutes of data loss and two</v>
 
-00:01:43.265 --> 00:01:51.880
-<v Rowan>before an 08:10 destructive change loses ten minutes of activity. An isolated restore takes 95 minutes</v>
+00:01:38.527 --> 00:01:41.542 line:88%
+<v Rowan>hours to restore service. The clean</v>
 
-00:01:51.880 --> 00:01:55.850
+00:01:41.542 --> 00:01:43.265 line:88%
+<v Rowan>08:00 recovery point</v>
+
+00:01:43.265 --> 00:01:47.056 line:88%
+<v Rowan>before an 08:10 destructive change loses ten</v>
+
+00:01:47.056 --> 00:01:49.813 line:88%
+<v Rowan>minutes of activity. An isolated</v>
+
+00:01:49.813 --> 00:01:51.880 line:88%
+<v Rowan>restore takes 95 minutes</v>
+
+00:01:51.880 --> 00:01:55.850 line:88%
 <v Rowan>including checks, meeting both example targets.</v>
 
-00:01:56.400 --> 00:02:00.575
-<v Maya>Maya: The latest replica shows the same bad update as the source.</v>
+00:01:56.400 --> 00:01:59.205 line:88%
+<v Maya>Maya: The latest replica shows the same bad</v>
 
-00:02:00.925 --> 00:02:07.050
-<v Maya>Which recovery point and validation would you select without overwriting the last clean copy?</v>
+00:01:59.205 --> 00:02:00.575 line:88%
+<v Maya>update as the source.</v>
 
-00:02:11.550 --> 00:02:19.636
-<v Rowan>Rowan: Preserve evidence, select a known clean point, restore on an isolated target, and reconcile valid later</v>
+00:02:00.925 --> 00:02:03.921 line:88%
+<v Maya>Which recovery point and validation would you</v>
 
-00:02:19.636 --> 00:02:24.975
-<v Rowan>transactions if feasible. Record actual recovery time and data loss.</v>
+00:02:03.921 --> 00:02:07.050 line:88%
+<v Maya>select without overwriting the last clean copy?</v>
 
-00:02:25.325 --> 00:02:31.325
-<v Maya>Maya: A restore finished but the application cannot authenticate. Has service recovery finished?</v>
+00:02:11.550 --> 00:02:14.994 line:88%
+<v Rowan>Rowan: Preserve evidence, select a known clean</v>
 
-00:02:31.675 --> 00:02:38.075
-<v Rowan>Rowan: No. Include identity, connectivity and workload validation in the observed time.</v>
+00:02:14.994 --> 00:02:18.064 line:88%
+<v Rowan>point, restore on an isolated target, and</v>
 
-00:02:38.425 --> 00:02:43.950
-<v Rowan>Replication maintains a second copy that can reduce interruption.</v>
+00:02:18.064 --> 00:02:19.636 line:88%
+<v Rowan>reconcile valid later</v>
 
-00:02:44.300 --> 00:02:52.125
-<v Maya>Maya: Pick a mechanism for site loss and another for shared corruption. Explain how RPO and RTO are measured.</v>
+00:02:19.636 --> 00:02:23.461 line:88%
+<v Rowan>transactions if feasible. Record actual recovery</v>
+
+00:02:23.461 --> 00:02:24.975 line:88%
+<v Rowan>time and data loss.</v>
+
+00:02:25.325 --> 00:02:28.134 line:88%
+<v Maya>Maya: A restore finished but the application</v>
+
+00:02:28.134 --> 00:02:30.176 line:88%
+<v Maya>cannot authenticate. Has service</v>
+
+00:02:30.176 --> 00:02:31.325 line:88%
+<v Maya>recovery finished?</v>
+
+00:02:31.675 --> 00:02:35.024 line:88%
+<v Rowan>Rowan: No. Include identity, connectivity and</v>
+
+00:02:35.024 --> 00:02:38.075 line:88%
+<v Rowan>workload validation in the observed time.</v>
+
+00:02:38.425 --> 00:02:42.223 line:88%
+<v Rowan>Replication maintains a second copy that can</v>
+
+00:02:42.223 --> 00:02:43.950 line:88%
+<v Rowan>reduce interruption.</v>
+
+00:02:44.300 --> 00:02:47.810 line:88%
+<v Maya>Maya: Pick a mechanism for site loss and another</v>
+
+00:02:47.810 --> 00:02:50.589 line:88%
+<v Maya>for shared corruption. Explain how RPO</v>
+
+00:02:50.589 --> 00:02:52.125 line:88%
+<v Maya>and RTO are measured.</v>

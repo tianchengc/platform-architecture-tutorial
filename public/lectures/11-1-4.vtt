@@ -1,82 +1,178 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.625
-<v Maya>Maya: Connect a requirement to the affected scope, containment and targeted runtime test.</v>
+00:00:00.000 --> 00:00:02.749 line:88%
+<v Maya>Maya: Connect a requirement to the affected</v>
 
-00:00:05.975 --> 00:00:13.581
-<v Rowan>Rowan: A fixed template can hide uncovered old instances and wrong assignments. Runtime checks tie the change</v>
+00:00:02.749 --> 00:00:05.625 line:88%
+<v Maya>scope, containment and targeted runtime test.</v>
 
-00:00:13.581 --> 00:00:14.700
+00:00:05.975 --> 00:00:09.245 line:88%
+<v Rowan>Rowan: A fixed template can hide uncovered old</v>
+
+00:00:09.245 --> 00:00:12.089 line:88%
+<v Rowan>instances and wrong assignments. Runtime</v>
+
+00:00:12.089 --> 00:00:13.581 line:88%
+<v Rowan>checks tie the change</v>
+
+00:00:13.581 --> 00:00:14.700 line:88%
 <v Rowan>to the outcome.</v>
 
-00:00:15.050 --> 00:00:22.295
-<v Rowan>Root cause correction. A change at the condition that makes a defect recur, coupled with repair of</v>
+00:00:15.050 --> 00:00:18.673 line:88%
+<v Rowan>Root cause correction. A change at the condition</v>
 
-00:00:22.295 --> 00:00:23.700
+00:00:18.673 --> 00:00:20.635 line:88%
+<v Rowan>that makes a defect recur,</v>
+
+00:00:20.635 --> 00:00:22.295 line:88%
+<v Rowan>coupled with repair of</v>
+
+00:00:22.295 --> 00:00:23.700 line:88%
 <v Rowan>affected resources.</v>
 
-00:00:24.050 --> 00:00:31.035
-<v Rowan>Alder discovers that one ingestion event is missing in its new hunt workspace. Operations scopes</v>
+00:00:24.050 --> 00:00:27.245 line:88%
+<v Rowan>Alder discovers that one ingestion event is</v>
 
-00:00:31.035 --> 00:00:38.166
-<v Rowan>affected resources, prevents diagnostic promotion, corrects a provisioning assignment and checks a</v>
+00:00:27.245 --> 00:00:28.955 line:88%
+<v Rowan>missing in its new hunt</v>
 
-00:00:38.166 --> 00:00:41.950
-<v Rowan>previously affected instance and a newly provisioned</v>
+00:00:28.955 --> 00:00:31.035 line:88%
+<v Rowan>workspace. Operations scopes</v>
 
-00:00:41.950 --> 00:00:43.475
+00:00:31.035 --> 00:00:33.932 line:88%
+<v Rowan>affected resources, prevents diagnostic</v>
+
+00:00:33.932 --> 00:00:36.458 line:88%
+<v Rowan>promotion, corrects a provisioning</v>
+
+00:00:36.458 --> 00:00:38.166 line:88%
+<v Rowan>assignment and checks a</v>
+
+00:00:38.166 --> 00:00:40.540 line:88%
+<v Rowan>previously affected instance and</v>
+
+00:00:40.540 --> 00:00:41.950 line:88%
+<v Rowan>a newly provisioned</v>
+
+00:00:41.950 --> 00:00:43.475 line:88%
 <v Rowan>instance.</v>
 
-00:00:43.825 --> 00:00:46.550
-<v Maya>Maya: How do you prevent the same issue returning?</v>
+00:00:43.825 --> 00:00:45.382 line:88%
+<v Maya>Maya: How do you prevent the</v>
 
-00:00:46.900 --> 00:00:54.464
-<v Rowan>Rowan: Fix and retest centrally. Repairs known instances and addresses repetition in the shared profile. Here's</v>
+00:00:45.382 --> 00:00:46.550 line:88%
+<v Maya>same issue returning?</v>
 
-00:00:54.464 --> 00:01:01.736
-<v Rowan>the trade-off. Requires confirming inherited exceptions and change impact. When does it fit? Several</v>
+00:00:46.900 --> 00:00:50.092 line:88%
+<v Rowan>Rowan: Fix and retest centrally. Repairs known</v>
 
-00:01:01.736 --> 00:01:05.300
-<v Rowan>services share a misconfigured provisioning path.</v>
+00:00:50.092 --> 00:00:52.937 line:88%
+<v Rowan>instances and addresses repetition in the</v>
 
-00:01:05.650 --> 00:01:13.297
-<v Rowan>Accept a temporary bounded exception. Keeps essential work viable under defined approved control. Here's</v>
+00:00:52.937 --> 00:00:54.464 line:88%
+<v Rowan>shared profile. Here's</v>
 
-00:01:13.297 --> 00:01:20.429
-<v Rowan>the trade-off. Adds exposure, monitoring and an expiry burden. When does it fit? Authority and an</v>
+00:00:54.464 --> 00:00:57.729 line:88%
+<v Rowan>the trade-off. Requires confirming inherited</v>
 
-00:01:20.429 --> 00:01:23.150
+00:00:57.729 --> 00:01:00.252 line:88%
+<v Rowan>exceptions and change impact. When</v>
+
+00:01:00.252 --> 00:01:01.736 line:88%
+<v Rowan>does it fit? Several</v>
+
+00:01:01.736 --> 00:01:03.964 line:88%
+<v Rowan>services share a misconfigured</v>
+
+00:01:03.964 --> 00:01:05.300 line:88%
+<v Rowan>provisioning path.</v>
+
+00:01:05.650 --> 00:01:08.874 line:88%
+<v Rowan>Accept a temporary bounded exception. Keeps</v>
+
+00:01:08.874 --> 00:01:11.498 line:88%
+<v Rowan>essential work viable under defined</v>
+
+00:01:11.498 --> 00:01:13.297 line:88%
+<v Rowan>approved control. Here's</v>
+
+00:01:13.297 --> 00:01:16.826 line:88%
+<v Rowan>the trade-off. Adds exposure, monitoring and an</v>
+
+00:01:16.826 --> 00:01:18.853 line:88%
+<v Rowan>expiry burden. When does it</v>
+
+00:01:18.853 --> 00:01:20.429 line:88%
+<v Rowan>fit? Authority and an</v>
+
+00:01:20.429 --> 00:01:23.150 line:88%
 <v Rowan>effective compensating control exist.</v>
 
-00:01:23.500 --> 00:01:30.832
-<v Rowan>The team records test event ID, resource, an observation time, destination, and the reviewer who</v>
+00:01:23.500 --> 00:01:26.932 line:88%
+<v Rowan>The team records test event ID, resource, an</v>
 
-00:01:30.832 --> 00:01:34.650
-<v Rowan>confirmed receipt under the approved access model.</v>
+00:01:26.932 --> 00:01:29.272 line:88%
+<v Rowan>observation time, destination,</v>
 
-00:01:35.200 --> 00:01:40.775
-<v Maya>Maya: Events reappear on the affected instance but a newly provisioned one still misses them.</v>
+00:01:29.272 --> 00:01:30.832 line:88%
+<v Rowan>and the reviewer who</v>
 
-00:01:41.125 --> 00:01:43.425
+00:01:30.832 --> 00:01:32.936 line:88%
+<v Rowan>confirmed receipt under the</v>
+
+00:01:32.936 --> 00:01:34.650 line:88%
+<v Rowan>approved access model.</v>
+
+00:01:35.200 --> 00:01:37.988 line:88%
+<v Maya>Maya: Events reappear on the affected instance</v>
+
+00:01:37.988 --> 00:01:40.775 line:88%
+<v Maya>but a newly provisioned one still misses them.</v>
+
+00:01:41.125 --> 00:01:43.425 line:88%
 <v Maya>Can the recurring finding close?</v>
 
-00:01:47.925 --> 00:01:55.507
-<v Rowan>Rowan: Keep it open. Verify assignment scope and provisioning, repair the known instances and rerun both tests</v>
+00:01:47.925 --> 00:01:51.295 line:88%
+<v Rowan>Rowan: Keep it open. Verify assignment scope and</v>
 
-00:01:55.507 --> 00:01:57.200
+00:01:51.295 --> 00:01:54.103 line:88%
+<v Rowan>provisioning, repair the known instances</v>
+
+00:01:54.103 --> 00:01:55.507 line:88%
+<v Rowan>and rerun both tests</v>
+
+00:01:55.507 --> 00:01:57.200 line:88%
 <v Rowan>with approved evidence.</v>
 
-00:01:57.550 --> 00:02:01.475
-<v Maya>Maya: A known gap must temporarily persist. Who decides?</v>
+00:01:57.550 --> 00:01:59.976 line:88%
+<v Maya>Maya: A known gap must temporarily</v>
 
-00:02:01.825 --> 00:02:09.517
-<v Rowan>Rowan: An accountable authorised role using the defined exception route and verified compensation, scope and</v>
+00:01:59.976 --> 00:02:01.475 line:88%
+<v Maya>persist. Who decides?</v>
 
-00:02:09.517 --> 00:02:10.050
+00:02:01.825 --> 00:02:05.236 line:88%
+<v Rowan>Rowan: An accountable authorised role using the</v>
+
+00:02:05.236 --> 00:02:07.848 line:88%
+<v Rowan>defined exception route and verified</v>
+
+00:02:07.848 --> 00:02:09.517 line:88%
+<v Rowan>compensation, scope and</v>
+
+00:02:09.517 --> 00:02:10.050 line:88%
 <v Rowan>expiry.</v>
 
-00:02:10.400 --> 00:02:16.250
-<v Rowan>State the expected operating behavior and retain the original observation.</v>
+00:02:10.400 --> 00:02:14.247 line:88%
+<v Rowan>State the expected operating behavior and retain</v>
 
-00:02:16.600 --> 00:02:22.925
-<v Maya>Maya: Speak through requirement, exposure, corrective cause, passing observation and remaining limit.</v>
+00:02:14.247 --> 00:02:16.250 line:88%
+<v Rowan>the original observation.</v>
+
+00:02:16.600 --> 00:02:19.283 line:88%
+<v Maya>Maya: Speak through requirement, exposure,</v>
+
+00:02:19.283 --> 00:02:21.647 line:88%
+<v Maya>corrective cause, passing observation</v>
+
+00:02:21.647 --> 00:02:22.925 line:88%
+<v Maya>and remaining limit.</v>

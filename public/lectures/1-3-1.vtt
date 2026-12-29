@@ -1,106 +1,226 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.739
-<v Maya>Maya: Decide what you own and route what you cannot approve.</v>
+00:00:00.000 --> 00:00:01.857 line:88%
+<v Maya>Maya: Decide what you own and route what</v>
 
-00:00:03.089 --> 00:00:09.867
-<v Rowan>Rowan: A platform team can deliver quickly when a compliant, reversible change has an obvious owner. An unclear</v>
+00:00:01.857 --> 00:00:02.739 line:88%
+<v Maya>you cannot approve.</v>
 
-00:00:09.867 --> 00:00:15.928
-<v Rowan>boundary delays routine changes and makes shared-control changes easy to approve by accident.</v>
+00:00:03.089 --> 00:00:06.012 line:88%
+<v Rowan>Rowan: A platform team can deliver quickly when</v>
 
-00:00:16.278 --> 00:00:21.425
-<v Rowan>Decision owner. The role authorized to choose an option and answer for the decision.</v>
+00:00:06.012 --> 00:00:08.312 line:88%
+<v Rowan>a compliant, reversible change has an</v>
 
-00:00:21.775 --> 00:00:27.932
-<v Rowan>Write the proposal as one decision. Compare its scope against the delegation before building. Identify</v>
+00:00:08.312 --> 00:00:09.867 line:88%
+<v Rowan>obvious owner. An unclear</v>
 
-00:00:27.932 --> 00:00:34.089
-<v Rowan>impacts on shared services, standards, cost or risk. Route the decision to the role with authority and</v>
+00:00:09.867 --> 00:00:12.597 line:88%
+<v Rowan>boundary delays routine changes and makes</v>
 
-00:00:34.089 --> 00:00:36.141
+00:00:12.597 --> 00:00:14.595 line:88%
+<v Rowan>shared-control changes easy to</v>
+
+00:00:14.595 --> 00:00:15.928 line:88%
+<v Rowan>approve by accident.</v>
+
+00:00:16.278 --> 00:00:19.254 line:88%
+<v Rowan>Decision owner. The role authorized to choose an</v>
+
+00:00:19.254 --> 00:00:21.425 line:88%
+<v Rowan>option and answer for the decision.</v>
+
+00:00:21.775 --> 00:00:24.669 line:88%
+<v Rowan>Write the proposal as one decision. Compare its</v>
+
+00:00:24.669 --> 00:00:26.823 line:88%
+<v Rowan>scope against the delegation before</v>
+
+00:00:26.823 --> 00:00:27.932 line:88%
+<v Rowan>building. Identify</v>
+
+00:00:27.932 --> 00:00:30.764 line:88%
+<v Rowan>impacts on shared services, standards, cost or</v>
+
+00:00:30.764 --> 00:00:32.980 line:88%
+<v Rowan>risk. Route the decision to the role</v>
+
+00:00:32.980 --> 00:00:34.089 line:88%
+<v Rowan>with authority and</v>
+
+00:00:34.089 --> 00:00:36.141 line:88%
 <v Rowan>ask the affected owners for input.</v>
 
-00:00:36.491 --> 00:00:43.184
-<v Rowan>Keep the implementation, decision, and verification responsibilities visible even when one person holds</v>
+00:00:36.491 --> 00:00:39.009 line:88%
+<v Rowan>Keep the implementation, decision, and</v>
 
-00:00:43.184 --> 00:00:44.159
+00:00:39.009 --> 00:00:41.793 line:88%
+<v Rowan>verification responsibilities visible even</v>
+
+00:00:41.793 --> 00:00:43.184 line:88%
+<v Rowan>when one person holds</v>
+
+00:00:43.184 --> 00:00:44.159 line:88%
 <v Rowan>multiple roles.</v>
 
-00:00:44.509 --> 00:00:48.430
-<v Maya>Maya: How would you delegate routine onboarding while preventing quiet expansion?</v>
+00:00:44.509 --> 00:00:46.812 line:88%
+<v Maya>Maya: How would you delegate routine onboarding</v>
 
-00:00:48.780 --> 00:00:55.084
-<v Rowan>Rowan: Decide within the workload team. Fast and close to implementation. Here's the trade-off. Depends on a</v>
+00:00:46.812 --> 00:00:48.430 line:88%
+<v Maya>while preventing quiet expansion?</v>
 
-00:00:55.084 --> 00:01:01.513
-<v Rowan>clear delegation and reviewable evidence. When does it fit? A reversible, compliant change affects only</v>
+00:00:48.780 --> 00:00:51.635 line:88%
+<v Rowan>Rowan: Decide within the workload team. Fast and</v>
 
-00:01:01.513 --> 00:01:02.324
+00:00:51.635 --> 00:00:53.716 line:88%
+<v Rowan>close to implementation. Here's the</v>
+
+00:00:53.716 --> 00:00:55.084 line:88%
+<v Rowan>trade-off. Depends on a</v>
+
+00:00:55.084 --> 00:00:58.012 line:88%
+<v Rowan>clear delegation and reviewable evidence. When</v>
+
+00:00:58.012 --> 00:01:00.303 line:88%
+<v Rowan>does it fit? A reversible, compliant</v>
+
+00:01:00.303 --> 00:01:01.513 line:88%
+<v Rowan>change affects only</v>
+
+00:01:01.513 --> 00:01:02.324 line:88%
 <v Rowan>the workload.</v>
 
-00:01:02.674 --> 00:01:08.630
-<v Rowan>Seek shared design approval. Exposes cross-team dependencies before implementation. Here's the</v>
+00:01:02.674 --> 00:01:05.684 line:88%
+<v Rowan>Seek shared design approval. Exposes cross-team</v>
 
-00:01:08.630 --> 00:01:14.965
-<v Rowan>trade-off. Adds coordination time. When does it fit? The change alters a shared service or creates a</v>
+00:01:05.684 --> 00:01:08.630 line:88%
+<v Rowan>dependencies before implementation. Here's the</v>
 
-00:01:14.965 --> 00:01:15.599
+00:01:08.630 --> 00:01:11.668 line:88%
+<v Rowan>trade-off. Adds coordination time. When does it</v>
+
+00:01:11.668 --> 00:01:13.672 line:88%
+<v Rowan>fit? The change alters a shared</v>
+
+00:01:13.672 --> 00:01:14.965 line:88%
+<v Rowan>service or creates a</v>
+
+00:01:14.965 --> 00:01:15.599 line:88%
 <v Rowan>precedent.</v>
 
-00:01:15.949 --> 00:01:22.251
-<v Rowan>Alder Public Services runs a synthetic branch intake service. The workload lead can select a supported</v>
+00:01:15.949 --> 00:01:18.785 line:88%
+<v Rowan>Alder Public Services runs a synthetic branch</v>
 
-00:01:22.251 --> 00:01:28.306
-<v Rowan>audit client for a single branch. Changing the shared collector to accept a new ingestion protocol</v>
+00:01:18.785 --> 00:01:21.117 line:88%
+<v Rowan>intake service. The workload lead can</v>
 
-00:01:28.306 --> 00:01:31.519
-<v Rowan>changes support, monitoring and security assumptions</v>
+00:01:21.117 --> 00:01:22.251 line:88%
+<v Rowan>select a supported</v>
 
-00:01:31.519 --> 00:01:37.668
-<v Rowan>for other workloads, so the decision goes to the architecture review board. Platform operations owns the</v>
+00:01:22.251 --> 00:01:25.152 line:88%
+<v Rowan>audit client for a single branch. Changing the</v>
 
-00:01:37.668 --> 00:01:39.264
+00:01:25.152 --> 00:01:27.171 line:88%
+<v Rowan>shared collector to accept a new</v>
+
+00:01:27.171 --> 00:01:28.306 line:88%
+<v Rowan>ingestion protocol</v>
+
+00:01:28.306 --> 00:01:30.259 line:88%
+<v Rowan>changes support, monitoring and</v>
+
+00:01:30.259 --> 00:01:31.519 line:88%
+<v Rowan>security assumptions</v>
+
+00:01:31.519 --> 00:01:34.412 line:88%
+<v Rowan>for other workloads, so the decision goes to the</v>
+
+00:01:34.412 --> 00:01:36.522 line:88%
+<v Rowan>architecture review board. Platform</v>
+
+00:01:36.522 --> 00:01:37.668 line:88%
+<v Rowan>operations owns the</v>
+
+00:01:37.668 --> 00:01:39.264 line:88%
 <v Rowan>collector after deployment.</v>
 
-00:01:39.814 --> 00:01:45.446
-<v Maya>Maya: The collector supplier emails support for a new ingestion protocol and the workload lead wants to enable</v>
+00:01:39.814 --> 00:01:42.265 line:88%
+<v Maya>Maya: The collector supplier emails support for</v>
 
-00:01:45.446 --> 00:01:47.288
+00:01:42.265 --> 00:01:44.403 line:88%
+<v Maya>a new ingestion protocol and the workload</v>
+
+00:01:44.403 --> 00:01:45.446 line:88%
+<v Maya>lead wants to enable</v>
+
+00:01:45.446 --> 00:01:47.288 line:88%
 <v Maya>it for all tenants that afternoon.</v>
 
-00:01:47.638 --> 00:01:51.123
-<v Maya>Who decides, and what facts do you collect before the decision moves?</v>
+00:01:47.638 --> 00:01:49.790 line:88%
+<v Maya>Who decides, and what facts do you collect</v>
 
-00:01:55.623 --> 00:02:01.969
-<v Rowan>Rowan: Use the cross-team route. Ask platform operations which tenants and dashboards would be affected, how to</v>
+00:01:49.790 --> 00:01:51.123 line:88%
+<v Maya>before the decision moves?</v>
 
-00:02:01.969 --> 00:02:08.194
-<v Rowan>isolate one pilot, and how to reverse the change. Record who approves and who will verify those facts.</v>
+00:01:55.623 --> 00:01:58.243 line:88%
+<v Rowan>Rowan: Use the cross-team route. Ask platform</v>
 
-00:02:08.194 --> 00:02:11.001
+00:01:58.243 --> 00:02:00.863 line:88%
+<v Rowan>operations which tenants and dashboards would</v>
+
+00:02:00.863 --> 00:02:01.969 line:88%
+<v Rowan>be affected, how to</v>
+
+00:02:01.969 --> 00:02:04.521 line:88%
+<v Rowan>isolate one pilot, and how to reverse the</v>
+
+00:02:04.521 --> 00:02:07.011 line:88%
+<v Rowan>change. Record who approves and who will</v>
+
+00:02:07.011 --> 00:02:08.194 line:88%
+<v Rowan>verify those facts.</v>
+
+00:02:08.194 --> 00:02:11.001 line:88%
 <v Rowan>The supplier's email is compatibility evidence</v>
 
-00:02:11.001 --> 00:02:11.732
+00:02:11.001 --> 00:02:11.732 line:88%
 <v Rowan>only.</v>
 
-00:02:12.082 --> 00:02:16.508
-<v Maya>Maya: A shared collector change adds support duties to a different team. What changes?</v>
+00:02:12.082 --> 00:02:14.373 line:88%
+<v Maya>Maya: A shared collector change adds support</v>
 
-00:02:16.858 --> 00:02:22.941
-<v Rowan>Rowan: Consult the receiving team and escalate through the cross-team design route. Confirm ongoing ownership</v>
+00:02:14.373 --> 00:02:16.508 line:88%
+<v Maya>duties to a different team. What changes?</v>
 
-00:02:22.941 --> 00:02:25.684
+00:02:16.858 --> 00:02:19.473 line:88%
+<v Rowan>Rowan: Consult the receiving team and escalate</v>
+
+00:02:19.473 --> 00:02:21.520 line:88%
+<v Rowan>through the cross-team design route.</v>
+
+00:02:21.520 --> 00:02:22.941 line:88%
+<v Rowan>Confirm ongoing ownership</v>
+
+00:02:22.941 --> 00:02:25.684 line:88%
 <v Rowan>and evidence before relying on the new design.</v>
 
-00:02:26.034 --> 00:02:32.017
-<v Rowan>Delegated design authority is permission to make a defined class of decisions on behalf of an</v>
+00:02:26.034 --> 00:02:29.156 line:88%
+<v Rowan>Delegated design authority is permission to make</v>
 
-00:02:32.017 --> 00:02:33.304
+00:02:29.156 --> 00:02:32.017 line:88%
+<v Rowan>a defined class of decisions on behalf of an</v>
+
+00:02:32.017 --> 00:02:33.304 line:88%
 <v Rowan>accountable sponsor.</v>
 
-00:02:33.654 --> 00:02:39.150
-<v Maya>Maya: Use one compliant decision and one escalation to explain the authority boundary, the accountable role</v>
+00:02:33.654 --> 00:02:35.747 line:88%
+<v Maya>Maya: Use one compliant decision and one</v>
 
-00:02:39.150 --> 00:02:41.000
+00:02:35.747 --> 00:02:38.103 line:88%
+<v Maya>escalation to explain the authority boundary,</v>
+
+00:02:38.103 --> 00:02:39.150 line:88%
+<v Maya>the accountable role</v>
+
+00:02:39.150 --> 00:02:41.000 line:88%
 <v Maya>and the evidence you would retain.</v>

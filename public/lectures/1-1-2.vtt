@@ -1,79 +1,175 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.475
-<v Maya>Maya: Map the service value stream before optimizing parts of the estate.</v>
+00:00:00.000 --> 00:00:02.548 line:88%
+<v Maya>Maya: Map the service value stream before</v>
 
-00:00:04.825 --> 00:00:12.550
-<v Rowan>Rowan: Faster VM creation cannot fix a week of approval waiting or a branch name-resolution failure.</v>
+00:00:02.548 --> 00:00:04.475 line:88%
+<v Maya>optimizing parts of the estate.</v>
 
-00:00:12.900 --> 00:00:18.800
-<v Rowan>Capability. A repeatable ability such as receiving and reviewing case records.</v>
+00:00:04.825 --> 00:00:08.451 line:88%
+<v Rowan>Rowan: Faster VM creation cannot fix a week of</v>
 
-00:00:19.150 --> 00:00:26.748
-<v Rowan>Start with user demand. Identify service steps, owners and waiting time. Draw dependency edges through</v>
+00:00:08.451 --> 00:00:10.658 line:88%
+<v Rowan>approval waiting or a branch</v>
 
-00:00:26.748 --> 00:00:33.900
-<v Rowan>identity, connectivity, applications and data. Separate time spent processing from time waiting.</v>
+00:00:10.658 --> 00:00:12.550 line:88%
+<v Rowan>name-resolution failure.</v>
 
-00:00:34.250 --> 00:00:40.675
-<v Rowan>Where a bottleneck exists, ask which intervention changes its outcome and how to observe it.</v>
+00:00:12.900 --> 00:00:15.965 line:88%
+<v Rowan>Capability. A repeatable ability such as</v>
 
-00:00:41.025 --> 00:00:44.775
-<v Maya>Maya: How would you decide whether to invest in a shared workflow?</v>
+00:00:15.965 --> 00:00:18.800 line:88%
+<v Rowan>receiving and reviewing case records.</v>
 
-00:00:45.125 --> 00:00:52.483
-<v Rowan>Rowan: Service-path improvement. Targets user impact and crosses ownership boundaries. Here's the trade-off.</v>
+00:00:19.150 --> 00:00:22.721 line:88%
+<v Rowan>Start with user demand. Identify service steps,</v>
 
-00:00:52.483 --> 00:00:59.549
-<v Rowan>Needs evidence and coordination across teams. When does it fit? A shared journey has a measurable</v>
+00:00:22.721 --> 00:00:24.925 line:88%
+<v Rowan>owners and waiting time. Draw</v>
 
-00:00:59.549 --> 00:01:00.350
+00:00:24.925 --> 00:00:26.748 line:88%
+<v Rowan>dependency edges through</v>
+
+00:00:26.748 --> 00:00:30.248 line:88%
+<v Rowan>identity, connectivity, applications and data.</v>
+
+00:00:30.248 --> 00:00:32.531 line:88%
+<v Rowan>Separate time spent processing</v>
+
+00:00:32.531 --> 00:00:33.900 line:88%
+<v Rowan>from time waiting.</v>
+
+00:00:34.250 --> 00:00:36.820 line:88%
+<v Rowan>Where a bottleneck exists, ask which</v>
+
+00:00:36.820 --> 00:00:39.390 line:88%
+<v Rowan>intervention changes its outcome and</v>
+
+00:00:39.390 --> 00:00:40.675 line:88%
+<v Rowan>how to observe it.</v>
+
+00:00:41.025 --> 00:00:43.737 line:88%
+<v Maya>Maya: How would you decide whether to invest in</v>
+
+00:00:43.737 --> 00:00:44.775 line:88%
+<v Maya>a shared workflow?</v>
+
+00:00:45.125 --> 00:00:48.248 line:88%
+<v Rowan>Rowan: Service-path improvement. Targets user</v>
+
+00:00:48.248 --> 00:00:51.025 line:88%
+<v Rowan>impact and crosses ownership boundaries.</v>
+
+00:00:51.025 --> 00:00:52.483 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:00:52.483 --> 00:00:55.830 line:88%
+<v Rowan>Needs evidence and coordination across teams.</v>
+
+00:00:55.830 --> 00:00:57.764 line:88%
+<v Rowan>When does it fit? A shared</v>
+
+00:00:57.764 --> 00:00:59.549 line:88%
+<v Rowan>journey has a measurable</v>
+
+00:00:59.549 --> 00:01:00.350 line:88%
 <v Rowan>bottleneck.</v>
 
-00:01:00.700 --> 00:01:08.229
-<v Rowan>Component optimization. Can quickly relieve a well-isolated limit. Here's the trade-off. May leave the</v>
+00:01:00.700 --> 00:01:04.088 line:88%
+<v Rowan>Component optimization. Can quickly relieve a</v>
 
-00:01:08.229 --> 00:01:15.684
-<v Rowan>critical wait unchanged. When does it fit? Trace evidence identifies the resource as constraining the</v>
+00:01:04.088 --> 00:01:06.422 line:88%
+<v Rowan>well-isolated limit. Here's the</v>
 
-00:01:15.684 --> 00:01:16.275
+00:01:06.422 --> 00:01:08.229 line:88%
+<v Rowan>trade-off. May leave the</v>
+
+00:01:08.229 --> 00:01:11.844 line:88%
+<v Rowan>critical wait unchanged. When does it fit? Trace</v>
+
+00:01:11.844 --> 00:01:14.254 line:88%
+<v Rowan>evidence identifies the resource</v>
+
+00:01:14.254 --> 00:01:15.684 line:88%
+<v Rowan>as constraining the</v>
+
+00:01:15.684 --> 00:01:16.275 line:88%
 <v Rowan>outcome.</v>
 
-00:01:16.625 --> 00:01:24.402
-<v Rowan>Alder takes six hours from intake acceptance to downstream availability. The application takes seconds.</v>
+00:01:16.625 --> 00:01:20.244 line:88%
+<v Rowan>Alder takes six hours from intake acceptance to</v>
 
-00:01:24.402 --> 00:01:31.952
-<v Rowan>An export queues until a nightly transfer and one file is rejected silently. Tracking queue time and</v>
+00:01:20.244 --> 00:01:22.400 line:88%
+<v Rowan>downstream availability. The</v>
 
-00:01:31.952 --> 00:01:35.425
+00:01:22.400 --> 00:01:24.402 line:88%
+<v Rowan>application takes seconds.</v>
+
+00:01:24.402 --> 00:01:27.869 line:88%
+<v Rowan>An export queues until a nightly transfer and</v>
+
+00:01:27.869 --> 00:01:30.180 line:88%
+<v Rowan>one file is rejected silently.</v>
+
+00:01:30.180 --> 00:01:31.952 line:88%
+<v Rowan>Tracking queue time and</v>
+
+00:01:31.952 --> 00:01:35.425 line:88%
 <v Rowan>rejected IDs provides a better investment case</v>
 
-00:01:35.425 --> 00:01:38.725
+00:01:35.425 --> 00:01:38.725 line:88%
 <v Rowan>than changing the application compute tier.</v>
 
-00:01:39.275 --> 00:01:46.550
-<v Maya>Maya: A platform team reports provisioning took 5 minutes instead of 10 but total delivery still takes 8 days.</v>
+00:01:39.275 --> 00:01:42.441 line:88%
+<v Maya>Maya: A platform team reports provisioning took</v>
 
-00:01:46.900 --> 00:01:48.825
+00:01:42.441 --> 00:01:45.270 line:88%
+<v Maya>5 minutes instead of 10 but total delivery</v>
+
+00:01:45.270 --> 00:01:46.550 line:88%
+<v Maya>still takes 8 days.</v>
+
+00:01:46.900 --> 00:01:48.825 line:88%
 <v Maya>What would you measure next?</v>
 
-00:01:53.325 --> 00:02:00.545
-<v Rowan>Rowan: Find the approval, integration and testing handoffs and compare their wait against active work before</v>
+00:01:53.325 --> 00:01:56.117 line:88%
+<v Rowan>Rowan: Find the approval, integration and</v>
 
-00:02:00.545 --> 00:02:02.975
+00:01:56.117 --> 00:01:59.319 line:88%
+<v Rowan>testing handoffs and compare their wait against</v>
+
+00:01:59.319 --> 00:02:00.545 line:88%
+<v Rowan>active work before</v>
+
+00:02:00.545 --> 00:02:02.975 line:88%
 <v Rowan>expanding provisioning investment.</v>
 
-00:02:03.325 --> 00:02:05.825
+00:02:03.325 --> 00:02:05.825 line:88%
 <v Maya>Maya: Where would you measure adoption value?</v>
 
-00:02:06.175 --> 00:02:13.053
-<v Rowan>Rowan: At a consumer outcome such as accepted service changes with evidence, measured in comparable</v>
+00:02:06.175 --> 00:02:09.366 line:88%
+<v Rowan>Rowan: At a consumer outcome such as accepted</v>
 
-00:02:13.053 --> 00:02:13.950
+00:02:09.366 --> 00:02:11.493 line:88%
+<v Rowan>service changes with evidence,</v>
+
+00:02:11.493 --> 00:02:13.053 line:88%
+<v Rowan>measured in comparable</v>
+
+00:02:13.053 --> 00:02:13.950 line:88%
 <v Rowan>populations.</v>
 
-00:02:14.300 --> 00:02:18.475
-<v Rowan>A capability describes what an organization can do.</v>
+00:02:14.300 --> 00:02:16.805 line:88%
+<v Rowan>A capability describes what an</v>
 
-00:02:18.825 --> 00:02:25.100
-<v Maya>Maya: Map an outcome to steps, dependencies, owners, and one measure that would change the decision.</v>
+00:02:16.805 --> 00:02:18.475 line:88%
+<v Rowan>organization can do.</v>
+
+00:02:18.825 --> 00:02:21.642 line:88%
+<v Maya>Maya: Map an outcome to steps, dependencies,</v>
+
+00:02:21.642 --> 00:02:23.819 line:88%
+<v Maya>owners, and one measure that would</v>
+
+00:02:23.819 --> 00:02:25.100 line:88%
+<v Maya>change the decision.</v>

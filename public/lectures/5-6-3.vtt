@@ -1,100 +1,229 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.995
-<v Maya>Maya: Turn one lab fault into a concise operations record that a reviewer can reproduce and learn from without</v>
+00:00:00.000 --> 00:00:02.526 line:88%
+<v Maya>Maya: Turn one lab fault into a concise</v>
 
-00:00:06.995 --> 00:00:08.475
+00:00:02.526 --> 00:00:05.570 line:88%
+<v Maya>operations record that a reviewer can reproduce</v>
+
+00:00:05.570 --> 00:00:06.995 line:88%
+<v Maya>and learn from without</v>
+
+00:00:06.995 --> 00:00:08.475 line:88%
 <v Maya>the original narrator.</v>
 
-00:00:08.825 --> 00:00:16.213
-<v Rowan>Rowan: An unstructured diary can hide the verification gap, while a case-specific evidence trail helps readers</v>
+00:00:08.825 --> 00:00:11.630 line:88%
+<v Rowan>Rowan: An unstructured diary can hide the</v>
 
-00:00:16.213 --> 00:00:19.225
+00:00:11.630 --> 00:00:14.913 line:88%
+<v Rowan>verification gap, while a case-specific evidence</v>
+
+00:00:14.913 --> 00:00:16.213 line:88%
+<v Rowan>trail helps readers</v>
+
+00:00:16.213 --> 00:00:19.225 line:88%
 <v Rowan>reproduce, review and improve the control.</v>
 
-00:00:19.575 --> 00:00:27.100
-<v Rowan>Obstacle. A specific expected outcome the run could not reach, stated with scope and time or sequence.</v>
+00:00:19.575 --> 00:00:22.961 line:88%
+<v Rowan>Obstacle. A specific expected outcome the run</v>
 
-00:00:27.450 --> 00:00:34.673
-<v Rowan>Read your first failing assertion, name the expected baseline, and distinguish a possible cause from</v>
+00:00:22.961 --> 00:00:25.520 line:88%
+<v Rowan>could not reach, stated with scope</v>
 
-00:00:34.673 --> 00:00:42.113
-<v Rowan>observed evidence. Record inputs, scope and gate result. Give the smallest reviewed action that changes</v>
+00:00:25.520 --> 00:00:27.100 line:88%
+<v Rowan>and time or sequence.</v>
 
-00:00:42.113 --> 00:00:45.725
-<v Rowan>that failure boundary. Reproduce the failing check</v>
+00:00:27.450 --> 00:00:30.619 line:88%
+<v Rowan>Read your first failing assertion, name the</v>
 
-00:00:45.725 --> 00:00:52.350
-<v Rowan>afterward, check a healthy comparator where feasible, and attach the raw excerpt or reference.</v>
+00:00:30.619 --> 00:00:33.273 line:88%
+<v Rowan>expected baseline, and distinguish a</v>
 
-00:00:52.700 --> 00:00:56.850
-<v Rowan>End with what remains unknown and an owned next test.</v>
+00:00:33.273 --> 00:00:34.673 line:88%
+<v Rowan>possible cause from</v>
 
-00:00:57.200 --> 00:01:01.325
-<v Maya>Maya: How would you design a useful reflection for the runtime case?</v>
+00:00:34.673 --> 00:00:38.209 line:88%
+<v Rowan>observed evidence. Record inputs, scope and gate</v>
 
-00:01:01.675 --> 00:01:08.784
-<v Rowan>Rowan: Reproduction-first write-up. Useful for peers who need to repeat the check. Here's the trade-off. Can</v>
+00:00:38.209 --> 00:00:40.714 line:88%
+<v Rowan>result. Give the smallest reviewed</v>
 
-00:01:08.784 --> 00:01:15.892
-<v Rowan>read like a command log if context and decisions are missing. When does it fit? For a scoped drill or</v>
+00:00:40.714 --> 00:00:42.113 line:88%
+<v Rowan>action that changes</v>
 
-00:01:15.892 --> 00:01:17.300
+00:00:42.113 --> 00:00:43.735 line:88%
+<v Rowan>that failure boundary.</v>
+
+00:00:43.735 --> 00:00:45.725 line:88%
+<v Rowan>Reproduce the failing check</v>
+
+00:00:45.725 --> 00:00:48.821 line:88%
+<v Rowan>afterward, check a healthy comparator where</v>
+
+00:00:48.821 --> 00:00:50.838 line:88%
+<v Rowan>feasible, and attach the raw</v>
+
+00:00:50.838 --> 00:00:52.350 line:88%
+<v Rowan>excerpt or reference.</v>
+
+00:00:52.700 --> 00:00:55.334 line:88%
+<v Rowan>End with what remains unknown and</v>
+
+00:00:55.334 --> 00:00:56.850 line:88%
+<v Rowan>an owned next test.</v>
+
+00:00:57.200 --> 00:01:00.032 line:88%
+<v Maya>Maya: How would you design a useful reflection</v>
+
+00:01:00.032 --> 00:01:01.325 line:88%
+<v Maya>for the runtime case?</v>
+
+00:01:01.675 --> 00:01:04.760 line:88%
+<v Rowan>Rowan: Reproduction-first write-up. Useful for</v>
+
+00:01:04.760 --> 00:01:07.577 line:88%
+<v Rowan>peers who need to repeat the check. Here's</v>
+
+00:01:07.577 --> 00:01:08.784 line:88%
+<v Rowan>the trade-off. Can</v>
+
+00:01:08.784 --> 00:01:12.230 line:88%
+<v Rowan>read like a command log if context and decisions</v>
+
+00:01:12.230 --> 00:01:14.384 line:88%
+<v Rowan>are missing. When does it fit?</v>
+
+00:01:14.384 --> 00:01:15.892 line:88%
+<v Rowan>For a scoped drill or</v>
+
+00:01:15.892 --> 00:01:17.300 line:88%
 <v Rowan>controlled incident.</v>
 
-00:01:17.650 --> 00:01:24.935
-<v Rowan>Decision-first summary linking evidence. Makes the needed action visible to leads. Here's the trade-off.</v>
+00:01:17.650 --> 00:01:20.935 line:88%
+<v Rowan>Decision-first summary linking evidence. Makes</v>
 
-00:01:24.935 --> 00:01:31.519
-<v Rowan>Can overstate confidence if the bounded evidence is hidden. When does it fit? For approval and</v>
+00:01:20.935 --> 00:01:23.435 line:88%
+<v Rowan>the needed action visible to leads.</v>
 
-00:01:31.519 --> 00:01:33.200
+00:01:23.435 --> 00:01:24.935 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:24.935 --> 00:01:28.333 line:88%
+<v Rowan>Can overstate confidence if the bounded evidence</v>
+
+00:01:28.333 --> 00:01:31.519 line:88%
+<v Rowan>is hidden. When does it fit? For approval and</v>
+
+00:01:31.519 --> 00:01:33.200 line:88%
 <v Rowan>post-incident follow-up.</v>
 
-00:01:33.550 --> 00:01:41.323
-<v Rowan>Obstacle: Alder’s synthetic private check returns no approved address. Before: exercise.mjs network</v>
+00:01:33.550 --> 00:01:36.835 line:88%
+<v Rowan>Obstacle: Alder’s synthetic private check</v>
 
-00:01:41.323 --> 00:01:49.410
-<v Rowan>returns DRIFT at runtime while modeled scope, binding and policy pass their earlier checks. Action: use</v>
+00:01:36.835 --> 00:01:39.720 line:88%
+<v Rowan>returns no approved address. Before:</v>
 
-00:01:49.410 --> 00:01:53.100
+00:01:39.720 --> 00:01:41.323 line:88%
+<v Rowan>exercise.mjs network</v>
+
+00:01:41.323 --> 00:01:44.926 line:88%
+<v Rowan>returns DRIFT at runtime while modeled scope,</v>
+
+00:01:44.926 --> 00:01:47.889 line:88%
+<v Rowan>binding and policy pass their earlier</v>
+
+00:01:47.889 --> 00:01:49.410 line:88%
+<v Rowan>checks. Action: use</v>
+
+00:01:49.410 --> 00:01:53.100 line:88%
 <v Rowan>the approved simulation to restore the expected</v>
 
-00:01:53.100 --> 00:02:00.086
-<v Rowan>link. After: the same synthetic check passes with the modeled expected address. Reflection: a real</v>
+00:01:53.100 --> 00:01:56.302 line:88%
+<v Rowan>link. After: the same synthetic check passes</v>
 
-00:02:00.086 --> 00:02:07.286
-<v Rowan>private source and known identity must be tested in approved staging. Give the resolver service owner</v>
+00:01:56.302 --> 00:01:58.776 line:88%
+<v Rowan>with the modeled expected address.</v>
 
-00:02:07.286 --> 00:02:10.850
-<v Rowan>the validation and ask for receipt and timestamps.</v>
+00:01:58.776 --> 00:02:00.086 line:88%
+<v Rowan>Reflection: a real</v>
 
-00:02:11.400 --> 00:02:16.925
-<v Maya>Maya: A write-up says “fixed the network, all good,” then attaches only the Terraform plan.</v>
+00:02:00.086 --> 00:02:03.577 line:88%
+<v Rowan>private source and known identity must be tested</v>
 
-00:02:17.275 --> 00:02:23.657
-<v Maya>What would you do? Link the failed fixture check and after output. Scope the result to the tested</v>
+00:02:03.577 --> 00:02:05.686 line:88%
+<v Rowan>in approved staging. Give the</v>
 
-00:02:23.657 --> 00:02:28.000
-<v Maya>private link and identify untested provider and runtime behaviour.</v>
+00:02:05.686 --> 00:02:07.286 line:88%
+<v Rowan>resolver service owner</v>
 
-00:02:32.500 --> 00:02:38.675
-<v Rowan>Rowan: The reader can reproduce the proof, judge its limits, and see who owns a stronger test.</v>
+00:02:07.286 --> 00:02:09.177 line:88%
+<v Rowan>the validation and ask for</v>
 
-00:02:39.025 --> 00:02:44.750
-<v Maya>Maya: An excerpt includes artifact secrets or real identifiers. What should the writer do?</v>
+00:02:09.177 --> 00:02:10.850 line:88%
+<v Rowan>receipt and timestamps.</v>
 
-00:02:45.100 --> 00:02:52.364
-<v Rowan>Rowan: Protect the artifact, use synthetic or appropriately redacted evidence for shared writing, and follow</v>
+00:02:11.400 --> 00:02:14.163 line:88%
+<v Maya>Maya: A write-up says “fixed the network, all</v>
 
-00:02:52.364 --> 00:02:55.600
+00:02:14.163 --> 00:02:16.925 line:88%
+<v Maya>good,” then attaches only the Terraform plan.</v>
+
+00:02:17.275 --> 00:02:19.579 line:88%
+<v Maya>What would you do next, and what evidence would</v>
+
+00:02:19.579 --> 00:02:20.657 line:88%
+<v Maya>justify your decision?</v>
+
+00:02:25.157 --> 00:02:27.956 line:88%
+<v Rowan>Rowan: Link the failed fixture check and after</v>
+
+00:02:27.956 --> 00:02:30.268 line:88%
+<v Rowan>output. Scope the result to the tested</v>
+
+00:02:30.268 --> 00:02:31.790 line:88%
+<v Rowan>private link and identify</v>
+
+00:02:31.790 --> 00:02:34.341 line:88%
+<v Rowan>untested provider and runtime behaviour.</v>
+
+00:02:34.691 --> 00:02:37.922 line:88%
+<v Rowan>The reader can reproduce the proof, judge its</v>
+
+00:02:37.922 --> 00:02:40.866 line:88%
+<v Rowan>limits, and see who owns a stronger test.</v>
+
+00:02:41.216 --> 00:02:44.110 line:88%
+<v Maya>Maya: An excerpt includes artifact secrets or</v>
+
+00:02:44.110 --> 00:02:46.941 line:88%
+<v Maya>real identifiers. What should the writer do?</v>
+
+00:02:47.291 --> 00:02:50.374 line:88%
+<v Rowan>Rowan: Protect the artifact, use synthetic or</v>
+
+00:02:50.374 --> 00:02:53.253 line:88%
+<v Rowan>appropriately redacted evidence for shared</v>
+
+00:02:53.253 --> 00:02:54.555 line:88%
+<v Rowan>writing, and follow</v>
+
+00:02:54.555 --> 00:02:57.791 line:88%
 <v Rowan>access or exposure procedures where required.</v>
 
-00:02:55.950 --> 00:03:00.400
-<v Rowan>Write which task failed, with expected and actual scope.</v>
+00:02:58.141 --> 00:03:00.487 line:88%
+<v Rowan>Write which task failed, with</v>
 
-00:03:00.750 --> 00:03:07.536
-<v Maya>Maya: Explain one problem, one diagnostic observation, one scoped action, one repeatable check, and one</v>
+00:03:00.487 --> 00:03:02.591 line:88%
+<v Rowan>expected and actual scope.</v>
 
-00:03:07.536 --> 00:03:08.375
+00:03:02.941 --> 00:03:05.695 line:88%
+<v Maya>Maya: Explain one problem, one diagnostic</v>
+
+00:03:05.695 --> 00:03:08.047 line:88%
+<v Maya>observation, one scoped action, one</v>
+
+00:03:08.047 --> 00:03:09.726 line:88%
+<v Maya>repeatable check, and one</v>
+
+00:03:09.726 --> 00:03:10.566 line:88%
 <v Maya>improvement.</v>

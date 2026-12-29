@@ -1,79 +1,169 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.400
-<v Maya>Maya: Preserve the evidence that changed your understanding.</v>
+00:00:00.000 --> 00:00:02.305 line:88%
+<v Maya>Maya: Preserve the evidence that changed</v>
 
-00:00:03.750 --> 00:00:11.177
-<v Rowan>Rowan: The next responder may repeat an expensive investigation if the failed attempt and its limits disappear</v>
+00:00:02.305 --> 00:00:03.400 line:88%
+<v Maya>your understanding.</v>
 
-00:00:11.177 --> 00:00:12.475
+00:00:03.750 --> 00:00:06.432 line:88%
+<v Rowan>Rowan: The next responder may repeat an</v>
+
+00:00:06.432 --> 00:00:09.527 line:88%
+<v Rowan>expensive investigation if the failed attempt</v>
+
+00:00:09.527 --> 00:00:11.177 line:88%
+<v Rowan>and its limits disappear</v>
+
+00:00:11.177 --> 00:00:12.475 line:88%
 <v Rowan>from the handover.</v>
 
-00:00:12.825 --> 00:00:18.125
-<v Rowan>Hypothesis. An explanation that predicts a specific observation.</v>
+00:00:12.825 --> 00:00:16.358 line:88%
+<v Rowan>Hypothesis. An explanation that predicts a</v>
 
-00:00:18.475 --> 00:00:25.935
-<v Rowan>Write your expectation, action, observation and interpretation in order. Explain whether the failure</v>
+00:00:16.358 --> 00:00:18.125 line:88%
+<v Rowan>specific observation.</v>
 
-00:00:25.935 --> 00:00:33.694
-<v Rowan>contradicted the hypothesis, whether the test itself was invalid, or whether ambiguity remains. Link the</v>
+00:00:18.475 --> 00:00:22.053 line:88%
+<v Rowan>Write your expectation, action, observation and</v>
 
-00:00:33.694 --> 00:00:37.350
-<v Rowan>next test to that distinction. Mark what was only</v>
+00:00:22.053 --> 00:00:24.489 line:88%
+<v Rowan>interpretation in order. Explain</v>
 
-00:00:37.350 --> 00:00:41.450
-<v Rowan>a theory and report the operational change separately.</v>
+00:00:24.489 --> 00:00:25.935 line:88%
+<v Rowan>whether the failure</v>
 
-00:00:41.800 --> 00:00:44.525
+00:00:25.935 --> 00:00:29.359 line:88%
+<v Rowan>contradicted the hypothesis, whether the test</v>
+
+00:00:29.359 --> 00:00:31.641 line:88%
+<v Rowan>itself was invalid, or whether</v>
+
+00:00:31.641 --> 00:00:33.694 line:88%
+<v Rowan>ambiguity remains. Link the</v>
+
+00:00:33.694 --> 00:00:35.979 line:88%
+<v Rowan>next test to that distinction.</v>
+
+00:00:35.979 --> 00:00:37.350 line:88%
+<v Rowan>Mark what was only</v>
+
+00:00:37.350 --> 00:00:40.058 line:88%
+<v Rowan>a theory and report the operational</v>
+
+00:00:40.058 --> 00:00:41.450 line:88%
+<v Rowan>change separately.</v>
+
+00:00:41.800 --> 00:00:44.525 line:88%
 <v Maya>Maya: How do you make failure learning reusable?</v>
 
-00:00:44.875 --> 00:00:52.285
-<v Rowan>Rowan: Add a timed entry to the investigation log. Allows responders to inspect contradictory observations.</v>
+00:00:44.875 --> 00:00:48.051 line:88%
+<v Rowan>Rowan: Add a timed entry to the investigation</v>
 
-00:00:52.285 --> 00:00:59.695
-<v Rowan>Here's the trade-off. Requires discipline under pressure. When does it fit? Several responders might</v>
+00:00:48.051 --> 00:00:50.380 line:88%
+<v Rowan>log. Allows responders to inspect</v>
 
-00:00:59.695 --> 00:01:01.325
+00:00:50.380 --> 00:00:52.285 line:88%
+<v Rowan>contradictory observations.</v>
+
+00:00:52.285 --> 00:00:55.839 line:88%
+<v Rowan>Here's the trade-off. Requires discipline under</v>
+
+00:00:55.839 --> 00:00:57.880 line:88%
+<v Rowan>pressure. When does it fit?</v>
+
+00:00:57.880 --> 00:00:59.695 line:88%
+<v Rowan>Several responders might</v>
+
+00:00:59.695 --> 00:01:01.325 line:88%
 <v Rowan>otherwise repeat work.</v>
 
-00:01:01.675 --> 00:01:08.423
-<v Rowan>Write a short learning review afterward. Captures reusable reasoning and follow-up. Here's the</v>
+00:01:01.675 --> 00:01:04.609 line:88%
+<v Rowan>Write a short learning review afterward.</v>
 
-00:01:08.423 --> 00:01:15.530
-<v Rowan>trade-off. Hindsight can distort the original decision. When does it fit? You preserve the original</v>
+00:01:04.609 --> 00:01:06.883 line:88%
+<v Rowan>Captures reusable reasoning and</v>
 
-00:01:15.530 --> 00:01:17.325
+00:01:06.883 --> 00:01:08.423 line:88%
+<v Rowan>follow-up. Here's the</v>
+
+00:01:08.423 --> 00:01:11.720 line:88%
+<v Rowan>trade-off. Hindsight can distort the original</v>
+
+00:01:11.720 --> 00:01:13.992 line:88%
+<v Rowan>decision. When does it fit? You</v>
+
+00:01:13.992 --> 00:01:15.530 line:88%
+<v Rowan>preserve the original</v>
+
+00:01:15.530 --> 00:01:17.325 line:88%
 <v Rowan>timeline and its context.</v>
 
-00:01:17.675 --> 00:01:25.580
-<v Rowan>Alder expected a route-specific outage. The client resolved a retired IP, and forcing the intended IP</v>
+00:01:17.675 --> 00:01:21.109 line:88%
+<v Rowan>Alder expected a route-specific outage. The</v>
 
-00:01:25.580 --> 00:01:33.564
-<v Rowan>while holding the HTTPS name constant worked. The log records the original guess and the evidence that</v>
+00:01:21.109 --> 00:01:23.744 line:88%
+<v Rowan>client resolved a retired IP, and</v>
 
-00:01:33.564 --> 00:01:34.425
+00:01:23.744 --> 00:01:25.580 line:88%
+<v Rowan>forcing the intended IP</v>
+
+00:01:25.580 --> 00:01:29.173 line:88%
+<v Rowan>while holding the HTTPS name constant worked.</v>
+
+00:01:29.173 --> 00:01:31.887 line:88%
+<v Rowan>The log records the original guess</v>
+
+00:01:31.887 --> 00:01:33.564 line:88%
+<v Rowan>and the evidence that</v>
+
+00:01:33.564 --> 00:01:34.425 line:88%
 <v Rowan>changed it.</v>
 
-00:01:34.975 --> 00:01:39.650
-<v Maya>Maya: Changing firewall and resolver settings together made the check pass.</v>
+00:01:34.975 --> 00:01:37.818 line:88%
+<v Maya>Maya: Changing firewall and resolver settings</v>
 
-00:01:40.000 --> 00:01:43.150
-<v Maya>How do you describe cause without overstating it?</v>
+00:01:37.818 --> 00:01:39.650 line:88%
+<v Maya>together made the check pass.</v>
 
-00:01:47.650 --> 00:01:55.572
-<v Rowan>Rowan: Say both changes coincided with recovery and the individual cause is unproven. When service is stable,</v>
+00:01:40.000 --> 00:01:41.641 line:88%
+<v Maya>How do you describe cause</v>
 
-00:01:55.572 --> 00:01:59.300
+00:01:41.641 --> 00:01:43.150 line:88%
+<v Maya>without overstating it?</v>
+
+00:01:47.650 --> 00:01:51.130 line:88%
+<v Rowan>Rowan: Say both changes coincided with recovery</v>
+
+00:01:51.130 --> 00:01:54.239 line:88%
+<v Rowan>and the individual cause is unproven. When</v>
+
+00:01:54.239 --> 00:01:55.572 line:88%
+<v Rowan>service is stable,</v>
+
+00:01:55.572 --> 00:01:59.300 line:88%
 <v Rowan>isolate the changes against the earlier symptom.</v>
 
-00:01:59.650 --> 00:02:04.300
-<v Maya>Maya: A probe had the wrong test identity. Which conclusion is invalid?</v>
+00:01:59.650 --> 00:02:02.839 line:88%
+<v Maya>Maya: A probe had the wrong test identity. Which</v>
 
-00:02:04.650 --> 00:02:11.025
-<v Rowan>Rowan: Anything claiming the intended caller’s experience. Correct the identity and rerun.</v>
+00:02:02.839 --> 00:02:04.300 line:88%
+<v Maya>conclusion is invalid?</v>
 
-00:02:11.375 --> 00:02:16.225
-<v Rowan>An unsuccessful trial can eliminate a specific hypothesis.</v>
+00:02:04.650 --> 00:02:07.945 line:88%
+<v Rowan>Rowan: Anything claiming the intended caller’s</v>
 
-00:02:16.575 --> 00:02:22.325
-<v Maya>Maya: Give a 30-second account of a failed prediction, its observation and its next test.</v>
+00:02:07.945 --> 00:02:11.025 line:88%
+<v Rowan>experience. Correct the identity and rerun.</v>
+
+00:02:11.375 --> 00:02:14.523 line:88%
+<v Rowan>An unsuccessful trial can eliminate a</v>
+
+00:02:14.523 --> 00:02:16.225 line:88%
+<v Rowan>specific hypothesis.</v>
+
+00:02:16.575 --> 00:02:19.319 line:88%
+<v Maya>Maya: Give a 30-second account of a failed</v>
+
+00:02:19.319 --> 00:02:22.325 line:88%
+<v Maya>prediction, its observation and its next test.</v>

@@ -1,103 +1,229 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.385
-<v Maya>Maya: Keep the evidence and consequences of a significant decision discoverable.</v>
+00:00:00.000 --> 00:00:02.498 line:88%
+<v Maya>Maya: Keep the evidence and consequences of a</v>
 
-00:00:04.735 --> 00:00:10.341
-<v Rowan>Rowan: Future owners need to know whether a constraint came from a tested mechanism, an estimate, or an</v>
+00:00:02.498 --> 00:00:04.385 line:88%
+<v Maya>significant decision discoverable.</v>
 
-00:00:10.341 --> 00:00:15.422
-<v Rowan>organizational rule. The difference tells them what to recheck when the system changes.</v>
+00:00:04.735 --> 00:00:07.122 line:88%
+<v Rowan>Rowan: Future owners need to know whether a</v>
 
-00:00:15.772 --> 00:00:21.413
-<v Rowan>Context. The outcome, scope, constraints and evidence available at decision time.</v>
+00:00:07.122 --> 00:00:09.342 line:88%
+<v Rowan>constraint came from a tested mechanism,</v>
 
-00:00:21.763 --> 00:00:28.584
-<v Rowan>State the decision as a single question. Compare realistic alternatives using the same criteria and list</v>
+00:00:09.342 --> 00:00:10.341 line:88%
+<v Rowan>an estimate, or an</v>
 
-00:00:28.584 --> 00:00:35.273
-<v Rowan>the evidence behind each result. Record which option was chosen, who decided, both helpful and adverse</v>
+00:00:10.341 --> 00:00:13.059 line:88%
+<v Rowan>organizational rule. The difference tells them</v>
 
-00:00:35.273 --> 00:00:38.158
+00:00:13.059 --> 00:00:15.422 line:88%
+<v Rowan>what to recheck when the system changes.</v>
+
+00:00:15.772 --> 00:00:18.875 line:88%
+<v Rowan>Context. The outcome, scope, constraints and</v>
+
+00:00:18.875 --> 00:00:21.413 line:88%
+<v Rowan>evidence available at decision time.</v>
+
+00:00:21.763 --> 00:00:24.973 line:88%
+<v Rowan>State the decision as a single question. Compare</v>
+
+00:00:24.973 --> 00:00:27.113 line:88%
+<v Rowan>realistic alternatives using the</v>
+
+00:00:27.113 --> 00:00:28.584 line:88%
+<v Rowan>same criteria and list</v>
+
+00:00:28.584 --> 00:00:31.594 line:88%
+<v Rowan>the evidence behind each result. Record which</v>
+
+00:00:31.594 --> 00:00:34.002 line:88%
+<v Rowan>option was chosen, who decided, both</v>
+
+00:00:34.002 --> 00:00:35.273 line:88%
+<v Rowan>helpful and adverse</v>
+
+00:00:35.273 --> 00:00:38.158 line:88%
 <v Rowan>consequences, and a trigger to revisit. Keep</v>
 
-00:00:38.158 --> 00:00:43.354
-<v Rowan>the record alongside the work it governs and link tests, conditions and implementation.</v>
+00:00:38.158 --> 00:00:40.817 line:88%
+<v Rowan>the record alongside the work it governs and</v>
 
-00:00:43.704 --> 00:00:47.028
-<v Maya>Maya: Draft the core of an ADR for the synthetic Alder pilot.</v>
+00:00:40.817 --> 00:00:43.354 line:88%
+<v Rowan>link tests, conditions and implementation.</v>
 
-00:00:47.378 --> 00:00:53.814
-<v Rowan>Rowan: One ADR per significant choice. Creates a traceable reasoning history. Here's the trade-off. Takes</v>
+00:00:43.704 --> 00:00:45.809 line:88%
+<v Maya>Maya: Draft the core of an ADR for the</v>
 
-00:00:53.814 --> 00:01:00.381
-<v Rowan>review time and basic record upkeep. When does it fit? The decision affects quality, dependencies or</v>
+00:00:45.809 --> 00:00:47.028 line:88%
+<v Maya>synthetic Alder pilot.</v>
 
-00:01:00.381 --> 00:01:01.301
+00:00:47.378 --> 00:00:50.377 line:88%
+<v Rowan>Rowan: One ADR per significant choice. Creates a</v>
+
+00:00:50.377 --> 00:00:52.564 line:88%
+<v Rowan>traceable reasoning history. Here's</v>
+
+00:00:52.564 --> 00:00:53.814 line:88%
+<v Rowan>the trade-off. Takes</v>
+
+00:00:53.814 --> 00:00:56.897 line:88%
+<v Rowan>review time and basic record upkeep. When does</v>
+
+00:00:56.897 --> 00:00:58.773 line:88%
+<v Rowan>it fit? The decision affects</v>
+
+00:00:58.773 --> 00:01:00.381 line:88%
+<v Rowan>quality, dependencies or</v>
+
+00:01:00.381 --> 00:01:01.301 line:88%
 <v Rowan>reversal cost.</v>
 
-00:01:01.651 --> 00:01:07.929
-<v Rowan>A short team record for a routine local choice. Keeps trivial detail lightweight. Here's the trade-off.</v>
+00:01:01.651 --> 00:01:04.572 line:88%
+<v Rowan>A short team record for a routine local choice.</v>
 
-00:01:07.929 --> 00:01:13.963
-<v Rowan>Future readers get less context. When does it fit? Choice is easy to reverse and within established</v>
+00:01:04.572 --> 00:01:06.623 line:88%
+<v Rowan>Keeps trivial detail lightweight.</v>
 
-00:01:13.963 --> 00:01:14.572
+00:01:06.623 --> 00:01:07.929 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:07.929 --> 00:01:10.728 line:88%
+<v Rowan>Future readers get less context. When does it</v>
+
+00:01:10.728 --> 00:01:12.843 line:88%
+<v Rowan>fit? Choice is easy to reverse and</v>
+
+00:01:12.843 --> 00:01:13.963 line:88%
+<v Rowan>within established</v>
+
+00:01:13.963 --> 00:01:14.572 line:88%
 <v Rowan>standards.</v>
 
-00:01:14.922 --> 00:01:21.853
-<v Rowan>Alder ADR-012 asks whether to pilot the shared audit collector or wait for the legacy patch. The drivers</v>
+00:01:14.922 --> 00:01:18.048 line:88%
+<v Rowan>Alder ADR-012 asks whether to pilot the shared</v>
 
-00:01:21.853 --> 00:01:28.383
-<v Rowan>are reliable replay, operator ownership, and time to obtain evidence. The architect recommends the</v>
+00:01:18.048 --> 00:01:20.630 line:88%
+<v Rowan>audit collector or wait for the legacy</v>
 
-00:01:28.383 --> 00:01:31.782
-<v Rowan>shared collector. Alder’s architecture review board</v>
+00:01:20.630 --> 00:01:21.853 line:88%
+<v Rowan>patch. The drivers</v>
 
-00:01:31.782 --> 00:01:38.362
-<v Rowan>conditionally approves one synthetic pilot, and operations owns queue monitoring. An unresolved failure</v>
+00:01:21.853 --> 00:01:24.846 line:88%
+<v Rowan>are reliable replay, operator ownership, and</v>
 
-00:01:38.362 --> 00:01:42.004
-<v Rowan>to reconcile source IDs after replay forces a new review.</v>
+00:01:24.846 --> 00:01:26.751 line:88%
+<v Rowan>time to obtain evidence. The</v>
 
-00:01:42.554 --> 00:01:48.442
-<v Maya>Maya: An accepted ADR says the collector is suitable. The team later discovers it drops queued records after</v>
+00:01:26.751 --> 00:01:28.383 line:88%
+<v Rowan>architect recommends the</v>
 
-00:01:48.442 --> 00:01:49.019
+00:01:28.383 --> 00:01:30.083 line:88%
+<v Rowan>shared collector. Alder’s</v>
+
+00:01:30.083 --> 00:01:31.782 line:88%
+<v Rowan>architecture review board</v>
+
+00:01:31.782 --> 00:01:34.844 line:88%
+<v Rowan>conditionally approves one synthetic pilot, and</v>
+
+00:01:34.844 --> 00:01:37.189 line:88%
+<v Rowan>operations owns queue monitoring. An</v>
+
+00:01:37.189 --> 00:01:38.362 line:88%
+<v Rowan>unresolved failure</v>
+
+00:01:38.362 --> 00:01:40.703 line:88%
+<v Rowan>to reconcile source IDs after replay</v>
+
+00:01:40.703 --> 00:01:42.004 line:88%
+<v Rowan>forces a new review.</v>
+
+00:01:42.554 --> 00:01:44.942 line:88%
+<v Maya>Maya: An accepted ADR says the collector is</v>
+
+00:01:44.942 --> 00:01:47.331 line:88%
+<v Maya>suitable. The team later discovers it drops</v>
+
+00:01:47.331 --> 00:01:48.442 line:88%
+<v Maya>queued records after</v>
+
+00:01:48.442 --> 00:01:49.019 line:88%
 <v Maya>an outage.</v>
 
-00:01:49.369 --> 00:01:53.610
-<v Maya>How do you record the changed evidence and preserve the basis of the first decision?</v>
+00:01:49.369 --> 00:01:51.515 line:88%
+<v Maya>How do you record the changed evidence and</v>
 
-00:01:58.110 --> 00:02:04.724
-<v Rowan>Rowan: Attach the observed replay failure to a proposed superseding ADR. Keep the old rationale readable, mark</v>
+00:01:51.515 --> 00:01:53.610 line:88%
+<v Maya>preserve the basis of the first decision?</v>
 
-00:02:04.724 --> 00:02:10.952
-<v Rowan>the new decision as proposed until authorized, and record the scope and rollout implications when</v>
+00:01:58.110 --> 00:02:00.927 line:88%
+<v Rowan>Rowan: Attach the observed replay failure to a</v>
 
-00:02:10.952 --> 00:02:11.530
+00:02:00.927 --> 00:02:03.254 line:88%
+<v Rowan>proposed superseding ADR. Keep the old</v>
+
+00:02:03.254 --> 00:02:04.724 line:88%
+<v Rowan>rationale readable, mark</v>
+
+00:02:04.724 --> 00:02:07.740 line:88%
+<v Rowan>the new decision as proposed until authorized,</v>
+
+00:02:07.740 --> 00:02:09.313 line:88%
+<v Rowan>and record the scope and</v>
+
+00:02:09.313 --> 00:02:10.952 line:88%
+<v Rowan>rollout implications when</v>
+
+00:02:10.952 --> 00:02:11.530 line:88%
 <v Rowan>accepted.</v>
 
-00:02:11.880 --> 00:02:17.369
-<v Maya>Maya: During triage, the record says 'fast' but two teams disagree about the meaning. What evidence improves</v>
+00:02:11.880 --> 00:02:14.314 line:88%
+<v Maya>Maya: During triage, the record says 'fast' but</v>
 
-00:02:17.369 --> 00:02:17.531
+00:02:14.314 --> 00:02:16.230 line:88%
+<v Maya>two teams disagree about the meaning.</v>
+
+00:02:16.230 --> 00:02:17.369 line:88%
+<v Maya>What evidence improves</v>
+
+00:02:17.369 --> 00:02:17.531 line:88%
 <v Maya>it?</v>
 
-00:02:17.881 --> 00:02:23.673
-<v Rowan>Rowan: Define the specific decision driver and link the measurement, for example event emission to central</v>
+00:02:17.881 --> 00:02:20.443 line:88%
+<v Rowan>Rowan: Define the specific decision driver and</v>
 
-00:02:23.673 --> 00:02:26.131
+00:02:20.443 --> 00:02:22.615 line:88%
+<v Rowan>link the measurement, for example event</v>
+
+00:02:22.615 --> 00:02:23.673 line:88%
+<v Rowan>emission to central</v>
+
+00:02:23.673 --> 00:02:26.131 line:88%
 <v Rowan>search with a stated threshold and sample.</v>
 
-00:02:26.481 --> 00:02:32.687
-<v Rowan>An architecture decision record, or ADR, captures one important choice and the conditions that made it</v>
+00:02:26.481 --> 00:02:28.963 line:88%
+<v Rowan>An architecture decision record, or ADR,</v>
 
-00:02:32.687 --> 00:02:33.356
+00:02:28.963 --> 00:02:31.260 line:88%
+<v Rowan>captures one important choice and the</v>
+
+00:02:31.260 --> 00:02:32.687 line:88%
+<v Rowan>conditions that made it</v>
+
+00:02:32.687 --> 00:02:33.356 line:88%
 <v Rowan>reasonable.</v>
 
-00:02:33.706 --> 00:02:39.582
-<v Maya>Maya: Explain what the ADR decides, why the rejected option lost, what remains costly and what evidence would</v>
+00:02:33.706 --> 00:02:36.068 line:88%
+<v Maya>Maya: Explain what the ADR decides, why the</v>
 
-00:02:39.582 --> 00:02:40.894
+00:02:36.068 --> 00:02:38.539 line:88%
+<v Maya>rejected option lost, what remains costly and</v>
+
+00:02:38.539 --> 00:02:39.582 line:88%
+<v Maya>what evidence would</v>
+
+00:02:39.582 --> 00:02:40.894 line:88%
 <v Maya>send it back to review.</v>

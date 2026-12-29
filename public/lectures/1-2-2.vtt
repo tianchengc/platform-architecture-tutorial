@@ -1,85 +1,181 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.175
-<v Maya>Maya: Distinguish application delivery from reusable enablement.</v>
+00:00:00.000 --> 00:00:02.850 line:88%
+<v Maya>Maya: Distinguish application delivery from</v>
 
-00:00:04.525 --> 00:00:11.300
-<v Rowan>Rowan: Publishing a template once leaves secure upgrades, issues and feedback with no governing team.</v>
+00:00:02.850 --> 00:00:04.175 line:88%
+<v Maya>reusable enablement.</v>
 
-00:00:11.650 --> 00:00:19.150
-<v Rowan>Internal consumer. A team using a self-service capability to deliver or operate an application.</v>
+00:00:04.525 --> 00:00:07.741 line:88%
+<v Rowan>Rowan: Publishing a template once leaves secure</v>
 
-00:00:19.500 --> 00:00:26.784
-<v Rowan>Interview workload teams on their repeated waits and constraints. Express common journeys as supported</v>
+00:00:07.741 --> 00:00:10.068 line:88%
+<v Rowan>upgrades, issues and feedback with</v>
 
-00:00:26.784 --> 00:00:33.926
-<v Rowan>interfaces and templates backed by ownership, alerts and escape paths. Measure consumer outcomes and</v>
+00:00:10.068 --> 00:00:11.300 line:88%
+<v Rowan>no governing team.</v>
 
-00:00:33.926 --> 00:00:37.425
-<v Rowan>version upgrades. Create feedback and deprecation</v>
+00:00:11.650 --> 00:00:15.320 line:88%
+<v Rowan>Internal consumer. A team using a self-service</v>
 
-00:00:37.425 --> 00:00:38.725
+00:00:15.320 --> 00:00:19.150 line:88%
+<v Rowan>capability to deliver or operate an application.</v>
+
+00:00:19.500 --> 00:00:22.996 line:88%
+<v Rowan>Interview workload teams on their repeated waits</v>
+
+00:00:22.996 --> 00:00:25.255 line:88%
+<v Rowan>and constraints. Express common</v>
+
+00:00:25.255 --> 00:00:26.784 line:88%
+<v Rowan>journeys as supported</v>
+
+00:00:26.784 --> 00:00:30.063 line:88%
+<v Rowan>interfaces and templates backed by ownership,</v>
+
+00:00:30.063 --> 00:00:32.395 line:88%
+<v Rowan>alerts and escape paths. Measure</v>
+
+00:00:32.395 --> 00:00:33.926 line:88%
+<v Rowan>consumer outcomes and</v>
+
+00:00:33.926 --> 00:00:35.675 line:88%
+<v Rowan>version upgrades. Create</v>
+
+00:00:35.675 --> 00:00:37.425 line:88%
+<v Rowan>feedback and deprecation</v>
+
+00:00:37.425 --> 00:00:38.725 line:88%
 <v Rowan>routes.</v>
 
-00:00:39.075 --> 00:00:45.075
-<v Rowan>Workload teams keep responsibility for application behavior and their data.</v>
+00:00:39.075 --> 00:00:42.156 line:88%
+<v Rowan>Workload teams keep responsibility for</v>
 
-00:00:45.425 --> 00:00:48.600
-<v Maya>Maya: How would you choose the first platform capability?</v>
+00:00:42.156 --> 00:00:45.075 line:88%
+<v Rowan>application behavior and their data.</v>
 
-00:00:48.950 --> 00:00:56.001
-<v Rowan>Rowan: Shared enabling product. Reuses safe mechanics and provides predictable entry points. Here's the</v>
+00:00:45.425 --> 00:00:47.466 line:88%
+<v Maya>Maya: How would you choose the first</v>
 
-00:00:56.001 --> 00:01:03.639
-<v Rowan>trade-off. Needs a durable team and version management. When does it fit? Multiple teams repeat a common</v>
+00:00:47.466 --> 00:00:48.600 line:88%
+<v Maya>platform capability?</v>
 
-00:01:03.639 --> 00:01:04.300
+00:00:48.950 --> 00:00:51.952 line:88%
+<v Rowan>Rowan: Shared enabling product. Reuses safe</v>
+
+00:00:51.952 --> 00:00:54.744 line:88%
+<v Rowan>mechanics and provides predictable entry</v>
+
+00:00:54.744 --> 00:00:56.001 line:88%
+<v Rowan>points. Here's the</v>
+
+00:00:56.001 --> 00:00:59.221 line:88%
+<v Rowan>trade-off. Needs a durable team and version</v>
+
+00:00:59.221 --> 00:01:02.066 line:88%
+<v Rowan>management. When does it fit? Multiple</v>
+
+00:01:02.066 --> 00:01:03.639 line:88%
+<v Rowan>teams repeat a common</v>
+
+00:01:03.639 --> 00:01:04.300 line:88%
 <v Rowan>workflow.</v>
 
-00:01:04.650 --> 00:01:12.306
-<v Rowan>One-project implementation. Can move faster for an isolated exceptional workload. Here's the trade-off.</v>
+00:01:04.650 --> 00:01:08.213 line:88%
+<v Rowan>One-project implementation. Can move faster for</v>
 
-00:01:12.306 --> 00:01:19.740
-<v Rowan>Repeated one-offs create support variance. When does it fit? A bounded or unique workload cannot use</v>
+00:01:08.213 --> 00:01:10.714 line:88%
+<v Rowan>an isolated exceptional workload.</v>
 
-00:01:19.740 --> 00:01:21.375
+00:01:10.714 --> 00:01:12.306 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:12.306 --> 00:01:15.871 line:88%
+<v Rowan>Repeated one-offs create support variance. When</v>
+
+00:01:15.871 --> 00:01:18.299 line:88%
+<v Rowan>does it fit? A bounded or unique</v>
+
+00:01:18.299 --> 00:01:19.740 line:88%
+<v Rowan>workload cannot use</v>
+
+00:01:19.740 --> 00:01:21.375 line:88%
 <v Rowan>common service safely.</v>
 
-00:01:21.725 --> 00:01:29.072
-<v Rowan>Alder offers an approved intake environment with network and audit defaults. The team owns subscription</v>
+00:01:21.725 --> 00:01:25.217 line:88%
+<v Rowan>Alder offers an approved intake environment with</v>
 
-00:01:29.072 --> 00:01:36.490
-<v Rowan>vending and escalation. The intake developers still own application authorization and acceptance. Review</v>
+00:01:25.217 --> 00:01:27.472 line:88%
+<v Rowan>network and audit defaults. The</v>
 
-00:01:36.490 --> 00:01:39.700
+00:01:27.472 --> 00:01:29.072 line:88%
+<v Rowan>team owns subscription</v>
+
+00:01:29.072 --> 00:01:32.345 line:88%
+<v Rowan>vending and escalation. The intake developers</v>
+
+00:01:32.345 --> 00:01:35.181 line:88%
+<v Rowan>still own application authorization and</v>
+
+00:01:35.181 --> 00:01:36.490 line:88%
+<v Rowan>acceptance. Review</v>
+
+00:01:36.490 --> 00:01:39.700 line:88%
 <v Rowan>monthly time to first approved deployment and</v>
 
-00:01:39.700 --> 00:01:41.925
+00:01:39.700 --> 00:01:41.925 line:88%
 <v Rowan>no-override success.</v>
 
-00:01:42.475 --> 00:01:48.275
-<v Maya>Maya: A template repository releases a new version but consumers have no upgrade route.</v>
+00:01:42.475 --> 00:01:45.308 line:88%
+<v Maya>Maya: A template repository releases a new</v>
 
-00:01:48.625 --> 00:01:50.275
+00:01:45.308 --> 00:01:48.275 line:88%
+<v Maya>version but consumers have no upgrade route.</v>
+
+00:01:48.625 --> 00:01:50.275 line:88%
 <v Maya>What is missing?</v>
 
-00:01:54.775 --> 00:02:03.044
-<v Rowan>Rowan: Define supported versions, owner, transition, rollback and migration evidence, then capture friction via</v>
+00:01:54.775 --> 00:01:57.809 line:88%
+<v Rowan>Rowan: Define supported versions, owner,</v>
 
-00:02:03.044 --> 00:02:04.475
+00:01:57.809 --> 00:02:01.147 line:88%
+<v Rowan>transition, rollback and migration evidence,</v>
+
+00:02:01.147 --> 00:02:03.044 line:88%
+<v Rowan>then capture friction via</v>
+
+00:02:03.044 --> 00:02:04.475 line:88%
 <v Rowan>consumer feedback.</v>
 
-00:02:04.825 --> 00:02:09.625
-<v Maya>Maya: A platform template prevents necessary different controls. What next?</v>
+00:02:04.825 --> 00:02:07.679 line:88%
+<v Maya>Maya: A platform template prevents necessary</v>
 
-00:02:09.975 --> 00:02:16.475
-<v Rowan>Rowan: Assess the underlying need, supported extension or approved exception with a dated owner.</v>
+00:02:07.679 --> 00:02:09.625 line:88%
+<v Maya>different controls. What next?</v>
 
-00:02:16.825 --> 00:02:21.175
-<v Rowan>Project delivery changes a scoped workload by a date.</v>
+00:02:09.975 --> 00:02:13.018 line:88%
+<v Rowan>Rowan: Assess the underlying need, supported</v>
 
-00:02:21.525 --> 00:02:28.325
-<v Maya>Maya: State the platform contract, workload team boundary, and one metric connecting the product to consumer</v>
+00:02:13.018 --> 00:02:15.161 line:88%
+<v Rowan>extension or approved exception</v>
 
-00:02:28.325 --> 00:02:28.925
+00:02:15.161 --> 00:02:16.475 line:88%
+<v Rowan>with a dated owner.</v>
+
+00:02:16.825 --> 00:02:19.586 line:88%
+<v Rowan>Project delivery changes a scoped</v>
+
+00:02:19.586 --> 00:02:21.175 line:88%
+<v Rowan>workload by a date.</v>
+
+00:02:21.525 --> 00:02:24.604 line:88%
+<v Maya>Maya: State the platform contract, workload team</v>
+
+00:02:24.604 --> 00:02:27.106 line:88%
+<v Maya>boundary, and one metric connecting the</v>
+
+00:02:27.106 --> 00:02:28.325 line:88%
+<v Maya>product to consumer</v>
+
+00:02:28.325 --> 00:02:28.925 line:88%
 <v Maya>outcomes.</v>

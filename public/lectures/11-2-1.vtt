@@ -1,109 +1,229 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.921
-<v Maya>Maya: Convert stakeholder requests and incomplete proof into a scoped architecture decision record, or ADR,</v>
+00:00:00.000 --> 00:00:02.505 line:88%
+<v Maya>Maya: Convert stakeholder requests and</v>
 
-00:00:06.921 --> 00:00:09.525
+00:00:02.505 --> 00:00:05.339 line:88%
+<v Maya>incomplete proof into a scoped architecture</v>
+
+00:00:05.339 --> 00:00:06.921 line:88%
+<v Maya>decision record, or ADR,</v>
+
+00:00:06.921 --> 00:00:09.525 line:88%
 <v Maya>that an absent reader can reconstruct.</v>
 
-00:00:09.875 --> 00:00:17.075
-<v Rowan>Rowan: Political agreement to “start migration” can be misread as permission to expose data or move the</v>
+00:00:09.875 --> 00:00:13.225 line:88%
+<v Rowan>Rowan: Political agreement to “start migration”</v>
 
-00:00:17.075 --> 00:00:18.650
+00:00:13.225 --> 00:00:15.435 line:88%
+<v Rowan>can be misread as permission to</v>
+
+00:00:15.435 --> 00:00:17.075 line:88%
+<v Rowan>expose data or move the</v>
+
+00:00:17.075 --> 00:00:18.650 line:88%
 <v Rowan>authoritative writer.</v>
 
-00:00:19.000 --> 00:00:26.858
-<v Rowan>Decision status. Proposed, accepted, superseded or otherwise recorded according to the organisation’s</v>
+00:00:19.000 --> 00:00:22.731 line:88%
+<v Rowan>Decision status. Proposed, accepted, superseded</v>
 
-00:00:26.858 --> 00:00:27.325
+00:00:22.731 --> 00:00:25.429 line:88%
+<v Rowan>or otherwise recorded according to</v>
+
+00:00:25.429 --> 00:00:26.858 line:88%
+<v Rowan>the organisation’s</v>
+
+00:00:26.858 --> 00:00:27.325 line:88%
 <v Rowan>rules.</v>
 
-00:00:27.675 --> 00:00:34.942
-<v Rowan>Extract verifiable evidence E1 to E6 from the case packet. Screen the public bridge against the hard</v>
+00:00:27.675 --> 00:00:31.012 line:88%
+<v Rowan>Extract verifiable evidence E1 to E6 from the</v>
 
-00:00:34.942 --> 00:00:42.209
-<v Rowan>production data boundary. Compare source hold, private synthetic demonstration with source hold, and</v>
+00:00:31.012 --> 00:00:33.237 line:88%
+<v Rowan>case packet. Screen the public</v>
 
-00:00:42.209 --> 00:00:45.625
+00:00:33.237 --> 00:00:34.942 line:88%
+<v Rowan>bridge against the hard</v>
+
+00:00:34.942 --> 00:00:38.353 line:88%
+<v Rowan>production data boundary. Compare source hold,</v>
+
+00:00:38.353 --> 00:00:40.652 line:88%
+<v Rowan>private synthetic demonstration</v>
+
+00:00:40.652 --> 00:00:42.209 line:88%
+<v Rowan>with source hold, and</v>
+
+00:00:42.209 --> 00:00:45.625 line:88%
 <v Rowan>waiting for the supported private adapter while</v>
 
-00:00:45.625 --> 00:00:52.773
-<v Rowan>preparing cutover. Recommend a synthetic milestone and retain the production source until later</v>
+00:00:45.625 --> 00:00:48.699 line:88%
+<v Rowan>preparing cutover. Recommend a synthetic</v>
 
-00:00:52.773 --> 00:00:53.450
+00:00:48.699 --> 00:00:51.389 line:88%
+<v Rowan>milestone and retain the production</v>
+
+00:00:51.389 --> 00:00:52.773 line:88%
+<v Rowan>source until later</v>
+
+00:00:52.773 --> 00:00:53.450 line:88%
 <v Rowan>approval.</v>
 
-00:00:53.800 --> 00:00:58.225
-<v Rowan>Mark the ADR proposed and name who can accept its scope.</v>
+00:00:53.800 --> 00:00:56.535 line:88%
+<v Rowan>Mark the ADR proposed and name who</v>
 
-00:00:58.575 --> 00:01:02.375
-<v Maya>Maya: What must a reviewer be able to reconstruct from the ADR?</v>
+00:00:56.535 --> 00:00:58.225 line:88%
+<v Rowan>can accept its scope.</v>
 
-00:01:02.725 --> 00:01:09.514
-<v Rowan>Rowan: Source hold with private synthetic demonstration. Meets a learning milestone and preserves the live</v>
+00:00:58.575 --> 00:01:00.843 line:88%
+<v Maya>Maya: What must a reviewer be able to</v>
 
-00:01:09.514 --> 00:01:16.508
-<v Rowan>boundary. Here's the trade-off. Leaves operations on the source and has limited production proof. When</v>
+00:01:00.843 --> 00:01:02.375 line:88%
+<v Maya>reconstruct from the ADR?</v>
 
-00:01:16.508 --> 00:01:19.800
+00:01:02.725 --> 00:01:05.401 line:88%
+<v Rowan>Rowan: Source hold with private synthetic</v>
+
+00:01:05.401 --> 00:01:08.339 line:88%
+<v Rowan>demonstration. Meets a learning milestone and</v>
+
+00:01:08.339 --> 00:01:09.514 line:88%
+<v Rowan>preserves the live</v>
+
+00:01:09.514 --> 00:01:12.172 line:88%
+<v Rowan>boundary. Here's the trade-off. Leaves</v>
+
+00:01:12.172 --> 00:01:14.970 line:88%
+<v Rowan>operations on the source and has limited</v>
+
+00:01:14.970 --> 00:01:16.508 line:88%
+<v Rowan>production proof. When</v>
+
+00:01:16.508 --> 00:01:19.800 line:88%
 <v Rowan>does it fit? When week three delivery can mean a</v>
 
-00:01:19.800 --> 00:01:22.300
+00:01:19.800 --> 00:01:22.300 line:88%
 <v Rowan>demonstrated capability.</v>
 
-00:01:22.650 --> 00:01:29.625
-<v Rowan>Delay milestone until the private package arrives. Keeps the calendar aligned with supported target</v>
+00:01:22.650 --> 00:01:25.598 line:88%
+<v Rowan>Delay milestone until the private package</v>
 
-00:01:29.625 --> 00:01:36.882
-<v Rowan>capability. Here's the trade-off. Defers feedback for staff and product. When does it fit? When support</v>
+00:01:25.598 --> 00:01:28.115 line:88%
+<v Rowan>arrives. Keeps the calendar aligned</v>
 
-00:01:36.882 --> 00:01:40.475
-<v Rowan>contract or fidelity prevents an earlier meaningful</v>
+00:01:28.115 --> 00:01:29.625 line:88%
+<v Rowan>with supported target</v>
 
-00:01:40.475 --> 00:01:42.050
+00:01:29.625 --> 00:01:32.499 line:88%
+<v Rowan>capability. Here's the trade-off. Defers</v>
+
+00:01:32.499 --> 00:01:35.445 line:88%
+<v Rowan>feedback for staff and product. When does</v>
+
+00:01:35.445 --> 00:01:36.882 line:88%
+<v Rowan>it fit? When support</v>
+
+00:01:36.882 --> 00:01:39.181 line:88%
+<v Rowan>contract or fidelity prevents an</v>
+
+00:01:39.181 --> 00:01:40.475 line:88%
+<v Rowan>earlier meaningful</v>
+
+00:01:40.475 --> 00:01:42.050 line:88%
 <v Rowan>rehearsal.</v>
 
-00:01:42.400 --> 00:01:50.806
-<v Rowan>ADR-29 proposes week-three East staging demonstration with generated data and source unchanged. E1 to E3</v>
+00:01:42.400 --> 00:01:45.614 line:88%
+<v Rowan>ADR-29 proposes week-three East staging</v>
 
-00:01:50.806 --> 00:01:59.130
-<v Rowan>justify the rehearsal, and E5 keeps production readiness open. Confirm product meaning of the milestone</v>
+00:01:45.614 --> 00:01:49.240 line:88%
+<v Rowan>demonstration with generated data and source</v>
 
-00:01:59.130 --> 00:02:02.525
+00:01:49.240 --> 00:01:50.806 line:88%
+<v Rowan>unchanged. E1 to E3</v>
+
+00:01:50.806 --> 00:01:54.597 line:88%
+<v Rowan>justify the rehearsal, and E5 keeps production</v>
+
+00:01:54.597 --> 00:01:57.152 line:88%
+<v Rowan>readiness open. Confirm product</v>
+
+00:01:57.152 --> 00:01:59.130 line:88%
+<v Rowan>meaning of the milestone</v>
+
+00:01:59.130 --> 00:02:02.525 line:88%
 <v Rowan>and ask for a separate production decision</v>
 
-00:02:02.525 --> 00:02:05.625
+00:02:02.525 --> 00:02:05.625 line:88%
 <v Rowan>after the private package and rehearsal.</v>
 
-00:02:06.175 --> 00:02:10.850
-<v Maya>Maya: A schedule email is recorded as acceptance for a production cutover.</v>
+00:02:06.175 --> 00:02:09.249 line:88%
+<v Maya>Maya: A schedule email is recorded as acceptance</v>
 
-00:02:11.200 --> 00:02:17.821
-<v Maya>What would you do? Check decision authority, replace the broad interpretation with the exact approved</v>
+00:02:09.249 --> 00:02:10.850 line:88%
+<v Maya>for a production cutover.</v>
 
-00:02:17.821 --> 00:02:20.050
-<v Maya>scope, and notify affected owners.</v>
+00:02:11.200 --> 00:02:13.504 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:24.550 --> 00:02:31.547
-<v Rowan>Rowan: People can progress with a scoped demonstration while production access and writer movement remain</v>
+00:02:13.504 --> 00:02:14.582 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:31.547 --> 00:02:31.975
+00:02:19.082 --> 00:02:21.743 line:88%
+<v Rowan>Rowan: Check decision authority, replace the</v>
+
+00:02:21.743 --> 00:02:23.860 line:88%
+<v Rowan>broad interpretation with the exact</v>
+
+00:02:23.860 --> 00:02:25.432 line:88%
+<v Rowan>approved scope, and notify</v>
+
+00:02:25.432 --> 00:02:26.448 line:88%
+<v Rowan>affected owners.</v>
+
+00:02:26.798 --> 00:02:30.223 line:88%
+<v Rowan>People can progress with a scoped demonstration</v>
+
+00:02:30.223 --> 00:02:32.191 line:88%
+<v Rowan>while production access and</v>
+
+00:02:32.191 --> 00:02:33.795 line:88%
+<v Rowan>writer movement remain</v>
+
+00:02:33.795 --> 00:02:34.223 line:88%
 <v Rowan>gated.</v>
 
-00:02:32.325 --> 00:02:36.475
-<v Maya>Maya: The supplier private package slips two weeks. What do you revise?</v>
+00:02:34.573 --> 00:02:37.182 line:88%
+<v Maya>Maya: The supplier private package slips two</v>
 
-00:02:36.825 --> 00:02:44.294
-<v Rowan>Rowan: Review support overlap, milestone and dependency assumptions; keep the hard boundary and production</v>
+00:02:37.182 --> 00:02:38.723 line:88%
+<v Maya>weeks. What do you revise?</v>
 
-00:02:44.294 --> 00:02:45.275
+00:02:39.073 --> 00:02:42.233 line:88%
+<v Rowan>Rowan: Review support overlap, milestone and</v>
+
+00:02:42.233 --> 00:02:44.890 line:88%
+<v Rowan>dependency assumptions; keep the hard</v>
+
+00:02:44.890 --> 00:02:46.542 line:88%
+<v Rowan>boundary and production</v>
+
+00:02:46.542 --> 00:02:47.523 line:88%
 <v Rowan>gates intact.</v>
 
-00:02:45.625 --> 00:02:49.850
-<v Rowan>Separate hard requirements from deadlines and assumptions.</v>
+00:02:47.873 --> 00:02:50.171 line:88%
+<v Rowan>Separate hard requirements from</v>
 
-00:02:50.200 --> 00:02:56.840
-<v Maya>Maya: Give the decision and boundary first, then one credible alternative, evidence, trade-off, authority, and</v>
+00:02:50.171 --> 00:02:52.098 line:88%
+<v Rowan>deadlines and assumptions.</v>
 
-00:02:56.840 --> 00:02:57.925
+00:02:52.448 --> 00:02:55.399 line:88%
+<v Maya>Maya: Give the decision and boundary first, then</v>
+
+00:02:55.399 --> 00:02:57.551 line:88%
+<v Maya>one credible alternative, evidence,</v>
+
+00:02:57.551 --> 00:02:59.088 line:88%
+<v Maya>trade-off, authority, and</v>
+
+00:02:59.088 --> 00:03:00.173 line:88%
 <v Maya>a review trigger.</v>

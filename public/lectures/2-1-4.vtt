@@ -1,85 +1,178 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.975
-<v Maya>Maya: Choose the artifact that makes a desired decision repeatable.</v>
+00:00:00.000 --> 00:00:02.770 line:88%
+<v Maya>Maya: Choose the artifact that makes a desired</v>
 
-00:00:04.325 --> 00:00:12.090
-<v Rowan>Rowan: A diagram labeled mandatory can force teams to guess what to preserve and which technology choices are</v>
+00:00:02.770 --> 00:00:03.975 line:88%
+<v Maya>decision repeatable.</v>
 
-00:00:12.090 --> 00:00:12.775
+00:00:04.325 --> 00:00:07.518 line:88%
+<v Rowan>Rowan: A diagram labeled mandatory can force</v>
+
+00:00:07.518 --> 00:00:10.493 line:88%
+<v Rowan>teams to guess what to preserve and which</v>
+
+00:00:10.493 --> 00:00:12.090 line:88%
+<v Rowan>technology choices are</v>
+
+00:00:12.090 --> 00:00:12.775 line:88%
 <v Rowan>examples.</v>
 
-00:00:13.125 --> 00:00:19.125
-<v Rowan>Pattern. Reusable solution shape for a recurring problem under specific conditions.</v>
+00:00:13.125 --> 00:00:16.637 line:88%
+<v Rowan>Pattern. Reusable solution shape for a recurring</v>
 
-00:00:19.475 --> 00:00:26.930
-<v Rowan>Write outcomes and applicability in the standard with owner, test, review cycle and exception. Publish a</v>
+00:00:16.637 --> 00:00:19.125 line:88%
+<v Rowan>problem under specific conditions.</v>
 
-00:00:26.930 --> 00:00:34.099
-<v Rowan>reference path showing trade-offs and non-target cases. Provide scoped template or instructions with</v>
+00:00:19.475 --> 00:00:22.983 line:88%
+<v Rowan>Write outcomes and applicability in the standard</v>
 
-00:00:34.099 --> 00:00:37.325
+00:00:22.983 --> 00:00:25.469 line:88%
+<v Rowan>with owner, test, review cycle and</v>
+
+00:00:25.469 --> 00:00:26.930 line:88%
+<v Rowan>exception. Publish a</v>
+
+00:00:26.930 --> 00:00:30.442 line:88%
+<v Rowan>reference path showing trade-offs and non-target</v>
+
+00:00:30.442 --> 00:00:32.636 line:88%
+<v Rowan>cases. Provide scoped template</v>
+
+00:00:32.636 --> 00:00:34.099 line:88%
+<v Rowan>or instructions with</v>
+
+00:00:34.099 --> 00:00:37.325 line:88%
 <v Rowan>version and upgrades. Track adopters, failure</v>
 
-00:00:37.325 --> 00:00:40.850
+00:00:37.325 --> 00:00:40.850 line:88%
 <v Rowan>modes and issues through maintenance feedback.</v>
 
-00:00:41.200 --> 00:00:45.800
-<v Rowan>Permit alternatives that meet requirements through approved evidence.</v>
+00:00:41.200 --> 00:00:44.041 line:88%
+<v Rowan>Permit alternatives that meet requirements</v>
 
-00:00:46.150 --> 00:00:49.150
-<v Maya>Maya: How do you prevent standards from becoming stale?</v>
+00:00:44.041 --> 00:00:45.800 line:88%
+<v Rowan>through approved evidence.</v>
 
-00:00:49.500 --> 00:00:56.336
-<v Rowan>Rowan: Outcome-focused standard. Lets teams meet a control with different healthy mechanisms. Here's the</v>
+00:00:46.150 --> 00:00:48.039 line:88%
+<v Maya>Maya: How do you prevent standards</v>
 
-00:00:56.336 --> 00:01:03.313
-<v Rowan>trade-off. Requires precise tests and reviewer judgment. When does it fit? Effect matters more than</v>
+00:00:48.039 --> 00:00:49.150 line:88%
+<v Maya>from becoming stale?</v>
 
-00:01:03.313 --> 00:01:04.300
+00:00:49.500 --> 00:00:52.717 line:88%
+<v Rowan>Rowan: Outcome-focused standard. Lets teams meet</v>
+
+00:00:52.717 --> 00:00:54.862 line:88%
+<v Rowan>a control with different healthy</v>
+
+00:00:54.862 --> 00:00:56.336 line:88%
+<v Rowan>mechanisms. Here's the</v>
+
+00:00:56.336 --> 00:00:59.645 line:88%
+<v Rowan>trade-off. Requires precise tests and reviewer</v>
+
+00:00:59.645 --> 00:01:01.587 line:88%
+<v Rowan>judgment. When does it fit?</v>
+
+00:01:01.587 --> 00:01:03.313 line:88%
+<v Rowan>Effect matters more than</v>
+
+00:01:03.313 --> 00:01:04.300 line:88%
 <v Rowan>vendor choice.</v>
 
-00:01:04.650 --> 00:01:12.053
-<v Rowan>Prescriptive supported building block. Reduces setup and maintenance variance. Here's the trade-off. Can</v>
+00:01:04.650 --> 00:01:07.989 line:88%
+<v Rowan>Prescriptive supported building block. Reduces</v>
 
-00:01:12.053 --> 00:01:19.456
-<v Rowan>constrain reasonable variation or tie choices together. When does it fit? A recurring workload genuinely</v>
+00:01:07.989 --> 00:01:10.747 line:88%
+<v Rowan>setup and maintenance variance. Here's</v>
 
-00:01:19.456 --> 00:01:22.375
+00:01:10.747 --> 00:01:12.053 line:88%
+<v Rowan>the trade-off. Can</v>
+
+00:01:12.053 --> 00:01:15.319 line:88%
+<v Rowan>constrain reasonable variation or tie choices</v>
+
+00:01:15.319 --> 00:01:18.150 line:88%
+<v Rowan>together. When does it fit? A recurring</v>
+
+00:01:18.150 --> 00:01:19.456 line:88%
+<v Rowan>workload genuinely</v>
+
+00:01:19.456 --> 00:01:22.375 line:88%
 <v Rowan>benefits from homogeneous implementation.</v>
 
-00:01:22.725 --> 00:01:30.334
-<v Rowan>Alder requires access to intake to be authenticated and observable with one tested non-authorized role.</v>
+00:01:22.725 --> 00:01:25.512 line:88%
+<v Rowan>Alder requires access to intake to be</v>
 
-00:01:30.334 --> 00:01:37.647
-<v Rowan>The reference uses a private endpoint and a specific access chain. A second product proves the same</v>
+00:01:25.512 --> 00:01:28.827 line:88%
+<v Rowan>authenticated and observable with one tested</v>
 
-00:01:37.647 --> 00:01:40.750
+00:01:28.827 --> 00:01:30.334 line:88%
+<v Rowan>non-authorized role.</v>
+
+00:01:30.334 --> 00:01:33.576 line:88%
+<v Rowan>The reference uses a private endpoint and a</v>
+
+00:01:33.576 --> 00:01:35.913 line:88%
+<v Rowan>specific access chain. A second</v>
+
+00:01:35.913 --> 00:01:37.647 line:88%
+<v Rowan>product proves the same</v>
+
+00:01:37.647 --> 00:01:40.750 line:88%
 <v Rowan>external outcome on an approved path using</v>
 
-00:01:40.750 --> 00:01:42.975
+00:01:40.750 --> 00:01:42.975 line:88%
 <v Rowan>different infrastructure.</v>
 
-00:01:43.525 --> 00:01:48.425
-<v Maya>Maya: Two product teams fork the approved building block to change one interface.</v>
+00:01:43.525 --> 00:01:46.036 line:88%
+<v Maya>Maya: Two product teams fork the approved</v>
 
-00:01:48.775 --> 00:01:50.875
+00:01:46.036 --> 00:01:48.425 line:88%
+<v Maya>building block to change one interface.</v>
+
+00:01:48.775 --> 00:01:50.875 line:88%
 <v Maya>What can the platform team do?</v>
 
-00:01:55.375 --> 00:02:02.947
-<v Rowan>Rowan: Measure the underlying need, add a supported parameter or alternate usage with versioning, and agree an</v>
+00:01:55.375 --> 00:01:58.250 line:88%
+<v Rowan>Rowan: Measure the underlying need, add a</v>
 
-00:02:02.947 --> 00:02:05.300
+00:01:58.250 --> 00:02:01.265 line:88%
+<v Rowan>supported parameter or alternate usage with</v>
+
+00:02:01.265 --> 00:02:02.947 line:88%
+<v Rowan>versioning, and agree an</v>
+
+00:02:02.947 --> 00:02:05.300 line:88%
 <v Rowan>upgrade path for existing forks.</v>
 
-00:02:05.650 --> 00:02:09.475
-<v Maya>Maya: A team has another equivalent solution. How assess it?</v>
+00:02:05.650 --> 00:02:07.919 line:88%
+<v Maya>Maya: A team has another equivalent</v>
 
-00:02:09.825 --> 00:02:16.600
-<v Rowan>Rowan: Evaluate the standard’s testable outcomes and boundaries, then approve under the published process.</v>
+00:02:07.919 --> 00:02:09.475 line:88%
+<v Maya>solution. How assess it?</v>
 
-00:02:16.950 --> 00:02:22.225
-<v Rowan>A standard specifies an enforceable requirement and where it applies.</v>
+00:02:09.825 --> 00:02:12.952 line:88%
+<v Rowan>Rowan: Evaluate the standard’s testable outcomes</v>
 
-00:02:22.575 --> 00:02:28.900
-<v Maya>Maya: Choose one requirement and illustrate it as a standard, reference diagram and supported block.</v>
+00:02:12.952 --> 00:02:15.427 line:88%
+<v Rowan>and boundaries, then approve under the</v>
+
+00:02:15.427 --> 00:02:16.600 line:88%
+<v Rowan>published process.</v>
+
+00:02:16.950 --> 00:02:20.596 line:88%
+<v Rowan>A standard specifies an enforceable requirement</v>
+
+00:02:20.596 --> 00:02:22.225 line:88%
+<v Rowan>and where it applies.</v>
+
+00:02:22.575 --> 00:02:25.544 line:88%
+<v Maya>Maya: Choose one requirement and illustrate it</v>
+
+00:02:25.544 --> 00:02:27.609 line:88%
+<v Maya>as a standard, reference diagram</v>
+
+00:02:27.609 --> 00:02:28.900 line:88%
+<v Maya>and supported block.</v>

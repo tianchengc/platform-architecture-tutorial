@@ -1,82 +1,187 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.400
-<v Maya>Maya: Choose between patching in place and replacing a versioned instance.</v>
+00:00:00.000 --> 00:00:02.532 line:88%
+<v Maya>Maya: Choose between patching in place and</v>
 
-00:00:04.750 --> 00:00:12.306
-<v Rowan>Rowan: An approved image can lag an urgent fix, and in-place updates can diverge. The control is the whole</v>
+00:00:02.532 --> 00:00:04.400 line:88%
+<v Maya>replacing a versioned instance.</v>
 
-00:00:12.306 --> 00:00:14.825
+00:00:04.750 --> 00:00:08.165 line:88%
+<v Rowan>Rowan: An approved image can lag an urgent fix,</v>
+
+00:00:08.165 --> 00:00:10.853 line:88%
+<v Rowan>and in-place updates can diverge. The</v>
+
+00:00:10.853 --> 00:00:12.306 line:88%
+<v Rowan>control is the whole</v>
+
+00:00:12.306 --> 00:00:14.825 line:88%
 <v Rowan>release and verification process.</v>
 
-00:00:15.175 --> 00:00:21.900
-<v Rowan>Golden image. An approved baseline with owner, version, build inputs and test evidence.</v>
+00:00:15.175 --> 00:00:18.772 line:88%
+<v Rowan>Golden image. An approved baseline with owner,</v>
 
-00:00:22.250 --> 00:00:29.140
-<v Rowan>Build the baseline, test boot and application health, publish an exact version, and roll out a small</v>
+00:00:18.772 --> 00:00:21.900 line:88%
+<v Rowan>version, build inputs and test evidence.</v>
 
-00:00:29.140 --> 00:00:36.237
-<v Rowan>group first. For replacement, wait for readiness, direct new work to the candidate, drain old work, and</v>
+00:00:22.250 --> 00:00:25.414 line:88%
+<v Rowan>Build the baseline, test boot and application</v>
 
-00:00:36.237 --> 00:00:39.200
+00:00:25.414 --> 00:00:27.734 line:88%
+<v Rowan>health, publish an exact version,</v>
+
+00:00:27.734 --> 00:00:29.140 line:88%
+<v Rowan>and roll out a small</v>
+
+00:00:29.140 --> 00:00:31.810 line:88%
+<v Rowan>group first. For replacement, wait for</v>
+
+00:00:31.810 --> 00:00:34.902 line:88%
+<v Rowan>readiness, direct new work to the candidate,</v>
+
+00:00:34.902 --> 00:00:36.237 line:88%
+<v Rowan>drain old work, and</v>
+
+00:00:36.237 --> 00:00:39.200 line:88%
 <v Rowan>verify remote state. For in-place patching,</v>
 
-00:00:39.200 --> 00:00:46.910
-<v Rowan>sequence instances within the availability budget and verify installed versions. Rollback is only safe</v>
+00:00:39.200 --> 00:00:42.438 line:88%
+<v Rowan>sequence instances within the availability</v>
 
-00:00:46.910 --> 00:00:52.050
-<v Rowan>if old application binaries still work with data and schema changes.</v>
+00:00:42.438 --> 00:00:45.291 line:88%
+<v Rowan>budget and verify installed versions.</v>
 
-00:00:52.400 --> 00:00:55.775
-<v Maya>Maya: What would you check before restoring a previous release?</v>
+00:00:45.291 --> 00:00:46.910 line:88%
+<v Rowan>Rollback is only safe</v>
 
-00:00:56.125 --> 00:01:03.041
-<v Rowan>Rowan: Patch a legacy guest in place. Preserves licensed local state and vendor procedures. Here's the</v>
+00:00:46.910 --> 00:00:50.592 line:88%
+<v Rowan>if old application binaries still work with data</v>
 
-00:01:03.041 --> 00:01:10.540
-<v Rowan>trade-off. Reboot, variance and rollback complexity. When does it fit? Replacement is not yet supported</v>
+00:00:50.592 --> 00:00:52.050 line:88%
+<v Rowan>and schema changes.</v>
 
-00:01:10.540 --> 00:01:13.525
+00:00:52.400 --> 00:00:54.741 line:88%
+<v Maya>Maya: What would you check before restoring</v>
+
+00:00:54.741 --> 00:00:55.775 line:88%
+<v Maya>a previous release?</v>
+
+00:00:56.125 --> 00:00:59.376 line:88%
+<v Rowan>Rowan: Patch a legacy guest in place. Preserves</v>
+
+00:00:59.376 --> 00:01:01.520 line:88%
+<v Rowan>licensed local state and vendor</v>
+
+00:01:01.520 --> 00:01:03.041 line:88%
+<v Rowan>procedures. Here's the</v>
+
+00:01:03.041 --> 00:01:06.011 line:88%
+<v Rowan>trade-off. Reboot, variance and rollback</v>
+
+00:01:06.011 --> 00:01:09.055 line:88%
+<v Rowan>complexity. When does it fit? Replacement</v>
+
+00:01:09.055 --> 00:01:10.540 line:88%
+<v Rowan>is not yet supported</v>
+
+00:01:10.540 --> 00:01:13.525 line:88%
 <v Rowan>and the vendor has a tested patch method.</v>
 
-00:01:13.875 --> 00:01:20.815
-<v Rowan>Replace versioned replicas. Lets operations correlate state with a tested artifact. Here's the</v>
+00:01:13.875 --> 00:01:17.119 line:88%
+<v Rowan>Replace versioned replicas. Lets operations</v>
 
-00:01:20.815 --> 00:01:28.347
-<v Rowan>trade-off. Requires separate durable state and compatible transitions. When does it fit? Instances are</v>
+00:01:17.119 --> 00:01:19.307 line:88%
+<v Rowan>correlate state with a tested</v>
 
-00:01:28.347 --> 00:01:31.300
+00:01:19.307 --> 00:01:20.815 line:88%
+<v Rowan>artifact. Here's the</v>
+
+00:01:20.815 --> 00:01:24.280 line:88%
+<v Rowan>trade-off. Requires separate durable state and</v>
+
+00:01:24.280 --> 00:01:26.991 line:88%
+<v Rowan>compatible transitions. When does it</v>
+
+00:01:26.991 --> 00:01:28.347 line:88%
+<v Rowan>fit? Instances are</v>
+
+00:01:28.347 --> 00:01:31.300 line:88%
 <v Rowan>reproducible and traffic can be drained.</v>
 
-00:01:31.650 --> 00:01:39.223
-<v Rowan>Alder uses a canary, meaning a small first rollout, on the API. Promotion requires a tested start,</v>
+00:01:31.650 --> 00:01:34.963 line:88%
+<v Rowan>Alder uses a canary, meaning a small first</v>
 
-00:01:39.223 --> 00:01:45.250
-<v Rowan>request replay, logs and working rollback against the current database schema.</v>
+00:01:34.963 --> 00:01:37.330 line:88%
+<v Rowan>rollout, on the API. Promotion</v>
 
-00:01:45.800 --> 00:01:52.556
-<v Maya>Maya: The new API image changes the schema and its health check passes. The previous version cannot write to</v>
+00:01:37.330 --> 00:01:39.223 line:88%
+<v Rowan>requires a tested start,</v>
 
-00:01:52.556 --> 00:01:53.550
+00:01:39.223 --> 00:01:42.432 line:88%
+<v Rowan>request replay, logs and working rollback</v>
+
+00:01:42.432 --> 00:01:45.250 line:88%
+<v Rowan>against the current database schema.</v>
+
+00:01:45.800 --> 00:01:48.732 line:88%
+<v Maya>Maya: The new API image changes the schema and</v>
+
+00:01:48.732 --> 00:01:51.090 line:88%
+<v Maya>its health check passes. The previous</v>
+
+00:01:51.090 --> 00:01:52.556 line:88%
+<v Maya>version cannot write to</v>
+
+00:01:52.556 --> 00:01:53.550 line:88%
 <v Maya>the new schema.</v>
 
-00:01:53.900 --> 00:01:57.675
-<v Maya>Can you use image rollback as the only recovery plan?</v>
+00:01:53.900 --> 00:01:56.296 line:88%
+<v Maya>Can you use image rollback as the</v>
 
-00:02:02.175 --> 00:02:09.498
-<v Rowan>Rowan: No. Use a backwards-compatible expansion then cleanup if feasible. Rehearse data repair or forward</v>
+00:01:56.296 --> 00:01:57.675 line:88%
+<v Maya>only recovery plan?</v>
 
-00:02:09.498 --> 00:02:15.925
-<v Rowan>recovery, and document the point where rollback requires more than replacing software.</v>
+00:02:02.175 --> 00:02:05.517 line:88%
+<v Rowan>Rowan: No. Use a backwards-compatible expansion</v>
 
-00:02:16.275 --> 00:02:22.650
-<v Maya>Maya: An emergency patch was applied manually. How do you avoid reintroducing the weakness next week?</v>
+00:02:05.517 --> 00:02:07.934 line:88%
+<v Rowan>then cleanup if feasible. Rehearse</v>
 
-00:02:23.000 --> 00:02:29.650
-<v Rowan>Rowan: Record the exception, update and test the baseline image, and reconcile running versions.</v>
+00:02:07.934 --> 00:02:09.498 line:88%
+<v Rowan>data repair or forward</v>
 
-00:02:30.000 --> 00:02:35.725
-<v Rowan>Patch the operating systems and runtimes for which your team is responsible.</v>
+00:02:09.498 --> 00:02:13.052 line:88%
+<v Rowan>recovery, and document the point where rollback</v>
 
-00:02:36.075 --> 00:02:42.000
-<v Maya>Maya: State who patches each layer, what promotion checks prove, and when rollback becomes unsafe.</v>
+00:02:13.052 --> 00:02:15.925 line:88%
+<v Rowan>requires more than replacing software.</v>
+
+00:02:16.275 --> 00:02:19.237 line:88%
+<v Maya>Maya: An emergency patch was applied manually.</v>
+
+00:02:19.237 --> 00:02:21.427 line:88%
+<v Maya>How do you avoid reintroducing the</v>
+
+00:02:21.427 --> 00:02:22.650 line:88%
+<v Maya>weakness next week?</v>
+
+00:02:23.000 --> 00:02:26.360 line:88%
+<v Rowan>Rowan: Record the exception, update and test the</v>
+
+00:02:26.360 --> 00:02:29.650 line:88%
+<v Rowan>baseline image, and reconcile running versions.</v>
+
+00:02:30.000 --> 00:02:33.359 line:88%
+<v Rowan>Patch the operating systems and runtimes for</v>
+
+00:02:33.359 --> 00:02:35.725 line:88%
+<v Rowan>which your team is responsible.</v>
+
+00:02:36.075 --> 00:02:38.544 line:88%
+<v Maya>Maya: State who patches each layer, what</v>
+
+00:02:38.544 --> 00:02:40.519 line:88%
+<v Maya>promotion checks prove, and when</v>
+
+00:02:40.519 --> 00:02:42.000 line:88%
+<v Maya>rollback becomes unsafe.</v>

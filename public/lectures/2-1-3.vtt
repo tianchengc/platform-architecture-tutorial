@@ -1,82 +1,172 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.375
-<v Maya>Maya: Write measurable quality constraints and distinguish acceptance from aspirations.</v>
+00:00:00.000 --> 00:00:02.875 line:88%
+<v Maya>Maya: Write measurable quality constraints and</v>
 
-00:00:05.725 --> 00:00:12.775
-<v Rowan>Rowan: “Secure and resilient” can mean arbitrary decisions during delivery without a shared test.</v>
+00:00:02.875 --> 00:00:05.375 line:88%
+<v Maya>distinguish acceptance from aspirations.</v>
 
-00:00:13.125 --> 00:00:19.825
-<v Rowan>Quality scenario. The initiating condition, scope and expected measurable behavior.</v>
+00:00:05.725 --> 00:00:09.250 line:88%
+<v Rowan>Rowan: “Secure and resilient” can mean arbitrary</v>
 
-00:00:20.175 --> 00:00:27.669
-<v Rowan>Start from an outcome and define measurement source, population, load, time window and fallbacks. Set</v>
+00:00:09.250 --> 00:00:12.775 line:88%
+<v Rowan>decisions during delivery without a shared test.</v>
 
-00:00:27.669 --> 00:00:35.385
-<v Rowan>clear success, security denial and recovery conditions. For cost include expected load, billing rates or</v>
+00:00:13.125 --> 00:00:16.638 line:88%
+<v Rowan>Quality scenario. The initiating condition,</v>
 
-00:00:35.385 --> 00:00:38.650
+00:00:16.638 --> 00:00:19.825 line:88%
+<v Rowan>scope and expected measurable behavior.</v>
+
+00:00:20.175 --> 00:00:23.506 line:88%
+<v Rowan>Start from an outcome and define measurement</v>
+
+00:00:23.506 --> 00:00:26.306 line:88%
+<v Rowan>source, population, load, time window</v>
+
+00:00:26.306 --> 00:00:27.669 line:88%
+<v Rowan>and fallbacks. Set</v>
+
+00:00:27.669 --> 00:00:30.922 line:88%
+<v Rowan>clear success, security denial and recovery</v>
+
+00:00:30.922 --> 00:00:33.721 line:88%
+<v Rowan>conditions. For cost include expected</v>
+
+00:00:33.721 --> 00:00:35.385 line:88%
+<v Rowan>load, billing rates or</v>
+
+00:00:35.385 --> 00:00:38.650 line:88%
 <v Rowan>unit economics and bounds. For observability</v>
 
-00:00:38.650 --> 00:00:43.500
-<v Rowan>specify what the operator sees, where and within what time.</v>
+00:00:38.650 --> 00:00:41.744 line:88%
+<v Rowan>specify what the operator sees, where</v>
 
-00:00:43.850 --> 00:00:47.800
-<v Rowan>Assign owner and decide how conflicts are handled.</v>
+00:00:41.744 --> 00:00:43.500 line:88%
+<v Rowan>and within what time.</v>
 
-00:00:48.150 --> 00:00:52.125
-<v Maya>Maya: Which dimensions are required for a good testable objective?</v>
+00:00:43.850 --> 00:00:46.027 line:88%
+<v Rowan>Assign owner and decide how</v>
 
-00:00:52.475 --> 00:00:59.583
-<v Rowan>Rowan: Single default threshold. Easy to teach and automate. Here's the trade-off. Can misfit different</v>
+00:00:46.027 --> 00:00:47.800 line:88%
+<v Rowan>conflicts are handled.</v>
 
-00:00:59.583 --> 00:01:06.025
-<v Rowan>workload risks. When does it fit? Many applications share genuine outcome expectations.</v>
+00:00:48.150 --> 00:00:50.963 line:88%
+<v Maya>Maya: Which dimensions are required for a good</v>
 
-00:01:06.375 --> 00:01:13.631
-<v Rowan>Risk-tiered thresholds. Spends effort in proportion to business need. Here's the trade-off. Requires</v>
+00:00:50.963 --> 00:00:52.125 line:88%
+<v Maya>testable objective?</v>
 
-00:01:13.631 --> 00:01:20.452
-<v Rowan>classification and reevaluation. When does it fit? Workflows have clearly different impact and</v>
+00:00:52.475 --> 00:00:55.712 line:88%
+<v Rowan>Rowan: Single default threshold. Easy to teach</v>
 
-00:01:20.452 --> 00:01:21.250
+00:00:55.712 --> 00:00:58.176 line:88%
+<v Rowan>and automate. Here's the trade-off.</v>
+
+00:00:58.176 --> 00:00:59.583 line:88%
+<v Rowan>Can misfit different</v>
+
+00:00:59.583 --> 00:01:02.430 line:88%
+<v Rowan>workload risks. When does it fit? Many</v>
+
+00:01:02.430 --> 00:01:06.025 line:88%
+<v Rowan>applications share genuine outcome expectations.</v>
+
+00:01:06.375 --> 00:01:09.337 line:88%
+<v Rowan>Risk-tiered thresholds. Spends effort in</v>
+
+00:01:09.337 --> 00:01:12.224 line:88%
+<v Rowan>proportion to business need. Here's the</v>
+
+00:01:12.224 --> 00:01:13.631 line:88%
+<v Rowan>trade-off. Requires</v>
+
+00:01:13.631 --> 00:01:16.931 line:88%
+<v Rowan>classification and reevaluation. When does it</v>
+
+00:01:16.931 --> 00:01:20.452 line:88%
+<v Rowan>fit? Workflows have clearly different impact and</v>
+
+00:01:20.452 --> 00:01:21.250 line:88%
 <v Rowan>objectives.</v>
 
-00:01:21.600 --> 00:01:29.594
-<v Rowan>Alder accepts 500 eligible branch submissions in 30 minutes at p95 under two seconds, retrieves all</v>
+00:01:21.600 --> 00:01:25.556 line:88%
+<v Rowan>Alder accepts 500 eligible branch submissions in</v>
 
-00:01:29.594 --> 00:01:37.911
-<v Rowan>accepted IDs and denies a test persona absent an allowed role. Alert verification checks that sustained</v>
+00:01:25.556 --> 00:01:27.781 line:88%
+<v Rowan>30 minutes at p95 under two</v>
 
-00:01:37.911 --> 00:01:41.625
+00:01:27.781 --> 00:01:29.594 line:88%
+<v Rowan>seconds, retrieves all</v>
+
+00:01:29.594 --> 00:01:33.546 line:88%
+<v Rowan>accepted IDs and denies a test persona absent an</v>
+
+00:01:33.546 --> 00:01:36.181 line:88%
+<v Rowan>allowed role. Alert verification</v>
+
+00:01:36.181 --> 00:01:37.911 line:88%
+<v Rowan>checks that sustained</v>
+
+00:01:37.911 --> 00:01:41.625 line:88%
 <v Rowan>failures reach the on-call contact within five</v>
 
-00:01:41.625 --> 00:01:43.000
+00:01:41.625 --> 00:01:43.000 line:88%
 <v Rowan>minutes.</v>
 
-00:01:43.550 --> 00:01:50.675
-<v Maya>Maya: A quote promises 99.9% availability with undefined traffic and no measurement point.</v>
+00:01:43.550 --> 00:01:47.233 line:88%
+<v Maya>Maya: A quote promises 99.9% availability with</v>
 
-00:01:51.025 --> 00:01:52.675
+00:01:47.233 --> 00:01:50.675 line:88%
+<v Maya>undefined traffic and no measurement point.</v>
+
+00:01:51.025 --> 00:01:52.675 line:88%
 <v Maya>What is missing?</v>
 
-00:01:57.175 --> 00:02:04.504
-<v Rowan>Rowan: Specify eligible events, success and allowed omissions, time window, measurement and owner. Clarify</v>
+00:01:57.175 --> 00:02:00.205 line:88%
+<v Rowan>Rowan: Specify eligible events, success and</v>
 
-00:02:04.504 --> 00:02:08.650
-<v Rowan>whether the number is a target or contractual agreement.</v>
+00:02:00.205 --> 00:02:03.236 line:88%
+<v Rowan>allowed omissions, time window, measurement</v>
 
-00:02:09.000 --> 00:02:13.700
-<v Maya>Maya: Keeping all logs doubles projected cost. How choose retention?</v>
+00:02:03.236 --> 00:02:04.504 line:88%
+<v Rowan>and owner. Clarify</v>
 
-00:02:14.050 --> 00:02:22.105
-<v Rowan>Rowan: Use applicable obligations and diagnostic needs, tier data appropriately and verify both retrieval and</v>
+00:02:04.504 --> 00:02:06.992 line:88%
+<v Rowan>whether the number is a target or</v>
 
-00:02:22.105 --> 00:02:22.500
+00:02:06.992 --> 00:02:08.650 line:88%
+<v Rowan>contractual agreement.</v>
+
+00:02:09.000 --> 00:02:12.227 line:88%
+<v Maya>Maya: Keeping all logs doubles projected cost.</v>
+
+00:02:12.227 --> 00:02:13.700 line:88%
+<v Maya>How choose retention?</v>
+
+00:02:14.050 --> 00:02:17.664 line:88%
+<v Rowan>Rowan: Use applicable obligations and diagnostic</v>
+
+00:02:17.664 --> 00:02:20.750 line:88%
+<v Rowan>needs, tier data appropriately and verify</v>
+
+00:02:20.750 --> 00:02:22.105 line:88%
+<v Rowan>both retrieval and</v>
+
+00:02:22.105 --> 00:02:22.500 line:88%
 <v Rowan>cost.</v>
 
-00:02:22.850 --> 00:02:27.925
-<v Rowan>A quality requirement names a scenario and measurable response.</v>
+00:02:22.850 --> 00:02:26.288 line:88%
+<v Rowan>A quality requirement names a scenario and</v>
 
-00:02:28.275 --> 00:02:35.075
-<v Maya>Maya: Write a testable latency, access or recovery requirement with a failure signal and acceptance owner.</v>
+00:02:26.288 --> 00:02:27.925 line:88%
+<v Rowan>measurable response.</v>
+
+00:02:28.275 --> 00:02:30.956 line:88%
+<v Maya>Maya: Write a testable latency, access or</v>
+
+00:02:30.956 --> 00:02:33.702 line:88%
+<v Maya>recovery requirement with a failure signal</v>
+
+00:02:33.702 --> 00:02:35.075 line:88%
+<v Maya>and acceptance owner.</v>

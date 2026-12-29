@@ -108,7 +108,7 @@ function verifyCaptions(path, duration) {
   if (header !== 'WEBVTT' || !cues.length) throw new Error(`Invalid caption file ${path}.`);
   let lastEnd = 0;
   for (const cue of cues) {
-    const match = cue.match(/^(\d{2}:[0-5]\d:[0-5]\d\.\d{3}) --> (\d{2}:[0-5]\d:[0-5]\d\.\d{3})\r?\n(\S[\s\S]*)$/);
+    const match = cue.match(/^(\d{2}:[0-5]\d:[0-5]\d\.\d{3}) --> (\d{2}:[0-5]\d:[0-5]\d\.\d{3})(?: line:(?:\d{1,2}|100)%)?\r?\n(\S[\s\S]*)$/);
     if (!match) throw new Error(`Malformed caption cue in ${path}.`);
     const start = seconds(match[1]);
     const end = seconds(match[2]);

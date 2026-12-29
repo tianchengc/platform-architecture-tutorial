@@ -70,8 +70,8 @@
     {
       "id": "identity-path",
       "title": "Identity sync and user sign-in are different paths",
-      "alt": "An on-prem directory synchronises to Entra ID. Sign-in can be cloud-verified or use an on-prem verification dependency, depending on the method.",
-      "mermaid": "flowchart TB\n ad[\"On-prem Active Directory\"] --> sync[\"Identity sync\"]\n sync --> entra[\"Microsoft Entra ID\"]\n user[\"User sign-in request\"] --> entra\n entra -->|\"Cloud verification with PHS\"| resource[\"App validates its token and access rules\"]\n entra -. \"PTA agent or federated identity provider may be required\" .-> dependency[\"On-prem verification path\"]\n dependency -. \"Result or assertion\" .-> entra",
+      "alt": "On-premises Active Directory synchronizes users and groups to Microsoft Entra ID. Entra can verify a password in the cloud with Password Hash Synchronization or use a configured external verification dependency. After successful sign-in, the application validates its token and applies its access policy.",
+      "mermaid": "flowchart TB\n ad[\"On-prem Active Directory\"] --> sync[\"Identity sync\"]\n sync --> entra[\"Microsoft Entra ID<br/>Cloud password verification with PHS\"]\n user[\"User sign-in request\"] --> entra\n entra -->|\"Token after successful sign-in\"| resource[\"App validates token<br/>and applies access policy\"]\n entra -. \"When required by sign-in method\" .-> dependency[\"PTA agent or federated identity provider\"]\n dependency -. \"Result or assertion\" .-> entra",
       "steps": [
         {
           "title": "Trace identity data",
@@ -93,7 +93,7 @@
         },
         {
           "title": "Check successful authentication and access separately",
-          "detail": "A valid identity token still has to meet the app’s policy and access requirements.",
+          "detail": "After sign-in, the application validates the token it expects and enforces its own access policy.",
           "focusNodes": [
             "resource",
             "entra"

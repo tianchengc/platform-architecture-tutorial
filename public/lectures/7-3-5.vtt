@@ -1,100 +1,229 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.575
-<v Maya>Maya: Use four service practices to act at the right time in one operational story.</v>
+00:00:00.000 --> 00:00:03.127 line:88%
+<v Maya>Maya: Use four service practices to act at the</v>
 
-00:00:05.925 --> 00:00:13.820
-<v Rowan>Rowan: The same outage creates multiple decisions. Treating diagnosis, emergency repair and future prevention</v>
+00:00:03.127 --> 00:00:05.575 line:88%
+<v Maya>right time in one operational story.</v>
 
-00:00:13.820 --> 00:00:19.625
-<v Rowan>as one status can delay restoration or lose ownership of the permanent fix.</v>
+00:00:05.925 --> 00:00:08.803 line:88%
+<v Rowan>Rowan: The same outage creates multiple</v>
 
-00:00:19.975 --> 00:00:27.525
-<v Rowan>Incident management. Restore normal service as quickly as appropriate and minimise negative impact.</v>
+00:00:08.803 --> 00:00:12.270 line:88%
+<v Rowan>decisions. Treating diagnosis, emergency repair</v>
 
-00:00:27.875 --> 00:00:35.567
-<v Rowan>Use a service signal with a defined customer scope to identify impact. Name an incident lead and start</v>
+00:00:12.270 --> 00:00:13.820 line:88%
+<v Rowan>and future prevention</v>
 
-00:00:35.567 --> 00:00:42.882
-<v Rowan>the response timeline. A low-risk mitigation may use a documented standard-change path; an urgent</v>
+00:00:13.820 --> 00:00:17.193 line:88%
+<v Rowan>as one status can delay restoration or lose</v>
 
-00:00:42.882 --> 00:00:46.200
+00:00:17.193 --> 00:00:19.625 line:88%
+<v Rowan>ownership of the permanent fix.</v>
+
+00:00:19.975 --> 00:00:23.555 line:88%
+<v Rowan>Incident management. Restore normal service as</v>
+
+00:00:23.555 --> 00:00:25.579 line:88%
+<v Rowan>quickly as appropriate and</v>
+
+00:00:25.579 --> 00:00:27.525 line:88%
+<v Rowan>minimise negative impact.</v>
+
+00:00:27.875 --> 00:00:31.259 line:88%
+<v Rowan>Use a service signal with a defined customer</v>
+
+00:00:31.259 --> 00:00:33.798 line:88%
+<v Rowan>scope to identify impact. Name an</v>
+
+00:00:33.798 --> 00:00:35.567 line:88%
+<v Rowan>incident lead and start</v>
+
+00:00:35.567 --> 00:00:39.224 line:88%
+<v Rowan>the response timeline. A low-risk mitigation may</v>
+
+00:00:39.224 --> 00:00:42.882 line:88%
+<v Rowan>use a documented standard-change path; an urgent</v>
+
+00:00:42.882 --> 00:00:46.200 line:88%
 <v Rowan>higher-risk action uses the agreed emergency</v>
 
-00:00:46.200 --> 00:00:52.850
-<v Rowan>authority. Verify service with customer observations before closing the restore phase.</v>
+00:00:46.200 --> 00:00:49.251 line:88%
+<v Rowan>authority. Verify service with customer</v>
 
-00:00:53.200 --> 00:01:00.878
-<v Rowan>Track the cause and corrective actions separately, then review trends and objectives with the service</v>
+00:00:49.251 --> 00:00:52.850 line:88%
+<v Rowan>observations before closing the restore phase.</v>
 
-00:01:00.878 --> 00:01:08.784
-<v Rowan>owner. PeopleCert publishes ITIL (Version 5) with a transition alongside ITIL 4 resources. Check current</v>
+00:00:53.200 --> 00:00:56.147 line:88%
+<v Rowan>Track the cause and corrective actions</v>
 
-00:01:08.784 --> 00:01:11.825
+00:00:56.147 --> 00:00:58.784 line:88%
+<v Rowan>separately, then review trends and</v>
+
+00:00:58.784 --> 00:01:00.878 line:88%
+<v Rowan>objectives with the service</v>
+
+00:01:00.878 --> 00:01:04.289 line:88%
+<v Rowan>owner. PeopleCert publishes ITIL (Version 5)</v>
+
+00:01:04.289 --> 00:01:06.924 line:88%
+<v Rowan>with a transition alongside ITIL 4</v>
+
+00:01:06.924 --> 00:01:08.784 line:88%
+<v Rowan>resources. Check current</v>
+
+00:01:08.784 --> 00:01:11.825 line:88%
 <v Rowan>terminology for qualification and course</v>
 
-00:01:11.825 --> 00:01:13.325
+00:01:11.825 --> 00:01:13.325 line:88%
 <v Rowan>choices.</v>
 
-00:01:13.675 --> 00:01:17.075
-<v Maya>Maya: How would you connect a service level to this scenario?</v>
+00:01:13.675 --> 00:01:15.772 line:88%
+<v Maya>Maya: How would you connect a service</v>
 
-00:01:17.425 --> 00:01:24.838
-<v Rowan>Rowan: Standard change. Fast handling of a proven and repeatable low-risk action. Here's the trade-off. Works</v>
+00:01:15.772 --> 00:01:17.075 line:88%
+<v Maya>level to this scenario?</v>
 
-00:01:24.838 --> 00:01:32.396
-<v Rowan>only inside stated bounds and documented procedure. When does it fit? When the action meets a previously</v>
+00:01:17.425 --> 00:01:20.335 line:88%
+<v Rowan>Rowan: Standard change. Fast handling of a</v>
 
-00:01:32.396 --> 00:01:33.850
+00:01:20.335 --> 00:01:23.452 line:88%
+<v Rowan>proven and repeatable low-risk action. Here's</v>
+
+00:01:23.452 --> 00:01:24.838 line:88%
+<v Rowan>the trade-off. Works</v>
+
+00:01:24.838 --> 00:01:27.802 line:88%
+<v Rowan>only inside stated bounds and documented</v>
+
+00:01:27.802 --> 00:01:31.063 line:88%
+<v Rowan>procedure. When does it fit? When the action</v>
+
+00:01:31.063 --> 00:01:32.396 line:88%
+<v Rowan>meets a previously</v>
+
+00:01:32.396 --> 00:01:33.850 line:88%
 <v Rowan>approved definition.</v>
 
-00:01:34.200 --> 00:01:41.924
-<v Rowan>Emergency change. Allows prompt authorised action during material impact. Here's the trade-off. Less</v>
+00:01:34.200 --> 00:01:37.510 line:88%
+<v Rowan>Emergency change. Allows prompt authorised</v>
 
-00:01:41.924 --> 00:01:49.571
-<v Rowan>time for validation can raise residual risk. When does it fit? When urgency justifies the expedited</v>
+00:01:37.510 --> 00:01:40.427 line:88%
+<v Rowan>action during material impact. Here's</v>
 
-00:01:49.571 --> 00:01:52.275
+00:01:40.427 --> 00:01:41.924 line:88%
+<v Rowan>the trade-off. Less</v>
+
+00:01:41.924 --> 00:01:45.393 line:88%
+<v Rowan>time for validation can raise residual risk.</v>
+
+00:01:45.393 --> 00:01:47.758 line:88%
+<v Rowan>When does it fit? When urgency</v>
+
+00:01:47.758 --> 00:01:49.571 line:88%
+<v Rowan>justifies the expedited</v>
+
+00:01:49.571 --> 00:01:52.275 line:88%
 <v Rowan>process and approval is documented.</v>
 
-00:01:52.625 --> 00:02:00.352
-<v Rowan>Alder login errors jump after enabling a new connector. Customer probes are at 87% success before</v>
+00:01:52.625 --> 00:01:56.204 line:88%
+<v Rowan>Alder login errors jump after enabling a new</v>
 
-00:02:00.352 --> 00:02:08.558
-<v Rowan>rollback. The incident lead uses the agreed emergency path, restores above the acceptance threshold and</v>
+00:01:56.204 --> 00:01:58.888 line:88%
+<v Rowan>connector. Customer probes are at</v>
 
-00:02:08.558 --> 00:02:12.700
-<v Rowan>publishes a timeline. Problem management later links</v>
+00:01:58.888 --> 00:02:00.352 line:88%
+<v Rowan>87% success before</v>
 
-00:02:12.700 --> 00:02:20.150
-<v Rowan>recurrence to an expired dependency credential and opens a durable monitoring and rotation change.</v>
+00:02:00.352 --> 00:02:03.846 line:88%
+<v Rowan>rollback. The incident lead uses the agreed</v>
 
-00:02:20.700 --> 00:02:27.288
-<v Maya>Maya: The response team delays fallback while arguing whether the incident’s trigger is a connection rule or</v>
+00:02:03.846 --> 00:02:06.608 line:88%
+<v Rowan>emergency path, restores above the</v>
 
-00:02:27.288 --> 00:02:28.450
+00:02:06.608 --> 00:02:08.558 line:88%
+<v Rowan>acceptance threshold and</v>
+
+00:02:08.558 --> 00:02:10.913 line:88%
+<v Rowan>publishes a timeline. Problem</v>
+
+00:02:10.913 --> 00:02:12.700 line:88%
+<v Rowan>management later links</v>
+
+00:02:12.700 --> 00:02:16.270 line:88%
+<v Rowan>recurrence to an expired dependency credential</v>
+
+00:02:16.270 --> 00:02:18.598 line:88%
+<v Rowan>and opens a durable monitoring</v>
+
+00:02:18.598 --> 00:02:20.150 line:88%
+<v Rowan>and rotation change.</v>
+
+00:02:20.700 --> 00:02:23.497 line:88%
+<v Maya>Maya: The response team delays fallback while</v>
+
+00:02:23.497 --> 00:02:26.169 line:88%
+<v Maya>arguing whether the incident’s trigger is a</v>
+
+00:02:26.169 --> 00:02:27.288 line:88%
+<v Maya>connection rule or</v>
+
+00:02:27.288 --> 00:02:28.450 line:88%
 <v Maya>credential expiry.</v>
 
-00:02:28.800 --> 00:02:35.455
-<v Maya>What would you do? Restore within the authorised path and preserve vital evidence. Assign a separate</v>
+00:02:28.800 --> 00:02:31.104 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:35.455 --> 00:02:38.650
-<v Maya>problem owner to investigate outstanding causes.</v>
+00:02:31.104 --> 00:02:32.182 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:43.150 --> 00:02:50.998
-<v Rowan>Rowan: Verify expected login, document the recovery time and later validate whether permanent remediation</v>
+00:02:36.682 --> 00:02:39.413 line:88%
+<v Rowan>Rowan: Restore within the authorised path and</v>
 
-00:02:50.998 --> 00:02:52.600
+00:02:39.413 --> 00:02:41.415 line:88%
+<v Rowan>preserve vital evidence. Assign a</v>
+
+00:02:41.415 --> 00:02:42.932 line:88%
+<v Rowan>separate problem owner to</v>
+
+00:02:42.932 --> 00:02:44.910 line:88%
+<v Rowan>investigate outstanding causes.</v>
+
+00:02:45.260 --> 00:02:48.857 line:88%
+<v Rowan>Verify expected login, document the recovery</v>
+
+00:02:48.857 --> 00:02:51.391 line:88%
+<v Rowan>time and later validate whether</v>
+
+00:02:51.391 --> 00:02:53.108 line:88%
+<v Rowan>permanent remediation</v>
+
+00:02:53.108 --> 00:02:54.710 line:88%
 <v Rowan>prevents recurrence.</v>
 
-00:02:52.950 --> 00:02:56.475
-<v Maya>Maya: Can emergency change mean someone skips authority?</v>
+00:02:55.060 --> 00:02:57.046 line:88%
+<v Maya>Maya: Can emergency change mean</v>
 
-00:02:56.825 --> 00:03:03.475
-<v Rowan>Rowan: No. Use the defined expedited authority and validation appropriate to the situation.</v>
+00:02:57.046 --> 00:02:58.585 line:88%
+<v Maya>someone skips authority?</v>
 
-00:03:03.825 --> 00:03:08.325
-<v Rowan>Incident management restores service and handles impact.</v>
+00:02:58.935 --> 00:03:02.334 line:88%
+<v Rowan>Rowan: No. Use the defined expedited authority</v>
 
-00:03:08.675 --> 00:03:15.225
-<v Maya>Maya: Explain the incident, change, problem and service-level decisions for the same login failure.</v>
+00:03:02.334 --> 00:03:05.585 line:88%
+<v Rowan>and validation appropriate to the situation.</v>
+
+00:03:05.935 --> 00:03:08.880 line:88%
+<v Rowan>Incident management restores service</v>
+
+00:03:08.880 --> 00:03:10.435 line:88%
+<v Rowan>and handles impact.</v>
+
+00:03:10.785 --> 00:03:13.958 line:88%
+<v Maya>Maya: Explain the incident, change, problem and</v>
+
+00:03:13.958 --> 00:03:16.052 line:88%
+<v Maya>service-level decisions for the</v>
+
+00:03:16.052 --> 00:03:17.335 line:88%
+<v Maya>same login failure.</v>

@@ -1,85 +1,184 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.450
-<v Maya>Maya: Define authority, data checks and proof that the old estate can go.</v>
+00:00:00.000 --> 00:00:02.781 line:88%
+<v Maya>Maya: Define authority, data checks and proof</v>
 
-00:00:04.800 --> 00:00:12.380
-<v Rowan>Rowan: The transition is an architecture with its own risks, duration, owners and exit. Legacy hosts can</v>
+00:00:02.781 --> 00:00:04.450 line:88%
+<v Maya>that the old estate can go.</v>
 
-00:00:12.380 --> 00:00:15.350
+00:00:04.800 --> 00:00:08.144 line:88%
+<v Rowan>Rowan: The transition is an architecture with</v>
+
+00:00:08.144 --> 00:00:10.745 line:88%
+<v Rowan>its own risks, duration, owners and</v>
+
+00:00:10.745 --> 00:00:12.380 line:88%
+<v Rowan>exit. Legacy hosts can</v>
+
+00:00:12.380 --> 00:00:15.350 line:88%
 <v Rowan>persist indefinitely without criteria.</v>
 
-00:00:15.700 --> 00:00:23.275
-<v Rowan>Coexistence. Bounded time when both the old and new environments provide complete or partial service.</v>
+00:00:15.700 --> 00:00:19.296 line:88%
+<v Rowan>Coexistence. Bounded time when both the old and</v>
 
-00:00:23.625 --> 00:00:31.351
-<v Rowan>List per wave the active writer, read paths, replication direction and expected delay. Use counts and</v>
+00:00:19.296 --> 00:00:21.821 line:88%
+<v Rowan>new environments provide complete</v>
 
-00:00:31.351 --> 00:00:39.153
-<v Rowan>sampled semantic comparisons under each data contract. Track cost and access of the temporary path and</v>
+00:00:21.821 --> 00:00:23.275 line:88%
+<v Rowan>or partial service.</v>
 
-00:00:39.153 --> 00:00:42.825
+00:00:23.625 --> 00:00:27.059 line:88%
+<v Rowan>List per wave the active writer, read paths,</v>
+
+00:00:27.059 --> 00:00:29.712 line:88%
+<v Rowan>replication direction and expected</v>
+
+00:00:29.712 --> 00:00:31.351 line:88%
+<v Rowan>delay. Use counts and</v>
+
+00:00:31.351 --> 00:00:34.784 line:88%
+<v Rowan>sampled semantic comparisons under each data</v>
+
+00:00:34.784 --> 00:00:37.749 line:88%
+<v Rowan>contract. Track cost and access of the</v>
+
+00:00:37.749 --> 00:00:39.153 line:88%
+<v Rowan>temporary path and</v>
+
+00:00:39.153 --> 00:00:42.825 line:88%
 <v Rowan>define rollback limits. To retire, prove clients</v>
 
-00:00:42.825 --> 00:00:50.094
-<v Rowan>and schedulers no longer depend on the old path, verify retained records and recovery, remove</v>
+00:00:42.825 --> 00:00:46.618 line:88%
+<v Rowan>and schedulers no longer depend on the old path,</v>
 
-00:00:50.094 --> 00:00:55.175
-<v Rowan>access/routes per change plan, and observe shared-service impact.</v>
+00:00:46.618 --> 00:00:50.094 line:88%
+<v Rowan>verify retained records and recovery, remove</v>
 
-00:00:55.525 --> 00:00:58.025
+00:00:50.094 --> 00:00:53.429 line:88%
+<v Rowan>access/routes per change plan, and observe</v>
+
+00:00:53.429 --> 00:00:55.175 line:88%
+<v Rowan>shared-service impact.</v>
+
+00:00:55.525 --> 00:00:58.025 line:88%
 <v Maya>Maya: How would you prove retirement is safe?</v>
 
-00:00:58.375 --> 00:01:05.733
-<v Rowan>Rowan: Parallel read validation. Tests behavior while preserving one writer. Here's the trade-off. Temporary</v>
+00:00:58.375 --> 00:01:01.638 line:88%
+<v Rowan>Rowan: Parallel read validation. Tests behavior</v>
 
-00:01:05.733 --> 00:01:12.800
-<v Rowan>duplicate cost and exposure. When does it fit? Can compare old and new with equivalent contracts.</v>
+00:01:01.638 --> 00:01:04.345 line:88%
+<v Rowan>while preserving one writer. Here's the</v>
 
-00:01:13.150 --> 00:01:20.800
-<v Rowan>Short controlled transition. Reduces dual-run days. Here's the trade-off. Needs stronger rehearsal and</v>
+00:01:04.345 --> 00:01:05.733 line:88%
+<v Rowan>trade-off. Temporary</v>
 
-00:01:20.800 --> 00:01:26.875
-<v Rowan>outage tolerance. When does it fit? Consumers can stop or move in a known window.</v>
+00:01:05.733 --> 00:01:09.155 line:88%
+<v Rowan>duplicate cost and exposure. When does it fit?</v>
 
-00:01:27.225 --> 00:01:34.149
-<v Rowan>Alder keeps the old attachment store read-only for two weeks while verifying download parity and</v>
+00:01:09.155 --> 00:01:11.238 line:88%
+<v Rowan>Can compare old and new with</v>
 
-00:01:34.149 --> 00:01:41.650
-<v Rowan>scheduler logs. The storage owner confirms retention approvals, access removal and a recoverable archive</v>
+00:01:11.238 --> 00:01:12.800 line:88%
+<v Rowan>equivalent contracts.</v>
 
-00:01:41.650 --> 00:01:45.400
-<v Rowan>before deleting the serving copy. Cost savings start</v>
+00:01:13.150 --> 00:01:16.593 line:88%
+<v Rowan>Short controlled transition. Reduces dual-run</v>
 
-00:01:45.400 --> 00:01:48.700
+00:01:16.593 --> 00:01:19.117 line:88%
+<v Rowan>days. Here's the trade-off. Needs</v>
+
+00:01:19.117 --> 00:01:20.800 line:88%
+<v Rowan>stronger rehearsal and</v>
+
+00:01:20.800 --> 00:01:24.217 line:88%
+<v Rowan>outage tolerance. When does it fit? Consumers</v>
+
+00:01:24.217 --> 00:01:26.875 line:88%
+<v Rowan>can stop or move in a known window.</v>
+
+00:01:27.225 --> 00:01:30.613 line:88%
+<v Rowan>Alder keeps the old attachment store read-only</v>
+
+00:01:30.613 --> 00:01:32.749 line:88%
+<v Rowan>for two weeks while verifying</v>
+
+00:01:32.749 --> 00:01:34.149 line:88%
+<v Rowan>download parity and</v>
+
+00:01:34.149 --> 00:01:37.237 line:88%
+<v Rowan>scheduler logs. The storage owner confirms</v>
+
+00:01:37.237 --> 00:01:40.252 line:88%
+<v Rowan>retention approvals, access removal and a</v>
+
+00:01:40.252 --> 00:01:41.650 line:88%
+<v Rowan>recoverable archive</v>
+
+00:01:41.650 --> 00:01:44.076 line:88%
+<v Rowan>before deleting the serving copy.</v>
+
+00:01:44.076 --> 00:01:45.400 line:88%
+<v Rowan>Cost savings start</v>
+
+00:01:45.400 --> 00:01:48.700 line:88%
 <v Rowan>after these dependencies actually clear.</v>
 
-00:01:49.250 --> 00:01:55.150
-<v Maya>Maya: A nightly job still uses the old private address but no interactive traffic reaches it.</v>
+00:01:49.250 --> 00:01:52.200 line:88%
+<v Maya>Maya: A nightly job still uses the old private</v>
 
-00:01:55.500 --> 00:01:57.625
+00:01:52.200 --> 00:01:55.150 line:88%
+<v Maya>address but no interactive traffic reaches it.</v>
+
+00:01:55.500 --> 00:01:57.625 line:88%
 <v Maya>Can you remove the old path?</v>
 
-00:02:02.125 --> 00:02:09.358
-<v Rowan>Rowan: Migrate and verify the scheduled client, preserve required archives, then retire only after an</v>
+00:02:02.125 --> 00:02:05.559 line:88%
+<v Rowan>Rowan: Migrate and verify the scheduled client,</v>
 
-00:02:09.358 --> 00:02:13.975
-<v Rowan>observation window long enough to detect its periodic calls.</v>
+00:02:05.559 --> 00:02:07.897 line:88%
+<v Rowan>preserve required archives, then</v>
 
-00:02:14.325 --> 00:02:19.525
-<v Maya>Maya: A legal hold applies to one dataset. What should the retirement plan include?</v>
+00:02:07.897 --> 00:02:09.358 line:88%
+<v Rowan>retire only after an</v>
 
-00:02:19.875 --> 00:02:28.101
-<v Rowan>Rowan: Confirm authorized retention obligations and preserve and verify accessible held records before changing</v>
+00:02:09.358 --> 00:02:12.488 line:88%
+<v Rowan>observation window long enough to detect</v>
 
-00:02:28.101 --> 00:02:29.525
+00:02:12.488 --> 00:02:13.975 line:88%
+<v Rowan>its periodic calls.</v>
+
+00:02:14.325 --> 00:02:17.305 line:88%
+<v Maya>Maya: A legal hold applies to one dataset. What</v>
+
+00:02:17.305 --> 00:02:19.525 line:88%
+<v Maya>should the retirement plan include?</v>
+
+00:02:19.875 --> 00:02:23.422 line:88%
+<v Rowan>Rowan: Confirm authorized retention obligations</v>
+
+00:02:23.422 --> 00:02:26.365 line:88%
+<v Rowan>and preserve and verify accessible held</v>
+
+00:02:26.365 --> 00:02:28.101 line:88%
+<v Rowan>records before changing</v>
+
+00:02:28.101 --> 00:02:29.525 line:88%
 <v Rowan>serving resources.</v>
 
-00:02:29.875 --> 00:02:35.425
-<v Rowan>Parallel serving increases the number of paths and controls to operate.</v>
+00:02:29.875 --> 00:02:33.522 line:88%
+<v Rowan>Parallel serving increases the number of paths</v>
 
-00:02:35.775 --> 00:02:42.689
-<v Maya>Maya: Draw a transition state with current writer, read routes, sync direction, data invariant and retirement</v>
+00:02:33.522 --> 00:02:35.425 line:88%
+<v Rowan>and controls to operate.</v>
 
-00:02:42.689 --> 00:02:43.025
+00:02:35.775 --> 00:02:38.489 line:88%
+<v Maya>Maya: Draw a transition state with current</v>
+
+00:02:38.489 --> 00:02:41.138 line:88%
+<v Maya>writer, read routes, sync direction, data</v>
+
+00:02:41.138 --> 00:02:42.689 line:88%
+<v Maya>invariant and retirement</v>
+
+00:02:42.689 --> 00:02:43.025 line:88%
 <v Maya>gate.</v>

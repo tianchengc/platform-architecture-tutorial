@@ -1,94 +1,208 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.000
-<v Maya>Maya: Specify what enters, what may leave and the test that proves each restriction.</v>
+00:00:00.000 --> 00:00:02.711 line:88%
+<v Maya>Maya: Specify what enters, what may leave and</v>
 
-00:00:05.350 --> 00:00:13.192
-<v Rowan>Rowan: An apparently isolated subnet can still use shared name resolution, connectors, private endpoint paths</v>
+00:00:02.711 --> 00:00:05.000 line:88%
+<v Maya>the test that proves each restriction.</v>
 
-00:00:13.192 --> 00:00:16.575
+00:00:05.350 --> 00:00:08.721 line:88%
+<v Rowan>Rowan: An apparently isolated subnet can still</v>
+
+00:00:08.721 --> 00:00:11.580 line:88%
+<v Rowan>use shared name resolution, connectors,</v>
+
+00:00:11.580 --> 00:00:13.192 line:88%
+<v Rowan>private endpoint paths</v>
+
+00:00:13.192 --> 00:00:16.575 line:88%
 <v Rowan>or public egress that policy never reviewed.</v>
 
-00:00:16.925 --> 00:00:24.150
-<v Rowan>Segmentation. Separating workload groups or trust domains with controlled communication paths.</v>
+00:00:16.925 --> 00:00:20.302 line:88%
+<v Rowan>Segmentation. Separating workload groups or</v>
 
-00:00:24.500 --> 00:00:31.867
-<v Rowan>Draw allowed ingress, east-west paths and egress for each component. Assign cloud network and workload</v>
+00:00:20.302 --> 00:00:22.579 line:88%
+<v Rowan>trust domains with controlled</v>
 
-00:00:31.867 --> 00:00:39.233
-<v Rowan>policies to enforcement points. Confirm the service’s public setting and split DNS behavior separately</v>
+00:00:22.579 --> 00:00:24.150 line:88%
+<v Rowan>communication paths.</v>
 
-00:00:39.233 --> 00:00:42.700
+00:00:24.500 --> 00:00:28.036 line:88%
+<v Rowan>Draw allowed ingress, east-west paths and egress</v>
+
+00:00:28.036 --> 00:00:30.393 line:88%
+<v Rowan>for each component. Assign cloud</v>
+
+00:00:30.393 --> 00:00:31.867 line:88%
+<v Rowan>network and workload</v>
+
+00:00:31.867 --> 00:00:35.034 line:88%
+<v Rowan>policies to enforcement points. Confirm the</v>
+
+00:00:35.034 --> 00:00:37.834 line:88%
+<v Rowan>service’s public setting and split DNS</v>
+
+00:00:37.834 --> 00:00:39.233 line:88%
+<v Rowan>behavior separately</v>
+
+00:00:39.233 --> 00:00:42.700 line:88%
 <v Rowan>from private endpoints. Establish egress through</v>
 
-00:00:42.700 --> 00:00:48.500
-<v Rowan>the intended path, with a default policy and monitored allowed destinations.</v>
+00:00:42.700 --> 00:00:46.103 line:88%
+<v Rowan>the intended path, with a default policy and</v>
 
-00:00:48.850 --> 00:00:54.150
-<v Rowan>Test from each representative workload identity and network segment.</v>
+00:00:46.103 --> 00:00:48.500 line:88%
+<v Rowan>monitored allowed destinations.</v>
 
-00:00:54.500 --> 00:00:57.800
-<v Maya>Maya: How would you verify restricted storage access?</v>
+00:00:48.850 --> 00:00:52.568 line:88%
+<v Rowan>Test from each representative workload identity</v>
 
-00:00:58.150 --> 00:01:05.476
-<v Rowan>Rowan: Central egress inspection. Shared policy and telemetry for multiple segments. Here's the trade-off.</v>
+00:00:52.568 --> 00:00:54.150 line:88%
+<v Rowan>and network segment.</v>
 
-00:01:05.476 --> 00:01:13.024
-<v Rowan>Introduces capacity, route and availability considerations. When does it fit? When teams can operate a</v>
+00:00:54.500 --> 00:00:56.150 line:88%
+<v Maya>Maya: How would you verify</v>
 
-00:01:13.024 --> 00:01:14.800
+00:00:56.150 --> 00:00:57.800 line:88%
+<v Maya>restricted storage access?</v>
+
+00:00:58.150 --> 00:01:01.461 line:88%
+<v Rowan>Rowan: Central egress inspection. Shared policy</v>
+
+00:01:01.461 --> 00:01:03.997 line:88%
+<v Rowan>and telemetry for multiple segments.</v>
+
+00:01:03.997 --> 00:01:05.476 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:05.476 --> 00:01:08.722 line:88%
+<v Rowan>Introduces capacity, route and availability</v>
+
+00:01:08.722 --> 00:01:11.590 line:88%
+<v Rowan>considerations. When does it fit? When</v>
+
+00:01:11.590 --> 00:01:13.024 line:88%
+<v Rowan>teams can operate a</v>
+
+00:01:13.024 --> 00:01:14.800 line:88%
 <v Rowan>shared service boundary.</v>
 
-00:01:15.150 --> 00:01:22.658
-<v Rowan>Service-specific egress control. Permits narrowly defined workload paths. Here's the trade-off. Harder</v>
+00:01:15.150 --> 00:01:18.153 line:88%
+<v Rowan>Service-specific egress control. Permits</v>
 
-00:01:22.658 --> 00:01:30.240
-<v Rowan>to normalise across service types. When does it fit? When workloads require materially different access</v>
+00:01:18.153 --> 00:01:21.082 line:88%
+<v Rowan>narrowly defined workload paths. Here's</v>
 
-00:01:30.240 --> 00:01:31.050
+00:01:21.082 --> 00:01:22.658 line:88%
+<v Rowan>the trade-off. Harder</v>
+
+00:01:22.658 --> 00:01:26.187 line:88%
+<v Rowan>to normalise across service types. When does it</v>
+
+00:01:26.187 --> 00:01:28.213 line:88%
+<v Rowan>fit? When workloads require</v>
+
+00:01:28.213 --> 00:01:30.240 line:88%
+<v Rowan>materially different access</v>
+
+00:01:30.240 --> 00:01:31.050 line:88%
 <v Rowan>or routing.</v>
 
-00:01:31.400 --> 00:01:37.664
-<v Rowan>Alder allows the app to reach a private data service and a synthetic approved update mirror.</v>
+00:01:31.400 --> 00:01:34.429 line:88%
+<v Rowan>Alder allows the app to reach a private data</v>
 
-00:01:37.664 --> 00:01:44.405
-<v Rowan>Client-facing users cannot reach the data service directly. A limited egress rule set permits named</v>
+00:01:34.429 --> 00:01:37.664 line:88%
+<v Rowan>service and a synthetic approved update mirror.</v>
 
-00:01:44.405 --> 00:01:48.150
-<v Rowan>workload paths and a controlled negative test against a</v>
+00:01:37.664 --> 00:01:40.513 line:88%
+<v Rowan>Client-facing users cannot reach the data</v>
 
-00:01:48.150 --> 00:01:50.750
+00:01:40.513 --> 00:01:42.876 line:88%
+<v Rowan>service directly. A limited egress</v>
+
+00:01:42.876 --> 00:01:44.405 line:88%
+<v Rowan>rule set permits named</v>
+
+00:01:44.405 --> 00:01:46.555 line:88%
+<v Rowan>workload paths and a controlled</v>
+
+00:01:46.555 --> 00:01:48.150 line:88%
+<v Rowan>negative test against a</v>
+
+00:01:48.150 --> 00:01:50.750 line:88%
 <v Rowan>reserved synthetic domain.</v>
 
-00:01:51.300 --> 00:01:57.000
-<v Maya>Maya: A private endpoint was added but an unauthorised source can still use a public endpoint.</v>
+00:01:51.300 --> 00:01:53.840 line:88%
+<v Maya>Maya: A private endpoint was added but an</v>
 
-00:01:57.350 --> 00:02:04.222
-<v Maya>What would you do? Check actual public network settings and identity controls independently of private</v>
+00:01:53.840 --> 00:01:55.885 line:88%
+<v Maya>unauthorised source can still use</v>
 
-00:02:04.222 --> 00:02:05.300
-<v Maya>DNS and routing.</v>
+00:01:55.885 --> 00:01:57.000 line:88%
+<v Maya>a public endpoint.</v>
 
-00:02:09.800 --> 00:02:17.111
-<v Rowan>Rowan: Confirm both private access and the public denial expected by design. Retest from representative</v>
+00:01:57.350 --> 00:01:59.654 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:17.111 --> 00:02:21.375
-<v Rowan>networks and record which control enforces each outcome.</v>
+00:01:59.654 --> 00:02:00.732 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:21.725 --> 00:02:26.075
-<v Maya>Maya: Blocking internet traffic breaks dependency bootstrap. What next?</v>
+00:02:05.232 --> 00:02:08.222 line:88%
+<v Rowan>Rowan: Check actual public network settings and</v>
 
-00:02:26.425 --> 00:02:33.808
-<v Rowan>Rowan: Identify the destination and required method, compare alternatives such as a vetted internal mirror, and</v>
+00:02:08.222 --> 00:02:10.386 line:88%
+<v Rowan>identity controls independently of</v>
 
-00:02:33.808 --> 00:02:37.500
-<v Rowan>seek an approved scoped exception where appropriate.</v>
+00:02:10.386 --> 00:02:11.913 line:88%
+<v Rowan>private DNS and routing.</v>
 
-00:02:37.850 --> 00:02:41.250
+00:02:12.263 --> 00:02:15.529 line:88%
+<v Rowan>Confirm both private access and the public</v>
+
+00:02:15.529 --> 00:02:18.095 line:88%
+<v Rowan>denial expected by design. Retest</v>
+
+00:02:18.095 --> 00:02:19.573 line:88%
+<v Rowan>from representative</v>
+
+00:02:19.573 --> 00:02:22.132 line:88%
+<v Rowan>networks and record which control</v>
+
+00:02:22.132 --> 00:02:23.838 line:88%
+<v Rowan>enforces each outcome.</v>
+
+00:02:24.188 --> 00:02:26.549 line:88%
+<v Maya>Maya: Blocking internet traffic breaks</v>
+
+00:02:26.549 --> 00:02:28.538 line:88%
+<v Maya>dependency bootstrap. What next?</v>
+
+00:02:28.888 --> 00:02:31.868 line:88%
+<v Rowan>Rowan: Identify the destination and required</v>
+
+00:02:31.868 --> 00:02:34.916 line:88%
+<v Rowan>method, compare alternatives such as a vetted</v>
+
+00:02:34.916 --> 00:02:36.271 line:88%
+<v Rowan>internal mirror, and</v>
+
+00:02:36.271 --> 00:02:38.660 line:88%
+<v Rowan>seek an approved scoped exception</v>
+
+00:02:38.660 --> 00:02:39.963 line:88%
+<v Rowan>where appropriate.</v>
+
+00:02:40.313 --> 00:02:43.713 line:88%
 <v Rowan>Private addressing changes reachability.</v>
 
-00:02:41.600 --> 00:02:48.719
-<v Maya>Maya: Explain how a name resolution result, public access setting and workload identity each influence the</v>
+00:02:44.063 --> 00:02:47.006 line:88%
+<v Maya>Maya: Explain how a name resolution result,</v>
 
-00:02:48.719 --> 00:02:50.000
+00:02:47.006 --> 00:02:49.949 line:88%
+<v Maya>public access setting and workload identity</v>
+
+00:02:49.949 --> 00:02:51.181 line:88%
+<v Maya>each influence the</v>
+
+00:02:51.181 --> 00:02:52.463 line:88%
 <v Maya>same data request.</v>

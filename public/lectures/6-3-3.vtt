@@ -1,97 +1,220 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.625
-<v Maya>Maya: Trace governing expectations to technical controls and retain usable evidence.</v>
+00:00:00.000 --> 00:00:03.185 line:88%
+<v Maya>Maya: Trace governing expectations to technical</v>
 
-00:00:05.975 --> 00:00:13.675
-<v Rowan>Rowan: A framework citation or vendor certification cannot establish the actual evidence for your workload.</v>
+00:00:03.185 --> 00:00:05.625 line:88%
+<v Maya>controls and retain usable evidence.</v>
 
-00:00:14.025 --> 00:00:22.175
-<v Rowan>Control objective. The outcome a safeguard is intended to achieve, such as limiting outbound disclosure.</v>
+00:00:05.975 --> 00:00:08.688 line:88%
+<v Rowan>Rowan: A framework citation or vendor</v>
 
-00:00:22.525 --> 00:00:29.802
-<v Rowan>Take the accountable policy or compliance owner’s scoped interpretation and map it to design and</v>
+00:00:08.688 --> 00:00:11.695 line:88%
+<v Rowan>certification cannot establish the actual</v>
 
-00:00:29.802 --> 00:00:37.230
-<v Rowan>operating checks. Assign reviewers and a retention and access policy. Store auditable identifiers,</v>
+00:00:11.695 --> 00:00:13.675 line:88%
+<v Rowan>evidence for your workload.</v>
 
-00:00:37.230 --> 00:00:41.475
-<v Rowan>timestamps, configuration fingerprints, observations and</v>
+00:00:14.025 --> 00:00:17.621 line:88%
+<v Rowan>Control objective. The outcome a safeguard is</v>
 
-00:00:41.475 --> 00:00:49.141
-<v Rowan>approvals while avoiding unnecessary sensitive data. Test retrieval and evidence integrity, and track</v>
+00:00:17.621 --> 00:00:20.577 line:88%
+<v Rowan>intended to achieve, such as limiting</v>
 
-00:00:49.141 --> 00:00:51.950
+00:00:20.577 --> 00:00:22.175 line:88%
+<v Rowan>outbound disclosure.</v>
+
+00:00:22.525 --> 00:00:25.699 line:88%
+<v Rowan>Take the accountable policy or compliance</v>
+
+00:00:25.699 --> 00:00:28.254 line:88%
+<v Rowan>owner’s scoped interpretation and</v>
+
+00:00:28.254 --> 00:00:29.802 line:88%
+<v Rowan>map it to design and</v>
+
+00:00:29.802 --> 00:00:32.897 line:88%
+<v Rowan>operating checks. Assign reviewers and a</v>
+
+00:00:32.897 --> 00:00:35.528 line:88%
+<v Rowan>retention and access policy. Store</v>
+
+00:00:35.528 --> 00:00:37.230 line:88%
+<v Rowan>auditable identifiers,</v>
+
+00:00:37.230 --> 00:00:39.160 line:88%
+<v Rowan>timestamps, configuration</v>
+
+00:00:39.160 --> 00:00:41.475 line:88%
+<v Rowan>fingerprints, observations and</v>
+
+00:00:41.475 --> 00:00:45.037 line:88%
+<v Rowan>approvals while avoiding unnecessary sensitive</v>
+
+00:00:45.037 --> 00:00:47.593 line:88%
+<v Rowan>data. Test retrieval and evidence</v>
+
+00:00:47.593 --> 00:00:49.142 line:88%
+<v Rowan>integrity, and track</v>
+
+00:00:49.142 --> 00:00:51.950 line:88%
 <v Rowan>exceptions with authority and expiry.</v>
 
-00:00:52.300 --> 00:00:57.225
-<v Rowan>Assess vendor statements for service and responsibility scope.</v>
+00:00:52.300 --> 00:00:55.530 line:88%
+<v Rowan>Assess vendor statements for service and</v>
 
-00:00:57.575 --> 00:01:01.850
-<v Maya>Maya: How do you make a network control defensible after staff turnover?</v>
+00:00:55.530 --> 00:00:57.225 line:88%
+<v Rowan>responsibility scope.</v>
 
-00:01:02.200 --> 00:01:09.183
-<v Rowan>Rowan: Centrally operated evidence service. Consistent policy, search and access governance. Here's the</v>
+00:00:57.575 --> 00:00:59.923 line:88%
+<v Maya>Maya: How do you make a network control</v>
 
-00:01:09.183 --> 00:01:16.675
-<v Rowan>trade-off. Requires good identity metadata and can centralise sensitive records. When does it fit? When</v>
+00:00:59.923 --> 00:01:01.850 line:88%
+<v Maya>defensible after staff turnover?</v>
 
-00:01:16.675 --> 00:01:19.875
+00:01:02.200 --> 00:01:05.173 line:88%
+<v Rowan>Rowan: Centrally operated evidence service.</v>
+
+00:01:05.173 --> 00:01:07.662 line:88%
+<v Rowan>Consistent policy, search and access</v>
+
+00:01:07.662 --> 00:01:09.183 line:88%
+<v Rowan>governance. Here's the</v>
+
+00:01:09.183 --> 00:01:12.595 line:88%
+<v Rowan>trade-off. Requires good identity metadata and</v>
+
+00:01:12.595 --> 00:01:15.043 line:88%
+<v Rowan>can centralise sensitive records.</v>
+
+00:01:15.043 --> 00:01:16.675 line:88%
+<v Rowan>When does it fit? When</v>
+
+00:01:16.675 --> 00:01:19.875 line:88%
 <v Rowan>retention rules and ownership can be applied</v>
 
-00:01:19.875 --> 00:01:21.700
+00:01:19.875 --> 00:01:21.700 line:88%
 <v Rowan>consistently.</v>
 
-00:01:22.050 --> 00:01:29.708
-<v Rowan>Lifecycle-linked workload evidence. Preserves context and enables focused access. Here's the trade-off.</v>
+00:01:22.050 --> 00:01:25.462 line:88%
+<v Rowan>Lifecycle-linked workload evidence. Preserves</v>
 
-00:01:29.708 --> 00:01:36.994
-<v Rowan>May fragment cross-service review. When does it fit? When centrally discoverable indexes and clear</v>
+00:01:25.462 --> 00:01:28.116 line:88%
+<v Rowan>context and enables focused access.</v>
 
-00:01:36.994 --> 00:01:39.150
+00:01:28.116 --> 00:01:29.708 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:29.708 --> 00:01:33.275 line:88%
+<v Rowan>May fragment cross-service review. When does it</v>
+
+00:01:33.275 --> 00:01:34.717 line:88%
+<v Rowan>fit? When centrally</v>
+
+00:01:34.717 --> 00:01:36.994 line:88%
+<v Rowan>discoverable indexes and clear</v>
+
+00:01:36.994 --> 00:01:39.150 line:88%
 <v Rowan>owners maintain traceability.</v>
 
-00:01:39.500 --> 00:01:47.341
-<v Rowan>Alder’s synthetic policy requires reviewing outbound data paths quarterly. The owner records a data-flow</v>
+00:01:39.500 --> 00:01:42.806 line:88%
+<v Rowan>Alder’s synthetic policy requires reviewing</v>
 
-00:01:47.341 --> 00:01:54.580
-<v Rowan>version, test time, approved flows, a denied probe, change ticket and reviewer. Record retention</v>
+00:01:42.806 --> 00:01:45.881 line:88%
+<v Rowan>outbound data paths quarterly. The owner</v>
 
-00:01:54.580 --> 00:01:58.425
-<v Rowan>duration is set by the approved synthetic schedule.</v>
+00:01:45.881 --> 00:01:47.341 line:88%
+<v Rowan>records a data-flow</v>
 
-00:01:58.425 --> 00:02:04.850
-<v Rowan>The test omits personal records and still demonstrates whether the outbound controls work.</v>
+00:01:47.341 --> 00:01:50.730 line:88%
+<v Rowan>version, test time, approved flows, a denied</v>
 
-00:02:05.400 --> 00:02:11.100
-<v Maya>Maya: A vendor report covers the storage service but excludes the workload configuration.</v>
+00:01:50.730 --> 00:01:52.578 line:88%
+<v Rowan>probe, change ticket and</v>
 
-00:02:11.450 --> 00:02:18.104
-<v Maya>What would you do? Map control responsibility and ask for customer-side evidence for the excluded</v>
+00:01:52.578 --> 00:01:54.580 line:88%
+<v Rowan>reviewer. Record retention</v>
 
-00:02:18.104 --> 00:02:20.025
-<v Maya>configuration and data flow.</v>
+00:01:54.580 --> 00:01:56.964 line:88%
+<v Rowan>duration is set by the approved</v>
 
-00:02:24.525 --> 00:02:32.502
-<v Rowan>Rowan: Demonstrate operation and keep decision and test references. Validate what the vendor report actually</v>
+00:01:56.964 --> 00:01:58.425 line:88%
+<v Rowan>synthetic schedule.</v>
 
-00:02:32.502 --> 00:02:33.450
+00:01:58.425 --> 00:02:01.385 line:88%
+<v Rowan>The test omits personal records and still</v>
+
+00:02:01.385 --> 00:02:04.850 line:88%
+<v Rowan>demonstrates whether the outbound controls work.</v>
+
+00:02:05.400 --> 00:02:08.509 line:88%
+<v Maya>Maya: A vendor report covers the storage service</v>
+
+00:02:08.509 --> 00:02:11.100 line:88%
+<v Maya>but excludes the workload configuration.</v>
+
+00:02:11.450 --> 00:02:13.754 line:88%
+<v Maya>What would you do next, and what evidence would</v>
+
+00:02:13.754 --> 00:02:14.832 line:88%
+<v Maya>justify your decision?</v>
+
+00:02:19.332 --> 00:02:22.143 line:88%
+<v Rowan>Rowan: Map control responsibility and ask for</v>
+
+00:02:22.143 --> 00:02:24.580 line:88%
+<v Rowan>customer-side evidence for the excluded</v>
+
+00:02:24.580 --> 00:02:25.954 line:88%
+<v Rowan>configuration and data</v>
+
+00:02:25.954 --> 00:02:26.282 line:88%
+<v Rowan>flow.</v>
+
+00:02:26.632 --> 00:02:30.499 line:88%
+<v Rowan>Demonstrate operation and keep decision and test</v>
+
+00:02:30.499 --> 00:02:32.836 line:88%
+<v Rowan>references. Validate what the</v>
+
+00:02:32.836 --> 00:02:34.609 line:88%
+<v Rowan>vendor report actually</v>
+
+00:02:34.609 --> 00:02:35.557 line:88%
 <v Rowan>establishes.</v>
 
-00:02:33.800 --> 00:02:39.400
-<v Maya>Maya: Vendor assurances cover the platform. What evidence does the operator still need?</v>
+00:02:35.907 --> 00:02:39.032 line:88%
+<v Maya>Maya: Vendor assurances cover the platform. What</v>
 
-00:02:39.750 --> 00:02:47.523
-<v Rowan>Rowan: Evidence for customer-controlled identities, configurations, operations or decisions left outside</v>
+00:02:39.032 --> 00:02:41.507 line:88%
+<v Maya>evidence does the operator still need?</v>
 
-00:02:47.523 --> 00:02:48.725
+00:02:41.857 --> 00:02:44.829 line:88%
+<v Rowan>Rowan: Evidence for customer-controlled</v>
+
+00:02:44.829 --> 00:02:47.953 line:88%
+<v Rowan>identities, configurations, operations or</v>
+
+00:02:47.953 --> 00:02:49.630 line:88%
+<v Rowan>decisions left outside</v>
+
+00:02:49.630 --> 00:02:50.832 line:88%
 <v Rowan>provider scope.</v>
 
-00:02:49.075 --> 00:02:53.200
-<v Rowan>Obtain an approved interpretation for the actual scope.</v>
+00:02:51.182 --> 00:02:53.703 line:88%
+<v Rowan>Obtain an approved interpretation</v>
 
-00:02:53.550 --> 00:03:00.672
-<v Maya>Maya: Connect an approved control objective to the topology and explain how a reviewer can retrieve evidence a</v>
+00:02:53.703 --> 00:02:55.307 line:88%
+<v Rowan>for the actual scope.</v>
 
-00:03:00.672 --> 00:03:01.425
+00:02:55.657 --> 00:02:58.690 line:88%
+<v Maya>Maya: Connect an approved control objective to</v>
+
+00:02:58.690 --> 00:03:01.526 line:88%
+<v Maya>the topology and explain how a reviewer can</v>
+
+00:03:01.526 --> 00:03:02.779 line:88%
+<v Maya>retrieve evidence a</v>
+
+00:03:02.779 --> 00:03:03.532 line:88%
 <v Maya>year later.</v>

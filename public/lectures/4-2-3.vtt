@@ -1,103 +1,229 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.019
-<v Maya>Maya: Turn a standard workload request into a governed handoff with evidence.</v>
+00:00:00.000 --> 00:00:02.380 line:88%
+<v Maya>Maya: Turn a standard workload request into a</v>
 
-00:00:04.369 --> 00:00:11.322
-<v Rowan>Rowan: A fast create API provides little value if the team must still negotiate identity, routes and ownership</v>
+00:00:02.380 --> 00:00:04.019 line:88%
+<v Maya>governed handoff with evidence.</v>
 
-00:00:11.322 --> 00:00:16.789
-<v Rowan>manually. Vending distinguishes routine requests from decisions requiring review.</v>
+00:00:04.369 --> 00:00:07.330 line:88%
+<v Rowan>Rowan: A fast create API provides little value</v>
 
-00:00:17.139 --> 00:00:23.799
-<v Rowan>Intake contract. A small set of required inputs such as owner, classification, budget, environment and</v>
+00:00:07.330 --> 00:00:10.034 line:88%
+<v Rowan>if the team must still negotiate identity,</v>
 
-00:00:23.799 --> 00:00:24.844
+00:00:10.034 --> 00:00:11.322 line:88%
+<v Rowan>routes and ownership</v>
+
+00:00:11.322 --> 00:00:14.602 line:88%
+<v Rowan>manually. Vending distinguishes routine requests</v>
+
+00:00:14.602 --> 00:00:16.789 line:88%
+<v Rowan>from decisions requiring review.</v>
+
+00:00:17.139 --> 00:00:20.269 line:88%
+<v Rowan>Intake contract. A small set of required inputs</v>
+
+00:00:20.269 --> 00:00:22.267 line:88%
+<v Rowan>such as owner, classification,</v>
+
+00:00:22.267 --> 00:00:23.799 line:88%
+<v Rowan>budget, environment and</v>
+
+00:00:23.799 --> 00:00:24.844 line:88%
 <v Rowan>networking need.</v>
 
-00:00:25.194 --> 00:00:31.603
-<v Rowan>Carry one durable request ID from intake through placement, role assignments, address reservation, and</v>
+00:00:25.194 --> 00:00:28.270 line:88%
+<v Rowan>Carry one durable request ID from intake through</v>
 
-00:00:31.603 --> 00:00:38.013
-<v Rowan>validation. Send nonstandard conditions to a proportionate approval path. Persist progress before each</v>
+00:00:28.270 --> 00:00:30.065 line:88%
+<v Rowan>placement, role assignments,</v>
 
-00:00:38.013 --> 00:00:40.904
+00:00:30.065 --> 00:00:31.603 line:88%
+<v Rowan>address reservation, and</v>
+
+00:00:31.603 --> 00:00:34.424 line:88%
+<v Rowan>validation. Send nonstandard conditions to a</v>
+
+00:00:34.424 --> 00:00:36.731 line:88%
+<v Rowan>proportionate approval path. Persist</v>
+
+00:00:36.731 --> 00:00:38.013 line:88%
+<v Rowan>progress before each</v>
+
+00:00:38.013 --> 00:00:40.904 line:88%
 <v Rowan>handoff step so a retry can detect an existing</v>
 
-00:00:40.904 --> 00:00:47.039
-<v Rowan>partial subscription and continue. Prove the expected profile from the actual Azure results before</v>
+00:00:40.904 --> 00:00:43.716 line:88%
+<v Rowan>partial subscription and continue. Prove the</v>
 
-00:00:47.039 --> 00:00:48.791
+00:00:43.716 --> 00:00:45.760 line:88%
+<v Rowan>expected profile from the actual</v>
+
+00:00:45.760 --> 00:00:47.039 line:88%
+<v Rowan>Azure results before</v>
+
+00:00:47.039 --> 00:00:48.791 line:88%
 <v Rowan>notifying the workload team.</v>
 
-00:00:49.141 --> 00:00:51.705
-<v Maya>Maya: What would you measure to tell whether automation helps?</v>
+00:00:49.141 --> 00:00:50.654 line:88%
+<v Maya>Maya: What would you measure to tell</v>
 
-00:00:52.055 --> 00:00:58.313
-<v Rowan>Rowan: Standard automated path. Makes common requests fast and consistent. Here's the trade-off. Requires</v>
+00:00:50.654 --> 00:00:51.705 line:88%
+<v Maya>whether automation helps?</v>
 
-00:00:58.313 --> 00:01:04.572
-<v Rowan>versioning, access controls, rollback and workflow ownership. When does it fit? Requirements fit a</v>
+00:00:52.055 --> 00:00:54.728 line:88%
+<v Rowan>Rowan: Standard automated path. Makes common</v>
 
-00:01:04.572 --> 00:01:05.849
+00:00:54.728 --> 00:00:57.159 line:88%
+<v Rowan>requests fast and consistent. Here's the</v>
+
+00:00:57.159 --> 00:00:58.313 line:88%
+<v Rowan>trade-off. Requires</v>
+
+00:00:58.313 --> 00:01:00.986 line:88%
+<v Rowan>versioning, access controls, rollback and</v>
+
+00:01:00.986 --> 00:01:03.398 line:88%
+<v Rowan>workflow ownership. When does it fit?</v>
+
+00:01:03.398 --> 00:01:04.572 line:88%
+<v Rowan>Requirements fit a</v>
+
+00:01:04.572 --> 00:01:05.849 line:88%
 <v Rowan>well-tested profile.</v>
 
-00:01:06.199 --> 00:01:12.284
-<v Rowan>Human review for exceptions. Keeps risk decisions with the right person. Here's the trade-off. Adds</v>
+00:01:06.199 --> 00:01:08.645 line:88%
+<v Rowan>Human review for exceptions. Keeps risk</v>
 
-00:01:12.284 --> 00:01:18.553
-<v Rowan>waiting time and can become a queue if used for routine choices. When does it fit? A requirement falls</v>
+00:01:08.645 --> 00:01:11.092 line:88%
+<v Rowan>decisions with the right person. Here's</v>
 
-00:01:18.553 --> 00:01:20.273
+00:01:11.092 --> 00:01:12.284 line:88%
+<v Rowan>the trade-off. Adds</v>
+
+00:01:12.284 --> 00:01:15.230 line:88%
+<v Rowan>waiting time and can become a queue if used for</v>
+
+00:01:15.230 --> 00:01:17.361 line:88%
+<v Rowan>routine choices. When does it fit?</v>
+
+00:01:17.361 --> 00:01:18.553 line:88%
+<v Rowan>A requirement falls</v>
+
+00:01:18.553 --> 00:01:20.273 line:88%
 <v Rowan>outside an approved profile.</v>
 
-00:01:20.623 --> 00:01:28.777
-<v Rowan>Alder request alder-002 asks for a production internal subscription for the Records team. The platform</v>
+00:01:20.623 --> 00:01:24.293 line:88%
+<v Rowan>Alder request alder-002 asks for a production</v>
 
-00:01:28.777 --> 00:01:36.851
-<v Rowan>workflow chooses an Internal scope, reserves 10.42.16.0/24, grants an app-scoped deployment role, and</v>
+00:01:24.293 --> 00:01:27.310 line:88%
+<v Rowan>internal subscription for the Records</v>
 
-00:01:36.851 --> 00:01:40.529
+00:01:27.310 --> 00:01:28.777 line:88%
+<v Rowan>team. The platform</v>
+
+00:01:28.777 --> 00:01:32.366 line:88%
+<v Rowan>workflow chooses an Internal scope, reserves</v>
+
+00:01:32.366 --> 00:01:35.220 line:88%
+<v Rowan>10.42.16.0/24, grants an app-scoped</v>
+
+00:01:35.220 --> 00:01:36.851 line:88%
+<v Rowan>deployment role, and</v>
+
+00:01:36.851 --> 00:01:40.529 line:88%
 <v Rowan>checks network and diagnostics. It records the</v>
 
-00:01:40.529 --> 00:01:44.272
-<v Rowan>ready state alongside the scope and verification evidence.</v>
+00:01:40.529 --> 00:01:42.827 line:88%
+<v Rowan>ready state alongside the scope and</v>
 
-00:01:44.822 --> 00:01:50.744
-<v Maya>Maya: The workflow created a subscription, then the connectivity API timed out. The requester sees no ready</v>
+00:01:42.827 --> 00:01:44.272 line:88%
+<v Rowan>verification evidence.</v>
 
-00:01:50.744 --> 00:01:52.268
+00:01:44.822 --> 00:01:47.473 line:88%
+<v Maya>Maya: The workflow created a subscription, then</v>
+
+00:01:47.473 --> 00:01:49.447 line:88%
+<v Maya>the connectivity API timed out. The</v>
+
+00:01:49.447 --> 00:01:50.744 line:88%
+<v Maya>requester sees no ready</v>
+
+00:01:50.744 --> 00:01:52.268 line:88%
 <v Maya>environment and resubmits.</v>
 
-00:01:52.618 --> 00:01:57.852
-<v Maya>How should the next run distinguish an unknown outcome from a request that needs a fresh subscription?</v>
+00:01:52.618 --> 00:01:55.026 line:88%
+<v Maya>How should the next run distinguish an unknown</v>
 
-00:02:02.352 --> 00:02:08.760
-<v Rowan>Rowan: Look up the original request state and find the Azure resource IDs it recorded or discover the tagged</v>
+00:01:55.026 --> 00:01:56.858 line:88%
+<v Maya>outcome from a request that needs a</v>
 
-00:02:08.760 --> 00:02:14.977
-<v Rowan>existing resources. Reconcile the peering status before retrying the missing step. If ownership or</v>
+00:01:56.858 --> 00:01:57.852 line:88%
+<v Maya>fresh subscription?</v>
 
-00:02:14.977 --> 00:02:18.149
-<v Rowan>outcomes are unclear, keep the request on hold and</v>
+00:02:02.352 --> 00:02:05.072 line:88%
+<v Rowan>Rowan: Look up the original request state and</v>
 
-00:02:18.149 --> 00:02:19.647
+00:02:05.072 --> 00:02:07.611 line:88%
+<v Rowan>find the Azure resource IDs it recorded or</v>
+
+00:02:07.611 --> 00:02:08.760 line:88%
+<v Rowan>discover the tagged</v>
+
+00:02:08.760 --> 00:02:11.868 line:88%
+<v Rowan>existing resources. Reconcile the peering status</v>
+
+00:02:11.868 --> 00:02:13.617 line:88%
+<v Rowan>before retrying the missing</v>
+
+00:02:13.617 --> 00:02:14.977 line:88%
+<v Rowan>step. If ownership or</v>
+
+00:02:14.977 --> 00:02:16.919 line:88%
+<v Rowan>outcomes are unclear, keep the</v>
+
+00:02:16.919 --> 00:02:18.149 line:88%
+<v Rowan>request on hold and</v>
+
+00:02:18.149 --> 00:02:19.647 line:88%
 <v Rowan>escalate with evidence.</v>
 
-00:02:19.997 --> 00:02:23.433
-<v Maya>Maya: An unusual internet ingress request is outside the profile.</v>
+00:02:19.997 --> 00:02:22.359 line:88%
+<v Maya>Maya: An unusual internet ingress request is</v>
 
-00:02:23.783 --> 00:02:29.607
-<v Rowan>Rowan: Route it through the declared exception or new-profile process. Capture the accountable decision and</v>
+00:02:22.359 --> 00:02:23.433 line:88%
+<v Maya>outside the profile.</v>
 
-00:02:29.607 --> 00:02:31.937
+00:02:23.783 --> 00:02:26.334 line:88%
+<v Rowan>Rowan: Route it through the declared exception</v>
+
+00:02:26.334 --> 00:02:28.276 line:88%
+<v Rowan>or new-profile process. Capture the</v>
+
+00:02:28.276 --> 00:02:29.607 line:88%
+<v Rowan>accountable decision and</v>
+
+00:02:29.607 --> 00:02:31.937 line:88%
 <v Rowan>scope before provisioning public access.</v>
 
-00:02:32.287 --> 00:02:38.360
-<v Rowan>Subscription vending translates a workload request into a configured subscription and records the</v>
+00:02:32.287 --> 00:02:34.972 line:88%
+<v Rowan>Subscription vending translates a workload</v>
 
-00:02:38.360 --> 00:02:38.799
+00:02:34.972 --> 00:02:36.570 line:88%
+<v Rowan>request into a configured</v>
+
+00:02:36.570 --> 00:02:38.360 line:88%
+<v Rowan>subscription and records the</v>
+
+00:02:38.360 --> 00:02:38.799 line:88%
 <v Rowan>result.</v>
 
-00:02:39.149 --> 00:02:44.333
-<v Maya>Maya: Explain the request contract, the profile, the proof of readiness, and what a safe retry does.</v>
+00:02:39.149 --> 00:02:41.688 line:88%
+<v Maya>Maya: Explain the request contract, the profile,</v>
+
+00:02:41.688 --> 00:02:43.380 line:88%
+<v Maya>the proof of readiness, and what</v>
+
+00:02:43.380 --> 00:02:44.333 line:88%
+<v Maya>a safe retry does.</v>

@@ -34,8 +34,8 @@
     {
       "id": "frame",
       "title": "Where the request stops",
-      "alt": "A branch lookup depends on name resolution, then application connection. A second branch provides a matched comparison.",
-      "mermaid": "flowchart LR\nA[\"East lookup\"] --> B[\"East recursive DNS\"]\nB --> C[\"Private name resolver\"]\nC --> D[\"Private endpoint\"]\nE[\"West control\"] --> F[\"West recursive DNS\"]\nF --> C\nD --> G[\"Records app\"]",
+      "alt": "East and West test clients check name resolution through their respective recursive resolvers. Each client then uses the returned service IP for a separate HTTPS connection through the private endpoint to the Records app.",
+      "mermaid": "flowchart LR\nA[\"East test client\"] -. \"DNS query\" .-> B[\"East recursive DNS\"]\nB -.-> C[\"Private resolver<br/>Returns service IP\"]\nE[\"West control client\"] -. \"DNS query\" .-> F[\"West recursive DNS\"]\nF -.-> C\nA -->|\"HTTPS using the answer\"| D[\"Private endpoint\"]\nE -->|\"HTTPS using the answer\"| D\nD --> G[\"Records app\"]",
       "steps": [
         {
           "title": "Describe the lost task",
@@ -58,6 +58,7 @@
           "title": "Test the next boundary",
           "detail": "A permitted synthetic probe preserving the application hostname and certificate check narrows the tested path. Compare resolver logs or timing before attributing the failure.",
           "focusNodes": [
+            "A",
             "B",
             "C",
             "D",
@@ -1129,7 +1130,7 @@
           "when": "When hazards justify common minimum controls"
         }
       ],
-      "example": "An architect has no operational authority. They help delivery improve a release runbook, invite operations to test it and write a five-minute exercise for the community. Adoption is measured in the next two applicable releases.",
+      "example": "In Alder’s example, the architect has no operational authority. They help delivery improve a release runbook, invite operations to test it and write a five-minute exercise for the community. Adoption is measured in the next two applicable releases.",
       "failure": {
         "scenario": "A community meeting ends with agreement to “follow best practice” but the next release lacks an East path check.",
         "decision": "Ask a volunteer team to own a trial with a date and a success criterion. Show the evidence and feed improvements into the runbook.",

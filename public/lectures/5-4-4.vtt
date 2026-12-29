@@ -1,106 +1,229 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.875
-<v Maya>Maya: Stage discovery, governance, adoption, drift management and recovery as one program.</v>
+00:00:00.000 --> 00:00:02.904 line:88%
+<v Maya>Maya: Stage discovery, governance, adoption,</v>
 
-00:00:06.225 --> 00:00:13.213
-<v Rowan>Rowan: A bulk deployment may change healthy production while leaving the hardest sources of drift, ownership</v>
+00:00:02.904 --> 00:00:05.875 line:88%
+<v Maya>drift management and recovery as one program.</v>
 
-00:00:13.213 --> 00:00:15.150
+00:00:06.225 --> 00:00:09.060 line:88%
+<v Rowan>Rowan: A bulk deployment may change healthy</v>
+
+00:00:09.060 --> 00:00:11.960 line:88%
+<v Rowan>production while leaving the hardest sources</v>
+
+00:00:11.960 --> 00:00:13.213 line:88%
+<v Rowan>of drift, ownership</v>
+
+00:00:13.213 --> 00:00:15.150 line:88%
 <v Rowan>and incident risk untouched.</v>
 
-00:00:15.500 --> 00:00:22.975
-<v Rowan>Discovery inventory. A scoped map of live identifiers, behavior, dependencies and owners.</v>
+00:00:15.500 --> 00:00:18.983 line:88%
+<v Rowan>Discovery inventory. A scoped map of live</v>
 
-00:00:23.325 --> 00:00:30.706
-<v Rowan>Inventory production and unknowns before seeking automated writes. Agree the target landing-zone and</v>
+00:00:18.983 --> 00:00:22.975 line:88%
+<v Rowan>identifiers, behavior, dependencies and owners.</v>
 
-00:00:30.706 --> 00:00:38.235
-<v Rowan>governance boundaries, including security, policy and baseline settings. Establish an audited pipeline</v>
+00:00:23.325 --> 00:00:26.940 line:88%
+<v Rowan>Inventory production and unknowns before seeking</v>
 
-00:00:38.235 --> 00:00:42.000
-<v Rowan>and scoped identities. Pilot a simple resource with</v>
+00:00:26.940 --> 00:00:28.974 line:88%
+<v Rowan>automated writes. Agree the</v>
 
-00:00:42.000 --> 00:00:45.625
+00:00:28.974 --> 00:00:30.706 line:88%
+<v Rowan>target landing-zone and</v>
+
+00:00:30.706 --> 00:00:33.869 line:88%
+<v Rowan>governance boundaries, including security,</v>
+
+00:00:33.869 --> 00:00:36.805 line:88%
+<v Rowan>policy and baseline settings. Establish</v>
+
+00:00:36.805 --> 00:00:38.235 line:88%
+<v Rowan>an audited pipeline</v>
+
+00:00:38.235 --> 00:00:40.494 line:88%
+<v Rowan>and scoped identities. Pilot a</v>
+
+00:00:40.494 --> 00:00:42.000 line:88%
+<v Rowan>simple resource with</v>
+
+00:00:42.000 --> 00:00:45.625 line:88%
 <v Rowan>import or Bicep ownership as appropriate.</v>
 
-00:00:45.975 --> 00:00:53.591
-<v Rowan>Review its preview against actual behavior. Adopt by dependency and owner, then detect drift, offer a</v>
+00:00:45.975 --> 00:00:49.283 line:88%
+<v Rowan>Review its preview against actual behavior.</v>
 
-00:00:53.591 --> 00:01:01.132
-<v Rowan>paved road, and rehearse recreation, restore and technical handoff. Use percent covered with a known</v>
+00:00:49.283 --> 00:00:51.976 line:88%
+<v Rowan>Adopt by dependency and owner, then</v>
 
-00:01:01.132 --> 00:01:04.375
+00:00:51.976 --> 00:00:53.591 line:88%
+<v Rowan>detect drift, offer a</v>
+
+00:00:53.591 --> 00:00:57.285 line:88%
+<v Rowan>paved road, and rehearse recreation, restore and</v>
+
+00:00:57.285 --> 00:00:59.593 line:88%
+<v Rowan>technical handoff. Use percent</v>
+
+00:00:59.593 --> 00:01:01.132 line:88%
+<v Rowan>covered with a known</v>
+
+00:01:01.132 --> 00:01:04.375 line:88%
 <v Rowan>denominator and a dated list of exclusions.</v>
 
-00:01:04.725 --> 00:01:07.725
-<v Maya>Maya: What are your acceptance gates for the whole program?</v>
+00:01:04.725 --> 00:01:06.794 line:88%
+<v Maya>Maya: What are your acceptance gates for</v>
 
-00:01:08.075 --> 00:01:15.697
-<v Rowan>Rowan: Pilot plus incremental waves. Surfaces real dependencies with smaller impact. Here's the trade-off.</v>
+00:01:06.794 --> 00:01:07.725 line:88%
+<v Maya>the whole program?</v>
 
-00:01:15.697 --> 00:01:23.703
-<v Rowan>Needs a period where legacy and adopted areas coexist. When does it fit? Resource owners and changes can</v>
+00:01:08.075 --> 00:01:11.373 line:88%
+<v Rowan>Rowan: Pilot plus incremental waves. Surfaces</v>
 
-00:01:23.703 --> 00:01:24.550
+00:01:11.373 --> 00:01:14.158 line:88%
+<v Rowan>real dependencies with smaller impact.</v>
+
+00:01:14.158 --> 00:01:15.697 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:15.697 --> 00:01:19.229 line:88%
+<v Rowan>Needs a period where legacy and adopted areas</v>
+
+00:01:19.229 --> 00:01:21.976 line:88%
+<v Rowan>coexist. When does it fit? Resource</v>
+
+00:01:21.976 --> 00:01:23.703 line:88%
+<v Rowan>owners and changes can</v>
+
+00:01:23.703 --> 00:01:24.550 line:88%
 <v Rowan>be bounded.</v>
 
-00:01:24.900 --> 00:01:31.866
-<v Rowan>Rebuild in a parallel landing zone. Separates new baselines from legacy properties. Here's the</v>
+00:01:24.900 --> 00:01:28.271 line:88%
+<v Rowan>Rebuild in a parallel landing zone. Separates</v>
 
-00:01:31.866 --> 00:01:38.907
-<v Rowan>trade-off. Costs capacity and needs verified migration and rollback. When does it fit? Existing</v>
+00:01:28.271 --> 00:01:31.866 line:88%
+<v Rowan>new baselines from legacy properties. Here's the</v>
 
-00:01:38.907 --> 00:01:43.650
-<v Rowan>resources cannot be adopted safely or their shape conflicts with</v>
+00:01:31.866 --> 00:01:35.197 line:88%
+<v Rowan>trade-off. Costs capacity and needs verified</v>
 
-00:01:43.650 --> 00:01:45.350
+00:01:35.197 --> 00:01:37.317 line:88%
+<v Rowan>migration and rollback. When</v>
+
+00:01:37.317 --> 00:01:38.907 line:88%
+<v Rowan>does it fit? Existing</v>
+
+00:01:38.907 --> 00:01:42.144 line:88%
+<v Rowan>resources cannot be adopted safely or their</v>
+
+00:01:42.144 --> 00:01:43.650 line:88%
+<v Rowan>shape conflicts with</v>
+
+00:01:43.650 --> 00:01:45.350 line:88%
 <v Rowan>requirements.</v>
 
-00:01:45.700 --> 00:01:53.169
-<v Rowan>Alder inventories 24 portal-created objects across Record Lookup test and production. It splits them</v>
+00:01:45.700 --> 00:01:48.977 line:88%
+<v Rowan>Alder inventories 24 portal-created objects</v>
 
-00:01:53.169 --> 00:02:00.414
-<v Rowan>into four waves by dependency and ownership, first adopting a test log workspace with import-only</v>
+00:01:48.977 --> 00:01:51.188 line:88%
+<v Rowan>across Record Lookup test and</v>
 
-00:02:00.414 --> 00:02:03.850
+00:01:51.188 --> 00:01:53.169 line:88%
+<v Rowan>production. It splits them</v>
+
+00:01:53.169 --> 00:01:56.525 line:88%
+<v Rowan>into four waves by dependency and ownership,</v>
+
+00:01:56.525 --> 00:01:58.431 line:88%
+<v Rowan>first adopting a test log</v>
+
+00:01:58.431 --> 00:02:00.414 line:88%
+<v Rowan>workspace with import-only</v>
+
+00:02:00.414 --> 00:02:03.850 line:88%
 <v Rowan>evidence. The next waves adopt private network</v>
 
-00:02:03.850 --> 00:02:11.407
-<v Rowan>interfaces only after route checks and a rollback rehearsal. The team targets no unowned drift alerts</v>
+00:02:03.850 --> 00:02:06.903 line:88%
+<v Rowan>interfaces only after route checks and a</v>
 
-00:02:11.407 --> 00:02:14.475
+00:02:06.903 --> 00:02:09.881 line:88%
+<v Rowan>rollback rehearsal. The team targets no</v>
+
+00:02:09.881 --> 00:02:11.407 line:88%
+<v Rowan>unowned drift alerts</v>
+
+00:02:11.407 --> 00:02:14.475 line:88%
 <v Rowan>and measures recovery with a real lookup.</v>
 
-00:02:15.025 --> 00:02:22.073
-<v Maya>Maya: A sponsor asks to report that the estate is now governed after 20 of 24 objects have been entered in</v>
+00:02:15.025 --> 00:02:18.142 line:88%
+<v Maya>Maya: A sponsor asks to report that the estate</v>
 
-00:02:22.073 --> 00:02:22.425
+00:02:18.142 --> 00:02:20.717 line:88%
+<v Maya>is now governed after 20 of 24 objects</v>
+
+00:02:20.717 --> 00:02:22.073 line:88%
+<v Maya>have been entered in</v>
+
+00:02:22.073 --> 00:02:22.425 line:88%
 <v Maya>code.</v>
 
-00:02:22.775 --> 00:02:24.650
+00:02:22.775 --> 00:02:24.650 line:88%
 <v Maya>What should your update say?</v>
 
-00:02:29.150 --> 00:02:36.507
-<v Rowan>Rowan: Report 20 configured out of 24 in inventory and distinguish which have approved ownership, clean or</v>
+00:02:29.150 --> 00:02:31.979 line:88%
+<v Rowan>Rowan: Report 20 configured out of 24 in</v>
 
-00:02:36.507 --> 00:02:43.863
-<v Rowan>understood previews and operating evidence. Give the other four a named disposition and an owner. A</v>
+00:02:31.979 --> 00:02:35.163 line:88%
+<v Rowan>inventory and distinguish which have approved</v>
 
-00:02:43.863 --> 00:02:47.950
-<v Rowan>governed claim includes incident and recovery controls.</v>
+00:02:35.163 --> 00:02:36.507 line:88%
+<v Rowan>ownership, clean or</v>
 
-00:02:48.300 --> 00:02:52.350
-<v Maya>Maya: How should you report a region rebuild that never restored data?</v>
+00:02:36.507 --> 00:02:40.147 line:88%
+<v Rowan>understood previews and operating evidence. Give</v>
 
-00:02:52.700 --> 00:03:00.946
-<v Rowan>Rowan: Record infrastructure recreation as a milestone. Keep recoverability unproven until restore and client</v>
+00:02:40.147 --> 00:02:41.815 line:88%
+<v Rowan>the other four a named</v>
 
-00:03:00.946 --> 00:03:02.725
+00:02:41.815 --> 00:02:43.863 line:88%
+<v Rowan>disposition and an owner. A</v>
+
+00:02:43.863 --> 00:02:46.588 line:88%
+<v Rowan>governed claim includes incident and</v>
+
+00:02:46.588 --> 00:02:47.950 line:88%
+<v Rowan>recovery controls.</v>
+
+00:02:48.300 --> 00:02:50.883 line:88%
+<v Maya>Maya: How should you report a region rebuild</v>
+
+00:02:50.883 --> 00:02:52.350 line:88%
+<v Maya>that never restored data?</v>
+
+00:02:52.700 --> 00:02:56.091 line:88%
+<v Rowan>Rowan: Record infrastructure recreation as a</v>
+
+00:02:56.091 --> 00:02:59.559 line:88%
+<v Rowan>milestone. Keep recoverability unproven until</v>
+
+00:02:59.559 --> 00:03:00.946 line:88%
+<v Rowan>restore and client</v>
+
+00:03:00.946 --> 00:03:02.725 line:88%
 <v Rowan>behavior are verified.</v>
 
-00:03:03.075 --> 00:03:08.800
-<v Rowan>Start by finding what is live, who owns it and what obligations it carries.</v>
+00:03:03.075 --> 00:03:06.634 line:88%
+<v Rowan>Start by finding what is live, who owns it and</v>
 
-00:03:09.150 --> 00:03:15.600
-<v Maya>Maya: Present an adoption plan that works if your first preview shows three unexpected replacements.</v>
+00:03:06.634 --> 00:03:08.800 line:88%
+<v Rowan>what obligations it carries.</v>
+
+00:03:09.150 --> 00:03:12.046 line:88%
+<v Maya>Maya: Present an adoption plan that works if</v>
+
+00:03:12.046 --> 00:03:14.020 line:88%
+<v Maya>your first preview shows three</v>
+
+00:03:14.020 --> 00:03:15.600 line:88%
+<v Maya>unexpected replacements.</v>

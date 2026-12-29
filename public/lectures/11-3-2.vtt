@@ -1,103 +1,223 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.197
-<v Maya>Maya: Hear the supplier’s delivery constraint, protect the enterprise boundary, and assign the next agreed</v>
+00:00:00.000 --> 00:00:02.741 line:88%
+<v Maya>Maya: Hear the supplier’s delivery constraint,</v>
 
-00:00:06.197 --> 00:00:07.375
+00:00:02.741 --> 00:00:04.886 line:88%
+<v Maya>protect the enterprise boundary, and</v>
+
+00:00:04.886 --> 00:00:06.197 line:88%
+<v Maya>assign the next agreed</v>
+
+00:00:06.197 --> 00:00:07.375 line:88%
 <v Maya>proof and fallback.</v>
 
-00:00:07.725 --> 00:00:15.538
-<v Rowan>Rowan: An unsupported technical compromise may create dependence on an undocumented route, weak support, or</v>
+00:00:07.725 --> 00:00:11.148 line:88%
+<v Rowan>Rowan: An unsupported technical compromise may</v>
 
-00:00:15.538 --> 00:00:18.975
+00:00:11.148 --> 00:00:13.826 line:88%
+<v Rowan>create dependence on an undocumented</v>
+
+00:00:13.826 --> 00:00:15.538 line:88%
+<v Rowan>route, weak support, or</v>
+
+00:00:15.538 --> 00:00:18.975 line:88%
 <v Rowan>recovery that fails outside a supplier demo.</v>
 
-00:00:19.325 --> 00:00:26.384
-<v Rowan>Supplier assurance. Evidence that the supplier can meet an applicable requirement and support it in the</v>
+00:00:19.325 --> 00:00:22.540 line:88%
+<v Rowan>Supplier assurance. Evidence that the supplier</v>
 
-00:00:26.384 --> 00:00:27.275
+00:00:22.540 --> 00:00:24.916 line:88%
+<v Rowan>can meet an applicable requirement</v>
+
+00:00:24.916 --> 00:00:26.384 line:88%
+<v Rowan>and support it in the</v>
+
+00:00:26.384 --> 00:00:27.275 line:88%
 <v Rowan>agreed scope.</v>
 
-00:00:27.625 --> 00:00:35.140
-<v Rowan>Ask why the private package cannot be delivered sooner and what version and operating support it needs.</v>
+00:00:27.625 --> 00:00:31.122 line:88%
+<v Rowan>Ask why the private package cannot be delivered</v>
 
-00:00:35.140 --> 00:00:42.363
-<v Rowan>Hold the public production option as ineligible. Agree a joint private proof with source, identity,</v>
+00:00:31.122 --> 00:00:33.131 line:88%
+<v Rowan>sooner and what version and</v>
 
-00:00:42.363 --> 00:00:45.500
+00:00:33.131 --> 00:00:35.140 line:88%
+<v Rowan>operating support it needs.</v>
+
+00:00:35.140 --> 00:00:38.714 line:88%
+<v Rowan>Hold the public production option as ineligible.</v>
+
+00:00:38.714 --> 00:00:40.725 line:88%
+<v Rowan>Agree a joint private proof</v>
+
+00:00:40.725 --> 00:00:42.363 line:88%
+<v Rowan>with source, identity,</v>
+
+00:00:42.363 --> 00:00:45.500 line:88%
 <v Rowan>expected and denied cases, recovery after a</v>
 
-00:00:45.500 --> 00:00:52.625
-<v Rowan>controlled fault, evidence and delivery date. The technical decision goes to the agreed owner.</v>
+00:00:45.500 --> 00:00:48.948 line:88%
+<v Rowan>controlled fault, evidence and delivery date.</v>
 
-00:00:52.975 --> 00:00:59.525
-<v Rowan>Timing or terms changing the agreement go to the commercial owner through the approved process.</v>
+00:00:48.948 --> 00:00:52.625 line:88%
+<v Rowan>The technical decision goes to the agreed owner.</v>
 
-00:00:59.875 --> 00:01:03.525
-<v Maya>Maya: Design one supplier proof with clear pass and fallback.</v>
+00:00:52.975 --> 00:00:56.320 line:88%
+<v Rowan>Timing or terms changing the agreement go to the</v>
 
-00:01:03.875 --> 00:01:11.180
-<v Rowan>Rowan: Joint supported private rehearsal. Turns different assertions into shared scoped evidence. Here's the</v>
+00:00:56.320 --> 00:00:59.525 line:88%
+<v Rowan>commercial owner through the approved process.</v>
 
-00:01:11.180 --> 00:01:18.485
-<v Rowan>trade-off. Requires supplier time and delays the final decision until proof. When does it fit? When a</v>
+00:00:59.875 --> 00:01:02.430 line:88%
+<v Maya>Maya: Design one supplier proof with clear</v>
 
-00:01:18.485 --> 00:01:20.800
+00:01:02.430 --> 00:01:03.525 line:88%
+<v Maya>pass and fallback.</v>
+
+00:01:03.875 --> 00:01:07.114 line:88%
+<v Rowan>Rowan: Joint supported private rehearsal. Turns</v>
+
+00:01:07.114 --> 00:01:09.802 line:88%
+<v Rowan>different assertions into shared scoped</v>
+
+00:01:09.802 --> 00:01:11.180 line:88%
+<v Rowan>evidence. Here's the</v>
+
+00:01:11.180 --> 00:01:14.722 line:88%
+<v Rowan>trade-off. Requires supplier time and delays the</v>
+
+00:01:14.722 --> 00:01:17.083 line:88%
+<v Rowan>final decision until proof. When</v>
+
+00:01:17.083 --> 00:01:18.485 line:88%
+<v Rowan>does it fit? When a</v>
+
+00:01:18.485 --> 00:01:20.800 line:88%
 <v Rowan>safe supported candidate exists.</v>
 
-00:01:21.150 --> 00:01:28.455
-<v Rowan>Stage demonstration while production stays on source. Lets teams learn and preserves authorised service.</v>
+00:01:21.150 --> 00:01:24.373 line:88%
+<v Rowan>Stage demonstration while production stays on</v>
 
-00:01:28.455 --> 00:01:35.549
-<v Rowan>Here's the trade-off. Maintains overlap support and does not prove production readiness. When does it</v>
+00:01:24.373 --> 00:01:27.094 line:88%
+<v Rowan>source. Lets teams learn and preserves</v>
 
-00:01:35.549 --> 00:01:38.850
+00:01:27.094 --> 00:01:28.455 line:88%
+<v Rowan>authorised service.</v>
+
+00:01:28.455 --> 00:01:31.823 line:88%
+<v Rowan>Here's the trade-off. Maintains overlap support</v>
+
+00:01:31.823 --> 00:01:33.901 line:88%
+<v Rowan>and does not prove production</v>
+
+00:01:33.901 --> 00:01:35.549 line:88%
+<v Rowan>readiness. When does it</v>
+
+00:01:35.549 --> 00:01:38.850 line:88%
 <v Rowan>fit? When the supported private package is late</v>
 
-00:01:38.850 --> 00:01:41.100
+00:01:38.850 --> 00:01:41.100 line:88%
 <v Rowan>or no proof exists.</v>
 
-00:01:41.450 --> 00:01:48.397
-<v Rowan>The supplier owns delivery and version support evidence for the private adapter. Operations owns a</v>
+00:01:41.450 --> 00:01:44.779 line:88%
+<v Rowan>The supplier owns delivery and version support</v>
 
-00:01:48.397 --> 00:01:55.131
-<v Rowan>branch path and receipt rehearsal. Architecture judges technical fitness, product owns timeline</v>
+00:01:44.779 --> 00:01:46.515 line:88%
+<v Rowan>evidence for the private</v>
 
-00:01:55.131 --> 00:01:59.100
-<v Rowan>trade-offs, and the commercial lead addresses any agreed</v>
+00:01:46.515 --> 00:01:48.397 line:88%
+<v Rowan>adapter. Operations owns a</v>
 
-00:01:59.100 --> 00:02:04.975
-<v Rowan>change to dates or scope. The production source remains active if proof is late.</v>
+00:01:48.397 --> 00:01:51.764 line:88%
+<v Rowan>branch path and receipt rehearsal. Architecture</v>
 
-00:02:05.525 --> 00:02:10.925
-<v Maya>Maya: Someone escalates the disagreement to leadership as “supplier refuses security.”</v>
+00:01:51.764 --> 00:01:55.131 line:88%
+<v Rowan>judges technical fitness, product owns timeline</v>
 
-00:02:11.275 --> 00:02:17.549
-<v Maya>What would you do? State the work constraints and evidence requests. Document the supplier’s viable</v>
+00:01:55.131 --> 00:01:57.657 line:88%
+<v Rowan>trade-offs, and the commercial lead</v>
 
-00:02:17.549 --> 00:02:23.950
-<v Maya>options, distinguish contractual and technical choices, and preserve the private production boundary.</v>
+00:01:57.657 --> 00:01:59.100 line:88%
+<v Rowan>addresses any agreed</v>
 
-00:02:28.450 --> 00:02:35.911
-<v Rowan>Rowan: The escalation asks the right owners to decide milestone and resources with technical acceptance still</v>
+00:01:59.100 --> 00:02:02.595 line:88%
+<v Rowan>change to dates or scope. The production source</v>
 
-00:02:35.911 --> 00:02:36.350
+00:02:02.595 --> 00:02:04.975 line:88%
+<v Rowan>remains active if proof is late.</v>
+
+00:02:05.525 --> 00:02:08.257 line:88%
+<v Maya>Maya: Someone escalates the disagreement to</v>
+
+00:02:08.257 --> 00:02:10.925 line:88%
+<v Maya>leadership as “supplier refuses security.”</v>
+
+00:02:11.275 --> 00:02:13.579 line:88%
+<v Maya>What would you do next, and what evidence would</v>
+
+00:02:13.579 --> 00:02:14.657 line:88%
+<v Maya>justify your decision?</v>
+
+00:02:19.157 --> 00:02:21.764 line:88%
+<v Rowan>Rowan: State the work constraints and evidence</v>
+
+00:02:21.764 --> 00:02:24.030 line:88%
+<v Rowan>requests. Document the supplier’s viable</v>
+
+00:02:24.030 --> 00:02:25.164 line:88%
+<v Rowan>options, distinguish</v>
+
+00:02:25.164 --> 00:02:27.994 line:88%
+<v Rowan>contractual and technical choices, and preserve</v>
+
+00:02:27.994 --> 00:02:29.922 line:88%
+<v Rowan>the private production boundary.</v>
+
+00:02:30.272 --> 00:02:33.704 line:88%
+<v Rowan>The escalation asks the right owners to decide</v>
+
+00:02:33.704 --> 00:02:35.793 line:88%
+<v Rowan>milestone and resources with</v>
+
+00:02:35.793 --> 00:02:37.733 line:88%
+<v Rowan>technical acceptance still</v>
+
+00:02:37.733 --> 00:02:38.172 line:88%
 <v Rowan>gated.</v>
 
-00:02:36.700 --> 00:02:42.150
-<v Maya>Maya: Supplier and product both want the earlier milestone. What authority does that create?</v>
+00:02:38.522 --> 00:02:41.396 line:88%
+<v Maya>Maya: Supplier and product both want the earlier</v>
 
-00:02:42.500 --> 00:02:49.441
-<v Rowan>Rowan: They can work toward a scoped milestone if approved. It does not grant authority to alter production</v>
+00:02:41.396 --> 00:02:43.972 line:88%
+<v Maya>milestone. What authority does that create?</v>
 
-00:02:49.441 --> 00:02:52.425
+00:02:44.322 --> 00:02:47.362 line:88%
+<v Rowan>Rowan: They can work toward a scoped milestone</v>
+
+00:02:47.362 --> 00:02:50.006 line:88%
+<v Rowan>if approved. It does not grant authority</v>
+
+00:02:50.006 --> 00:02:51.262 line:88%
+<v Rowan>to alter production</v>
+
+00:02:51.262 --> 00:02:54.247 line:88%
 <v Rowan>boundaries or bypass the acceptance checks.</v>
 
-00:02:52.775 --> 00:02:57.550
-<v Rowan>Restate what each side needs without personalizing the dispute.</v>
+00:02:54.597 --> 00:02:57.369 line:88%
+<v Rowan>Restate what each side needs without</v>
 
-00:02:57.900 --> 00:03:04.173
-<v Maya>Maya: Give the competing objectives, non-negotiable control, specific joint test, owners, commercial</v>
+00:02:57.369 --> 00:02:59.372 line:88%
+<v Rowan>personalizing the dispute.</v>
 
-00:03:04.173 --> 00:03:05.775
+00:02:59.722 --> 00:03:02.026 line:88%
+<v Maya>Maya: Give the competing objectives,</v>
+
+00:03:02.026 --> 00:03:04.843 line:88%
+<v Maya>non-negotiable control, specific joint test,</v>
+
+00:03:04.843 --> 00:03:05.995 line:88%
+<v Maya>owners, commercial</v>
+
+00:03:05.995 --> 00:03:07.597 line:88%
 <v Maya>escalation and fallback.</v>

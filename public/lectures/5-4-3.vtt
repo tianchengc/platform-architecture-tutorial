@@ -1,100 +1,214 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.610
-<v Maya>Maya: Bind one known object to one managed address before making behavior changes.</v>
+00:00:00.000 --> 00:00:02.391 line:88%
+<v Maya>Maya: Bind one known object to one managed</v>
 
-00:00:04.960 --> 00:00:11.218
-<v Rowan>Rowan: A large import with guessed defaults can hide destructive replacements beneath hundreds of otherwise</v>
+00:00:02.391 --> 00:00:04.610 line:88%
+<v Maya>address before making behavior changes.</v>
 
-00:00:11.218 --> 00:00:12.282
+00:00:04.960 --> 00:00:07.761 line:88%
+<v Rowan>Rowan: A large import with guessed defaults can</v>
+
+00:00:07.761 --> 00:00:09.967 line:88%
+<v Rowan>hide destructive replacements beneath</v>
+
+00:00:09.967 --> 00:00:11.218 line:88%
+<v Rowan>hundreds of otherwise</v>
+
+00:00:11.218 --> 00:00:12.282 line:88%
 <v Rowan>harmless changes.</v>
 
-00:00:12.632 --> 00:00:19.605
-<v Rowan>Import block. Terraform configuration describing a proposed association between an existing object and a</v>
+00:00:12.632 --> 00:00:15.913 line:88%
+<v Rowan>Import block. Terraform configuration describing</v>
 
-00:00:19.605 --> 00:00:20.744
+00:00:15.913 --> 00:00:18.169 line:88%
+<v Rowan>a proposed association between an</v>
+
+00:00:18.169 --> 00:00:19.605 line:88%
+<v Rowan>existing object and a</v>
+
+00:00:19.605 --> 00:00:20.744 line:88%
 <v Rowan>resource address.</v>
 
-00:00:21.094 --> 00:00:27.663
-<v Rowan>Inventory stable provider identifiers, resource settings, dependencies and owners. Select one resource</v>
+00:00:21.094 --> 00:00:24.182 line:88%
+<v Rowan>Inventory stable provider identifiers, resource</v>
 
-00:00:27.663 --> 00:00:34.167
-<v Rowan>and choose its intended address and backend. Confirm no other state already owns it. Write equivalent</v>
+00:00:24.182 --> 00:00:26.415 line:88%
+<v Rowan>settings, dependencies and owners.</v>
 
-00:00:34.167 --> 00:00:37.130
+00:00:26.415 --> 00:00:27.663 line:88%
+<v Rowan>Select one resource</v>
+
+00:00:27.663 --> 00:00:30.554 line:88%
+<v Rowan>and choose its intended address and backend.</v>
+
+00:00:30.554 --> 00:00:32.853 line:88%
+<v Rowan>Confirm no other state already owns</v>
+
+00:00:32.853 --> 00:00:34.167 line:88%
+<v Rowan>it. Write equivalent</v>
+
+00:00:34.167 --> 00:00:37.130 line:88%
 <v Rowan>configuration or use supported generation as a</v>
 
-00:00:37.130 --> 00:00:39.504
+00:00:37.130 --> 00:00:39.504 line:88%
 <v Rowan>starting point, then review and refine it.</v>
 
-00:00:39.854 --> 00:00:45.906
-<v Rowan>Preview the import and inspect any extra actions. Separate behavior changes into another reviewed</v>
+00:00:39.854 --> 00:00:42.402 line:88%
+<v Rowan>Preview the import and inspect any extra</v>
 
-00:00:45.906 --> 00:00:52.394
-<v Rowan>release. After verifying the binding, follow with a clean or explicitly understood plan and an operating</v>
+00:00:42.402 --> 00:00:44.568 line:88%
+<v Rowan>actions. Separate behavior changes</v>
 
-00:00:52.394 --> 00:00:52.768
+00:00:44.568 --> 00:00:45.906 line:88%
+<v Rowan>into another reviewed</v>
+
+00:00:45.906 --> 00:00:48.705 line:88%
+<v Rowan>release. After verifying the binding, follow</v>
+
+00:00:48.705 --> 00:00:51.058 line:88%
+<v Rowan>with a clean or explicitly understood</v>
+
+00:00:51.058 --> 00:00:52.394 line:88%
+<v Rowan>plan and an operating</v>
+
+00:00:52.394 --> 00:00:52.768 line:88%
 <v Rowan>check.</v>
 
-00:00:53.118 --> 00:00:55.412
+00:00:53.118 --> 00:00:55.412 line:88%
 <v Maya>Maya: Design an import-only acceptance check.</v>
 
-00:00:55.762 --> 00:01:02.286
-<v Rowan>Rowan: One resource at a time. Easy to check identity and local impact. Here's the trade-off. Takes more</v>
+00:00:55.762 --> 00:00:58.576 line:88%
+<v Rowan>Rowan: One resource at a time. Easy to check</v>
 
-00:01:02.286 --> 00:01:09.013
-<v Rowan>coordination across many objects. When does it fit? The estate has unknown dependencies or sensitive</v>
+00:00:58.576 --> 00:01:00.943 line:88%
+<v Rowan>identity and local impact. Here's the</v>
 
-00:01:09.013 --> 00:01:09.685
+00:01:00.943 --> 00:01:02.286 line:88%
+<v Rowan>trade-off. Takes more</v>
+
+00:01:02.286 --> 00:01:05.444 line:88%
+<v Rowan>coordination across many objects. When does it</v>
+
+00:01:05.444 --> 00:01:07.297 line:88%
+<v Rowan>fit? The estate has unknown</v>
+
+00:01:07.297 --> 00:01:09.013 line:88%
+<v Rowan>dependencies or sensitive</v>
+
+00:01:09.013 --> 00:01:09.685 line:88%
 <v Rowan>resources.</v>
 
-00:01:10.035 --> 00:01:16.460
-<v Rowan>Small related adoption wave. Limits context switching while retaining a reviewable boundary. Here's the</v>
+00:01:10.035 --> 00:01:12.771 line:88%
+<v Rowan>Small related adoption wave. Limits context</v>
 
-00:01:16.460 --> 00:01:22.635
-<v Rowan>trade-off. Needs accurate inventory and a rollback route for the mapping. When does it fit? Related</v>
+00:01:12.771 --> 00:01:15.188 line:88%
+<v Rowan>switching while retaining a reviewable</v>
 
-00:01:22.635 --> 00:01:25.130
+00:01:15.188 --> 00:01:16.460 line:88%
+<v Rowan>boundary. Here's the</v>
+
+00:01:16.460 --> 00:01:19.070 line:88%
+<v Rowan>trade-off. Needs accurate inventory and a</v>
+
+00:01:19.070 --> 00:01:21.362 line:88%
+<v Rowan>rollback route for the mapping. When</v>
+
+00:01:21.362 --> 00:01:22.635 line:88%
+<v Rowan>does it fit? Related</v>
+
+00:01:22.635 --> 00:01:25.130 line:88%
 <v Rowan>resources are owned by one service team.</v>
 
-00:01:25.480 --> 00:01:31.950
-<v Rowan>Alder’s team maps its manually created audit workspace to the intended module address. A plan shows</v>
+00:01:25.480 --> 00:01:28.415 line:88%
+<v Rowan>Alder’s team maps its manually created audit</v>
 
-00:01:31.950 --> 00:01:38.354
-<v Rowan>import plus a tag change the team did not agree to. They align the declared tags with live values,</v>
+00:01:28.415 --> 00:01:30.549 line:88%
+<v Rowan>workspace to the intended module</v>
 
-00:01:38.354 --> 00:01:41.818
-<v Rowan>review the import-only result and plan the tag change</v>
+00:01:30.549 --> 00:01:31.950 line:88%
+<v Rowan>address. A plan shows</v>
 
-00:01:41.818 --> 00:01:42.691
+00:01:31.950 --> 00:01:35.085 line:88%
+<v Rowan>import plus a tag change the team did not agree</v>
+
+00:01:35.085 --> 00:01:36.887 line:88%
+<v Rowan>to. They align the declared</v>
+
+00:01:36.887 --> 00:01:38.354 line:88%
+<v Rowan>tags with live values,</v>
+
+00:01:38.354 --> 00:01:40.553 line:88%
+<v Rowan>review the import-only result and</v>
+
+00:01:40.553 --> 00:01:41.818 line:88%
+<v Rowan>plan the tag change</v>
+
+00:01:41.818 --> 00:01:42.691 line:88%
 <v Rowan>separately.</v>
 
-00:01:43.241 --> 00:01:48.305
-<v Maya>Maya: An operator wants to import the same workspace address into a new state while a different team still</v>
+00:01:43.241 --> 00:01:45.286 line:88%
+<v Maya>Maya: An operator wants to import the same</v>
 
-00:01:48.305 --> 00:01:49.825
+00:01:45.286 --> 00:01:47.331 line:88%
+<v Maya>workspace address into a new state while a</v>
+
+00:01:47.331 --> 00:01:48.305 line:88%
+<v Maya>different team still</v>
+
+00:01:48.305 --> 00:01:49.825 line:88%
 <v Maya>owns it through another state.</v>
 
-00:01:50.175 --> 00:01:52.720
+00:01:50.175 --> 00:01:52.720 line:88%
 <v Maya>What must happen before adoption can continue?</v>
 
-00:01:57.220 --> 00:02:03.480
-<v Rowan>Rowan: Stop and agree on the surviving owner, mapping and handoff. Confirm other writers are stopped and use a</v>
+00:01:57.220 --> 00:01:59.829 line:88%
+<v Rowan>Rowan: Stop and agree on the surviving owner,</v>
 
-00:02:03.480 --> 00:02:08.463
-<v Rowan>reviewed state transfer or release of ownership, then verify the destination plan.</v>
+00:01:59.829 --> 00:02:02.263 line:88%
+<v Rowan>mapping and handoff. Confirm other writers</v>
 
-00:02:08.813 --> 00:02:12.374
-<v Maya>Maya: The same provider ID appears in two states. Why pause?</v>
+00:02:02.263 --> 00:02:03.480 line:88%
+<v Rowan>are stopped and use a</v>
 
-00:02:12.724 --> 00:02:18.817
-<v Rowan>Rowan: Both states may write, update or delete the same object based on different intent. Establish one</v>
+00:02:03.480 --> 00:02:06.433 line:88%
+<v Rowan>reviewed state transfer or release of ownership,</v>
 
-00:02:18.817 --> 00:02:20.975
+00:02:06.433 --> 00:02:08.463 line:88%
+<v Rowan>then verify the destination plan.</v>
+
+00:02:08.813 --> 00:02:11.288 line:88%
+<v Maya>Maya: The same provider ID appears in two</v>
+
+00:02:11.288 --> 00:02:12.374 line:88%
+<v Maya>states. Why pause?</v>
+
+00:02:12.724 --> 00:02:15.499 line:88%
+<v Rowan>Rowan: Both states may write, update or delete</v>
+
+00:02:15.499 --> 00:02:17.550 line:88%
+<v Rowan>the same object based on different</v>
+
+00:02:17.550 --> 00:02:18.817 line:88%
+<v Rowan>intent. Establish one</v>
+
+00:02:18.817 --> 00:02:20.975 line:88%
 <v Rowan>lifecycle owner before continuing.</v>
 
-00:02:21.325 --> 00:02:27.567
-<v Rowan>Terraform import establishes a binding between an existing object and the configured resource address.</v>
+00:02:21.325 --> 00:02:24.196 line:88%
+<v Rowan>Terraform import establishes a binding between</v>
 
-00:02:27.917 --> 00:02:33.852
-<v Maya>Maya: Describe how you adopt one manually created object without unexpectedly modifying its workload.</v>
+00:02:24.196 --> 00:02:25.819 line:88%
+<v Rowan>an existing object and the</v>
+
+00:02:25.819 --> 00:02:27.567 line:88%
+<v Rowan>configured resource address.</v>
+
+00:02:27.917 --> 00:02:30.375 line:88%
+<v Maya>Maya: Describe how you adopt one manually</v>
+
+00:02:30.375 --> 00:02:32.473 line:88%
+<v Maya>created object without unexpectedly</v>
+
+00:02:32.473 --> 00:02:33.852 line:88%
+<v Maya>modifying its workload.</v>

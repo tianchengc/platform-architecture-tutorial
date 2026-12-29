@@ -4,6 +4,8 @@ import { assetHref } from '../lib/routes.mjs';
 const { media, label } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const asset = (path) => assetHref(base, path);
+const mediaPath = media.video ?? media.audio;
+const mediaUrl = mediaPath ? asset(mediaPath) : null;
 const formatTime = (value) => {
   const seconds = Math.floor(value);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
@@ -15,31 +17,40 @@ for (const part of media.transcript) {
   }
   chapters.at(-1).passages.push(part);
 }
+const playableChapters = mediaUrl ? chapters.filter(({ time }) => Number.isFinite(time)) : [];
 ---
 <div class="learning-media" data-learning-media>
   <p class="media-duration">{media.approximate ? 'About ' : ''}{formatTime(media.durationSeconds)} <span aria-hidden="true">·</span> {
     media.video ? 'English captions and transcript' : media.approximate ? 'Session transcript' : 'Two presenters and a transcript'
   }</p>
   {media.video ? (
-    <video controls playsinline preload="none" poster={asset(media.poster)} aria-label={label}>
-      <source src={asset(media.video)} type="video/mp4" />
+    <video controls playsinline preload="metadata" poster={asset(media.poster)} aria-label={label}>
+      <source src={mediaUrl} type="video/mp4" />
       <track kind="captions" src={asset(media.captions)} srclang="en" label="English" />
-      <a href={asset(media.video)}>Open lecture video</a>
     </video>
   ) : media.audio ? (
     <audio controls preload="none" aria-label={label}>
-      <source src={asset(media.audio)} type="audio/mp4" />
-      <a href={asset(media.audio)}>Open session audio</a>
+      <source src={mediaUrl} type="audio/mp4" />
     </audio>
   ) : null}
+  {mediaUrl && <>
+    <p class="media-file"><a href={mediaUrl}>{media.video ? 'Open video file (MP4)' : 'Open audio file (M4A)'}</a></p>
+    <p class="media-status" role="status" data-media-status></p>
+  </>}
+  {playableChapters.length > 0 && <nav class="media-chapters" aria-label={media.video ? 'Video chapters' : 'Audio chapters'}>
+    <p>Chapters</p>
+    <ol role="list">
+      {playableChapters.map(({ title, time }) => <li>
+        <a class="media-seek" href={mediaUrl + '#t=' + Math.floor(time)} data-media-seek={time}>
+          <span class="media-time">{formatTime(time)}</span><span>{title && title !== label ? title : 'Introduction'}</span>
+        </a>
+      </li>)}
+    </ol>
+  </nav>}
   <details>
     <summary>Read the transcript</summary>
-    {chapters.map(({ title, time, passages }) => <section class="media-chapter">
+    {chapters.map(({ title, passages }) => <section class="media-chapter">
       {title && <h3>{title}</h3>}
-      {Number.isFinite(time) && (
-        <a class="media-seek" href={asset(media.video ?? media.audio) + '#t=' + Math.floor(time)}
-          data-media-seek={time} aria-label={`Go to ${formatTime(time)} in ${label}`}>{formatTime(time)}</a>
-      )}
       {passages.map(({ speaker, text }) => <p>{speaker && <><strong>{speaker}</strong>{' '}</>}{text}</p>)}
     </section>)}
   </details>
@@ -63,14 +74,72 @@ for (const part of media.transcript) {
   .media-chapter {
     margin-block: 1rem;
   }
+  .media-file {
+    font-size: var(--sl-text-sm);
+  }
+  .media-status:empty {
+    margin-block: 0;
+  }
+  .media-chapters {
+    margin-block: 1rem;
+  }
+  .media-chapters p {
+    font-weight: 700;
+  }
+  .media-chapters ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: 0.25rem 0.75rem;
+    margin: 0.375rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .media-chapters li {
+    margin: 0;
+  }
   .media-seek {
-    display: inline-block;
-    min-block-size: 1.5rem;
+    display: grid;
+    grid-template-columns: 2.8rem 1fr;
+    align-items: baseline;
+    gap: 0.375rem;
+    min-block-size: 2.75rem;
+    padding: 0.5rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.375rem;
+    font-size: var(--sl-text-sm);
+  }
+  .media-seek:hover, .media-seek:focus-visible {
+    border-color: currentColor;
+  }
+  .media-time {
+    color: var(--sl-color-gray-2);
     font-variant-numeric: tabular-nums;
   }
 </style>
 
 <script>
+  const fileFailure = 'Playback could not load the media. Try opening the file directly or reading the transcript below.';
+  const playPrompt = 'Press Play to start from the selected chapter.';
+
+  function announce(player: HTMLMediaElement, message: string) {
+    const status = player.closest('[data-learning-media]')?.querySelector('[data-media-status]');
+    if (status) status.textContent = message;
+  }
+
+  document.addEventListener('error', (event) => {
+    const source = event.target;
+    if (source instanceof HTMLTrackElement && source.parentElement instanceof HTMLMediaElement) {
+      announce(source.parentElement, 'Captions could not load. The transcript is available below.');
+      return;
+    }
+    const player = source instanceof HTMLSourceElement ? source.parentElement : source;
+    if (player instanceof HTMLMediaElement) announce(player, fileFailure);
+  }, true);
+
+  document.querySelectorAll<HTMLMediaElement>('[data-learning-media] :is(video, audio)').forEach((player) => {
+    if (player.error || player.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) announce(player, fileFailure);
+  });
+
   document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element) || event.defaultPrevented || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -79,8 +148,16 @@ for (const part of media.transcript) {
     if (!link || !(player instanceof HTMLMediaElement) || player.error) return;
     const time = Number(link.dataset.mediaSeek);
     if (!Number.isFinite(time)) return;
+    try {
+      player.currentTime = time;
+    } catch {
+      return;
+    }
     event.preventDefault();
-    player.currentTime = time;
     player.focus();
+    player.play().catch((error) => {
+      if (error.name === 'AbortError') return;
+      announce(player, error.name === 'NotAllowedError' ? playPrompt : fileFailure);
+    });
   });
 </script>

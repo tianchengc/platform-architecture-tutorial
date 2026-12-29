@@ -1,76 +1,172 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.425
-<v Maya>Maya: Translate an applicable obligation into defensible decisions and evidence.</v>
+00:00:00.000 --> 00:00:03.090 line:88%
+<v Maya>Maya: Translate an applicable obligation into</v>
 
-00:00:05.775 --> 00:00:12.525
-<v Rowan>Rowan: An isolated audit screenshot can become stale even if the design account sounds persuasive.</v>
+00:00:03.090 --> 00:00:05.425 line:88%
+<v Maya>defensible decisions and evidence.</v>
 
-00:00:12.875 --> 00:00:19.850
-<v Rowan>Risk appetite. The amount and type of risk decision makers are willing to pursue or retain.</v>
+00:00:05.775 --> 00:00:09.009 line:88%
+<v Rowan>Rowan: An isolated audit screenshot can become</v>
 
-00:00:20.200 --> 00:00:27.339
-<v Rowan>Identify applicable obligations with the accountable teams. Establish what the user or data owner</v>
+00:00:09.009 --> 00:00:11.259 line:88%
+<v Rowan>stale even if the design account</v>
 
-00:00:27.339 --> 00:00:34.477
-<v Rowan>expects you to protect. Decide what to prevent, detect or document, choose the owner, and agree a</v>
+00:00:11.259 --> 00:00:12.525 line:88%
+<v Rowan>sounds persuasive.</v>
 
-00:00:34.477 --> 00:00:38.525
-<v Rowan>repeatable test and evidence retention. Record residual</v>
+00:00:12.875 --> 00:00:16.130 line:88%
+<v Rowan>Risk appetite. The amount and type of risk</v>
 
-00:00:38.525 --> 00:00:44.325
-<v Rowan>risk and obtain an explicit decision from the role with delegated authority.</v>
+00:00:16.130 --> 00:00:19.850 line:88%
+<v Rowan>decision makers are willing to pursue or retain.</v>
 
-00:00:44.675 --> 00:00:48.500
-<v Maya>Maya: How would you defend a preventive control over monitoring?</v>
+00:00:20.200 --> 00:00:23.206 line:88%
+<v Rowan>Identify applicable obligations with the</v>
 
-00:00:48.850 --> 00:00:56.415
-<v Rowan>Rowan: Prevent unrestricted provisioning. Enforces covered requests at creation. Here's the trade-off. Can slow</v>
+00:00:23.206 --> 00:00:25.986 line:88%
+<v Rowan>accountable teams. Establish what the</v>
 
-00:00:56.415 --> 00:01:03.616
-<v Rowan>legitimate urgent work and misses paths outside its scope. When does it fit? A measurable high-risk</v>
+00:00:25.986 --> 00:00:27.339 line:88%
+<v Rowan>user or data owner</v>
 
-00:01:03.616 --> 00:01:06.525
+00:00:27.339 --> 00:00:30.870 line:88%
+<v Rowan>expects you to protect. Decide what to prevent,</v>
+
+00:00:30.870 --> 00:00:33.125 line:88%
+<v Rowan>detect or document, choose the</v>
+
+00:00:33.125 --> 00:00:34.477 line:88%
+<v Rowan>owner, and agree a</v>
+
+00:00:34.477 --> 00:00:36.576 line:88%
+<v Rowan>repeatable test and evidence</v>
+
+00:00:36.576 --> 00:00:38.525 line:88%
+<v Rowan>retention. Record residual</v>
+
+00:00:38.525 --> 00:00:42.005 line:88%
+<v Rowan>risk and obtain an explicit decision from the</v>
+
+00:00:42.005 --> 00:00:44.325 line:88%
+<v Rowan>role with delegated authority.</v>
+
+00:00:44.675 --> 00:00:47.043 line:88%
+<v Maya>Maya: How would you defend a preventive</v>
+
+00:00:47.043 --> 00:00:48.500 line:88%
+<v Maya>control over monitoring?</v>
+
+00:00:48.850 --> 00:00:51.695 line:88%
+<v Rowan>Rowan: Prevent unrestricted provisioning.</v>
+
+00:00:51.695 --> 00:00:54.818 line:88%
+<v Rowan>Enforces covered requests at creation. Here's</v>
+
+00:00:54.818 --> 00:00:56.415 line:88%
+<v Rowan>the trade-off. Can slow</v>
+
+00:00:56.415 --> 00:00:59.904 line:88%
+<v Rowan>legitimate urgent work and misses paths outside</v>
+
+00:00:59.904 --> 00:01:02.131 line:88%
+<v Rowan>its scope. When does it fit? A</v>
+
+00:01:02.131 --> 00:01:03.616 line:88%
+<v Rowan>measurable high-risk</v>
+
+00:01:03.616 --> 00:01:06.525 line:88%
 <v Rowan>condition can be denied before creation.</v>
 
-00:01:06.875 --> 00:01:14.310
-<v Rowan>Detect and escalate. Supports supervised progress while measuring violations. Here's the trade-off.</v>
+00:01:06.875 --> 00:01:09.941 line:88%
+<v Rowan>Detect and escalate. Supports supervised</v>
 
-00:01:14.310 --> 00:01:22.046
-<v Rowan>Exposures can persist until detection and remediation. When does it fit? A bounded delay is within risk</v>
+00:01:09.941 --> 00:01:12.701 line:88%
+<v Rowan>progress while measuring violations.</v>
 
-00:01:22.046 --> 00:01:24.750
+00:01:12.701 --> 00:01:14.310 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:14.310 --> 00:01:17.451 line:88%
+<v Rowan>Exposures can persist until detection and</v>
+
+00:01:17.451 --> 00:01:20.514 line:88%
+<v Rowan>remediation. When does it fit? A bounded</v>
+
+00:01:20.514 --> 00:01:22.046 line:88%
+<v Rowan>delay is within risk</v>
+
+00:01:22.046 --> 00:01:24.750 line:88%
 <v Rowan>appetite and control owners respond.</v>
 
-00:01:25.100 --> 00:01:32.195
-<v Rowan>Alder’s records owners select an evidence retention requirement for case access. Engineering enables</v>
+00:01:25.100 --> 00:01:28.068 line:88%
+<v Rowan>Alder’s records owners select an evidence</v>
 
-00:01:32.195 --> 00:01:38.935
-<v Rowan>audit events and access restrictions, security checks a synthetic retrieval and denial, and the</v>
+00:01:28.068 --> 00:01:30.819 line:88%
+<v Rowan>retention requirement for case access.</v>
 
-00:01:38.935 --> 00:01:43.050
-<v Rowan>accountable manager reviews any gap at a dated checkpoint.</v>
+00:01:30.819 --> 00:01:32.195 line:88%
+<v Rowan>Engineering enables</v>
 
-00:01:43.600 --> 00:01:49.675
-<v Maya>Maya: The project references generic public-sector standards but gives no data or scope owner.</v>
+00:01:32.195 --> 00:01:35.493 line:88%
+<v Rowan>audit events and access restrictions, security</v>
 
-00:01:50.025 --> 00:01:52.150
+00:01:35.493 --> 00:01:38.935 line:88%
+<v Rowan>checks a synthetic retrieval and denial, and the</v>
+
+00:01:38.935 --> 00:01:41.678 line:88%
+<v Rowan>accountable manager reviews any gap at</v>
+
+00:01:41.678 --> 00:01:43.050 line:88%
+<v Rowan>a dated checkpoint.</v>
+
+00:01:43.600 --> 00:01:45.977 line:88%
+<v Maya>Maya: The project references generic</v>
+
+00:01:45.977 --> 00:01:48.354 line:88%
+<v Maya>public-sector standards but gives no</v>
+
+00:01:48.354 --> 00:01:49.675 line:88%
+<v Maya>data or scope owner.</v>
+
+00:01:50.025 --> 00:01:52.150 line:88%
 <v Maya>What should the reviewer request?</v>
 
-00:01:56.650 --> 00:02:03.916
-<v Rowan>Rowan: Identify the applicable requirement with the data and risk owners, record scope and test the control</v>
+00:01:56.650 --> 00:01:59.902 line:88%
+<v Rowan>Rowan: Identify the applicable requirement with</v>
 
-00:02:03.916 --> 00:02:05.950
+00:01:59.902 --> 00:02:02.532 line:88%
+<v Rowan>the data and risk owners, record scope</v>
+
+00:02:02.532 --> 00:02:03.916 line:88%
+<v Rowan>and test the control</v>
+
+00:02:03.916 --> 00:02:05.950 line:88%
 <v Rowan>before relying on the claim.</v>
 
-00:02:06.300 --> 00:02:10.700
-<v Maya>Maya: An on-call engineer sees a gap. Can they accept it indefinitely?</v>
+00:02:06.300 --> 00:02:09.233 line:88%
+<v Maya>Maya: An on-call engineer sees a gap. Can they</v>
 
-00:02:11.050 --> 00:02:17.275
-<v Rowan>Rowan: Use delegated authority, expiry, compensating controls and review evidence.</v>
+00:02:09.233 --> 00:02:10.700 line:88%
+<v Maya>accept it indefinitely?</v>
 
-00:02:17.625 --> 00:02:24.150
-<v Rowan>A regulation, contract or institutional policy can constrain platform choices.</v>
+00:02:11.050 --> 00:02:14.047 line:88%
+<v Rowan>Rowan: Use delegated authority, expiry,</v>
 
-00:02:24.500 --> 00:02:30.425
-<v Maya>Maya: Name an applicable constraint, describe the test and state who can accept remaining risk.</v>
+00:02:14.047 --> 00:02:17.275 line:88%
+<v Rowan>compensating controls and review evidence.</v>
+
+00:02:17.625 --> 00:02:21.523 line:88%
+<v Rowan>A regulation, contract or institutional policy</v>
+
+00:02:21.523 --> 00:02:24.150 line:88%
+<v Rowan>can constrain platform choices.</v>
+
+00:02:24.500 --> 00:02:27.367 line:88%
+<v Maya>Maya: Name an applicable constraint, describe</v>
+
+00:02:27.367 --> 00:02:29.023 line:88%
+<v Maya>the test and state who can</v>
+
+00:02:29.023 --> 00:02:30.425 line:88%
+<v Maya>accept remaining risk.</v>

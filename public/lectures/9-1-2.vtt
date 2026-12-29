@@ -1,82 +1,187 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.840
-<v Maya>Maya: Collect what users, operations, security, delivery, and a resolver supplier can each add before a</v>
+00:00:00.000 --> 00:00:03.183 line:88%
+<v Maya>Maya: Collect what users, operations, security,</v>
 
-00:00:06.840 --> 00:00:07.475
+00:00:03.183 --> 00:00:05.418 line:88%
+<v Maya>delivery, and a resolver supplier</v>
+
+00:00:05.418 --> 00:00:06.840 line:88%
+<v Maya>can each add before a</v>
+
+00:00:06.840 --> 00:00:07.475 line:88%
 <v Maya>decision.</v>
 
-00:00:07.825 --> 00:00:14.320
-<v Rowan>Rowan: Troubleshooting looks different to someone blocked from processing a record, someone watching service</v>
+00:00:07.825 --> 00:00:10.337 line:88%
+<v Rowan>Rowan: Troubleshooting looks different to</v>
 
-00:00:14.320 --> 00:00:18.500
-<v Rowan>health, and someone authorized to approve a configuration change.</v>
+00:00:10.337 --> 00:00:12.849 line:88%
+<v Rowan>someone blocked from processing a record,</v>
 
-00:00:18.850 --> 00:00:24.675
-<v Rowan>Stakeholder lens. A group’s exposure, evidence, and authority in a decision.</v>
+00:00:12.849 --> 00:00:14.320 line:88%
+<v Rowan>someone watching service</v>
 
-00:00:25.025 --> 00:00:32.363
-<v Rowan>Ask users for affected task and tolerable alternatives. Ask operations for path checks and current</v>
+00:00:14.320 --> 00:00:17.128 line:88%
+<v Rowan>health, and someone authorized to approve a</v>
 
-00:00:32.363 --> 00:00:40.000
-<v Rowan>config. Ask security which workaround boundaries apply. Ask delivery for the change and reversal path.</v>
+00:00:17.128 --> 00:00:18.500 line:88%
+<v Rowan>configuration change.</v>
 
-00:00:40.350 --> 00:00:47.622
-<v Rowan>Ask the supplier for product diagnostics and a supported query scoped to the affected path. Record</v>
+00:00:18.850 --> 00:00:22.500 line:88%
+<v Rowan>Stakeholder lens. A group’s exposure, evidence,</v>
 
-00:00:47.622 --> 00:00:49.700
+00:00:22.500 --> 00:00:24.675 line:88%
+<v Rowan>and authority in a decision.</v>
+
+00:00:25.025 --> 00:00:28.159 line:88%
+<v Rowan>Ask users for affected task and tolerable</v>
+
+00:00:28.159 --> 00:00:30.987 line:88%
+<v Rowan>alternatives. Ask operations for path</v>
+
+00:00:30.987 --> 00:00:32.363 line:88%
+<v Rowan>checks and current</v>
+
+00:00:32.363 --> 00:00:36.029 line:88%
+<v Rowan>config. Ask security which workaround boundaries</v>
+
+00:00:36.029 --> 00:00:38.625 line:88%
+<v Rowan>apply. Ask delivery for the change</v>
+
+00:00:38.625 --> 00:00:40.000 line:88%
+<v Rowan>and reversal path.</v>
+
+00:00:40.350 --> 00:00:43.835 line:88%
+<v Rowan>Ask the supplier for product diagnostics and a</v>
+
+00:00:43.835 --> 00:00:46.031 line:88%
+<v Rowan>supported query scoped to the</v>
+
+00:00:46.031 --> 00:00:47.622 line:88%
+<v Rowan>affected path. Record</v>
+
+00:00:47.622 --> 00:00:49.700 line:88%
 <v Rowan>provenance and availability.</v>
 
-00:00:50.050 --> 00:00:53.725
-<v Maya>Maya: How do you collect lenses quickly during the first ten minutes?</v>
+00:00:50.050 --> 00:00:52.536 line:88%
+<v Maya>Maya: How do you collect lenses quickly during</v>
 
-00:00:54.075 --> 00:01:01.858
-<v Rowan>Rowan: Small incident cell. Fast coordination across the necessary owners. Here's the trade-off. May initially</v>
+00:00:52.536 --> 00:00:53.725 line:88%
+<v Maya>the first ten minutes?</v>
 
-00:01:01.858 --> 00:01:07.450
-<v Rowan>miss less visible user impact. When does it fit? During active disruption.</v>
+00:00:54.075 --> 00:00:57.318 line:88%
+<v Rowan>Rowan: Small incident cell. Fast coordination</v>
 
-00:01:07.800 --> 00:01:15.129
-<v Rowan>Broader option workshop. Collects adoption and supplier constraints before a permanent choice. Here's</v>
+00:00:57.318 --> 00:01:00.129 line:88%
+<v Rowan>across the necessary owners. Here's the</v>
 
-00:01:15.129 --> 00:01:21.225
-<v Rowan>the trade-off. Takes time and can blur roles. When does it fit? After stabilization.</v>
+00:01:00.129 --> 00:01:01.858 line:88%
+<v Rowan>trade-off. May initially</v>
 
-00:01:21.575 --> 00:01:29.044
-<v Rowan>The East supervisor supplies an impact count, operations shares resolver timeouts, security rules out a</v>
+00:01:01.858 --> 00:01:05.535 line:88%
+<v Rowan>miss less visible user impact. When does it fit?</v>
 
-00:01:29.044 --> 00:01:35.715
-<v Rowan>public network workaround, delivery confirms rollback scope, and the supplier confirms which</v>
+00:01:05.535 --> 00:01:07.450 line:88%
+<v Rowan>During active disruption.</v>
 
-00:01:35.715 --> 00:01:38.325
+00:01:07.800 --> 00:01:11.206 line:88%
+<v Rowan>Broader option workshop. Collects adoption and</v>
+
+00:01:11.206 --> 00:01:13.353 line:88%
+<v Rowan>supplier constraints before a</v>
+
+00:01:13.353 --> 00:01:15.129 line:88%
+<v Rowan>permanent choice. Here's</v>
+
+00:01:15.129 --> 00:01:18.434 line:88%
+<v Rowan>the trade-off. Takes time and can blur roles.</v>
+
+00:01:18.434 --> 00:01:21.225 line:88%
+<v Rowan>When does it fit? After stabilization.</v>
+
+00:01:21.575 --> 00:01:24.903 line:88%
+<v Rowan>The East supervisor supplies an impact count,</v>
+
+00:01:24.903 --> 00:01:27.565 line:88%
+<v Rowan>operations shares resolver timeouts,</v>
+
+00:01:27.565 --> 00:01:29.044 line:88%
+<v Rowan>security rules out a</v>
+
+00:01:29.044 --> 00:01:32.269 line:88%
+<v Rowan>public network workaround, delivery confirms</v>
+
+00:01:32.269 --> 00:01:35.715 line:88%
+<v Rowan>rollback scope, and the supplier confirms which</v>
+
+00:01:35.715 --> 00:01:38.325 line:88%
 <v Rowan>forwarded-query counters to collect.</v>
 
-00:01:38.875 --> 00:01:43.925
-<v Maya>Maya: Two teams report that their dashboards are green and assume the problem is over.</v>
+00:01:38.875 --> 00:01:41.727 line:88%
+<v Maya>Maya: Two teams report that their dashboards are</v>
 
-00:01:44.275 --> 00:01:50.890
-<v Maya>What would you do? Compare their measurement points to the end-to-end workflow. Ask a branch user and an</v>
+00:01:41.727 --> 00:01:43.925 line:88%
+<v Maya>green and assume the problem is over.</v>
 
-00:01:50.890 --> 00:01:52.925
-<v Maya>operator for corroborating data.</v>
+00:01:44.275 --> 00:01:46.579 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:01:57.425 --> 00:02:04.837
-<v Rowan>Rowan: A synthetic lookup reveals that the dashboards observed healthy components while East names still timed</v>
+00:01:46.579 --> 00:01:47.657 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:04.837 --> 00:02:05.125
+00:01:52.157 --> 00:01:54.657 line:88%
+<v Rowan>Rowan: Compare their measurement points to the</v>
+
+00:01:54.657 --> 00:01:56.723 line:88%
+<v Rowan>end-to-end workflow. Ask a branch user</v>
+
+00:01:56.723 --> 00:01:57.756 line:88%
+<v Rowan>and an operator for</v>
+
+00:01:57.756 --> 00:01:58.841 line:88%
+<v Rowan>corroborating data.</v>
+
+00:01:59.191 --> 00:02:02.567 line:88%
+<v Rowan>A synthetic lookup reveals that the dashboards</v>
+
+00:02:02.567 --> 00:02:04.989 line:88%
+<v Rowan>observed healthy components while</v>
+
+00:02:04.989 --> 00:02:06.603 line:88%
+<v Rowan>East names still timed</v>
+
+00:02:06.603 --> 00:02:06.891 line:88%
 <v Rowan>out.</v>
 
-00:02:05.475 --> 00:02:11.475
-<v Maya>Maya: Delivery calls the change low risk while operations sees sharp timeouts. What do you compare?</v>
+00:02:07.241 --> 00:02:10.086 line:88%
+<v Maya>Maya: Delivery calls the change low risk while</v>
 
-00:02:11.825 --> 00:02:19.675
-<v Rowan>Rowan: Compare the design assumption and tested population with actual data by source, timestamp, and config</v>
+00:02:10.086 --> 00:02:12.004 line:88%
+<v Maya>operations sees sharp timeouts.</v>
 
-00:02:19.675 --> 00:02:20.375
+00:02:12.004 --> 00:02:13.241 line:88%
+<v Maya>What do you compare?</v>
+
+00:02:13.591 --> 00:02:17.072 line:88%
+<v Rowan>Rowan: Compare the design assumption and tested</v>
+
+00:02:17.072 --> 00:02:19.886 line:88%
+<v Rowan>population with actual data by source,</v>
+
+00:02:19.886 --> 00:02:21.442 line:88%
+<v Rowan>timestamp, and config</v>
+
+00:02:21.442 --> 00:02:22.141 line:88%
 <v Rowan>boundary.</v>
 
-00:02:20.725 --> 00:02:23.400
+00:02:22.491 --> 00:02:25.166 line:88%
 <v Rowan>Ask one question of each group.</v>
 
-00:02:23.750 --> 00:02:29.700
-<v Maya>Maya: Explain what each group knows, what each can authorize, and which constraint changes the decision.</v>
+00:02:25.516 --> 00:02:28.199 line:88%
+<v Maya>Maya: Explain what each group knows, what each</v>
+
+00:02:28.199 --> 00:02:30.241 line:88%
+<v Maya>can authorize, and which constraint</v>
+
+00:02:30.241 --> 00:02:31.466 line:88%
+<v Maya>changes the decision.</v>

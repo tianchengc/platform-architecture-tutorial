@@ -27,8 +27,9 @@ export async function diagramModel(source) {
       nodes: graph.nodes.filter(({ isGroup }) => !isGroup).map(({ id, label, shape }) => ({
         id, label: plainDiagramLabel(label || id), shape,
       })),
-      edges: graph.edges.map(({ start, end, label, arrowTypeEnd, pattern }) => ({
-        start, end, label: plainDiagramLabel(label), arrow: arrowTypeEnd !== 'none', dotted: pattern === 'dotted',
+      edges: graph.edges.map(({ start, end, label, arrowTypeStart, arrowTypeEnd, pattern }) => ({
+        start, end, label: plainDiagramLabel(label),
+        arrow: arrowTypeEnd === 'arrow_point', arrowStart: arrowTypeStart === 'arrow_point', dotted: pattern === 'dotted',
       })),
     };
   }

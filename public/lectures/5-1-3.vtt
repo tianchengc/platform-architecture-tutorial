@@ -1,82 +1,184 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.984
-<v Maya>Maya: Keep review, execution, support and recovery connected over time.</v>
+00:00:00.000 --> 00:00:02.333 line:88%
+<v Maya>Maya: Keep review, execution, support and</v>
 
-00:00:04.334 --> 00:00:10.766
-<v Rowan>Rowan: When teams use both repository changes and untracked console actions, reviewers cannot tell which</v>
+00:00:02.333 --> 00:00:03.984 line:88%
+<v Maya>recovery connected over time.</v>
 
-00:00:10.766 --> 00:00:13.683
+00:00:04.334 --> 00:00:07.171 line:88%
+<v Rowan>Rowan: When teams use both repository changes</v>
+
+00:00:07.171 --> 00:00:09.063 line:88%
+<v Rowan>and untracked console actions,</v>
+
+00:00:09.063 --> 00:00:10.766 line:88%
+<v Rowan>reviewers cannot tell which</v>
+
+00:00:10.766 --> 00:00:13.683 line:88%
 <v Rowan>configuration actually governs the workload.</v>
 
-00:00:14.033 --> 00:00:19.407
-<v Rowan>Source of intent. The reviewed configuration used by the authorized change process.</v>
+00:00:14.033 --> 00:00:16.917 line:88%
+<v Rowan>Source of intent. The reviewed configuration</v>
 
-00:00:19.757 --> 00:00:26.469
-<v Rowan>Ask the platform owner for the canonical repository, targeted environment and apply identity. Link each</v>
+00:00:16.917 --> 00:00:19.407 line:88%
+<v Rowan>used by the authorized change process.</v>
 
-00:00:26.469 --> 00:00:33.051
-<v Rowan>approved change to a review, execution and operating check. Prevent unnecessary broad writes; allow a</v>
+00:00:19.757 --> 00:00:22.416 line:88%
+<v Rowan>Ask the platform owner for the canonical</v>
 
-00:00:33.051 --> 00:00:35.788
+00:00:22.416 --> 00:00:25.207 line:88%
+<v Rowan>repository, targeted environment and apply</v>
+
+00:00:25.207 --> 00:00:26.469 line:88%
+<v Rowan>identity. Link each</v>
+
+00:00:26.469 --> 00:00:29.262 line:88%
+<v Rowan>approved change to a review, execution and</v>
+
+00:00:29.262 --> 00:00:31.655 line:88%
+<v Rowan>operating check. Prevent unnecessary</v>
+
+00:00:31.655 --> 00:00:33.051 line:88%
+<v Rowan>broad writes; allow a</v>
+
+00:00:33.051 --> 00:00:35.788 line:88%
 <v Rowan>separately governed emergency path. During</v>
 
-00:00:35.788 --> 00:00:40.300
-<v Rowan>follow-up, record what changed and decide whether to codify or revert it.</v>
+00:00:35.788 --> 00:00:38.358 line:88%
+<v Rowan>follow-up, record what changed and decide</v>
 
-00:00:40.650 --> 00:00:44.672
-<v Rowan>Remove abandoned resource ownership only after retirement checks.</v>
+00:00:38.358 --> 00:00:40.300 line:88%
+<v Rowan>whether to codify or revert it.</v>
 
-00:00:45.022 --> 00:00:47.312
-<v Maya>Maya: Design the handoff for a retention setting.</v>
+00:00:40.650 --> 00:00:43.541 line:88%
+<v Rowan>Remove abandoned resource ownership only after</v>
 
-00:00:47.662 --> 00:00:54.292
-<v Rowan>Rowan: Run an infrastructure job on demand. Quick initial delivery. Here's the trade-off. Leaves ownership and</v>
+00:00:43.541 --> 00:00:44.672 line:88%
+<v Rowan>retirement checks.</v>
 
-00:00:54.292 --> 00:00:58.669
-<v Rowan>drift handling implicit. When does it fit? A short-lived experiment.</v>
+00:00:45.022 --> 00:00:46.454 line:88%
+<v Maya>Maya: Design the handoff for a</v>
 
-00:00:59.019 --> 00:01:05.533
-<v Rowan>Govern the lifecycle. Gives changes, evidence and recovery consistent ownership. Here's the trade-off.</v>
+00:00:46.454 --> 00:00:47.312 line:88%
+<v Maya>retention setting.</v>
 
-00:01:05.533 --> 00:01:11.919
-<v Rowan>Requires path design and maintenance. When does it fit? An infrastructure service has repeat use and</v>
+00:00:47.662 --> 00:00:50.302 line:88%
+<v Rowan>Rowan: Run an infrastructure job on demand.</v>
 
-00:01:11.919 --> 00:01:13.452
+00:00:50.302 --> 00:00:53.065 line:88%
+<v Rowan>Quick initial delivery. Here's the trade-off.</v>
+
+00:00:53.065 --> 00:00:54.292 line:88%
+<v Rowan>Leaves ownership and</v>
+
+00:00:54.292 --> 00:00:57.167 line:88%
+<v Rowan>drift handling implicit. When does it fit? A</v>
+
+00:00:57.167 --> 00:00:58.669 line:88%
+<v Rowan>short-lived experiment.</v>
+
+00:00:59.019 --> 00:01:01.950 line:88%
+<v Rowan>Govern the lifecycle. Gives changes, evidence</v>
+
+00:01:01.950 --> 00:01:04.165 line:88%
+<v Rowan>and recovery consistent ownership.</v>
+
+00:01:04.165 --> 00:01:05.533 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:05.533 --> 00:01:08.596 line:88%
+<v Rowan>Requires path design and maintenance. When does</v>
+
+00:01:08.596 --> 00:01:10.746 line:88%
+<v Rowan>it fit? An infrastructure service</v>
+
+00:01:10.746 --> 00:01:11.919 line:88%
+<v Rowan>has repeat use and</v>
+
+00:01:11.919 --> 00:01:13.452 line:88%
 <v Rowan>operational commitments.</v>
 
-00:01:13.802 --> 00:01:19.894
-<v Rowan>Alder moves log retention from a platform spreadsheet into reviewed environment inputs. Platform</v>
+00:01:13.802 --> 00:01:16.459 line:88%
+<v Rowan>Alder moves log retention from a platform</v>
 
-00:01:19.894 --> 00:01:26.240
-<v Rowan>operations subscribes to drift results and keeps a monthly restore receipt. A change record includes</v>
+00:01:16.459 --> 00:01:18.079 line:88%
+<v Rowan>spreadsheet into reviewed</v>
 
-00:01:26.240 --> 00:01:29.159
+00:01:18.079 --> 00:01:19.894 line:88%
+<v Rowan>environment inputs. Platform</v>
+
+00:01:19.894 --> 00:01:23.002 line:88%
+<v Rowan>operations subscribes to drift results and keeps</v>
+
+00:01:23.002 --> 00:01:24.815 line:88%
+<v Rowan>a monthly restore receipt. A</v>
+
+00:01:24.815 --> 00:01:26.240 line:88%
+<v Rowan>change record includes</v>
+
+00:01:26.240 --> 00:01:29.159 line:88%
 <v Rowan>which service owner verifies the new behavior.</v>
 
-00:01:29.709 --> 00:01:35.873
-<v Maya>Maya: A retention value was changed under emergency approval. The next ordinary apply would silently undo it.</v>
+00:01:29.709 --> 00:01:32.071 line:88%
+<v Maya>Maya: A retention value was changed under</v>
 
-00:01:36.223 --> 00:01:39.889
-<v Maya>Which owner decides what should happen before routine change resumes?</v>
+00:01:32.071 --> 00:01:34.548 line:88%
+<v Maya>emergency approval. The next ordinary apply</v>
 
-00:01:44.389 --> 00:01:50.638
-<v Rowan>Rowan: The accountable risk and service owners evaluate the business reason and the current control. Preserve</v>
+00:01:34.548 --> 00:01:35.873 line:88%
+<v Maya>would silently undo it.</v>
 
-00:01:50.638 --> 00:01:56.458
-<v Rowan>the evidence, then codify the authorized replacement or schedule a verified revert under normal</v>
+00:01:36.223 --> 00:01:38.649 line:88%
+<v Maya>Which owner decides what should happen before</v>
 
-00:01:56.458 --> 00:01:57.071
+00:01:38.649 --> 00:01:39.889 line:88%
+<v Maya>routine change resumes?</v>
+
+00:01:44.389 --> 00:01:47.076 line:88%
+<v Rowan>Rowan: The accountable risk and service owners</v>
+
+00:01:47.076 --> 00:01:49.178 line:88%
+<v Rowan>evaluate the business reason and the</v>
+
+00:01:49.178 --> 00:01:50.638 line:88%
+<v Rowan>current control. Preserve</v>
+
+00:01:50.638 --> 00:01:53.141 line:88%
+<v Rowan>the evidence, then codify the authorized</v>
+
+00:01:53.141 --> 00:01:55.269 line:88%
+<v Rowan>replacement or schedule a verified</v>
+
+00:01:55.269 --> 00:01:56.458 line:88%
+<v Rowan>revert under normal</v>
+
+00:01:56.458 --> 00:01:57.071 line:88%
 <v Rowan>ownership.</v>
 
-00:01:57.421 --> 00:02:01.967
-<v Maya>Maya: The job uses the same identity in test and production. What changes?</v>
+00:01:57.421 --> 00:02:00.410 line:88%
+<v Maya>Maya: The job uses the same identity in test and</v>
 
-00:02:02.317 --> 00:02:08.333
-<v Rowan>Rowan: The shared authority expands the effect of a mistake. Scope identities and approvals by environment.</v>
+00:02:00.410 --> 00:02:01.967 line:88%
+<v Maya>production. What changes?</v>
 
-00:02:08.683 --> 00:02:11.347
+00:02:02.317 --> 00:02:04.952 line:88%
+<v Rowan>Rowan: The shared authority expands the effect</v>
+
+00:02:04.952 --> 00:02:06.900 line:88%
+<v Rowan>of a mistake. Scope identities and</v>
+
+00:02:06.900 --> 00:02:08.333 line:88%
+<v Rowan>approvals by environment.</v>
+
+00:02:08.683 --> 00:02:11.347 line:88%
 <v Rowan>A deploy tool can change a resource once.</v>
 
-00:02:11.697 --> 00:02:16.840
-<v Maya>Maya: Contrast a script that deploys an object with the process that can account for it six months later.</v>
+00:02:11.697 --> 00:02:13.994 line:88%
+<v Maya>Maya: Contrast a script that deploys an object</v>
+
+00:02:13.994 --> 00:02:15.841 line:88%
+<v Maya>with the process that can account for</v>
+
+00:02:15.841 --> 00:02:16.840 line:88%
+<v Maya>it six months later.</v>

@@ -1,85 +1,190 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.127
-<v Maya>Maya: Identify when the person in the room lacks an authority, capability, or decision needed by the response</v>
+00:00:00.000 --> 00:00:03.197 line:88%
+<v Maya>Maya: Identify when the person in the room lacks</v>
 
-00:00:07.127 --> 00:00:07.750
+00:00:03.197 --> 00:00:05.662 line:88%
+<v Maya>an authority, capability, or decision</v>
+
+00:00:05.662 --> 00:00:07.127 line:88%
+<v Maya>needed by the response</v>
+
+00:00:07.127 --> 00:00:07.750 line:88%
 <v Maya>deadline.</v>
 
-00:00:08.100 --> 00:00:15.531
-<v Rowan>Rowan: A generic request for help leaves an expert guessing what to do and can cause overlapping production</v>
+00:00:08.100 --> 00:00:11.143 line:88%
+<v Rowan>Rowan: A generic request for help leaves an</v>
 
-00:00:15.531 --> 00:00:16.125
+00:00:11.143 --> 00:00:13.974 line:88%
+<v Rowan>expert guessing what to do and can cause</v>
+
+00:00:13.974 --> 00:00:15.531 line:88%
+<v Rowan>overlapping production</v>
+
+00:00:15.531 --> 00:00:16.125 line:88%
 <v Rowan>changes.</v>
 
-00:00:16.475 --> 00:00:24.325
-<v Rowan>Escalation trigger. An observed condition requiring additional authority, coordination, or expertise.</v>
+00:00:16.475 --> 00:00:19.726 line:88%
+<v Rowan>Escalation trigger. An observed condition</v>
 
-00:00:24.675 --> 00:00:32.088
-<v Rowan>Route missing rollback validation to the on-call resolver owner. Route a requested policy exception to</v>
+00:00:19.726 --> 00:00:22.184 line:88%
+<v Rowan>requiring additional authority,</v>
 
-00:00:32.088 --> 00:00:39.427
-<v Rowan>the authority listed in the approved incident playbook. Send scope, evidence, constraints, exact ask,</v>
+00:00:22.184 --> 00:00:24.325 line:88%
+<v Rowan>coordination, or expertise.</v>
 
-00:00:39.427 --> 00:00:42.625
+00:00:24.675 --> 00:00:28.233 line:88%
+<v Rowan>Route missing rollback validation to the on-call</v>
+
+00:00:28.233 --> 00:00:30.679 line:88%
+<v Rowan>resolver owner. Route a requested</v>
+
+00:00:30.679 --> 00:00:32.088 line:88%
+<v Rowan>policy exception to</v>
+
+00:00:32.088 --> 00:00:35.424 line:88%
+<v Rowan>the authority listed in the approved incident</v>
+
+00:00:35.424 --> 00:00:37.722 line:88%
+<v Rowan>playbook. Send scope, evidence,</v>
+
+00:00:37.722 --> 00:00:39.427 line:88%
+<v Rowan>constraints, exact ask,</v>
+
+00:00:39.427 --> 00:00:42.625 line:88%
 <v Rowan>decision time, and present fallback. Require</v>
 
-00:00:42.625 --> 00:00:46.525
-<v Rowan>receipt or escalate through the designated backup.</v>
+00:00:42.625 --> 00:00:45.092 line:88%
+<v Rowan>receipt or escalate through the</v>
 
-00:00:46.875 --> 00:00:50.000
-<v Maya>Maya: What would you include in a supplier escalation?</v>
+00:00:45.092 --> 00:00:46.525 line:88%
+<v Rowan>designated backup.</v>
 
-00:00:50.350 --> 00:00:57.640
-<v Rowan>Rowan: Technical escalation. Brings specialist evidence and supported diagnostics. Here's the trade-off. Can</v>
+00:00:46.875 --> 00:00:48.821 line:88%
+<v Maya>Maya: What would you include in a</v>
 
-00:00:57.640 --> 00:01:05.003
-<v Rowan>overload specialists without a focused question. When does it fit? When the next check needs expertise</v>
+00:00:48.821 --> 00:00:50.000 line:88%
+<v Maya>supplier escalation?</v>
 
-00:01:05.003 --> 00:01:05.725
+00:00:50.350 --> 00:00:53.514 line:88%
+<v Rowan>Rowan: Technical escalation. Brings specialist</v>
+
+00:00:53.514 --> 00:00:56.402 line:88%
+<v Rowan>evidence and supported diagnostics. Here's</v>
+
+00:00:56.402 --> 00:00:57.641 line:88%
+<v Rowan>the trade-off. Can</v>
+
+00:00:57.641 --> 00:01:01.175 line:88%
+<v Rowan>overload specialists without a focused question.</v>
+
+00:01:01.175 --> 00:01:03.457 line:88%
+<v Rowan>When does it fit? When the next</v>
+
+00:01:03.457 --> 00:01:05.003 line:88%
+<v Rowan>check needs expertise</v>
+
+00:01:05.003 --> 00:01:05.725 line:88%
 <v Rowan>or access.</v>
 
-00:01:06.075 --> 00:01:13.822
-<v Rowan>Authority escalation. Settles a decision the incident team cannot authorize. Here's the trade-off. May</v>
+00:01:06.075 --> 00:01:09.484 line:88%
+<v Rowan>Authority escalation. Settles a decision the</v>
 
-00:01:13.822 --> 00:01:21.720
-<v Rowan>add response time and documentation. When does it fit? When action crosses delegated control or accepted</v>
+00:01:09.484 --> 00:01:12.427 line:88%
+<v Rowan>incident team cannot authorize. Here's</v>
 
-00:01:21.720 --> 00:01:22.100
+00:01:12.427 --> 00:01:13.822 line:88%
+<v Rowan>the trade-off. May</v>
+
+00:01:13.822 --> 00:01:17.384 line:88%
+<v Rowan>add response time and documentation. When does</v>
+
+00:01:17.384 --> 00:01:20.249 line:88%
+<v Rowan>it fit? When action crosses delegated</v>
+
+00:01:20.249 --> 00:01:21.720 line:88%
+<v Rowan>control or accepted</v>
+
+00:01:21.720 --> 00:01:22.100 line:88%
 <v Rowan>risk.</v>
 
-00:01:22.450 --> 00:01:31.729
-<v Rowan>“East has 18 timeouts in 60 checks since 09:00. Please validate previous private resolver target and</v>
+00:01:22.450 --> 00:01:26.900 line:88%
+<v Rowan>“East has 18 timeouts in 60 checks since 09:00.</v>
 
-00:01:31.729 --> 00:01:41.100
-<v Rowan>approve or reject East-only rollback by 09:17. Expansion is paused. Evidence is in the incident log.”</v>
+00:01:26.900 --> 00:01:29.930 line:88%
+<v Rowan>Please validate previous private</v>
 
-00:01:41.650 --> 00:01:46.225
-<v Maya>Maya: Operations posts “anyone help with DNS?” in a broad channel.</v>
+00:01:29.930 --> 00:01:31.729 line:88%
+<v Rowan>resolver target and</v>
 
-00:01:46.575 --> 00:01:52.922
-<v Maya>What would you do? Send a named owner the check, approved boundaries, expected output, and time. Publish</v>
+00:01:31.729 --> 00:01:36.083 line:88%
+<v Rowan>approve or reject East-only rollback by 09:17.</v>
 
-00:01:52.922 --> 00:01:54.875
-<v Maya>where the result must be logged.</v>
+00:01:36.083 --> 00:01:39.396 line:88%
+<v Rowan>Expansion is paused. Evidence is in</v>
 
-00:01:59.375 --> 00:02:05.375
-<v Rowan>Rowan: Specialists can answer decisively while operational work remains coordinated.</v>
+00:01:39.396 --> 00:01:41.100 line:88%
+<v Rowan>the incident log.”</v>
 
-00:02:05.725 --> 00:02:09.875
-<v Maya>Maya: A director requests public-path bypass. Who can assess it?</v>
+00:01:41.650 --> 00:01:44.888 line:88%
+<v Maya>Maya: Operations posts “anyone help with DNS?”</v>
 
-00:02:10.225 --> 00:02:17.484
-<v Rowan>Rowan: Use the risk or security authority in the runbook. A leadership request alone does not establish</v>
+00:01:44.888 --> 00:01:46.225 line:88%
+<v Maya>in a broad channel.</v>
 
-00:02:17.484 --> 00:02:19.525
+00:01:46.575 --> 00:01:48.879 line:88%
+<v Maya>What would you do next, and what evidence would</v>
+
+00:01:48.879 --> 00:01:49.957 line:88%
+<v Maya>justify your decision?</v>
+
+00:01:54.457 --> 00:01:56.914 line:88%
+<v Rowan>Rowan: Send a named owner the check, approved</v>
+
+00:01:56.914 --> 00:01:58.989 line:88%
+<v Rowan>boundaries, expected output, and time.</v>
+
+00:01:58.989 --> 00:02:00.299 line:88%
+<v Rowan>Publish where the result</v>
+
+00:02:00.299 --> 00:02:01.158 line:88%
+<v Rowan>must be logged.</v>
+
+00:02:01.508 --> 00:02:04.587 line:88%
+<v Rowan>Specialists can answer decisively while</v>
+
+00:02:04.587 --> 00:02:07.508 line:88%
+<v Rowan>operational work remains coordinated.</v>
+
+00:02:07.858 --> 00:02:10.822 line:88%
+<v Maya>Maya: A director requests public-path bypass.</v>
+
+00:02:10.822 --> 00:02:12.008 line:88%
+<v Maya>Who can assess it?</v>
+
+00:02:12.358 --> 00:02:15.808 line:88%
+<v Rowan>Rowan: Use the risk or security authority in the</v>
+
+00:02:15.808 --> 00:02:18.323 line:88%
+<v Rowan>runbook. A leadership request alone</v>
+
+00:02:18.323 --> 00:02:19.616 line:88%
+<v Rowan>does not establish</v>
+
+00:02:19.616 --> 00:02:21.658 line:88%
 <v Rowan>delegated control approval.</v>
 
-00:02:19.875 --> 00:02:23.825
+00:02:22.008 --> 00:02:25.958 line:88%
 <v Rowan>Escalate as soon as the dependency is material.</v>
 
-00:02:24.175 --> 00:02:30.712
-<v Maya>Maya: Give the escalation recipient enough information to make one decision without taking over the entire</v>
+00:02:26.308 --> 00:02:28.948 line:88%
+<v Maya>Maya: Give the escalation recipient enough</v>
 
-00:02:30.712 --> 00:02:31.300
+00:02:28.948 --> 00:02:31.462 line:88%
+<v Maya>information to make one decision without</v>
+
+00:02:31.462 --> 00:02:32.845 line:88%
+<v Maya>taking over the entire</v>
+
+00:02:32.845 --> 00:02:33.433 line:88%
 <v Maya>incident.</v>

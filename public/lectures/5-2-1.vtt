@@ -1,88 +1,196 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.730
-<v Maya>Maya: Distinguish intended outcomes from procedures and test reconciliation twice.</v>
+00:00:00.000 --> 00:00:02.336 line:88%
+<v Maya>Maya: Distinguish intended outcomes from</v>
 
-00:00:05.080 --> 00:00:11.913
-<v Rowan>Rowan: A long creation script can succeed once and fail on retry. Reliable automation needs a clear answer when</v>
+00:00:02.336 --> 00:00:04.730 line:88%
+<v Maya>procedures and test reconciliation twice.</v>
 
-00:00:11.913 --> 00:00:13.818
+00:00:05.080 --> 00:00:07.964 line:88%
+<v Rowan>Rowan: A long creation script can succeed once</v>
+
+00:00:07.964 --> 00:00:10.722 line:88%
+<v Rowan>and fail on retry. Reliable automation needs</v>
+
+00:00:10.722 --> 00:00:11.913 line:88%
+<v Rowan>a clear answer when</v>
+
+00:00:11.913 --> 00:00:13.818 line:88%
 <v Rowan>half its work already exists.</v>
 
-00:00:14.168 --> 00:00:18.096
-<v Rowan>Desired state. The properties an operator intends to hold.</v>
+00:00:14.168 --> 00:00:16.373 line:88%
+<v Rowan>Desired state. The properties an</v>
 
-00:00:18.446 --> 00:00:24.815
-<v Rowan>Give an object a stable logical name and declare the properties the team owns. Read the live object and</v>
+00:00:16.373 --> 00:00:18.096 line:88%
+<v Rowan>operator intends to hold.</v>
 
-00:00:24.815 --> 00:00:30.998
-<v Rowan>compare those properties. Choose a bounded action and verify the result. Run the same reconciliation</v>
+00:00:18.446 --> 00:00:21.473 line:88%
+<v Rowan>Give an object a stable logical name and declare</v>
 
-00:00:30.998 --> 00:00:31.369
+00:00:21.473 --> 00:00:23.617 line:88%
+<v Rowan>the properties the team owns. Read</v>
+
+00:00:23.617 --> 00:00:24.815 line:88%
+<v Rowan>the live object and</v>
+
+00:00:24.815 --> 00:00:27.465 line:88%
+<v Rowan>compare those properties. Choose a bounded</v>
+
+00:00:27.465 --> 00:00:29.799 line:88%
+<v Rowan>action and verify the result. Run the</v>
+
+00:00:29.799 --> 00:00:30.998 line:88%
+<v Rowan>same reconciliation</v>
+
+00:00:30.998 --> 00:00:31.369 line:88%
 <v Rowan>again.</v>
 
-00:00:31.719 --> 00:00:38.437
-<v Rowan>A CLI that checks whether an object already exists can be idempotent, while a declarative deployment can</v>
+00:00:31.719 --> 00:00:34.551 line:88%
+<v Rowan>A CLI that checks whether an object already</v>
 
-00:00:38.437 --> 00:00:42.183
-<v Rowan>still repeat work when inputs or external behavior change.</v>
+00:00:34.551 --> 00:00:36.724 line:88%
+<v Rowan>exists can be idempotent, while a</v>
 
-00:00:42.533 --> 00:00:44.900
-<v Maya>Maya: Design a convergence check for one setting.</v>
+00:00:36.724 --> 00:00:38.437 line:88%
+<v Rowan>declarative deployment can</v>
 
-00:00:45.250 --> 00:00:51.501
-<v Rowan>Rowan: Declare managed properties. Planning makes the requested end condition visible to reviewers. Here's the</v>
+00:00:38.437 --> 00:00:40.540 line:88%
+<v Rowan>still repeat work when inputs or</v>
 
-00:00:51.501 --> 00:00:57.753
-<v Rowan>trade-off. Providers may treat some changed properties as replacement. When does it fit? A provider can</v>
+00:00:40.540 --> 00:00:42.183 line:88%
+<v Rowan>external behavior change.</v>
 
-00:00:57.753 --> 00:00:59.391
+00:00:42.533 --> 00:00:43.815 line:88%
+<v Maya>Maya: Design a convergence</v>
+
+00:00:43.815 --> 00:00:44.900 line:88%
+<v Maya>check for one setting.</v>
+
+00:00:45.250 --> 00:00:47.739 line:88%
+<v Rowan>Rowan: Declare managed properties. Planning</v>
+
+00:00:47.739 --> 00:00:50.286 line:88%
+<v Rowan>makes the requested end condition visible to</v>
+
+00:00:50.286 --> 00:00:51.501 line:88%
+<v Rowan>reviewers. Here's the</v>
+
+00:00:51.501 --> 00:00:54.163 line:88%
+<v Rowan>trade-off. Providers may treat some changed</v>
+
+00:00:54.163 --> 00:00:56.577 line:88%
+<v Rowan>properties as replacement. When does it</v>
+
+00:00:56.577 --> 00:00:57.753 line:88%
+<v Rowan>fit? A provider can</v>
+
+00:00:57.753 --> 00:00:59.391 line:88%
 <v Rowan>compare the relevant state.</v>
 
-00:00:59.741 --> 00:01:05.907
-<v Rowan>Write ordered operations with preconditions. Controls timing for actions such as draining traffic.</v>
+00:00:59.741 --> 00:01:02.567 line:88%
+<v Rowan>Write ordered operations with preconditions.</v>
 
-00:01:05.907 --> 00:01:12.450
-<v Rowan>Here's the trade-off. Must explicitly handle partial completion and retry. When does it fit? There is an</v>
+00:01:02.567 --> 00:01:04.622 line:88%
+<v Rowan>Controls timing for actions such</v>
 
-00:01:12.450 --> 00:01:15.470
+00:01:04.622 --> 00:01:05.907 line:88%
+<v Rowan>as draining traffic.</v>
+
+00:01:05.907 --> 00:01:08.729 line:88%
+<v Rowan>Here's the trade-off. Must explicitly handle</v>
+
+00:01:08.729 --> 00:01:11.231 line:88%
+<v Rowan>partial completion and retry. When does</v>
+
+00:01:11.231 --> 00:01:12.450 line:88%
+<v Rowan>it fit? There is an</v>
+
+00:01:12.450 --> 00:01:15.470 line:88%
 <v Rowan>operation sequence a resource declaration cannot</v>
 
-00:01:15.470 --> 00:01:16.354
+00:01:15.470 --> 00:01:16.354 line:88%
 <v Rowan>express.</v>
 
-00:01:16.704 --> 00:01:23.539
-<v Rowan>Alder declares 30 days of retention on the audit workspace. The live value is 14. The preview shows an</v>
+00:01:16.704 --> 00:01:19.985 line:88%
+<v Rowan>Alder declares 30 days of retention on the audit</v>
 
-00:01:23.539 --> 00:01:30.374
-<v Rowan>update from 14 to 30. With the same input after a successful update and a fresh live read, the preview</v>
+00:01:19.985 --> 00:01:22.172 line:88%
+<v Rowan>workspace. The live value is 14.</v>
 
-00:01:30.374 --> 00:01:31.111
+00:01:22.172 --> 00:01:23.539 line:88%
+<v Rowan>The preview shows an</v>
+
+00:01:23.539 --> 00:01:26.752 line:88%
+<v Rowan>update from 14 to 30. With the same input after</v>
+
+00:01:26.752 --> 00:01:28.871 line:88%
+<v Rowan>a successful update and a fresh</v>
+
+00:01:28.871 --> 00:01:30.374 line:88%
+<v Rowan>live read, the preview</v>
+
+00:01:30.374 --> 00:01:31.111 line:88%
 <v Rowan>is a no-op.</v>
 
-00:01:31.661 --> 00:01:36.560
-<v Maya>Maya: A resource name is derived from the current timestamp. Every run offers a new object.</v>
+00:01:31.661 --> 00:01:33.918 line:88%
+<v Maya>Maya: A resource name is derived from the</v>
 
-00:01:36.910 --> 00:01:39.958
-<v Maya>Which part of the system makes idempotency fail here?</v>
+00:01:33.918 --> 00:01:35.459 line:88%
+<v Maya>current timestamp. Every run</v>
 
-00:01:44.458 --> 00:01:51.209
-<v Rowan>Rowan: The input changes each time, so the intended name is not stable. Use a stable identity and express any</v>
+00:01:35.459 --> 00:01:36.560 line:88%
+<v Maya>offers a new object.</v>
 
-00:01:51.209 --> 00:01:55.643
-<v Rowan>desired rolling resource creation as a deliberate lifecycle change.</v>
+00:01:36.910 --> 00:01:38.668 line:88%
+<v Maya>Which part of the system makes</v>
 
-00:01:55.993 --> 00:02:00.084
-<v Maya>Maya: A retry unexpectedly wants another resource. What would you compare first?</v>
+00:01:38.668 --> 00:01:39.958 line:88%
+<v Maya>idempotency fail here?</v>
 
-00:02:00.434 --> 00:02:06.319
-<v Rowan>Rowan: Check changing inputs, resource address or state binding, and whether the previous apply completed.</v>
+00:01:44.458 --> 00:01:47.108 line:88%
+<v Rowan>Rowan: The input changes each time, so the</v>
 
-00:02:06.669 --> 00:02:11.297
-<v Rowan>A declarative configuration states the intended properties of a resource.</v>
+00:01:47.108 --> 00:01:49.694 line:88%
+<v Rowan>intended name is not stable. Use a stable</v>
 
-00:02:11.647 --> 00:02:16.917
-<v Maya>Maya: Contrast the retention declaration with an ordered runbook that drains an endpoint, changes it and</v>
+00:01:49.694 --> 00:01:51.209 line:88%
+<v Rowan>identity and express any</v>
 
-00:02:16.917 --> 00:02:17.831
+00:01:51.209 --> 00:01:53.762 line:88%
+<v Rowan>desired rolling resource creation as a</v>
+
+00:01:53.762 --> 00:01:55.643 line:88%
+<v Rowan>deliberate lifecycle change.</v>
+
+00:01:55.993 --> 00:01:58.065 line:88%
+<v Maya>Maya: A retry unexpectedly wants another</v>
+
+00:01:58.065 --> 00:02:00.084 line:88%
+<v Maya>resource. What would you compare first?</v>
+
+00:02:00.434 --> 00:02:03.037 line:88%
+<v Rowan>Rowan: Check changing inputs, resource address</v>
+
+00:02:03.037 --> 00:02:04.904 line:88%
+<v Rowan>or state binding, and whether the</v>
+
+00:02:04.904 --> 00:02:06.319 line:88%
+<v Rowan>previous apply completed.</v>
+
+00:02:06.669 --> 00:02:09.690 line:88%
+<v Rowan>A declarative configuration states the intended</v>
+
+00:02:09.690 --> 00:02:11.297 line:88%
+<v Rowan>properties of a resource.</v>
+
+00:02:11.647 --> 00:02:14.127 line:88%
+<v Maya>Maya: Contrast the retention declaration with an</v>
+
+00:02:14.127 --> 00:02:15.677 line:88%
+<v Maya>ordered runbook that drains an</v>
+
+00:02:15.677 --> 00:02:16.917 line:88%
+<v Maya>endpoint, changes it and</v>
+
+00:02:16.917 --> 00:02:17.831 line:88%
 <v Maya>restores traffic.</v>

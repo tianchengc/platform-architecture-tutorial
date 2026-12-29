@@ -1,85 +1,184 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.900
-<v Maya>Maya: Show skills through evidence at the right scope.</v>
+00:00:00.000 --> 00:00:01.860 line:88%
+<v Maya>Maya: Show skills through evidence</v>
 
-00:00:03.250 --> 00:00:09.865
-<v Rowan>Rowan: An engineer can master vendor features and still have little practice with cross-team ownership,</v>
+00:00:01.860 --> 00:00:02.900 line:88%
+<v Maya>at the right scope.</v>
 
-00:00:09.865 --> 00:00:11.450
+00:00:03.250 --> 00:00:06.197 line:88%
+<v Rowan>Rowan: An engineer can master vendor features</v>
+
+00:00:06.197 --> 00:00:08.490 line:88%
+<v Rowan>and still have little practice with</v>
+
+00:00:08.490 --> 00:00:09.865 line:88%
+<v Rowan>cross-team ownership,</v>
+
+00:00:09.865 --> 00:00:11.450 line:88%
 <v Rowan>trade-offs or outcomes.</v>
 
-00:00:11.800 --> 00:00:18.875
-<v Rowan>Behavioral evidence. An observable result or artifact that demonstrates a skill in context.</v>
+00:00:11.800 --> 00:00:15.259 line:88%
+<v Rowan>Behavioral evidence. An observable result or</v>
 
-00:00:19.225 --> 00:00:26.394
-<v Rowan>Compare target role behaviors with your observed work. Identify technical, leadership and operating</v>
+00:00:15.259 --> 00:00:18.875 line:88%
+<v Rowan>artifact that demonstrates a skill in context.</v>
 
-00:00:26.394 --> 00:00:33.635
-<v Rowan>gaps. Choose a synthetic or authorized practical task with elapsed time, constraints and a reviewer.</v>
+00:00:19.225 --> 00:00:22.772 line:88%
+<v Rowan>Compare target role behaviors with your observed</v>
 
-00:00:33.635 --> 00:00:37.400
-<v Rowan>Record the design, choice, evidence and what changed</v>
+00:00:22.772 --> 00:00:24.620 line:88%
+<v Rowan>work. Identify technical,</v>
 
-00:00:37.400 --> 00:00:39.200
+00:00:24.620 --> 00:00:26.394 line:88%
+<v Rowan>leadership and operating</v>
+
+00:00:26.394 --> 00:00:29.940 line:88%
+<v Rowan>gaps. Choose a synthetic or authorized practical</v>
+
+00:00:29.940 --> 00:00:31.640 line:88%
+<v Rowan>task with elapsed time,</v>
+
+00:00:31.640 --> 00:00:33.635 line:88%
+<v Rowan>constraints and a reviewer.</v>
+
+00:00:33.635 --> 00:00:35.554 line:88%
+<v Rowan>Record the design, choice,</v>
+
+00:00:35.554 --> 00:00:37.400 line:88%
+<v Rowan>evidence and what changed</v>
+
+00:00:37.400 --> 00:00:39.200 line:88%
 <v Rowan>after review.</v>
 
-00:00:39.550 --> 00:00:44.400
-<v Rowan>Agree how someone at the desired scope would measure progress.</v>
+00:00:39.550 --> 00:00:42.571 line:88%
+<v Rowan>Agree how someone at the desired scope</v>
 
-00:00:44.750 --> 00:00:47.225
+00:00:42.571 --> 00:00:44.400 line:88%
+<v Rowan>would measure progress.</v>
+
+00:00:44.750 --> 00:00:47.225 line:88%
 <v Maya>Maya: How would you create a four-week plan?</v>
 
-00:00:47.575 --> 00:00:54.808
-<v Rowan>Rowan: Study and credential. Builds vocabulary and recognizable foundational proof. Here's the trade-off.</v>
+00:00:47.575 --> 00:00:50.805 line:88%
+<v Rowan>Rowan: Study and credential. Builds vocabulary</v>
 
-00:00:54.808 --> 00:01:02.336
-<v Rowan>Assessment may omit real operating conflicts and ownership. When does it fit? A specific knowledge gap</v>
+00:00:50.805 --> 00:00:53.333 line:88%
+<v Rowan>and recognizable foundational proof.</v>
 
-00:01:02.336 --> 00:01:04.550
+00:00:53.333 --> 00:00:54.808 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:00:54.808 --> 00:00:58.421 line:88%
+<v Rowan>Assessment may omit real operating conflicts and</v>
+
+00:00:58.421 --> 00:01:00.680 line:88%
+<v Rowan>ownership. When does it fit? A</v>
+
+00:01:00.680 --> 00:01:02.336 line:88%
+<v Rowan>specific knowledge gap</v>
+
+00:01:02.336 --> 00:01:04.550 line:88%
 <v Rowan>or formal prerequisite exists.</v>
 
-00:01:04.900 --> 00:01:12.554
-<v Rowan>Demonstrated design ownership. Shows reasoning and results in context. Here's the trade-off. Needs safe</v>
+00:01:04.900 --> 00:01:08.386 line:88%
+<v Rowan>Demonstrated design ownership. Shows reasoning</v>
 
-00:01:12.554 --> 00:01:20.283
-<v Rowan>responsibility, time and high-quality feedback. When does it fit? A role expects judgment and cross-team</v>
+00:01:08.386 --> 00:01:10.963 line:88%
+<v Rowan>and results in context. Here's the</v>
 
-00:01:20.283 --> 00:01:21.100
+00:01:10.963 --> 00:01:12.554 line:88%
+<v Rowan>trade-off. Needs safe</v>
+
+00:01:12.554 --> 00:01:16.115 line:88%
+<v Rowan>responsibility, time and high-quality feedback.</v>
+
+00:01:16.115 --> 00:01:18.540 line:88%
+<v Rowan>When does it fit? A role expects</v>
+
+00:01:18.540 --> 00:01:20.283 line:88%
+<v Rowan>judgment and cross-team</v>
+
+00:01:20.283 --> 00:01:21.100 line:88%
 <v Rowan>trade-offs.</v>
 
-00:01:21.450 --> 00:01:28.536
-<v Rowan>Alder’s engineer needs more proof of hybrid troubleshooting and architecture influence. In four weeks</v>
+00:01:21.450 --> 00:01:24.528 line:88%
+<v Rowan>Alder’s engineer needs more proof of hybrid</v>
 
-00:01:28.536 --> 00:01:35.202
-<v Rowan>they diagram a synthetic path, rehearse two faults, propose two operating choices, and defend a</v>
+00:01:24.528 --> 00:01:26.818 line:88%
+<v Rowan>troubleshooting and architecture</v>
 
-00:01:35.202 --> 00:01:38.850
-<v Rowan>recommendation in front of an operator and reviewer.</v>
+00:01:26.818 --> 00:01:28.536 line:88%
+<v Rowan>influence. In four weeks</v>
 
-00:01:39.400 --> 00:01:46.329
-<v Maya>Maya: The engineer finishes an architecture certification and adds it to a career plan. No applied work</v>
+00:01:28.536 --> 00:01:31.618 line:88%
+<v Rowan>they diagram a synthetic path, rehearse two</v>
 
-00:01:46.329 --> 00:01:46.900
+00:01:31.618 --> 00:01:33.697 line:88%
+<v Rowan>faults, propose two operating</v>
+
+00:01:33.697 --> 00:01:35.202 line:88%
+<v Rowan>choices, and defend a</v>
+
+00:01:35.202 --> 00:01:37.276 line:88%
+<v Rowan>recommendation in front of an</v>
+
+00:01:37.276 --> 00:01:38.850 line:88%
+<v Rowan>operator and reviewer.</v>
+
+00:01:39.400 --> 00:01:42.350 line:88%
+<v Maya>Maya: The engineer finishes an architecture</v>
+
+00:01:42.350 --> 00:01:44.888 line:88%
+<v Maya>certification and adds it to a career</v>
+
+00:01:44.888 --> 00:01:46.329 line:88%
+<v Maya>plan. No applied work</v>
+
+00:01:46.329 --> 00:01:46.900 line:88%
 <v Maya>changes.</v>
 
-00:01:47.250 --> 00:01:49.500
+00:01:47.250 --> 00:01:49.500 line:88%
 <v Maya>What completes the demonstration?</v>
 
-00:01:54.000 --> 00:02:01.818
-<v Rowan>Rowan: Add a relevant design or operations task with a reviewer, pass criteria, feedback and an improvement</v>
+00:01:54.000 --> 00:01:57.500 line:88%
+<v Rowan>Rowan: Add a relevant design or operations task</v>
 
-00:02:01.818 --> 00:02:02.600
+00:01:57.500 --> 00:02:00.478 line:88%
+<v Rowan>with a reviewer, pass criteria, feedback</v>
+
+00:02:00.478 --> 00:02:01.818 line:88%
+<v Rowan>and an improvement</v>
+
+00:02:01.818 --> 00:02:02.600 line:88%
 <v Rowan>iteration.</v>
 
-00:02:02.950 --> 00:02:07.375
-<v Maya>Maya: Access to real infrastructure is unavailable. What can be done?</v>
+00:02:02.950 --> 00:02:05.423 line:88%
+<v Maya>Maya: Access to real infrastructure is</v>
 
-00:02:07.725 --> 00:02:15.325
-<v Rowan>Rowan: Use a synthetic lab or tabletop with defined mechanisms, observable evidence and scoped constraints.</v>
+00:02:05.423 --> 00:02:07.375 line:88%
+<v Maya>unavailable. What can be done?</v>
 
-00:02:15.675 --> 00:02:21.275
-<v Rowan>Competency combines technical judgment, decision quality and influence.</v>
+00:02:07.725 --> 00:02:10.837 line:88%
+<v Rowan>Rowan: Use a synthetic lab or tabletop with</v>
 
-00:02:21.625 --> 00:02:27.975
-<v Maya>Maya: Choose one target capability, work sample, feedback owner, and result that will show improvement.</v>
+00:02:10.837 --> 00:02:13.950 line:88%
+<v Rowan>defined mechanisms, observable evidence and</v>
+
+00:02:13.950 --> 00:02:15.325 line:88%
+<v Rowan>scoped constraints.</v>
+
+00:02:15.675 --> 00:02:19.515 line:88%
+<v Rowan>Competency combines technical judgment, decision</v>
+
+00:02:19.515 --> 00:02:21.275 line:88%
+<v Rowan>quality and influence.</v>
+
+00:02:21.625 --> 00:02:24.643 line:88%
+<v Maya>Maya: Choose one target capability, work sample,</v>
+
+00:02:24.643 --> 00:02:26.592 line:88%
+<v Maya>feedback owner, and result that</v>
+
+00:02:26.592 --> 00:02:27.975 line:88%
+<v Maya>will show improvement.</v>

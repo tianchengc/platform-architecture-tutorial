@@ -1,91 +1,196 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.825
-<v Maya>Maya: Use likelihood and impact to reason about exposure.</v>
+00:00:00.000 --> 00:00:02.322 line:88%
+<v Maya>Maya: Use likelihood and impact to</v>
 
-00:00:04.175 --> 00:00:11.811
-<v Rowan>Rowan: A high score that fails to name an event, accountable owner or evidence needed for a decision is hard to</v>
+00:00:02.322 --> 00:00:03.825 line:88%
+<v Maya>reason about exposure.</v>
 
-00:00:11.811 --> 00:00:12.325
+00:00:04.175 --> 00:00:07.538 line:88%
+<v Rowan>Rowan: A high score that fails to name an event,</v>
+
+00:00:07.538 --> 00:00:10.480 line:88%
+<v Rowan>accountable owner or evidence needed for a</v>
+
+00:00:10.480 --> 00:00:11.811 line:88%
+<v Rowan>decision is hard to</v>
+
+00:00:11.811 --> 00:00:12.325 line:88%
 <v Rowan>act on.</v>
 
-00:00:12.675 --> 00:00:19.200
-<v Rowan>Risk statement. A concise description of cause or condition, event and consequence.</v>
+00:00:12.675 --> 00:00:16.335 line:88%
+<v Rowan>Risk statement. A concise description of cause</v>
 
-00:00:19.550 --> 00:00:26.891
-<v Rowan>Write the scenario and the exposure window, then choose impact and likelihood criteria agreed by the</v>
+00:00:16.335 --> 00:00:19.200 line:88%
+<v Rowan>or condition, event and consequence.</v>
 
-00:00:26.891 --> 00:00:34.525
-<v Rowan>organisation. Record assumptions and uncertainty. Name existing controls and collect evidence to support</v>
+00:00:19.550 --> 00:00:23.145 line:88%
+<v Rowan>Write the scenario and the exposure window, then</v>
 
-00:00:34.525 --> 00:00:37.975
+00:00:23.145 --> 00:00:25.243 line:88%
+<v Rowan>choose impact and likelihood</v>
+
+00:00:25.243 --> 00:00:26.891 line:88%
+<v Rowan>criteria agreed by the</v>
+
+00:00:26.891 --> 00:00:29.585 line:88%
+<v Rowan>organisation. Record assumptions and</v>
+
+00:00:29.585 --> 00:00:33.103 line:88%
+<v Rowan>uncertainty. Name existing controls and collect</v>
+
+00:00:33.103 --> 00:00:34.525 line:88%
+<v Rowan>evidence to support</v>
+
+00:00:34.525 --> 00:00:37.975 line:88%
 <v Rowan>any reduced score. Assign an owner, next action</v>
 
-00:00:37.975 --> 00:00:39.850
+00:00:37.975 --> 00:00:39.850 line:88%
 <v Rowan>and review date.</v>
 
-00:00:40.200 --> 00:00:47.833
-<v Rowan>When using an ordinal matrix, state the organisation’s labels and use them for prioritisation, not</v>
+00:00:40.200 --> 00:00:43.301 line:88%
+<v Rowan>When using an ordinal matrix, state the</v>
 
-00:00:47.833 --> 00:00:49.625
+00:00:43.301 --> 00:00:46.323 line:88%
+<v Rowan>organisation’s labels and use them for</v>
+
+00:00:46.323 --> 00:00:47.833 line:88%
+<v Rowan>prioritisation, not</v>
+
+00:00:47.833 --> 00:00:49.625 line:88%
 <v Rowan>mathematical precision.</v>
 
-00:00:49.975 --> 00:00:53.525
-<v Maya>Maya: How would you make two teams comparable in the risk register?</v>
+00:00:49.975 --> 00:00:52.557 line:88%
+<v Maya>Maya: How would you make two teams comparable in</v>
 
-00:00:53.875 --> 00:01:00.905
-<v Rowan>Rowan: Ordinal risk matrix. Helps teams triage using a common scale. Here's the trade-off. Labels and</v>
+00:00:52.557 --> 00:00:53.525 line:88%
+<v Maya>the risk register?</v>
 
-00:01:00.905 --> 00:01:08.385
-<v Rowan>thresholds are subjective and can hide differences within a band. When does it fit? The organisation</v>
+00:00:53.875 --> 00:00:57.142 line:88%
+<v Rowan>Rowan: Ordinal risk matrix. Helps teams triage</v>
 
-00:01:08.385 --> 00:01:11.825
+00:00:57.142 --> 00:00:59.414 line:88%
+<v Rowan>using a common scale. Here's the</v>
+
+00:00:59.414 --> 00:01:00.905 line:88%
+<v Rowan>trade-off. Labels and</v>
+
+00:01:00.905 --> 00:01:03.806 line:88%
+<v Rowan>thresholds are subjective and can hide</v>
+
+00:01:03.806 --> 00:01:06.782 line:88%
+<v Rowan>differences within a band. When does it</v>
+
+00:01:06.782 --> 00:01:08.385 line:88%
+<v Rowan>fit? The organisation</v>
+
+00:01:08.385 --> 00:01:11.825 line:88%
 <v Rowan>needs a simple consistent prioritisation rule.</v>
 
-00:01:12.175 --> 00:01:19.698
-<v Rowan>Scenario ranges with explicit assumptions. Shows how uncertain duration and impact affect a decision.</v>
+00:01:12.175 --> 00:01:15.823 line:88%
+<v Rowan>Scenario ranges with explicit assumptions. Shows</v>
 
-00:01:19.698 --> 00:01:26.849
-<v Rowan>Here's the trade-off. Requires more data and regular refresh. When does it fit? An investment or</v>
+00:01:15.823 --> 00:01:18.330 line:88%
+<v Rowan>how uncertain duration and impact</v>
 
-00:01:26.849 --> 00:01:30.275
+00:01:18.330 --> 00:01:19.698 line:88%
+<v Rowan>affect a decision.</v>
+
+00:01:19.698 --> 00:01:23.045 line:88%
+<v Rowan>Here's the trade-off. Requires more data and</v>
+
+00:01:23.045 --> 00:01:25.251 line:88%
+<v Rowan>regular refresh. When does it</v>
+
+00:01:25.251 --> 00:01:26.849 line:88%
+<v Rowan>fit? An investment or</v>
+
+00:01:26.849 --> 00:01:30.275 line:88%
 <v Rowan>acceptance depends on significant uncertainty.</v>
 
-00:01:30.625 --> 00:01:38.638
-<v Rowan>Alder records the risk that a stale supplier entitlement exposes restricted diagnostics after contract</v>
+00:01:30.625 --> 00:01:34.151 line:88%
+<v Rowan>Alder records the risk that a stale supplier</v>
 
-00:01:38.638 --> 00:01:46.729
-<v Rowan>handoff. Its illustrative matrix rates likelihood 4 and impact 4 before controls. A tightly scoped role</v>
+00:01:34.151 --> 00:01:36.555 line:88%
+<v Rowan>entitlement exposes restricted</v>
 
-00:01:46.729 --> 00:01:50.500
+00:01:36.555 --> 00:01:38.638 line:88%
+<v Rowan>diagnostics after contract</v>
+
+00:01:38.638 --> 00:01:41.682 line:88%
+<v Rowan>handoff. Its illustrative matrix rates</v>
+
+00:01:41.682 --> 00:01:45.207 line:88%
+<v Rowan>likelihood 4 and impact 4 before controls. A</v>
+
+00:01:45.207 --> 00:01:46.729 line:88%
+<v Rowan>tightly scoped role</v>
+
+00:01:46.729 --> 00:01:50.500 line:88%
 <v Rowan>and one passing removal exercise support a lower</v>
 
-00:01:50.500 --> 00:01:55.800
-<v Rowan>likelihood estimate of 2. Impact stays 4 if the path fails.</v>
+00:01:50.500 --> 00:01:54.155 line:88%
+<v Rowan>likelihood estimate of 2. Impact stays 4</v>
 
-00:01:56.350 --> 00:02:00.825
-<v Maya>Maya: The register says “Azure risk high” and gives no owner or event.</v>
+00:01:54.155 --> 00:01:55.800 line:88%
+<v Rowan>if the path fails.</v>
 
-00:02:01.175 --> 00:02:05.775
-<v Maya>What would you ask before authorising a funding or acceptance decision?</v>
+00:01:56.350 --> 00:01:59.268 line:88%
+<v Maya>Maya: The register says “Azure risk high” and</v>
 
-00:02:10.275 --> 00:02:17.264
-<v Rowan>Rowan: Ask which actor or event, which resource, which assumption and which consequence. Write the action,</v>
+00:01:59.268 --> 00:02:00.825 line:88%
+<v Maya>gives no owner or event.</v>
 
-00:02:17.264 --> 00:02:21.500
-<v Rowan>owner and way to observe whether the proposed control works.</v>
+00:02:01.175 --> 00:02:04.264 line:88%
+<v Maya>What would you ask before authorising a funding</v>
 
-00:02:21.850 --> 00:02:28.210
-<v Maya>Maya: A vendor reports fewer incidents but coverage of the monitoring system is unknown. What should be</v>
+00:02:04.264 --> 00:02:05.775 line:88%
+<v Maya>or acceptance decision?</v>
 
-00:02:28.210 --> 00:02:28.800
+00:02:10.275 --> 00:02:13.501 line:88%
+<v Rowan>Rowan: Ask which actor or event, which resource,</v>
+
+00:02:13.501 --> 00:02:15.248 line:88%
+<v Rowan>which assumption and which</v>
+
+00:02:15.248 --> 00:02:17.264 line:88%
+<v Rowan>consequence. Write the action,</v>
+
+00:02:17.264 --> 00:02:19.849 line:88%
+<v Rowan>owner and way to observe whether the</v>
+
+00:02:19.849 --> 00:02:21.500 line:88%
+<v Rowan>proposed control works.</v>
+
+00:02:21.850 --> 00:02:24.495 line:88%
+<v Maya>Maya: A vendor reports fewer incidents but</v>
+
+00:02:24.495 --> 00:02:26.762 line:88%
+<v Maya>coverage of the monitoring system is</v>
+
+00:02:26.762 --> 00:02:28.210 line:88%
+<v Maya>unknown. What should be</v>
+
+00:02:28.210 --> 00:02:28.800 line:88%
 <v Maya>recorded?</v>
 
-00:02:29.150 --> 00:02:36.750
-<v Rowan>Rowan: Treat the improvement as uncertain, record the evidence coverage gap and request defined observations.</v>
+00:02:29.150 --> 00:02:32.133 line:88%
+<v Rowan>Rowan: Treat the improvement as uncertain,</v>
 
-00:02:37.100 --> 00:02:42.300
-<v Rowan>Describe a threat event and its business effect before estimating risk.</v>
+00:02:32.133 --> 00:02:35.258 line:88%
+<v Rowan>record the evidence coverage gap and request</v>
 
-00:02:42.650 --> 00:02:48.850
-<v Maya>Maya: Turn a vague concern into a scenario, baseline, residual exposure and decision owner.</v>
+00:02:35.258 --> 00:02:36.750 line:88%
+<v Rowan>defined observations.</v>
+
+00:02:37.100 --> 00:02:40.591 line:88%
+<v Rowan>Describe a threat event and its business effect</v>
+
+00:02:40.591 --> 00:02:42.300 line:88%
+<v Rowan>before estimating risk.</v>
+
+00:02:42.650 --> 00:02:45.612 line:88%
+<v Maya>Maya: Turn a vague concern into a scenario,</v>
+
+00:02:45.612 --> 00:02:48.850 line:88%
+<v Maya>baseline, residual exposure and decision owner.</v>

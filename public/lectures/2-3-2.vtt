@@ -1,91 +1,202 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.425
-<v Maya>Maya: Compare realistic options, total cost and uncertainty over the same horizon.</v>
+00:00:00.000 --> 00:00:03.148 line:88%
+<v Maya>Maya: Compare realistic options, total cost and</v>
 
-00:00:05.775 --> 00:00:13.476
-<v Rowan>Rowan: An exact-looking number can hide the actual commercial exposure and miss staff capacity or parallel-run</v>
+00:00:03.148 --> 00:00:05.425 line:88%
+<v Maya>uncertainty over the same horizon.</v>
 
-00:00:13.476 --> 00:00:13.850
+00:00:05.775 --> 00:00:08.841 line:88%
+<v Rowan>Rowan: An exact-looking number can hide the</v>
+
+00:00:08.841 --> 00:00:11.765 line:88%
+<v Rowan>actual commercial exposure and miss staff</v>
+
+00:00:11.765 --> 00:00:13.476 line:88%
+<v Rowan>capacity or parallel-run</v>
+
+00:00:13.476 --> 00:00:13.850 line:88%
 <v Rowan>cost.</v>
 
-00:00:14.200 --> 00:00:22.251
-<v Rowan>Investment case. A decision document comparing outcomes, options, economics, feasibility and execution</v>
+00:00:14.200 --> 00:00:17.904 line:88%
+<v Rowan>Investment case. A decision document comparing</v>
 
-00:00:22.251 --> 00:00:22.725
+00:00:17.904 --> 00:00:20.239 line:88%
+<v Rowan>outcomes, options, economics,</v>
+
+00:00:20.239 --> 00:00:22.251 line:88%
+<v Rowan>feasibility and execution</v>
+
+00:00:22.251 --> 00:00:22.725 line:88%
 <v Rowan>risks.</v>
 
-00:00:23.075 --> 00:00:30.927
-<v Rowan>Estimate work packages and recurring operations using ranges and evidence. Keep commonly shared costs or</v>
+00:00:23.075 --> 00:00:26.693 line:88%
+<v Rowan>Estimate work packages and recurring operations</v>
 
-00:00:30.927 --> 00:00:38.703
-<v Rowan>benefits comparable. State inclusion and exclusion of overlap, contingency and optional work. Compare a</v>
+00:00:26.693 --> 00:00:29.079 line:88%
+<v Rowan>using ranges and evidence. Keep</v>
 
-00:00:38.703 --> 00:00:42.100
+00:00:29.079 --> 00:00:30.927 line:88%
+<v Rowan>commonly shared costs or</v>
+
+00:00:30.927 --> 00:00:34.006 line:88%
+<v Rowan>benefits comparable. State inclusion and</v>
+
+00:00:34.006 --> 00:00:36.855 line:88%
+<v Rowan>exclusion of overlap, contingency and</v>
+
+00:00:36.855 --> 00:00:38.703 line:88%
+<v Rowan>optional work. Compare a</v>
+
+00:00:38.703 --> 00:00:42.100 line:88%
 <v Rowan>few demand and delay scenarios, and request a</v>
 
-00:00:42.100 --> 00:00:47.575
-<v Rowan>specific funding and scope decision with an expiration or evidence point.</v>
+00:00:42.100 --> 00:00:45.370 line:88%
+<v Rowan>specific funding and scope decision with an</v>
 
-00:00:47.925 --> 00:00:52.000
-<v Maya>Maya: How would you present an option with high benefit uncertainty?</v>
+00:00:45.370 --> 00:00:47.575 line:88%
+<v Rowan>expiration or evidence point.</v>
 
-00:00:52.350 --> 00:00:59.774
-<v Rowan>Rowan: Point estimate with bounded scope. Simple to communicate and fund. Here's the trade-off. Hides variation</v>
+00:00:47.925 --> 00:00:50.784 line:88%
+<v Maya>Maya: How would you present an option with high</v>
 
-00:00:59.774 --> 00:01:05.200
-<v Rowan>if assumptions drift. When does it fit? When quantities and rates are known.</v>
+00:00:50.784 --> 00:00:52.000 line:88%
+<v Maya>benefit uncertainty?</v>
 
-00:01:05.550 --> 00:01:13.362
-<v Rowan>Range with explicit drivers. Shows uncertainties leadership can investigate. Here's the trade-off. Needs</v>
+00:00:52.350 --> 00:00:55.619 line:88%
+<v Rowan>Rowan: Point estimate with bounded scope. Simple</v>
 
-00:01:13.362 --> 00:01:20.874
-<v Rowan>scenario discipline and explanation. When does it fit? When suppliers, volumes or migration duration</v>
+00:00:55.619 --> 00:00:58.003 line:88%
+<v Rowan>to communicate and fund. Here's the</v>
 
-00:01:20.874 --> 00:01:21.250
+00:00:58.003 --> 00:00:59.774 line:88%
+<v Rowan>trade-off. Hides variation</v>
+
+00:00:59.774 --> 00:01:02.957 line:88%
+<v Rowan>if assumptions drift. When does it fit? When</v>
+
+00:01:02.957 --> 00:01:05.200 line:88%
+<v Rowan>quantities and rates are known.</v>
+
+00:01:05.550 --> 00:01:09.226 line:88%
+<v Rowan>Range with explicit drivers. Shows uncertainties</v>
+
+00:01:09.226 --> 00:01:11.831 line:88%
+<v Rowan>leadership can investigate. Here's</v>
+
+00:01:11.831 --> 00:01:13.362 line:88%
+<v Rowan>the trade-off. Needs</v>
+
+00:01:13.362 --> 00:01:16.888 line:88%
+<v Rowan>scenario discipline and explanation. When does</v>
+
+00:01:16.888 --> 00:01:19.495 line:88%
+<v Rowan>it fit? When suppliers, volumes or</v>
+
+00:01:19.495 --> 00:01:20.874 line:88%
+<v Rowan>migration duration</v>
+
+00:01:20.874 --> 00:01:21.250 line:88%
 <v Rowan>vary.</v>
 
-00:01:21.600 --> 00:01:32.278
-<v Rowan>Synthetic three-year without discounting options: maintain current at $25k initial and $50k/year =</v>
+00:01:21.600 --> 00:01:26.049 line:88%
+<v Rowan>Synthetic three-year without discounting</v>
 
-00:01:32.278 --> 00:01:43.502
-<v Rowan>$175k. Phased refresh at $70k initial and $34k/year = $172k, including planned overlap in initial cost.</v>
+00:01:26.049 --> 00:01:29.720 line:88%
+<v Rowan>options: maintain current at $25k</v>
 
-00:01:43.502 --> 00:01:48.950
-<v Rowan>An additional $15k of overlap makes refresh $187k.</v>
+00:01:29.720 --> 00:01:32.279 line:88%
+<v Rowan>initial and $50k/year =</v>
 
-00:01:48.950 --> 00:01:57.777
-<v Rowan>Refresh also removes an unsupported device exposure. Request a $15k pilot tranche included within the</v>
+00:01:32.279 --> 00:01:36.834 line:88%
+<v Rowan>$175k. Phased refresh at $70k initial and</v>
 
-00:01:57.777 --> 00:01:59.000
+00:01:36.834 --> 00:01:40.835 line:88%
+<v Rowan>$34k/year = $172k, including planned</v>
+
+00:01:40.835 --> 00:01:43.502 line:88%
+<v Rowan>overlap in initial cost.</v>
+
+00:01:43.502 --> 00:01:46.726 line:88%
+<v Rowan>An additional $15k of overlap</v>
+
+00:01:46.726 --> 00:01:48.950 line:88%
+<v Rowan>makes refresh $187k.</v>
+
+00:01:48.950 --> 00:01:52.695 line:88%
+<v Rowan>Refresh also removes an unsupported device</v>
+
+00:01:52.695 --> 00:01:56.083 line:88%
+<v Rowan>exposure. Request a $15k pilot tranche</v>
+
+00:01:56.083 --> 00:01:57.777 line:88%
+<v Rowan>included within the</v>
+
+00:01:57.777 --> 00:01:59.000 line:88%
 <v Rowan>$70k estimate.</v>
 
-00:01:59.550 --> 00:02:05.325
-<v Maya>Maya: A deck recommends refresh because year-one spend is lower after excluding support.</v>
+00:01:59.550 --> 00:02:02.736 line:88%
+<v Maya>Maya: A deck recommends refresh because year-one</v>
 
-00:02:05.675 --> 00:02:11.934
-<v Maya>What would you do? Reconcile a common cost boundary and check assumptions for overlap, training,</v>
+00:02:02.736 --> 00:02:05.325 line:88%
+<v Maya>spend is lower after excluding support.</v>
 
-00:02:11.934 --> 00:02:13.825
-<v Maya>licensing and retained staff.</v>
+00:02:05.675 --> 00:02:07.979 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:18.325 --> 00:02:25.286
-<v Rowan>Rowan: Present the ranking with and without the extra overlap and separately show risk reduction that is not</v>
+00:02:07.979 --> 00:02:09.057 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:25.286 --> 00:02:25.975
+00:02:13.557 --> 00:02:16.172 line:88%
+<v Rowan>Rowan: Reconcile a common cost boundary and</v>
+
+00:02:16.172 --> 00:02:18.604 line:88%
+<v Rowan>check assumptions for overlap, training,</v>
+
+00:02:18.604 --> 00:02:19.942 line:88%
+<v Rowan>licensing and retained</v>
+
+00:02:19.942 --> 00:02:20.325 line:88%
+<v Rowan>staff.</v>
+
+00:02:20.675 --> 00:02:23.909 line:88%
+<v Rowan>Present the ranking with and without the extra</v>
+
+00:02:23.909 --> 00:02:26.159 line:88%
+<v Rowan>overlap and separately show risk</v>
+
+00:02:26.159 --> 00:02:27.636 line:88%
+<v Rowan>reduction that is not</v>
+
+00:02:27.636 --> 00:02:28.325 line:88%
 <v Rowan>monetised.</v>
 
-00:02:26.325 --> 00:02:30.125
-<v Maya>Maya: What can you claim about a $3k base-case difference?</v>
+00:02:28.675 --> 00:02:31.075 line:88%
+<v Maya>Maya: What can you claim about a $3k</v>
 
-00:02:30.475 --> 00:02:38.225
-<v Rowan>Rowan: It is smaller than the tested overlap uncertainty. Other decision criteria and better evidence matter.</v>
+00:02:31.075 --> 00:02:32.475 line:88%
+<v Maya>base-case difference?</v>
 
-00:02:38.575 --> 00:02:41.475
+00:02:32.825 --> 00:02:36.012 line:88%
+<v Rowan>Rowan: It is smaller than the tested overlap</v>
+
+00:02:36.012 --> 00:02:38.909 line:88%
+<v Rowan>uncertainty. Other decision criteria and</v>
+
+00:02:38.909 --> 00:02:40.575 line:88%
+<v Rowan>better evidence matter.</v>
+
+00:02:40.925 --> 00:02:43.825 line:88%
 <v Rowan>Include a maintain-current baseline.</v>
 
-00:02:41.825 --> 00:02:48.140
-<v Maya>Maya: In one minute, give a decision request and name the assumption most likely to reverse the cost-only</v>
+00:02:44.175 --> 00:02:47.118 line:88%
+<v Maya>Maya: In one minute, give a decision request and</v>
 
-00:02:48.140 --> 00:02:48.650
+00:02:47.118 --> 00:02:49.202 line:88%
+<v Maya>name the assumption most likely to</v>
+
+00:02:49.202 --> 00:02:50.490 line:88%
+<v Maya>reverse the cost-only</v>
+
+00:02:50.490 --> 00:02:51.000 line:88%
 <v Maya>ranking.</v>

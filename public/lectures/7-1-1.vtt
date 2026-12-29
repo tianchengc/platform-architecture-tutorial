@@ -1,76 +1,172 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.875
-<v Maya>Maya: Follow the artifacts and decision owners from discovery to operations.</v>
+00:00:00.000 --> 00:00:02.990 line:88%
+<v Maya>Maya: Follow the artifacts and decision owners</v>
 
-00:00:05.225 --> 00:00:12.275
-<v Rowan>Rowan: A plan can look complete while relying on an assumption no one is responsible for validating.</v>
+00:00:02.990 --> 00:00:04.875 line:88%
+<v Maya>from discovery to operations.</v>
 
-00:00:12.625 --> 00:00:17.850
-<v Rowan>Entry criterion. A prerequisite that makes the next stage meaningful.</v>
+00:00:05.225 --> 00:00:08.678 line:88%
+<v Rowan>Rowan: A plan can look complete while relying on</v>
 
-00:00:18.200 --> 00:00:25.541
-<v Rowan>Discovery captures user journeys and estate dependencies. Scope turns the outcomes into constraints,</v>
+00:00:08.678 --> 00:00:10.333 line:88%
+<v Rowan>an assumption no one is</v>
 
-00:00:25.541 --> 00:00:32.956
-<v Rowan>dates and exclusions. Design records the chosen topology and non-functional requirements. Engineering</v>
+00:00:10.333 --> 00:00:12.275 line:88%
+<v Rowan>responsible for validating.</v>
 
-00:00:32.956 --> 00:00:36.700
-<v Rowan>builds it and a named test owner collects evidence.</v>
+00:00:12.625 --> 00:00:16.160 line:88%
+<v Rowan>Entry criterion. A prerequisite that makes the</v>
 
-00:00:37.050 --> 00:00:44.630
-<v Rowan>A delegated authority decides whether to cut over. Operations owns running the service and reporting</v>
+00:00:16.160 --> 00:00:17.850 line:88%
+<v Rowan>next stage meaningful.</v>
 
-00:00:44.630 --> 00:00:51.300
-<v Rowan>actual outcomes. Stages can overlap if pending decisions and assumptions remain visible.</v>
+00:00:18.200 --> 00:00:21.421 line:88%
+<v Rowan>Discovery captures user journeys and estate</v>
 
-00:00:51.650 --> 00:00:54.200
+00:00:21.421 --> 00:00:23.594 line:88%
+<v Rowan>dependencies. Scope turns the</v>
+
+00:00:23.594 --> 00:00:25.541 line:88%
+<v Rowan>outcomes into constraints,</v>
+
+00:00:25.541 --> 00:00:29.061 line:88%
+<v Rowan>dates and exclusions. Design records the chosen</v>
+
+00:00:29.061 --> 00:00:31.084 line:88%
+<v Rowan>topology and non-functional</v>
+
+00:00:31.084 --> 00:00:32.956 line:88%
+<v Rowan>requirements. Engineering</v>
+
+00:00:32.956 --> 00:00:35.352 line:88%
+<v Rowan>builds it and a named test owner</v>
+
+00:00:35.352 --> 00:00:36.700 line:88%
+<v Rowan>collects evidence.</v>
+
+00:00:37.050 --> 00:00:40.453 line:88%
+<v Rowan>A delegated authority decides whether to cut</v>
+
+00:00:40.453 --> 00:00:43.006 line:88%
+<v Rowan>over. Operations owns running the</v>
+
+00:00:43.006 --> 00:00:44.630 line:88%
+<v Rowan>service and reporting</v>
+
+00:00:44.630 --> 00:00:48.157 line:88%
+<v Rowan>actual outcomes. Stages can overlap if pending</v>
+
+00:00:48.157 --> 00:00:51.300 line:88%
+<v Rowan>decisions and assumptions remain visible.</v>
+
+00:00:51.650 --> 00:00:54.200 line:88%
 <v Maya>Maya: How can phases overlap safely?</v>
 
-00:00:54.550 --> 00:01:02.018
-<v Rowan>Rowan: Staged handoffs. Visible decision and acceptance boundaries. Here's the trade-off. Waiting queues can</v>
+00:00:54.550 --> 00:00:57.650 line:88%
+<v Rowan>Rowan: Staged handoffs. Visible decision and</v>
 
-00:01:02.018 --> 00:01:08.450
-<v Rowan>add elapsed time. When does it fit? Third-party windows or irreversible changes matter.</v>
+00:00:57.650 --> 00:01:00.749 line:88%
+<v Rowan>acceptance boundaries. Here's the trade-off.</v>
 
-00:01:08.800 --> 00:01:16.408
-<v Rowan>Small overlapping slices. Changes receive earlier feedback. Here's the trade-off. Assumptions can spread</v>
+00:01:00.749 --> 00:01:02.018 line:88%
+<v Rowan>Waiting queues can</v>
 
-00:01:16.408 --> 00:01:23.650
-<v Rowan>across slices without ownership. When does it fit? Reversible work and fast feedback are available.</v>
+00:01:02.018 --> 00:01:05.533 line:88%
+<v Rowan>add elapsed time. When does it fit? Third-party</v>
 
-00:01:24.000 --> 00:01:30.799
-<v Rowan>Alder’s branch owner sets the intake target, the delivery lead confirms the outage budget, and the</v>
+00:01:05.533 --> 00:01:08.450 line:88%
+<v Rowan>windows or irreversible changes matter.</v>
 
-00:01:30.799 --> 00:01:37.945
-<v Rowan>architect publishes the routing and identity assumptions. Engineering and service owners test retrieval</v>
+00:01:08.800 --> 00:01:11.858 line:88%
+<v Rowan>Small overlapping slices. Changes receive</v>
 
-00:01:37.945 --> 00:01:41.275
+00:01:11.858 --> 00:01:14.767 line:88%
+<v Rowan>earlier feedback. Here's the trade-off.</v>
+
+00:01:14.767 --> 00:01:16.408 line:88%
+<v Rowan>Assumptions can spread</v>
+
+00:01:16.408 --> 00:01:19.768 line:88%
+<v Rowan>across slices without ownership. When does it</v>
+
+00:01:19.768 --> 00:01:21.933 line:88%
+<v Rowan>fit? Reversible work and fast</v>
+
+00:01:21.933 --> 00:01:23.650 line:88%
+<v Rowan>feedback are available.</v>
+
+00:01:24.000 --> 00:01:27.399 line:88%
+<v Rowan>Alder’s branch owner sets the intake target, the</v>
+
+00:01:27.399 --> 00:01:29.241 line:88%
+<v Rowan>delivery lead confirms the</v>
+
+00:01:29.241 --> 00:01:30.799 line:88%
+<v Rowan>outage budget, and the</v>
+
+00:01:30.799 --> 00:01:33.912 line:88%
+<v Rowan>architect publishes the routing and identity</v>
+
+00:01:33.912 --> 00:01:36.459 line:88%
+<v Rowan>assumptions. Engineering and service</v>
+
+00:01:36.459 --> 00:01:37.945 line:88%
+<v Rowan>owners test retrieval</v>
+
+00:01:37.945 --> 00:01:41.275 line:88%
 <v Rowan>from a branch. The change authority signs the go</v>
 
-00:01:41.275 --> 00:01:45.850
-<v Rowan>decision and operations owns the result after handoff.</v>
+00:01:41.275 --> 00:01:44.037 line:88%
+<v Rowan>decision and operations owns the</v>
 
-00:01:46.400 --> 00:01:51.125
-<v Maya>Maya: Engineers assume the platform team owns the scheduled transfer job.</v>
+00:01:44.037 --> 00:01:45.850 line:88%
+<v Rowan>result after handoff.</v>
 
-00:01:51.475 --> 00:01:53.725
+00:01:46.400 --> 00:01:49.353 line:88%
+<v Maya>Maya: Engineers assume the platform team owns</v>
+
+00:01:49.353 --> 00:01:51.125 line:88%
+<v Maya>the scheduled transfer job.</v>
+
+00:01:51.475 --> 00:01:53.725 line:88%
 <v Maya>What is missing before testing?</v>
 
-00:01:58.225 --> 00:02:05.684
-<v Rowan>Rowan: Find the actual owner and confirm support, scheduling, failure observation and an evidence artifact</v>
+00:01:58.225 --> 00:02:01.094 line:88%
+<v Rowan>Rowan: Find the actual owner and confirm</v>
 
-00:02:05.684 --> 00:02:09.075
+00:02:01.094 --> 00:02:04.250 line:88%
+<v Rowan>support, scheduling, failure observation and</v>
+
+00:02:04.250 --> 00:02:05.684 line:88%
+<v Rowan>an evidence artifact</v>
+
+00:02:05.684 --> 00:02:09.075 line:88%
 <v Rowan>before you treat the dependency as satisfied.</v>
 
-00:02:09.425 --> 00:02:14.125
-<v Maya>Maya: Two teams assume the other receives alerts. What should the plan contain?</v>
+00:02:09.425 --> 00:02:11.896 line:88%
+<v Maya>Maya: Two teams assume the other receives</v>
 
-00:02:14.475 --> 00:02:20.125
-<v Rowan>Rowan: One named operational owner and evidence from a test page with escalation.</v>
+00:02:11.896 --> 00:02:14.125 line:88%
+<v Maya>alerts. What should the plan contain?</v>
 
-00:02:20.475 --> 00:02:24.850
-<v Rowan>The service owner supplies the business outcome and constraints.</v>
+00:02:14.475 --> 00:02:17.794 line:88%
+<v Rowan>Rowan: One named operational owner and evidence</v>
 
-00:02:25.200 --> 00:02:31.800
-<v Maya>Maya: Retell the lifecycle using the outgoing decision, owner, and next receiving team at three handoffs.</v>
+00:02:17.794 --> 00:02:20.125 line:88%
+<v Rowan>from a test page with escalation.</v>
+
+00:02:20.475 --> 00:02:23.183 line:88%
+<v Rowan>The service owner supplies the business</v>
+
+00:02:23.183 --> 00:02:24.850 line:88%
+<v Rowan>outcome and constraints.</v>
+
+00:02:25.200 --> 00:02:28.083 line:88%
+<v Maya>Maya: Retell the lifecycle using the outgoing</v>
+
+00:02:28.083 --> 00:02:30.647 line:88%
+<v Maya>decision, owner, and next receiving team</v>
+
+00:02:30.647 --> 00:02:31.800 line:88%
+<v Maya>at three handoffs.</v>

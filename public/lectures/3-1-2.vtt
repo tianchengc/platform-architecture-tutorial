@@ -1,91 +1,202 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.975
+00:00:00.000 --> 00:00:02.975 line:88%
 <v Maya>Maya: Find a bottleneck before buying capacity.</v>
 
-00:00:03.325 --> 00:00:11.375
-<v Rowan>Rowan: A larger VM can leave a storage queue untouched. A sizing change must move the metric that justified it.</v>
+00:00:03.325 --> 00:00:06.575 line:88%
+<v Rowan>Rowan: A larger VM can leave a storage queue</v>
 
-00:00:11.725 --> 00:00:20.625
-<v Rowan>p95 latency. The value at or below which 95 percent of observations fall over a stated interval.</v>
+00:00:06.575 --> 00:00:10.046 line:88%
+<v Rowan>untouched. A sizing change must move the metric</v>
 
-00:00:20.975 --> 00:00:29.094
-<v Rowan>Capture demand, p95 latency and errors over the same time window. Inspect saturation at the tier where</v>
+00:00:10.046 --> 00:00:11.375 line:88%
+<v Rowan>that justified it.</v>
 
-00:00:29.094 --> 00:00:36.895
-<v Rowan>latency accumulates. Sustained runnable guest work and host CPU scheduling delay suggest a compute</v>
+00:00:11.725 --> 00:00:15.796 line:88%
+<v Rowan>p95 latency. The value at or below which 95</v>
 
-00:00:36.895 --> 00:00:40.875
-<v Rowan>constraint. Paging or allocation failures indicate</v>
+00:00:15.796 --> 00:00:18.921 line:88%
+<v Rowan>percent of observations fall over</v>
 
-00:00:40.875 --> 00:00:42.750
+00:00:18.921 --> 00:00:20.625 line:88%
+<v Rowan>a stated interval.</v>
+
+00:00:20.975 --> 00:00:24.791 line:88%
+<v Rowan>Capture demand, p95 latency and errors over the</v>
+
+00:00:24.791 --> 00:00:26.821 line:88%
+<v Rowan>same time window. Inspect</v>
+
+00:00:26.821 --> 00:00:29.094 line:88%
+<v Rowan>saturation at the tier where</v>
+
+00:00:29.094 --> 00:00:32.751 line:88%
+<v Rowan>latency accumulates. Sustained runnable guest</v>
+
+00:00:32.751 --> 00:00:35.026 line:88%
+<v Rowan>work and host CPU scheduling</v>
+
+00:00:35.026 --> 00:00:36.895 line:88%
+<v Rowan>delay suggest a compute</v>
+
+00:00:36.895 --> 00:00:38.601 line:88%
+<v Rowan>constraint. Paging or</v>
+
+00:00:38.601 --> 00:00:40.875 line:88%
+<v Rowan>allocation failures indicate</v>
+
+00:00:40.875 --> 00:00:42.750 line:88%
 <v Rowan>memory pressure.</v>
 
-00:00:43.100 --> 00:00:51.040
-<v Rowan>Compare storage latency, queue depth, operation sizes and host versus storage throughput limits before</v>
+00:00:43.100 --> 00:00:46.832 line:88%
+<v Rowan>Compare storage latency, queue depth, operation</v>
 
-00:00:51.040 --> 00:00:52.675
+00:00:46.832 --> 00:00:49.135 line:88%
+<v Rowan>sizes and host versus storage</v>
+
+00:00:49.135 --> 00:00:51.040 line:88%
+<v Rowan>throughput limits before</v>
+
+00:00:51.040 --> 00:00:52.675 line:88%
 <v Rowan>scaling a disk or VM.</v>
 
-00:00:53.025 --> 00:00:55.425
+00:00:53.025 --> 00:00:55.425 line:88%
 <v Maya>Maya: How would you approve a cheaper size?</v>
 
-00:00:55.775 --> 00:01:02.900
-<v Rowan>Rowan: Scale up a single VM. Can relieve verified memory or single-instance compute limits. Here's the</v>
+00:00:55.775 --> 00:00:58.625 line:88%
+<v Rowan>Rowan: Scale up a single VM. Can relieve</v>
 
-00:01:02.900 --> 00:01:10.250
-<v Rowan>trade-off. Larger failure unit, possible restart, resource and license cost. When does it fit? The</v>
+00:00:58.625 --> 00:01:01.618 line:88%
+<v Rowan>verified memory or single-instance compute</v>
 
-00:01:10.250 --> 00:01:14.600
-<v Rowan>workload cannot distribute work and a specific resource is</v>
+00:01:01.618 --> 00:01:02.900 line:88%
+<v Rowan>limits. Here's the</v>
 
-00:01:14.600 --> 00:01:16.250
+00:01:02.900 --> 00:01:05.963 line:88%
+<v Rowan>trade-off. Larger failure unit, possible</v>
+
+00:01:05.963 --> 00:01:08.642 line:88%
+<v Rowan>restart, resource and license cost.</v>
+
+00:01:08.642 --> 00:01:10.250 line:88%
+<v Rowan>When does it fit? The</v>
+
+00:01:10.250 --> 00:01:13.074 line:88%
+<v Rowan>workload cannot distribute work and a</v>
+
+00:01:13.074 --> 00:01:14.600 line:88%
+<v Rowan>specific resource is</v>
+
+00:01:14.600 --> 00:01:16.250 line:88%
 <v Rowan>saturated.</v>
 
-00:01:16.600 --> 00:01:23.731
-<v Rowan>Scale out API replicas. Adds serving capacity and tolerates instance loss when dependencies have</v>
+00:01:16.600 --> 00:01:20.014 line:88%
+<v Rowan>Scale out API replicas. Adds serving capacity</v>
 
-00:01:23.731 --> 00:01:30.861
-<v Rowan>capacity. Here's the trade-off. Requires balancing, correct state handling and enough downstream</v>
+00:01:20.014 --> 00:01:22.062 line:88%
+<v Rowan>and tolerates instance loss</v>
 
-00:01:30.861 --> 00:01:34.575
-<v Rowan>throughput. When does it fit? Instances can handle</v>
+00:01:22.062 --> 00:01:23.731 line:88%
+<v Rowan>when dependencies have</v>
 
-00:01:34.575 --> 00:01:36.550
+00:01:23.731 --> 00:01:26.765 line:88%
+<v Rowan>capacity. Here's the trade-off. Requires</v>
+
+00:01:26.765 --> 00:01:29.268 line:88%
+<v Rowan>balancing, correct state handling</v>
+
+00:01:29.268 --> 00:01:30.861 line:88%
+<v Rowan>and enough downstream</v>
+
+00:01:30.861 --> 00:01:33.059 line:88%
+<v Rowan>throughput. When does it fit?</v>
+
+00:01:33.059 --> 00:01:34.575 line:88%
+<v Rowan>Instances can handle</v>
+
+00:01:34.575 --> 00:01:36.550 line:88%
 <v Rowan>independent work.</v>
 
-00:01:36.900 --> 00:01:45.923
-<v Rowan>At peak demand of 180 requests per second, three tested replicas do 90 each under the p95 goal. One</v>
+00:01:36.900 --> 00:01:41.365 line:88%
+<v Rowan>At peak demand of 180 requests per second, three</v>
 
-00:01:45.923 --> 00:01:55.403
-<v Rowan>unavailable replica leaves exactly 180 capacity and no margin. Four leave three available and 270 tested</v>
+00:01:41.365 --> 00:01:43.784 line:88%
+<v Rowan>tested replicas do 90 each</v>
 
-00:01:55.403 --> 00:01:58.775
+00:01:43.784 --> 00:01:45.923 line:88%
+<v Rowan>under the p95 goal. One</v>
+
+00:01:45.923 --> 00:01:50.291 line:88%
+<v Rowan>unavailable replica leaves exactly 180 capacity</v>
+
+00:01:50.291 --> 00:01:53.172 line:88%
+<v Rowan>and no margin. Four leave three</v>
+
+00:01:53.172 --> 00:01:55.403 line:88%
+<v Rowan>available and 270 tested</v>
+
+00:01:55.403 --> 00:01:58.775 line:88%
 <v Rowan>capacity, if the database also copes.</v>
 
-00:01:59.325 --> 00:02:06.550
-<v Maya>Maya: p95 doubles while average CPU stays low. Storage queue time rises only on the writer.</v>
+00:01:59.325 --> 00:02:03.018 line:88%
+<v Maya>Maya: p95 doubles while average CPU stays low.</v>
 
-00:02:06.900 --> 00:02:11.600
-<v Maya>Do you add a faster CPU or inspect I/O and write batching first?</v>
+00:02:03.018 --> 00:02:06.550 line:88%
+<v Maya>Storage queue time rises only on the writer.</v>
 
-00:02:16.100 --> 00:02:24.289
-<v Rowan>Rowan: Inspect operation size and volume caps alongside transaction backlog. Change one candidate factor and</v>
+00:02:06.900 --> 00:02:10.033 line:88%
+<v Maya>Do you add a faster CPU or inspect I/O and</v>
 
-00:02:24.289 --> 00:02:31.100
-<v Rowan>rerun the same representative workload. Verify that both latency and errors improve.</v>
+00:02:10.033 --> 00:02:11.600 line:88%
+<v Maya>write batching first?</v>
 
-00:02:31.450 --> 00:02:37.675
-<v Maya>Maya: Disk operations per second stay low, but byte throughput reaches a cap. How can both be true?</v>
+00:02:16.100 --> 00:02:19.577 line:88%
+<v Rowan>Rowan: Inspect operation size and volume caps</v>
 
-00:02:38.025 --> 00:02:45.984
-<v Rowan>Rowan: Large transfers can hit the bandwidth limit with relatively few operations. Examine size and queueing</v>
+00:02:19.577 --> 00:02:22.744 line:88%
+<v Rowan>alongside transaction backlog. Change one</v>
 
-00:02:45.984 --> 00:02:47.875
+00:02:22.744 --> 00:02:24.289 line:88%
+<v Rowan>candidate factor and</v>
+
+00:02:24.289 --> 00:02:28.064 line:88%
+<v Rowan>rerun the same representative workload. Verify</v>
+
+00:02:28.064 --> 00:02:31.100 line:88%
+<v Rowan>that both latency and errors improve.</v>
+
+00:02:31.450 --> 00:02:34.402 line:88%
+<v Maya>Maya: Disk operations per second stay low, but</v>
+
+00:02:34.402 --> 00:02:36.327 line:88%
+<v Maya>byte throughput reaches a cap.</v>
+
+00:02:36.327 --> 00:02:37.675 line:88%
+<v Maya>How can both be true?</v>
+
+00:02:38.025 --> 00:02:41.329 line:88%
+<v Rowan>Rowan: Large transfers can hit the bandwidth</v>
+
+00:02:41.329 --> 00:02:44.107 line:88%
+<v Rowan>limit with relatively few operations.</v>
+
+00:02:44.107 --> 00:02:45.984 line:88%
+<v Rowan>Examine size and queueing</v>
+
+00:02:45.984 --> 00:02:47.875 line:88%
 <v Rowan>before buying more IOPS.</v>
 
-00:02:48.225 --> 00:02:52.975
-<v Rowan>Start with transactions and latency at representative peaks.</v>
+00:02:48.225 --> 00:02:51.284 line:88%
+<v Rowan>Start with transactions and latency at</v>
 
-00:02:53.325 --> 00:03:00.050
-<v Maya>Maya: Explain the per-instance test, worst available capacity, shared dependency and one scaling limit.</v>
+00:02:51.284 --> 00:02:52.975 line:88%
+<v Rowan>representative peaks.</v>
+
+00:02:53.325 --> 00:02:56.122 line:88%
+<v Maya>Maya: Explain the per-instance test, worst</v>
+
+00:02:56.122 --> 00:02:58.851 line:88%
+<v Maya>available capacity, shared dependency and</v>
+
+00:02:58.851 --> 00:03:00.050 line:88%
+<v Maya>one scaling limit.</v>

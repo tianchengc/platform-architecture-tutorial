@@ -1,100 +1,226 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.625
-<v Maya>Maya: Clarify who decides, who builds and who verifies.</v>
+00:00:00.000 --> 00:00:02.014 line:88%
+<v Maya>Maya: Clarify who decides, who</v>
 
-00:00:03.975 --> 00:00:10.968
-<v Rowan>Rowan: An approval chat does not enforce a resource policy. A successful deployment also does not decide</v>
+00:00:02.014 --> 00:00:03.625 line:88%
+<v Maya>builds and who verifies.</v>
 
-00:00:10.968 --> 00:00:15.150
-<v Rowan>whether an exception exceeds the risk an owner may accept.</v>
+00:00:03.975 --> 00:00:06.855 line:88%
+<v Rowan>Rowan: An approval chat does not enforce a</v>
 
-00:00:15.500 --> 00:00:22.800
-<v Rowan>Standard owner. The operating role that maintains and interprets the reusable control requirement.</v>
+00:00:06.855 --> 00:00:09.597 line:88%
+<v Rowan>resource policy. A successful deployment</v>
 
-00:00:23.150 --> 00:00:30.390
-<v Rowan>Agree on the threat scenario and applicable standard, then choose the enforcement point with platform</v>
+00:00:09.597 --> 00:00:10.968 line:88%
+<v Rowan>also does not decide</v>
 
-00:00:30.390 --> 00:00:37.774
-<v Rowan>and security teams. Put a testable rule in version control, stage audit coverage, run a permitted and a</v>
+00:00:10.968 --> 00:00:13.683 line:88%
+<v Rowan>whether an exception exceeds the risk</v>
 
-00:00:37.774 --> 00:00:41.000
+00:00:13.683 --> 00:00:15.150 line:88%
+<v Rowan>an owner may accept.</v>
+
+00:00:15.500 --> 00:00:18.466 line:88%
+<v Rowan>Standard owner. The operating role that</v>
+
+00:00:18.466 --> 00:00:21.279 line:88%
+<v Rowan>maintains and interprets the reusable</v>
+
+00:00:21.279 --> 00:00:22.800 line:88%
+<v Rowan>control requirement.</v>
+
+00:00:23.150 --> 00:00:26.295 line:88%
+<v Rowan>Agree on the threat scenario and applicable</v>
+
+00:00:26.295 --> 00:00:29.001 line:88%
+<v Rowan>standard, then choose the enforcement</v>
+
+00:00:29.001 --> 00:00:30.390 line:88%
+<v Rowan>point with platform</v>
+
+00:00:30.390 --> 00:00:33.461 line:88%
+<v Rowan>and security teams. Put a testable rule in</v>
+
+00:00:33.461 --> 00:00:36.239 line:88%
+<v Rowan>version control, stage audit coverage,</v>
+
+00:00:36.239 --> 00:00:37.774 line:88%
+<v Rowan>run a permitted and a</v>
+
+00:00:37.774 --> 00:00:41.000 line:88%
 <v Rowan>prohibited deployment, and verify behavior at</v>
 
-00:00:41.000 --> 00:00:48.340
-<v Rowan>runtime when it matters. Have the workload owner implement application checks and the named authority</v>
+00:00:41.000 --> 00:00:44.559 line:88%
+<v Rowan>runtime when it matters. Have the workload owner</v>
 
-00:00:48.340 --> 00:00:55.025
-<v Rowan>decide exceptions. Write down when a policy cannot evaluate application or runtime behavior.</v>
+00:00:44.559 --> 00:00:46.931 line:88%
+<v Rowan>implement application checks and</v>
 
-00:00:55.375 --> 00:01:00.375
-<v Maya>Maya: How would you handle a control both platform and security teams claim to own?</v>
+00:00:46.931 --> 00:00:48.340 line:88%
+<v Rowan>the named authority</v>
 
-00:01:00.725 --> 00:01:07.915
-<v Rowan>Rowan: Prevent a forbidden infrastructure change. Protects represented resource settings at deployment time.</v>
+00:00:48.340 --> 00:00:51.499 line:88%
+<v Rowan>decide exceptions. Write down when a policy</v>
 
-00:01:07.915 --> 00:01:15.247
-<v Rowan>Here's the trade-off. False matches or unsupported resource properties need careful rollout and review.</v>
+00:00:51.499 --> 00:00:55.025 line:88%
+<v Rowan>cannot evaluate application or runtime behavior.</v>
 
-00:01:15.247 --> 00:01:18.450
+00:00:55.375 --> 00:00:57.875 line:88%
+<v Maya>Maya: How would you handle a control both</v>
+
+00:00:57.875 --> 00:01:00.375 line:88%
+<v Maya>platform and security teams claim to own?</v>
+
+00:01:00.725 --> 00:01:03.506 line:88%
+<v Rowan>Rowan: Prevent a forbidden infrastructure</v>
+
+00:01:03.506 --> 00:01:06.626 line:88%
+<v Rowan>change. Protects represented resource settings</v>
+
+00:01:06.626 --> 00:01:07.915 line:88%
+<v Rowan>at deployment time.</v>
+
+00:01:07.915 --> 00:01:10.673 line:88%
+<v Rowan>Here's the trade-off. False matches or</v>
+
+00:01:10.673 --> 00:01:13.867 line:88%
+<v Rowan>unsupported resource properties need careful</v>
+
+00:01:13.867 --> 00:01:15.247 line:88%
+<v Rowan>rollout and review.</v>
+
+00:01:15.247 --> 00:01:18.450 line:88%
 <v Rowan>When does it fit? The desired boundary can be</v>
 
-00:01:18.450 --> 00:01:22.775
+00:01:18.450 --> 00:01:22.775 line:88%
 <v Rowan>evaluated and tested on applicable resources.</v>
 
-00:01:23.125 --> 00:01:30.807
-<v Rowan>Test the runtime behavior. Shows a specific observable security or service result. Here's the trade-off.</v>
+00:01:23.125 --> 00:01:26.363 line:88%
+<v Rowan>Test the runtime behavior. Shows a specific</v>
 
-00:01:30.807 --> 00:01:38.415
-<v Rowan>Needs representative identities, conditions and data; a single sample cannot prove broad coverage. When</v>
+00:01:26.363 --> 00:01:29.225 line:88%
+<v Rowan>observable security or service result.</v>
 
-00:01:38.415 --> 00:01:41.000
+00:01:29.225 --> 00:01:30.807 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:30.807 --> 00:01:34.347 line:88%
+<v Rowan>Needs representative identities, conditions and</v>
+
+00:01:34.347 --> 00:01:36.908 line:88%
+<v Rowan>data; a single sample cannot prove</v>
+
+00:01:36.908 --> 00:01:38.415 line:88%
+<v Rowan>broad coverage. When</v>
+
+00:01:38.415 --> 00:01:41.000 line:88%
 <v Rowan>does it fit? The control depends on</v>
 
-00:01:41.000 --> 00:01:44.450
+00:01:41.000 --> 00:01:44.450 line:88%
 <v Rowan>identities, network or code at runtime.</v>
 
-00:01:44.800 --> 00:01:52.066
-<v Rowan>Alder denies supported configurations that expose the Records endpoint publicly. A private build must</v>
+00:01:44.800 --> 00:01:47.882 line:88%
+<v Rowan>Alder denies supported configurations that</v>
 
-00:01:52.066 --> 00:01:59.259
-<v Rowan>pass from the release identity, a public mutation must fail, and only approved branch traffic should</v>
+00:01:47.882 --> 00:01:50.745 line:88%
+<v Rowan>expose the Records endpoint publicly. A</v>
 
-00:01:59.259 --> 00:02:03.000
-<v Rowan>complete a live request. The platform owns the rule.</v>
+00:01:50.745 --> 00:01:52.066 line:88%
+<v Rowan>private build must</v>
 
-00:02:03.000 --> 00:02:07.525
-<v Rowan>The service owner tests record authorization separately.</v>
+00:01:52.066 --> 00:01:55.002 line:88%
+<v Rowan>pass from the release identity, a public</v>
 
-00:02:08.075 --> 00:02:14.375
-<v Maya>Maya: A new Azure resource type is absent from the current policy rule and is needed for a service launch.</v>
+00:01:55.002 --> 00:01:57.718 line:88%
+<v Rowan>mutation must fail, and only approved</v>
 
-00:02:14.725 --> 00:02:18.450
-<v Maya>Who decides how to cover the gap and when to hold the launch?</v>
+00:01:57.718 --> 00:01:59.259 line:88%
+<v Rowan>branch traffic should</v>
 
-00:02:22.950 --> 00:02:30.213
-<v Rowan>Rowan: The policy owner checks applicability and the platform owner selects an available enforcement pattern.</v>
+00:01:59.259 --> 00:02:01.313 line:88%
+<v Rowan>complete a live request. The</v>
 
-00:02:30.213 --> 00:02:37.405
-<v Rowan>The workload owner provides evidence; route residual risk to the authorised approver only when policy</v>
+00:02:01.313 --> 00:02:03.000 line:88%
+<v Rowan>platform owns the rule.</v>
 
-00:02:37.405 --> 00:02:38.900
+00:02:03.000 --> 00:02:05.468 line:88%
+<v Rowan>The service owner tests record</v>
+
+00:02:05.468 --> 00:02:07.525 line:88%
+<v Rowan>authorization separately.</v>
+
+00:02:08.075 --> 00:02:10.862 line:88%
+<v Maya>Maya: A new Azure resource type is absent from</v>
+
+00:02:10.862 --> 00:02:13.103 line:88%
+<v Maya>the current policy rule and is needed</v>
+
+00:02:13.103 --> 00:02:14.375 line:88%
+<v Maya>for a service launch.</v>
+
+00:02:14.725 --> 00:02:17.270 line:88%
+<v Maya>Who decides how to cover the gap and when</v>
+
+00:02:17.270 --> 00:02:18.450 line:88%
+<v Maya>to hold the launch?</v>
+
+00:02:22.950 --> 00:02:26.208 line:88%
+<v Rowan>Rowan: The policy owner checks applicability and</v>
+
+00:02:26.208 --> 00:02:28.855 line:88%
+<v Rowan>the platform owner selects an available</v>
+
+00:02:28.855 --> 00:02:30.213 line:88%
+<v Rowan>enforcement pattern.</v>
+
+00:02:30.213 --> 00:02:33.337 line:88%
+<v Rowan>The workload owner provides evidence; route</v>
+
+00:02:33.337 --> 00:02:35.589 line:88%
+<v Rowan>residual risk to the authorised</v>
+
+00:02:35.589 --> 00:02:37.405 line:88%
+<v Rowan>approver only when policy</v>
+
+00:02:37.405 --> 00:02:38.900 line:88%
 <v Rowan>permits an exception.</v>
 
-00:02:39.250 --> 00:02:42.925
-<v Maya>Maya: Who observes the on-call evidence when a control fails?</v>
+00:02:39.250 --> 00:02:41.639 line:88%
+<v Maya>Maya: Who observes the on-call evidence</v>
 
-00:02:43.275 --> 00:02:50.787
-<v Rowan>Rowan: A named operational owner monitors the signal and drives remediation. The risk authority decides</v>
+00:02:41.639 --> 00:02:42.925 line:88%
+<v Maya>when a control fails?</v>
 
-00:02:50.787 --> 00:02:52.900
+00:02:43.275 --> 00:02:46.622 line:88%
+<v Rowan>Rowan: A named operational owner monitors the</v>
+
+00:02:46.622 --> 00:02:49.151 line:88%
+<v Rowan>signal and drives remediation. The</v>
+
+00:02:49.151 --> 00:02:50.787 line:88%
+<v Rowan>risk authority decides</v>
+
+00:02:50.787 --> 00:02:52.900 line:88%
 <v Rowan>acceptance when authorized.</v>
 
-00:02:53.250 --> 00:03:00.950
-<v Rowan>The security owner and workload owner agree on the required outcome and acceptable residual exposure.</v>
+00:02:53.250 --> 00:02:56.828 line:88%
+<v Rowan>The security owner and workload owner agree on</v>
 
-00:03:01.300 --> 00:03:08.514
-<v Maya>Maya: Explain one control from standard to actual deployment and runtime verification, including who may sign</v>
+00:02:56.828 --> 00:02:59.550 line:88%
+<v Rowan>the required outcome and acceptable</v>
 
-00:03:08.514 --> 00:03:09.425
+00:02:59.550 --> 00:03:00.950 line:88%
+<v Rowan>residual exposure.</v>
+
+00:03:01.300 --> 00:03:04.132 line:88%
+<v Maya>Maya: Explain one control from standard to</v>
+
+00:03:04.132 --> 00:03:07.031 line:88%
+<v Maya>actual deployment and runtime verification,</v>
+
+00:03:07.031 --> 00:03:08.514 line:88%
+<v Maya>including who may sign</v>
+
+00:03:08.514 --> 00:03:09.425 line:88%
 <v Maya>an exception.</v>

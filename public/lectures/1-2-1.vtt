@@ -1,79 +1,178 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.775
-<v Maya>Maya: Align future topology, data ownership and milestones with evidence.</v>
+00:00:00.000 --> 00:00:03.117 line:88%
+<v Maya>Maya: Align future topology, data ownership and</v>
 
-00:00:05.125 --> 00:00:12.600
-<v Rowan>Rowan: A permanent target drawing cannot tell operators how mixed old and new estates will behave next month.</v>
+00:00:03.117 --> 00:00:04.775 line:88%
+<v Maya>milestones with evidence.</v>
 
-00:00:12.950 --> 00:00:19.825
-<v Rowan>Target operating state. The intended capabilities, ownership, controls and service bounds.</v>
+00:00:05.125 --> 00:00:08.269 line:88%
+<v Rowan>Rowan: A permanent target drawing cannot tell</v>
 
-00:00:20.175 --> 00:00:27.001
-<v Rowan>Separate stable principles from date-sensitive milestones. Model key entities, source of truth,</v>
+00:00:08.269 --> 00:00:11.343 line:88%
+<v Rowan>operators how mixed old and new estates will</v>
 
-00:00:27.001 --> 00:00:34.329
-<v Rowan>retention constraints and synchronization. Draw current, intermediate and target boundaries. Give each</v>
+00:00:11.343 --> 00:00:12.600 line:88%
+<v Rowan>behave next month.</v>
 
-00:00:34.329 --> 00:00:37.275
+00:00:12.950 --> 00:00:15.763 line:88%
+<v Rowan>Target operating state. The intended</v>
+
+00:00:15.763 --> 00:00:18.341 line:88%
+<v Rowan>capabilities, ownership, controls</v>
+
+00:00:18.341 --> 00:00:19.825 line:88%
+<v Rowan>and service bounds.</v>
+
+00:00:20.175 --> 00:00:23.515 line:88%
+<v Rowan>Separate stable principles from date-sensitive</v>
+
+00:00:23.515 --> 00:00:27.001 line:88%
+<v Rowan>milestones. Model key entities, source of truth,</v>
+
+00:00:27.001 --> 00:00:30.445 line:88%
+<v Rowan>retention constraints and synchronization. Draw</v>
+
+00:00:30.445 --> 00:00:32.790 line:88%
+<v Rowan>current, intermediate and target</v>
+
+00:00:32.790 --> 00:00:34.329 line:88%
+<v Rowan>boundaries. Give each</v>
+
+00:00:34.329 --> 00:00:37.275 line:88%
 <v Rowan>increment a dependency and exit evidence.</v>
 
-00:00:37.625 --> 00:00:45.075
-<v Rowan>Revalidate assumptions at a scheduled cadence and update sequencing without losing decision history.</v>
+00:00:37.625 --> 00:00:41.046 line:88%
+<v Rowan>Revalidate assumptions at a scheduled cadence</v>
 
-00:00:45.425 --> 00:00:48.650
-<v Maya>Maya: What would make quarterly roadmap reviews effective?</v>
+00:00:41.046 --> 00:00:43.251 line:88%
+<v Rowan>and update sequencing without</v>
 
-00:00:49.000 --> 00:00:56.107
-<v Rowan>Rowan: Rolling increments. Adapt to measured adoption or constraints. Here's the trade-off. Work requires</v>
+00:00:43.251 --> 00:00:45.075 line:88%
+<v Rowan>losing decision history.</v>
 
-00:00:56.107 --> 00:01:03.650
-<v Rowan>repeatable decision and roadmap updates. When does it fit? Conditions or dependencies change frequently.</v>
+00:00:45.425 --> 00:00:47.632 line:88%
+<v Maya>Maya: What would make quarterly roadmap</v>
 
-00:01:04.000 --> 00:01:11.417
-<v Rowan>Fixed milestone contract. Sets stable accountability for supplier or legal dates. Here's the trade-off.</v>
+00:00:47.632 --> 00:00:48.650 line:88%
+<v Maya>reviews effective?</v>
 
-00:01:11.417 --> 00:01:18.835
-<v Rowan>May force trade-offs when evidence invalidates assumptions. When does it fit? External constraints make</v>
+00:00:49.000 --> 00:00:52.036 line:88%
+<v Rowan>Rowan: Rolling increments. Adapt to measured</v>
 
-00:01:18.835 --> 00:01:20.275
+00:00:52.036 --> 00:00:54.451 line:88%
+<v Rowan>adoption or constraints. Here's the</v>
+
+00:00:54.451 --> 00:00:56.107 line:88%
+<v Rowan>trade-off. Work requires</v>
+
+00:00:56.107 --> 00:00:59.435 line:88%
+<v Rowan>repeatable decision and roadmap updates. When</v>
+
+00:00:59.435 --> 00:01:02.319 line:88%
+<v Rowan>does it fit? Conditions or dependencies</v>
+
+00:01:02.319 --> 00:01:03.650 line:88%
+<v Rowan>change frequently.</v>
+
+00:01:04.000 --> 00:01:06.717 line:88%
+<v Rowan>Fixed milestone contract. Sets stable</v>
+
+00:01:06.717 --> 00:01:09.875 line:88%
+<v Rowan>accountability for supplier or legal dates.</v>
+
+00:01:09.875 --> 00:01:11.417 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:11.417 --> 00:01:14.796 line:88%
+<v Rowan>May force trade-offs when evidence invalidates</v>
+
+00:01:14.796 --> 00:01:16.999 line:88%
+<v Rowan>assumptions. When does it fit?</v>
+
+00:01:16.999 --> 00:01:18.835 line:88%
+<v Rowan>External constraints make</v>
+
+00:01:18.835 --> 00:01:20.275 line:88%
 <v Rowan>the date inflexible.</v>
 
-00:01:20.625 --> 00:01:28.323
-<v Rowan>Alder chooses one case identifier and an auditable owner for each case update. During transition, a</v>
+00:01:20.625 --> 00:01:23.799 line:88%
+<v Rowan>Alder chooses one case identifier and an</v>
 
-00:01:28.323 --> 00:01:36.332
-<v Rowan>legacy system maps old IDs to the canonical key and may still read attachments. A roadmap stage retires</v>
+00:01:23.799 --> 00:01:26.736 line:88%
+<v Rowan>auditable owner for each case update.</v>
 
-00:01:36.332 --> 00:01:39.675
+00:01:26.736 --> 00:01:28.323 line:88%
+<v Rowan>During transition, a</v>
+
+00:01:28.323 --> 00:01:32.050 line:88%
+<v Rowan>legacy system maps old IDs to the canonical key</v>
+
+00:01:32.050 --> 00:01:34.666 line:88%
+<v Rowan>and may still read attachments. A</v>
+
+00:01:34.666 --> 00:01:36.332 line:88%
+<v Rowan>roadmap stage retires</v>
+
+00:01:36.332 --> 00:01:39.675 line:88%
 <v Rowan>the mapping only after lookups, exports and</v>
 
-00:01:39.675 --> 00:01:44.200
-<v Rowan>retained artifacts validate across all migrated waves.</v>
+00:01:39.675 --> 00:01:42.578 line:88%
+<v Rowan>retained artifacts validate across</v>
 
-00:01:44.750 --> 00:01:50.175
-<v Maya>Maya: A milestone reads complete cloud adoption with no older IDs enumerated.</v>
+00:01:42.578 --> 00:01:44.200 line:88%
+<v Rowan>all migrated waves.</v>
 
-00:01:50.525 --> 00:01:52.500
+00:01:44.750 --> 00:01:48.105 line:88%
+<v Maya>Maya: A milestone reads complete cloud adoption</v>
+
+00:01:48.105 --> 00:01:50.175 line:88%
+<v Maya>with no older IDs enumerated.</v>
+
+00:01:50.525 --> 00:01:52.500 line:88%
 <v Maya>What would make the plan better?</v>
 
-00:01:57.000 --> 00:02:04.849
-<v Rowan>Rowan: Name the capability, the authoritative data changes, dependencies and observable exit tests including</v>
+00:01:57.000 --> 00:02:00.332 line:88%
+<v Rowan>Rowan: Name the capability, the authoritative</v>
 
-00:02:04.849 --> 00:02:06.325
+00:02:00.332 --> 00:02:03.368 line:88%
+<v Rowan>data changes, dependencies and observable</v>
+
+00:02:03.368 --> 00:02:04.849 line:88%
+<v Rowan>exit tests including</v>
+
+00:02:04.849 --> 00:02:06.325 line:88%
 <v Rowan>retained consumers.</v>
 
-00:02:06.675 --> 00:02:10.850
-<v Maya>Maya: A supplier milestone moves forward two months. How respond?</v>
+00:02:06.675 --> 00:02:09.545 line:88%
+<v Maya>Maya: A supplier milestone moves forward two</v>
 
-00:02:11.200 --> 00:02:18.525
-<v Rowan>Rowan: Reassess dependent stages and propose a bounded alternative or an explicit date/risk trade-off.</v>
+00:02:09.545 --> 00:02:10.850 line:88%
+<v Maya>months. How respond?</v>
 
-00:02:18.875 --> 00:02:24.050
-<v Rowan>A target state describes durable outcomes, boundaries and owners.</v>
+00:02:11.200 --> 00:02:14.570 line:88%
+<v Rowan>Rowan: Reassess dependent stages and propose a</v>
 
-00:02:24.400 --> 00:02:30.840
-<v Maya>Maya: Describe current, transition, and target states and an evidence milestone for a data or service</v>
+00:02:14.570 --> 00:02:17.060 line:88%
+<v Rowan>bounded alternative or an explicit</v>
 
-00:02:30.840 --> 00:02:31.450
+00:02:17.060 --> 00:02:18.525 line:88%
+<v Rowan>date/risk trade-off.</v>
+
+00:02:18.875 --> 00:02:22.271 line:88%
+<v Rowan>A target state describes durable outcomes,</v>
+
+00:02:22.271 --> 00:02:24.050 line:88%
+<v Rowan>boundaries and owners.</v>
+
+00:02:24.400 --> 00:02:27.392 line:88%
+<v Maya>Maya: Describe current, transition, and target</v>
+
+00:02:27.392 --> 00:02:29.474 line:88%
+<v Maya>states and an evidence milestone</v>
+
+00:02:29.474 --> 00:02:30.840 line:88%
+<v Maya>for a data or service</v>
+
+00:02:30.840 --> 00:02:31.450 line:88%
 <v Maya>boundary.</v>

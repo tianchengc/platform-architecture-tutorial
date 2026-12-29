@@ -1,94 +1,205 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.175
-<v Maya>Maya: Produce a bounded decision memo with a clear ask, feasible choices, evidence, ownership, and conditions.</v>
+00:00:00.000 --> 00:00:02.923 line:88%
+<v Maya>Maya: Produce a bounded decision memo with a</v>
 
-00:00:07.525 --> 00:00:14.754
-<v Rowan>Rowan: Unclear decision documents turn an approval meeting into a discovery session or imply consent for work</v>
+00:00:02.923 --> 00:00:05.448 line:88%
+<v Maya>clear ask, feasible choices, evidence,</v>
 
-00:00:14.754 --> 00:00:16.100
+00:00:05.448 --> 00:00:07.175 line:88%
+<v Maya>ownership, and conditions.</v>
+
+00:00:07.525 --> 00:00:10.295 line:88%
+<v Rowan>Rowan: Unclear decision documents turn an</v>
+
+00:00:10.295 --> 00:00:13.267 line:88%
+<v Rowan>approval meeting into a discovery session or</v>
+
+00:00:13.267 --> 00:00:14.754 line:88%
+<v Rowan>imply consent for work</v>
+
+00:00:14.754 --> 00:00:16.100 line:88%
 <v Rowan>beyond the request.</v>
 
-00:00:16.450 --> 00:00:24.000
-<v Rowan>Decision memo. A document asking a specific authority for a choice or approval at a defined time.</v>
+00:00:16.450 --> 00:00:19.867 line:88%
+<v Rowan>Decision memo. A document asking a specific</v>
 
-00:00:24.350 --> 00:00:31.656
-<v Rowan>Open with “Approve one staged second-branch pilot by Friday, with the current private path and defined</v>
+00:00:19.867 --> 00:00:22.569 line:88%
+<v Rowan>authority for a choice or approval</v>
 
-00:00:31.656 --> 00:00:38.747
-<v Rowan>stop criteria.” Compare leaving the app-only gate, piloting one more branch, and wider change, with</v>
+00:00:22.569 --> 00:00:24.000 line:88%
+<v Rowan>at a defined time.</v>
 
-00:00:38.747 --> 00:00:42.400
-<v Rowan>common scope, evidence, elapsed time, and operating</v>
+00:00:24.350 --> 00:00:27.492 line:88%
+<v Rowan>Open with “Approve one staged second-branch</v>
 
-00:00:42.400 --> 00:00:49.987
-<v Rowan>risk criteria. Record decision owner, measured results, uncertain production effect, implementation</v>
+00:00:27.492 --> 00:00:29.903 line:88%
+<v Rowan>pilot by Friday, with the current</v>
 
-00:00:49.987 --> 00:00:51.750
+00:00:29.903 --> 00:00:31.656 line:88%
+<v Rowan>private path and defined</v>
+
+00:00:31.656 --> 00:00:34.873 line:88%
+<v Rowan>stop criteria.” Compare leaving the app-only</v>
+
+00:00:34.873 --> 00:00:37.431 line:88%
+<v Rowan>gate, piloting one more branch, and</v>
+
+00:00:37.431 --> 00:00:38.747 line:88%
+<v Rowan>wider change, with</v>
+
+00:00:38.747 --> 00:00:41.012 line:88%
+<v Rowan>common scope, evidence, elapsed</v>
+
+00:00:41.012 --> 00:00:42.400 line:88%
+<v Rowan>time, and operating</v>
+
+00:00:42.400 --> 00:00:45.998 line:88%
+<v Rowan>risk criteria. Record decision owner, measured</v>
+
+00:00:45.998 --> 00:00:48.266 line:88%
+<v Rowan>results, uncertain production</v>
+
+00:00:48.266 --> 00:00:49.987 line:88%
+<v Rowan>effect, implementation</v>
+
+00:00:49.987 --> 00:00:51.750 line:88%
 <v Rowan>owner, and next review.</v>
 
-00:00:52.100 --> 00:00:56.575
-<v Maya>Maya: How would you reconnect the memo with implementation evidence later?</v>
+00:00:52.100 --> 00:00:54.736 line:88%
+<v Maya>Maya: How would you reconnect the memo with</v>
 
-00:00:56.925 --> 00:01:04.261
-<v Rowan>Rowan: Single-page recommendation linked to technical evidence. Allows a fast approval with detail the reviewer</v>
+00:00:54.736 --> 00:00:56.575 line:88%
+<v Maya>implementation evidence later?</v>
 
-00:01:04.261 --> 00:01:11.597
-<v Rowan>can check. Here's the trade-off. Needs disciplined appendix maintenance. When does it fit? For a bounded</v>
+00:00:56.925 --> 00:00:59.819 line:88%
+<v Rowan>Rowan: Single-page recommendation linked to</v>
 
-00:01:11.597 --> 00:01:13.925
+00:00:59.819 --> 00:01:02.982 line:88%
+<v Rowan>technical evidence. Allows a fast approval with</v>
+
+00:01:02.982 --> 00:01:04.261 line:88%
+<v Rowan>detail the reviewer</v>
+
+00:01:04.261 --> 00:01:06.994 line:88%
+<v Rowan>can check. Here's the trade-off. Needs</v>
+
+00:01:06.994 --> 00:01:10.303 line:88%
+<v Rowan>disciplined appendix maintenance. When does it</v>
+
+00:01:10.303 --> 00:01:11.597 line:88%
+<v Rowan>fit? For a bounded</v>
+
+00:01:11.597 --> 00:01:13.925 line:88%
 <v Rowan>decision involving several roles.</v>
 
-00:01:14.275 --> 00:01:21.729
-<v Rowan>Detailed design with an explicit decision front page. Supports deep inspection before finalizing. Here's</v>
+00:01:14.275 --> 00:01:17.710 line:88%
+<v Rowan>Detailed design with an explicit decision front</v>
 
-00:01:21.729 --> 00:01:29.040
-<v Rowan>the trade-off. Can make small approvals slow if everything is up front. When does it fit? For a choice</v>
+00:01:17.710 --> 00:01:20.414 line:88%
+<v Rowan>page. Supports deep inspection before</v>
 
-00:01:29.040 --> 00:01:32.050
+00:01:20.414 --> 00:01:21.729 line:88%
+<v Rowan>finalizing. Here's</v>
+
+00:01:21.729 --> 00:01:25.165 line:88%
+<v Rowan>the trade-off. Can make small approvals slow if</v>
+
+00:01:25.165 --> 00:01:27.578 line:88%
+<v Rowan>everything is up front. When does</v>
+
+00:01:27.578 --> 00:01:29.040 line:88%
+<v Rowan>it fit? For a choice</v>
+
+00:01:29.040 --> 00:01:32.050 line:88%
 <v Rowan>whose delivery or risk depends on detailed</v>
 
-00:01:32.050 --> 00:01:33.650
+00:01:32.050 --> 00:01:33.650 line:88%
 <v Rowan>mechanics.</v>
 
-00:01:34.000 --> 00:01:41.498
-<v Rowan>Recommend one more staged pilot based on the East fault checks. Ask for a delivery engineer and on-call</v>
+00:01:34.000 --> 00:01:37.267 line:88%
+<v Rowan>Recommend one more staged pilot based on the</v>
 
-00:01:41.498 --> 00:01:49.070
-<v Rowan>operations contact. Approval covers staging and expires after the scheduled trial window. Any production</v>
+00:01:37.267 --> 00:01:40.014 line:88%
+<v Rowan>East fault checks. Ask for a delivery</v>
 
-00:01:49.070 --> 00:01:52.200
+00:01:40.014 --> 00:01:41.498 line:88%
+<v Rowan>engineer and on-call</v>
+
+00:01:41.498 --> 00:01:44.987 line:88%
+<v Rowan>operations contact. Approval covers staging and</v>
+
+00:01:44.987 --> 00:01:47.437 line:88%
+<v Rowan>expires after the scheduled trial</v>
+
+00:01:47.437 --> 00:01:49.070 line:88%
+<v Rowan>window. Any production</v>
+
+00:01:49.070 --> 00:01:52.200 line:88%
 <v Rowan>promotion returns to the designated release</v>
 
-00:01:52.200 --> 00:01:54.225
+00:01:52.200 --> 00:01:54.225 line:88%
 <v Rowan>owner with evidence.</v>
 
-00:01:54.775 --> 00:01:59.700
-<v Maya>Maya: A draft ADR is cited as evidence that wider rollout was approved.</v>
+00:01:54.775 --> 00:01:57.800 line:88%
+<v Maya>Maya: A draft ADR is cited as evidence that</v>
 
-00:02:00.050 --> 00:02:06.599
-<v Maya>What would you do? Label the draft status and confirm the approving authority and accepted scope. Record</v>
+00:01:57.800 --> 00:01:59.700 line:88%
+<v Maya>wider rollout was approved.</v>
 
-00:02:06.599 --> 00:02:10.125
-<v Maya>the production decision separately when evidence exists.</v>
+00:02:00.050 --> 00:02:02.354 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:14.625 --> 00:02:20.275
-<v Rowan>Rowan: The team can proceed with the authorized trial and knows what remains pending.</v>
+00:02:02.354 --> 00:02:03.432 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:20.625 --> 00:02:24.975
-<v Maya>Maya: A supplier quote expires soon. How do you communicate the deadline?</v>
+00:02:07.932 --> 00:02:10.481 line:88%
+<v Rowan>Rowan: Label the draft status and confirm the</v>
 
-00:02:25.325 --> 00:02:32.700
-<v Rowan>Rowan: Name the exact time, material consequences, uncertainty, and alternate option. Keep procurement</v>
+00:02:10.481 --> 00:02:12.691 line:88%
+<v Rowan>approving authority and accepted scope.</v>
 
-00:02:32.700 --> 00:02:35.650
+00:02:12.691 --> 00:02:13.881 line:88%
+<v Rowan>Record the production</v>
+
+00:02:13.881 --> 00:02:16.319 line:88%
+<v Rowan>decision separately when evidence exists.</v>
+
+00:02:16.669 --> 00:02:20.045 line:88%
+<v Rowan>The team can proceed with the authorized trial</v>
+
+00:02:20.045 --> 00:02:22.319 line:88%
+<v Rowan>and knows what remains pending.</v>
+
+00:02:22.669 --> 00:02:25.509 line:88%
+<v Maya>Maya: A supplier quote expires soon. How do you</v>
+
+00:02:25.509 --> 00:02:27.019 line:88%
+<v Maya>communicate the deadline?</v>
+
+00:02:27.369 --> 00:02:30.024 line:88%
+<v Rowan>Rowan: Name the exact time, material</v>
+
+00:02:30.024 --> 00:02:32.974 line:88%
+<v Rowan>consequences, uncertainty, and alternate</v>
+
+00:02:32.974 --> 00:02:34.744 line:88%
+<v Rowan>option. Keep procurement</v>
+
+00:02:34.744 --> 00:02:37.694 line:88%
 <v Rowan>authority and approval scope explicit.</v>
 
-00:02:36.000 --> 00:02:39.300
+00:02:38.044 --> 00:02:41.344 line:88%
 <v Rowan>State the requested authority and date first.</v>
 
-00:02:39.650 --> 00:02:46.153
-<v Maya>Maya: Lead with the action, state why that option now, and make implementation start and stop conditions</v>
+00:02:41.694 --> 00:02:44.372 line:88%
+<v Maya>Maya: Lead with the action, state why that</v>
 
-00:02:46.153 --> 00:02:46.750
+00:02:44.372 --> 00:02:46.986 line:88%
+<v Maya>option now, and make implementation start</v>
+
+00:02:46.986 --> 00:02:48.197 line:88%
+<v Maya>and stop conditions</v>
+
+00:02:48.197 --> 00:02:48.794 line:88%
 <v Maya>explicit.</v>

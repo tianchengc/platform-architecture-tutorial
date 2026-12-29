@@ -1,82 +1,187 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.775
-<v Maya>Maya: Choose where to place isolation, state and lifecycle responsibility.</v>
+00:00:00.000 --> 00:00:03.140 line:88%
+<v Maya>Maya: Choose where to place isolation, state and</v>
 
-00:00:05.125 --> 00:00:12.717
-<v Rowan>Rowan: Alder must retain a vendor-supported legacy runtime while improving how it deploys the API. Applying the</v>
+00:00:03.140 --> 00:00:04.775 line:88%
+<v Maya>lifecycle responsibility.</v>
 
-00:00:12.717 --> 00:00:17.900
-<v Rowan>same packaging to both would transfer different risks to migration day.</v>
+00:00:05.125 --> 00:00:08.120 line:88%
+<v Rowan>Rowan: Alder must retain a vendor-supported</v>
 
-00:00:18.250 --> 00:00:25.525
-<v Rowan>Hypervisor. Software that allocates physical compute and device capacity to virtual machines.</v>
+00:00:08.120 --> 00:00:11.254 line:88%
+<v Rowan>legacy runtime while improving how it deploys</v>
 
-00:00:25.875 --> 00:00:33.478
-<v Rowan>A hypervisor schedules virtual CPU and memory onto hardware and presents virtual network and disk</v>
+00:00:11.254 --> 00:00:12.717 line:88%
+<v Rowan>the API. Applying the</v>
 
-00:00:33.478 --> 00:00:41.396
-<v Rowan>devices. A container runtime on a Linux worker creates isolated process views and enforces configured</v>
+00:00:12.717 --> 00:00:16.197 line:88%
+<v Rowan>same packaging to both would transfer different</v>
 
-00:00:41.396 --> 00:00:45.550
-<v Rowan>limits. Both can scale by replacement, but a VM image</v>
+00:00:16.197 --> 00:00:17.900 line:88%
+<v Rowan>risks to migration day.</v>
 
-00:00:45.550 --> 00:00:52.695
-<v Rowan>includes an operating system while a container image relies on a compatible host kernel. In either</v>
+00:00:18.250 --> 00:00:21.729 line:88%
+<v Rowan>Hypervisor. Software that allocates physical</v>
 
-00:00:52.695 --> 00:00:56.850
-<v Rowan>model, preserve data separately and rehearse replacement.</v>
+00:00:21.729 --> 00:00:25.525 line:88%
+<v Rowan>compute and device capacity to virtual machines.</v>
 
-00:00:57.200 --> 00:01:01.475
-<v Maya>Maya: How would you migrate two application tiers with different constraints?</v>
+00:00:25.875 --> 00:00:29.477 line:88%
+<v Rowan>A hypervisor schedules virtual CPU and memory</v>
 
-00:01:01.825 --> 00:01:09.539
-<v Rowan>Rowan: Rehost the legacy VM. Preserves a known OS and installer contract. Here's the trade-off. Guest patches,</v>
+00:00:29.477 --> 00:00:31.558 line:88%
+<v Rowan>onto hardware and presents</v>
 
-00:01:09.539 --> 00:01:16.504
-<v Rowan>licenses and drift remain with the team. When does it fit? The vendor supports that guest and</v>
+00:00:31.558 --> 00:00:33.478 line:88%
+<v Rowan>virtual network and disk</v>
 
-00:01:16.504 --> 00:01:19.500
+00:00:33.478 --> 00:00:37.157 line:88%
+<v Rowan>devices. A container runtime on a Linux worker</v>
+
+00:00:37.157 --> 00:00:39.876 line:88%
+<v Rowan>creates isolated process views and</v>
+
+00:00:39.876 --> 00:00:41.396 line:88%
+<v Rowan>enforces configured</v>
+
+00:00:41.396 --> 00:00:43.393 line:88%
+<v Rowan>limits. Both can scale by</v>
+
+00:00:43.393 --> 00:00:45.550 line:88%
+<v Rowan>replacement, but a VM image</v>
+
+00:00:45.550 --> 00:00:48.973 line:88%
+<v Rowan>includes an operating system while a container</v>
+
+00:00:48.973 --> 00:00:51.057 line:88%
+<v Rowan>image relies on a compatible</v>
+
+00:00:51.057 --> 00:00:52.695 line:88%
+<v Rowan>host kernel. In either</v>
+
+00:00:52.695 --> 00:00:55.292 line:88%
+<v Rowan>model, preserve data separately and</v>
+
+00:00:55.292 --> 00:00:56.850 line:88%
+<v Rowan>rehearse replacement.</v>
+
+00:00:57.200 --> 00:00:59.619 line:88%
+<v Maya>Maya: How would you migrate two application</v>
+
+00:00:59.619 --> 00:01:01.475 line:88%
+<v Maya>tiers with different constraints?</v>
+
+00:01:01.825 --> 00:01:05.111 line:88%
+<v Rowan>Rowan: Rehost the legacy VM. Preserves a known</v>
+
+00:01:05.111 --> 00:01:07.753 line:88%
+<v Rowan>OS and installer contract. Here's the</v>
+
+00:01:07.753 --> 00:01:09.539 line:88%
+<v Rowan>trade-off. Guest patches,</v>
+
+00:01:09.539 --> 00:01:12.946 line:88%
+<v Rowan>licenses and drift remain with the team. When</v>
+
+00:01:12.946 --> 00:01:16.504 line:88%
+<v Rowan>does it fit? The vendor supports that guest and</v>
+
+00:01:16.504 --> 00:01:19.500 line:88%
 <v Rowan>refactoring would jeopardize the window.</v>
 
-00:01:19.850 --> 00:01:27.892
-<v Rowan>Package the stateless API as a container. Makes API instances repeatable and quick to replace. Here's</v>
+00:01:19.850 --> 00:01:23.668 line:88%
+<v Rowan>Package the stateless API as a container. Makes</v>
 
-00:01:27.892 --> 00:01:36.093
-<v Rowan>the trade-off. Adds image, runtime and orchestration operations. When does it fit? Sessions and records</v>
+00:01:23.668 --> 00:01:26.430 line:88%
+<v Rowan>API instances repeatable and quick</v>
 
-00:01:36.093 --> 00:01:38.800
+00:01:26.430 --> 00:01:27.892 line:88%
+<v Rowan>to replace. Here's</v>
+
+00:01:27.892 --> 00:01:30.977 line:88%
+<v Rowan>the trade-off. Adds image, runtime and</v>
+
+00:01:30.977 --> 00:01:34.469 line:88%
+<v Rowan>orchestration operations. When does it fit?</v>
+
+00:01:34.469 --> 00:01:36.093 line:88%
+<v Rowan>Sessions and records</v>
+
+00:01:36.093 --> 00:01:38.800 line:88%
 <v Rowan>already sit outside API instances.</v>
 
-00:01:39.150 --> 00:01:47.342
-<v Rowan>Keep a hardware-independent vendor runtime in a VM. Run the HTTP workers as replicas of one promoted</v>
+00:01:39.150 --> 00:01:43.079 line:88%
+<v Rowan>Keep a hardware-independent vendor runtime in a</v>
 
-00:01:47.342 --> 00:01:52.175
-<v Rowan>image and read records from the authorised storage service.</v>
+00:01:43.079 --> 00:01:45.336 line:88%
+<v Rowan>VM. Run the HTTP workers as</v>
 
-00:01:52.725 --> 00:01:57.925
-<v Maya>Maya: A replacement container starts but its record export directory is empty.</v>
+00:01:45.336 --> 00:01:47.342 line:88%
+<v Rowan>replicas of one promoted</v>
 
-00:01:58.275 --> 00:02:03.575
-<v Maya>Was the image promotion wrong, or was the export directory stored in the instance?</v>
+00:01:47.342 --> 00:01:49.925 line:88%
+<v Rowan>image and read records from the</v>
 
-00:02:08.075 --> 00:02:14.970
-<v Rowan>Rowan: Check the old and new volume mounts and the export job receipt. Add durable storage with explicit</v>
+00:01:49.925 --> 00:01:52.175 line:88%
+<v Rowan>authorised storage service.</v>
 
-00:02:14.970 --> 00:02:19.875
-<v Rowan>permissions, and replace another replica to prove the state persists.</v>
+00:01:52.725 --> 00:01:55.696 line:88%
+<v Maya>Maya: A replacement container starts but its</v>
 
-00:02:20.225 --> 00:02:23.500
-<v Maya>Maya: Why can removing a container destroy an export?</v>
+00:01:55.696 --> 00:01:57.925 line:88%
+<v Maya>record export directory is empty.</v>
 
-00:02:23.850 --> 00:02:31.210
-<v Rowan>Rowan: Its writable layer is disposable. Confirm whether the export was stored in a persistent volume or</v>
+00:01:58.275 --> 00:02:01.416 line:88%
+<v Maya>Was the image promotion wrong, or was the export</v>
 
-00:02:31.210 --> 00:02:32.500
+00:02:01.416 --> 00:02:03.575 line:88%
+<v Maya>directory stored in the instance?</v>
+
+00:02:08.075 --> 00:02:11.185 line:88%
+<v Rowan>Rowan: Check the old and new volume mounts and</v>
+
+00:02:11.185 --> 00:02:13.551 line:88%
+<v Rowan>the export job receipt. Add durable</v>
+
+00:02:13.551 --> 00:02:14.970 line:88%
+<v Rowan>storage with explicit</v>
+
+00:02:14.970 --> 00:02:18.072 line:88%
+<v Rowan>permissions, and replace another replica to</v>
+
+00:02:18.072 --> 00:02:19.875 line:88%
+<v Rowan>prove the state persists.</v>
+
+00:02:20.225 --> 00:02:22.366 line:88%
+<v Maya>Maya: Why can removing a container</v>
+
+00:02:22.366 --> 00:02:23.500 line:88%
+<v Maya>destroy an export?</v>
+
+00:02:23.850 --> 00:02:27.314 line:88%
+<v Rowan>Rowan: Its writable layer is disposable. Confirm</v>
+
+00:02:27.314 --> 00:02:29.767 line:88%
+<v Rowan>whether the export was stored in a</v>
+
+00:02:29.767 --> 00:02:31.210 line:88%
+<v Rowan>persistent volume or</v>
+
+00:02:31.210 --> 00:02:32.500 line:88%
 <v Rowan>external service.</v>
 
-00:02:32.850 --> 00:02:38.350
-<v Rowan>A hypervisor presents virtual hardware to each guest operating system.</v>
+00:02:32.850 --> 00:02:36.517 line:88%
+<v Rowan>A hypervisor presents virtual hardware to each</v>
 
-00:02:38.700 --> 00:02:45.900
-<v Maya>Maya: Draw host, VM guest, container runtime and separate data. Explain what is replaced in each model.</v>
+00:02:36.517 --> 00:02:38.350 line:88%
+<v Rowan>guest operating system.</v>
+
+00:02:38.700 --> 00:02:42.122 line:88%
+<v Maya>Maya: Draw host, VM guest, container runtime and</v>
+
+00:02:42.122 --> 00:02:44.260 line:88%
+<v Maya>separate data. Explain what is</v>
+
+00:02:44.260 --> 00:02:45.900 line:88%
+<v Maya>replaced in each model.</v>

@@ -1,133 +1,313 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.695
-<v Maya>Maya: Distinguish where ISE-assisted access is granted, where a stateful firewall sees a workload flow, and</v>
+00:00:00.000 --> 00:00:02.933 line:88%
+<v Maya>Maya: Distinguish where ISE-assisted access is</v>
 
-00:00:06.695 --> 00:00:08.750
+00:00:02.933 --> 00:00:05.547 line:88%
+<v Maya>granted, where a stateful firewall sees a</v>
+
+00:00:05.547 --> 00:00:06.695 line:88%
+<v Maya>workload flow, and</v>
+
+00:00:06.695 --> 00:00:08.750 line:88%
 <v Maya>where an encrypted tunnel ends.</v>
 
-00:00:09.100 --> 00:00:16.555
-<v Rowan>Rowan: An access decision, a firewall permit and an application identity decision can all succeed or fail</v>
+00:00:09.100 --> 00:00:12.574 line:88%
+<v Rowan>Rowan: An access decision, a firewall permit and</v>
 
-00:00:16.555 --> 00:00:21.575
-<v Rowan>independently. A boundary diagram should say what each one proves.</v>
+00:00:12.574 --> 00:00:15.179 line:88%
+<v Rowan>an application identity decision can</v>
 
-00:00:21.925 --> 00:00:30.039
-<v Rowan>Cisco Identity Services Engine (ISE). An example authentication and policy decision service. The network</v>
+00:00:15.179 --> 00:00:16.555 line:88%
+<v Rowan>all succeed or fail</v>
 
-00:00:30.039 --> 00:00:36.125
-<v Rowan>access device applies the authorization result supported by its configuration.</v>
+00:00:16.555 --> 00:00:19.953 line:88%
+<v Rowan>independently. A boundary diagram should say</v>
 
-00:00:36.475 --> 00:00:44.029
-<v Rowan>During wired access admission, the switch is the authenticator. It exchanges EAP over LAN with the</v>
+00:00:19.953 --> 00:00:21.575 line:88%
+<v Rowan>what each one proves.</v>
 
-00:00:44.029 --> 00:00:52.046
-<v Rowan>endpoint and, in this design, uses RADIUS with ISE. The result can select a VLAN or access control list.</v>
+00:00:21.925 --> 00:00:25.743 line:88%
+<v Rowan>Cisco Identity Services Engine (ISE). An example</v>
 
-00:00:52.046 --> 00:00:55.900
-<v Rowan>The access device enforces it; ISE does not sit on</v>
+00:00:25.743 --> 00:00:28.448 line:88%
+<v Rowan>authentication and policy decision</v>
 
-00:00:55.900 --> 00:00:58.550
+00:00:28.448 --> 00:00:30.039 line:88%
+<v Rowan>service. The network</v>
+
+00:00:30.039 --> 00:00:33.675 line:88%
+<v Rowan>access device applies the authorization result</v>
+
+00:00:33.675 --> 00:00:36.125 line:88%
+<v Rowan>supported by its configuration.</v>
+
+00:00:36.475 --> 00:00:40.252 line:88%
+<v Rowan>During wired access admission, the switch is the</v>
+
+00:00:40.252 --> 00:00:42.377 line:88%
+<v Rowan>authenticator. It exchanges</v>
+
+00:00:42.377 --> 00:00:44.029 line:88%
+<v Rowan>EAP over LAN with the</v>
+
+00:00:44.029 --> 00:00:47.645 line:88%
+<v Rowan>endpoint and, in this design, uses RADIUS with</v>
+
+00:00:47.645 --> 00:00:50.474 line:88%
+<v Rowan>ISE. The result can select a VLAN or</v>
+
+00:00:50.474 --> 00:00:52.046 line:88%
+<v Rowan>access control list.</v>
+
+00:00:52.046 --> 00:00:54.406 line:88%
+<v Rowan>The access device enforces it;</v>
+
+00:00:54.406 --> 00:00:55.900 line:88%
+<v Rowan>ISE does not sit on</v>
+
+00:00:55.900 --> 00:00:58.550 line:88%
 <v Rowan>the application forwarding path.</v>
 
-00:00:58.900 --> 00:01:05.765
-<v Rowan>Network admission answers whether the device can use a permitted network segment, while workload</v>
+00:00:58.900 --> 00:01:02.369 line:88%
+<v Rowan>Network admission answers whether the device can</v>
 
-00:01:05.765 --> 00:01:12.845
-<v Rowan>authorization answers what an authenticated user can do inside the application. Stateful inspection</v>
+00:01:02.369 --> 00:01:05.765 line:88%
+<v Rowan>use a permitted network segment, while workload</v>
 
-00:01:12.845 --> 00:01:16.850
-<v Rowan>later checks a new flow against policy and can match its</v>
+00:01:05.765 --> 00:01:09.269 line:88%
+<v Rowan>authorization answers what an authenticated user</v>
 
-00:01:16.850 --> 00:01:24.733
-<v Rowan>replies to recorded connection state. If return traffic uses another independent firewall, that device</v>
+00:01:09.269 --> 00:01:11.458 line:88%
+<v Rowan>can do inside the application.</v>
 
-00:01:24.733 --> 00:01:31.225
-<v Rowan>can drop it despite a successful forward allow. VPN termination is another boundary.</v>
+00:01:11.458 --> 00:01:12.845 line:88%
+<v Rowan>Stateful inspection</v>
 
-00:01:31.575 --> 00:01:38.933
-<v Rowan>A firewall or a dedicated gateway can perform it, but encrypted transport does not replace inter-zone</v>
+00:01:12.845 --> 00:01:15.102 line:88%
+<v Rowan>later checks a new flow against</v>
 
-00:01:38.933 --> 00:01:43.450
-<v Rowan>rules or application authentication after the tunnel endpoint.</v>
+00:01:15.102 --> 00:01:16.850 line:88%
+<v Rowan>policy and can match its</v>
 
-00:01:43.800 --> 00:01:49.300
-<v Maya>Maya: What would you require before replacing two firewalls with an active cluster design?</v>
+00:01:16.850 --> 00:01:20.555 line:88%
+<v Rowan>replies to recorded connection state. If return</v>
 
-00:01:49.650 --> 00:01:57.148
-<v Rowan>Rowan: Access-layer admission. Controls network access close to the endpoint and limits unauthenticated access.</v>
+00:01:20.555 --> 00:01:23.078 line:88%
+<v Rowan>traffic uses another independent</v>
 
-00:01:57.148 --> 00:02:04.142
-<v Rowan>Here's the trade-off. Requires compatible clients, policy availability and careful exceptions for</v>
+00:01:23.078 --> 00:01:24.733 line:88%
+<v Rowan>firewall, that device</v>
 
-00:02:04.142 --> 00:02:07.675
-<v Rowan>devices with different capabilities. When does it</v>
+00:01:24.733 --> 00:01:28.409 line:88%
+<v Rowan>can drop it despite a successful forward allow.</v>
 
-00:02:07.675 --> 00:02:12.500
-<v Rowan>fit? Managed wired endpoints with an explicit fallback policy.</v>
+00:01:28.409 --> 00:01:31.225 line:88%
+<v Rowan>VPN termination is another boundary.</v>
 
-00:02:12.850 --> 00:02:20.470
-<v Rowan>Central stateful inspection. Consistent policy and common evidence at key routed transitions. Here's the</v>
+00:01:31.575 --> 00:01:34.920 line:88%
+<v Rowan>A firewall or a dedicated gateway can perform</v>
 
-00:02:20.470 --> 00:02:27.944
-<v Rowan>trade-off. Shared capacity and route symmetry become important failure dependencies. When does it fit?</v>
+00:01:34.920 --> 00:01:37.595 line:88%
+<v Rowan>it, but encrypted transport does not</v>
 
-00:02:27.944 --> 00:02:30.875
+00:01:37.595 --> 00:01:38.933 line:88%
+<v Rowan>replace inter-zone</v>
+
+00:01:38.933 --> 00:01:41.969 line:88%
+<v Rowan>rules or application authentication after</v>
+
+00:01:41.969 --> 00:01:43.450 line:88%
+<v Rowan>the tunnel endpoint.</v>
+
+00:01:43.800 --> 00:01:46.581 line:88%
+<v Maya>Maya: What would you require before replacing</v>
+
+00:01:46.581 --> 00:01:49.300 line:88%
+<v Maya>two firewalls with an active cluster design?</v>
+
+00:01:49.650 --> 00:01:52.883 line:88%
+<v Rowan>Rowan: Access-layer admission. Controls network</v>
+
+00:01:52.883 --> 00:01:55.566 line:88%
+<v Rowan>access close to the endpoint and limits</v>
+
+00:01:55.566 --> 00:01:57.148 line:88%
+<v Rowan>unauthenticated access.</v>
+
+00:01:57.148 --> 00:02:00.167 line:88%
+<v Rowan>Here's the trade-off. Requires compatible</v>
+
+00:02:00.167 --> 00:02:02.523 line:88%
+<v Rowan>clients, policy availability and</v>
+
+00:02:02.523 --> 00:02:04.142 line:88%
+<v Rowan>careful exceptions for</v>
+
+00:02:04.142 --> 00:02:05.761 line:88%
+<v Rowan>devices with different</v>
+
+00:02:05.761 --> 00:02:07.675 line:88%
+<v Rowan>capabilities. When does it</v>
+
+00:02:07.675 --> 00:02:10.523 line:88%
+<v Rowan>fit? Managed wired endpoints with an</v>
+
+00:02:10.523 --> 00:02:12.500 line:88%
+<v Rowan>explicit fallback policy.</v>
+
+00:02:12.850 --> 00:02:16.287 line:88%
+<v Rowan>Central stateful inspection. Consistent policy</v>
+
+00:02:16.287 --> 00:02:18.752 line:88%
+<v Rowan>and common evidence at key routed</v>
+
+00:02:18.752 --> 00:02:20.470 line:88%
+<v Rowan>transitions. Here's the</v>
+
+00:02:20.470 --> 00:02:23.834 line:88%
+<v Rowan>trade-off. Shared capacity and route symmetry</v>
+
+00:02:23.834 --> 00:02:25.627 line:88%
+<v Rowan>become important failure</v>
+
+00:02:25.627 --> 00:02:27.944 line:88%
+<v Rowan>dependencies. When does it fit?</v>
+
+00:02:27.944 --> 00:02:30.875 line:88%
 <v Rowan>Well-defined trust zones and an operated</v>
 
-00:02:30.875 --> 00:02:33.200
+00:02:30.875 --> 00:02:33.200 line:88%
 <v Rowan>central control point.</v>
 
-00:02:33.550 --> 00:02:41.424
-<v Rowan>An Alder contractor connects in a restricted network role. The switch records the authorization result</v>
+00:02:33.550 --> 00:02:37.014 line:88%
+<v Rowan>An Alder contractor connects in a restricted</v>
 
-00:02:41.424 --> 00:02:49.297
-<v Rowan>after consulting ISE. The routed firewall permits the full staff client network to the private Records</v>
+00:02:37.014 --> 00:02:39.849 line:88%
+<v Rowan>network role. The switch records the</v>
 
-00:02:49.297 --> 00:02:52.925
+00:02:39.849 --> 00:02:41.424 line:88%
+<v Rowan>authorization result</v>
+
+00:02:41.424 --> 00:02:44.652 line:88%
+<v Rowan>after consulting ISE. The routed firewall</v>
+
+00:02:44.652 --> 00:02:47.801 line:88%
+<v Rowan>permits the full staff client network to</v>
+
+00:02:47.801 --> 00:02:49.297 line:88%
+<v Rowan>the private Records</v>
+
+00:02:49.297 --> 00:02:52.925 line:88%
 <v Rowan>listener but denies TCP 443 from the contractor</v>
 
-00:02:52.925 --> 00:03:00.610
-<v Rowan>network by design. The help desk explains why successful admission and correct DNS are compatible with</v>
+00:02:52.925 --> 00:02:56.383 line:88%
+<v Rowan>network by design. The help desk explains why</v>
 
-00:03:00.610 --> 00:03:08.295
-<v Rowan>the firewall deny. If contractor access is a requirement, the owner first decides a scoped service and</v>
+00:02:56.383 --> 00:02:59.150 line:88%
+<v Rowan>successful admission and correct DNS</v>
 
-00:03:08.295 --> 00:03:09.500
+00:02:59.150 --> 00:03:00.610 line:88%
+<v Rowan>are compatible with</v>
+
+00:03:00.610 --> 00:03:03.991 line:88%
+<v Rowan>the firewall deny. If contractor access is a</v>
+
+00:03:03.991 --> 00:03:06.911 line:88%
+<v Rowan>requirement, the owner first decides a</v>
+
+00:03:06.911 --> 00:03:08.295 line:88%
+<v Rowan>scoped service and</v>
+
+00:03:08.295 --> 00:03:09.500 line:88%
 <v Rowan>identity policy.</v>
 
-00:03:10.050 --> 00:03:17.169
-<v Maya>Maya: After a route change, firewall A logs allowed new TCP connections. The server sees those requests and</v>
+00:03:10.050 --> 00:03:12.965 line:88%
+<v Maya>Maya: After a route change, firewall A logs</v>
 
-00:03:17.169 --> 00:03:22.525
-<v Maya>replies, yet the client times out. Firewall B records packets without state.</v>
+00:03:12.965 --> 00:03:15.948 line:88%
+<v Maya>allowed new TCP connections. The server sees</v>
 
-00:03:22.875 --> 00:03:28.225
-<v Maya>Should you request a wider permit rule or restore the intended return path first?</v>
+00:03:15.948 --> 00:03:17.169 line:88%
+<v Maya>those requests and</v>
 
-00:03:32.725 --> 00:03:39.520
-<v Rowan>Rowan: Restore or verify a supported stateful return path. The evidence shows authorization of the new</v>
+00:03:17.169 --> 00:03:20.382 line:88%
+<v Maya>replies, yet the client times out. Firewall B</v>
 
-00:03:39.520 --> 00:03:46.888
-<v Rowan>connection on A and missing state on B. Demonstrate the same source and destination pair can complete a</v>
+00:03:20.382 --> 00:03:22.525 line:88%
+<v Maya>records packets without state.</v>
 
-00:03:46.888 --> 00:03:50.750
-<v Rowan>new and established flow without weakening inspection.</v>
+00:03:22.875 --> 00:03:25.617 line:88%
+<v Maya>Should you request a wider permit rule or</v>
 
-00:03:51.100 --> 00:03:58.000
-<v Maya>Maya: A VPN shows an encrypted tunnel but the internal service is blocked. Where does inspection begin?</v>
+00:03:25.617 --> 00:03:28.225 line:88%
+<v Maya>restore the intended return path first?</v>
 
-00:03:58.350 --> 00:04:05.321
-<v Rowan>Rowan: Check the effective route and policy after the tunnel terminator and follow the return route. Use a</v>
+00:03:32.725 --> 00:03:35.783 line:88%
+<v Rowan>Rowan: Restore or verify a supported stateful</v>
 
-00:04:05.321 --> 00:04:11.800
-<v Rowan>protected path check and a service probe to verify data-plane traffic for the intended flow.</v>
+00:03:35.783 --> 00:03:37.889 line:88%
+<v Rowan>return path. The evidence shows</v>
 
-00:04:12.150 --> 00:04:18.100
-<v Rowan>The access switch can enforce an authorization result returned by Cisco ISE.</v>
+00:03:37.889 --> 00:03:39.520 line:88%
+<v Rowan>authorization of the new</v>
 
-00:04:18.450 --> 00:04:25.241
-<v Maya>Maya: Explain one access admission failure, one firewall state failure and one application authorization</v>
+00:03:39.520 --> 00:03:42.365 line:88%
+<v Rowan>connection on A and missing state on B.</v>
 
-00:04:25.241 --> 00:04:28.775
-<v Maya>failure without mixing up their enforcement points.</v>
+00:03:42.365 --> 00:03:45.502 line:88%
+<v Rowan>Demonstrate the same source and destination</v>
+
+00:03:45.502 --> 00:03:46.888 line:88%
+<v Rowan>pair can complete a</v>
+
+00:03:46.888 --> 00:03:49.220 line:88%
+<v Rowan>new and established flow without</v>
+
+00:03:49.220 --> 00:03:50.750 line:88%
+<v Rowan>weakening inspection.</v>
+
+00:03:51.100 --> 00:03:54.174 line:88%
+<v Maya>Maya: A VPN shows an encrypted tunnel but the</v>
+
+00:03:54.174 --> 00:03:56.497 line:88%
+<v Maya>internal service is blocked. Where</v>
+
+00:03:56.497 --> 00:03:58.000 line:88%
+<v Maya>does inspection begin?</v>
+
+00:03:58.350 --> 00:04:01.232 line:88%
+<v Rowan>Rowan: Check the effective route and policy</v>
+
+00:04:01.232 --> 00:04:04.048 line:88%
+<v Rowan>after the tunnel terminator and follow the</v>
+
+00:04:04.048 --> 00:04:05.321 line:88%
+<v Rowan>return route. Use a</v>
+
+00:04:05.321 --> 00:04:08.383 line:88%
+<v Rowan>protected path check and a service probe to</v>
+
+00:04:08.383 --> 00:04:11.800 line:88%
+<v Rowan>verify data-plane traffic for the intended flow.</v>
+
+00:04:12.150 --> 00:04:15.799 line:88%
+<v Rowan>The access switch can enforce an authorization</v>
+
+00:04:15.799 --> 00:04:18.100 line:88%
+<v Rowan>result returned by Cisco ISE.</v>
+
+00:04:18.450 --> 00:04:21.579 line:88%
+<v Maya>Maya: Explain one access admission failure, one</v>
+
+00:04:21.579 --> 00:04:23.576 line:88%
+<v Maya>firewall state failure and one</v>
+
+00:04:23.576 --> 00:04:25.241 line:88%
+<v Maya>application authorization</v>
+
+00:04:25.241 --> 00:04:27.432 line:88%
+<v Maya>failure without mixing up their</v>
+
+00:04:27.432 --> 00:04:28.775 line:88%
+<v Maya>enforcement points.</v>

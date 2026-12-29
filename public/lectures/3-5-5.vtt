@@ -1,94 +1,211 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.825
-<v Maya>Maya: Separate a server’s intended configuration from its physical chassis.</v>
+00:00:00.000 --> 00:00:03.130 line:88%
+<v Maya>Maya: Separate a server’s intended configuration</v>
 
-00:00:05.175 --> 00:00:12.111
-<v Rowan>Rowan: Repeatable host builds matter when restoring compute after a blade or adapter failure. A platform</v>
+00:00:03.130 --> 00:00:04.825 line:88%
+<v Maya>from its physical chassis.</v>
 
-00:00:12.111 --> 00:00:18.475
-<v Rowan>profile can shorten rebuild time while expanding the impact of a mistaken shared setting.</v>
+00:00:05.175 --> 00:00:07.963 line:88%
+<v Rowan>Rowan: Repeatable host builds matter when</v>
 
-00:00:18.825 --> 00:00:26.609
-<v Rowan>Cisco Unified Computing System (UCS). Cisco’s compute platform including physical servers and their</v>
+00:00:07.963 --> 00:00:10.819 line:88%
+<v Rowan>restoring compute after a blade or adapter</v>
 
-00:00:26.609 --> 00:00:29.675
+00:00:10.819 --> 00:00:12.111 line:88%
+<v Rowan>failure. A platform</v>
+
+00:00:12.111 --> 00:00:15.582 line:88%
+<v Rowan>profile can shorten rebuild time while expanding</v>
+
+00:00:15.582 --> 00:00:18.475 line:88%
+<v Rowan>the impact of a mistaken shared setting.</v>
+
+00:00:18.825 --> 00:00:22.436 line:88%
+<v Rowan>Cisco Unified Computing System (UCS). Cisco’s</v>
+
+00:00:22.436 --> 00:00:24.522 line:88%
+<v Rowan>compute platform including</v>
+
+00:00:24.522 --> 00:00:26.609 line:88%
+<v Rowan>physical servers and their</v>
+
+00:00:26.609 --> 00:00:29.675 line:88%
 <v Rowan>management and connectivity components.</v>
 
-00:00:30.025 --> 00:00:37.640
-<v Rowan>Alder assigns an appropriate model and policies to a compatible rack or blade host. The fabric design</v>
+00:00:30.025 --> 00:00:33.640 line:88%
+<v Rowan>Alder assigns an appropriate model and policies</v>
 
-00:00:37.640 --> 00:00:45.481
-<v Rowan>exposes virtual Ethernet adapters to the host and, when configured, storage adapters or Ethernet storage</v>
+00:00:33.640 --> 00:00:35.871 line:88%
+<v Rowan>to a compatible rack or blade</v>
 
-00:00:45.481 --> 00:00:49.100
+00:00:35.871 --> 00:00:37.640 line:88%
+<v Rowan>host. The fabric design</v>
+
+00:00:37.640 --> 00:00:41.099 line:88%
+<v Rowan>exposes virtual Ethernet adapters to the host</v>
+
+00:00:41.099 --> 00:00:44.020 line:88%
+<v Rowan>and, when configured, storage adapters</v>
+
+00:00:44.020 --> 00:00:45.481 line:88%
+<v Rowan>or Ethernet storage</v>
+
+00:00:45.481 --> 00:00:49.100 line:88%
 <v Rowan>paths. The hypervisor uses the presented devices</v>
 
-00:00:49.100 --> 00:00:56.374
-<v Rowan>to reach networks and datastores. Reassociation requires compatibility, careful control of assigned</v>
+00:00:49.100 --> 00:00:52.625 line:88%
+<v Rowan>to reach networks and datastores. Reassociation</v>
 
-00:00:56.374 --> 00:01:03.575
-<v Rowan>identities, and verification that the original host is fenced if it might use the same identities.</v>
+00:00:52.625 --> 00:00:54.949 line:88%
+<v Rowan>requires compatibility, careful</v>
 
-00:01:03.925 --> 00:01:06.850
-<v Maya>Maya: How would you roll out a fabric policy change?</v>
+00:00:54.949 --> 00:00:56.374 line:88%
+<v Rowan>control of assigned</v>
 
-00:01:07.200 --> 00:01:14.169
-<v Rowan>Rowan: Central profile templates. Promote reproducible host builds and consistent changes. Here's the</v>
+00:00:56.374 --> 00:00:59.825 line:88%
+<v Rowan>identities, and verification that the original</v>
 
-00:01:14.169 --> 00:01:21.880
-<v Rowan>trade-off. A bad template can misconfigure many assigned hosts. When does it fit? Multiple similar hosts</v>
+00:00:59.825 --> 00:01:02.075 line:88%
+<v Rowan>host is fenced if it might use</v>
 
-00:01:21.880 --> 00:01:24.475
+00:01:02.075 --> 00:01:03.575 line:88%
+<v Rowan>the same identities.</v>
+
+00:01:03.925 --> 00:01:05.646 line:88%
+<v Maya>Maya: How would you roll out a</v>
+
+00:01:05.646 --> 00:01:06.850 line:88%
+<v Maya>fabric policy change?</v>
+
+00:01:07.200 --> 00:01:10.086 line:88%
+<v Rowan>Rowan: Central profile templates. Promote</v>
+
+00:01:10.086 --> 00:01:12.832 line:88%
+<v Rowan>reproducible host builds and consistent</v>
+
+00:01:12.832 --> 00:01:14.169 line:88%
+<v Rowan>changes. Here's the</v>
+
+00:01:14.169 --> 00:01:17.722 line:88%
+<v Rowan>trade-off. A bad template can misconfigure many</v>
+
+00:01:17.722 --> 00:01:20.217 line:88%
+<v Rowan>assigned hosts. When does it fit?</v>
+
+00:01:20.217 --> 00:01:21.880 line:88%
+<v Rowan>Multiple similar hosts</v>
+
+00:01:21.880 --> 00:01:24.475 line:88%
 <v Rowan>share a lifecycle and canary group.</v>
 
-00:01:24.825 --> 00:01:32.380
-<v Rowan>Separate profile or staged exception. Limits the impact of a specialised adapter or boot requirement.</v>
+00:01:24.825 --> 00:01:28.488 line:88%
+<v Rowan>Separate profile or staged exception. Limits the</v>
 
-00:01:32.380 --> 00:01:39.785
-<v Rowan>Here's the trade-off. Adds operations complexity and can drift if left unowned. When does it fit? A</v>
+00:01:28.488 --> 00:01:30.853 line:88%
+<v Rowan>impact of a specialised adapter</v>
 
-00:01:39.785 --> 00:01:43.300
+00:01:30.853 --> 00:01:32.380 line:88%
+<v Rowan>or boot requirement.</v>
+
+00:01:32.380 --> 00:01:36.044 line:88%
+<v Rowan>Here's the trade-off. Adds operations complexity</v>
+
+00:01:36.044 --> 00:01:38.334 line:88%
+<v Rowan>and can drift if left unowned.</v>
+
+00:01:38.334 --> 00:01:39.785 line:88%
+<v Rowan>When does it fit? A</v>
+
+00:01:39.785 --> 00:01:43.300 line:88%
 <v Rowan>particular workload has a justified hardware or</v>
 
-00:01:43.300 --> 00:01:45.325
+00:01:43.300 --> 00:01:45.325 line:88%
 <v Rowan>support constraint.</v>
 
-00:01:45.675 --> 00:01:53.164
-<v Rowan>Alder replaces a failed compute host with a compatible spare. The operator verifies its profile</v>
+00:01:45.675 --> 00:01:49.138 line:88%
+<v Rowan>Alder replaces a failed compute host with a</v>
 
-00:01:53.164 --> 00:02:01.125
-<v Rowan>association, adapter enumeration, both fabrics, datastore visibility and hypervisor cluster admission</v>
+00:01:49.138 --> 00:01:51.553 line:88%
+<v Rowan>compatible spare. The operator</v>
 
-00:02:01.125 --> 00:02:03.175
+00:01:51.553 --> 00:01:53.164 line:88%
+<v Rowan>verifies its profile</v>
+
+00:01:53.164 --> 00:01:56.944 line:88%
+<v Rowan>association, adapter enumeration, both fabrics,</v>
+
+00:01:56.944 --> 00:01:58.874 line:88%
+<v Rowan>datastore visibility and</v>
+
+00:01:58.874 --> 00:02:01.125 line:88%
+<v Rowan>hypervisor cluster admission</v>
+
+00:02:01.125 --> 00:02:03.175 line:88%
 <v Rowan>before it hosts workloads.</v>
 
-00:02:03.725 --> 00:02:07.475
-<v Maya>Maya: The new server boots but cannot see a SAN boot LUN.</v>
+00:02:03.725 --> 00:02:06.203 line:88%
+<v Maya>Maya: The new server boots but cannot</v>
 
-00:02:07.825 --> 00:02:14.747
-<v Maya>Which profile, upstream fabric and storage presentation evidence do you check before declaring a failed</v>
+00:02:06.203 --> 00:02:07.475 line:88%
+<v Maya>see a SAN boot LUN.</v>
 
-00:02:14.747 --> 00:02:15.150
+00:02:07.825 --> 00:02:10.703 line:88%
+<v Maya>Which profile, upstream fabric and storage</v>
+
+00:02:10.703 --> 00:02:13.513 line:88%
+<v Maya>presentation evidence do you check before</v>
+
+00:02:13.513 --> 00:02:14.747 line:88%
+<v Maya>declaring a failed</v>
+
+00:02:14.747 --> 00:02:15.150 line:88%
 <v Maya>blade?</v>
 
-00:02:19.650 --> 00:02:27.486
-<v Rowan>Rowan: Check physical and virtual storage adapters, fabric login, zone membership, target presentation and the</v>
+00:02:19.650 --> 00:02:22.625 line:88%
+<v Rowan>Rowan: Check physical and virtual storage</v>
 
-00:02:27.486 --> 00:02:32.050
-<v Rowan>configured boot path. Verify the other adapter path as well.</v>
+00:02:22.625 --> 00:02:26.035 line:88%
+<v Rowan>adapters, fabric login, zone membership, target</v>
 
-00:02:32.400 --> 00:02:37.450
-<v Maya>Maya: What is the risk of two hosts using the same assigned initiator identity?</v>
+00:02:26.035 --> 00:02:27.486 line:88%
+<v Rowan>presentation and the</v>
 
-00:02:37.800 --> 00:02:45.532
-<v Rowan>Rowan: They can conflict at the fabric or storage presentation boundary. Fence the original and verify identity</v>
+00:02:27.486 --> 00:02:30.425 line:88%
+<v Rowan>configured boot path. Verify the other</v>
 
-00:02:45.532 --> 00:02:46.350
+00:02:30.425 --> 00:02:32.050 line:88%
+<v Rowan>adapter path as well.</v>
+
+00:02:32.400 --> 00:02:35.313 line:88%
+<v Maya>Maya: What is the risk of two hosts using the</v>
+
+00:02:35.313 --> 00:02:37.450 line:88%
+<v Maya>same assigned initiator identity?</v>
+
+00:02:37.800 --> 00:02:40.708 line:88%
+<v Rowan>Rowan: They can conflict at the fabric or</v>
+
+00:02:40.708 --> 00:02:43.546 line:88%
+<v Rowan>storage presentation boundary. Fence the</v>
+
+00:02:43.546 --> 00:02:45.532 line:88%
+<v Rowan>original and verify identity</v>
+
+00:02:45.532 --> 00:02:46.350 line:88%
 <v Rowan>uniqueness.</v>
 
-00:02:46.700 --> 00:02:52.625
-<v Rowan>A UCS domain can connect rack or blade servers through fabric interconnects.</v>
+00:02:46.700 --> 00:02:50.334 line:88%
+<v Rowan>A UCS domain can connect rack or blade servers</v>
 
-00:02:52.975 --> 00:02:59.975
-<v Maya>Maya: Explain profile, physical host, fabric interconnect, upstream switch and datastore responsibilities.</v>
+00:02:50.334 --> 00:02:52.625 line:88%
+<v Rowan>through fabric interconnects.</v>
+
+00:02:52.975 --> 00:02:55.937 line:88%
+<v Maya>Maya: Explain profile, physical host, fabric</v>
+
+00:02:55.937 --> 00:02:58.158 line:88%
+<v Maya>interconnect, upstream switch and</v>
+
+00:02:58.158 --> 00:02:59.975 line:88%
+<v Maya>datastore responsibilities.</v>

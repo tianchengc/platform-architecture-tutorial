@@ -1,82 +1,187 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.021
-<v Maya>Maya: Respond to a difficult question while preserving the decision record and creating an explicit</v>
+00:00:00.000 --> 00:00:02.669 line:88%
+<v Maya>Maya: Respond to a difficult question while</v>
 
-00:00:06.021 --> 00:00:07.575
+00:00:02.669 --> 00:00:04.780 line:88%
+<v Maya>preserving the decision record and</v>
+
+00:00:04.780 --> 00:00:06.021 line:88%
+<v Maya>creating an explicit</v>
+
+00:00:06.021 --> 00:00:07.575 line:88%
 <v Maya>verification commitment.</v>
 
-00:00:07.925 --> 00:00:15.326
-<v Rowan>Rowan: An early unsupported answer can become a design dependency even when a reviewer asked about an edge</v>
+00:00:07.925 --> 00:00:11.270 line:88%
+<v Rowan>Rowan: An early unsupported answer can become a</v>
 
-00:00:15.326 --> 00:00:15.700
+00:00:11.270 --> 00:00:13.974 line:88%
+<v Rowan>design dependency even when a reviewer</v>
+
+00:00:13.974 --> 00:00:15.326 line:88%
+<v Rowan>asked about an edge</v>
+
+00:00:15.326 --> 00:00:15.700 line:88%
 <v Rowan>case.</v>
 
-00:00:16.050 --> 00:00:21.775
-<v Rowan>Proof boundary. Where the current observation stops supporting additional statements.</v>
+00:00:16.050 --> 00:00:19.117 line:88%
+<v Rowan>Proof boundary. Where the current observation</v>
 
-00:00:22.125 --> 00:00:29.220
-<v Rowan>If asked whether West on-call receives alarms, mention East’s tested acknowledgement and that West</v>
+00:00:19.117 --> 00:00:21.775 line:88%
+<v Rowan>stops supporting additional statements.</v>
 
-00:00:29.220 --> 00:00:36.315
-<v Rowan>remains unchecked. Ask the West operations lead to perform a staged notification test by an agreed</v>
+00:00:22.125 --> 00:00:25.525 line:88%
+<v Rowan>If asked whether West on-call receives alarms,</v>
 
-00:00:36.315 --> 00:00:40.225
-<v Rowan>deadline. Record the gap under the promotion condition</v>
+00:00:25.525 --> 00:00:27.077 line:88%
+<v Rowan>mention East’s tested</v>
 
-00:00:40.225 --> 00:00:44.925
-<v Rowan>and update the shared decision record when evidence arrives.</v>
+00:00:27.077 --> 00:00:29.220 line:88%
+<v Rowan>acknowledgement and that West</v>
 
-00:00:45.275 --> 00:00:49.625
-<v Maya>Maya: How would you handle an unknown that does not block the current pilot?</v>
+00:00:29.220 --> 00:00:32.694 line:88%
+<v Rowan>remains unchecked. Ask the West operations lead</v>
 
-00:00:49.975 --> 00:00:57.198
-<v Rowan>Rowan: Bounded direct answer. Maintains momentum and gives a clear follow-up. Here's the trade-off. Requires</v>
+00:00:32.694 --> 00:00:34.098 line:88%
+<v Rowan>to perform a staged</v>
 
-00:00:57.198 --> 00:01:04.350
-<v Rowan>discipline to avoid generalizing. When does it fit? When the initial decision can fit current proof.</v>
+00:00:34.098 --> 00:00:36.315 line:88%
+<v Rowan>notification test by an agreed</v>
 
-00:01:04.700 --> 00:01:12.249
-<v Rowan>Defer affected approval. Preserves a critical dependency. Here's the trade-off. Requires another review</v>
+00:00:36.315 --> 00:00:38.823 line:88%
+<v Rowan>deadline. Record the gap under the</v>
 
-00:01:12.249 --> 00:01:18.625
-<v Rowan>or authorization. When does it fit? When the missing proof changes eligibility or risk.</v>
+00:00:38.823 --> 00:00:40.225 line:88%
+<v Rowan>promotion condition</v>
 
-00:01:18.975 --> 00:01:26.331
-<v Rowan>“I checked the route to the East queue in staging. The West rota and escalation were outside that trial.</v>
+00:00:40.225 --> 00:00:43.172 line:88%
+<v Rowan>and update the shared decision record</v>
 
-00:01:26.331 --> 00:01:33.193
-<v Rowan>I’ll ask West operations to inject a test and attach receipt and handoff evidence before Friday’s</v>
+00:00:43.172 --> 00:00:44.925 line:88%
+<v Rowan>when evidence arrives.</v>
 
-00:01:33.193 --> 00:01:33.900
+00:00:45.275 --> 00:00:48.001 line:88%
+<v Maya>Maya: How would you handle an unknown that does</v>
+
+00:00:48.001 --> 00:00:49.625 line:88%
+<v Maya>not block the current pilot?</v>
+
+00:00:49.975 --> 00:00:53.246 line:88%
+<v Rowan>Rowan: Bounded direct answer. Maintains momentum</v>
+
+00:00:53.246 --> 00:00:55.904 line:88%
+<v Rowan>and gives a clear follow-up. Here's the</v>
+
+00:00:55.904 --> 00:00:57.198 line:88%
+<v Rowan>trade-off. Requires</v>
+
+00:00:57.198 --> 00:01:00.555 line:88%
+<v Rowan>discipline to avoid generalizing. When does it</v>
+
+00:01:00.555 --> 00:01:03.036 line:88%
+<v Rowan>fit? When the initial decision can</v>
+
+00:01:03.036 --> 00:01:04.350 line:88%
+<v Rowan>fit current proof.</v>
+
+00:01:04.700 --> 00:01:08.063 line:88%
+<v Rowan>Defer affected approval. Preserves a critical</v>
+
+00:01:08.063 --> 00:01:10.530 line:88%
+<v Rowan>dependency. Here's the trade-off.</v>
+
+00:01:10.530 --> 00:01:12.249 line:88%
+<v Rowan>Requires another review</v>
+
+00:01:12.249 --> 00:01:15.511 line:88%
+<v Rowan>or authorization. When does it fit? When the</v>
+
+00:01:15.511 --> 00:01:18.625 line:88%
+<v Rowan>missing proof changes eligibility or risk.</v>
+
+00:01:18.975 --> 00:01:21.932 line:88%
+<v Rowan>“I checked the route to the East queue in</v>
+
+00:01:21.932 --> 00:01:24.961 line:88%
+<v Rowan>staging. The West rota and escalation were</v>
+
+00:01:24.961 --> 00:01:26.331 line:88%
+<v Rowan>outside that trial.</v>
+
+00:01:26.331 --> 00:01:29.581 line:88%
+<v Rowan>I’ll ask West operations to inject a test and</v>
+
+00:01:29.581 --> 00:01:31.459 line:88%
+<v Rowan>attach receipt and handoff</v>
+
+00:01:31.459 --> 00:01:33.193 line:88%
+<v Rowan>evidence before Friday’s</v>
+
+00:01:33.193 --> 00:01:33.900 line:88%
 <v Rowan>sign-off.”</v>
 
-00:01:34.450 --> 00:01:41.294
-<v Maya>Maya: A reviewer asks whether every branch is supported. The speaker says yes because the synthetic checker is</v>
+00:01:34.450 --> 00:01:37.302 line:88%
+<v Maya>Maya: A reviewer asks whether every branch is</v>
 
-00:01:41.294 --> 00:01:42.150
+00:01:37.302 --> 00:01:40.027 line:88%
+<v Maya>supported. The speaker says yes because the</v>
+
+00:01:40.027 --> 00:01:41.294 line:88%
+<v Maya>synthetic checker is</v>
+
+00:01:41.294 --> 00:01:42.150 line:88%
 <v Maya>configurable.</v>
 
-00:01:42.500 --> 00:01:48.738
-<v Maya>What would you do? Separate product extensibility from verified site readiness and state which branch</v>
+00:01:42.500 --> 00:01:44.804 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:01:48.738 --> 00:01:50.900
-<v Maya>checks gate any further deployment.</v>
+00:01:44.804 --> 00:01:45.882 line:88%
+<v Maya>justify your decision?</v>
 
-00:01:55.400 --> 00:02:01.875
-<v Rowan>Rowan: The immediate decision has a bounded scope, and the record shows how coverage claims will grow.</v>
+00:01:50.382 --> 00:01:52.718 line:88%
+<v Rowan>Rowan: Separate product extensibility from</v>
 
-00:02:02.225 --> 00:02:05.950
-<v Maya>Maya: You find your earlier answer was inaccurate. What now?</v>
+00:01:52.718 --> 00:01:54.888 line:88%
+<v Rowan>verified site readiness and state which</v>
 
-00:02:06.300 --> 00:02:13.596
-<v Rowan>Rowan: Correct the record promptly, link current evidence, notify affected decision-makers, and reassess</v>
+00:01:54.888 --> 00:01:56.112 line:88%
+<v Rowan>branch checks gate any</v>
 
-00:02:13.596 --> 00:02:15.175
+00:01:56.112 --> 00:01:57.222 line:88%
+<v Rowan>further deployment.</v>
+
+00:01:57.572 --> 00:02:00.810 line:88%
+<v Rowan>The immediate decision has a bounded scope, and</v>
+
+00:02:00.810 --> 00:02:04.047 line:88%
+<v Rowan>the record shows how coverage claims will grow.</v>
+
+00:02:04.397 --> 00:02:06.797 line:88%
+<v Maya>Maya: You find your earlier answer was</v>
+
+00:02:06.797 --> 00:02:08.122 line:88%
+<v Maya>inaccurate. What now?</v>
+
+00:02:08.472 --> 00:02:11.906 line:88%
+<v Rowan>Rowan: Correct the record promptly, link current</v>
+
+00:02:11.906 --> 00:02:13.694 line:88%
+<v Rowan>evidence, notify affected</v>
+
+00:02:13.694 --> 00:02:15.768 line:88%
+<v Rowan>decision-makers, and reassess</v>
+
+00:02:15.768 --> 00:02:17.347 line:88%
 <v Rowan>dependent conditions.</v>
 
-00:02:15.525 --> 00:02:18.550
+00:02:17.697 --> 00:02:20.722 line:88%
 <v Rowan>Answer the exact scope you can support.</v>
 
-00:02:18.900 --> 00:02:25.175
-<v Maya>Maya: Use known scope, open question, evidence plan, and a decision you can support in the meantime.</v>
+00:02:21.072 --> 00:02:24.018 line:88%
+<v Maya>Maya: Use known scope, open question, evidence</v>
+
+00:02:24.018 --> 00:02:25.811 line:88%
+<v Maya>plan, and a decision you can</v>
+
+00:02:25.811 --> 00:02:27.347 line:88%
+<v Maya>support in the meantime.</v>

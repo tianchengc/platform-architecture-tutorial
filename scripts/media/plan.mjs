@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadCatalog } from '../../src/lib/catalog.mjs';
+import { decisionPrompt } from '../../src/lib/learning-decision.mjs';
 
 const cleaner = (value) => value.replace(/[\x60*]/g, '').replace(/\s+/g, ' ').trim();
 const sentenceCount = (value) => value.match(/(?<=[.!?])\s+(?=[A-Z“])/) ? value.split(/(?<=[.!?])\s+(?=[A-Z“])/).length : 1;
@@ -41,7 +42,7 @@ function lecture(session, node) {
   const ownCase = node.example;
   const wrapUp = [node.tldr[0], node.explain, node.checklist[1]].filter(Boolean);
   const check = node.questions[4];
-  const pausedQuestion = node.failure.decision.endsWith('?') ? node.failure.decision : `What would you do? ${node.failure.decision}`;
+  const { question: pausedQuestion, action } = decisionPrompt(node.failure.decision);
   const mechanics = splitMechanism(node.mechanism);
   let reviewedSteps = diagram.steps.filter((step) =>
     step.title.toLowerCase().split(/\W+/).some((word) => word.length > 5 && node.diagramFocus.toLowerCase().includes(word))
@@ -70,7 +71,8 @@ function lecture(session, node) {
       { type: 'prompt', title: 'Make the next call', items: [scenario, pausedQuestion],
         cues: [ask(scenario), ask(pausedQuestion, 4.5)] },
       { type: 'resolution', title: 'Check your reasoning', items: [node.failure.resolution],
-        cues: [explain(node.failure.resolution), ...(exerciseQuestion.answer === node.failure.resolution ? [] : [ask(exerciseQuestion.question), explain(exerciseQuestion.answer)])] },
+        cues: [...(action ? [explain(action)] : []), explain(node.failure.resolution),
+          ...(exerciseQuestion.answer === node.failure.resolution ? [] : [ask(exerciseQuestion.question), explain(exerciseQuestion.answer)])] },
       { type: 'recap', title: 'Explain it from memory', items: wrapUp,
         cues: [explain(node.tldr[0]), ask(node.explain, 5.0)] },
     ],
@@ -126,9 +128,11 @@ export async function createMediaPlan(catalog = loadCatalog()) {
   const [editorial, chapterLead] = await Promise.all(['episodes.json', 'episode-chapters.json']
     .map(async (name) => JSON.parse(await readFile(new URL(name, import.meta.url), 'utf8'))));
   const diagrams = {};
+  const lectureOptions = {};
   const jobs = [];
   for (const session of catalog.available) {
     for (const diagram of session.diagrams) diagrams[`${session.number}:${diagram.id}`] = diagram;
+    for (const node of session.nodes) lectureOptions[idToFile(node.id)] = node.tradeoffs;
     jobs.push(episode(session, editorial[session.number], chapterLead[session.number]),
       ...session.nodes.map((node) => lecture(session, node)));
   }
@@ -137,9 +141,11 @@ export async function createMediaPlan(catalog = loadCatalog()) {
   }
   const fingerprints = Object.fromEntries(jobs.map((job) => [job.slug, digest(job)]));
   const sourceFingerprints = Object.fromEntries(jobs.map((job) => [
-    job.slug, digest([fingerprints[job.slug], diagrams[job.diagramKey] ?? null]),
+    job.slug, digest(job.kind === 'lecture'
+      ? [fingerprints[job.slug], diagrams[job.diagramKey], lectureOptions[job.slug]]
+      : [fingerprints[job.slug], null]),
   ]));
-  return { schema: 2, diagrams, jobs, fingerprints, sourceFingerprints };
+  return { schema: 2, diagrams, jobs, fingerprints, sourceFingerprints, lectureOptions };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

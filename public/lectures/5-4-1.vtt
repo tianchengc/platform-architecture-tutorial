@@ -1,88 +1,190 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.156
-<v Maya>Maya: Find differences in managed settings and separate incidents from blind spots.</v>
+00:00:00.000 --> 00:00:02.331 line:88%
+<v Maya>Maya: Find differences in managed settings and</v>
 
-00:00:04.506 --> 00:00:10.749
-<v Rowan>Rowan: A drift report can reveal a dangerous edit or merely a mismatch in ownership. A missed read can leave a</v>
+00:00:02.331 --> 00:00:04.156 line:88%
+<v Maya>separate incidents from blind spots.</v>
 
-00:00:10.749 --> 00:00:14.567
-<v Rowan>critical configuration invisible while dashboards look healthy.</v>
+00:00:04.506 --> 00:00:07.049 line:88%
+<v Rowan>Rowan: A drift report can reveal a dangerous</v>
 
-00:00:14.917 --> 00:00:20.401
-<v Rowan>Drift. Divergence from the approved desired state or an agreed runtime expectation.</v>
+00:00:07.049 --> 00:00:09.419 line:88%
+<v Rowan>edit or merely a mismatch in ownership. A</v>
 
-00:00:20.751 --> 00:00:27.622
-<v Rowan>Read scoped inventory and watch control-plane change evidence. Compare known managed properties with the</v>
+00:00:09.419 --> 00:00:10.749 line:88%
+<v Rowan>missed read can leave a</v>
 
-00:00:27.622 --> 00:00:34.361
-<v Rowan>desired profile. Separate pending reviewed changes and refresh-only observations from real deviations.</v>
+00:00:10.749 --> 00:00:13.089 line:88%
+<v Rowan>critical configuration invisible while</v>
 
-00:00:34.361 --> 00:00:37.334
+00:00:13.089 --> 00:00:14.567 line:88%
+<v Rowan>dashboards look healthy.</v>
+
+00:00:14.917 --> 00:00:17.793 line:88%
+<v Rowan>Drift. Divergence from the approved desired</v>
+
+00:00:17.793 --> 00:00:20.401 line:88%
+<v Rowan>state or an agreed runtime expectation.</v>
+
+00:00:20.751 --> 00:00:23.782 line:88%
+<v Rowan>Read scoped inventory and watch control-plane</v>
+
+00:00:23.782 --> 00:00:26.342 line:88%
+<v Rowan>change evidence. Compare known managed</v>
+
+00:00:26.342 --> 00:00:27.622 line:88%
+<v Rowan>properties with the</v>
+
+00:00:27.622 --> 00:00:30.452 line:88%
+<v Rowan>desired profile. Separate pending reviewed</v>
+
+00:00:30.452 --> 00:00:32.946 line:88%
+<v Rowan>changes and refresh-only observations</v>
+
+00:00:32.946 --> 00:00:34.361 line:88%
+<v Rowan>from real deviations.</v>
+
+00:00:34.361 --> 00:00:37.334 line:88%
 <v Rowan>In a Terraform automation using detailed exit</v>
 
-00:00:37.334 --> 00:00:42.858
-<v Rowan>codes, 0 means no changes, 2 means a nonempty plan, and 1 means an error.</v>
+00:00:37.334 --> 00:00:40.786 line:88%
+<v Rowan>codes, 0 means no changes, 2 means a nonempty</v>
 
-00:00:43.208 --> 00:00:49.464
-<v Rowan>Classify plan content before treating it as drift. Do not treat errors as clean. Monitor completion of</v>
+00:00:40.786 --> 00:00:42.858 line:88%
+<v Rowan>plan, and 1 means an error.</v>
 
-00:00:49.464 --> 00:00:53.880
-<v Rowan>checks as well as findings and assign an owner when results are missing.</v>
+00:00:43.208 --> 00:00:45.898 line:88%
+<v Rowan>Classify plan content before treating it as</v>
 
-00:00:54.230 --> 00:00:57.042
-<v Maya>Maya: Set an appropriate high-risk drift service objective.</v>
+00:00:45.898 --> 00:00:48.150 line:88%
+<v Rowan>drift. Do not treat errors as clean.</v>
 
-00:00:57.392 --> 00:01:03.674
-<v Rowan>Rowan: Periodic preview. Repeatable comparison with versioned input. Here's the trade-off. May not detect</v>
+00:00:48.150 --> 00:00:49.464 line:88%
+<v Rowan>Monitor completion of</v>
 
-00:01:03.674 --> 00:01:10.085
-<v Rowan>changes until the next run, and provider errors can create gaps. When does it fit? Live reads can be</v>
+00:00:49.464 --> 00:00:52.325 line:88%
+<v Rowan>checks as well as findings and assign an owner</v>
 
-00:01:10.085 --> 00:01:11.431
+00:00:52.325 --> 00:00:53.880 line:88%
+<v Rowan>when results are missing.</v>
+
+00:00:54.230 --> 00:00:56.169 line:88%
+<v Maya>Maya: Set an appropriate high-risk drift</v>
+
+00:00:56.169 --> 00:00:57.042 line:88%
+<v Maya>service objective.</v>
+
+00:00:57.392 --> 00:01:00.198 line:88%
+<v Rowan>Rowan: Periodic preview. Repeatable comparison</v>
+
+00:01:00.198 --> 00:01:02.150 line:88%
+<v Rowan>with versioned input. Here's the</v>
+
+00:01:02.150 --> 00:01:03.674 line:88%
+<v Rowan>trade-off. May not detect</v>
+
+00:01:03.674 --> 00:01:06.749 line:88%
+<v Rowan>changes until the next run, and provider errors</v>
+
+00:01:06.749 --> 00:01:08.646 line:88%
+<v Rowan>can create gaps. When does it</v>
+
+00:01:08.646 --> 00:01:10.085 line:88%
+<v Rowan>fit? Live reads can be</v>
+
+00:01:10.085 --> 00:01:11.431 line:88%
 <v Rowan>scoped and scheduled.</v>
 
-00:01:11.781 --> 00:01:17.982
-<v Rowan>Event evidence plus scoped follow-up. Reduces time to notice high-risk writes. Here's the trade-off.</v>
+00:01:11.781 --> 00:01:14.628 line:88%
+<v Rowan>Event evidence plus scoped follow-up. Reduces</v>
 
-00:01:17.982 --> 00:01:24.122
-<v Rowan>Event coverage and properties vary; events alone do not establish state. When does it fit? Critical</v>
+00:01:14.628 --> 00:01:16.653 line:88%
+<v Rowan>time to notice high-risk writes.</v>
 
-00:01:24.122 --> 00:01:26.230
+00:01:16.653 --> 00:01:17.982 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:17.982 --> 00:01:21.020 line:88%
+<v Rowan>Event coverage and properties vary; events alone</v>
+
+00:01:21.020 --> 00:01:22.792 line:88%
+<v Rowan>do not establish state. When</v>
+
+00:01:22.792 --> 00:01:24.122 line:88%
+<v Rowan>does it fit? Critical</v>
+
+00:01:24.122 --> 00:01:26.230 line:88%
 <v Rowan>settings require quicker response.</v>
 
-00:01:26.580 --> 00:01:33.184
-<v Rowan>Alder’s private-access profile expected disabled public access. A successful read shows it enabled. The</v>
+00:01:26.580 --> 00:01:29.719 line:88%
+<v Rowan>Alder’s private-access profile expected disabled</v>
 
-00:01:33.184 --> 00:01:39.852
-<v Rowan>operator correlates the activity record, determines the change was an incident action and opens a scoped</v>
+00:01:29.719 --> 00:01:31.811 line:88%
+<v Rowan>public access. A successful read</v>
 
-00:01:39.852 --> 00:01:42.545
+00:01:31.811 --> 00:01:33.184 line:88%
+<v Rowan>shows it enabled. The</v>
+
+00:01:33.184 --> 00:01:35.799 line:88%
+<v Rowan>operator correlates the activity record,</v>
+
+00:01:35.799 --> 00:01:38.675 line:88%
+<v Rowan>determines the change was an incident action</v>
+
+00:01:38.675 --> 00:01:39.852 line:88%
+<v Rowan>and opens a scoped</v>
+
+00:01:39.852 --> 00:01:42.545 line:88%
 <v Rowan>review. A failed read on another workspace</v>
 
-00:01:42.545 --> 00:01:45.443
+00:01:42.545 --> 00:01:45.443 line:88%
 <v Rowan>becomes a separate task instead of zero drift.</v>
 
-00:01:45.993 --> 00:01:50.862
-<v Maya>Maya: A dashboard reports zero differences, but half the subscriptions now deny the read role.</v>
+00:01:45.993 --> 00:01:48.454 line:88%
+<v Maya>Maya: A dashboard reports zero differences, but</v>
 
-00:01:51.212 --> 00:01:52.482
+00:01:48.454 --> 00:01:50.862 line:88%
+<v Maya>half the subscriptions now deny the read role.</v>
+
+00:01:51.212 --> 00:01:52.482 line:88%
 <v Maya>What should the status say?</v>
 
-00:01:56.982 --> 00:02:03.311
-<v Rowan>Rowan: Mark the affected scope unknown. Record the read error and owner, restore minimum read coverage, and</v>
+00:01:56.982 --> 00:01:59.755 line:88%
+<v Rowan>Rowan: Mark the affected scope unknown. Record</v>
 
-00:02:03.311 --> 00:02:06.855
-<v Rowan>verify a successful comparison before claiming no drift.</v>
+00:01:59.755 --> 00:02:02.226 line:88%
+<v Rowan>the read error and owner, restore minimum</v>
 
-00:02:07.205 --> 00:02:11.496
-<v Maya>Maya: An exception is active and explains drift. Should it disappear from monitoring?</v>
+00:02:02.226 --> 00:02:03.311 line:88%
+<v Rowan>read coverage, and</v>
 
-00:02:11.846 --> 00:02:17.205
-<v Rowan>Rowan: No. Track the exception and expiry even when the current deviation is authorized.</v>
+00:02:03.311 --> 00:02:05.695 line:88%
+<v Rowan>verify a successful comparison before</v>
 
-00:02:17.555 --> 00:02:23.364
-<v Rowan>Drift is a live behavior or setting that differs from the reviewed intent for a managed object.</v>
+00:02:05.695 --> 00:02:06.855 line:88%
+<v Rowan>claiming no drift.</v>
 
-00:02:23.714 --> 00:02:28.070
-<v Maya>Maya: Explain how to detect a meaningful deviation and how to report a blind spot.</v>
+00:02:07.205 --> 00:02:09.657 line:88%
+<v Maya>Maya: An exception is active and explains drift.</v>
+
+00:02:09.657 --> 00:02:11.496 line:88%
+<v Maya>Should it disappear from monitoring?</v>
+
+00:02:11.846 --> 00:02:14.680 line:88%
+<v Rowan>Rowan: No. Track the exception and expiry even</v>
+
+00:02:14.680 --> 00:02:17.205 line:88%
+<v Rowan>when the current deviation is authorized.</v>
+
+00:02:17.555 --> 00:02:20.521 line:88%
+<v Rowan>Drift is a live behavior or setting that differs</v>
+
+00:02:20.521 --> 00:02:23.364 line:88%
+<v Rowan>from the reviewed intent for a managed object.</v>
+
+00:02:23.714 --> 00:02:25.865 line:88%
+<v Maya>Maya: Explain how to detect a meaningful</v>
+
+00:02:25.865 --> 00:02:28.070 line:88%
+<v Maya>deviation and how to report a blind spot.</v>

@@ -347,7 +347,7 @@
         {
           "option": "Recreate on demand",
           "benefit": "Lower steady standby cost",
-          "cost": "Provisioning and geometry limits may stretch time",
+          "cost": "Regional capacity and quota limits can delay provisioning",
           "when": "Measured deployment fits the business target"
         },
         {

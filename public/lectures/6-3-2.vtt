@@ -1,88 +1,193 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.475
-<v Maya>Maya: Translate an observation to an owned action and independent closure evidence.</v>
+00:00:00.000 --> 00:00:02.804 line:88%
+<v Maya>Maya: Translate an observation to an owned</v>
 
-00:00:05.825 --> 00:00:12.913
-<v Rowan>Rowan: A ticket closed after someone posts a config diff can leave the same exposure reachable through an</v>
+00:00:02.804 --> 00:00:05.475 line:88%
+<v Maya>action and independent closure evidence.</v>
 
-00:00:12.913 --> 00:00:13.925
+00:00:05.825 --> 00:00:08.853 line:88%
+<v Rowan>Rowan: A ticket closed after someone posts a</v>
+
+00:00:08.853 --> 00:00:11.536 line:88%
+<v Rowan>config diff can leave the same exposure</v>
+
+00:00:11.536 --> 00:00:12.913 line:88%
+<v Rowan>reachable through an</v>
+
+00:00:12.913 --> 00:00:13.925 line:88%
 <v Rowan>untested path.</v>
 
-00:00:14.275 --> 00:00:22.175
-<v Rowan>Finding. A scoped observation that a requirement, designed control or assessed expectation was not met.</v>
+00:00:14.275 --> 00:00:17.091 line:88%
+<v Rowan>Finding. A scoped observation that a</v>
 
-00:00:22.525 --> 00:00:29.565
-<v Rowan>Record the source requirement, risk, affected components and evidence. Identify an accountable</v>
+00:00:17.091 --> 00:00:20.298 line:88%
+<v Rowan>requirement, designed control or assessed</v>
 
-00:00:29.565 --> 00:00:37.053
-<v Rowan>remediation owner and closure authority. Write a test before implementing. Depending on materiality,</v>
+00:00:20.298 --> 00:00:22.175 line:88%
+<v Rowan>expectation was not met.</v>
 
-00:00:37.053 --> 00:00:39.375
+00:00:22.525 --> 00:00:25.931 line:88%
+<v Rowan>Record the source requirement, risk, affected</v>
+
+00:00:25.931 --> 00:00:29.565 line:88%
+<v Rowan>components and evidence. Identify an accountable</v>
+
+00:00:29.565 --> 00:00:33.233 line:88%
+<v Rowan>remediation owner and closure authority. Write a</v>
+
+00:00:33.233 --> 00:00:35.143 line:88%
+<v Rowan>test before implementing.</v>
+
+00:00:35.143 --> 00:00:37.053 line:88%
+<v Rowan>Depending on materiality,</v>
+
+00:00:37.053 --> 00:00:39.375 line:88%
 <v Rowan>arrange independent validation.</v>
 
-00:00:39.725 --> 00:00:46.789
-<v Rowan>Link before-and-after scope, time and positive and negative test evidence. Unresolved risk gets</v>
+00:00:39.725 --> 00:00:43.182 line:88%
+<v Rowan>Link before-and-after scope, time and positive</v>
 
-00:00:46.789 --> 00:00:54.150
-<v Rowan>reassessment, approved time-limited exception or continued remediation under the governing process.</v>
+00:00:43.182 --> 00:00:46.789 line:88%
+<v Rowan>and negative test evidence. Unresolved risk gets</v>
 
-00:00:54.500 --> 00:00:57.375
+00:00:46.789 --> 00:00:50.431 line:88%
+<v Rowan>reassessment, approved time-limited exception or</v>
+
+00:00:50.431 --> 00:00:52.784 line:88%
+<v Rowan>continued remediation under the</v>
+
+00:00:52.784 --> 00:00:54.150 line:88%
+<v Rowan>governing process.</v>
+
+00:00:54.500 --> 00:00:57.375 line:88%
 <v Maya>Maya: What makes closure evidence reproducible?</v>
 
-00:00:57.725 --> 00:01:04.746
-<v Rowan>Rowan: Fix and verify. Potentially removes the root exposure. Here's the trade-off. May require phased</v>
+00:00:57.725 --> 00:01:00.954 line:88%
+<v Rowan>Rowan: Fix and verify. Potentially removes the</v>
 
-00:01:04.746 --> 00:01:11.175
-<v Rowan>implementation and retesting. When does it fit? When viable within the response window.</v>
+00:01:00.954 --> 00:01:03.482 line:88%
+<v Rowan>root exposure. Here's the trade-off.</v>
 
-00:01:11.525 --> 00:01:18.500
-<v Rowan>Time-limited risk acceptance. Gives a bounded decision while remediation is blocked. Here's the</v>
+00:01:03.482 --> 00:01:04.746 line:88%
+<v Rowan>May require phased</v>
 
-00:01:18.500 --> 00:01:25.989
-<v Rowan>trade-off. Exposure remains and needs monitoring. When does it fit? When authorised owners can explain</v>
+00:01:04.746 --> 00:01:08.259 line:88%
+<v Rowan>implementation and retesting. When does it fit?</v>
 
-00:01:25.989 --> 00:01:27.825
+00:01:08.259 --> 00:01:11.175 line:88%
+<v Rowan>When viable within the response window.</v>
+
+00:01:11.525 --> 00:01:14.900 line:88%
+<v Rowan>Time-limited risk acceptance. Gives a bounded</v>
+
+00:01:14.900 --> 00:01:17.075 line:88%
+<v Rowan>decision while remediation is</v>
+
+00:01:17.075 --> 00:01:18.500 line:88%
+<v Rowan>blocked. Here's the</v>
+
+00:01:18.500 --> 00:01:21.271 line:88%
+<v Rowan>trade-off. Exposure remains and needs</v>
+
+00:01:21.271 --> 00:01:24.641 line:88%
+<v Rowan>monitoring. When does it fit? When authorised</v>
+
+00:01:24.641 --> 00:01:25.989 line:88%
+<v Rowan>owners can explain</v>
+
+00:01:25.989 --> 00:01:27.825 line:88%
 <v Rowan>residual risk and expiry.</v>
 
-00:01:28.175 --> 00:01:35.837
-<v Rowan>An assessor finds that three legacy export paths can reach Alder’s public storage endpoint. The service</v>
+00:01:28.175 --> 00:01:31.816 line:88%
+<v Rowan>An assessor finds that three legacy export paths</v>
 
-00:01:35.837 --> 00:01:43.201
-<v Rowan>owner restricts public network access and verifies the expected denials from all three origins. The</v>
+00:01:31.816 --> 00:01:34.244 line:88%
+<v Rowan>can reach Alder’s public storage</v>
 
-00:01:43.201 --> 00:01:46.400
+00:01:34.244 --> 00:01:35.837 line:88%
+<v Rowan>endpoint. The service</v>
+
+00:01:35.837 --> 00:01:38.950 line:88%
+<v Rowan>owner restricts public network access and</v>
+
+00:01:38.950 --> 00:01:41.835 line:88%
+<v Rowan>verifies the expected denials from all</v>
+
+00:01:41.835 --> 00:01:43.201 line:88%
+<v Rowan>three origins. The</v>
+
+00:01:43.201 --> 00:01:46.400 line:88%
 <v Rowan>permitted private job succeeds and logs its</v>
 
-00:01:46.400 --> 00:01:52.250
-<v Rowan>outcome. An independent reviewer records the relevant scope and closure proof.</v>
+00:01:46.400 --> 00:01:49.743 line:88%
+<v Rowan>outcome. An independent reviewer records the</v>
 
-00:01:52.800 --> 00:01:58.952
-<v Maya>Maya: A developer closes the ticket with a screenshot from the portal, but a workload can still use another</v>
+00:01:49.743 --> 00:01:52.250 line:88%
+<v Rowan>relevant scope and closure proof.</v>
 
-00:01:58.952 --> 00:01:59.500
+00:01:52.800 --> 00:01:55.261 line:88%
+<v Maya>Maya: A developer closes the ticket with a</v>
+
+00:01:55.261 --> 00:01:57.721 line:88%
+<v Maya>screenshot from the portal, but a workload</v>
+
+00:01:57.721 --> 00:01:58.952 line:88%
+<v Maya>can still use another</v>
+
+00:01:58.952 --> 00:01:59.500 line:88%
 <v Maya>endpoint.</v>
 
-00:01:59.850 --> 00:02:06.610
-<v Maya>What would you do? Reopen the finding and trace paths, name resolution, service settings and identity</v>
+00:01:59.850 --> 00:02:02.154 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:06.610 --> 00:02:08.150
-<v Maya>from the actual origin.</v>
+00:02:02.154 --> 00:02:03.232 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:12.650 --> 00:02:20.460
-<v Rowan>Rowan: Verify all scoped cases, capture test IDs and record the independent decision with policies and</v>
+00:02:07.732 --> 00:02:10.646 line:88%
+<v Rowan>Rowan: Reopen the finding and trace paths, name</v>
 
-00:02:20.460 --> 00:02:21.200
+00:02:10.646 --> 00:02:12.630 line:88%
+<v Rowan>resolution, service settings and</v>
+
+00:02:12.630 --> 00:02:14.117 line:88%
+<v Rowan>identity from the actual</v>
+
+00:02:14.117 --> 00:02:14.574 line:88%
+<v Rowan>origin.</v>
+
+00:02:14.924 --> 00:02:18.703 line:88%
+<v Rowan>Verify all scoped cases, capture test IDs and</v>
+
+00:02:18.703 --> 00:02:20.550 line:88%
+<v Rowan>record the independent</v>
+
+00:02:20.550 --> 00:02:22.734 line:88%
+<v Rowan>decision with policies and</v>
+
+00:02:22.734 --> 00:02:23.474 line:88%
 <v Rowan>versions.</v>
 
-00:02:21.550 --> 00:02:24.600
+00:02:23.824 --> 00:02:26.874 line:88%
 <v Maya>Maya: Who accepts an unresolved material risk?</v>
 
-00:02:24.950 --> 00:02:32.625
-<v Rowan>Rowan: A role with delegated authority accepts, documents residual risk and sets time limits or conditions.</v>
+00:02:27.224 --> 00:02:30.659 line:88%
+<v Rowan>Rowan: A role with delegated authority accepts,</v>
 
-00:02:32.975 --> 00:02:36.800
+00:02:30.659 --> 00:02:33.364 line:88%
+<v Rowan>documents residual risk and sets time</v>
+
+00:02:33.364 --> 00:02:34.899 line:88%
+<v Rowan>limits or conditions.</v>
+
+00:02:35.249 --> 00:02:39.074 line:88%
 <v Rowan>Record requirement, impact, owner and scope.</v>
 
-00:02:37.150 --> 00:02:44.150
-<v Maya>Maya: Specify evidence you would accept to close a network exposure finding and identify who judges it.</v>
+00:02:39.424 --> 00:02:42.750 line:88%
+<v Maya>Maya: Specify evidence you would accept to close</v>
+
+00:02:42.750 --> 00:02:44.829 line:88%
+<v Maya>a network exposure finding and</v>
+
+00:02:44.829 --> 00:02:46.424 line:88%
+<v Maya>identify who judges it.</v>

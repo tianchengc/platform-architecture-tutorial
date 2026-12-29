@@ -1,145 +1,328 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.935
-<v Maya>Maya: Compare typical Cisco Catalyst, Nexus and Meraki fits, then decide using the failure, management and</v>
+00:00:00.000 --> 00:00:03.134 line:88%
+<v Maya>Maya: Compare typical Cisco Catalyst, Nexus and</v>
 
-00:00:06.935 --> 00:00:10.125
+00:00:03.134 --> 00:00:05.401 line:88%
+<v Maya>Meraki fits, then decide using the</v>
+
+00:00:05.401 --> 00:00:06.935 line:88%
+<v Maya>failure, management and</v>
+
+00:00:06.935 --> 00:00:10.125 line:88%
 <v Maya>operational requirements of the specific site.</v>
 
-00:00:10.475 --> 00:00:17.935
-<v Rowan>Rowan: A migration often replaces operating habits as well as hardware. Compare support for local control,</v>
+00:00:10.475 --> 00:00:13.560 line:88%
+<v Rowan>Rowan: A migration often replaces operating</v>
 
-00:00:17.935 --> 00:00:25.019
-<v Rowan>cloud access, authentication, feature parity, staged changes and evidence before agreeing to a</v>
+00:00:13.560 --> 00:00:16.644 line:88%
+<v Rowan>habits as well as hardware. Compare support</v>
 
-00:00:25.019 --> 00:00:26.375
+00:00:16.644 --> 00:00:17.935 line:88%
+<v Rowan>for local control,</v>
+
+00:00:17.935 --> 00:00:21.363 line:88%
+<v Rowan>cloud access, authentication, feature parity,</v>
+
+00:00:21.363 --> 00:00:25.019 line:88%
+<v Rowan>staged changes and evidence before agreeing to a</v>
+
+00:00:25.019 --> 00:00:26.375 line:88%
 <v Rowan>fleet-wide choice.</v>
 
-00:00:26.725 --> 00:00:35.246
-<v Rowan>Cisco Catalyst. An enterprise switching portfolio often used for campus and branch. Cisco IOS XE is</v>
+00:00:26.725 --> 00:00:30.151 line:88%
+<v Rowan>Cisco Catalyst. An enterprise switching</v>
 
-00:00:35.246 --> 00:00:39.550
-<v Rowan>common on supported enterprise Catalyst platforms.</v>
+00:00:30.151 --> 00:00:33.226 line:88%
+<v Rowan>portfolio often used for campus and</v>
 
-00:00:39.900 --> 00:00:46.748
-<v Rowan>List what the device must do in the data plane, then list how the team will configure, monitor and</v>
+00:00:33.226 --> 00:00:35.246 line:88%
+<v Rowan>branch. Cisco IOS XE is</v>
 
-00:00:46.748 --> 00:00:54.015
-<v Rowan>recover it. A campus access role may need endpoint power and port admission. A data centre leaf may need</v>
+00:00:35.246 --> 00:00:37.881 line:88%
+<v Rowan>common on supported enterprise</v>
 
-00:00:54.015 --> 00:00:56.950
+00:00:37.881 --> 00:00:39.550 line:88%
+<v Rowan>Catalyst platforms.</v>
+
+00:00:39.900 --> 00:00:43.253 line:88%
+<v Rowan>List what the device must do in the data plane,</v>
+
+00:00:43.253 --> 00:00:45.179 line:88%
+<v Rowan>then list how the team will</v>
+
+00:00:45.179 --> 00:00:46.748 line:88%
+<v Rowan>configure, monitor and</v>
+
+00:00:46.748 --> 00:00:49.669 line:88%
+<v Rowan>recover it. A campus access role may need</v>
+
+00:00:49.669 --> 00:00:52.590 line:88%
+<v Rowan>endpoint power and port admission. A data</v>
+
+00:00:52.590 --> 00:00:54.015 line:88%
+<v Rowan>centre leaf may need</v>
+
+00:00:54.015 --> 00:00:56.950 line:88%
 <v Rowan>fabric scale, predictable throughput and a</v>
 
-00:00:56.950 --> 00:01:04.666
-<v Rowan>particular overlay. An operating model defines who can change or diagnose those features under normal</v>
+00:00:56.950 --> 00:01:00.535 line:88%
+<v Rowan>particular overlay. An operating model defines</v>
 
-00:01:04.666 --> 00:01:06.500
+00:01:00.535 --> 00:01:03.030 line:88%
+<v Rowan>who can change or diagnose those</v>
+
+00:01:03.030 --> 00:01:04.666 line:88%
+<v Rowan>features under normal</v>
+
+00:01:04.666 --> 00:01:06.500 line:88%
 <v Rowan>and degraded conditions.</v>
 
-00:01:06.850 --> 00:01:13.969
-<v Rowan>For eligible Catalyst switches, choose between locally managed deployment and the supported Cloud</v>
+00:01:06.850 --> 00:01:10.297 line:88%
+<v Rowan>For eligible Catalyst switches, choose between</v>
 
-00:01:13.969 --> 00:01:21.454
-<v Rowan>Management with IOS XE modes. With configuration source Cloud, the dashboard manages configuration and</v>
+00:01:10.297 --> 00:01:12.545 line:88%
+<v Rowan>locally managed deployment and</v>
 
-00:01:21.454 --> 00:01:25.050
-<v Rowan>syncs it to the switch. With configuration source</v>
+00:01:12.545 --> 00:01:13.969 line:88%
+<v Rowan>the supported Cloud</v>
 
-00:01:25.050 --> 00:01:32.532
-<v Rowan>Device, the authoritative configuration stays on the device. The dashboard still provides visibility and</v>
+00:01:13.969 --> 00:01:17.562 line:88%
+<v Rowan>Management with IOS XE modes. With configuration</v>
 
-00:01:32.532 --> 00:01:35.050
+00:01:17.562 --> 00:01:19.583 line:88%
+<v Rowan>source Cloud, the dashboard</v>
+
+00:01:19.583 --> 00:01:21.454 line:88%
+<v Rowan>manages configuration and</v>
+
+00:01:21.454 --> 00:01:23.552 line:88%
+<v Rowan>syncs it to the switch. With</v>
+
+00:01:23.552 --> 00:01:25.050 line:88%
+<v Rowan>configuration source</v>
+
+00:01:25.050 --> 00:01:28.571 line:88%
+<v Rowan>Device, the authoritative configuration stays on</v>
+
+00:01:28.571 --> 00:01:30.845 line:88%
+<v Rowan>the device. The dashboard still</v>
+
+00:01:30.845 --> 00:01:32.532 line:88%
+<v Rowan>provides visibility and</v>
+
+00:01:32.532 --> 00:01:35.050 line:88%
 <v Rowan>supported troubleshooting features.</v>
 
-00:01:35.400 --> 00:01:43.321
-<v Rowan>Cisco retired the legacy standalone Cloud Monitoring service for Catalyst switches on March 31, 2026.</v>
+00:01:35.400 --> 00:01:38.680 line:88%
+<v Rowan>Cisco retired the legacy standalone Cloud</v>
 
-00:01:43.321 --> 00:01:51.085
-<v Rowan>Verify current model, software, license and management-mode support before purchasing or changing a</v>
+00:01:38.680 --> 00:01:41.881 line:88%
+<v Rowan>Monitoring service for Catalyst switches</v>
 
-00:01:51.085 --> 00:01:54.850
+00:01:41.881 --> 00:01:43.321 line:88%
+<v Rowan>on March 31, 2026.</v>
+
+00:01:43.321 --> 00:01:46.763 line:88%
+<v Rowan>Verify current model, software, license and</v>
+
+00:01:46.763 --> 00:01:49.164 line:88%
+<v Rowan>management-mode support before</v>
+
+00:01:49.164 --> 00:01:51.085 line:88%
+<v Rowan>purchasing or changing a</v>
+
+00:01:51.085 --> 00:01:54.850 line:88%
 <v Rowan>fleet. During a management outage, observe local</v>
 
-00:01:54.850 --> 00:01:59.675
-<v Rowan>forwarding, new client admission, changes and alerts separately.</v>
+00:01:54.850 --> 00:01:58.296 line:88%
+<v Rowan>forwarding, new client admission, changes and</v>
 
-00:02:00.025 --> 00:02:04.400
-<v Maya>Maya: Could a simpler branch switch be preferable to the data centre model?</v>
+00:01:58.296 --> 00:01:59.675 line:88%
+<v Rowan>alerts separately.</v>
 
-00:02:04.750 --> 00:02:11.844
-<v Rowan>Rowan: Campus Catalyst with local operations. Operations team can use its established configuration and</v>
+00:02:00.025 --> 00:02:02.272 line:88%
+<v Maya>Maya: Could a simpler branch switch be</v>
 
-00:02:11.844 --> 00:02:19.307
-<v Rowan>recovery process for supported models. Here's the trade-off. The team owns software staging and local</v>
+00:02:02.272 --> 00:02:04.400 line:88%
+<v Maya>preferable to the data centre model?</v>
 
-00:02:19.307 --> 00:02:23.075
-<v Rowan>management availability. When does it fit? Campuses</v>
+00:02:04.750 --> 00:02:07.910 line:88%
+<v Rowan>Rowan: Campus Catalyst with local operations.</v>
 
-00:02:23.075 --> 00:02:28.175
-<v Rowan>needing detailed local control and an experienced on-call team.</v>
+00:02:07.910 --> 00:02:09.807 line:88%
+<v Rowan>Operations team can use its</v>
 
-00:02:28.525 --> 00:02:36.161
-<v Rowan>Data centre Nexus fabric. Purpose fits scale and connectivity demands of a leaf-spine network. Here's</v>
+00:02:09.807 --> 00:02:11.844 line:88%
+<v Rowan>established configuration and</v>
 
-00:02:36.161 --> 00:02:43.722
-<v Rowan>the trade-off. Fabric design and operating skills add complexity. When does it fit? Workload fabrics</v>
+00:02:11.844 --> 00:02:15.236 line:88%
+<v Rowan>recovery process for supported models. Here's</v>
 
-00:02:43.722 --> 00:02:47.200
+00:02:15.236 --> 00:02:17.347 line:88%
+<v Rowan>the trade-off. The team owns</v>
+
+00:02:17.347 --> 00:02:19.307 line:88%
+<v Rowan>software staging and local</v>
+
+00:02:19.307 --> 00:02:21.492 line:88%
+<v Rowan>management availability. When</v>
+
+00:02:21.492 --> 00:02:23.075 line:88%
+<v Rowan>does it fit? Campuses</v>
+
+00:02:23.075 --> 00:02:26.119 line:88%
+<v Rowan>needing detailed local control and an</v>
+
+00:02:26.119 --> 00:02:28.175 line:88%
+<v Rowan>experienced on-call team.</v>
+
+00:02:28.525 --> 00:02:32.227 line:88%
+<v Rowan>Data centre Nexus fabric. Purpose fits scale and</v>
+
+00:02:32.227 --> 00:02:34.156 line:88%
+<v Rowan>connectivity demands of a</v>
+
+00:02:34.156 --> 00:02:36.161 line:88%
+<v Rowan>leaf-spine network. Here's</v>
+
+00:02:36.161 --> 00:02:39.402 line:88%
+<v Rowan>the trade-off. Fabric design and operating</v>
+
+00:02:39.402 --> 00:02:42.102 line:88%
+<v Rowan>skills add complexity. When does it</v>
+
+00:02:42.102 --> 00:02:43.722 line:88%
+<v Rowan>fit? Workload fabrics</v>
+
+00:02:43.722 --> 00:02:47.200 line:88%
 <v Rowan>with explicit routing, capacity and redundancy</v>
 
-00:02:47.200 --> 00:02:48.900
+00:02:47.200 --> 00:02:48.900 line:88%
 <v Rowan>requirements.</v>
 
-00:02:49.250 --> 00:02:56.760
-<v Rowan>Alder pilots a common switch pattern at two small branches and tests a Nexus leaf pattern separately in</v>
+00:02:49.250 --> 00:02:52.448 line:88%
+<v Rowan>Alder pilots a common switch pattern at two</v>
 
-00:02:56.760 --> 00:03:04.198
-<v Rowan>the data centre. The branch checklist requires ports for phones and access points, wired access policy</v>
+00:02:52.448 --> 00:02:55.199 line:88%
+<v Rowan>small branches and tests a Nexus leaf</v>
 
-00:03:04.198 --> 00:03:07.625
+00:02:55.199 --> 00:02:56.760 line:88%
+<v Rowan>pattern separately in</v>
+
+00:02:56.760 --> 00:03:00.182 line:88%
+<v Rowan>the data centre. The branch checklist requires</v>
+
+00:03:00.182 --> 00:03:02.785 line:88%
+<v Rowan>ports for phones and access points,</v>
+
+00:03:02.785 --> 00:03:04.198 line:88%
+<v Rowan>wired access policy</v>
+
+00:03:04.198 --> 00:03:07.625 line:88%
 <v Rowan>and fast replacement. The data centre checklist</v>
 
-00:03:07.625 --> 00:03:15.243
-<v Rowan>requires known fabric capacities and deterministic change verification. Both pilots record the supported</v>
+00:03:07.625 --> 00:03:10.314 line:88%
+<v Rowan>requires known fabric capacities and</v>
 
-00:03:15.243 --> 00:03:20.150
-<v Rowan>feature release and how to reach the device during management loss.</v>
+00:03:10.314 --> 00:03:13.749 line:88%
+<v Rowan>deterministic change verification. Both pilots</v>
 
-00:03:20.700 --> 00:03:27.782
-<v Maya>Maya: A pilot branch shows the dashboard is unreachable while a cached local flow still passes. Another team</v>
+00:03:13.749 --> 00:03:15.243 line:88%
+<v Rowan>record the supported</v>
 
-00:03:27.782 --> 00:03:31.600
-<v Maya>assumes it is safe to remove all local recovery access.</v>
+00:03:15.243 --> 00:03:18.440 line:88%
+<v Rowan>feature release and how to reach the device</v>
 
-00:03:31.950 --> 00:03:36.650
-<v Maya>Would you remove the local recovery path before the next maintenance window?</v>
+00:03:18.440 --> 00:03:20.150 line:88%
+<v Rowan>during management loss.</v>
 
-00:03:41.150 --> 00:03:48.246
-<v Rowan>Rowan: Keep it until the team demonstrates what is available during isolation: existing and new client</v>
+00:03:20.700 --> 00:03:23.573 line:88%
+<v Maya>Maya: A pilot branch shows the dashboard is</v>
 
-00:03:48.246 --> 00:03:55.865
-<v Rowan>admission, forwarding, configuration, device replacement and observability. Document verified behavior</v>
+00:03:23.573 --> 00:03:26.445 line:88%
+<v Maya>unreachable while a cached local flow still</v>
 
-00:03:55.865 --> 00:03:59.525
-<v Rowan>for the exact mode and release and identify which</v>
+00:03:26.445 --> 00:03:27.782 line:88%
+<v Maya>passes. Another team</v>
 
-00:03:59.525 --> 00:04:02.825
+00:03:27.782 --> 00:03:30.044 line:88%
+<v Maya>assumes it is safe to remove all</v>
+
+00:03:30.044 --> 00:03:31.600 line:88%
+<v Maya>local recovery access.</v>
+
+00:03:31.950 --> 00:03:34.895 line:88%
+<v Maya>Would you remove the local recovery path before</v>
+
+00:03:34.895 --> 00:03:36.650 line:88%
+<v Maya>the next maintenance window?</v>
+
+00:03:41.150 --> 00:03:44.485 line:88%
+<v Rowan>Rowan: Keep it until the team demonstrates what</v>
+
+00:03:44.485 --> 00:03:46.614 line:88%
+<v Rowan>is available during isolation:</v>
+
+00:03:46.614 --> 00:03:48.246 line:88%
+<v Rowan>existing and new client</v>
+
+00:03:48.246 --> 00:03:51.598 line:88%
+<v Rowan>admission, forwarding, configuration, device</v>
+
+00:03:51.598 --> 00:03:53.884 line:88%
+<v Rowan>replacement and observability.</v>
+
+00:03:53.884 --> 00:03:55.865 line:88%
+<v Rowan>Document verified behavior</v>
+
+00:03:55.865 --> 00:03:58.152 line:88%
+<v Rowan>for the exact mode and release</v>
+
+00:03:58.152 --> 00:03:59.525 line:88%
+<v Rowan>and identify which</v>
+
+00:03:59.525 --> 00:04:02.825 line:88%
 <v Rowan>recovery steps need dashboard access.</v>
 
-00:04:03.175 --> 00:04:08.150
-<v Maya>Maya: Two model variants share the family name. How do you sign off their replacement?</v>
+00:04:03.175 --> 00:04:05.926 line:88%
+<v Maya>Maya: Two model variants share the family name.</v>
 
-00:04:08.500 --> 00:04:15.938
-<v Rowan>Rowan: Check port and power budget, supported software and optics, required features and licenses, lifecycle,</v>
+00:04:05.926 --> 00:04:08.150 line:88%
+<v Maya>How do you sign off their replacement?</v>
 
-00:04:15.938 --> 00:04:23.375
-<v Rowan>and backward interoperation. Rehearse the migration and measure the important behaviors under failure.</v>
+00:04:08.500 --> 00:04:11.628 line:88%
+<v Rowan>Rowan: Check port and power budget, supported</v>
 
-00:04:23.725 --> 00:04:29.225
-<v Rowan>Catalyst and IOS XE are common in enterprise campus switching.</v>
+00:04:11.628 --> 00:04:14.547 line:88%
+<v Rowan>software and optics, required features and</v>
 
-00:04:29.575 --> 00:04:36.890
-<v Maya>Maya: Explain which operating questions change when the campus fleet shifts to dashboard management while the</v>
+00:04:14.547 --> 00:04:15.938 line:88%
+<v Rowan>licenses, lifecycle,</v>
 
-00:04:36.890 --> 00:04:38.950
+00:04:15.938 --> 00:04:18.987 line:88%
+<v Rowan>and backward interoperation. Rehearse the</v>
+
+00:04:18.987 --> 00:04:21.590 line:88%
+<v Rowan>migration and measure the important</v>
+
+00:04:21.590 --> 00:04:23.375 line:88%
+<v Rowan>behaviors under failure.</v>
+
+00:04:23.725 --> 00:04:26.700 line:88%
+<v Rowan>Catalyst and IOS XE are common in</v>
+
+00:04:26.700 --> 00:04:29.225 line:88%
+<v Rowan>enterprise campus switching.</v>
+
+00:04:29.575 --> 00:04:32.720 line:88%
+<v Maya>Maya: Explain which operating questions change</v>
+
+00:04:32.720 --> 00:04:35.523 line:88%
+<v Maya>when the campus fleet shifts to dashboard</v>
+
+00:04:35.523 --> 00:04:36.890 line:88%
+<v Maya>management while the</v>
+
+00:04:36.890 --> 00:04:38.950 line:88%
 <v Maya>data centre remains on NX-OS.</v>

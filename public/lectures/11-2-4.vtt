@@ -1,100 +1,238 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.932
-<v Maya>Maya: Describe selected migration waves, who owns reads and writes at each stage, acceptable recovery, and</v>
+00:00:00.000 --> 00:00:02.933 line:88%
+<v Maya>Maya: Describe selected migration waves, who</v>
 
-00:00:06.932 --> 00:00:09.150
+00:00:02.933 --> 00:00:05.332 line:88%
+<v Maya>owns reads and writes at each stage,</v>
+
+00:00:05.332 --> 00:00:06.932 line:88%
+<v Maya>acceptable recovery, and</v>
+
+00:00:06.932 --> 00:00:09.150 line:88%
 <v Maya>independent retirement approval.</v>
 
-00:00:09.500 --> 00:00:17.312
-<v Rowan>Rowan: A successful read cutover can coexist with unsafe writes or a scheduled job still using the legacy</v>
+00:00:09.500 --> 00:00:12.837 line:88%
+<v Rowan>Rowan: A successful read cutover can coexist</v>
 
-00:00:17.312 --> 00:00:23.450
-<v Rowan>store. Retiring on a schedule alone can remove the only usable recovery path.</v>
+00:00:12.837 --> 00:00:15.643 line:88%
+<v Rowan>with unsafe writes or a scheduled job</v>
 
-00:00:23.800 --> 00:00:32.292
-<v Rowan>Transition state. A temporary configuration with its own owners, user path, data authority, support, and</v>
+00:00:15.643 --> 00:00:17.312 line:88%
+<v Rowan>still using the legacy</v>
 
-00:00:32.292 --> 00:00:32.700
+00:00:17.312 --> 00:00:21.027 line:88%
+<v Rowan>store. Retiring on a schedule alone can remove</v>
+
+00:00:21.027 --> 00:00:23.450 line:88%
+<v Rowan>the only usable recovery path.</v>
+
+00:00:23.800 --> 00:00:27.796 line:88%
+<v Rowan>Transition state. A temporary configuration with</v>
+
+00:00:27.796 --> 00:00:30.377 line:88%
+<v Rowan>its own owners, user path, data</v>
+
+00:00:30.377 --> 00:00:32.292 line:88%
+<v Rowan>authority, support, and</v>
+
+00:00:32.292 --> 00:00:32.700 line:88%
 <v Rowan>exit.</v>
 
-00:00:33.050 --> 00:00:40.576
-<v Rowan>Begin adversarially with E4. Check nightly export and month-end jobs before assigning removal. Move</v>
+00:00:33.050 --> 00:00:36.309 line:88%
+<v Rowan>Begin adversarially with E4. Check nightly</v>
 
-00:00:40.576 --> 00:00:47.570
-<v Rowan>through synthetic staging, an approved production read-only cohort, prepared writer cutover,</v>
+00:00:36.309 --> 00:00:38.791 line:88%
+<v Rowan>export and month-end jobs before</v>
 
-00:00:47.570 --> 00:00:51.675
-<v Rowan>stabilization, then approved retirement. Before writer</v>
+00:00:38.791 --> 00:00:40.576 line:88%
+<v Rowan>assigning removal. Move</v>
 
-00:00:51.675 --> 00:00:59.225
-<v Rowan>cutover, freeze and reconcile the last source state, predefine recovery and who makes each decision.</v>
+00:00:40.576 --> 00:00:43.529 line:88%
+<v Rowan>through synthetic staging, an approved</v>
 
-00:00:59.575 --> 00:01:06.570
-<v Rowan>If new writes have been acknowledged on target, prohibit traffic-only reversal until these writes can be</v>
+00:00:43.529 --> 00:00:45.705 line:88%
+<v Rowan>production read-only cohort,</v>
 
-00:01:06.570 --> 00:01:10.000
-<v Rowan>preserved and reconciled through approved recovery.</v>
+00:00:45.705 --> 00:00:47.570 line:88%
+<v Rowan>prepared writer cutover,</v>
 
-00:01:10.350 --> 00:01:14.900
-<v Maya>Maya: How would a planned temporary retention overlap be made governable?</v>
+00:00:47.570 --> 00:00:49.739 line:88%
+<v Rowan>stabilization, then approved</v>
 
-00:01:15.250 --> 00:01:22.500
-<v Rowan>Rowan: Read-first transition. Confirms user flow while limiting change to the writer. Here's the trade-off.</v>
+00:00:49.739 --> 00:00:51.675 line:88%
+<v Rowan>retirement. Before writer</v>
 
-00:01:22.500 --> 00:01:29.460
-<v Rowan>Adds duplicate operation and data freshness constraints. When does it fit? When viable read-only</v>
+00:00:51.675 --> 00:00:55.142 line:88%
+<v Rowan>cutover, freeze and reconcile the last source</v>
 
-00:01:29.460 --> 00:01:31.925
+00:00:55.142 --> 00:00:57.684 line:88%
+<v Rowan>state, predefine recovery and who</v>
+
+00:00:57.684 --> 00:00:59.225 line:88%
+<v Rowan>makes each decision.</v>
+
+00:00:59.575 --> 00:01:02.798 line:88%
+<v Rowan>If new writes have been acknowledged on target,</v>
+
+00:01:02.798 --> 00:01:05.267 line:88%
+<v Rowan>prohibit traffic-only reversal until</v>
+
+00:01:05.267 --> 00:01:06.570 line:88%
+<v Rowan>these writes can be</v>
+
+00:01:06.570 --> 00:01:08.765 line:88%
+<v Rowan>preserved and reconciled through</v>
+
+00:01:08.765 --> 00:01:10.000 line:88%
+<v Rowan>approved recovery.</v>
+
+00:01:10.350 --> 00:01:13.194 line:88%
+<v Maya>Maya: How would a planned temporary retention</v>
+
+00:01:13.194 --> 00:01:14.900 line:88%
+<v Maya>overlap be made governable?</v>
+
+00:01:15.250 --> 00:01:18.564 line:88%
+<v Rowan>Rowan: Read-first transition. Confirms user flow</v>
+
+00:01:18.564 --> 00:01:21.050 line:88%
+<v Rowan>while limiting change to the writer.</v>
+
+00:01:21.050 --> 00:01:22.500 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:22.500 --> 00:01:25.684 line:88%
+<v Rowan>Adds duplicate operation and data freshness</v>
+
+00:01:25.684 --> 00:01:27.905 line:88%
+<v Rowan>constraints. When does it fit?</v>
+
+00:01:27.905 --> 00:01:29.460 line:88%
+<v Rowan>When viable read-only</v>
+
+00:01:29.460 --> 00:01:31.925 line:88%
 <v Rowan>replication is part of the design.</v>
 
-00:01:32.275 --> 00:01:39.844
-<v Rowan>Single guarded cutover. Minimizes time running two stacks. Here's the trade-off. Concentrates disruption</v>
+00:01:32.275 --> 00:01:35.689 line:88%
+<v Rowan>Single guarded cutover. Minimizes time running</v>
 
-00:01:39.844 --> 00:01:47.050
-<v Rowan>and requires thorough recovery preparation. When does it fit? When the work cannot be split safely.</v>
+00:01:35.689 --> 00:01:38.138 line:88%
+<v Rowan>two stacks. Here's the trade-off.</v>
 
-00:01:47.400 --> 00:01:54.664
-<v Rowan>The roadmap labels week three as synthetic rehearsal, with the production source still authoritative.</v>
+00:01:38.138 --> 00:01:39.844 line:88%
+<v Rowan>Concentrates disruption</v>
 
-00:01:54.664 --> 00:02:01.569
-<v Rowan>Week five depends on a delivered supported private adapter and an accepted rehearsal. Retirement</v>
+00:01:39.844 --> 00:01:43.410 line:88%
+<v Rowan>and requires thorough recovery preparation. When</v>
 
-00:02:01.569 --> 00:02:05.525
-<v Rowan>requires evidence across the agreed observation window,</v>
+00:01:43.410 --> 00:01:45.341 line:88%
+<v Rowan>does it fit? When the work</v>
 
-00:02:05.525 --> 00:02:10.825
-<v Rowan>verified job rerouting, archive restore and service owner approval.</v>
+00:01:45.341 --> 00:01:47.050 line:88%
+<v Rowan>cannot be split safely.</v>
 
-00:02:11.375 --> 00:02:17.614
-<v Maya>Maya: The DNS rollback worked in eight minutes in one rehearsal, then target-side writes were acknowledged</v>
+00:01:47.400 --> 00:01:50.482 line:88%
+<v Rowan>The roadmap labels week three as synthetic</v>
 
-00:02:17.614 --> 00:02:18.550
+00:01:50.482 --> 00:01:53.197 line:88%
+<v Rowan>rehearsal, with the production source</v>
+
+00:01:53.197 --> 00:01:54.664 line:88%
+<v Rowan>still authoritative.</v>
+
+00:01:54.664 --> 00:01:57.749 line:88%
+<v Rowan>Week five depends on a delivered supported</v>
+
+00:01:57.749 --> 00:02:00.027 line:88%
+<v Rowan>private adapter and an accepted</v>
+
+00:02:00.027 --> 00:02:01.569 line:88%
+<v Rowan>rehearsal. Retirement</v>
+
+00:02:01.569 --> 00:02:04.133 line:88%
+<v Rowan>requires evidence across the agreed</v>
+
+00:02:04.133 --> 00:02:05.525 line:88%
+<v Rowan>observation window,</v>
+
+00:02:05.525 --> 00:02:08.978 line:88%
+<v Rowan>verified job rerouting, archive restore and</v>
+
+00:02:08.978 --> 00:02:10.825 line:88%
+<v Rowan>service owner approval.</v>
+
+00:02:11.375 --> 00:02:14.135 line:88%
+<v Maya>Maya: The DNS rollback worked in eight minutes</v>
+
+00:02:14.135 --> 00:02:16.174 line:88%
+<v Maya>in one rehearsal, then target-side</v>
+
+00:02:16.174 --> 00:02:17.614 line:88%
+<v Maya>writes were acknowledged</v>
+
+00:02:17.614 --> 00:02:18.550 line:88%
 <v Maya>during cutover.</v>
 
-00:02:18.900 --> 00:02:25.565
-<v Maya>What would you do? Use the agreed data recovery path with the accountable data owner before switching</v>
+00:02:18.900 --> 00:02:21.204 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:25.565 --> 00:02:31.900
-<v Maya>back. Preserve confirmed writes and verify both stores consistently under controlled conditions.</v>
+00:02:21.204 --> 00:02:22.282 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:36.400 --> 00:02:41.775
-<v Rowan>Rowan: The running route and data state reach an acceptable, evidenced single-writer mode.</v>
+00:02:26.782 --> 00:02:29.446 line:88%
+<v Rowan>Rowan: Use the agreed data recovery path with</v>
 
-00:02:42.125 --> 00:02:49.350
-<v Maya>Maya: A target has accepted unique writes and application errors spike. Is a DNS reversal safe by itself?</v>
+00:02:29.446 --> 00:02:31.400 line:88%
+<v Rowan>the accountable data owner before</v>
 
-00:02:49.700 --> 00:02:57.019
-<v Rowan>Rowan: No. Use the current approved data recovery path and authority. Reconcile or otherwise preserve</v>
+00:02:31.400 --> 00:02:32.822 line:88%
+<v Rowan>switching back. Preserve</v>
 
-00:02:57.019 --> 00:03:00.600
+00:02:32.822 --> 00:02:35.280 line:88%
+<v Rowan>confirmed writes and verify both stores</v>
+
+00:02:35.280 --> 00:02:37.865 line:88%
+<v Rowan>consistently under controlled conditions.</v>
+
+00:02:38.215 --> 00:02:40.902 line:88%
+<v Rowan>The running route and data state reach an</v>
+
+00:02:40.902 --> 00:02:43.590 line:88%
+<v Rowan>acceptable, evidenced single-writer mode.</v>
+
+00:02:43.940 --> 00:02:47.096 line:88%
+<v Maya>Maya: A target has accepted unique writes and</v>
+
+00:02:47.096 --> 00:02:49.481 line:88%
+<v Maya>application errors spike. Is a DNS</v>
+
+00:02:49.481 --> 00:02:51.165 line:88%
+<v Maya>reversal safe by itself?</v>
+
+00:02:51.515 --> 00:02:54.472 line:88%
+<v Rowan>Rowan: No. Use the current approved data</v>
+
+00:02:54.472 --> 00:02:57.503 line:88%
+<v Rowan>recovery path and authority. Reconcile or</v>
+
+00:02:57.503 --> 00:02:58.833 line:88%
+<v Rowan>otherwise preserve</v>
+
+00:02:58.833 --> 00:03:02.415 line:88%
 <v Rowan>acknowledged writes before normalising access.</v>
 
-00:03:00.950 --> 00:03:05.050
+00:03:02.765 --> 00:03:06.865 line:88%
 <v Rowan>Give each stage entry, exit and hold criteria.</v>
 
-00:03:05.400 --> 00:03:12.322
-<v Maya>Maya: Explain stage, cohort, writer, check and decision owner. Name the condition that would stop or change</v>
+00:03:07.215 --> 00:03:10.247 line:88%
+<v Maya>Maya: Explain stage, cohort, writer, check and</v>
 
-00:03:12.322 --> 00:03:13.350
+00:03:10.247 --> 00:03:12.818 line:88%
+<v Maya>decision owner. Name the condition that</v>
+
+00:03:12.818 --> 00:03:14.137 line:88%
+<v Maya>would stop or change</v>
+
+00:03:14.137 --> 00:03:15.165 line:88%
 <v Maya>route reversal.</v>

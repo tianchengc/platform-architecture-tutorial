@@ -1,73 +1,169 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.550
-<v Maya>Maya: Identify feedback that amplifies one slow dependency into a broader outage.</v>
+00:00:00.000 --> 00:00:03.261 line:88%
+<v Maya>Maya: Identify feedback that amplifies one slow</v>
 
-00:00:05.900 --> 00:00:12.525
-<v Rowan>Rowan: The unhealthy component may receive more demand precisely when it has less capacity.</v>
+00:00:03.261 --> 00:00:05.550 line:88%
+<v Maya>dependency into a broader outage.</v>
 
-00:00:12.875 --> 00:00:20.250
-<v Rowan>Retry amplification. Extra requests generated while earlier attempts are failing or delayed.</v>
+00:00:05.900 --> 00:00:09.360 line:88%
+<v Rowan>Rowan: The unhealthy component may receive more</v>
 
-00:00:20.600 --> 00:00:28.317
-<v Rowan>Follow the causal loop from latency to retries, queue growth and scarce worker occupancy. Budget retries</v>
+00:00:09.360 --> 00:00:12.525 line:88%
+<v Rowan>demand precisely when it has less capacity.</v>
 
-00:00:28.317 --> 00:00:35.515
-<v Rowan>at one coordinated boundary and size timeouts against the overall request budget. Use backoff and</v>
+00:00:12.875 --> 00:00:16.522 line:88%
+<v Rowan>Retry amplification. Extra requests generated</v>
 
-00:00:35.515 --> 00:00:39.225
-<v Rowan>concurrency limits to change offered demand. Where</v>
+00:00:16.522 --> 00:00:20.250 line:88%
+<v Rowan>while earlier attempts are failing or delayed.</v>
 
-00:00:39.225 --> 00:00:46.750
-<v Rowan>business rules allow, serve a scoped stale result or defer work while preserving a clear user outcome.</v>
+00:00:20.600 --> 00:00:24.156 line:88%
+<v Rowan>Follow the causal loop from latency to retries,</v>
 
-00:00:47.100 --> 00:00:49.500
+00:00:24.156 --> 00:00:26.426 line:88%
+<v Rowan>queue growth and scarce worker</v>
+
+00:00:26.426 --> 00:00:28.317 line:88%
+<v Rowan>occupancy. Budget retries</v>
+
+00:00:28.317 --> 00:00:31.727 line:88%
+<v Rowan>at one coordinated boundary and size timeouts</v>
+
+00:00:31.727 --> 00:00:33.772 line:88%
+<v Rowan>against the overall request</v>
+
+00:00:33.772 --> 00:00:35.515 line:88%
+<v Rowan>budget. Use backoff and</v>
+
+00:00:35.515 --> 00:00:37.635 line:88%
+<v Rowan>concurrency limits to change</v>
+
+00:00:37.635 --> 00:00:39.225 line:88%
+<v Rowan>offered demand. Where</v>
+
+00:00:39.225 --> 00:00:42.386 line:88%
+<v Rowan>business rules allow, serve a scoped stale</v>
+
+00:00:42.386 --> 00:00:45.320 line:88%
+<v Rowan>result or defer work while preserving a</v>
+
+00:00:45.320 --> 00:00:46.750 line:88%
+<v Rowan>clear user outcome.</v>
+
+00:00:47.100 --> 00:00:49.500 line:88%
 <v Maya>Maya: What request budget would you design?</v>
 
-00:00:49.850 --> 00:00:57.425
-<v Rowan>Rowan: Bound concurrent work. Preserves capacity for other flows. Here's the trade-off. Requests may fail or</v>
+00:00:49.850 --> 00:00:53.280 line:88%
+<v Rowan>Rowan: Bound concurrent work. Preserves capacity</v>
 
-00:00:57.425 --> 00:01:04.025
-<v Rowan>defer earlier. When does it fit? Failure isolation matters more than accepting all work.</v>
+00:00:53.280 --> 00:00:55.996 line:88%
+<v Rowan>for other flows. Here's the trade-off.</v>
 
-00:01:04.375 --> 00:01:12.012
-<v Rowan>Graceful degradation. Protects critical requests during overload. Here's the trade-off. Some functions</v>
+00:00:55.996 --> 00:00:57.425 line:88%
+<v Rowan>Requests may fail or</v>
 
-00:01:12.012 --> 00:01:18.750
-<v Rowan>become unavailable or stale. When does it fit? Business accepts a documented reduced mode.</v>
+00:00:57.425 --> 00:01:00.459 line:88%
+<v Rowan>defer earlier. When does it fit? Failure</v>
 
-00:01:19.100 --> 00:01:25.752
-<v Rowan>A client can attempt up to three times and a gateway can attempt each of those up to three times,</v>
+00:01:00.459 --> 00:01:04.025 line:88%
+<v Rowan>isolation matters more than accepting all work.</v>
 
-00:01:25.752 --> 00:01:32.541
-<v Rowan>creating up to nine downstream attempts per original request. Removing one retry layer and adding a</v>
+00:01:04.375 --> 00:01:08.041 line:88%
+<v Rowan>Graceful degradation. Protects critical requests</v>
 
-00:01:32.541 --> 00:01:36.450
-<v Rowan>per-tenant queue bound cuts the worst-case load and stops</v>
+00:01:08.041 --> 00:01:10.103 line:88%
+<v Rowan>during overload. Here's the</v>
 
-00:01:36.450 --> 00:01:39.725
+00:01:10.103 --> 00:01:12.012 line:88%
+<v Rowan>trade-off. Some functions</v>
+
+00:01:12.012 --> 00:01:15.494 line:88%
+<v Rowan>become unavailable or stale. When does it fit?</v>
+
+00:01:15.494 --> 00:01:18.750 line:88%
+<v Rowan>Business accepts a documented reduced mode.</v>
+
+00:01:19.100 --> 00:01:22.181 line:88%
+<v Rowan>A client can attempt up to three times and a</v>
+
+00:01:22.181 --> 00:01:24.492 line:88%
+<v Rowan>gateway can attempt each of those</v>
+
+00:01:24.492 --> 00:01:25.752 line:88%
+<v Rowan>up to three times,</v>
+
+00:01:25.752 --> 00:01:28.762 line:88%
+<v Rowan>creating up to nine downstream attempts per</v>
+
+00:01:28.762 --> 00:01:31.281 line:88%
+<v Rowan>original request. Removing one retry</v>
+
+00:01:31.281 --> 00:01:32.541 line:88%
+<v Rowan>layer and adding a</v>
+
+00:01:32.541 --> 00:01:34.705 line:88%
+<v Rowan>per-tenant queue bound cuts the</v>
+
+00:01:34.705 --> 00:01:36.450 line:88%
+<v Rowan>worst-case load and stops</v>
+
+00:01:36.450 --> 00:01:39.725 line:88%
 <v Rowan>one tenant from consuming every worker.</v>
 
-00:01:40.275 --> 00:01:47.225
-<v Maya>Maya: A storage dependency slows after regional failover. Operators propose doubling every timeout.</v>
+00:01:40.275 --> 00:01:43.643 line:88%
+<v Maya>Maya: A storage dependency slows after regional</v>
 
-00:01:47.575 --> 00:01:49.850
+00:01:43.643 --> 00:01:45.577 line:88%
+<v Maya>failover. Operators propose</v>
+
+00:01:45.577 --> 00:01:47.225 line:88%
+<v Maya>doubling every timeout.</v>
+
+00:01:47.575 --> 00:01:49.850 line:88%
 <v Maya>Does that contain the incident?</v>
 
-00:01:54.350 --> 00:02:01.579
-<v Rowan>Rowan: Start with capacity and retry evidence. Longer timeouts can increase in-flight work. Use a guarded</v>
+00:01:54.350 --> 00:01:57.578 line:88%
+<v Rowan>Rowan: Start with capacity and retry evidence.</v>
 
-00:02:01.579 --> 00:02:07.775
-<v Rowan>rollback or reduce retry fan-out and verify arrival, queue age and completion rates.</v>
+00:01:57.578 --> 00:02:00.245 line:88%
+<v Rowan>Longer timeouts can increase in-flight</v>
 
-00:02:08.125 --> 00:02:12.250
-<v Maya>Maya: A per-team queue grows while another stays healthy. What worked?</v>
+00:02:00.245 --> 00:02:01.579 line:88%
+<v Rowan>work. Use a guarded</v>
 
-00:02:12.600 --> 00:02:19.800
-<v Rowan>Rowan: Isolation contains this symptom. Confirm shared infrastructure and monitor the affected queue.</v>
+00:02:01.579 --> 00:02:04.789 line:88%
+<v Rowan>rollback or reduce retry fan-out and verify</v>
 
-00:02:20.150 --> 00:02:25.750
-<v Rowan>A single slow dependency can make callers hold scarce resources longer.</v>
+00:02:04.789 --> 00:02:07.775 line:88%
+<v Rowan>arrival, queue age and completion rates.</v>
 
-00:02:26.100 --> 00:02:32.225
-<v Maya>Maya: Draw latency, retry load and queue growth as a loop, then name one lever and its user cost.</v>
+00:02:08.125 --> 00:02:10.995 line:88%
+<v Maya>Maya: A per-team queue grows while another stays</v>
+
+00:02:10.995 --> 00:02:12.250 line:88%
+<v Maya>healthy. What worked?</v>
+
+00:02:12.600 --> 00:02:16.018 line:88%
+<v Rowan>Rowan: Isolation contains this symptom. Confirm</v>
+
+00:02:16.018 --> 00:02:18.418 line:88%
+<v Rowan>shared infrastructure and monitor</v>
+
+00:02:18.418 --> 00:02:19.800 line:88%
+<v Rowan>the affected queue.</v>
+
+00:02:20.150 --> 00:02:23.830 line:88%
+<v Rowan>A single slow dependency can make callers hold</v>
+
+00:02:23.830 --> 00:02:25.750 line:88%
+<v Rowan>scarce resources longer.</v>
+
+00:02:26.100 --> 00:02:29.130 line:88%
+<v Maya>Maya: Draw latency, retry load and queue growth</v>
+
+00:02:29.130 --> 00:02:31.064 line:88%
+<v Maya>as a loop, then name one lever</v>
+
+00:02:31.064 --> 00:02:32.225 line:88%
+<v Maya>and its user cost.</v>

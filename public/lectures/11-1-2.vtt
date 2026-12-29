@@ -1,73 +1,157 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.400
-<v Maya>Maya: Explain the obstacle you removed and the closest proof you obtained.</v>
+00:00:00.000 --> 00:00:02.773 line:88%
+<v Maya>Maya: Explain the obstacle you removed and the</v>
 
-00:00:04.750 --> 00:00:11.951
-<v Rowan>Rowan: Architects need to know whether a pilot demonstrated the useful mechanism or just passed a convenient</v>
+00:00:02.773 --> 00:00:04.400 line:88%
+<v Maya>closest proof you obtained.</v>
 
-00:00:11.951 --> 00:00:12.450
+00:00:04.750 --> 00:00:07.875 line:88%
+<v Rowan>Rowan: Architects need to know whether a pilot</v>
+
+00:00:07.875 --> 00:00:10.660 line:88%
+<v Rowan>demonstrated the useful mechanism or just</v>
+
+00:00:10.660 --> 00:00:11.951 line:88%
+<v Rowan>passed a convenient</v>
+
+00:00:11.951 --> 00:00:12.450 line:88%
 <v Rowan>script.</v>
 
-00:00:12.800 --> 00:00:20.125
-<v Rowan>First useful build. Smallest artifact that exercises a required control or interaction.</v>
+00:00:12.800 --> 00:00:16.377 line:88%
+<v Rowan>First useful build. Smallest artifact that</v>
 
-00:00:20.475 --> 00:00:27.765
-<v Rowan>Alder engineers use Terraform’s built-in resource for a local ingress guard. They first see variable</v>
+00:00:16.377 --> 00:00:20.125 line:88%
+<v Rowan>exercises a required control or interaction.</v>
 
-00:00:27.765 --> 00:00:35.273
-<v Rowan>shape was valid even for prohibited intent, then add a resource precondition and exercise both outcomes</v>
+00:00:20.475 --> 00:00:23.450 line:88%
+<v Rowan>Alder engineers use Terraform’s built-in</v>
 
-00:00:35.273 --> 00:00:36.075
+00:00:23.450 --> 00:00:26.426 line:88%
+<v Rowan>resource for a local ingress guard. They</v>
+
+00:00:26.426 --> 00:00:27.765 line:88%
+<v Rowan>first see variable</v>
+
+00:00:27.765 --> 00:00:31.333 line:88%
+<v Rowan>shape was valid even for prohibited intent, then</v>
+
+00:00:31.333 --> 00:00:33.638 line:88%
+<v Rowan>add a resource precondition and</v>
+
+00:00:33.638 --> 00:00:35.273 line:88%
+<v Rowan>exercise both outcomes</v>
+
+00:00:35.273 --> 00:00:36.075 line:88%
 <v Rowan>separately.</v>
 
-00:00:36.425 --> 00:00:39.375
-<v Maya>Maya: How do you show your role without exaggerating?</v>
+00:00:36.425 --> 00:00:38.184 line:88%
+<v Maya>Maya: How do you show your role</v>
 
-00:00:39.725 --> 00:00:47.477
-<v Rowan>Rowan: Isolated local proof. Runs quickly, repeats easily and minimizes service cost. Here's the trade-off. Has</v>
+00:00:38.184 --> 00:00:39.375 line:88%
+<v Maya>without exaggerating?</v>
 
-00:00:47.477 --> 00:00:55.005
-<v Rowan>no evidence of cloud service behavior. When does it fit? Learning the language, plan review or policy</v>
+00:00:39.725 --> 00:00:42.712 line:88%
+<v Rowan>Rowan: Isolated local proof. Runs quickly,</v>
 
-00:00:55.005 --> 00:00:55.825
+00:00:42.712 --> 00:00:45.699 line:88%
+<v Rowan>repeats easily and minimizes service cost.</v>
+
+00:00:45.699 --> 00:00:47.477 line:88%
+<v Rowan>Here's the trade-off. Has</v>
+
+00:00:47.477 --> 00:00:51.127 line:88%
+<v Rowan>no evidence of cloud service behavior. When does</v>
+
+00:00:51.127 --> 00:00:53.408 line:88%
+<v Rowan>it fit? Learning the language,</v>
+
+00:00:53.408 --> 00:00:55.005 line:88%
+<v Rowan>plan review or policy</v>
+
+00:00:55.005 --> 00:00:55.825 line:88%
 <v Rowan>expression.</v>
 
-00:00:56.175 --> 00:01:03.865
-<v Rowan>Small Azure sandbox. Exercises live provider and Azure configuration. Here's the trade-off. Requires</v>
+00:00:56.175 --> 00:00:59.941 line:88%
+<v Rowan>Small Azure sandbox. Exercises live provider and</v>
 
-00:01:03.865 --> 00:01:11.785
-<v Rowan>authorization, spend awareness, data discipline and teardown. When does it fit? The decision depends on</v>
+00:00:59.941 --> 00:01:02.374 line:88%
+<v Rowan>Azure configuration. Here's the</v>
 
-00:01:11.785 --> 00:01:14.400
+00:01:02.374 --> 00:01:03.865 line:88%
+<v Rowan>trade-off. Requires</v>
+
+00:01:03.865 --> 00:01:07.551 line:88%
+<v Rowan>authorization, spend awareness, data discipline</v>
+
+00:01:07.551 --> 00:01:10.295 line:88%
+<v Rowan>and teardown. When does it fit? The</v>
+
+00:01:10.295 --> 00:01:11.785 line:88%
+<v Rowan>decision depends on</v>
+
+00:01:11.785 --> 00:01:14.400 line:88%
 <v Rowan>the actual control or integration.</v>
 
-00:01:14.750 --> 00:01:22.119
-<v Rowan>An engineer explains what the local test established about intended input and asks a cloud platform</v>
+00:01:14.750 --> 00:01:17.789 line:88%
+<v Rowan>An engineer explains what the local test</v>
 
-00:01:22.119 --> 00:01:27.850
-<v Rowan>owner to validate connectivity and deployment identity in a governed sandbox.</v>
+00:01:17.789 --> 00:01:20.523 line:88%
+<v Rowan>established about intended input and</v>
 
-00:01:28.400 --> 00:01:31.925
-<v Maya>Maya: The test only passed on a workstation with old state.</v>
+00:01:20.523 --> 00:01:22.119 line:88%
+<v Rowan>asks a cloud platform</v>
 
-00:01:32.275 --> 00:01:34.725
+00:01:22.119 --> 00:01:25.512 line:88%
+<v Rowan>owner to validate connectivity and deployment</v>
+
+00:01:25.512 --> 00:01:27.850 line:88%
+<v Rowan>identity in a governed sandbox.</v>
+
+00:01:28.400 --> 00:01:30.284 line:88%
+<v Maya>Maya: The test only passed on a</v>
+
+00:01:30.284 --> 00:01:31.925 line:88%
+<v Maya>workstation with old state.</v>
+
+00:01:32.275 --> 00:01:34.725 line:88%
 <v Maya>How do you make the evidence portable?</v>
 
-00:01:39.225 --> 00:01:46.997
-<v Rowan>Rowan: Use pinned tools, an isolated working copy and clear reproduction steps. Record an independent run</v>
+00:01:39.225 --> 00:01:42.545 line:88%
+<v Rowan>Rowan: Use pinned tools, an isolated working</v>
 
-00:01:46.997 --> 00:01:48.425
+00:01:42.545 --> 00:01:45.639 line:88%
+<v Rowan>copy and clear reproduction steps. Record</v>
+
+00:01:45.639 --> 00:01:46.997 line:88%
+<v Rowan>an independent run</v>
+
+00:01:46.997 --> 00:01:48.425 line:88%
 <v Rowan>against each case.</v>
 
-00:01:48.775 --> 00:01:53.125
-<v Maya>Maya: The cloud test discovers unsupported behavior. What changes?</v>
+00:01:48.775 --> 00:01:51.586 line:88%
+<v Maya>Maya: The cloud test discovers unsupported</v>
 
-00:01:53.475 --> 00:02:01.050
-<v Rowan>Rowan: Revise the design assumption, experiment or decision and retain the earlier artifact with its scope.</v>
+00:01:51.586 --> 00:01:53.125 line:88%
+<v Maya>behavior. What changes?</v>
 
-00:02:01.400 --> 00:02:05.350
-<v Rowan>Describe the intended result before naming tools.</v>
+00:01:53.475 --> 00:01:56.866 line:88%
+<v Rowan>Rowan: Revise the design assumption, experiment</v>
 
-00:02:05.700 --> 00:02:10.900
-<v Maya>Maya: Give a before-and-after account of the build and one test you cannot run locally.</v>
+00:01:56.866 --> 00:01:59.319 line:88%
+<v Rowan>or decision and retain the earlier</v>
+
+00:01:59.319 --> 00:02:01.050 line:88%
+<v Rowan>artifact with its scope.</v>
+
+00:02:01.400 --> 00:02:03.704 line:88%
+<v Rowan>Describe the intended result</v>
+
+00:02:03.704 --> 00:02:05.350 line:88%
+<v Rowan>before naming tools.</v>
+
+00:02:05.700 --> 00:02:08.360 line:88%
+<v Maya>Maya: Give a before-and-after account of the</v>
+
+00:02:08.360 --> 00:02:10.900 line:88%
+<v Maya>build and one test you cannot run locally.</v>

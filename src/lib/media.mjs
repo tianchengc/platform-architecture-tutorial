@@ -1,15 +1,21 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-let manifest;
+const manifestPath = resolve('public', 'media-catalog.json');
+const empty = { lessons: {}, sessions: {} };
+let cached;
 
 function catalog() {
-  if (manifest) return manifest;
-  const file = resolve('public', 'media-catalog.json');
-  manifest = existsSync(file)
-    ? JSON.parse(readFileSync(file, 'utf8'))
-    : { lessons: {}, sessions: {} };
-  return manifest;
+  const stat = statSync(manifestPath, { bigint: true, throwIfNoEntry: false });
+  if (!stat) {
+    cached = undefined;
+    return empty;
+  }
+  // The media renderer publishes catalogs by atomically replacing the file.
+  if (cached?.inode !== stat.ino || cached.modified !== stat.mtimeNs) {
+    cached = { inode: stat.ino, modified: stat.mtimeNs, value: JSON.parse(readFileSync(manifestPath, 'utf8')) };
+  }
+  return cached.value;
 }
 
 export function getLessonLecture(id) {

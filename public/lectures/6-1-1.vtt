@@ -1,88 +1,187 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.850
-<v Maya>Maya: Trace a path from trust boundary to business consequence.</v>
+00:00:00.000 --> 00:00:02.546 line:88%
+<v Maya>Maya: Trace a path from trust boundary to</v>
 
-00:00:04.200 --> 00:00:11.842
-<v Rowan>Rowan: A network drawing alone can hide a second supplier or job path. Threat modeling makes the alternate path</v>
+00:00:02.546 --> 00:00:03.850 line:88%
+<v Maya>business consequence.</v>
 
-00:00:11.842 --> 00:00:15.075
+00:00:04.200 --> 00:00:07.565 line:88%
+<v Rowan>Rowan: A network drawing alone can hide a second</v>
+
+00:00:07.565 --> 00:00:10.580 line:88%
+<v Rowan>supplier or job path. Threat modeling makes</v>
+
+00:00:10.580 --> 00:00:11.842 line:88%
+<v Rowan>the alternate path</v>
+
+00:00:11.842 --> 00:00:15.075 line:88%
 <v Rowan>visible before the team designs enforcement.</v>
 
-00:00:15.425 --> 00:00:21.225
-<v Rowan>Asset. Data, access or service capability whose loss has a consequence.</v>
+00:00:15.425 --> 00:00:19.319 line:88%
+<v Rowan>Asset. Data, access or service capability whose</v>
 
-00:00:21.575 --> 00:00:29.312
-<v Rowan>Diagram staff, support, workload and data paths, including control-plane operations. Mark every place</v>
+00:00:19.319 --> 00:00:21.225 line:88%
+<v Rowan>loss has a consequence.</v>
 
-00:00:29.312 --> 00:00:37.048
-<v Rowan>where credentials or inputs change trust. Ask what could be read, altered, denied or misattributed at</v>
+00:00:21.575 --> 00:00:25.326 line:88%
+<v Rowan>Diagram staff, support, workload and data paths,</v>
 
-00:00:37.048 --> 00:00:40.725
+00:00:25.326 --> 00:00:27.123 line:88%
+<v Rowan>including control-plane</v>
+
+00:00:27.123 --> 00:00:29.312 line:88%
+<v Rowan>operations. Mark every place</v>
+
+00:00:29.312 --> 00:00:32.828 line:88%
+<v Rowan>where credentials or inputs change trust. Ask</v>
+
+00:00:32.828 --> 00:00:35.563 line:88%
+<v Rowan>what could be read, altered, denied</v>
+
+00:00:35.563 --> 00:00:37.048 line:88%
+<v Rowan>or misattributed at</v>
+
+00:00:37.048 --> 00:00:40.725 line:88%
 <v Rowan>each edge. Prioritise credible consequences with</v>
 
-00:00:40.725 --> 00:00:42.350
+00:00:40.725 --> 00:00:42.350 line:88%
 <v Rowan>the owners.</v>
 
-00:00:42.700 --> 00:00:50.025
-<v Rowan>Translate mitigations into small checks and revisit the model when the path or dependency changes.</v>
+00:00:42.700 --> 00:00:45.981 line:88%
+<v Rowan>Translate mitigations into small checks and</v>
 
-00:00:50.375 --> 00:00:52.750
+00:00:45.981 --> 00:00:48.575 line:88%
+<v Rowan>revisit the model when the path or</v>
+
+00:00:48.575 --> 00:00:50.025 line:88%
+<v Rowan>dependency changes.</v>
+
+00:00:50.375 --> 00:00:52.750 line:88%
 <v Maya>Maya: How would you keep the model current?</v>
 
-00:00:53.100 --> 00:01:00.367
-<v Rowan>Rowan: Model data and control paths together. Exposes administration and real workload access in the same</v>
+00:00:53.100 --> 00:00:56.275 line:88%
+<v Rowan>Rowan: Model data and control paths together.</v>
 
-00:01:00.367 --> 00:01:07.709
-<v Rowan>review. Here's the trade-off. Larger drawing may need layers to stay readable. When does it fit? An</v>
+00:00:56.275 --> 00:00:59.097 line:88%
+<v Rowan>Exposes administration and real workload</v>
 
-00:01:07.709 --> 00:01:10.675
+00:00:59.097 --> 00:01:00.367 line:88%
+<v Rowan>access in the same</v>
+
+00:01:00.367 --> 00:01:04.000 line:88%
+<v Rowan>review. Here's the trade-off. Larger drawing may</v>
+
+00:01:04.000 --> 00:01:06.195 line:88%
+<v Rowan>need layers to stay readable.</v>
+
+00:01:06.195 --> 00:01:07.709 line:88%
+<v Rowan>When does it fit? An</v>
+
+00:01:07.709 --> 00:01:10.675 line:88%
 <v Rowan>identity or change can cross both paths.</v>
 
-00:01:11.025 --> 00:01:17.801
-<v Rowan>Model one critical flow first. Gets ownership and a usable threat exercise quickly. Here's the</v>
+00:01:11.025 --> 00:01:14.304 line:88%
+<v Rowan>Model one critical flow first. Gets ownership</v>
 
-00:01:17.801 --> 00:01:25.153
-<v Rowan>trade-off. May miss indirect paths if the scope is not labelled. When does it fit? The team can expand</v>
+00:01:14.304 --> 00:01:17.801 line:88%
+<v Rowan>and a usable threat exercise quickly. Here's the</v>
 
-00:01:25.153 --> 00:01:28.325
+00:01:17.801 --> 00:01:21.257 line:88%
+<v Rowan>trade-off. May miss indirect paths if the scope</v>
+
+00:01:21.257 --> 00:01:23.756 line:88%
+<v Rowan>is not labelled. When does it fit?</v>
+
+00:01:23.756 --> 00:01:25.153 line:88%
+<v Rowan>The team can expand</v>
+
+00:01:25.153 --> 00:01:28.325 line:88%
 <v Rowan>after reviewing the highest-impact use case.</v>
 
-00:01:28.675 --> 00:01:35.629
-<v Rowan>Alder wants staff to search only assigned cases. An authenticated search with a separately permitted</v>
+00:01:28.675 --> 00:01:32.081 line:88%
+<v Rowan>Alder wants staff to search only assigned cases.</v>
 
-00:01:35.629 --> 00:01:42.862
-<v Rowan>record identifier is the allowed path. Check that the same caller receives a denial for a record outside</v>
+00:01:32.081 --> 00:01:34.210 line:88%
+<v Rowan>An authenticated search with a</v>
 
-00:01:42.862 --> 00:01:46.200
+00:01:34.210 --> 00:01:35.629 line:88%
+<v Rowan>separately permitted</v>
+
+00:01:35.629 --> 00:01:38.749 line:88%
+<v Rowan>record identifier is the allowed path. Check</v>
+
+00:01:38.749 --> 00:01:41.444 line:88%
+<v Rowan>that the same caller receives a denial</v>
+
+00:01:41.444 --> 00:01:42.862 line:88%
+<v Rowan>for a record outside</v>
+
+00:01:42.862 --> 00:01:46.200 line:88%
 <v Rowan>the assignment, and confirm that the data access</v>
 
-00:01:46.200 --> 00:01:48.150
+00:01:46.200 --> 00:01:48.150 line:88%
 <v Rowan>is attributable.</v>
 
-00:01:48.700 --> 00:01:55.075
-<v Maya>Maya: A design protects the staff login, but supplier diagnostics include full record content.</v>
+00:01:48.700 --> 00:01:51.749 line:88%
+<v Maya>Maya: A design protects the staff login, but</v>
 
-00:01:55.425 --> 00:01:59.250
-<v Maya>Which trust boundary and control verification are missing?</v>
+00:01:51.749 --> 00:01:53.689 line:88%
+<v Maya>supplier diagnostics include</v>
 
-00:02:03.750 --> 00:02:10.831
-<v Rowan>Rowan: Add the support boundary and remove restricted fields from logs. Replay a representative event, then</v>
+00:01:53.689 --> 00:01:55.075 line:88%
+<v Maya>full record content.</v>
 
-00:02:10.831 --> 00:02:17.275
-<v Rowan>confirm that a support account can read the approved fields without reading record content.</v>
+00:01:55.425 --> 00:01:57.572 line:88%
+<v Maya>Which trust boundary and control</v>
 
-00:02:17.625 --> 00:02:22.700
-<v Maya>Maya: A new job sends exports to a supplier. What is the first model change?</v>
+00:01:57.572 --> 00:01:59.250 line:88%
+<v Maya>verification are missing?</v>
 
-00:02:23.050 --> 00:02:30.470
-<v Rowan>Rowan: Add the new principal, destination, data class and crossing, then check the contract, access and audit</v>
+00:02:03.750 --> 00:02:06.582 line:88%
+<v Rowan>Rowan: Add the support boundary and remove</v>
 
-00:02:30.470 --> 00:02:31.125
+00:02:06.582 --> 00:02:09.078 line:88%
+<v Rowan>restricted fields from logs. Replay a</v>
+
+00:02:09.078 --> 00:02:10.831 line:88%
+<v Rowan>representative event, then</v>
+
+00:02:10.831 --> 00:02:13.910 line:88%
+<v Rowan>confirm that a support account can read the</v>
+
+00:02:13.910 --> 00:02:17.275 line:88%
+<v Rowan>approved fields without reading record content.</v>
+
+00:02:17.625 --> 00:02:20.602 line:88%
+<v Maya>Maya: A new job sends exports to a supplier.</v>
+
+00:02:20.602 --> 00:02:22.700 line:88%
+<v Maya>What is the first model change?</v>
+
+00:02:23.050 --> 00:02:26.309 line:88%
+<v Rowan>Rowan: Add the new principal, destination, data</v>
+
+00:02:26.309 --> 00:02:28.667 line:88%
+<v Rowan>class and crossing, then check the</v>
+
+00:02:28.667 --> 00:02:30.470 line:88%
+<v Rowan>contract, access and audit</v>
+
+00:02:30.470 --> 00:02:31.125 line:88%
 <v Rowan>evidence.</v>
 
-00:02:31.475 --> 00:02:36.125
-<v Rowan>Threat modeling starts with assets and expected data flows.</v>
+00:02:31.475 --> 00:02:34.522 line:88%
+<v Rowan>Threat modeling starts with assets and</v>
 
-00:02:36.475 --> 00:02:43.550
-<v Maya>Maya: Redraw the normal access and support flows and identify one distinct control and test at each crossing.</v>
+00:02:34.522 --> 00:02:36.125 line:88%
+<v Rowan>expected data flows.</v>
+
+00:02:36.475 --> 00:02:39.649 line:88%
+<v Maya>Maya: Redraw the normal access and support flows</v>
+
+00:02:39.649 --> 00:02:42.095 line:88%
+<v Maya>and identify one distinct control and</v>
+
+00:02:42.095 --> 00:02:43.550 line:88%
+<v Maya>test at each crossing.</v>

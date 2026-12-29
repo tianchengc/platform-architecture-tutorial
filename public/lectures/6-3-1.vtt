@@ -1,88 +1,184 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.650
+00:00:00.000 --> 00:00:02.650 line:88%
 <v Maya>Maya: State exactly what a test supports.</v>
 
-00:00:03.000 --> 00:00:10.190
-<v Rowan>Rowan: A green screenshot can prove a setting on one day. It may not prove enforcement in all environments,</v>
+00:00:03.000 --> 00:00:06.287 line:88%
+<v Rowan>Rowan: A green screenshot can prove a setting on</v>
 
-00:00:10.190 --> 00:00:13.425
+00:00:06.287 --> 00:00:08.820 line:88%
+<v Rowan>one day. It may not prove enforcement</v>
+
+00:00:08.820 --> 00:00:10.190 line:88%
+<v Rowan>in all environments,</v>
+
+00:00:10.190 --> 00:00:13.425 line:88%
 <v Rowan>during all weeks, or for all relevant actors.</v>
 
-00:00:13.775 --> 00:00:20.425
-<v Rowan>Requirement. A documented obligation or internal decision the assessment is checking.</v>
+00:00:13.775 --> 00:00:17.575 line:88%
+<v Rowan>Requirement. A documented obligation or internal</v>
 
-00:00:20.775 --> 00:00:28.528
-<v Rowan>Map each requirement to one or more controls and owners. Select design evidence, operating evidence or</v>
+00:00:17.575 --> 00:00:20.425 line:88%
+<v Rowan>decision the assessment is checking.</v>
 
-00:00:28.528 --> 00:00:36.357
-<v Rowan>both appropriate to the claim. Use scoped inspection, interviews and tests. Retain reproducible details</v>
+00:00:20.775 --> 00:00:24.497 line:88%
+<v Rowan>Map each requirement to one or more controls and</v>
 
-00:00:36.357 --> 00:00:39.550
+00:00:24.497 --> 00:00:26.900 line:88%
+<v Rowan>owners. Select design evidence,</v>
+
+00:00:26.900 --> 00:00:28.528 line:88%
+<v Rowan>operating evidence or</v>
+
+00:00:28.528 --> 00:00:31.706 line:88%
+<v Rowan>both appropriate to the claim. Use scoped</v>
+
+00:00:31.706 --> 00:00:34.807 line:88%
+<v Rowan>inspection, interviews and tests. Retain</v>
+
+00:00:34.807 --> 00:00:36.357 line:88%
+<v Rowan>reproducible details</v>
+
+00:00:36.357 --> 00:00:39.550 line:88%
 <v Rowan>such as time, identity, action, source and</v>
 
-00:00:39.550 --> 00:00:41.000
+00:00:39.550 --> 00:00:41.000 line:88%
 <v Rowan>result.</v>
 
-00:00:41.350 --> 00:00:47.700
-<v Rowan>Record negative tests and exceptions, and state the definition of any sampling window.</v>
+00:00:41.350 --> 00:00:44.861 line:88%
+<v Rowan>Record negative tests and exceptions, and state</v>
 
-00:00:48.050 --> 00:00:52.100
-<v Maya>Maya: What is a minimal attestation for a sampled access test?</v>
+00:00:44.861 --> 00:00:47.700 line:88%
+<v Rowan>the definition of any sampling window.</v>
 
-00:00:52.450 --> 00:00:59.656
-<v Rowan>Rowan: Configuration evidence. Can show policy or role assignment and intended scope. Here's the trade-off.</v>
+00:00:48.050 --> 00:00:50.772 line:88%
+<v Maya>Maya: What is a minimal attestation for a</v>
 
-00:00:59.656 --> 00:01:06.791
-<v Rowan>Does not alone show that real requests or exceptions followed the design. When does it fit? You are</v>
+00:00:50.772 --> 00:00:52.100 line:88%
+<v Maya>sampled access test?</v>
 
-00:01:06.791 --> 00:01:10.250
+00:00:52.450 --> 00:00:55.607 line:88%
+<v Rowan>Rowan: Configuration evidence. Can show policy</v>
+
+00:00:55.607 --> 00:00:58.215 line:88%
+<v Rowan>or role assignment and intended scope.</v>
+
+00:00:58.215 --> 00:00:59.656 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:00:59.656 --> 00:01:02.672 line:88%
+<v Rowan>Does not alone show that real requests or</v>
+
+00:01:02.672 --> 00:01:05.320 line:88%
+<v Rowan>exceptions followed the design. When</v>
+
+00:01:05.320 --> 00:01:06.791 line:88%
+<v Rowan>does it fit? You are</v>
+
+00:01:06.791 --> 00:01:10.250 line:88%
 <v Rowan>verifying the presence and version of a control.</v>
 
-00:01:10.600 --> 00:01:18.101
-<v Rowan>Runtime sampling and replay tests. Can show observable behavior and repeatability for the sample. Here's</v>
+00:01:10.600 --> 00:01:13.762 line:88%
+<v Rowan>Runtime sampling and replay tests. Can show</v>
 
-00:01:18.101 --> 00:01:25.098
-<v Rowan>the trade-off. Sample coverage and time limits constrain the claim. When does it fit? You need to</v>
+00:01:13.762 --> 00:01:16.778 line:88%
+<v Rowan>observable behavior and repeatability for</v>
 
-00:01:25.098 --> 00:01:27.550
+00:01:16.778 --> 00:01:18.101 line:88%
+<v Rowan>the sample. Here's</v>
+
+00:01:18.101 --> 00:01:21.489 line:88%
+<v Rowan>the trade-off. Sample coverage and time limits</v>
+
+00:01:21.489 --> 00:01:23.698 line:88%
+<v Rowan>constrain the claim. When does</v>
+
+00:01:23.698 --> 00:01:25.098 line:88%
+<v Rowan>it fit? You need to</v>
+
+00:01:25.098 --> 00:01:27.550 line:88%
 <v Rowan>evaluate how the control operates.</v>
 
-00:01:27.900 --> 00:01:35.488
-<v Rowan>Alder’s internal requirement limits support diagnostics to authorised roles. The reviewer verifies the</v>
+00:01:27.900 --> 00:01:31.163 line:88%
+<v Rowan>Alder’s internal requirement limits support</v>
 
-00:01:35.488 --> 00:01:42.556
-<v Rowan>policy version, logs testing two scoped roles, and records dated successes and denials for both</v>
+00:01:31.163 --> 00:01:33.895 line:88%
+<v Rowan>diagnostics to authorised roles. The</v>
 
-00:01:42.556 --> 00:01:46.350
-<v Rowan>production instances. The conclusion identifies the</v>
+00:01:33.895 --> 00:01:35.488 line:88%
+<v Rowan>reviewer verifies the</v>
 
-00:01:46.350 --> 00:01:48.650
+00:01:35.488 --> 00:01:38.947 line:88%
+<v Rowan>policy version, logs testing two scoped roles,</v>
+
+00:01:38.947 --> 00:01:42.556 line:88%
+<v Rowan>and records dated successes and denials for both</v>
+
+00:01:42.556 --> 00:01:44.453 line:88%
+<v Rowan>production instances. The</v>
+
+00:01:44.453 --> 00:01:46.350 line:88%
+<v Rowan>conclusion identifies the</v>
+
+00:01:46.350 --> 00:01:48.650 line:88%
 <v Rowan>tested service and date.</v>
 
-00:01:49.200 --> 00:01:54.275
-<v Maya>Maya: A clean staging screenshot is attached to a production attestation request.</v>
+00:01:49.200 --> 00:01:52.182 line:88%
+<v Maya>Maya: A clean staging screenshot is attached to</v>
 
-00:01:54.625 --> 00:01:57.950
-<v Maya>What can you truthfully state from the available evidence?</v>
+00:01:52.182 --> 00:01:54.275 line:88%
+<v Maya>a production attestation request.</v>
 
-00:02:02.450 --> 00:02:09.154
-<v Rowan>Rowan: State what was observed in staging and what remains unknown for production. Obtain production</v>
+00:01:54.625 --> 00:01:56.842 line:88%
+<v Maya>What can you truthfully state from the</v>
 
-00:02:09.154 --> 00:02:14.200
-<v Rowan>configuration and suitable test evidence or mark the claim incomplete.</v>
+00:01:56.842 --> 00:01:57.950 line:88%
+<v Maya>available evidence?</v>
 
-00:02:14.550 --> 00:02:19.650
-<v Maya>Maya: A control works today but the question covers last quarter. What should be checked?</v>
+00:02:02.450 --> 00:02:05.528 line:88%
+<v Rowan>Rowan: State what was observed in staging and</v>
 
-00:02:20.000 --> 00:02:27.941
-<v Rowan>Rowan: Evidence of operation or monitoring from the actual period, including detected deviations and coverage</v>
+00:02:05.528 --> 00:02:07.170 line:88%
+<v Rowan>what remains unknown for</v>
 
-00:02:27.941 --> 00:02:28.875
+00:02:07.170 --> 00:02:09.154 line:88%
+<v Rowan>production. Obtain production</v>
+
+00:02:09.154 --> 00:02:12.664 line:88%
+<v Rowan>configuration and suitable test evidence or mark</v>
+
+00:02:12.664 --> 00:02:14.200 line:88%
+<v Rowan>the claim incomplete.</v>
+
+00:02:14.550 --> 00:02:17.100 line:88%
+<v Maya>Maya: A control works today but the question</v>
+
+00:02:17.100 --> 00:02:19.650 line:88%
+<v Maya>covers last quarter. What should be checked?</v>
+
+00:02:20.000 --> 00:02:23.488 line:88%
+<v Rowan>Rowan: Evidence of operation or monitoring from</v>
+
+00:02:23.488 --> 00:02:26.234 line:88%
+<v Rowan>the actual period, including detected</v>
+
+00:02:26.234 --> 00:02:27.941 line:88%
+<v Rowan>deviations and coverage</v>
+
+00:02:27.941 --> 00:02:28.875 line:88%
 <v Rowan>limitations.</v>
 
-00:02:29.225 --> 00:02:33.950
-<v Rowan>A requirement defines a desired outcome and where it applies.</v>
+00:02:29.225 --> 00:02:32.296 line:88%
+<v Rowan>A requirement defines a desired outcome</v>
 
-00:02:34.300 --> 00:02:40.700
-<v Maya>Maya: State one requirement, the control it maps to, a passing and failing test, and the precise conclusion.</v>
+00:02:32.296 --> 00:02:33.950 line:88%
+<v Rowan>and where it applies.</v>
+
+00:02:34.300 --> 00:02:37.198 line:88%
+<v Maya>Maya: State one requirement, the control it maps</v>
+
+00:02:37.198 --> 00:02:39.553 line:88%
+<v Maya>to, a passing and failing test, and the</v>
+
+00:02:39.553 --> 00:02:40.700 line:88%
+<v Maya>precise conclusion.</v>

@@ -1,85 +1,187 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.275
-<v Maya>Maya: Define portability as a capability another operator can demonstrate.</v>
+00:00:00.000 --> 00:00:03.468 line:88%
+<v Maya>Maya: Define portability as a capability another</v>
 
-00:00:05.625 --> 00:00:12.932
-<v Rowan>Rowan: A valid export does not prove that a receiving team can reproduce service behaviour within its time</v>
+00:00:03.468 --> 00:00:05.275 line:88%
+<v Maya>operator can demonstrate.</v>
 
-00:00:12.932 --> 00:00:13.375
+00:00:05.625 --> 00:00:08.646 line:88%
+<v Rowan>Rowan: A valid export does not prove that a</v>
+
+00:00:08.646 --> 00:00:11.176 line:88%
+<v Rowan>receiving team can reproduce service</v>
+
+00:00:11.176 --> 00:00:12.932 line:88%
+<v Rowan>behaviour within its time</v>
+
+00:00:12.932 --> 00:00:13.375 line:88%
 <v Rowan>limit.</v>
 
-00:00:13.725 --> 00:00:21.647
-<v Rowan>Transition plan. A tested sequence for moving responsibilities, data and operations to a receiving</v>
+00:00:13.725 --> 00:00:17.439 line:88%
+<v Rowan>Transition plan. A tested sequence for moving</v>
 
-00:00:21.647 --> 00:00:22.375
+00:00:17.439 --> 00:00:19.584 line:88%
+<v Rowan>responsibilities, data and</v>
+
+00:00:19.584 --> 00:00:21.647 line:88%
+<v Rowan>operations to a receiving</v>
+
+00:00:21.647 --> 00:00:22.375 line:88%
 <v Rowan>operator.</v>
 
-00:00:22.725 --> 00:00:30.411
-<v Rowan>Agree handover artefacts, supported export formats, documentation cadence, access transition, support</v>
+00:00:22.725 --> 00:00:25.986 line:88%
+<v Rowan>Agree handover artefacts, supported export</v>
 
-00:00:30.411 --> 00:00:38.096
-<v Rowan>coverage and deletion or retention evidence where required. Assign tasks and elapsed-time evidence to</v>
+00:00:25.986 --> 00:00:28.936 line:88%
+<v Rowan>formats, documentation cadence, access</v>
 
-00:00:38.096 --> 00:00:41.825
-<v Rowan>both operators. Rehearse a rebuild in an isolated</v>
+00:00:28.936 --> 00:00:30.411 line:88%
+<v Rowan>transition, support</v>
 
-00:00:41.825 --> 00:00:46.525
-<v Rowan>environment and test cutback before retiring the old path.</v>
+00:00:30.411 --> 00:00:33.749 line:88%
+<v Rowan>coverage and deletion or retention evidence</v>
 
-00:00:46.875 --> 00:00:49.825
+00:00:33.749 --> 00:00:36.233 line:88%
+<v Rowan>where required. Assign tasks and</v>
+
+00:00:36.233 --> 00:00:38.096 line:88%
+<v Rowan>elapsed-time evidence to</v>
+
+00:00:38.096 --> 00:00:40.116 line:88%
+<v Rowan>both operators. Rehearse a</v>
+
+00:00:40.116 --> 00:00:41.825 line:88%
+<v Rowan>rebuild in an isolated</v>
+
+00:00:41.825 --> 00:00:44.711 line:88%
+<v Rowan>environment and test cutback before</v>
+
+00:00:44.711 --> 00:00:46.525 line:88%
+<v Rowan>retiring the old path.</v>
+
+00:00:46.875 --> 00:00:49.825 line:88%
 <v Maya>Maya: Propose a defensible transition gate.</v>
 
-00:00:50.175 --> 00:00:58.025
-<v Rowan>Rowan: Open formats and portable interfaces. Reduce some conversion effort. Here's the trade-off. May sacrifice</v>
+00:00:50.175 --> 00:00:53.344 line:88%
+<v Rowan>Rowan: Open formats and portable interfaces.</v>
 
-00:00:58.025 --> 00:01:05.572
-<v Rowan>useful proprietary capabilities. When does it fit? For interfaces and data with credible replacement</v>
+00:00:53.344 --> 00:00:56.296 line:88%
+<v Rowan>Reduce some conversion effort. Here's the</v>
 
-00:01:05.572 --> 00:01:06.025
+00:00:56.296 --> 00:00:58.025 line:88%
+<v Rowan>trade-off. May sacrifice</v>
+
+00:00:58.025 --> 00:01:01.490 line:88%
+<v Rowan>useful proprietary capabilities. When does it</v>
+
+00:01:01.490 --> 00:01:04.032 line:88%
+<v Rowan>fit? For interfaces and data with</v>
+
+00:01:04.032 --> 00:01:05.572 line:88%
+<v Rowan>credible replacement</v>
+
+00:01:05.572 --> 00:01:06.025 line:88%
 <v Rowan>needs.</v>
 
-00:01:06.375 --> 00:01:14.243
-<v Rowan>Managed proprietary capability. Can lower delivery and support burden. Here's the trade-off. May raise</v>
+00:01:06.375 --> 00:01:09.601 line:88%
+<v Rowan>Managed proprietary capability. Can lower</v>
 
-00:01:14.243 --> 00:01:22.110
-<v Rowan>rebuild and migration costs. When does it fit? When value exceeds modelled exit cost and a tested plan</v>
+00:01:09.601 --> 00:01:12.669 line:88%
+<v Rowan>delivery and support burden. Here's the</v>
 
-00:01:22.110 --> 00:01:22.650
+00:01:12.669 --> 00:01:14.243 line:88%
+<v Rowan>trade-off. May raise</v>
+
+00:01:14.243 --> 00:01:17.862 line:88%
+<v Rowan>rebuild and migration costs. When does it fit?</v>
+
+00:01:17.862 --> 00:01:20.379 line:88%
+<v Rowan>When value exceeds modelled exit</v>
+
+00:01:20.379 --> 00:01:22.110 line:88%
+<v Rowan>cost and a tested plan</v>
+
+00:01:22.110 --> 00:01:22.650 line:88%
 <v Rowan>exists.</v>
 
-00:01:23.000 --> 00:01:30.491
-<v Rowan>Alder tests a synthetic records export, configuration repository, schema and runbook. A receiving team</v>
+00:01:23.000 --> 00:01:25.922 line:88%
+<v Rowan>Alder tests a synthetic records export,</v>
 
-00:01:30.491 --> 00:01:37.542
-<v Rowan>imports the data in a clean environment and completes a read/write and restore check without the</v>
+00:01:25.922 --> 00:01:28.618 line:88%
+<v Rowan>configuration repository, schema and</v>
 
-00:01:37.542 --> 00:01:40.700
+00:01:28.618 --> 00:01:30.491 line:88%
+<v Rowan>runbook. A receiving team</v>
+
+00:01:30.491 --> 00:01:33.717 line:88%
+<v Rowan>imports the data in a clean environment and</v>
+
+00:01:33.717 --> 00:01:35.667 line:88%
+<v Rowan>completes a read/write and</v>
+
+00:01:35.667 --> 00:01:37.542 line:88%
+<v Rowan>restore check without the</v>
+
+00:01:37.542 --> 00:01:40.700 line:88%
 <v Rowan>outgoing partner operating the new service.</v>
 
-00:01:41.250 --> 00:01:46.775
-<v Maya>Maya: A valid export lacks the transformation rules that map customer identifiers.</v>
+00:01:41.250 --> 00:01:44.319 line:88%
+<v Maya>Maya: A valid export lacks the transformation</v>
 
-00:01:47.125 --> 00:01:53.877
-<v Maya>What would you do? Keep the transition gate open and assign owners to supply and verify mapping and</v>
+00:01:44.319 --> 00:01:46.775 line:88%
+<v Maya>rules that map customer identifiers.</v>
 
-00:01:53.877 --> 00:01:54.900
-<v Maya>reconciliation.</v>
+00:01:47.125 --> 00:01:49.429 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:01:59.400 --> 00:02:07.336
-<v Rowan>Rowan: Repeat the import, compare identifiers and business record counts, and revoke outgoing access only after</v>
+00:01:49.429 --> 00:01:50.507 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:07.336 --> 00:02:09.625
+00:01:55.007 --> 00:01:57.875 line:88%
+<v Rowan>Rowan: Keep the transition gate open and assign</v>
+
+00:01:57.875 --> 00:02:00.012 line:88%
+<v Rowan>owners to supply and verify mapping</v>
+
+00:02:00.012 --> 00:02:01.171 line:88%
+<v Rowan>and reconciliation.</v>
+
+00:02:01.521 --> 00:02:04.789 line:88%
+<v Rowan>Repeat the import, compare identifiers and</v>
+
+00:02:04.789 --> 00:02:07.434 line:88%
+<v Rowan>business record counts, and revoke</v>
+
+00:02:07.434 --> 00:02:09.457 line:88%
+<v Rowan>outgoing access only after</v>
+
+00:02:09.457 --> 00:02:11.746 line:88%
 <v Rowan>acceptance and agreed overlap.</v>
 
-00:02:09.975 --> 00:02:13.150
-<v Maya>Maya: Which costs can a price-per-year comparison omit?</v>
+00:02:12.096 --> 00:02:13.449 line:88%
+<v Maya>Maya: Which costs can a</v>
 
-00:02:13.500 --> 00:02:21.800
-<v Rowan>Rowan: Migration, simultaneous operation, egress, conversion, retraining and contractual transition assistance.</v>
+00:02:13.449 --> 00:02:15.271 line:88%
+<v Maya>price-per-year comparison omit?</v>
 
-00:02:22.150 --> 00:02:26.750
-<v Rowan>Inventory data, config, dependencies, access and rights.</v>
+00:02:15.621 --> 00:02:18.743 line:88%
+<v Rowan>Rowan: Migration, simultaneous operation,</v>
 
-00:02:27.100 --> 00:02:32.100
-<v Maya>Maya: Say what makes an exit rehearsal convincing to a receiving service owner.</v>
+00:02:18.743 --> 00:02:22.246 line:88%
+<v Rowan>egress, conversion, retraining and contractual</v>
+
+00:02:22.246 --> 00:02:23.921 line:88%
+<v Rowan>transition assistance.</v>
+
+00:02:24.271 --> 00:02:27.366 line:88%
+<v Rowan>Inventory data, config, dependencies,</v>
+
+00:02:27.366 --> 00:02:28.871 line:88%
+<v Rowan>access and rights.</v>
+
+00:02:29.221 --> 00:02:31.657 line:88%
+<v Maya>Maya: Say what makes an exit rehearsal</v>
+
+00:02:31.657 --> 00:02:34.221 line:88%
+<v Maya>convincing to a receiving service owner.</v>

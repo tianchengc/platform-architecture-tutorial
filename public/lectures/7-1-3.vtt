@@ -1,82 +1,172 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.225
-<v Maya>Maya: Manage outcomes when sequencing or scope moves.</v>
+00:00:00.000 --> 00:00:01.613 line:88%
+<v Maya>Maya: Manage outcomes when</v>
 
-00:00:03.575 --> 00:00:11.312
-<v Rowan>Rowan: A critical date can depend on a small team outside the migration program. Visibility allows early</v>
+00:00:01.613 --> 00:00:03.225 line:88%
+<v Maya>sequencing or scope moves.</v>
 
-00:00:11.312 --> 00:00:11.950
+00:00:03.575 --> 00:00:06.912 line:88%
+<v Rowan>Rowan: A critical date can depend on a small</v>
+
+00:00:06.912 --> 00:00:09.567 line:88%
+<v Rowan>team outside the migration program.</v>
+
+00:00:09.567 --> 00:00:11.312 line:88%
+<v Rowan>Visibility allows early</v>
+
+00:00:11.312 --> 00:00:11.950 line:88%
 <v Rowan>choices.</v>
 
-00:00:12.300 --> 00:00:19.225
-<v Rowan>Hard dependency. An input or external decision needed before another action can proceed.</v>
+00:00:12.300 --> 00:00:15.961 line:88%
+<v Rowan>Hard dependency. An input or external decision</v>
 
-00:00:19.575 --> 00:00:27.093
-<v Rowan>Track each dependency with predecessor, successor, date and objective evidence. Estimate the safe work</v>
+00:00:15.961 --> 00:00:19.225 line:88%
+<v Rowan>needed before another action can proceed.</v>
 
-00:00:27.093 --> 00:00:34.686
-<v Rowan>duration, including rehearsals, after each predecessor. For scope changes document expected value, date</v>
+00:00:19.575 --> 00:00:22.507 line:88%
+<v Rowan>Track each dependency with predecessor,</v>
 
-00:00:34.686 --> 00:00:38.150
+00:00:22.507 --> 00:00:25.439 line:88%
+<v Rowan>successor, date and objective evidence.</v>
+
+00:00:25.439 --> 00:00:27.093 line:88%
+<v Rowan>Estimate the safe work</v>
+
+00:00:27.093 --> 00:00:30.251 line:88%
+<v Rowan>duration, including rehearsals, after each</v>
+
+00:00:30.251 --> 00:00:33.182 line:88%
+<v Rowan>predecessor. For scope changes document</v>
+
+00:00:33.182 --> 00:00:34.686 line:88%
+<v Rowan>expected value, date</v>
+
+00:00:34.686 --> 00:00:38.150 line:88%
 <v Rowan>and staffing effect, security impact, and paths</v>
 
-00:00:38.150 --> 00:00:46.154
-<v Rowan>to defer, substitute or agree a new baseline. Ask the responsible sponsor to choose and communicate the</v>
+00:00:38.150 --> 00:00:41.716 line:88%
+<v Rowan>to defer, substitute or agree a new baseline.</v>
 
-00:00:46.154 --> 00:00:48.175
+00:00:41.716 --> 00:00:44.649 line:88%
+<v Rowan>Ask the responsible sponsor to choose</v>
+
+00:00:44.649 --> 00:00:46.154 line:88%
+<v Rowan>and communicate the</v>
+
+00:00:46.154 --> 00:00:48.175 line:88%
 <v Rowan>change to affected owners.</v>
 
-00:00:48.525 --> 00:00:50.600
+00:00:48.525 --> 00:00:50.600 line:88%
 <v Maya>Maya: How would you handle late scope?</v>
 
-00:00:50.950 --> 00:00:58.272
-<v Rowan>Rowan: Keep scope and move date. Preserves planned capability. Here's the trade-off. May miss contract or</v>
+00:00:50.950 --> 00:00:53.936 line:88%
+<v Rowan>Rowan: Keep scope and move date. Preserves</v>
 
-00:00:58.272 --> 00:01:03.950
-<v Rowan>staffing constraints. When does it fit? Deadline has negotiated flexibility.</v>
+00:00:53.936 --> 00:00:56.850 line:88%
+<v Rowan>planned capability. Here's the trade-off.</v>
 
-00:01:04.300 --> 00:01:11.903
-<v Rowan>Keep date and defer scope. Protects the fixed window. Here's the trade-off. May postpone value or need a</v>
+00:00:56.850 --> 00:00:58.272 line:88%
+<v Rowan>May miss contract or</v>
 
-00:01:11.903 --> 00:01:17.825
-<v Rowan>retained legacy dependency. When does it fit? Deferred slice is safely separable.</v>
+00:00:58.272 --> 00:01:01.906 line:88%
+<v Rowan>staffing constraints. When does it fit? Deadline</v>
 
-00:01:18.175 --> 00:01:25.825
-<v Rowan>Private name resolution must pass on Thursday to rehearse Friday. The DNS team changes availability to</v>
+00:01:01.906 --> 00:01:03.950 line:88%
+<v Rowan>has negotiated flexibility.</v>
 
-00:01:25.825 --> 00:01:33.175
-<v Rowan>Friday afternoon, inside the rehearsal cutoff. Alder can use an approved staffing swap or move the</v>
+00:01:04.300 --> 00:01:07.654 line:88%
+<v Rowan>Keep date and defer scope. Protects the fixed</v>
 
-00:01:33.175 --> 00:01:37.000
-<v Rowan>cutover. The sponsor rejects the option of treating</v>
+00:01:07.654 --> 00:01:10.114 line:88%
+<v Rowan>window. Here's the trade-off. May</v>
 
-00:01:37.000 --> 00:01:39.350
+00:01:10.114 --> 00:01:11.903 line:88%
+<v Rowan>postpone value or need a</v>
+
+00:01:11.903 --> 00:01:15.234 line:88%
+<v Rowan>retained legacy dependency. When does it fit?</v>
+
+00:01:15.234 --> 00:01:17.825 line:88%
+<v Rowan>Deferred slice is safely separable.</v>
+
+00:01:18.175 --> 00:01:21.847 line:88%
+<v Rowan>Private name resolution must pass on Thursday to</v>
+
+00:01:21.847 --> 00:01:24.066 line:88%
+<v Rowan>rehearse Friday. The DNS team</v>
+
+00:01:24.066 --> 00:01:25.825 line:88%
+<v Rowan>changes availability to</v>
+
+00:01:25.825 --> 00:01:29.347 line:88%
+<v Rowan>Friday afternoon, inside the rehearsal cutoff.</v>
+
+00:01:29.347 --> 00:01:31.261 line:88%
+<v Rowan>Alder can use an approved</v>
+
+00:01:31.261 --> 00:01:33.175 line:88%
+<v Rowan>staffing swap or move the</v>
+
+00:01:33.175 --> 00:01:35.623 line:88%
+<v Rowan>cutover. The sponsor rejects the</v>
+
+00:01:35.623 --> 00:01:37.000 line:88%
+<v Rowan>option of treating</v>
+
+00:01:37.000 --> 00:01:39.350 line:88%
 <v Rowan>rehearsal as optional.</v>
 
-00:01:39.900 --> 00:01:45.775
-<v Maya>Maya: A sponsor adds a new application whose reporting worker depends on a retired host.</v>
+00:01:39.900 --> 00:01:42.871 line:88%
+<v Maya>Maya: A sponsor adds a new application whose</v>
 
-00:01:46.125 --> 00:01:48.575
+00:01:42.871 --> 00:01:45.775 line:88%
+<v Maya>reporting worker depends on a retired host.</v>
+
+00:01:46.125 --> 00:01:48.575 line:88%
 <v Maya>What belongs in the change decision?</v>
 
-00:01:53.075 --> 00:02:00.974
-<v Rowan>Rowan: Show effect on dependencies, retirement and risk. Offer a later wave or a separately funded integration,</v>
+00:01:53.075 --> 00:01:56.409 line:88%
+<v Rowan>Rowan: Show effect on dependencies, retirement</v>
 
-00:02:00.974 --> 00:02:05.000
-<v Rowan>then record approval and revised acceptance criteria.</v>
+00:01:56.409 --> 00:01:59.597 line:88%
+<v Rowan>and risk. Offer a later wave or a separately</v>
 
-00:02:05.350 --> 00:02:10.525
-<v Maya>Maya: A dependency is marked done with no result attached. May it gate the next step?</v>
+00:01:59.597 --> 00:02:00.974 line:88%
+<v Rowan>funded integration,</v>
 
-00:02:10.875 --> 00:02:17.250
-<v Rowan>Rowan: Verify the expected artifact, freshness and applicability before relying on it.</v>
+00:02:00.974 --> 00:02:03.452 line:88%
+<v Rowan>then record approval and revised</v>
 
-00:02:17.600 --> 00:02:21.675
-<v Rowan>A milestone marks an evidenced state reached by a date.</v>
+00:02:03.452 --> 00:02:05.000 line:88%
+<v Rowan>acceptance criteria.</v>
 
-00:02:22.025 --> 00:02:28.601
-<v Maya>Maya: Describe one dependency, its owner and proof, then explain how a scope change affects the date or</v>
+00:02:05.350 --> 00:02:08.307 line:88%
+<v Maya>Maya: A dependency is marked done with no result</v>
 
-00:02:28.601 --> 00:02:29.550
+00:02:08.307 --> 00:02:10.525 line:88%
+<v Maya>attached. May it gate the next step?</v>
+
+00:02:10.875 --> 00:02:14.325 line:88%
+<v Rowan>Rowan: Verify the expected artifact, freshness</v>
+
+00:02:14.325 --> 00:02:17.250 line:88%
+<v Rowan>and applicability before relying on it.</v>
+
+00:02:17.600 --> 00:02:20.317 line:88%
+<v Rowan>A milestone marks an evidenced state</v>
+
+00:02:20.317 --> 00:02:21.675 line:88%
+<v Rowan>reached by a date.</v>
+
+00:02:22.025 --> 00:02:24.890 line:88%
+<v Maya>Maya: Describe one dependency, its owner and</v>
+
+00:02:24.890 --> 00:02:27.364 line:88%
+<v Maya>proof, then explain how a scope change</v>
+
+00:02:27.364 --> 00:02:28.601 line:88%
+<v Maya>affects the date or</v>
+
+00:02:28.601 --> 00:02:29.550 line:88%
 <v Maya>accepted risk.</v>

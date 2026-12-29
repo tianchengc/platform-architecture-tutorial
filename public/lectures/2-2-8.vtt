@@ -1,88 +1,190 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.350
-<v Maya>Maya: Assign decision rights and verify partner work through evidence.</v>
+00:00:00.000 --> 00:00:02.963 line:88%
+<v Maya>Maya: Assign decision rights and verify partner</v>
 
-00:00:04.700 --> 00:00:11.766
-<v Rowan>Rowan: A partner can deliver changes while the service owner remains accountable for impact, exception</v>
+00:00:02.963 --> 00:00:04.350 line:88%
+<v Maya>work through evidence.</v>
 
-00:00:11.766 --> 00:00:13.700
+00:00:04.700 --> 00:00:07.950 line:88%
+<v Rowan>Rowan: A partner can deliver changes while the</v>
+
+00:00:07.950 --> 00:00:10.282 line:88%
+<v Rowan>service owner remains accountable</v>
+
+00:00:10.282 --> 00:00:11.766 line:88%
+<v Rowan>for impact, exception</v>
+
+00:00:11.766 --> 00:00:13.700 line:88%
 <v Rowan>acceptance and continuity.</v>
 
-00:00:14.050 --> 00:00:21.688
-<v Rowan>Retained service owner. The internal role accountable for the service outcome, authorising material risk</v>
+00:00:14.050 --> 00:00:17.120 line:88%
+<v Rowan>Retained service owner. The internal role</v>
 
-00:00:21.688 --> 00:00:24.625
+00:00:17.120 --> 00:00:19.816 line:88%
+<v Rowan>accountable for the service outcome,</v>
+
+00:00:19.816 --> 00:00:21.688 line:88%
+<v Rowan>authorising material risk</v>
+
+00:00:21.688 --> 00:00:24.625 line:88%
 <v Rowan>or delegating within an agreed boundary.</v>
 
-00:00:24.975 --> 00:00:32.754
-<v Rowan>Split the roles for proposing, reviewing, approving, executing and observing change. Use identities with</v>
+00:00:24.975 --> 00:00:28.102 line:88%
+<v Rowan>Split the roles for proposing, reviewing,</v>
 
-00:00:32.754 --> 00:00:40.534
-<v Rowan>time-bound access and a recorded work order. Material changes need an authorisation path. Run review and</v>
+00:00:28.102 --> 00:00:31.305 line:88%
+<v Rowan>approving, executing and observing change.</v>
 
-00:00:40.534 --> 00:00:43.900
+00:00:31.305 --> 00:00:32.754 line:88%
+<v Rowan>Use identities with</v>
+
+00:00:32.754 --> 00:00:36.110 line:88%
+<v Rowan>time-bound access and a recorded work order.</v>
+
+00:00:36.110 --> 00:00:39.008 line:88%
+<v Rowan>Material changes need an authorisation</v>
+
+00:00:39.008 --> 00:00:40.534 line:88%
+<v Rowan>path. Run review and</v>
+
+00:00:40.534 --> 00:00:43.900 line:88%
 <v Rowan>escalation against service evidence, maintain</v>
 
-00:00:43.900 --> 00:00:50.075
-<v Rowan>customer-held artefacts and practise handover while both operators are available.</v>
+00:00:43.900 --> 00:00:47.373 line:88%
+<v Rowan>customer-held artefacts and practise handover</v>
 
-00:00:50.425 --> 00:00:55.225
-<v Maya>Maya: How would you let a supplier move quickly without approving every deployment?</v>
+00:00:47.373 --> 00:00:50.075 line:88%
+<v Rowan>while both operators are available.</v>
 
-00:00:55.575 --> 00:01:03.498
-<v Rowan>Rowan: Retained approval for every change. High direct oversight. Here's the trade-off. Queues routine work and</v>
+00:00:50.425 --> 00:00:53.176 line:88%
+<v Maya>Maya: How would you let a supplier move quickly</v>
 
-00:01:03.498 --> 00:01:10.125
-<v Rowan>may delay repair. When does it fit? For unusual changes or early supplier mobilisation.</v>
+00:00:53.176 --> 00:00:55.225 line:88%
+<v Maya>without approving every deployment?</v>
 
-00:01:10.475 --> 00:01:18.137
-<v Rowan>Delegated standard-change catalogue. Faster repeatable execution. Here's the trade-off. Needs explicit</v>
+00:00:55.575 --> 00:00:58.991 line:88%
+<v Rowan>Rowan: Retained approval for every change. High</v>
 
-00:01:18.137 --> 00:01:25.499
-<v Rowan>boundaries, monitoring and review. When does it fit? For low-risk repeatable actions with verified</v>
+00:00:58.991 --> 00:01:01.826 line:88%
+<v Rowan>direct oversight. Here's the trade-off.</v>
 
-00:01:25.499 --> 00:01:26.175
+00:01:01.826 --> 00:01:03.498 line:88%
+<v Rowan>Queues routine work and</v>
+
+00:01:03.498 --> 00:01:07.120 line:88%
+<v Rowan>may delay repair. When does it fit? For unusual</v>
+
+00:01:07.120 --> 00:01:10.125 line:88%
+<v Rowan>changes or early supplier mobilisation.</v>
+
+00:01:10.475 --> 00:01:13.770 line:88%
+<v Rowan>Delegated standard-change catalogue. Faster</v>
+
+00:01:13.770 --> 00:01:16.222 line:88%
+<v Rowan>repeatable execution. Here's the</v>
+
+00:01:16.222 --> 00:01:18.137 line:88%
+<v Rowan>trade-off. Needs explicit</v>
+
+00:01:18.137 --> 00:01:21.741 line:88%
+<v Rowan>boundaries, monitoring and review. When does it</v>
+
+00:01:21.741 --> 00:01:23.889 line:88%
+<v Rowan>fit? For low-risk repeatable</v>
+
+00:01:23.889 --> 00:01:25.499 line:88%
+<v Rowan>actions with verified</v>
+
+00:01:25.499 --> 00:01:26.175 line:88%
 <v Rowan>recovery.</v>
 
-00:01:26.525 --> 00:01:34.246
-<v Rowan>Alder’s partner Cedar Delivery proposes refreshing three branches. The owner permits read-only initial</v>
+00:01:26.525 --> 00:01:29.536 line:88%
+<v Rowan>Alder’s partner Cedar Delivery proposes</v>
 
-00:01:34.246 --> 00:01:41.968
-<v Rowan>checks and an approved pilot at branch B01. The partner executes. Alder sees endpoint evidence and can</v>
+00:01:29.536 --> 00:01:32.316 line:88%
+<v Rowan>refreshing three branches. The owner</v>
 
-00:01:41.968 --> 00:01:45.450
+00:01:32.316 --> 00:01:34.246 line:88%
+<v Rowan>permits read-only initial</v>
+
+00:01:34.246 --> 00:01:37.875 line:88%
+<v Rowan>checks and an approved pilot at branch B01. The</v>
+
+00:01:37.875 --> 00:01:40.037 line:88%
+<v Rowan>partner executes. Alder sees</v>
+
+00:01:40.037 --> 00:01:41.968 line:88%
+<v Rowan>endpoint evidence and can</v>
+
+00:01:41.968 --> 00:01:45.450 line:88%
 <v Rowan>pause further branches if session setup fails.</v>
 
-00:01:46.000 --> 00:01:51.800
-<v Maya>Maya: A subcontractor asks for persistent global admin rights during the first branch test.</v>
+00:01:46.000 --> 00:01:49.093 line:88%
+<v Maya>Maya: A subcontractor asks for persistent global</v>
 
-00:01:52.150 --> 00:01:59.111
-<v Maya>What would you do? Keep the pilot scoped, identify named operators and use approved time-limited access</v>
+00:01:49.093 --> 00:01:51.800 line:88%
+<v Maya>admin rights during the first branch test.</v>
 
-00:01:59.111 --> 00:02:00.800
-<v Maya>and independent evidence.</v>
+00:01:52.150 --> 00:01:54.454 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:05.300 --> 00:02:12.661
-<v Rowan>Rowan: Record the declined scope request, assign an access owner, verify expiry and confirm the next change</v>
+00:01:54.454 --> 00:01:55.532 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:12.661 --> 00:02:14.575
+00:02:00.032 --> 00:02:02.849 line:88%
+<v Rowan>Rowan: Keep the pilot scoped, identify named</v>
+
+00:02:02.849 --> 00:02:05.346 line:88%
+<v Rowan>operators and use approved time-limited</v>
+
+00:02:05.346 --> 00:02:06.755 line:88%
+<v Rowan>access and independent</v>
+
+00:02:06.755 --> 00:02:07.360 line:88%
+<v Rowan>evidence.</v>
+
+00:02:07.710 --> 00:02:11.015 line:88%
+<v Rowan>Record the declined scope request, assign an</v>
+
+00:02:11.015 --> 00:02:13.343 line:88%
+<v Rowan>access owner, verify expiry and</v>
+
+00:02:13.343 --> 00:02:15.071 line:88%
+<v Rowan>confirm the next change</v>
+
+00:02:15.071 --> 00:02:16.985 line:88%
 <v Rowan>starts at a single branch.</v>
 
-00:02:14.925 --> 00:02:20.000
-<v Maya>Maya: A subcontractor leaves the engagement mid-wave. What evidence do you need?</v>
+00:02:17.335 --> 00:02:20.097 line:88%
+<v Maya>Maya: A subcontractor leaves the engagement</v>
 
-00:02:20.350 --> 00:02:28.238
-<v Rowan>Rowan: Remove their identities and access, transfer open work and validate a replacement operator can reproduce</v>
+00:02:20.097 --> 00:02:22.410 line:88%
+<v Maya>mid-wave. What evidence do you need?</v>
 
-00:02:28.238 --> 00:02:29.300
+00:02:22.760 --> 00:02:25.799 line:88%
+<v Rowan>Rowan: Remove their identities and access,</v>
+
+00:02:25.799 --> 00:02:29.056 line:88%
+<v Rowan>transfer open work and validate a replacement</v>
+
+00:02:29.056 --> 00:02:30.648 line:88%
+<v Rowan>operator can reproduce</v>
+
+00:02:30.648 --> 00:02:31.710 line:88%
 <v Rowan>the procedure.</v>
 
-00:02:29.650 --> 00:02:33.250
+00:02:32.060 --> 00:02:35.660 line:88%
 <v Rowan>Delegate execution under named approvals.</v>
 
-00:02:33.600 --> 00:02:40.406
-<v Maya>Maya: Name who can propose, approve, run and stop the change. Point to where the real user evidence comes</v>
+00:02:36.010 --> 00:02:38.917 line:88%
+<v Maya>Maya: Name who can propose, approve, run and</v>
 
-00:02:40.406 --> 00:02:40.750
+00:02:38.917 --> 00:02:41.561 line:88%
+<v Maya>stop the change. Point to where the real</v>
+
+00:02:41.561 --> 00:02:42.816 line:88%
+<v Maya>user evidence comes</v>
+
+00:02:42.816 --> 00:02:43.160 line:88%
 <v Maya>from.</v>

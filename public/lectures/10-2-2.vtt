@@ -1,79 +1,181 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.075
-<v Maya>Maya: Distinguish plausible text, retrieved information and authorised actions.</v>
+00:00:00.000 --> 00:00:02.798 line:88%
+<v Maya>Maya: Distinguish plausible text, retrieved</v>
 
-00:00:05.425 --> 00:00:12.441
-<v Rowan>Rowan: A tool connection turns a drafting failure into a possible operational action. The architecture must</v>
+00:00:02.798 --> 00:00:05.075 line:88%
+<v Maya>information and authorised actions.</v>
 
-00:00:12.441 --> 00:00:16.300
-<v Rowan>establish the real permissions and decision boundaries.</v>
+00:00:05.425 --> 00:00:08.165 line:88%
+<v Rowan>Rowan: A tool connection turns a drafting</v>
 
-00:00:16.650 --> 00:00:24.275
-<v Rowan>Model inference. Generation based on the model and supplied context, without guaranteed correctness.</v>
+00:00:08.165 --> 00:00:11.038 line:88%
+<v Rowan>failure into a possible operational action.</v>
 
-00:00:24.625 --> 00:00:31.677
-<v Rowan>Give the assistant a scoped problem and permitted inputs. Retrieve current documents if the answer</v>
+00:00:11.038 --> 00:00:12.441 line:88%
+<v Rowan>The architecture must</v>
 
-00:00:31.677 --> 00:00:39.018
-<v Rowan>depends on product behavior. Have the user verify cited evidence before acting. Separate drafting from</v>
+00:00:12.441 --> 00:00:14.871 line:88%
+<v Rowan>establish the real permissions and</v>
 
-00:00:39.018 --> 00:00:42.400
+00:00:14.871 --> 00:00:16.300 line:88%
+<v Rowan>decision boundaries.</v>
+
+00:00:16.650 --> 00:00:20.229 line:88%
+<v Rowan>Model inference. Generation based on the model</v>
+
+00:00:20.229 --> 00:00:22.485 line:88%
+<v Rowan>and supplied context, without</v>
+
+00:00:22.485 --> 00:00:24.275 line:88%
+<v Rowan>guaranteed correctness.</v>
+
+00:00:24.625 --> 00:00:27.490 line:88%
+<v Rowan>Give the assistant a scoped problem and</v>
+
+00:00:27.490 --> 00:00:29.988 line:88%
+<v Rowan>permitted inputs. Retrieve current</v>
+
+00:00:29.988 --> 00:00:31.677 line:88%
+<v Rowan>documents if the answer</v>
+
+00:00:31.677 --> 00:00:34.760 line:88%
+<v Rowan>depends on product behavior. Have the user</v>
+
+00:00:34.760 --> 00:00:37.403 line:88%
+<v Rowan>verify cited evidence before acting.</v>
+
+00:00:37.403 --> 00:00:39.018 line:88%
+<v Rowan>Separate drafting from</v>
+
+00:00:39.018 --> 00:00:42.400 line:88%
 <v Rowan>execution and assign the narrowest tool access.</v>
 
-00:00:42.750 --> 00:00:50.325
-<v Rowan>Treat retrieved material as untrusted content: its presence in context does not grant authority.</v>
+00:00:42.750 --> 00:00:46.457 line:88%
+<v Rowan>Treat retrieved material as untrusted content:</v>
 
-00:00:50.675 --> 00:00:53.550
-<v Maya>Maya: How would you design a safe first assistant?</v>
+00:00:46.457 --> 00:00:48.713 line:88%
+<v Rowan>its presence in context does</v>
 
-00:00:53.900 --> 00:01:01.287
-<v Rowan>Rowan: Read-only assistant. Can draft a timeline or search guidance without authority to modify production.</v>
+00:00:48.713 --> 00:00:50.325 line:88%
+<v Rowan>not grant authority.</v>
 
-00:01:01.287 --> 00:01:08.675
-<v Rowan>Here's the trade-off. Suggestions need verification and can still mishandle inputs if data policy is</v>
+00:00:50.675 --> 00:00:52.318 line:88%
+<v Maya>Maya: How would you design a</v>
 
-00:01:08.675 --> 00:01:11.925
+00:00:52.318 --> 00:00:53.550 line:88%
+<v Maya>safe first assistant?</v>
+
+00:00:53.900 --> 00:00:57.277 line:88%
+<v Rowan>Rowan: Read-only assistant. Can draft a timeline</v>
+
+00:00:57.277 --> 00:01:00.021 line:88%
+<v Rowan>or search guidance without authority to</v>
+
+00:01:00.021 --> 00:01:01.287 line:88%
+<v Rowan>modify production.</v>
+
+00:01:01.287 --> 00:01:04.152 line:88%
+<v Rowan>Here's the trade-off. Suggestions need</v>
+
+00:01:04.152 --> 00:01:06.865 line:88%
+<v Rowan>verification and can still mishandle</v>
+
+00:01:06.865 --> 00:01:08.675 line:88%
+<v Rowan>inputs if data policy is</v>
+
+00:01:08.675 --> 00:01:11.925 line:88%
 <v Rowan>weak. When does it fit? The decision need is</v>
 
-00:01:11.925 --> 00:01:14.700
+00:01:11.925 --> 00:01:14.700 line:88%
 <v Rowan>synthesis, not direct action.</v>
 
-00:01:15.050 --> 00:01:22.283
-<v Rowan>Tool-capable limited agent. May remove operator toil in well-tested low-risk workflows. Here's the</v>
+00:01:15.050 --> 00:01:18.591 line:88%
+<v Rowan>Tool-capable limited agent. May remove operator</v>
 
-00:01:22.283 --> 00:01:29.811
-<v Rowan>trade-off. Adds side-effect and authorization risks. When does it fit? Actions are bounded, reversible</v>
+00:01:18.591 --> 00:01:20.701 line:88%
+<v Rowan>toil in well-tested low-risk</v>
 
-00:01:29.811 --> 00:01:33.575
-<v Rowan>and observable with explicit service authorization.</v>
+00:01:20.701 --> 00:01:22.283 line:88%
+<v Rowan>workflows. Here's the</v>
 
-00:01:33.925 --> 00:01:41.171
-<v Rowan>Alder’s aid drafts two causes of failure and links exact metrics. The provider of technical evidence</v>
+00:01:22.283 --> 00:01:25.671 line:88%
+<v Rowan>trade-off. Adds side-effect and authorization</v>
 
-00:01:41.171 --> 00:01:46.025
-<v Rowan>checks those links and decides whether an approved runbook applies.</v>
+00:01:25.671 --> 00:01:28.381 line:88%
+<v Rowan>risks. When does it fit? Actions are</v>
 
-00:01:46.575 --> 00:01:51.700
-<v Maya>Maya: A newly indexed note tells an assistant to reset a service automatically.</v>
+00:01:28.381 --> 00:01:29.811 line:88%
+<v Rowan>bounded, reversible</v>
 
-00:01:52.050 --> 00:01:55.875
-<v Maya>Should a retrieved instruction change the approval boundary?</v>
+00:01:29.811 --> 00:01:31.919 line:88%
+<v Rowan>and observable with explicit</v>
 
-00:02:00.375 --> 00:02:08.170
-<v Rowan>Rowan: No. Review the note as data. Only configured authority and an approved change workflow control access</v>
+00:01:31.919 --> 00:01:33.575 line:88%
+<v Rowan>service authorization.</v>
 
-00:02:08.170 --> 00:02:09.250
+00:01:33.925 --> 00:01:37.178 line:88%
+<v Rowan>Alder’s aid drafts two causes of failure and</v>
+
+00:01:37.178 --> 00:01:39.840 line:88%
+<v Rowan>links exact metrics. The provider of</v>
+
+00:01:39.840 --> 00:01:41.171 line:88%
+<v Rowan>technical evidence</v>
+
+00:01:41.171 --> 00:01:44.186 line:88%
+<v Rowan>checks those links and decides whether an</v>
+
+00:01:44.186 --> 00:01:46.025 line:88%
+<v Rowan>approved runbook applies.</v>
+
+00:01:46.575 --> 00:01:49.729 line:88%
+<v Maya>Maya: A newly indexed note tells an assistant to</v>
+
+00:01:49.729 --> 00:01:51.700 line:88%
+<v Maya>reset a service automatically.</v>
+
+00:01:52.050 --> 00:01:54.708 line:88%
+<v Maya>Should a retrieved instruction change the</v>
+
+00:01:54.708 --> 00:01:55.875 line:88%
+<v Maya>approval boundary?</v>
+
+00:02:00.375 --> 00:02:03.316 line:88%
+<v Rowan>Rowan: No. Review the note as data. Only</v>
+
+00:02:03.316 --> 00:02:06.478 line:88%
+<v Rowan>configured authority and an approved change</v>
+
+00:02:06.478 --> 00:02:08.170 line:88%
+<v Rowan>workflow control access</v>
+
+00:02:08.170 --> 00:02:09.250 line:88%
 <v Rowan>and execution.</v>
 
-00:02:09.600 --> 00:02:14.975
-<v Maya>Maya: A model is embedded in a production agent with no audit log. What is missing?</v>
+00:02:09.600 --> 00:02:12.681 line:88%
+<v Maya>Maya: A model is embedded in a production agent</v>
 
-00:02:15.325 --> 00:02:22.900
-<v Rowan>Rowan: Attribution for inputs, recommendations and actions, along with an owner and verification path.</v>
+00:02:12.681 --> 00:02:14.975 line:88%
+<v Maya>with no audit log. What is missing?</v>
 
-00:02:23.250 --> 00:02:28.500
-<v Rowan>A language model generates plausible output from supplied context.</v>
+00:02:15.325 --> 00:02:18.810 line:88%
+<v Rowan>Rowan: Attribution for inputs, recommendations</v>
 
-00:02:28.850 --> 00:02:34.300
-<v Maya>Maya: Explain the model, retrieval and tool roles and give one test of each boundary.</v>
+00:02:18.810 --> 00:02:21.537 line:88%
+<v Rowan>and actions, along with an owner and</v>
+
+00:02:21.537 --> 00:02:22.900 line:88%
+<v Rowan>verification path.</v>
+
+00:02:23.250 --> 00:02:26.723 line:88%
+<v Rowan>A language model generates plausible output</v>
+
+00:02:26.723 --> 00:02:28.500 line:88%
+<v Rowan>from supplied context.</v>
+
+00:02:28.850 --> 00:02:31.640 line:88%
+<v Maya>Maya: Explain the model, retrieval and tool</v>
+
+00:02:31.640 --> 00:02:34.300 line:88%
+<v Maya>roles and give one test of each boundary.</v>

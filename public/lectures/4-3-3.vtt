@@ -1,91 +1,187 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.925
-<v Maya>Maya: Follow public web, branch-private application and selected egress flows independently.</v>
+00:00:00.000 --> 00:00:02.568 line:88%
+<v Maya>Maya: Follow public web, branch-private</v>
 
-00:00:06.275 --> 00:00:13.541
-<v Rowan>Rowan: A connection can fail because it never reached the control or because a control intentionally rejected</v>
+00:00:02.568 --> 00:00:04.608 line:88%
+<v Maya>application and selected egress</v>
 
-00:00:13.541 --> 00:00:16.675
+00:00:04.608 --> 00:00:05.925 line:88%
+<v Maya>flows independently.</v>
+
+00:00:06.275 --> 00:00:09.331 line:88%
+<v Rowan>Rowan: A connection can fail because it never</v>
+
+00:00:09.331 --> 00:00:12.047 line:88%
+<v Rowan>reached the control or because a control</v>
+
+00:00:12.047 --> 00:00:13.541 line:88%
+<v Rowan>intentionally rejected</v>
+
+00:00:13.541 --> 00:00:16.675 line:88%
 <v Rowan>it. Placement determines the right evidence.</v>
 
-00:00:17.025 --> 00:00:24.627
-<v Rowan>Network security group. A stateful filter for supported network flows, based on transport parameters</v>
+00:00:17.025 --> 00:00:20.516 line:88%
+<v Rowan>Network security group. A stateful filter for</v>
 
-00:00:24.627 --> 00:00:28.200
+00:00:20.516 --> 00:00:23.076 line:88%
+<v Rowan>supported network flows, based on</v>
+
+00:00:23.076 --> 00:00:24.627 line:88%
+<v Rowan>transport parameters</v>
+
+00:00:24.627 --> 00:00:28.200 line:88%
 <v Rowan>such as protocol, source, destination and port.</v>
 
-00:00:28.550 --> 00:00:36.462
-<v Rowan>Alder publishes a separate public status page using Front Door while the Records API remains available</v>
+00:00:28.550 --> 00:00:32.110 line:88%
+<v Rowan>Alder publishes a separate public status page</v>
 
-00:00:36.462 --> 00:00:44.374
-<v Rowan>to staff through private hybrid connectivity and a regional private HTTP listener. The API reaches its</v>
+00:00:32.110 --> 00:00:34.801 line:88%
+<v Rowan>using Front Door while the Records</v>
 
-00:00:44.374 --> 00:00:48.175
-<v Rowan>database using the supported private endpoint and</v>
+00:00:34.801 --> 00:00:36.462 line:88%
+<v Rowan>API remains available</v>
 
-00:00:48.175 --> 00:00:50.825
+00:00:36.462 --> 00:00:40.260 line:88%
+<v Rowan>to staff through private hybrid connectivity and</v>
+
+00:00:40.260 --> 00:00:42.871 line:88%
+<v Rowan>a regional private HTTP listener.</v>
+
+00:00:42.871 --> 00:00:44.374 line:88%
+<v Rowan>The API reaches its</v>
+
+00:00:44.374 --> 00:00:46.591 line:88%
+<v Rowan>database using the supported</v>
+
+00:00:46.591 --> 00:00:48.175 line:88%
+<v Rowan>private endpoint and</v>
+
+00:00:48.175 --> 00:00:50.825 line:88%
 <v Rowan>authenticated data access.</v>
 
-00:00:51.175 --> 00:00:54.050
+00:00:51.175 --> 00:00:54.050 line:88%
 <v Maya>Maya: How do you validate network segmentation?</v>
 
-00:00:54.400 --> 00:01:02.367
-<v Rowan>Rowan: Use a regional private Application Gateway. Provides private HTTP termination, routing and health checks</v>
+00:00:54.400 --> 00:00:57.397 line:88%
+<v Rowan>Rowan: Use a regional private Application</v>
 
-00:01:02.367 --> 00:01:10.334
-<v Rowan>where configured. Here's the trade-off. Needs gateway configuration, capacity and a reachable VNet path.</v>
+00:00:57.397 --> 00:01:00.540 line:88%
+<v Rowan>Gateway. Provides private HTTP termination,</v>
 
-00:01:10.334 --> 00:01:13.475
+00:01:00.540 --> 00:01:02.367 line:88%
+<v Rowan>routing and health checks</v>
+
+00:01:02.367 --> 00:01:05.882 line:88%
+<v Rowan>where configured. Here's the trade-off. Needs</v>
+
+00:01:05.882 --> 00:01:08.772 line:88%
+<v Rowan>gateway configuration, capacity and a</v>
+
+00:01:08.772 --> 00:01:10.334 line:88%
+<v Rowan>reachable VNet path.</v>
+
+00:01:10.334 --> 00:01:13.475 line:88%
 <v Rowan>When does it fit? Branch staff require an</v>
 
-00:01:13.475 --> 00:01:16.200
+00:01:13.475 --> 00:01:16.200 line:88%
 <v Rowan>internal application endpoint.</v>
 
-00:01:16.550 --> 00:01:24.285
-<v Rowan>Use Azure Front Door for global HTTP ingress. Routes users at the edge and can apply web controls based</v>
+00:01:16.550 --> 00:01:19.996 line:88%
+<v Rowan>Use Azure Front Door for global HTTP ingress.</v>
 
-00:01:24.285 --> 00:01:32.096
-<v Rowan>on configuration. Here's the trade-off. Public audience, supported origin configuration and billing must</v>
+00:01:19.996 --> 00:01:22.907 line:88%
+<v Rowan>Routes users at the edge and can apply</v>
 
-00:01:32.096 --> 00:01:35.175
+00:01:22.907 --> 00:01:24.285 line:88%
+<v Rowan>web controls based</v>
+
+00:01:24.285 --> 00:01:27.808 line:88%
+<v Rowan>on configuration. Here's the trade-off. Public</v>
+
+00:01:27.808 --> 00:01:29.799 line:88%
+<v Rowan>audience, supported origin</v>
+
+00:01:29.799 --> 00:01:32.096 line:88%
+<v Rowan>configuration and billing must</v>
+
+00:01:32.096 --> 00:01:35.175 line:88%
 <v Rowan>be deliberate. When does it fit? A public</v>
 
-00:01:35.175 --> 00:01:39.150
+00:01:35.175 --> 00:01:39.150 line:88%
 <v Rowan>multi-region web path warrants global delivery.</v>
 
-00:01:39.500 --> 00:01:47.227
-<v Rowan>One branch resolves the database name to a public address while the private path otherwise works. The</v>
+00:01:39.500 --> 00:01:42.778 line:88%
+<v Rowan>One branch resolves the database name to a</v>
 
-00:01:47.227 --> 00:01:52.200
-<v Rowan>team corrects DNS in scope before altering the database firewall.</v>
+00:01:42.778 --> 00:01:45.666 line:88%
+<v Rowan>public address while the private path</v>
 
-00:01:52.750 --> 00:01:59.750
-<v Maya>Maya: The application VNet can reach a database private endpoint, but the branch sees a public answer.</v>
+00:01:45.666 --> 00:01:47.227 line:88%
+<v Rowan>otherwise works. The</v>
 
-00:02:00.100 --> 00:02:01.950
+00:01:47.227 --> 00:01:50.801 line:88%
+<v Rowan>team corrects DNS in scope before altering the</v>
+
+00:01:50.801 --> 00:01:52.200 line:88%
+<v Rowan>database firewall.</v>
+
+00:01:52.750 --> 00:01:56.040 line:88%
+<v Maya>Maya: The application VNet can reach a database</v>
+
+00:01:56.040 --> 00:01:58.280 line:88%
+<v Maya>private endpoint, but the branch</v>
+
+00:01:58.280 --> 00:01:59.750 line:88%
+<v Maya>sees a public answer.</v>
+
+00:02:00.100 --> 00:02:01.950 line:88%
 <v Maya>Which check comes first?</v>
 
-00:02:06.450 --> 00:02:13.873
-<v Rowan>Rowan: Check the branch resolver, private-zone linking or forwarding and the effective answer before debugging</v>
+00:02:06.450 --> 00:02:09.612 line:88%
+<v Rowan>Rowan: Check the branch resolver, private-zone</v>
 
-00:02:13.873 --> 00:02:16.900
+00:02:09.612 --> 00:02:12.292 line:88%
+<v Rowan>linking or forwarding and the effective</v>
+
+00:02:12.292 --> 00:02:13.873 line:88%
+<v Rowan>answer before debugging</v>
+
+00:02:13.873 --> 00:02:16.900 line:88%
 <v Rowan>TCP, service permission or endpoint state.</v>
 
-00:02:17.250 --> 00:02:21.900
-<v Maya>Maya: Is global availability necessary for an internal branch API?</v>
+00:02:17.250 --> 00:02:20.469 line:88%
+<v Maya>Maya: Is global availability necessary for an</v>
 
-00:02:22.250 --> 00:02:30.032
-<v Rowan>Rowan: Assess regional resilience, hybrid availability and customer requirements. A regional private design can</v>
+00:02:20.469 --> 00:02:21.900 line:88%
+<v Maya>internal branch API?</v>
 
-00:02:30.032 --> 00:02:32.950
+00:02:22.250 --> 00:02:25.177 line:88%
+<v Rowan>Rowan: Assess regional resilience, hybrid</v>
+
+00:02:25.177 --> 00:02:28.104 line:88%
+<v Rowan>availability and customer requirements. A</v>
+
+00:02:28.104 --> 00:02:30.032 line:88%
+<v Rowan>regional private design can</v>
+
+00:02:30.032 --> 00:02:32.950 line:88%
 <v Rowan>meet the use case with less complexity.</v>
 
-00:02:33.300 --> 00:02:41.460
-<v Rowan>Use a virtual network and subnets as the Azure private network scope. Apply NSGs to filter appropriate</v>
+00:02:33.300 --> 00:02:37.054 line:88%
+<v Rowan>Use a virtual network and subnets as the Azure</v>
 
-00:02:41.460 --> 00:02:43.700
+00:02:37.054 --> 00:02:39.991 line:88%
+<v Rowan>private network scope. Apply NSGs to</v>
+
+00:02:39.991 --> 00:02:41.460 line:88%
+<v Rowan>filter appropriate</v>
+
+00:02:41.460 --> 00:02:43.700 line:88%
 <v Rowan>subnet or interface traffic.</v>
 
-00:02:44.050 --> 00:02:48.800
-<v Maya>Maya: Explain where each Azure control sits and which test will see its effect.</v>
+00:02:44.050 --> 00:02:46.912 line:88%
+<v Maya>Maya: Explain where each Azure control sits and</v>
+
+00:02:46.912 --> 00:02:48.800 line:88%
+<v Maya>which test will see its effect.</v>

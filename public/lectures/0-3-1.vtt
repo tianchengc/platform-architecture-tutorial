@@ -1,91 +1,205 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.700
-<v Maya>Maya: Use the same facts to prepare five concise briefings that answer a different decision and evidence need.</v>
+00:00:00.000 --> 00:00:02.978 line:88%
+<v Maya>Maya: Use the same facts to prepare five concise</v>
 
-00:00:07.050 --> 00:00:14.060
-<v Rowan>Rowan: Repeating the same slide to every audience can leave decisions unmade because each role assesses</v>
+00:00:02.978 --> 00:00:05.583 line:88%
+<v Maya>briefings that answer a different decision</v>
 
-00:00:14.060 --> 00:00:16.250
+00:00:05.583 --> 00:00:06.700 line:88%
+<v Maya>and evidence need.</v>
+
+00:00:07.050 --> 00:00:09.826 line:88%
+<v Rowan>Rowan: Repeating the same slide to every</v>
+
+00:00:09.826 --> 00:00:12.810 line:88%
+<v Rowan>audience can leave decisions unmade because</v>
+
+00:00:12.810 --> 00:00:14.060 line:88%
+<v Rowan>each role assesses</v>
+
+00:00:14.060 --> 00:00:16.250 line:88%
 <v Rowan>different risks and authority.</v>
 
-00:00:16.600 --> 00:00:23.000
-<v Rowan>Decision lens. The choice or acceptance a particular role is accountable for making.</v>
+00:00:16.600 --> 00:00:19.761 line:88%
+<v Rowan>Decision lens. The choice or acceptance a</v>
 
-00:00:23.350 --> 00:00:30.781
-<v Rowan>Start with the same staged results. The executive decides whether to allocate scope and people. Product</v>
+00:00:19.761 --> 00:00:23.000 line:88%
+<v Rowan>particular role is accountable for making.</v>
 
-00:00:30.781 --> 00:00:37.707
-<v Rowan>accepts the planned cohort effect and user fallback. Security judges private access evidence and</v>
+00:00:23.350 --> 00:00:26.219 line:88%
+<v Rowan>Start with the same staged results. The</v>
 
-00:00:37.707 --> 00:00:39.150
+00:00:26.219 --> 00:00:29.383 line:88%
+<v Rowan>executive decides whether to allocate scope</v>
+
+00:00:29.383 --> 00:00:30.781 line:88%
+<v Rowan>and people. Product</v>
+
+00:00:30.781 --> 00:00:33.876 line:88%
+<v Rowan>accepts the planned cohort effect and user</v>
+
+00:00:33.876 --> 00:00:36.307 line:88%
+<v Rowan>fallback. Security judges private</v>
+
+00:00:36.307 --> 00:00:37.707 line:88%
+<v Rowan>access evidence and</v>
+
+00:00:37.707 --> 00:00:39.150 line:88%
 <v Rowan>exception authority.</v>
 
-00:00:39.500 --> 00:00:47.615
-<v Rowan>Operations takes ownership only after alert, runbook and reversal evidence. Delivery commits sequencing,</v>
+00:00:39.500 --> 00:00:43.000 line:88%
+<v Rowan>Operations takes ownership only after alert,</v>
 
-00:00:47.615 --> 00:00:51.750
-<v Rowan>dependencies, guard implementation, and test results.</v>
+00:00:43.000 --> 00:00:46.103 line:88%
+<v Rowan>runbook and reversal evidence. Delivery</v>
 
-00:00:52.100 --> 00:00:55.475
-<v Maya>Maya: How do you keep a resource decision short for leadership?</v>
+00:00:46.103 --> 00:00:47.615 line:88%
+<v Rowan>commits sequencing,</v>
 
-00:00:55.825 --> 00:01:02.869
-<v Rowan>Rowan: Single decision record with role briefings. Keeps claims aligned and gives each role a direct ask.</v>
+00:00:47.615 --> 00:00:49.126 line:88%
+<v Rowan>dependencies, guard</v>
 
-00:01:02.869 --> 00:01:09.984
-<v Rowan>Here's the trade-off. Needs maintenance as constraints or evidence change. When does it fit? Across</v>
+00:00:49.126 --> 00:00:51.750 line:88%
+<v Rowan>implementation, and test results.</v>
 
-00:01:09.984 --> 00:01:11.350
+00:00:52.100 --> 00:00:54.332 line:88%
+<v Maya>Maya: How do you keep a resource decision</v>
+
+00:00:54.332 --> 00:00:55.475 line:88%
+<v Maya>short for leadership?</v>
+
+00:00:55.825 --> 00:00:58.492 line:88%
+<v Rowan>Rowan: Single decision record with role</v>
+
+00:00:58.492 --> 00:01:01.638 line:88%
+<v Rowan>briefings. Keeps claims aligned and gives each</v>
+
+00:01:01.638 --> 00:01:02.869 line:88%
+<v Rowan>role a direct ask.</v>
+
+00:01:02.869 --> 00:01:05.950 line:88%
+<v Rowan>Here's the trade-off. Needs maintenance as</v>
+
+00:01:05.950 --> 00:01:08.591 line:88%
+<v Rowan>constraints or evidence change. When</v>
+
+00:01:08.591 --> 00:01:09.984 line:88%
+<v Rowan>does it fit? Across</v>
+
+00:01:09.984 --> 00:01:11.350 line:88%
 <v Rowan>accountable groups.</v>
 
-00:01:11.700 --> 00:01:19.124
-<v Rowan>Joint review meeting. Enables rapid trade-off resolution across roles. Here's the trade-off. Decision</v>
+00:01:11.700 --> 00:01:15.075 line:88%
+<v Rowan>Joint review meeting. Enables rapid trade-off</v>
 
-00:01:19.124 --> 00:01:25.887
-<v Rowan>responsibilities can blur unless explicit. When does it fit? When choices depend on multiple</v>
+00:01:15.075 --> 00:01:17.700 line:88%
+<v Rowan>resolution across roles. Here's the</v>
 
-00:01:25.887 --> 00:01:27.725
+00:01:17.700 --> 00:01:19.124 line:88%
+<v Rowan>trade-off. Decision</v>
+
+00:01:19.124 --> 00:01:22.617 line:88%
+<v Rowan>responsibilities can blur unless explicit. When</v>
+
+00:01:22.617 --> 00:01:25.887 line:88%
+<v Rowan>does it fit? When choices depend on multiple</v>
+
+00:01:25.887 --> 00:01:27.725 line:88%
 <v Rowan>interlocking constraints.</v>
 
-00:01:28.075 --> 00:01:35.791
-<v Rowan>Ask product to select a low-impact representative branch cohort and approve fallback communications. Ask</v>
+00:01:28.075 --> 00:01:30.647 line:88%
+<v Rowan>Ask product to select a low-impact</v>
 
-00:01:35.791 --> 00:01:43.062
-<v Rowan>operations to verify the receiving queue and exercise reversal. Neither message describes the same</v>
+00:01:30.647 --> 00:01:33.673 line:88%
+<v Rowan>representative branch cohort and approve</v>
 
-00:01:43.062 --> 00:01:46.475
+00:01:33.673 --> 00:01:35.791 line:88%
+<v Rowan>fallback communications. Ask</v>
+
+00:01:35.791 --> 00:01:39.124 line:88%
+<v Rowan>operations to verify the receiving queue and</v>
+
+00:01:39.124 --> 00:01:41.699 line:88%
+<v Rowan>exercise reversal. Neither message</v>
+
+00:01:41.699 --> 00:01:43.062 line:88%
+<v Rowan>describes the same</v>
+
+00:01:43.062 --> 00:01:46.475 line:88%
 <v Rowan>decision as the executive’s staffing approval.</v>
 
-00:01:47.025 --> 00:01:54.218
-<v Maya>Maya: An executive approves a trial and delivery assumes security and operations also accepted their own</v>
+00:01:47.025 --> 00:01:50.410 line:88%
+<v Maya>Maya: An executive approves a trial and delivery</v>
 
-00:01:54.218 --> 00:01:55.025
+00:01:50.410 --> 00:01:52.948 line:88%
+<v Maya>assumes security and operations also</v>
+
+00:01:52.948 --> 00:01:54.218 line:88%
+<v Maya>accepted their own</v>
+
+00:01:54.218 --> 00:01:55.025 line:88%
 <v Maya>conditions.</v>
 
-00:01:55.375 --> 00:02:01.758
-<v Maya>What would you do? Record the actual scope of executive approval, create role-specific checks, and</v>
+00:01:55.375 --> 00:01:57.679 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:01.758 --> 00:02:05.275
-<v Maya>confirm each responsible owner accepts their decision.</v>
+00:01:57.679 --> 00:01:58.757 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:09.775 --> 00:02:15.650
-<v Rowan>Rowan: The program can prepare the trial while holding anything gated by other approvals.</v>
+00:02:03.257 --> 00:02:05.799 line:88%
+<v Rowan>Rowan: Record the actual scope of executive</v>
 
-00:02:16.000 --> 00:02:22.225
-<v Maya>Maya: A delivery partner asks for a generic architecture overview. What useful content do you add?</v>
+00:02:05.799 --> 00:02:08.282 line:88%
+<v Rowan>approval, create role-specific checks, and</v>
 
-00:02:22.575 --> 00:02:29.687
-<v Rowan>Rowan: The tasks they own, dependency contracts, inputs, acceptance tests, deadlines, and who can settle</v>
+00:02:08.282 --> 00:02:09.701 line:88%
+<v Rowan>confirm each responsible</v>
 
-00:02:29.687 --> 00:02:30.200
+00:02:09.701 --> 00:02:11.497 line:88%
+<v Rowan>owner accepts their decision.</v>
+
+00:02:11.847 --> 00:02:15.256 line:88%
+<v Rowan>The program can prepare the trial while holding</v>
+
+00:02:15.256 --> 00:02:17.722 line:88%
+<v Rowan>anything gated by other approvals.</v>
+
+00:02:18.072 --> 00:02:20.861 line:88%
+<v Maya>Maya: A delivery partner asks for a generic</v>
+
+00:02:20.861 --> 00:02:23.065 line:88%
+<v Maya>architecture overview. What useful</v>
+
+00:02:23.065 --> 00:02:24.297 line:88%
+<v Maya>content do you add?</v>
+
+00:02:24.647 --> 00:02:27.994 line:88%
+<v Rowan>Rowan: The tasks they own, dependency contracts,</v>
+
+00:02:27.994 --> 00:02:30.504 line:88%
+<v Rowan>inputs, acceptance tests, deadlines,</v>
+
+00:02:30.504 --> 00:02:31.759 line:88%
+<v Rowan>and who can settle</v>
+
+00:02:31.759 --> 00:02:32.272 line:88%
 <v Rowan>issues.</v>
 
-00:02:30.550 --> 00:02:35.125
-<v Rowan>Identify who owns which decision and what action you need.</v>
+00:02:32.622 --> 00:02:35.512 line:88%
+<v Rowan>Identify who owns which decision and</v>
 
-00:02:35.475 --> 00:02:41.342
-<v Maya>Maya: Given a role, say which action you need, the evidence that matters to that role, and where their</v>
+00:02:35.512 --> 00:02:37.197 line:88%
+<v Rowan>what action you need.</v>
 
-00:02:41.342 --> 00:02:42.625
+00:02:37.547 --> 00:02:40.246 line:88%
+<v Maya>Maya: Given a role, say which action you need,</v>
+
+00:02:40.246 --> 00:02:42.182 line:88%
+<v Maya>the evidence that matters to that</v>
+
+00:02:42.182 --> 00:02:43.414 line:88%
+<v Maya>role, and where their</v>
+
+00:02:43.414 --> 00:02:44.697 line:88%
 <v Maya>decision is captured.</v>

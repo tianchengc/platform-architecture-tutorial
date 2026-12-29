@@ -1,85 +1,178 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.500
-<v Maya>Maya: Walk desired state, plan, approval and operational evidence.</v>
+00:00:00.000 --> 00:00:03.046 line:88%
+<v Maya>Maya: Walk desired state, plan, approval and</v>
 
-00:00:04.850 --> 00:00:11.150
-<v Rowan>Rowan: Approval of a plan is not unlimited authority to run a later or wider change.</v>
+00:00:03.046 --> 00:00:04.500 line:88%
+<v Maya>operational evidence.</v>
 
-00:00:11.500 --> 00:00:17.875
-<v Rowan>Plan artifact. A particular set of proposed operations tied to inputs and state.</v>
+00:00:04.850 --> 00:00:08.038 line:88%
+<v Rowan>Rowan: Approval of a plan is not unlimited</v>
 
-00:00:18.225 --> 00:00:25.749
-<v Rowan>Alder checks the intended environment and state before generating a plan. It inspects unexpected deletes</v>
+00:00:08.038 --> 00:00:11.150 line:88%
+<v Rowan>authority to run a later or wider change.</v>
 
-00:00:25.749 --> 00:00:32.911
-<v Rowan>and validates policy. The team approves the exact candidate and applies in a bounded scope. It then</v>
+00:00:11.500 --> 00:00:14.970 line:88%
+<v Rowan>Plan artifact. A particular set of proposed</v>
 
-00:00:32.911 --> 00:00:35.950
+00:00:14.970 --> 00:00:17.875 line:88%
+<v Rowan>operations tied to inputs and state.</v>
+
+00:00:18.225 --> 00:00:21.692 line:88%
+<v Rowan>Alder checks the intended environment and state</v>
+
+00:00:21.692 --> 00:00:24.421 line:88%
+<v Rowan>before generating a plan. It inspects</v>
+
+00:00:24.421 --> 00:00:25.749 line:88%
+<v Rowan>unexpected deletes</v>
+
+00:00:25.749 --> 00:00:28.924 line:88%
+<v Rowan>and validates policy. The team approves the</v>
+
+00:00:28.924 --> 00:00:31.287 line:88%
+<v Rowan>exact candidate and applies in a</v>
+
+00:00:31.287 --> 00:00:32.911 line:88%
+<v Rowan>bounded scope. It then</v>
+
+00:00:32.911 --> 00:00:35.950 line:88%
 <v Rowan>observes workload behavior and records the</v>
 
-00:00:35.950 --> 00:00:39.675
+00:00:35.950 --> 00:00:39.675 line:88%
 <v Rowan>effective state, ownership and undo boundary.</v>
 
-00:00:40.025 --> 00:00:45.550
-<v Rowan>If new drift invalidates assumptions, produce and approve a fresh plan.</v>
+00:00:40.025 --> 00:00:43.577 line:88%
+<v Rowan>If new drift invalidates assumptions, produce</v>
 
-00:00:45.900 --> 00:00:48.950
+00:00:43.577 --> 00:00:45.550 line:88%
+<v Rowan>and approve a fresh plan.</v>
+
+00:00:45.900 --> 00:00:48.950 line:88%
 <v Maya>Maya: How do you close the IaC change?</v>
 
-00:00:49.300 --> 00:00:56.255
-<v Rowan>Rowan: Plan and rehearse a scoped change. Reduces surprise and gives concrete review evidence. Here's the</v>
+00:00:49.300 --> 00:00:52.068 line:88%
+<v Rowan>Rowan: Plan and rehearse a scoped change.</v>
 
-00:00:56.255 --> 00:01:03.352
-<v Rowan>trade-off. Small environments can hide production limits and are not a substitute for a canary. When</v>
+00:00:52.068 --> 00:00:54.904 line:88%
+<v Rowan>Reduces surprise and gives concrete review</v>
 
-00:01:03.352 --> 00:01:06.900
-<v Rowan>does it fit? The platform has a representative and</v>
+00:00:54.904 --> 00:00:56.255 line:88%
+<v Rowan>evidence. Here's the</v>
 
-00:01:06.900 --> 00:01:09.075
+00:00:56.255 --> 00:00:59.007 line:88%
+<v Rowan>trade-off. Small environments can hide</v>
+
+00:00:59.007 --> 00:01:02.048 line:88%
+<v Rowan>production limits and are not a substitute</v>
+
+00:01:02.048 --> 00:01:03.352 line:88%
+<v Rowan>for a canary. When</v>
+
+00:01:03.352 --> 00:01:05.597 line:88%
+<v Rowan>does it fit? The platform has a</v>
+
+00:01:05.597 --> 00:01:06.900 line:88%
+<v Rowan>representative and</v>
+
+00:01:06.900 --> 00:01:09.075 line:88%
 <v Rowan>isolated test scope.</v>
 
-00:01:09.425 --> 00:01:16.279
-<v Rowan>Manual emergency correction with follow-up. Can temporarily restore service quickly. Here's the</v>
+00:01:09.425 --> 00:01:12.852 line:88%
+<v Rowan>Manual emergency correction with follow-up. Can</v>
 
-00:01:16.279 --> 00:01:23.205
-<v Rowan>trade-off. May introduce drift and competing changes. When does it fit? Incident authority and a</v>
+00:01:12.852 --> 00:01:16.279 line:88%
+<v Rowan>temporarily restore service quickly. Here's the</v>
 
-00:01:23.205 --> 00:01:25.875
+00:01:16.279 --> 00:01:19.521 line:88%
+<v Rowan>trade-off. May introduce drift and competing</v>
+
+00:01:19.521 --> 00:01:21.437 line:88%
+<v Rowan>changes. When does it fit?</v>
+
+00:01:21.437 --> 00:01:23.205 line:88%
+<v Rowan>Incident authority and a</v>
+
+00:01:23.205 --> 00:01:25.875 line:88%
 <v Rowan>reconciliation deadline are explicit.</v>
 
-00:01:26.225 --> 00:01:33.388
-<v Rowan>The local capstone Terraform artifact models an Azure-style intent record with a restricted ingress</v>
+00:01:26.225 --> 00:01:29.696 line:88%
+<v Rowan>The local capstone Terraform artifact models an</v>
 
-00:01:33.388 --> 00:01:40.914
-<v Rowan>setting. Its plan shows what would be stored locally. Since it uses no Azure provider or credentials, it</v>
+00:01:29.696 --> 00:01:32.059 line:88%
+<v Rowan>Azure-style intent record with a</v>
 
-00:01:40.914 --> 00:01:44.025
+00:01:32.059 --> 00:01:33.388 line:88%
+<v Rowan>restricted ingress</v>
+
+00:01:33.388 --> 00:01:36.635 line:88%
+<v Rowan>setting. Its plan shows what would be stored</v>
+
+00:01:36.635 --> 00:01:39.586 line:88%
+<v Rowan>locally. Since it uses no Azure provider</v>
+
+00:01:39.586 --> 00:01:40.914 line:88%
+<v Rowan>or credentials, it</v>
+
+00:01:40.914 --> 00:01:44.025 line:88%
 <v Rowan>cannot prove a live Azure rule is enforced.</v>
 
-00:01:44.575 --> 00:01:51.300
-<v Maya>Maya: The plan correctly restricts ingress, but the deployed application evidence still shows a public path.</v>
+00:01:44.575 --> 00:01:47.557 line:88%
+<v Maya>Maya: The plan correctly restricts ingress, but</v>
 
-00:01:51.650 --> 00:01:54.525
+00:01:47.557 --> 00:01:50.031 line:88%
+<v Maya>the deployed application evidence still</v>
+
+00:01:50.031 --> 00:01:51.300 line:88%
+<v Maya>shows a public path.</v>
+
+00:01:51.650 --> 00:01:54.525 line:88%
 <v Maya>Which claim did the plan fail to establish?</v>
 
-00:01:59.025 --> 00:02:06.937
-<v Rowan>Rowan: It recorded intended operations, not the behaviour of every ingress path. Inspect the applied scope and</v>
+00:01:59.025 --> 00:02:02.468 line:88%
+<v Rowan>Rowan: It recorded intended operations, not the</v>
 
-00:02:06.937 --> 00:02:11.700
-<v Rowan>actual network and application paths, then contain and retest.</v>
+00:02:02.468 --> 00:02:05.399 line:88%
+<v Rowan>behaviour of every ingress path. Inspect</v>
 
-00:02:12.050 --> 00:02:16.150
-<v Maya>Maya: What do you do if a verified plan includes an unapproved destroy?</v>
+00:02:05.399 --> 00:02:06.937 line:88%
+<v Rowan>the applied scope and</v>
 
-00:02:16.500 --> 00:02:23.100
-<v Rowan>Rowan: Stop. Inspect the state, scope and contract and resolve the discrepancy before proceeding.</v>
+00:02:06.937 --> 00:02:10.217 line:88%
+<v Rowan>actual network and application paths, then</v>
 
-00:02:23.450 --> 00:02:29.000
-<v Rowan>Infrastructure as code expresses a versioned desired configuration.</v>
+00:02:10.217 --> 00:02:11.700 line:88%
+<v Rowan>contain and retest.</v>
 
-00:02:29.350 --> 00:02:35.871
-<v Maya>Maya: Explain desired state, plan evidence, exact approval, application evidence and the change you would</v>
+00:02:12.050 --> 00:02:14.861 line:88%
+<v Maya>Maya: What do you do if a verified plan includes</v>
 
-00:02:35.871 --> 00:02:36.200
+00:02:14.861 --> 00:02:16.150 line:88%
+<v Maya>an unapproved destroy?</v>
+
+00:02:16.500 --> 00:02:19.348 line:88%
+<v Rowan>Rowan: Stop. Inspect the state, scope and</v>
+
+00:02:19.348 --> 00:02:21.849 line:88%
+<v Rowan>contract and resolve the discrepancy</v>
+
+00:02:21.849 --> 00:02:23.100 line:88%
+<v Rowan>before proceeding.</v>
+
+00:02:23.450 --> 00:02:27.150 line:88%
+<v Rowan>Infrastructure as code expresses a versioned</v>
+
+00:02:27.150 --> 00:02:29.000 line:88%
+<v Rowan>desired configuration.</v>
+
+00:02:29.350 --> 00:02:32.072 line:88%
+<v Maya>Maya: Explain desired state, plan evidence,</v>
+
+00:02:32.072 --> 00:02:34.605 line:88%
+<v Maya>exact approval, application evidence and</v>
+
+00:02:34.605 --> 00:02:35.871 line:88%
+<v Maya>the change you would</v>
+
+00:02:35.871 --> 00:02:36.200 line:88%
 <v Maya>stop.</v>

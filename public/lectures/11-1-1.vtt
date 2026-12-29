@@ -1,82 +1,172 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.925
-<v Maya>Maya: Describe the result from requirements through go-live, handover and normal operation.</v>
+00:00:00.000 --> 00:00:02.831 line:88%
+<v Maya>Maya: Describe the result from requirements</v>
 
-00:00:06.275 --> 00:00:14.070
-<v Rowan>Rowan: A released architecture creates a new operating responsibility. A diagram and a change record are only</v>
+00:00:02.831 --> 00:00:05.925 line:88%
+<v Maya>through go-live, handover and normal operation.</v>
 
-00:00:14.070 --> 00:00:15.675
+00:00:06.275 --> 00:00:09.480 line:88%
+<v Rowan>Rowan: A released architecture creates a new</v>
+
+00:00:09.480 --> 00:00:12.467 line:88%
+<v Rowan>operating responsibility. A diagram and a</v>
+
+00:00:12.467 --> 00:00:14.070 line:88%
+<v Rowan>change record are only</v>
+
+00:00:14.070 --> 00:00:15.675 line:88%
 <v Rowan>part of its handover.</v>
 
-00:00:16.025 --> 00:00:23.173
-<v Rowan>Operational acceptance. A decision by the service owner that the workload can be monitored, supported</v>
+00:00:16.025 --> 00:00:18.985 line:88%
+<v Rowan>Operational acceptance. A decision by the</v>
 
-00:00:23.173 --> 00:00:25.650
+00:00:18.985 --> 00:00:21.729 line:88%
+<v Rowan>service owner that the workload can be</v>
+
+00:00:21.729 --> 00:00:23.173 line:88%
+<v Rowan>monitored, supported</v>
+
+00:00:23.173 --> 00:00:25.650 line:88%
 <v Rowan>and recovered within stated limits.</v>
 
-00:00:26.000 --> 00:00:33.525
-<v Rowan>Alder validates branch lookup in a pilot, rehearses a data recovery before promotion and decides whether</v>
+00:00:26.000 --> 00:00:29.025 line:88%
+<v Rowan>Alder validates branch lookup in a pilot,</v>
 
-00:00:33.525 --> 00:00:40.978
-<v Rowan>normal operations can receive the service. After accepting new writes, changing the endpoint back could</v>
+00:00:29.025 --> 00:00:32.123 line:88%
+<v Rowan>rehearses a data recovery before promotion</v>
 
-00:00:40.978 --> 00:00:43.800
+00:00:32.123 --> 00:00:33.525 line:88%
+<v Rowan>and decides whether</v>
+
+00:00:33.525 --> 00:00:37.067 line:88%
+<v Rowan>normal operations can receive the service. After</v>
+
+00:00:37.067 --> 00:00:39.576 line:88%
+<v Rowan>accepting new writes, changing the</v>
+
+00:00:39.576 --> 00:00:40.978 line:88%
+<v Rowan>endpoint back could</v>
+
+00:00:40.978 --> 00:00:43.800 line:88%
 <v Rowan>strand records, so reconciliation takes</v>
 
-00:00:43.800 --> 00:00:47.150
+00:00:43.800 --> 00:00:47.150 line:88%
 <v Rowan>precedence over simple route reversal.</v>
 
-00:00:47.500 --> 00:00:50.225
+00:00:47.500 --> 00:00:50.225 line:88%
 <v Maya>Maya: How would you show delivery added value?</v>
 
-00:00:50.575 --> 00:00:58.026
-<v Rowan>Rowan: Small waves. Exposes errors against real traffic while bounding affected users. Here's the trade-off.</v>
+00:00:50.575 --> 00:00:53.879 line:88%
+<v Rowan>Rowan: Small waves. Exposes errors against real</v>
 
-00:00:58.026 --> 00:01:05.698
-<v Rowan>Parallel environments and carefully scoped routing add work. When does it fit? Signals can independently</v>
+00:00:53.879 --> 00:00:56.550 line:88%
+<v Rowan>traffic while bounding affected users.</v>
 
-00:01:05.698 --> 00:01:07.100
+00:00:56.550 --> 00:00:58.026 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:00:58.026 --> 00:01:01.185 line:88%
+<v Rowan>Parallel environments and carefully scoped</v>
+
+00:01:01.185 --> 00:01:03.818 line:88%
+<v Rowan>routing add work. When does it fit?</v>
+
+00:01:03.818 --> 00:01:05.698 line:88%
+<v Rowan>Signals can independently</v>
+
+00:01:05.698 --> 00:01:07.100 line:88%
 <v Rowan>identify the pilot.</v>
 
-00:01:07.450 --> 00:01:14.613
-<v Rowan>One scheduled switch. Simplifies short-lived dependencies and avoids a long overlap. Here's the</v>
+00:01:07.450 --> 00:01:10.839 line:88%
+<v Rowan>One scheduled switch. Simplifies short-lived</v>
 
-00:01:14.613 --> 00:01:22.078
-<v Rowan>trade-off. Concentrates risk and requires a stronger rehearsal and fallback. When does it fit? Dual</v>
+00:01:10.839 --> 00:01:13.150 line:88%
+<v Rowan>dependencies and avoids a long</v>
 
-00:01:22.078 --> 00:01:26.300
-<v Rowan>operation is impossible or introduces greater data risk.</v>
+00:01:13.150 --> 00:01:14.613 line:88%
+<v Rowan>overlap. Here's the</v>
 
-00:01:26.650 --> 00:01:34.433
-<v Rowan>The incident team accepts the service after one staff lookup, an expected denial to a restricted record,</v>
+00:01:14.613 --> 00:01:17.922 line:88%
+<v Rowan>trade-off. Concentrates risk and requires a</v>
 
-00:01:34.433 --> 00:01:37.800
+00:01:17.922 --> 00:01:20.385 line:88%
+<v Rowan>stronger rehearsal and fallback.</v>
+
+00:01:20.385 --> 00:01:22.078 line:88%
+<v Rowan>When does it fit? Dual</v>
+
+00:01:22.078 --> 00:01:24.918 line:88%
+<v Rowan>operation is impossible or introduces</v>
+
+00:01:24.918 --> 00:01:26.300 line:88%
+<v Rowan>greater data risk.</v>
+
+00:01:26.650 --> 00:01:30.236 line:88%
+<v Rowan>The incident team accepts the service after one</v>
+
+00:01:30.236 --> 00:01:33.059 line:88%
+<v Rowan>staff lookup, an expected denial to a</v>
+
+00:01:33.059 --> 00:01:34.433 line:88%
+<v Rowan>restricted record,</v>
+
+00:01:34.433 --> 00:01:37.800 line:88%
 <v Rowan>a recovery check and a verified paging event.</v>
 
-00:01:38.350 --> 00:01:43.750
-<v Maya>Maya: The release meets a synthetic responsiveness target but the paging receiver failed.</v>
+00:01:38.350 --> 00:01:40.522 line:88%
+<v Maya>Maya: The release meets a synthetic</v>
 
-00:01:44.100 --> 00:01:46.050
+00:01:40.522 --> 00:01:42.322 line:88%
+<v Maya>responsiveness target but the</v>
+
+00:01:42.322 --> 00:01:43.750 line:88%
+<v Maya>paging receiver failed.</v>
+
+00:01:44.100 --> 00:01:46.050 line:88%
 <v Maya>Do wider waves start?</v>
 
-00:01:50.550 --> 00:01:57.650
-<v Rowan>Rowan: Stop at the operational gate, contain at pilot scope, repair and test paging, then seek acceptance.</v>
+00:01:50.550 --> 00:01:53.759 line:88%
+<v Rowan>Rowan: Stop at the operational gate, contain at</v>
 
-00:01:58.000 --> 00:02:03.025
-<v Maya>Maya: The pilot is too quiet to establish traffic health. What is the corrective step?</v>
+00:01:53.759 --> 00:01:56.216 line:88%
+<v Rowan>pilot scope, repair and test paging,</v>
 
-00:02:03.375 --> 00:02:11.113
-<v Rowan>Rowan: Add safe representative synthetic probes, observe enough real traffic if valid, or keep the decision</v>
+00:01:56.216 --> 00:01:57.650 line:88%
+<v Rowan>then seek acceptance.</v>
 
-00:02:11.113 --> 00:02:11.500
+00:01:58.000 --> 00:02:00.424 line:88%
+<v Maya>Maya: The pilot is too quiet to establish</v>
+
+00:02:00.424 --> 00:02:03.025 line:88%
+<v Maya>traffic health. What is the corrective step?</v>
+
+00:02:03.375 --> 00:02:06.912 line:88%
+<v Rowan>Rowan: Add safe representative synthetic probes,</v>
+
+00:02:06.912 --> 00:02:09.639 line:88%
+<v Rowan>observe enough real traffic if valid,</v>
+
+00:02:09.639 --> 00:02:11.113 line:88%
+<v Rowan>or keep the decision</v>
+
+00:02:11.113 --> 00:02:11.500 line:88%
 <v Rowan>held.</v>
 
-00:02:11.850 --> 00:02:18.025
-<v Rowan>Trace acceptance back to a customer-visible transaction and recovery objective.</v>
+00:02:11.850 --> 00:02:15.254 line:88%
+<v Rowan>Trace acceptance back to a customer-visible</v>
 
-00:02:18.375 --> 00:02:24.909
-<v Maya>Maya: Explain the lifecycle, de-risking choice, contradictory evidence, and signed transfer of ownership in</v>
+00:02:15.254 --> 00:02:18.025 line:88%
+<v Rowan>transaction and recovery objective.</v>
 
-00:02:24.909 --> 00:02:25.750
+00:02:18.375 --> 00:02:21.300 line:88%
+<v Maya>Maya: Explain the lifecycle, de-risking choice,</v>
+
+00:02:21.300 --> 00:02:23.416 line:88%
+<v Maya>contradictory evidence, and signed</v>
+
+00:02:23.416 --> 00:02:24.909 line:88%
+<v Maya>transfer of ownership in</v>
+
+00:02:24.909 --> 00:02:25.750 line:88%
 <v Maya>four minutes.</v>

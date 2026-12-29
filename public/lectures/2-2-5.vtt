@@ -1,115 +1,253 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.721
-<v Maya>Maya: Write a rule teams can verify, run and update.</v>
+00:00:00.000 --> 00:00:01.494 line:88%
+<v Maya>Maya: Write a rule teams can</v>
 
-00:00:03.071 --> 00:00:08.967
-<v Rowan>Rowan: A vague rule such as 'central logs must be available quickly' sends investigators to different clocks</v>
+00:00:01.494 --> 00:00:02.721 line:88%
+<v Maya>verify, run and update.</v>
 
-00:00:08.967 --> 00:00:14.338
-<v Rowan>and different counts. Clear scope and sample conditions make compliance evidence comparable.</v>
+00:00:03.071 --> 00:00:05.629 line:88%
+<v Rowan>Rowan: A vague rule such as 'central logs must</v>
 
-00:00:14.688 --> 00:00:19.640
-<v Rowan>Normative requirement. A statement of what applies and what must be satisfied.</v>
+00:00:05.629 --> 00:00:07.910 line:88%
+<v Rowan>be available quickly' sends investigators</v>
 
-00:00:19.990 --> 00:00:26.021
-<v Rowan>Name the intended outcome, scope and measurable threshold. Publish a recommended implementation and a</v>
+00:00:07.910 --> 00:00:08.967 line:88%
+<v Rowan>to different clocks</v>
 
-00:00:26.021 --> 00:00:31.755
-<v Rowan>passing and failing fixture. Define the evidence and exceptions process. For measurements across</v>
+00:00:08.967 --> 00:00:11.564 line:88%
+<v Rowan>and different counts. Clear scope and sample</v>
 
-00:00:31.755 --> 00:00:34.979
-<v Rowan>systems, use synchronized timestamps or one consistent</v>
+00:00:11.564 --> 00:00:14.338 line:88%
+<v Rowan>conditions make compliance evidence comparable.</v>
 
-00:00:34.979 --> 00:00:36.214
+00:00:14.688 --> 00:00:17.389 line:88%
+<v Rowan>Normative requirement. A statement of what</v>
+
+00:00:17.389 --> 00:00:19.640 line:88%
+<v Rowan>applies and what must be satisfied.</v>
+
+00:00:19.990 --> 00:00:22.853 line:88%
+<v Rowan>Name the intended outcome, scope and measurable</v>
+
+00:00:22.853 --> 00:00:24.803 line:88%
+<v Rowan>threshold. Publish a recommended</v>
+
+00:00:24.803 --> 00:00:26.021 line:88%
+<v Rowan>implementation and a</v>
+
+00:00:26.021 --> 00:00:28.918 line:88%
+<v Rowan>passing and failing fixture. Define the evidence</v>
+
+00:00:28.918 --> 00:00:31.755 line:88%
+<v Rowan>and exceptions process. For measurements across</v>
+
+00:00:31.755 --> 00:00:33.276 line:88%
+<v Rowan>systems, use synchronized</v>
+
+00:00:33.276 --> 00:00:34.979 line:88%
+<v Rowan>timestamps or one consistent</v>
+
+00:00:34.979 --> 00:00:36.214 line:88%
 <v Rowan>observer clock.</v>
 
-00:00:36.564 --> 00:00:42.903
-<v Rowan>Test the rule with actual implementers, then version and publish it with an owner and next review date.</v>
+00:00:36.564 --> 00:00:39.326 line:88%
+<v Rowan>Test the rule with actual implementers, then</v>
 
-00:00:42.903 --> 00:00:49.058
-<v Rowan>During a change, inventory consumers, define the transition window, measure migration and retire the</v>
+00:00:39.326 --> 00:00:41.585 line:88%
+<v Rowan>version and publish it with an owner</v>
 
-00:00:49.058 --> 00:00:50.597
+00:00:41.585 --> 00:00:42.903 line:88%
+<v Rowan>and next review date.</v>
+
+00:00:42.903 --> 00:00:45.918 line:88%
+<v Rowan>During a change, inventory consumers, define the</v>
+
+00:00:45.918 --> 00:00:47.551 line:88%
+<v Rowan>transition window, measure</v>
+
+00:00:47.551 --> 00:00:49.058 line:88%
+<v Rowan>migration and retire the</v>
+
+00:00:49.058 --> 00:00:50.597 line:88%
 <v Rowan>prior rule with evidence.</v>
 
-00:00:50.947 --> 00:00:53.334
-<v Maya>Maya: Design a version-upgrade plan for the rule.</v>
+00:00:50.947 --> 00:00:52.439 line:88%
+<v Maya>Maya: Design a version-upgrade</v>
 
-00:00:53.684 --> 00:00:59.792
-<v Rowan>Rowan: Outcome-based rule. Allows different implementations with comparable evidence. Here's the trade-off.</v>
+00:00:52.439 --> 00:00:53.334 line:88%
+<v Maya>plan for the rule.</v>
 
-00:00:59.792 --> 00:01:05.717
-<v Rowan>Requires a careful definition of measurement and scope. When does it fit? Teams can meet the same</v>
+00:00:53.684 --> 00:00:56.186 line:88%
+<v Rowan>Rowan: Outcome-based rule. Allows different</v>
 
-00:01:05.717 --> 00:01:07.000
+00:00:56.186 --> 00:00:58.571 line:88%
+<v Rowan>implementations with comparable evidence.</v>
+
+00:00:58.571 --> 00:00:59.792 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:00:59.792 --> 00:01:02.755 line:88%
+<v Rowan>Requires a careful definition of measurement and</v>
+
+00:01:02.755 --> 00:01:05.717 line:88%
+<v Rowan>scope. When does it fit? Teams can meet the same</v>
+
+00:01:05.717 --> 00:01:07.000 line:88%
 <v Rowan>outcome several ways.</v>
 
-00:01:07.350 --> 00:01:13.758
-<v Rowan>Prescribed implementation. Reduces variation and accelerates support. Here's the trade-off. Can block</v>
+00:01:07.350 --> 00:01:10.457 line:88%
+<v Rowan>Prescribed implementation. Reduces variation and</v>
 
-00:01:13.758 --> 00:01:19.406
-<v Rowan>legitimate alternatives and cause exceptions. When does it fit? The platform supports one</v>
+00:01:10.457 --> 00:01:12.464 line:88%
+<v Rowan>accelerates support. Here's the</v>
 
-00:01:19.406 --> 00:01:21.055
+00:01:12.464 --> 00:01:13.758 line:88%
+<v Rowan>trade-off. Can block</v>
+
+00:01:13.758 --> 00:01:16.646 line:88%
+<v Rowan>legitimate alternatives and cause exceptions.</v>
+
+00:01:16.646 --> 00:01:19.406 line:88%
+<v Rowan>When does it fit? The platform supports one</v>
+
+00:01:19.406 --> 00:01:21.055 line:88%
 <v Rowan>well-understood safe path.</v>
 
-00:01:21.405 --> 00:01:28.368
-<v Rowan>Alder issues v1 of a release standard for new production intake paths. Under normal pilot conditions, at</v>
+00:01:21.405 --> 00:01:24.477 line:88%
+<v Rowan>Alder issues v1 of a release standard for new</v>
 
-00:01:28.368 --> 00:01:35.062
-<v Rowan>least 99 of 100 unique generated events must be searchable within five minutes of source emission. A</v>
+00:01:24.477 --> 00:01:27.002 line:88%
+<v Rowan>production intake paths. Under normal</v>
 
-00:01:35.062 --> 00:01:38.343
-<v Rowan>10-minute outage rehearsal must alert the correct</v>
+00:01:27.002 --> 00:01:28.368 line:88%
+<v Rowan>pilot conditions, at</v>
 
-00:01:38.343 --> 00:01:45.332
-<v Rowan>on-call queue within ten minutes of interruption and show that all 100 expected probe IDs are searchable</v>
+00:01:28.368 --> 00:01:31.578 line:88%
+<v Rowan>least 99 of 100 unique generated events must be</v>
 
-00:01:45.332 --> 00:01:51.986
-<v Rowan>within 15 minutes of restoring connectivity, with no retained duplicate or unexpected IDs. Platform</v>
+00:01:31.578 --> 00:01:33.833 line:88%
+<v Rowan>searchable within five minutes of</v>
 
-00:01:51.986 --> 00:01:55.145
+00:01:33.833 --> 00:01:35.062 line:88%
+<v Rowan>source emission. A</v>
+
+00:01:35.062 --> 00:01:36.839 line:88%
+<v Rowan>10-minute outage rehearsal</v>
+
+00:01:36.839 --> 00:01:38.343 line:88%
+<v Rowan>must alert the correct</v>
+
+00:01:38.343 --> 00:01:41.632 line:88%
+<v Rowan>on-call queue within ten minutes of interruption</v>
+
+00:01:41.632 --> 00:01:44.099 line:88%
+<v Rowan>and show that all 100 expected probe</v>
+
+00:01:44.099 --> 00:01:45.332 line:88%
+<v Rowan>IDs are searchable</v>
+
+00:01:45.332 --> 00:01:48.350 line:88%
+<v Rowan>within 15 minutes of restoring connectivity,</v>
+
+00:01:48.350 --> 00:01:50.340 line:88%
+<v Rowan>with no retained duplicate or</v>
+
+00:01:50.340 --> 00:01:51.986 line:88%
+<v Rowan>unexpected IDs. Platform</v>
+
+00:01:51.986 --> 00:01:55.145 line:88%
 <v Rowan>reliability maintains the probe and reviews the</v>
 
-00:01:55.145 --> 00:01:56.424
+00:01:55.145 --> 00:01:56.424 line:88%
 <v Rowan>standard quarterly.</v>
 
-00:01:56.974 --> 00:02:02.811
-<v Maya>Maya: A standards update reduces the delay threshold, but teams get the rule in chat, the probe still uses the</v>
+00:01:56.974 --> 00:01:59.244 line:88%
+<v Maya>Maya: A standards update reduces the delay</v>
 
-00:02:02.811 --> 00:02:05.898
-<v Maya>old threshold and nobody knows when enforcement begins.</v>
+00:01:59.244 --> 00:02:01.730 line:88%
+<v Maya>threshold, but teams get the rule in chat, the</v>
 
-00:02:06.248 --> 00:02:10.208
-<v Maya>What would you fix before counting a release as compliant with the new standard?</v>
+00:02:01.730 --> 00:02:02.811 line:88%
+<v Maya>probe still uses the</v>
 
-00:02:14.708 --> 00:02:20.828
-<v Rowan>Rowan: Publish the versioned rule and effective date, update the probe and tests, communicate the migration</v>
+00:02:02.811 --> 00:02:04.812 line:88%
+<v Maya>old threshold and nobody knows when</v>
 
-00:02:20.828 --> 00:02:27.132
-<v Rowan>window, and identify the version in recorded evidence. Route any eligible variance through its explicit</v>
+00:02:04.812 --> 00:02:05.898 line:88%
+<v Maya>enforcement begins.</v>
 
-00:02:27.132 --> 00:02:27.622
+00:02:06.248 --> 00:02:08.604 line:88%
+<v Maya>What would you fix before counting a release as</v>
+
+00:02:08.604 --> 00:02:10.208 line:88%
+<v Maya>compliant with the new standard?</v>
+
+00:02:14.708 --> 00:02:17.448 line:88%
+<v Rowan>Rowan: Publish the versioned rule and effective</v>
+
+00:02:17.448 --> 00:02:19.371 line:88%
+<v Rowan>date, update the probe and tests,</v>
+
+00:02:19.371 --> 00:02:20.828 line:88%
+<v Rowan>communicate the migration</v>
+
+00:02:20.828 --> 00:02:23.574 line:88%
+<v Rowan>window, and identify the version in recorded</v>
+
+00:02:23.574 --> 00:02:25.884 line:88%
+<v Rowan>evidence. Route any eligible variance</v>
+
+00:02:25.884 --> 00:02:27.132 line:88%
+<v Rowan>through its explicit</v>
+
+00:02:27.132 --> 00:02:27.622 line:88%
 <v Rowan>process.</v>
 
-00:02:27.972 --> 00:02:33.468
-<v Maya>Maya: A newer probe test causes many exceptions for the same supported client. What do you investigate?</v>
+00:02:27.972 --> 00:02:30.529 line:88%
+<v Maya>Maya: A newer probe test causes many exceptions</v>
 
-00:02:33.818 --> 00:02:39.696
-<v Rowan>Rowan: Check the fixture and rollout version, review actual risk and affected populations, and compare the</v>
+00:02:30.529 --> 00:02:32.434 line:88%
+<v Maya>for the same supported client. What</v>
 
-00:02:39.696 --> 00:02:45.811
-<v Rowan>supported client behavior with the standard. Decide whether to improve the supported path or revise the</v>
+00:02:32.434 --> 00:02:33.468 line:88%
+<v Maya>do you investigate?</v>
 
-00:02:45.811 --> 00:02:46.879
+00:02:33.818 --> 00:02:36.361 line:88%
+<v Rowan>Rowan: Check the fixture and rollout version,</v>
+
+00:02:36.361 --> 00:02:38.113 line:88%
+<v Rowan>review actual risk and affected</v>
+
+00:02:38.113 --> 00:02:39.696 line:88%
+<v Rowan>populations, and compare the</v>
+
+00:02:39.696 --> 00:02:42.360 line:88%
+<v Rowan>supported client behavior with the standard.</v>
+
+00:02:42.360 --> 00:02:44.721 line:88%
+<v Rowan>Decide whether to improve the supported</v>
+
+00:02:44.721 --> 00:02:45.811 line:88%
+<v Rowan>path or revise the</v>
+
+00:02:45.811 --> 00:02:46.879 line:88%
 <v Rowan>rule deliberately.</v>
 
-00:02:47.229 --> 00:02:51.567
-<v Rowan>A usable standard states a measurable requirement for a defined scope.</v>
+00:02:47.229 --> 00:02:49.555 line:88%
+<v Rowan>A usable standard states a measurable</v>
 
-00:02:51.917 --> 00:02:57.354
-<v Maya>Maya: Replace a vague rule with an observable requirement, then describe ownership from first draft through</v>
+00:02:49.555 --> 00:02:51.567 line:88%
+<v Rowan>requirement for a defined scope.</v>
 
-00:02:57.354 --> 00:02:58.000
+00:02:51.917 --> 00:02:54.247 line:88%
+<v Maya>Maya: Replace a vague rule with an observable</v>
+
+00:02:54.247 --> 00:02:56.370 line:88%
+<v Maya>requirement, then describe ownership from</v>
+
+00:02:56.370 --> 00:02:57.354 line:88%
+<v Maya>first draft through</v>
+
+00:02:57.354 --> 00:02:58.000 line:88%
 <v Maya>deprecation.</v>

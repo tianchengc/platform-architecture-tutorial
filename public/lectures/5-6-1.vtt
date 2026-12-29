@@ -1,88 +1,193 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.690
-<v Maya>Maya: Use real local Terraform for a small declarative slice and a separate runnable harness for modeling</v>
+00:00:00.000 --> 00:00:02.728 line:88%
+<v Maya>Maya: Use real local Terraform for a small</v>
 
-00:00:06.690 --> 00:00:08.650
+00:00:02.728 --> 00:00:05.391 line:88%
+<v Maya>declarative slice and a separate runnable</v>
+
+00:00:05.391 --> 00:00:06.690 line:88%
+<v Maya>harness for modeling</v>
+
+00:00:06.690 --> 00:00:08.650 line:88%
 <v Maya>approval, drift and recovery.</v>
 
-00:00:09.000 --> 00:00:16.075
-<v Rowan>Rowan: The exercise works through release control while keeping all execution out of real cloud systems.</v>
+00:00:09.000 --> 00:00:11.844 line:88%
+<v Rowan>Rowan: The exercise works through release</v>
 
-00:00:16.425 --> 00:00:24.385
-<v Rowan>Landing-zone slice. A narrow repeatable infrastructure capability with explicit security and ownership</v>
+00:00:11.844 --> 00:00:14.757 line:88%
+<v Rowan>control while keeping all execution out of</v>
 
-00:00:24.385 --> 00:00:25.400
+00:00:14.757 --> 00:00:16.075 line:88%
+<v Rowan>real cloud systems.</v>
+
+00:00:16.425 --> 00:00:19.530 line:88%
+<v Rowan>Landing-zone slice. A narrow repeatable</v>
+
+00:00:19.530 --> 00:00:22.634 line:88%
+<v Rowan>infrastructure capability with explicit</v>
+
+00:00:22.634 --> 00:00:24.385 line:88%
+<v Rowan>security and ownership</v>
+
+00:00:24.385 --> 00:00:25.400 line:88%
 <v Rowan>requirements.</v>
 
-00:00:25.750 --> 00:00:34.200
-<v Rowan>The HCL uses the built-in terraform_data resource. It reads the JSON model and enforces explicit privacy</v>
+00:00:25.750 --> 00:00:29.064 line:88%
+<v Rowan>The HCL uses the built-in terraform_data</v>
 
-00:00:34.200 --> 00:00:42.406
-<v Rowan>and expected namespace linkage. Initialize, validate, save a plan and feed its JSON to the Node gate.</v>
+00:00:29.064 --> 00:00:32.129 line:88%
+<v Rowan>resource. It reads the JSON model and</v>
 
-00:00:42.406 --> 00:00:45.900
+00:00:32.129 --> 00:00:34.200 line:88%
+<v Rowan>enforces explicit privacy</v>
+
+00:00:34.200 --> 00:00:37.764 line:88%
+<v Rowan>and expected namespace linkage. Initialize,</v>
+
+00:00:37.764 --> 00:00:40.583 line:88%
+<v Rowan>validate, save a plan and feed its</v>
+
+00:00:40.583 --> 00:00:42.406 line:88%
+<v Rowan>JSON to the Node gate.</v>
+
+00:00:42.406 --> 00:00:45.900 line:88%
 <v Rowan>Optionally apply the approved plan to local</v>
 
-00:00:45.900 --> 00:00:47.175
+00:00:45.900 --> 00:00:47.175 line:88%
 <v Rowan>state.</v>
 
-00:00:47.525 --> 00:00:55.368
-<v Rowan>Separate fixtures model an observed private link, preserving a distinction between desired configuration</v>
+00:00:47.525 --> 00:00:50.831 line:88%
+<v Rowan>Separate fixtures model an observed private</v>
 
-00:00:55.368 --> 00:00:56.725
+00:00:50.831 --> 00:00:53.753 line:88%
+<v Rowan>link, preserving a distinction between</v>
+
+00:00:53.753 --> 00:00:55.368 line:88%
+<v Rowan>desired configuration</v>
+
+00:00:55.368 --> 00:00:56.725 line:88%
 <v Rowan>and runtime drift.</v>
 
-00:00:57.075 --> 00:01:00.425
-<v Maya>Maya: How would you test a real Azure equivalent safely?</v>
+00:00:57.075 --> 00:00:59.329 line:88%
+<v Maya>Maya: How would you test a real Azure</v>
 
-00:01:00.775 --> 00:01:08.193
-<v Rowan>Rowan: Local Terraform with a built-in resource. Exercises real validation, planning and state without Azure</v>
+00:00:59.329 --> 00:01:00.425 line:88%
+<v Maya>equivalent safely?</v>
 
-00:01:08.193 --> 00:01:15.831
-<v Rowan>credentials. Here's the trade-off. Service policy and networking outcomes are modeled. When does it fit?</v>
+00:01:00.775 --> 00:01:04.134 line:88%
+<v Rowan>Rowan: Local Terraform with a built-in resource.</v>
 
-00:01:15.831 --> 00:01:18.475
+00:01:04.134 --> 00:01:06.863 line:88%
+<v Rowan>Exercises real validation, planning and</v>
+
+00:01:06.863 --> 00:01:08.193 line:88%
+<v Rowan>state without Azure</v>
+
+00:01:08.193 --> 00:01:11.338 line:88%
+<v Rowan>credentials. Here's the trade-off. Service</v>
+
+00:01:11.338 --> 00:01:13.884 line:88%
+<v Rowan>policy and networking outcomes are</v>
+
+00:01:13.884 --> 00:01:15.831 line:88%
+<v Rowan>modeled. When does it fit?</v>
+
+00:01:15.831 --> 00:01:18.475 line:88%
 <v Rowan>For safe release reasoning practice.</v>
 
-00:01:18.825 --> 00:01:26.388
-<v Rowan>Approved cloud staging slice. Exercises provider code and real service behaviour. Here's the trade-off.</v>
+00:01:18.825 --> 00:01:22.419 line:88%
+<v Rowan>Approved cloud staging slice. Exercises provider</v>
 
-00:01:26.388 --> 00:01:33.805
-<v Rowan>Needs credentials, approval, spend control and teardown. When does it fit? When validating the actual</v>
+00:01:22.419 --> 00:01:24.816 line:88%
+<v Rowan>code and real service behaviour.</v>
 
-00:01:33.805 --> 00:01:35.200
+00:01:24.816 --> 00:01:26.388 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:26.388 --> 00:01:29.834 line:88%
+<v Rowan>Needs credentials, approval, spend control and</v>
+
+00:01:29.834 --> 00:01:32.232 line:88%
+<v Rowan>teardown. When does it fit? When</v>
+
+00:01:32.232 --> 00:01:33.805 line:88%
+<v Rowan>validating the actual</v>
+
+00:01:33.805 --> 00:01:35.200 line:88%
 <v Rowan>Azure architecture.</v>
 
-00:01:35.550 --> 00:01:42.340
-<v Rowan>Alder declares a private namespace linked to the expected network with public access explicitly</v>
+00:01:35.550 --> 00:01:39.017 line:88%
+<v Rowan>Alder declares a private namespace linked to the</v>
 
-00:01:42.340 --> 00:01:49.702
-<v Rowan>disabled. The plan matches. A runtime fixture later has a different link and missing answer, so the lab</v>
+00:01:39.017 --> 00:01:42.340 line:88%
+<v Rowan>expected network with public access explicitly</v>
 
-00:01:49.702 --> 00:01:52.775
+00:01:42.340 --> 00:01:45.620 line:88%
+<v Rowan>disabled. The plan matches. A runtime fixture</v>
+
+00:01:45.620 --> 00:01:48.390 line:88%
+<v Rowan>later has a different link and missing</v>
+
+00:01:48.390 --> 00:01:49.702 line:88%
+<v Rowan>answer, so the lab</v>
+
+00:01:49.702 --> 00:01:52.775 line:88%
 <v Rowan>detects a drift symptom despite valid code.</v>
 
-00:01:53.325 --> 00:01:57.950
-<v Maya>Maya: A passing local plan is cited as proof that Azure DNS works.</v>
+00:01:53.325 --> 00:01:56.456 line:88%
+<v Maya>Maya: A passing local plan is cited as proof</v>
 
-00:01:58.300 --> 00:02:04.446
-<v Maya>What would you do? Record precisely what Terraform and the Node fixture exercised, and describe a</v>
+00:01:56.456 --> 00:01:57.950 line:88%
+<v Maya>that Azure DNS works.</v>
 
-00:02:04.446 --> 00:02:07.550
-<v Maya>separately authorized future private-source test.</v>
+00:01:58.300 --> 00:02:00.604 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:12.050 --> 00:02:17.800
-<v Rowan>Rowan: The release notes carry useful local proof without claiming a cloud deployment.</v>
+00:02:00.604 --> 00:02:01.682 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:18.150 --> 00:02:21.975
-<v Maya>Maya: Should a malformed or unsupported JSON plan pass?</v>
+00:02:06.182 --> 00:02:08.956 line:88%
+<v Rowan>Rowan: Record precisely what Terraform and the</v>
 
-00:02:22.325 --> 00:02:29.400
-<v Rowan>Rowan: Hold and inspect the format, intended object and lifecycle actions before relying on the plan.</v>
+00:02:08.956 --> 00:02:11.248 line:88%
+<v Rowan>Node fixture exercised, and describe a</v>
 
-00:02:29.750 --> 00:02:33.325
+00:02:11.248 --> 00:02:12.514 line:88%
+<v Rowan>separately authorized</v>
+
+00:02:12.514 --> 00:02:14.224 line:88%
+<v Rowan>future private-source test.</v>
+
+00:02:14.574 --> 00:02:17.670 line:88%
+<v Rowan>The release notes carry useful local proof</v>
+
+00:02:17.670 --> 00:02:20.324 line:88%
+<v Rowan>without claiming a cloud deployment.</v>
+
+00:02:20.674 --> 00:02:22.587 line:88%
+<v Maya>Maya: Should a malformed or</v>
+
+00:02:22.587 --> 00:02:24.499 line:88%
+<v Maya>unsupported JSON plan pass?</v>
+
+00:02:24.849 --> 00:02:27.994 line:88%
+<v Rowan>Rowan: Hold and inspect the format, intended</v>
+
+00:02:27.994 --> 00:02:30.495 line:88%
+<v Rowan>object and lifecycle actions before</v>
+
+00:02:30.495 --> 00:02:31.924 line:88%
+<v Rowan>relying on the plan.</v>
+
+00:02:32.274 --> 00:02:35.849 line:88%
 <v Rowan>Declare and validate a private workload shape.</v>
 
-00:02:33.675 --> 00:02:40.475
-<v Maya>Maya: Explain the difference between declared intent, the actual preview, state and attached runtime evidence.</v>
+00:02:36.199 --> 00:02:39.032 line:88%
+<v Maya>Maya: Explain the difference between declared</v>
+
+00:02:39.032 --> 00:02:41.362 line:88%
+<v Maya>intent, the actual preview, state and</v>
+
+00:02:41.362 --> 00:02:42.999 line:88%
+<v Maya>attached runtime evidence.</v>

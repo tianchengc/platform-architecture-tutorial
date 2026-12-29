@@ -1,94 +1,208 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.300
-<v Maya>Maya: Make placement decisions against consequences, not slogans.</v>
+00:00:00.000 --> 00:00:02.553 line:88%
+<v Maya>Maya: Make placement decisions against</v>
 
-00:00:04.650 --> 00:00:12.371
-<v Rowan>Rowan: A well-run hybrid estate can intentionally keep selected components on-premises. A change from a file</v>
+00:00:02.553 --> 00:00:04.300 line:88%
+<v Maya>consequences, not slogans.</v>
 
-00:00:12.371 --> 00:00:17.875
-<v Rowan>share to an object API may be valuable and still belong in a later wave.</v>
+00:00:04.650 --> 00:00:07.199 line:88%
+<v Rowan>Rowan: A well-run hybrid estate can</v>
 
-00:00:18.225 --> 00:00:24.700
-<v Rowan>Rehost. Move a workload to another host environment with minimal application change.</v>
+00:00:07.199 --> 00:00:09.967 line:88%
+<v Rowan>intentionally keep selected components</v>
 
-00:00:25.050 --> 00:00:33.022
-<v Rowan>Classify data and verify the allowed locations with the accountable owner. Include backup, replication,</v>
+00:00:09.967 --> 00:00:12.371 line:88%
+<v Rowan>on-premises. A change from a file</v>
 
-00:00:33.022 --> 00:00:40.840
-<v Rowan>caches, diagnostics and support access in the analysis where applicable. Compare latency to consumers</v>
+00:00:12.371 --> 00:00:16.092 line:88%
+<v Rowan>share to an object API may be valuable and still</v>
 
-00:00:40.840 --> 00:00:44.400
+00:00:16.092 --> 00:00:17.875 line:88%
+<v Rowan>belong in a later wave.</v>
+
+00:00:18.225 --> 00:00:21.267 line:88%
+<v Rowan>Rehost. Move a workload to another host</v>
+
+00:00:21.267 --> 00:00:24.700 line:88%
+<v Rowan>environment with minimal application change.</v>
+
+00:00:25.050 --> 00:00:28.681 line:88%
+<v Rowan>Classify data and verify the allowed locations</v>
+
+00:00:28.681 --> 00:00:31.444 line:88%
+<v Rowan>with the accountable owner. Include</v>
+
+00:00:31.444 --> 00:00:33.022 line:88%
+<v Rowan>backup, replication,</v>
+
+00:00:33.022 --> 00:00:36.576 line:88%
+<v Rowan>caches, diagnostics and support access in the</v>
+
+00:00:36.576 --> 00:00:39.260 line:88%
+<v Rowan>analysis where applicable. Compare</v>
+
+00:00:39.260 --> 00:00:40.840 line:88%
+<v Rowan>latency to consumers</v>
+
+00:00:40.840 --> 00:00:44.400 line:88%
 <v Rowan>and dependencies, vendor support, skills, cost</v>
 
-00:00:44.400 --> 00:00:51.895
-<v Rowan>and lifecycle. Retain with a review date if a constraint blocks migration, or choose the smallest viable</v>
+00:00:44.400 --> 00:00:47.707 line:88%
+<v Rowan>and lifecycle. Retain with a review date if a</v>
 
-00:00:51.895 --> 00:00:54.850
+00:00:47.707 --> 00:00:50.499 line:88%
+<v Rowan>constraint blocks migration, or choose</v>
+
+00:00:50.499 --> 00:00:51.895 line:88%
+<v Rowan>the smallest viable</v>
+
+00:00:51.895 --> 00:00:54.850 line:88%
 <v Rowan>move first and record when to reconsider.</v>
 
-00:00:55.200 --> 00:00:58.600
-<v Maya>Maya: How would you prove an old batch job can be retired?</v>
+00:00:55.200 --> 00:00:57.467 line:88%
+<v Maya>Maya: How would you prove an old batch</v>
 
-00:00:58.950 --> 00:01:06.184
-<v Rowan>Rowan: Retain the dependent legacy store. Avoids a risky interface or residency change today. Here's the</v>
+00:00:57.467 --> 00:00:58.600 line:88%
+<v Maya>job can be retired?</v>
 
-00:01:06.184 --> 00:01:13.717
-<v Rowan>trade-off. Leaves hybrid latency and on-premises operation. When does it fit? The contract or latency</v>
+00:00:58.950 --> 00:01:02.354 line:88%
+<v Rowan>Rowan: Retain the dependent legacy store. Avoids</v>
 
-00:01:13.717 --> 00:01:16.700
+00:01:02.354 --> 00:01:04.482 line:88%
+<v Rowan>a risky interface or residency</v>
+
+00:01:04.482 --> 00:01:06.184 line:88%
+<v Rowan>change today. Here's the</v>
+
+00:01:06.184 --> 00:01:09.836 line:88%
+<v Rowan>trade-off. Leaves hybrid latency and on-premises</v>
+
+00:01:09.836 --> 00:01:12.271 line:88%
+<v Rowan>operation. When does it fit? The</v>
+
+00:01:12.271 --> 00:01:13.717 line:88%
+<v Rowan>contract or latency</v>
+
+00:01:13.717 --> 00:01:16.700 line:88%
 <v Rowan>budget cannot be met at a tested target.</v>
 
-00:01:17.050 --> 00:01:24.579
-<v Rowan>Rehost with a supported target. Can remove a hardware dependency quickly. Here's the trade-off. Carries</v>
+00:01:17.050 --> 00:01:20.330 line:88%
+<v Rowan>Rehost with a supported target. Can remove a</v>
 
-00:01:24.579 --> 00:01:31.670
-<v Rowan>patching, licenses and architecture debt. When does it fit? The application can boot, connect and</v>
+00:01:20.330 --> 00:01:23.238 line:88%
+<v Rowan>hardware dependency quickly. Here's the</v>
 
-00:01:31.670 --> 00:01:34.375
+00:01:23.238 --> 00:01:24.579 line:88%
+<v Rowan>trade-off. Carries</v>
+
+00:01:24.579 --> 00:01:28.013 line:88%
+<v Rowan>patching, licenses and architecture debt. When</v>
+
+00:01:28.013 --> 00:01:30.103 line:88%
+<v Rowan>does it fit? The application</v>
+
+00:01:30.103 --> 00:01:31.670 line:88%
+<v Rowan>can boot, connect and</v>
+
+00:01:31.670 --> 00:01:34.375 line:88%
 <v Rowan>recover without material code change.</v>
 
-00:01:34.725 --> 00:01:42.205
-<v Rowan>Retain the unsupported local indexing appliance with a review date. Rehost a compatible batch VM.</v>
+00:01:34.725 --> 00:01:38.426 line:88%
+<v Rowan>Retain the unsupported local indexing appliance</v>
 
-00:01:42.205 --> 00:01:50.071
-<v Rowan>Replatform new export writes to object storage after validating that retention and access meet Alder’s</v>
+00:01:38.426 --> 00:01:40.631 line:88%
+<v Rowan>with a review date. Rehost a</v>
 
-00:01:50.071 --> 00:01:53.850
-<v Rowan>internal requirements. Retire the duplicate daily</v>
+00:01:40.631 --> 00:01:42.205 line:88%
+<v Rowan>compatible batch VM.</v>
 
-00:01:53.850 --> 00:01:57.675
+00:01:42.205 --> 00:01:45.824 line:88%
+<v Rowan>Replatform new export writes to object storage</v>
+
+00:01:45.824 --> 00:01:48.577 line:88%
+<v Rowan>after validating that retention and</v>
+
+00:01:48.577 --> 00:01:50.071 line:88%
+<v Rowan>access meet Alder’s</v>
+
+00:01:50.071 --> 00:01:52.354 line:88%
+<v Rowan>internal requirements. Retire</v>
+
+00:01:52.354 --> 00:01:53.850 line:88%
+<v Rowan>the duplicate daily</v>
+
+00:01:53.850 --> 00:01:57.675 line:88%
 <v Rowan>export job only after checking consumers.</v>
 
-00:01:58.225 --> 00:02:04.758
-<v Maya>Maya: A proposed cloud region is approved for primary records, but the chosen backup configuration would</v>
+00:01:58.225 --> 00:02:01.107 line:88%
+<v Maya>Maya: A proposed cloud region is approved for</v>
 
-00:02:04.758 --> 00:02:06.625
+00:02:01.107 --> 00:02:03.541 line:88%
+<v Maya>primary records, but the chosen backup</v>
+
+00:02:03.541 --> 00:02:04.758 line:88%
+<v Maya>configuration would</v>
+
+00:02:04.758 --> 00:02:06.625 line:88%
 <v Maya>replicate to another region.</v>
 
-00:02:06.975 --> 00:02:10.800
-<v Maya>Who decides whether this design satisfies the requirement?</v>
+00:02:06.975 --> 00:02:09.055 line:88%
+<v Maya>Who decides whether this design</v>
 
-00:02:15.300 --> 00:02:22.775
-<v Rowan>Rowan: Have the accountable policy or data owner interpret the documented requirement. Verify backups and</v>
+00:02:09.055 --> 00:02:10.800 line:88%
+<v Maya>satisfies the requirement?</v>
 
-00:02:22.775 --> 00:02:30.326
-<v Rowan>related telemetry locations for the exact configuration, then redesign or obtain a formal exception</v>
+00:02:15.300 --> 00:02:18.783 line:88%
+<v Rowan>Rowan: Have the accountable policy or data owner</v>
 
-00:02:30.326 --> 00:02:31.775
+00:02:18.783 --> 00:02:21.468 line:88%
+<v Rowan>interpret the documented requirement.</v>
+
+00:02:21.468 --> 00:02:22.775 line:88%
+<v Rowan>Verify backups and</v>
+
+00:02:22.775 --> 00:02:25.966 line:88%
+<v Rowan>related telemetry locations for the exact</v>
+
+00:02:25.966 --> 00:02:28.925 line:88%
+<v Rowan>configuration, then redesign or obtain</v>
+
+00:02:28.925 --> 00:02:30.326 line:88%
+<v Rowan>a formal exception</v>
+
+00:02:30.326 --> 00:02:31.775 line:88%
 <v Rowan>before moving data.</v>
 
-00:02:32.125 --> 00:02:37.875
-<v Maya>Maya: A private data path is fast but logs include restricted fields. What needs review?</v>
+00:02:32.125 --> 00:02:34.901 line:88%
+<v Maya>Maya: A private data path is fast but logs</v>
 
-00:02:38.225 --> 00:02:46.227
-<v Rowan>Rowan: Log content, destination, retention, support access and any secondary copies. Verify the applicable</v>
+00:02:34.901 --> 00:02:37.875 line:88%
+<v Maya>include restricted fields. What needs review?</v>
 
-00:02:46.227 --> 00:02:48.975
+00:02:38.225 --> 00:02:41.533 line:88%
+<v Rowan>Rowan: Log content, destination, retention,</v>
+
+00:02:41.533 --> 00:02:44.611 line:88%
+<v Rowan>support access and any secondary copies.</v>
+
+00:02:44.611 --> 00:02:46.227 line:88%
+<v Rowan>Verify the applicable</v>
+
+00:02:46.227 --> 00:02:48.975 line:88%
 <v Rowan>policy with the accountable owner.</v>
 
-00:02:49.325 --> 00:02:55.925
-<v Rowan>Retain keeps a workload where it runs, while retire removes it after dependency checks.</v>
+00:02:49.325 --> 00:02:52.702 line:88%
+<v Rowan>Retain keeps a workload where it runs, while</v>
 
-00:02:56.275 --> 00:03:02.225
-<v Maya>Maya: Choose and defend placement for three tiers. Name an observation that would change each choice.</v>
+00:02:52.702 --> 00:02:55.925 line:88%
+<v Rowan>retire removes it after dependency checks.</v>
+
+00:02:56.275 --> 00:02:58.859 line:88%
+<v Maya>Maya: Choose and defend placement for three</v>
+
+00:02:58.859 --> 00:03:01.083 line:88%
+<v Maya>tiers. Name an observation that would</v>
+
+00:03:01.083 --> 00:03:02.225 line:88%
+<v Maya>change each choice.</v>

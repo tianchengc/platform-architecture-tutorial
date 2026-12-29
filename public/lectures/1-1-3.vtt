@@ -1,82 +1,175 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.750
-<v Maya>Maya: Surface duplicated estates, system owners and integration sequence.</v>
+00:00:00.000 --> 00:00:03.101 line:88%
+<v Maya>Maya: Surface duplicated estates, system owners</v>
 
-00:00:05.100 --> 00:00:13.214
-<v Rowan>Rowan: Immediate network or identity integration can widen privileges or create ambiguous routing before teams</v>
+00:00:03.101 --> 00:00:04.750 line:88%
+<v Maya>and integration sequence.</v>
 
-00:00:13.214 --> 00:00:14.475
+00:00:05.100 --> 00:00:08.706 line:88%
+<v Rowan>Rowan: Immediate network or identity integration</v>
+
+00:00:08.706 --> 00:00:11.712 line:88%
+<v Rowan>can widen privileges or create ambiguous</v>
+
+00:00:11.712 --> 00:00:13.214 line:88%
+<v Rowan>routing before teams</v>
+
+00:00:13.214 --> 00:00:14.475 line:88%
 <v Rowan>know the estate.</v>
 
-00:00:14.825 --> 00:00:21.350
-<v Rowan>Overlap. Two connected environments use identifiers or routes with conflicting meaning.</v>
+00:00:14.825 --> 00:00:17.784 line:88%
+<v Rowan>Overlap. Two connected environments use</v>
 
-00:00:21.700 --> 00:00:29.342
-<v Rowan>Inventory owners, identity trust, connectivity and prefix overlaps, supplier renewal dates, and data</v>
+00:00:17.784 --> 00:00:21.350 line:88%
+<v Rowan>identifiers or routes with conflicting meaning.</v>
 
-00:00:29.342 --> 00:00:37.289
-<v Rowan>retention. Rank integration steps by business dependencies and blast radius. Choose a limited bridge for</v>
+00:00:21.700 --> 00:00:25.287 line:88%
+<v Rowan>Inventory owners, identity trust, connectivity</v>
 
-00:00:37.289 --> 00:00:40.575
+00:00:25.287 --> 00:00:27.548 line:88%
+<v Rowan>and prefix overlaps, supplier</v>
+
+00:00:27.548 --> 00:00:29.342 line:88%
+<v Rowan>renewal dates, and data</v>
+
+00:00:29.342 --> 00:00:32.848 line:88%
+<v Rowan>retention. Rank integration steps by business</v>
+
+00:00:32.848 --> 00:00:35.887 line:88%
+<v Rowan>dependencies and blast radius. Choose a</v>
+
+00:00:35.887 --> 00:00:37.289 line:88%
+<v Rowan>limited bridge for</v>
+
+00:00:37.289 --> 00:00:40.575 line:88%
 <v Rowan>a specific workflow if justified and assign</v>
 
-00:00:40.575 --> 00:00:47.525
-<v Rowan>expiration. Sequence standards convergence in waves after workload and operations tests.</v>
+00:00:40.575 --> 00:00:44.170 line:88%
+<v Rowan>expiration. Sequence standards convergence in</v>
 
-00:00:47.875 --> 00:00:50.500
+00:00:44.170 --> 00:00:47.525 line:88%
+<v Rowan>waves after workload and operations tests.</v>
+
+00:00:47.875 --> 00:00:50.500 line:88%
 <v Maya>Maya: How would you sequence consolidation?</v>
 
-00:00:50.850 --> 00:00:58.524
-<v Rowan>Rowan: Scoped coexistence. Enables one necessary workflow before full convergence. Here's the trade-off. Adds</v>
+00:00:50.850 --> 00:00:54.293 line:88%
+<v Rowan>Rowan: Scoped coexistence. Enables one necessary</v>
 
-00:00:58.524 --> 00:01:06.274
-<v Rowan>identity and network operational complexity. When does it fit? A constrained business outcome must move</v>
+00:00:54.293 --> 00:00:57.161 line:88%
+<v Rowan>workflow before full convergence. Here's</v>
 
-00:01:06.274 --> 00:01:06.725
+00:00:57.161 --> 00:00:58.524 line:88%
+<v Rowan>the trade-off. Adds</v>
+
+00:00:58.524 --> 00:01:01.900 line:88%
+<v Rowan>identity and network operational complexity.</v>
+
+00:01:01.900 --> 00:01:04.279 line:88%
+<v Rowan>When does it fit? A constrained</v>
+
+00:01:04.279 --> 00:01:06.274 line:88%
+<v Rowan>business outcome must move</v>
+
+00:01:06.274 --> 00:01:06.725 line:88%
 <v Rowan>early.</v>
 
-00:01:07.075 --> 00:01:14.504
-<v Rowan>Converge before connecting. Avoids some ambiguous shared routes and privileges. Here's the trade-off.</v>
+00:01:07.075 --> 00:01:10.002 line:88%
+<v Rowan>Converge before connecting. Avoids some</v>
 
-00:01:14.504 --> 00:01:21.860
-<v Rowan>Delays early workflow integration. When does it fit? Existing estates can remain independent through</v>
+00:01:10.002 --> 00:01:12.928 line:88%
+<v Rowan>ambiguous shared routes and privileges.</v>
 
-00:01:21.860 --> 00:01:23.625
+00:01:12.928 --> 00:01:14.504 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:14.504 --> 00:01:18.032 line:88%
+<v Rowan>Delays early workflow integration. When does it</v>
+
+00:01:18.032 --> 00:01:20.434 line:88%
+<v Rowan>fit? Existing estates can remain</v>
+
+00:01:20.434 --> 00:01:21.860 line:88%
+<v Rowan>independent through</v>
+
+00:01:21.860 --> 00:01:23.625 line:88%
 <v Rowan>inventory and migration.</v>
 
-00:01:23.975 --> 00:01:32.712
-<v Rowan>Alder merges with Briar. Both advertise 10.42.0.0/16 internally. Two attachments services also use</v>
+00:01:23.975 --> 00:01:27.525 line:88%
+<v Rowan>Alder merges with Briar. Both advertise</v>
 
-00:01:32.712 --> 00:01:41.450
-<v Rowan>distinct directories. Keep paths segmented, identify the exact permitted application exchange, and</v>
+00:01:27.525 --> 00:01:30.073 line:88%
+<v Rowan>10.42.0.0/16 internally. Two</v>
 
-00:01:41.450 --> 00:01:46.175
-<v Rowan>choose a reviewed application boundary or renumbering</v>
+00:01:30.073 --> 00:01:32.712 line:88%
+<v Rowan>attachments services also use</v>
 
-00:01:46.175 --> 00:01:48.875
+00:01:32.712 --> 00:01:36.626 line:88%
+<v Rowan>distinct directories. Keep paths segmented,</v>
+
+00:01:36.626 --> 00:01:39.174 line:88%
+<v Rowan>identify the exact permitted</v>
+
+00:01:39.174 --> 00:01:41.450 line:88%
+<v Rowan>application exchange, and</v>
+
+00:01:41.450 --> 00:01:44.085 line:88%
+<v Rowan>choose a reviewed application</v>
+
+00:01:44.085 --> 00:01:46.175 line:88%
+<v Rowan>boundary or renumbering</v>
+
+00:01:46.175 --> 00:01:48.875 line:88%
 <v Rowan>wave before extending routing.</v>
 
-00:01:49.425 --> 00:01:55.225
-<v Maya>Maya: A previously isolated network advertises the same prefix as the main campus.</v>
+00:01:49.425 --> 00:01:52.719 line:88%
+<v Maya>Maya: A previously isolated network advertises</v>
 
-00:01:55.575 --> 00:01:58.150
+00:01:52.719 --> 00:01:55.225 line:88%
+<v Maya>the same prefix as the main campus.</v>
+
+00:01:55.575 --> 00:01:58.150 line:88%
 <v Maya>Should the team peer them to see what works?</v>
 
-00:02:02.650 --> 00:02:09.902
-<v Rowan>Rowan: Keep routing separated until address and trust conflicts have a chosen resolution. Test forward and</v>
+00:02:02.650 --> 00:02:05.927 line:88%
+<v Rowan>Rowan: Keep routing separated until address and</v>
 
-00:02:09.902 --> 00:02:13.125
+00:02:05.927 --> 00:02:07.949 line:88%
+<v Rowan>trust conflicts have a chosen</v>
+
+00:02:07.949 --> 00:02:09.902 line:88%
+<v Rowan>resolution. Test forward and</v>
+
+00:02:09.902 --> 00:02:13.125 line:88%
 <v Rowan>return flows for the approved business path.</v>
 
-00:02:13.475 --> 00:02:18.400
-<v Maya>Maya: A support contract expires before standards converge. What options?</v>
+00:02:13.475 --> 00:02:16.143 line:88%
+<v Maya>Maya: A support contract expires before</v>
 
-00:02:18.750 --> 00:02:26.350
-<v Rowan>Rowan: Change the wave, negotiate limited extension or move a separable service early with tested handoff.</v>
+00:02:16.143 --> 00:02:18.400 line:88%
+<v Maya>standards converge. What options?</v>
 
-00:02:26.700 --> 00:02:31.425
-<v Rowan>Mergers change both technical boundaries and who may decide.</v>
+00:02:18.750 --> 00:02:21.746 line:88%
+<v Rowan>Rowan: Change the wave, negotiate limited</v>
 
-00:02:31.775 --> 00:02:38.350
-<v Maya>Maya: Show one integration dependency, a viable temporary boundary and the evidence that removes it.</v>
+00:02:21.746 --> 00:02:24.888 line:88%
+<v Rowan>extension or move a separable service early</v>
+
+00:02:24.888 --> 00:02:26.350 line:88%
+<v Rowan>with tested handoff.</v>
+
+00:02:26.700 --> 00:02:29.903 line:88%
+<v Rowan>Mergers change both technical boundaries</v>
+
+00:02:29.903 --> 00:02:31.425 line:88%
+<v Rowan>and who may decide.</v>
+
+00:02:31.775 --> 00:02:34.928 line:88%
+<v Maya>Maya: Show one integration dependency, a viable</v>
+
+00:02:34.928 --> 00:02:36.673 line:88%
+<v Maya>temporary boundary and the</v>
+
+00:02:36.673 --> 00:02:38.350 line:88%
+<v Maya>evidence that removes it.</v>

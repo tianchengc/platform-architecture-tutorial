@@ -1,88 +1,202 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.928
-<v Maya>Maya: Tie each privileged change to one reviewed proposal and target scope.</v>
+00:00:00.000 --> 00:00:02.548 line:88%
+<v Maya>Maya: Tie each privileged change to one reviewed</v>
 
-00:00:04.278 --> 00:00:10.092
-<v Rowan>Rowan: A green repository review says little if the operator subsequently applies another commit, new</v>
+00:00:02.548 --> 00:00:03.928 line:88%
+<v Maya>proposal and target scope.</v>
 
-00:00:10.092 --> 00:00:12.319
+00:00:04.278 --> 00:00:07.038 line:88%
+<v Rowan>Rowan: A green repository review says little if</v>
+
+00:00:07.038 --> 00:00:08.976 line:88%
+<v Rowan>the operator subsequently applies</v>
+
+00:00:08.976 --> 00:00:10.092 line:88%
+<v Rowan>another commit, new</v>
+
+00:00:10.092 --> 00:00:12.319 line:88%
 <v Rowan>parameters or a different state key.</v>
 
-00:00:12.669 --> 00:00:19.668
-<v Rowan>Continuous integration and delivery (CI/CD). A repeatable process for checking and promoting proposed</v>
+00:00:12.669 --> 00:00:15.921 line:88%
+<v Rowan>Continuous integration and delivery (CI/CD). A</v>
 
-00:00:19.668 --> 00:00:20.223
+00:00:15.921 --> 00:00:18.395 line:88%
+<v Rowan>repeatable process for checking and</v>
+
+00:00:18.395 --> 00:00:19.668 line:88%
+<v Rowan>promoting proposed</v>
+
+00:00:19.668 --> 00:00:20.223 line:88%
 <v Rowan>changes.</v>
 
-00:00:20.573 --> 00:00:26.681
-<v Rowan>Fix the revision, versions, inputs and intended environment. Run static checks and the appropriate</v>
+00:00:20.573 --> 00:00:23.563 line:88%
+<v Rowan>Fix the revision, versions, inputs and intended</v>
 
-00:00:26.681 --> 00:00:33.163
-<v Rowan>preview. Protect the output because a plan can contain sensitive values. Require a targeted reviewer for</v>
+00:00:23.563 --> 00:00:25.472 line:88%
+<v Rowan>environment. Run static checks</v>
 
-00:00:33.163 --> 00:00:34.347
+00:00:25.472 --> 00:00:26.681 line:88%
+<v Rowan>and the appropriate</v>
+
+00:00:26.681 --> 00:00:29.604 line:88%
+<v Rowan>preview. Protect the output because a plan can</v>
+
+00:00:29.604 --> 00:00:31.828 line:88%
+<v Rowan>contain sensitive values. Require a</v>
+
+00:00:31.828 --> 00:00:33.163 line:88%
+<v Rowan>targeted reviewer for</v>
+
+00:00:33.163 --> 00:00:34.347 line:88%
 <v Rowan>production changes.</v>
 
-00:00:34.697 --> 00:00:40.896
-<v Rowan>Use an apply job with only the required rights. In Terraform use the approved saved plan when the</v>
+00:00:34.697 --> 00:00:37.764 line:88%
+<v Rowan>Use an apply job with only the required rights.</v>
 
-00:00:40.896 --> 00:00:47.159
-<v Rowan>workflow supports it and reject a stale plan. For Bicep capture what-if against the same template,</v>
+00:00:37.764 --> 00:00:39.656 line:88%
+<v Rowan>In Terraform use the approved</v>
 
-00:00:47.159 --> 00:00:50.738
-<v Rowan>parameters and scope and re-check if they change. Verify</v>
+00:00:39.656 --> 00:00:40.896 line:88%
+<v Rowan>saved plan when the</v>
 
-00:00:50.738 --> 00:00:52.736
+00:00:40.896 --> 00:00:43.832 line:88%
+<v Rowan>workflow supports it and reject a stale plan.</v>
+
+00:00:43.832 --> 00:00:45.985 line:88%
+<v Rowan>For Bicep capture what-if against</v>
+
+00:00:45.985 --> 00:00:47.159 line:88%
+<v Rowan>the same template,</v>
+
+00:00:47.159 --> 00:00:49.502 line:88%
+<v Rowan>parameters and scope and re-check if</v>
+
+00:00:49.502 --> 00:00:50.738 line:88%
+<v Rowan>they change. Verify</v>
+
+00:00:50.738 --> 00:00:52.736 line:88%
 <v Rowan>the service and log the result.</v>
 
-00:00:53.086 --> 00:00:54.856
+00:00:53.086 --> 00:00:54.856 line:88%
 <v Maya>Maya: What forms a release audit trail?</v>
 
-00:00:55.206 --> 00:01:01.496
-<v Rowan>Rowan: Apply approved Terraform plan. Review and execution refer to one executable artifact. Here's the</v>
+00:00:55.206 --> 00:00:58.195 line:88%
+<v Rowan>Rowan: Apply approved Terraform plan. Review and</v>
 
-00:01:01.496 --> 00:01:08.047
-<v Rowan>trade-off. Artifact must be protected and can become stale. When does it fit? A production Terraform</v>
+00:00:58.195 --> 00:01:00.250 line:88%
+<v Rowan>execution refer to one executable</v>
 
-00:01:08.047 --> 00:01:10.406
+00:01:00.250 --> 00:01:01.496 line:88%
+<v Rowan>artifact. Here's the</v>
+
+00:01:01.496 --> 00:01:04.504 line:88%
+<v Rowan>trade-off. Artifact must be protected and can</v>
+
+00:01:04.504 --> 00:01:06.710 line:88%
+<v Rowan>become stale. When does it fit? A</v>
+
+00:01:06.710 --> 00:01:08.047 line:88%
+<v Rowan>production Terraform</v>
+
+00:01:08.047 --> 00:01:10.406 line:88%
 <v Rowan>change needs a clear evidence chain.</v>
 
-00:01:10.756 --> 00:01:17.559
-<v Rowan>Bind Azure preview to inputs. Preserves exactly what reviewers evaluated. Here's the trade-off. What-if</v>
+00:01:10.756 --> 00:01:13.922 line:88%
+<v Rowan>Bind Azure preview to inputs. Preserves exactly</v>
 
-00:01:17.559 --> 00:01:24.429
-<v Rowan>is a prediction rather than an executable approval artifact. When does it fit? Bicep and ARM deployments</v>
+00:01:13.922 --> 00:01:16.347 line:88%
+<v Rowan>what reviewers evaluated. Here's the</v>
 
-00:01:24.429 --> 00:01:27.401
+00:01:16.347 --> 00:01:17.559 line:88%
+<v Rowan>trade-off. What-if</v>
+
+00:01:17.559 --> 00:01:20.321 line:88%
+<v Rowan>is a prediction rather than an executable</v>
+
+00:01:20.321 --> 00:01:23.149 line:88%
+<v Rowan>approval artifact. When does it fit? Bicep</v>
+
+00:01:23.149 --> 00:01:24.429 line:88%
+<v Rowan>and ARM deployments</v>
+
+00:01:24.429 --> 00:01:27.401 line:88%
 <v Rowan>have stable template and parameter revisions.</v>
 
-00:01:27.751 --> 00:01:34.156
-<v Rowan>Alder reviews a retention update in test, then obtains separate authorization for the production scope.</v>
+00:01:27.751 --> 00:01:30.668 line:88%
+<v Rowan>Alder reviews a retention update in test, then</v>
 
-00:01:34.156 --> 00:01:40.623
-<v Rowan>The evidence includes version, target, expected update, reviewer, execution ID and a log delivery check.</v>
+00:01:30.668 --> 00:01:32.824 line:88%
+<v Rowan>obtains separate authorization for</v>
 
-00:01:41.173 --> 00:01:46.062
-<v Maya>Maya: The live state changes after review, and a new plan now includes replacing the workspace.</v>
+00:01:32.824 --> 00:01:34.156 line:88%
+<v Rowan>the production scope.</v>
 
-00:01:46.412 --> 00:01:49.467
-<v Maya>What closes the gap between the approved and current change?</v>
+00:01:34.156 --> 00:01:37.136 line:88%
+<v Rowan>The evidence includes version, target, expected</v>
 
-00:01:53.967 --> 00:02:00.542
-<v Rowan>Rowan: Stop. Find why the action changed, preserve the earlier evidence, and obtain approval for a new proposal</v>
+00:01:37.136 --> 00:01:39.418 line:88%
+<v Rowan>update, reviewer, execution ID and a</v>
 
-00:02:00.542 --> 00:02:06.105
-<v Rowan>in the right scope. Use a canary or a separate recovery plan if replacement is intended.</v>
+00:01:39.418 --> 00:01:40.623 line:88%
+<v Rowan>log delivery check.</v>
 
-00:02:06.455 --> 00:02:11.458
-<v Maya>Maya: What-if shows that a critical external resource is ignored. Can you assume it is unchanged?</v>
+00:01:41.173 --> 00:01:43.670 line:88%
+<v Maya>Maya: The live state changes after review, and a</v>
 
-00:02:11.808 --> 00:02:18.136
-<v Rowan>Rowan: No. Review the limitation and verify the external resource separately before accepting the change.</v>
+00:01:43.670 --> 00:01:46.062 line:88%
+<v Maya>new plan now includes replacing the workspace.</v>
 
-00:02:18.486 --> 00:02:23.116
-<v Rowan>Reviewers need the exact proposed actions and the scope those actions affect.</v>
+00:01:46.412 --> 00:01:48.483 line:88%
+<v Maya>What closes the gap between the approved</v>
 
-00:02:23.466 --> 00:02:28.606
-<v Maya>Maya: Explain to an auditor how to trace one release from approved inputs to runtime evidence.</v>
+00:01:48.483 --> 00:01:49.467 line:88%
+<v Maya>and current change?</v>
+
+00:01:53.967 --> 00:01:56.440 line:88%
+<v Rowan>Rowan: Stop. Find why the action changed,</v>
+
+00:01:56.440 --> 00:01:58.913 line:88%
+<v Rowan>preserve the earlier evidence, and obtain</v>
+
+00:01:58.913 --> 00:02:00.542 line:88%
+<v Rowan>approval for a new proposal</v>
+
+00:02:00.542 --> 00:02:03.483 line:88%
+<v Rowan>in the right scope. Use a canary or a separate</v>
+
+00:02:03.483 --> 00:02:06.105 line:88%
+<v Rowan>recovery plan if replacement is intended.</v>
+
+00:02:06.455 --> 00:02:08.772 line:88%
+<v Maya>Maya: What-if shows that a critical external</v>
+
+00:02:08.772 --> 00:02:10.247 line:88%
+<v Maya>resource is ignored. Can you</v>
+
+00:02:10.247 --> 00:02:11.458 line:88%
+<v Maya>assume it is unchanged?</v>
+
+00:02:11.808 --> 00:02:14.695 line:88%
+<v Rowan>Rowan: No. Review the limitation and verify the</v>
+
+00:02:14.695 --> 00:02:16.846 line:88%
+<v Rowan>external resource separately before</v>
+
+00:02:16.846 --> 00:02:18.136 line:88%
+<v Rowan>accepting the change.</v>
+
+00:02:18.486 --> 00:02:21.227 line:88%
+<v Rowan>Reviewers need the exact proposed actions and</v>
+
+00:02:21.227 --> 00:02:23.116 line:88%
+<v Rowan>the scope those actions affect.</v>
+
+00:02:23.466 --> 00:02:25.924 line:88%
+<v Maya>Maya: Explain to an auditor how to trace one</v>
+
+00:02:25.924 --> 00:02:27.489 line:88%
+<v Maya>release from approved inputs</v>
+
+00:02:27.489 --> 00:02:28.606 line:88%
+<v Maya>to runtime evidence.</v>

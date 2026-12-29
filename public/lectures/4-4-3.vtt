@@ -1,91 +1,199 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.950
-<v Maya>Maya: Prove the migrated service owns the job before removing the old estate.</v>
+00:00:00.000 --> 00:00:02.931 line:88%
+<v Maya>Maya: Prove the migrated service owns the job</v>
 
-00:00:05.300 --> 00:00:13.210
-<v Rowan>Rowan: An early cleanup may save visible cost and eliminate the only working recovery or reconciliation path.</v>
+00:00:02.931 --> 00:00:04.950 line:88%
+<v Maya>before removing the old estate.</v>
 
-00:00:13.210 --> 00:00:18.250
-<v Rowan>An indefinite cleanup delay leaves a risky duplicate environment.</v>
+00:00:05.300 --> 00:00:08.626 line:88%
+<v Rowan>Rowan: An early cleanup may save visible cost</v>
 
-00:00:18.600 --> 00:00:26.100
-<v Rowan>Hypercare. A bounded period of heightened observation and faster cross-team response after cutover.</v>
+00:00:08.626 --> 00:00:11.731 line:88%
+<v Rowan>and eliminate the only working recovery or</v>
 
-00:00:26.450 --> 00:00:33.984
-<v Rowan>Compare target load, latency and error distributions with the agreed baseline. Observe at least one</v>
+00:00:11.731 --> 00:00:13.210 line:88%
+<v Rowan>reconciliation path.</v>
 
-00:00:33.984 --> 00:00:41.594
-<v Rowan>meaningful processing cycle. Verify alert routing, backups, restore and access ownership. Check DNS,</v>
+00:00:13.210 --> 00:00:16.517 line:88%
+<v Rowan>An indefinite cleanup delay leaves a risky</v>
 
-00:00:41.594 --> 00:00:45.475
-<v Rowan>time-based jobs, management agents and last traffic</v>
+00:00:16.517 --> 00:00:18.250 line:88%
+<v Rowan>duplicate environment.</v>
 
-00:00:45.475 --> 00:00:48.525
+00:00:18.600 --> 00:00:21.770 line:88%
+<v Rowan>Hypercare. A bounded period of heightened</v>
+
+00:00:21.770 --> 00:00:24.322 line:88%
+<v Rowan>observation and faster cross-team</v>
+
+00:00:24.322 --> 00:00:26.100 line:88%
+<v Rowan>response after cutover.</v>
+
+00:00:26.450 --> 00:00:29.401 line:88%
+<v Rowan>Compare target load, latency and error</v>
+
+00:00:29.401 --> 00:00:32.431 line:88%
+<v Rowan>distributions with the agreed baseline.</v>
+
+00:00:32.431 --> 00:00:33.984 line:88%
+<v Rowan>Observe at least one</v>
+
+00:00:33.984 --> 00:00:37.168 line:88%
+<v Rowan>meaningful processing cycle. Verify alert</v>
+
+00:00:37.168 --> 00:00:39.963 line:88%
+<v Rowan>routing, backups, restore and access</v>
+
+00:00:39.963 --> 00:00:41.594 line:88%
+<v Rowan>ownership. Check DNS,</v>
+
+00:00:41.594 --> 00:00:43.690 line:88%
+<v Rowan>time-based jobs, management</v>
+
+00:00:43.690 --> 00:00:45.475 line:88%
+<v Rowan>agents and last traffic</v>
+
+00:00:45.475 --> 00:00:48.525 line:88%
 <v Rowan>before stopping legacy replication.</v>
 
-00:00:48.875 --> 00:00:56.192
-<v Rowan>Remove old permissions, credentials and infrastructure under the change plan only after the retention</v>
+00:00:48.875 --> 00:00:51.757 line:88%
+<v Rowan>Remove old permissions, credentials and</v>
 
-00:00:56.192 --> 00:00:58.800
+00:00:51.757 --> 00:00:54.788 line:88%
+<v Rowan>infrastructure under the change plan only</v>
+
+00:00:54.788 --> 00:00:56.192 line:88%
+<v Rowan>after the retention</v>
+
+00:00:56.192 --> 00:00:58.800 line:88%
 <v Rowan>and recovery decisions are recorded.</v>
 
-00:00:59.150 --> 00:01:01.475
+00:00:59.150 --> 00:01:01.475 line:88%
 <v Maya>Maya: What closes a source retirement?</v>
 
-00:01:01.825 --> 00:01:09.571
-<v Rowan>Rowan: Bounded parallel retention. Keeps a recovery or reconciliation option while confidence improves. Here's</v>
+00:01:01.825 --> 00:01:04.837 line:88%
+<v Rowan>Rowan: Bounded parallel retention. Keeps a</v>
 
-00:01:09.571 --> 00:01:17.015
-<v Rowan>the trade-off. Dual cost, data exposure and risk of the old writer returning. When does it fit? The</v>
+00:01:04.837 --> 00:01:07.634 line:88%
+<v Rowan>recovery or reconciliation option while</v>
 
-00:01:17.015 --> 00:01:20.700
-<v Rowan>migration plan requires a short acceptance period</v>
+00:01:07.634 --> 00:01:09.571 line:88%
+<v Rowan>confidence improves. Here's</v>
 
-00:01:20.700 --> 00:01:22.700
+00:01:09.571 --> 00:01:13.255 line:88%
+<v Rowan>the trade-off. Dual cost, data exposure and risk</v>
+
+00:01:13.255 --> 00:01:15.403 line:88%
+<v Rowan>of the old writer returning.</v>
+
+00:01:15.403 --> 00:01:17.015 line:88%
+<v Rowan>When does it fit? The</v>
+
+00:01:17.015 --> 00:01:18.934 line:88%
+<v Rowan>migration plan requires a</v>
+
+00:01:18.934 --> 00:01:20.700 line:88%
+<v Rowan>short acceptance period</v>
+
+00:01:20.700 --> 00:01:22.700 line:88%
 <v Rowan>with strict fencing.</v>
 
-00:01:23.050 --> 00:01:30.444
-<v Rowan>Decommission the source. Removes duplicate capacity and obsolete access. Here's the trade-off. Can be</v>
+00:01:23.050 --> 00:01:26.187 line:88%
+<v Rowan>Decommission the source. Removes duplicate</v>
 
-00:01:30.444 --> 00:01:37.838
-<v Rowan>irreversible if records or dependencies were missed. When does it fit? Acceptance, retention, restore</v>
+00:01:26.187 --> 00:01:28.875 line:88%
+<v Rowan>capacity and obsolete access. Here's</v>
 
-00:01:37.838 --> 00:01:40.400
+00:01:28.875 --> 00:01:30.444 line:88%
+<v Rowan>the trade-off. Can be</v>
+
+00:01:30.444 --> 00:01:33.730 line:88%
+<v Rowan>irreversible if records or dependencies were</v>
+
+00:01:33.730 --> 00:01:36.493 line:88%
+<v Rowan>missed. When does it fit? Acceptance,</v>
+
+00:01:36.493 --> 00:01:37.838 line:88%
+<v Rowan>retention, restore</v>
+
+00:01:37.838 --> 00:01:40.400 line:88%
 <v Rowan>and consumer evidence are complete.</v>
 
-00:01:40.750 --> 00:01:48.126
-<v Rowan>After a full month-end reconciliation and test restore succeed, Alder’s owner signs off. The team</v>
+00:01:40.750 --> 00:01:44.322 line:88%
+<v Rowan>After a full month-end reconciliation and test</v>
 
-00:01:48.126 --> 00:01:55.730
-<v Rowan>revokes stale integration credentials, retires old jobs and replication, and updates inventories and</v>
+00:01:44.322 --> 00:01:46.651 line:88%
+<v Rowan>restore succeed, Alder’s owner</v>
 
-00:01:55.730 --> 00:01:59.000
+00:01:46.651 --> 00:01:48.126 line:88%
+<v Rowan>signs off. The team</v>
+
+00:01:48.126 --> 00:01:51.695 line:88%
+<v Rowan>revokes stale integration credentials, retires</v>
+
+00:01:51.695 --> 00:01:53.946 line:88%
+<v Rowan>old jobs and replication, and</v>
+
+00:01:53.946 --> 00:01:55.730 line:88%
+<v Rowan>updates inventories and</v>
+
+00:01:55.730 --> 00:01:59.000 line:88%
 <v Rowan>monitoring so operations know what remains.</v>
 
-00:01:59.550 --> 00:02:05.550
-<v Maya>Maya: The source VM has no interactive logins, but an old month-end task still queries it.</v>
+00:01:59.550 --> 00:02:02.651 line:88%
+<v Maya>Maya: The source VM has no interactive logins,</v>
 
-00:02:05.900 --> 00:02:09.750
-<v Maya>Do you retire at the end of a seven-day monitoring window?</v>
+00:02:02.651 --> 00:02:05.550 line:88%
+<v Maya>but an old month-end task still queries it.</v>
 
-00:02:14.250 --> 00:02:21.955
-<v Rowan>Rowan: No. Verify or migrate the remaining dependency and observe its successful cycle. Update rollback,</v>
+00:02:05.900 --> 00:02:08.534 line:88%
+<v Maya>Do you retire at the end of a seven-day</v>
 
-00:02:21.955 --> 00:02:25.450
+00:02:08.534 --> 00:02:09.750 line:88%
+<v Maya>monitoring window?</v>
+
+00:02:14.250 --> 00:02:17.423 line:88%
+<v Rowan>Rowan: No. Verify or migrate the remaining</v>
+
+00:02:17.423 --> 00:02:20.218 line:88%
+<v Rowan>dependency and observe its successful</v>
+
+00:02:20.218 --> 00:02:21.955 line:88%
+<v Rowan>cycle. Update rollback,</v>
+
+00:02:21.955 --> 00:02:25.450 line:88%
 <v Rowan>retention and owner evidence before removal.</v>
 
-00:02:25.800 --> 00:02:29.650
-<v Maya>Maya: What do you do with source access after the target takes writes?</v>
+00:02:25.800 --> 00:02:28.311 line:88%
+<v Maya>Maya: What do you do with source access after</v>
 
-00:02:30.000 --> 00:02:37.784
-<v Rowan>Rowan: Fence writes, restrict to authorised recovery or reconciliation access and remove credentials once the</v>
+00:02:28.311 --> 00:02:29.650 line:88%
+<v Maya>the target takes writes?</v>
 
-00:02:37.784 --> 00:02:40.150
+00:02:30.000 --> 00:02:33.128 line:88%
+<v Rowan>Rowan: Fence writes, restrict to authorised</v>
+
+00:02:33.128 --> 00:02:36.329 line:88%
+<v Rowan>recovery or reconciliation access and remove</v>
+
+00:02:36.329 --> 00:02:37.784 line:88%
+<v Rowan>credentials once the</v>
+
+00:02:37.784 --> 00:02:40.150 line:88%
 <v Rowan>approved retention window ends.</v>
 
-00:02:40.500 --> 00:02:46.150
-<v Rowan>Use a hypercare window to observe user behavior, costs and operations.</v>
+00:02:40.500 --> 00:02:44.430 line:88%
+<v Rowan>Use a hypercare window to observe user behavior,</v>
 
-00:02:46.500 --> 00:02:52.750
-<v Maya>Maya: Explain the acceptance boundary, the operational metrics and the minimum evidence for retirement.</v>
+00:02:44.430 --> 00:02:46.150 line:88%
+<v Rowan>costs and operations.</v>
+
+00:02:46.500 --> 00:02:49.099 line:88%
+<v Maya>Maya: Explain the acceptance boundary, the</v>
+
+00:02:49.099 --> 00:02:51.265 line:88%
+<v Maya>operational metrics and the minimum</v>
+
+00:02:51.265 --> 00:02:52.750 line:88%
+<v Maya>evidence for retirement.</v>

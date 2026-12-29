@@ -1,85 +1,184 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.050
-<v Maya>Maya: Learn how the estate works, agree one path and measure change.</v>
+00:00:00.000 --> 00:00:02.901 line:88%
+<v Maya>Maya: Learn how the estate works, agree one path</v>
 
-00:00:04.400 --> 00:00:11.975
-<v Rowan>Rowan: A team that arrives with a preferred architecture can create a parallel process before diagnosing the</v>
+00:00:02.901 --> 00:00:04.050 line:88%
+<v Maya>and measure change.</v>
 
-00:00:11.975 --> 00:00:12.350
+00:00:04.400 --> 00:00:07.473 line:88%
+<v Rowan>Rowan: A team that arrives with a preferred</v>
+
+00:00:07.473 --> 00:00:10.474 line:88%
+<v Rowan>architecture can create a parallel process</v>
+
+00:00:10.474 --> 00:00:11.975 line:88%
+<v Rowan>before diagnosing the</v>
+
+00:00:11.975 --> 00:00:12.350 line:88%
 <v Rowan>work.</v>
 
-00:00:12.700 --> 00:00:19.175
-<v Rowan>Evidence baseline. A recorded reference across a known population and time window.</v>
+00:00:12.700 --> 00:00:16.537 line:88%
+<v Rowan>Evidence baseline. A recorded reference across a</v>
 
-00:00:19.525 --> 00:00:26.970
-<v Rowan>Start with a representative service and listen to service owners, platform engineers, on-call staff, and</v>
+00:00:16.537 --> 00:00:19.175 line:88%
+<v Rowan>known population and time window.</v>
 
-00:00:26.970 --> 00:00:33.842
-<v Rowan>risk owners. Compare inventories, recent incidents and setup timelines. Publish the gaps you can</v>
+00:00:19.525 --> 00:00:22.883 line:88%
+<v Rowan>Start with a representative service and listen</v>
 
-00:00:33.842 --> 00:00:37.350
-<v Rowan>reproduce. Pick one repeated delay or risk with a</v>
+00:00:22.883 --> 00:00:25.656 line:88%
+<v Rowan>to service owners, platform engineers,</v>
 
-00:00:37.350 --> 00:00:44.700
-<v Rowan>measurable outcome, agree a guardrail and operational owner, deliver a small pilot and compare new</v>
+00:00:25.656 --> 00:00:26.970 line:88%
+<v Rowan>on-call staff, and</v>
 
-00:00:44.700 --> 00:00:46.650
+00:00:26.970 --> 00:00:29.894 line:88%
+<v Rowan>risk owners. Compare inventories, recent</v>
+
+00:00:29.894 --> 00:00:32.088 line:88%
+<v Rowan>incidents and setup timelines.</v>
+
+00:00:32.088 --> 00:00:33.842 line:88%
+<v Rowan>Publish the gaps you can</v>
+
+00:00:33.842 --> 00:00:35.888 line:88%
+<v Rowan>reproduce. Pick one repeated</v>
+
+00:00:35.888 --> 00:00:37.350 line:88%
+<v Rowan>delay or risk with a</v>
+
+00:00:37.350 --> 00:00:40.489 line:88%
+<v Rowan>measurable outcome, agree a guardrail and</v>
+
+00:00:40.489 --> 00:00:43.092 line:88%
+<v Rowan>operational owner, deliver a small</v>
+
+00:00:43.092 --> 00:00:44.700 line:88%
+<v Rowan>pilot and compare new</v>
+
+00:00:44.700 --> 00:00:46.650 line:88%
 <v Rowan>evidence against baseline.</v>
 
-00:00:47.000 --> 00:00:49.250
+00:00:47.000 --> 00:00:49.250 line:88%
 <v Maya>Maya: What would you report at day 90?</v>
 
-00:00:49.600 --> 00:00:57.377
-<v Rowan>Rowan: Discovery and scoped pilot. Bases change on evidence and tests adoption. Here's the trade-off. Measuring</v>
+00:00:49.600 --> 00:00:52.953 line:88%
+<v Rowan>Rowan: Discovery and scoped pilot. Bases change</v>
 
-00:00:57.377 --> 00:01:05.154
-<v Rowan>the baseline and listening take calendar time. When does it fit? Estate has undocumented constraints and</v>
+00:00:52.953 --> 00:00:55.950 line:88%
+<v Rowan>on evidence and tests adoption. Here's the</v>
 
-00:01:05.154 --> 00:01:06.350
+00:00:55.950 --> 00:00:57.377 line:88%
+<v Rowan>trade-off. Measuring</v>
+
+00:00:57.377 --> 00:01:00.884 line:88%
+<v Rowan>the baseline and listening take calendar time.</v>
+
+00:01:00.884 --> 00:01:03.019 line:88%
+<v Rowan>When does it fit? Estate has</v>
+
+00:01:03.019 --> 00:01:05.154 line:88%
+<v Rowan>undocumented constraints and</v>
+
+00:01:05.154 --> 00:01:06.350 line:88%
 <v Rowan>mixed workflows.</v>
 
-00:01:06.700 --> 00:01:14.420
-<v Rowan>Apply an existing standard immediately. Can contain a verified urgent exposure. Here's the trade-off.</v>
+00:01:06.700 --> 00:01:10.053 line:88%
+<v Rowan>Apply an existing standard immediately. Can</v>
 
-00:01:14.420 --> 00:01:21.911
-<v Rowan>Can cause unnecessary outages or local bypass. When does it fit? Urgent scoped risk and reversible</v>
+00:01:10.053 --> 00:01:12.783 line:88%
+<v Rowan>contain a verified urgent exposure.</v>
 
-00:01:21.911 --> 00:01:23.975
+00:01:12.783 --> 00:01:14.420 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:14.420 --> 00:01:18.010 line:88%
+<v Rowan>Can cause unnecessary outages or local bypass.</v>
+
+00:01:18.010 --> 00:01:20.429 line:88%
+<v Rowan>When does it fit? Urgent scoped</v>
+
+00:01:20.429 --> 00:01:21.911 line:88%
+<v Rowan>risk and reversible</v>
+
+00:01:21.911 --> 00:01:23.975 line:88%
 <v Rowan>mitigation are established.</v>
 
-00:01:24.325 --> 00:01:32.616
-<v Rowan>Days 1–30: Alder selects intake and measures 10 comparable team requests. Days 31–60: agree approved</v>
+00:01:24.325 --> 00:01:28.301 line:88%
+<v Rowan>Days 1–30: Alder selects intake and measures 10</v>
 
-00:01:32.616 --> 00:01:40.740
-<v Rowan>private resolution and an owning team. Days 61–90: pilot one template, test a denied case, measure</v>
+00:01:28.301 --> 00:01:30.839 line:88%
+<v Rowan>comparable team requests. Days</v>
 
-00:01:40.740 --> 00:01:45.300
-<v Rowan>comparable readiness time and decide whether to broaden</v>
+00:01:30.839 --> 00:01:32.616 line:88%
+<v Rowan>31–60: agree approved</v>
 
-00:01:45.300 --> 00:01:46.625
+00:01:32.616 --> 00:01:36.255 line:88%
+<v Rowan>private resolution and an owning team. Days</v>
+
+00:01:36.255 --> 00:01:39.048 line:88%
+<v Rowan>61–90: pilot one template, test a</v>
+
+00:01:39.048 --> 00:01:40.740 line:88%
+<v Rowan>denied case, measure</v>
+
+00:01:40.740 --> 00:01:43.780 line:88%
+<v Rowan>comparable readiness time and decide</v>
+
+00:01:43.780 --> 00:01:45.300 line:88%
+<v Rowan>whether to broaden</v>
+
+00:01:45.300 --> 00:01:46.625 line:88%
 <v Rowan>use.</v>
 
-00:01:47.175 --> 00:01:51.300
-<v Maya>Maya: Stakeholders ask for a standard before the inventory is usable.</v>
+00:01:47.175 --> 00:01:50.087 line:88%
+<v Maya>Maya: Stakeholders ask for a standard before the</v>
 
-00:01:51.650 --> 00:01:54.375
+00:01:50.087 --> 00:01:51.300 line:88%
+<v Maya>inventory is usable.</v>
+
+00:01:51.650 --> 00:01:54.375 line:88%
 <v Maya>How can you move without false confidence?</v>
 
-00:01:58.875 --> 00:02:06.483
-<v Rowan>Rowan: Scope a reversible baseline for one known workflow, keep unresolved assumptions visible and agree when</v>
+00:01:58.875 --> 00:02:02.288 line:88%
+<v Rowan>Rowan: Scope a reversible baseline for one known</v>
 
-00:02:06.483 --> 00:02:07.900
+00:02:02.288 --> 00:02:04.919 line:88%
+<v Rowan>workflow, keep unresolved assumptions</v>
+
+00:02:04.919 --> 00:02:06.483 line:88%
+<v Rowan>visible and agree when</v>
+
+00:02:06.483 --> 00:02:07.900 line:88%
 <v Rowan>review will happen.</v>
 
-00:02:08.250 --> 00:02:12.500
-<v Maya>Maya: A broad rule would break a known critical exception. What do you do?</v>
+00:02:08.250 --> 00:02:10.986 line:88%
+<v Maya>Maya: A broad rule would break a known critical</v>
 
-00:02:12.850 --> 00:02:20.450
-<v Rowan>Rowan: Scope rollout, document the exception and owner, and agree a tested compensating control and expiry.</v>
+00:02:10.986 --> 00:02:12.500 line:88%
+<v Maya>exception. What do you do?</v>
 
-00:02:20.800 --> 00:02:25.050
-<v Rowan>Begin with people, service boundaries and current evidence.</v>
+00:02:12.850 --> 00:02:16.324 line:88%
+<v Rowan>Rowan: Scope rollout, document the exception and</v>
 
-00:02:25.400 --> 00:02:31.600
-<v Maya>Maya: Describe the first three milestones with an owner and one decision you would delay pending evidence.</v>
+00:02:16.324 --> 00:02:19.075 line:88%
+<v Rowan>owner, and agree a tested compensating</v>
+
+00:02:19.075 --> 00:02:20.450 line:88%
+<v Rowan>control and expiry.</v>
+
+00:02:20.800 --> 00:02:23.511 line:88%
+<v Rowan>Begin with people, service boundaries</v>
+
+00:02:23.511 --> 00:02:25.050 line:88%
+<v Rowan>and current evidence.</v>
+
+00:02:25.400 --> 00:02:28.142 line:88%
+<v Maya>Maya: Describe the first three milestones with</v>
+
+00:02:28.142 --> 00:02:30.229 line:88%
+<v Maya>an owner and one decision you would</v>
+
+00:02:30.229 --> 00:02:31.600 line:88%
+<v Maya>delay pending evidence.</v>

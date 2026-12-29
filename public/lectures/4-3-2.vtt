@@ -1,91 +1,193 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.225
-<v Maya>Maya: Separate how the client accesses bytes from how a supported service retains and replicates them.</v>
+00:00:00.000 --> 00:00:02.739 line:88%
+<v Maya>Maya: Separate how the client accesses bytes</v>
 
-00:00:06.575 --> 00:00:14.244
-<v Rowan>Rowan: A copy survives some infrastructure failures, while recoverability still depends on tier, history,</v>
+00:00:02.739 --> 00:00:04.980 line:88%
+<v Maya>from how a supported service retains</v>
 
-00:00:14.244 --> 00:00:16.200
+00:00:04.980 --> 00:00:06.225 line:88%
+<v Maya>and replicates them.</v>
+
+00:00:06.575 --> 00:00:09.702 line:88%
+<v Rowan>Rowan: A copy survives some infrastructure</v>
+
+00:00:09.702 --> 00:00:12.382 line:88%
+<v Rowan>failures, while recoverability still</v>
+
+00:00:12.382 --> 00:00:14.244 line:88%
+<v Rowan>depends on tier, history,</v>
+
+00:00:14.244 --> 00:00:16.200 line:88%
 <v Rowan>access and restore speed.</v>
 
-00:00:16.550 --> 00:00:24.389
-<v Rowan>LRS. Locally redundant storage copies data within a single physical location in the primary region for</v>
+00:00:16.550 --> 00:00:19.842 line:88%
+<v Rowan>LRS. Locally redundant storage copies data</v>
 
-00:00:24.389 --> 00:00:26.925
+00:00:19.842 --> 00:00:22.978 line:88%
+<v Rowan>within a single physical location in the</v>
+
+00:00:22.978 --> 00:00:24.389 line:88%
+<v Rowan>primary region for</v>
+
+00:00:24.389 --> 00:00:26.925 line:88%
 <v Rowan>supported Azure Storage accounts.</v>
 
-00:00:27.275 --> 00:00:35.182
-<v Rowan>Alder stores long-lived scanned documents as blobs, uses Azure Files for the legacy importer’s necessary</v>
+00:00:27.275 --> 00:00:30.686 line:88%
+<v Rowan>Alder stores long-lived scanned documents as</v>
 
-00:00:35.182 --> 00:00:43.089
-<v Rowan>shared path and puts VM guest volumes on managed disks. It rehearses a representative blob retrieval and</v>
+00:00:30.686 --> 00:00:33.632 line:88%
+<v Rowan>blobs, uses Azure Files for the legacy</v>
 
-00:00:43.089 --> 00:00:45.750
+00:00:33.632 --> 00:00:35.182 line:88%
+<v Rowan>importer’s necessary</v>
+
+00:00:35.182 --> 00:00:38.903 line:88%
+<v Rowan>shared path and puts VM guest volumes on managed</v>
+
+00:00:38.903 --> 00:00:41.694 line:88%
+<v Rowan>disks. It rehearses a representative</v>
+
+00:00:41.694 --> 00:00:43.089 line:88%
+<v Rowan>blob retrieval and</v>
+
+00:00:43.089 --> 00:00:45.750 line:88%
 <v Rowan>records the location and age of its</v>
 
-00:00:45.750 --> 00:00:47.875
+00:00:45.750 --> 00:00:47.875 line:88%
 <v Rowan>recoverable copy.</v>
 
-00:00:48.225 --> 00:00:51.225
-<v Maya>Maya: How would you compare two redundancy choices?</v>
+00:00:48.225 --> 00:00:50.085 line:88%
+<v Maya>Maya: How would you compare two</v>
 
-00:00:51.575 --> 00:00:59.170
-<v Rowan>Rowan: Use Blob for objects and select an access tier. Fits API-driven access and enables lifecycle choices.</v>
+00:00:50.085 --> 00:00:51.225 line:88%
+<v Maya>redundancy choices?</v>
 
-00:00:59.170 --> 00:01:06.690
-<v Rowan>Here's the trade-off. Lower storage charges can involve retrieval fees, delays and minimum durations</v>
+00:00:51.575 --> 00:00:55.014 line:88%
+<v Rowan>Rowan: Use Blob for objects and select an access</v>
 
-00:01:06.690 --> 00:01:10.450
-<v Rowan>depending on the tier. When does it fit? Documents</v>
+00:00:55.014 --> 00:00:57.880 line:88%
+<v Rowan>tier. Fits API-driven access and enables</v>
 
-00:01:10.450 --> 00:01:15.925
-<v Rowan>or exports are fetched individually and access frequency is understood.</v>
+00:00:57.880 --> 00:00:59.170 line:88%
+<v Rowan>lifecycle choices.</v>
 
-00:01:16.275 --> 00:01:23.550
-<v Rowan>Use Azure Files or Managed Disks as needed. Fits a network-mounted share or attached block-device</v>
+00:00:59.170 --> 00:01:02.777 line:88%
+<v Rowan>Here's the trade-off. Lower storage charges can</v>
 
-00:01:23.550 --> 00:01:31.125
-<v Rowan>interface. Here's the trade-off. Feature, latency, redundancy and tier choices differ from Blob. When</v>
+00:01:02.777 --> 00:01:05.079 line:88%
+<v Rowan>involve retrieval fees, delays</v>
 
-00:01:31.125 --> 00:01:35.250
-<v Rowan>does it fit? Existing clients require the corresponding</v>
+00:01:05.079 --> 00:01:06.690 line:88%
+<v Rowan>and minimum durations</v>
 
-00:01:35.250 --> 00:01:37.175
+00:01:06.690 --> 00:01:08.762 line:88%
+<v Rowan>depending on the tier. When</v>
+
+00:01:08.762 --> 00:01:10.450 line:88%
+<v Rowan>does it fit? Documents</v>
+
+00:01:10.450 --> 00:01:14.048 line:88%
+<v Rowan>or exports are fetched individually and access</v>
+
+00:01:14.048 --> 00:01:15.925 line:88%
+<v Rowan>frequency is understood.</v>
+
+00:01:16.275 --> 00:01:19.913 line:88%
+<v Rowan>Use Azure Files or Managed Disks as needed. Fits</v>
+
+00:01:19.913 --> 00:01:23.550 line:88%
+<v Rowan>a network-mounted share or attached block-device</v>
+
+00:01:23.550 --> 00:01:26.687 line:88%
+<v Rowan>interface. Here's the trade-off. Feature,</v>
+
+00:01:26.687 --> 00:01:29.442 line:88%
+<v Rowan>latency, redundancy and tier choices</v>
+
+00:01:29.442 --> 00:01:31.125 line:88%
+<v Rowan>differ from Blob. When</v>
+
+00:01:31.125 --> 00:01:33.340 line:88%
+<v Rowan>does it fit? Existing clients</v>
+
+00:01:33.340 --> 00:01:35.250 line:88%
+<v Rowan>require the corresponding</v>
+
+00:01:35.250 --> 00:01:37.175 line:88%
 <v Rowan>access pattern.</v>
 
-00:01:37.525 --> 00:01:44.718
-<v Rowan>Alder measures archival retrieval against the stated one-hour recovery target rather than assuming</v>
+00:01:37.525 --> 00:01:40.896 line:88%
+<v Rowan>Alder measures archival retrieval against the</v>
 
-00:01:44.718 --> 00:01:47.800
+00:01:40.896 --> 00:01:43.219 line:88%
+<v Rowan>stated one-hour recovery target</v>
+
+00:01:43.219 --> 00:01:44.718 line:88%
+<v Rowan>rather than assuming</v>
+
+00:01:44.718 --> 00:01:47.800 line:88%
 <v Rowan>low-cost storage is immediately available.</v>
 
-00:01:48.350 --> 00:01:54.925
-<v Maya>Maya: The storage team proposes GRS as the only recovery measure against accidental deletion.</v>
+00:01:48.350 --> 00:01:51.709 line:88%
+<v Maya>Maya: The storage team proposes GRS as the only</v>
 
-00:01:55.275 --> 00:01:58.075
+00:01:51.709 --> 00:01:54.925 line:88%
+<v Maya>recovery measure against accidental deletion.</v>
+
+00:01:55.275 --> 00:01:58.075 line:88%
 <v Maya>What evidence and alternatives are needed?</v>
 
-00:02:02.575 --> 00:02:10.045
-<v Rowan>Rowan: Replication can carry deletions or corrupt writes. Retain suitable versions or backups with a distinct</v>
+00:02:02.575 --> 00:02:05.437 line:88%
+<v Rowan>Rowan: Replication can carry deletions or</v>
 
-00:02:10.045 --> 00:02:14.000
-<v Rowan>recovery pathway and test a point-in-time restoration.</v>
+00:02:05.437 --> 00:02:08.439 line:88%
+<v Rowan>corrupt writes. Retain suitable versions or</v>
 
-00:02:14.350 --> 00:02:20.075
-<v Maya>Maya: One sensitive workload cannot leave its approved region. What happens to geo choices?</v>
+00:02:08.439 --> 00:02:10.045 line:88%
+<v Rowan>backups with a distinct</v>
 
-00:02:20.425 --> 00:02:27.365
-<v Rowan>Rowan: Verify the replication destination against the approved data locations and choose an eligible</v>
+00:02:10.045 --> 00:02:12.060 line:88%
+<v Rowan>recovery pathway and test a</v>
 
-00:02:27.365 --> 00:02:30.275
+00:02:12.060 --> 00:02:14.000 line:88%
+<v Rowan>point-in-time restoration.</v>
+
+00:02:14.350 --> 00:02:17.213 line:88%
+<v Maya>Maya: One sensitive workload cannot leave its</v>
+
+00:02:17.213 --> 00:02:20.075 line:88%
+<v Maya>approved region. What happens to geo choices?</v>
+
+00:02:20.425 --> 00:02:23.328 line:88%
+<v Rowan>Rowan: Verify the replication destination</v>
+
+00:02:23.328 --> 00:02:26.090 line:88%
+<v Rowan>against the approved data locations and</v>
+
+00:02:26.090 --> 00:02:27.365 line:88%
+<v Rowan>choose an eligible</v>
+
+00:02:27.365 --> 00:02:30.275 line:88%
 <v Rowan>alternative if those purposes conflict.</v>
 
-00:02:30.625 --> 00:02:38.466
-<v Rowan>Use Blob for objects, Azure Files for supported network file-share access, and managed disks for VM</v>
+00:02:30.625 --> 00:02:34.424 line:88%
+<v Rowan>Use Blob for objects, Azure Files for supported</v>
 
-00:02:38.466 --> 00:02:39.575
+00:02:34.424 --> 00:02:36.849 line:88%
+<v Rowan>network file-share access, and</v>
+
+00:02:36.849 --> 00:02:38.466 line:88%
+<v Rowan>managed disks for VM</v>
+
+00:02:38.466 --> 00:02:39.575 line:88%
 <v Rowan>block storage.</v>
 
-00:02:39.925 --> 00:02:46.775
-<v Maya>Maya: Compare three data interfaces and name one retention control independent of live redundancy.</v>
+00:02:39.925 --> 00:02:43.350 line:88%
+<v Maya>Maya: Compare three data interfaces and name one</v>
+
+00:02:43.350 --> 00:02:45.419 line:88%
+<v Maya>retention control independent</v>
+
+00:02:45.419 --> 00:02:46.775 line:88%
+<v Maya>of live redundancy.</v>

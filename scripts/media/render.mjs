@@ -6,7 +6,13 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import sharp from 'sharp';
 import { diagramModel } from './diagram-data.mjs';
+import { lectureCaptions } from './captions.mjs';
 import { renderFrame } from './visuals.mjs';
+import { sceneFrames } from './visual-timeline.mjs';
+import { estateRolesFrames } from './estate-roles.mjs';
+import { hubSpokeFrames } from './hub-spoke-storyboard.mjs';
+import { azureDepthFrames } from './azure-depth-storyboard.mjs';
+import { priorityFocus, priorityStoryboard } from './priority-focus.mjs';
 
 const { values: args } = parseArgs({
   options: {
@@ -23,7 +29,7 @@ const work = resolve(args.work);
 const encoder = resolve(args.ffmpeg);
 await access(encoder, constants.X_OK);
 const plan = JSON.parse(await readFile(args.plan, 'utf8'));
-if (plan.schema !== 2 || !plan.sourceFingerprints) throw new Error('Regenerate the media plan with scripts/media/plan.mjs.');
+if (plan.schema !== 2 || !plan.sourceFingerprints || !plan.lectureOptions) throw new Error('Regenerate the media plan with scripts/media/plan.mjs.');
 const publicDir = args.preview ? join(work, 'preview') : resolve('public');
 const encoded = join(work, args.preview ? 'preview-index' : 'encoded');
 const jobs = plan.jobs.filter((job) => (!args.only || args.only.includes(job.slug)) &&
@@ -40,7 +46,13 @@ const exists = (file) => stat(file).then((info) => info.isFile(), () => false);
 const readJSON = async (file) => JSON.parse(await readFile(file, 'utf8'));
 const writeJSON = (file, value) => writeFile(file, JSON.stringify(value) + '\n');
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-const version = 7;
+// An encoder or drawing change invalidates lecture frames without resynthesizing speech.
+const lectureDesign = createHash('sha256');
+for (const name of ['typography.mjs', 'diagram-data.mjs', 'captions.mjs', 'visuals.mjs', 'visual-timeline.mjs', 'estate-roles.mjs', 'hub-spoke-storyboard.mjs', 'azure-depth-storyboard.mjs', 'priority-focus.mjs']) {
+  lectureDesign.update(await readFile(new URL(name, import.meta.url)));
+}
+const lectureDesignSignature = lectureDesign.digest('hex');
+const renderVersion = (job) => job.kind === 'lecture' ? 8 : 7;
 const diagramCache = new Map();
 
 function run(command, options) {
@@ -56,25 +68,19 @@ function run(command, options) {
   });
 }
 
-function formatTime(seconds) {
-  const ms = Math.round(seconds * 1000);
-  const integral = Math.floor(ms / 1000);
-  const hours = Math.floor(integral / 3600);
-  const minutes = Math.floor(integral / 60) % 60;
-  const whole = integral % 60;
-  return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(whole).padStart(2, '0')}.${String(ms % 1000).padStart(3, '0')}`;
-}
-
-function vttText(value) {
-  return value.replace(/[<>&]/g, (char) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[char])
-    .replace(/-->/g, '→').replace(/\r?\n/g, ' ');
+function storyboardForScene(job, scene, index) {
+  if (job.id === '3.5.1') return estateRolesFrames(scene, index);
+  if (job.id === '4.2.2') return hubSpokeFrames(scene, index);
+  const azure = azureDepthFrames(job.id, scene, index);
+  return azure.length ? azure : priorityStoryboard(job.id, scene, index);
 }
 
 function presentationTranscript(job, time, tempo) {
   return job.scenes.flatMap((scene, index) => {
     const start = time.scenes[index].start / tempo;
     if (job.kind === 'lecture') {
-      return [{ title: scene.title, time: start, text: scene.cues.map((cue) => cue.text).join(' ') }];
+      const title = storyboardForScene(job, scene, index)[0]?.title ?? scene.title;
+      return [{ title, time: start, text: scene.cues.map((cue) => cue.text).join(' ') }];
     }
     return scene.cues.map((cue, cueIndex) => ({
       ...(cueIndex === 0 ? { title: scene.title, time: start } : {}),
@@ -124,8 +130,9 @@ const matchingSpeech = async (job) => {
 async function render(job, info) {
   const speech = join(work, 'speech', job.slug);
   const staging = join(work, 'assets', job.slug);
+  const version = renderVersion(job);
   const signature = createHash('sha256').update(JSON.stringify([version, info.signature, job,
-    job.kind === 'lecture' ? plan.diagrams[job.diagramKey] : null])).digest('hex');
+    plan.sourceFingerprints[job.slug], job.kind === 'lecture' ? lectureDesignSignature : null])).digest('hex');
   const receipt = join(encoded, job.slug + '.json');
   if (await exists(receipt)) {
     const prior = await readJSON(receipt);
@@ -150,19 +157,31 @@ async function render(job, info) {
     entry.audio = `audio/${job.slug}.m4a`;
     await publishFile(target, entry.audio);
   } else {
-    const frameNames = [];
+    const frames = [];
     const sourceDiagram = plan.diagrams[job.diagramKey];
     const model = await getDiagram(job.diagramKey);
     for (const [index, scene] of job.scenes.entries()) {
-      const image = join(staging, `frame-${String(index + 1).padStart(2, '0')}.png`);
-      const svg = renderFrame(job, scene, index, sourceDiagram, model);
-      await sharp(Buffer.from(svg)).png().toFile(image);
-      frameNames.push(image);
+      const storyboard = storyboardForScene(job, scene, index);
+      for (const beat of sceneFrames(scene, info.scenes[index], storyboard)) {
+        const image = join(staging, `frame-${String(frames.length + 1).padStart(3, '0')}.png`);
+        if (frames.at(-1)?.start >= beat.start) {
+          throw new Error(`Out-of-order visual cue in ${job.slug} scene ${index + 1}.`);
+        }
+        try {
+          const focusStep = beat.text ? priorityFocus(job.id, index, beat.text) : null;
+          const svg = renderFrame(job, scene, index, sourceDiagram, model, { ...beat, focusStep }, plan.lectureOptions[job.slug]);
+          await sharp(Buffer.from(svg)).png().toFile(image);
+        } catch (error) {
+          throw new Error(`Could not render ${job.slug} scene ${index + 1} at ${beat.start.toFixed(1)}s: ${error.message}`, { cause: error });
+        }
+        frames.push({ image, start: beat.start });
+      }
     }
-    await sharp(frameNames[0]).resize(960, 540).jpeg({ quality: 85 }).toFile(join(staging, 'poster.jpg'));
-    const sequence = info.scenes.map((scene, index) =>
-      `file '${frameNames[index].replaceAll("'", "'\\''")}'\nduration ${(scene.end - scene.start).toFixed(4)}\n`
-    ).join('') + `file '${frameNames.at(-1).replaceAll("'", "'\\''")}'\n`;
+    await sharp(frames[0].image).resize(960, 540).jpeg({ quality: 86 }).toFile(join(staging, 'poster.jpg'));
+    const quoteFrame = (file) => `file '${file.replaceAll("'", "'\\''")}'\n`;
+    const sequence = frames.map(({ image, start }, index) =>
+      quoteFrame(image) + `duration ${((frames[index + 1]?.start ?? info.duration) - start).toFixed(4)}\n`,
+    ).join('') + quoteFrame(frames.at(-1).image);
     const frameList = join(staging, 'frames.txt');
     await writeFile(frameList, sequence);
     const video = join(staging, 'lecture.mp4');
@@ -174,15 +193,8 @@ async function render(job, info) {
       '-pix_fmt', 'yuv420p', '-tune', 'stillimage', '-g', '240',
       '-c:a', 'aac', '-b:a', '38k', '-ar', '24000', '-movflags', '+faststart', video,
     ]);
-    let previousSpeaker;
-    const captions = info.scenes.flatMap((scene) => scene.captions).map((caption) => {
-      const switched = previousSpeaker !== caption.speaker;
-      previousSpeaker = caption.speaker;
-      const prefix = switched ? `${caption.speaker}: ` : '';
-      return `${formatTime(caption.start)} --> ${formatTime(caption.end)}\n<v ${caption.speaker}>${vttText(prefix + caption.text)}</v>\n`;
-    }).join('\n');
     const captionsFile = join(staging, 'captions.vtt');
-    await writeFile(captionsFile, 'WEBVTT\n\n' + captions);
+    await writeFile(captionsFile, lectureCaptions(info.scenes));
     entry.video = `lectures/${job.slug}.mp4`;
     entry.poster = `lectures/${job.slug}.jpg`;
     entry.captions = `lectures/${job.slug}.vtt`;
@@ -195,18 +207,23 @@ async function render(job, info) {
 }
 
 async function writeCatalog() {
+  const catalog = join(publicDir, 'media-catalog.json');
+  const existing = await exists(catalog) ? await readJSON(catalog) : { schema: 1, lessons: {}, sessions: {} };
   const records = { schema: 1, lessons: {}, sessions: {} };
   for (const job of plan.jobs) {
     const receipt = join(encoded, job.slug + '.json');
+    const { kind, id, slug } = job;
+    const group = kind === 'lecture' ? 'lessons' : 'sessions';
+    const previous = existing[group][id];
+    if (previous && await validPaths({ kind, ...previous })) records[group][id] = previous;
     if (!await exists(receipt)) continue;
-    const { kind, id, version: builtWith, fingerprint, signature, ...entry } = await readJSON(receipt);
-    if (builtWith === version && fingerprint === plan.fingerprints[job.slug] &&
-        entry.sourceFingerprint === plan.sourceFingerprints[job.slug] &&
-        await validPaths({ kind, ...entry })) {
-      records[kind === 'lecture' ? 'lessons' : 'sessions'][id] = entry;
-    }
+    const {
+      kind: builtKind, id: builtId, version: builtWith, fingerprint, signature, ...entry
+    } = await readJSON(receipt);
+    if (builtKind === kind && builtId === id && builtWith === renderVersion(job) &&
+        fingerprint === plan.fingerprints[slug] && entry.sourceFingerprint === plan.sourceFingerprints[slug] &&
+        await validPaths({ kind, ...entry })) records[group][id] = entry;
   }
-  const catalog = join(publicDir, 'media-catalog.json');
   await writeJSON(catalog + '.building', records);
   await rename(catalog + '.building', catalog);
   return [Object.keys(records.lessons).length, Object.keys(records.sessions).length];
@@ -233,4 +250,5 @@ while (remaining.size) {
   }));
   latest = await writeCatalog();
 }
-console.log(`Media catalog: ${latest[0]}/173 lectures and ${latest[1]}/30 episodes.`);
+const expectedLectures = plan.jobs.filter(({ kind }) => kind === 'lecture').length;
+console.log(`Media catalog: ${latest[0]}/${expectedLectures} lectures and ${latest[1]}/${plan.jobs.length - expectedLectures} episodes.`);

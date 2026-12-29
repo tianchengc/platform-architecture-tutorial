@@ -1,88 +1,184 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.550
-<v Maya>Maya: Seed early, measure the delta and check metadata as well as bytes.</v>
+00:00:00.000 --> 00:00:02.884 line:88%
+<v Maya>Maya: Seed early, measure the delta and check</v>
 
-00:00:04.900 --> 00:00:12.443
-<v Rowan>Rowan: Storage volumes have data gravity: copying, changing dependencies and validating large stores consumes</v>
+00:00:02.884 --> 00:00:04.550 line:88%
+<v Maya>metadata as well as bytes.</v>
 
-00:00:12.443 --> 00:00:15.475
+00:00:04.900 --> 00:00:07.790 line:88%
+<v Rowan>Rowan: Storage volumes have data gravity:</v>
+
+00:00:07.790 --> 00:00:10.963 line:88%
+<v Rowan>copying, changing dependencies and validating</v>
+
+00:00:10.963 --> 00:00:12.443 line:88%
+<v Rowan>large stores consumes</v>
+
+00:00:12.443 --> 00:00:15.475 line:88%
 <v Rowan>time even when the compute move is quick.</v>
 
-00:00:15.825 --> 00:00:21.000
-<v Rowan>Seed. Bulk initial transfer performed ahead of the maintenance window.</v>
+00:00:15.825 --> 00:00:19.275 line:88%
+<v Rowan>Seed. Bulk initial transfer performed ahead of</v>
 
-00:00:21.350 --> 00:00:28.429
-<v Rowan>Inventory the objects and permissions, choose a transfer method, measure effective throughput with</v>
+00:00:19.275 --> 00:00:21.000 line:88%
+<v Rowan>the maintenance window.</v>
 
-00:00:28.429 --> 00:00:35.652
-<v Rowan>protocol overhead, seed, then incrementally copy changes. At cutover fence writes, capture an agreed</v>
+00:00:21.350 --> 00:00:24.816 line:88%
+<v Rowan>Inventory the objects and permissions, choose a</v>
 
-00:00:35.652 --> 00:00:39.625
-<v Rowan>consistency point and copy the remaining delta. Compare</v>
+00:00:24.816 --> 00:00:26.585 line:88%
+<v Rowan>transfer method, measure</v>
 
-00:00:39.625 --> 00:00:47.314
-<v Rowan>counts and meaningful integrity evidence, and verify permissions, extended metadata and representative</v>
+00:00:26.585 --> 00:00:28.429 line:88%
+<v Rowan>effective throughput with</v>
 
-00:00:47.314 --> 00:00:49.575
+00:00:28.429 --> 00:00:31.967 line:88%
+<v Rowan>protocol overhead, seed, then incrementally copy</v>
+
+00:00:31.967 --> 00:00:33.809 line:88%
+<v Rowan>changes. At cutover fence</v>
+
+00:00:33.809 --> 00:00:35.652 line:88%
+<v Rowan>writes, capture an agreed</v>
+
+00:00:35.652 --> 00:00:37.859 line:88%
+<v Rowan>consistency point and copy the</v>
+
+00:00:37.859 --> 00:00:39.625 line:88%
+<v Rowan>remaining delta. Compare</v>
+
+00:00:39.625 --> 00:00:43.085 line:88%
+<v Rowan>counts and meaningful integrity evidence, and</v>
+
+00:00:43.085 --> 00:00:45.930 line:88%
+<v Rowan>verify permissions, extended metadata</v>
+
+00:00:45.930 --> 00:00:47.314 line:88%
+<v Rowan>and representative</v>
+
+00:00:47.314 --> 00:00:49.575 line:88%
 <v Rowan>reads before changing clients.</v>
 
-00:00:49.925 --> 00:00:53.600
-<v Maya>Maya: How would you transfer when the circuit cannot carry the seed?</v>
+00:00:49.925 --> 00:00:52.393 line:88%
+<v Maya>Maya: How would you transfer when the circuit</v>
 
-00:00:53.950 --> 00:01:01.112
-<v Rowan>Rowan: Online seeding with incremental sync. Can keep a small final delta. Here's the trade-off. Consumes</v>
+00:00:52.393 --> 00:00:53.600 line:88%
+<v Maya>cannot carry the seed?</v>
 
-00:01:01.112 --> 00:01:08.712
-<v Rowan>network and source I/O and can chase a fast writer. When does it fit? Measured bandwidth and change rate</v>
+00:00:53.950 --> 00:00:57.287 line:88%
+<v Rowan>Rowan: Online seeding with incremental sync. Can</v>
 
-00:01:08.712 --> 00:01:10.100
+00:00:57.287 --> 00:00:59.790 line:88%
+<v Rowan>keep a small final delta. Here's the</v>
+
+00:00:59.790 --> 00:01:01.112 line:88%
+<v Rowan>trade-off. Consumes</v>
+
+00:01:01.112 --> 00:01:04.315 line:88%
+<v Rowan>network and source I/O and can chase a fast</v>
+
+00:01:04.315 --> 00:01:06.849 line:88%
+<v Rowan>writer. When does it fit? Measured</v>
+
+00:01:06.849 --> 00:01:08.712 line:88%
+<v Rowan>bandwidth and change rate</v>
+
+00:01:08.712 --> 00:01:10.100 line:88%
 <v Rowan>permit convergence.</v>
 
-00:01:10.450 --> 00:01:18.165
-<v Rowan>Offline bulk seed plus online delta. Moves a large initial dataset without using the whole source link.</v>
+00:01:10.450 --> 00:01:13.811 line:88%
+<v Rowan>Offline bulk seed plus online delta. Moves a</v>
 
-00:01:18.165 --> 00:01:25.954
-<v Rowan>Here's the trade-off. Logistics, target ingestion and later deltas still consume time. When does it fit?</v>
+00:01:13.811 --> 00:01:16.790 line:88%
+<v Rowan>large initial dataset without using the</v>
 
-00:01:25.954 --> 00:01:29.175
+00:01:16.790 --> 00:01:18.165 line:88%
+<v Rowan>whole source link.</v>
+
+00:01:18.165 --> 00:01:21.143 line:88%
+<v Rowan>Here's the trade-off. Logistics, target</v>
+
+00:01:21.143 --> 00:01:24.198 line:88%
+<v Rowan>ingestion and later deltas still consume</v>
+
+00:01:24.198 --> 00:01:25.954 line:88%
+<v Rowan>time. When does it fit?</v>
+
+00:01:25.954 --> 00:01:29.175 line:88%
 <v Rowan>The initial transfer cannot finish over the</v>
 
-00:01:29.175 --> 00:01:31.700
+00:01:29.175 --> 00:01:31.700 line:88%
 <v Rowan>available circuit in time.</v>
 
-00:01:32.050 --> 00:01:41.218
-<v Rowan>Alder measures 80 MiB/s sustained. A 120 GiB final delta takes about 25.6 minutes. Eighteen more minutes</v>
+00:01:32.050 --> 00:01:36.005 line:88%
+<v Rowan>Alder measures 80 MiB/s sustained. A 120 GiB</v>
 
-00:01:41.218 --> 00:01:50.122
-<v Rowan>of validation exceed a 40-minute window. Reduce the delta below about 103 GiB just to fit, then leave</v>
+00:01:36.005 --> 00:01:39.331 line:88%
+<v Rowan>final delta takes about 25.6 minutes.</v>
 
-00:01:50.122 --> 00:01:52.150
+00:01:39.331 --> 00:01:41.218 line:88%
+<v Rowan>Eighteen more minutes</v>
+
+00:01:41.218 --> 00:01:45.446 line:88%
+<v Rowan>of validation exceed a 40-minute window. Reduce</v>
+
+00:01:45.446 --> 00:01:48.503 line:88%
+<v Rowan>the delta below about 103 GiB just</v>
+
+00:01:48.503 --> 00:01:50.122 line:88%
+<v Rowan>to fit, then leave</v>
+
+00:01:50.122 --> 00:01:52.150 line:88%
 <v Rowan>additional contingency.</v>
 
-00:01:52.700 --> 00:01:57.750
-<v Maya>Maya: The byte count matches, but the ACL check fails for an operator account.</v>
+00:01:52.700 --> 00:01:55.782 line:88%
+<v Maya>Maya: The byte count matches, but the ACL check</v>
 
-00:01:58.100 --> 00:02:00.575
+00:01:55.782 --> 00:01:57.750 line:88%
+<v Maya>fails for an operator account.</v>
+
+00:01:58.100 --> 00:02:00.575 line:88%
 <v Maya>Can you route that team to the new share?</v>
 
-00:02:05.075 --> 00:02:12.366
-<v Rowan>Rowan: Keep the source authoritative, inspect protocol and identity mapping and correct the permissions. Rerun</v>
+00:02:05.075 --> 00:02:08.113 line:88%
+<v Rowan>Rowan: Keep the source authoritative, inspect</v>
 
-00:02:12.366 --> 00:02:16.825
-<v Rowan>representative reads and writes as real roles before switching.</v>
+00:02:08.113 --> 00:02:11.151 line:88%
+<v Rowan>protocol and identity mapping and correct the</v>
 
-00:02:17.175 --> 00:02:19.475
+00:02:11.151 --> 00:02:12.366 line:88%
+<v Rowan>permissions. Rerun</v>
+
+00:02:12.366 --> 00:02:15.171 line:88%
+<v Rowan>representative reads and writes as real</v>
+
+00:02:15.171 --> 00:02:16.825 line:88%
+<v Rowan>roles before switching.</v>
+
+00:02:17.175 --> 00:02:19.475 line:88%
 <v Maya>Maya: How do you test permission parity?</v>
 
-00:02:19.825 --> 00:02:27.738
-<v Rowan>Rowan: Run representative reads and writes with each intended role, including expected denials. Compare source</v>
+00:02:19.825 --> 00:02:23.269 line:88%
+<v Rowan>Rowan: Run representative reads and writes with</v>
 
-00:02:27.738 --> 00:02:29.275
+00:02:23.269 --> 00:02:26.053 line:88%
+<v Rowan>each intended role, including expected</v>
+
+00:02:26.053 --> 00:02:27.738 line:88%
+<v Rowan>denials. Compare source</v>
+
+00:02:27.738 --> 00:02:29.275 line:88%
 <v Rowan>and target behavior.</v>
 
-00:02:29.625 --> 00:02:34.900
-<v Rowan>Bulk copying usually belongs outside the service interruption window.</v>
+00:02:29.625 --> 00:02:33.349 line:88%
+<v Rowan>Bulk copying usually belongs outside the service</v>
 
-00:02:35.250 --> 00:02:40.725
-<v Maya>Maya: Calculate final transfer plus validation time and name two non-byte checks.</v>
+00:02:33.349 --> 00:02:34.900 line:88%
+<v Rowan>interruption window.</v>
+
+00:02:35.250 --> 00:02:38.398 line:88%
+<v Maya>Maya: Calculate final transfer plus validation</v>
+
+00:02:38.398 --> 00:02:40.725 line:88%
+<v Maya>time and name two non-byte checks.</v>

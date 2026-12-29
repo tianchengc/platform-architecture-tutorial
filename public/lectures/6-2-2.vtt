@@ -1,94 +1,211 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.900
-<v Maya>Maya: Document who can accept the residual exposure and how the exception ends.</v>
+00:00:00.000 --> 00:00:02.638 line:88%
+<v Maya>Maya: Document who can accept the residual</v>
 
-00:00:05.250 --> 00:00:13.075
-<v Rowan>Rowan: An exception that silently renews or applies to a much wider scope can replace the baseline by accident.</v>
+00:00:02.638 --> 00:00:04.900 line:88%
+<v Maya>exposure and how the exception ends.</v>
 
-00:00:13.425 --> 00:00:20.150
-<v Rowan>Residual exposure. What remains possible after the controls that will actually be in force.</v>
+00:00:05.250 --> 00:00:08.337 line:88%
+<v Rowan>Rowan: An exception that silently renews or</v>
 
-00:00:20.500 --> 00:00:27.345
-<v Rowan>Define the exact requirement, scope, time, reason and alternatives. Gather evidence about the</v>
+00:00:08.337 --> 00:00:11.567 line:88%
+<v Rowan>applies to a much wider scope can replace the</v>
 
-00:00:27.345 --> 00:00:34.853
-<v Rowan>compensating controls, name the owner and review the remaining risk against delegated limits. Escalate</v>
+00:00:11.567 --> 00:00:13.075 line:88%
+<v Rowan>baseline by accident.</v>
 
-00:00:34.853 --> 00:00:38.975
-<v Rowan>when the approver lacks authority or the baseline cannot</v>
+00:00:13.425 --> 00:00:16.862 line:88%
+<v Rowan>Residual exposure. What remains possible after</v>
 
-00:00:38.975 --> 00:00:46.838
-<v Rowan>be waived. Implement time-bound controls, watch for conditions that invalidate the decision, and record</v>
+00:00:16.862 --> 00:00:20.150 line:88%
+<v Rowan>the controls that will actually be in force.</v>
 
-00:00:46.838 --> 00:00:48.975
+00:00:20.500 --> 00:00:23.659 line:88%
+<v Rowan>Define the exact requirement, scope, time,</v>
+
+00:00:23.659 --> 00:00:25.991 line:88%
+<v Rowan>reason and alternatives. Gather</v>
+
+00:00:25.991 --> 00:00:27.345 line:88%
+<v Rowan>evidence about the</v>
+
+00:00:27.345 --> 00:00:30.949 line:88%
+<v Rowan>compensating controls, name the owner and review</v>
+
+00:00:30.949 --> 00:00:32.901 line:88%
+<v Rowan>the remaining risk against</v>
+
+00:00:32.901 --> 00:00:34.853 line:88%
+<v Rowan>delegated limits. Escalate</v>
+
+00:00:34.853 --> 00:00:37.551 line:88%
+<v Rowan>when the approver lacks authority or</v>
+
+00:00:37.551 --> 00:00:38.975 line:88%
+<v Rowan>the baseline cannot</v>
+
+00:00:38.975 --> 00:00:42.634 line:88%
+<v Rowan>be waived. Implement time-bound controls, watch</v>
+
+00:00:42.634 --> 00:00:45.281 line:88%
+<v Rowan>for conditions that invalidate the</v>
+
+00:00:45.281 --> 00:00:46.838 line:88%
+<v Rowan>decision, and record</v>
+
+00:00:46.838 --> 00:00:48.975 line:88%
 <v Rowan>a tested exit before expiry.</v>
 
-00:00:49.325 --> 00:00:52.625
-<v Maya>Maya: How would you design an exit that can be verified?</v>
+00:00:49.325 --> 00:00:51.365 line:88%
+<v Maya>Maya: How would you design an exit</v>
 
-00:00:52.975 --> 00:01:00.733
-<v Rowan>Rowan: Decline and redesign. Keeps the baseline and avoids taking the residual exposure. Here's the trade-off.</v>
+00:00:51.365 --> 00:00:52.625 line:88%
+<v Maya>that can be verified?</v>
 
-00:01:00.733 --> 00:01:08.566
-<v Rowan>Can delay delivery or require a smaller service scope. When does it fit? The impact is outside tolerance</v>
+00:00:52.975 --> 00:00:56.351 line:88%
+<v Rowan>Rowan: Decline and redesign. Keeps the baseline</v>
 
-00:01:08.566 --> 00:01:10.825
+00:00:56.351 --> 00:00:59.224 line:88%
+<v Rowan>and avoids taking the residual exposure.</v>
+
+00:00:59.224 --> 00:01:00.733 line:88%
+<v Rowan>Here's the trade-off.</v>
+
+00:01:00.733 --> 00:01:04.342 line:88%
+<v Rowan>Can delay delivery or require a smaller service</v>
+
+00:01:04.342 --> 00:01:07.030 line:88%
+<v Rowan>scope. When does it fit? The impact</v>
+
+00:01:07.030 --> 00:01:08.566 line:88%
+<v Rowan>is outside tolerance</v>
+
+00:01:08.566 --> 00:01:10.825 line:88%
 <v Rowan>or the protection is unproven.</v>
 
-00:01:11.175 --> 00:01:18.521
-<v Rowan>Approve a bounded exception. Can support a necessary temporary operation while remediation proceeds.</v>
+00:01:11.175 --> 00:01:14.323 line:88%
+<v Rowan>Approve a bounded exception. Can support a</v>
 
-00:01:18.521 --> 00:01:26.088
-<v Rowan>Here's the trade-off. Requires monitoring and escalation if conditions fail; risk remains. When does it</v>
+00:01:14.323 --> 00:01:16.947 line:88%
+<v Rowan>necessary temporary operation while</v>
 
-00:01:26.088 --> 00:01:29.100
+00:01:16.947 --> 00:01:18.521 line:88%
+<v Rowan>remediation proceeds.</v>
+
+00:01:18.521 --> 00:01:21.893 line:88%
+<v Rowan>Here's the trade-off. Requires monitoring and</v>
+
+00:01:21.893 --> 00:01:24.515 line:88%
+<v Rowan>escalation if conditions fail; risk</v>
+
+00:01:24.515 --> 00:01:26.088 line:88%
+<v Rowan>remains. When does it</v>
+
+00:01:26.088 --> 00:01:29.100 line:88%
 <v Rowan>fit? The authority can make the decision,</v>
 
-00:01:29.100 --> 00:01:33.300
-<v Rowan>alternatives are considered and the end is credible.</v>
+00:01:29.100 --> 00:01:31.653 line:88%
+<v Rowan>alternatives are considered and</v>
 
-00:01:33.650 --> 00:01:41.361
-<v Rowan>Alder keeps a managed supplier read route for diagnostics for 14 days while migrating the integration.</v>
+00:01:31.653 --> 00:01:33.300 line:88%
+<v Rowan>the end is credible.</v>
 
-00:01:41.361 --> 00:01:48.544
-<v Rowan>Only sanitised logs are accessible within the approved scope. The service owner tests denial of</v>
+00:01:33.650 --> 00:01:37.120 line:88%
+<v Rowan>Alder keeps a managed supplier read route for</v>
 
-00:01:48.544 --> 00:01:52.475
-<v Rowan>restricted data, the access owner configures the end</v>
+00:01:37.120 --> 00:01:39.356 line:88%
+<v Rowan>diagnostics for 14 days while</v>
 
-00:01:52.475 --> 00:01:57.350
-<v Rowan>time, and the risk authority approves the specific residual risk.</v>
+00:01:39.356 --> 00:01:41.361 line:88%
+<v Rowan>migrating the integration.</v>
 
-00:01:57.900 --> 00:02:04.050
-<v Maya>Maya: At expiry the replacement is unready and the supplier asks to “keep it open until later.”</v>
+00:01:41.361 --> 00:01:44.837 line:88%
+<v Rowan>Only sanitised logs are accessible within the</v>
 
-00:02:04.400 --> 00:02:08.500
-<v Maya>What changes have to be demonstrated before any new decision?</v>
+00:01:44.837 --> 00:01:46.922 line:88%
+<v Rowan>approved scope. The service</v>
 
-00:02:13.000 --> 00:02:20.183
-<v Rowan>Rowan: Check the original expiry terms and enforce the safe fallback unless a newly scoped and authorised</v>
+00:01:46.922 --> 00:01:48.544 line:88%
+<v Rowan>owner tests denial of</v>
 
-00:02:20.183 --> 00:02:27.585
-<v Rowan>decision approves fresh conditions. Revalidate evidence and record an identified date and accountable</v>
+00:01:48.544 --> 00:01:51.087 line:88%
+<v Rowan>restricted data, the access owner</v>
 
-00:02:27.585 --> 00:02:28.025
+00:01:51.087 --> 00:01:52.475 line:88%
+<v Rowan>configures the end</v>
+
+00:01:52.475 --> 00:01:55.598 line:88%
+<v Rowan>time, and the risk authority approves the</v>
+
+00:01:55.598 --> 00:01:57.350 line:88%
+<v Rowan>specific residual risk.</v>
+
+00:01:57.900 --> 00:02:00.910 line:88%
+<v Maya>Maya: At expiry the replacement is unready and</v>
+
+00:02:00.910 --> 00:02:04.050 line:88%
+<v Maya>the supplier asks to “keep it open until later.”</v>
+
+00:02:04.400 --> 00:02:06.860 line:88%
+<v Maya>What changes have to be demonstrated</v>
+
+00:02:06.860 --> 00:02:08.500 line:88%
+<v Maya>before any new decision?</v>
+
+00:02:13.000 --> 00:02:15.929 line:88%
+<v Rowan>Rowan: Check the original expiry terms and</v>
+
+00:02:15.929 --> 00:02:18.718 line:88%
+<v Rowan>enforce the safe fallback unless a newly</v>
+
+00:02:18.718 --> 00:02:20.183 line:88%
+<v Rowan>scoped and authorised</v>
+
+00:02:20.183 --> 00:02:23.622 line:88%
+<v Rowan>decision approves fresh conditions. Revalidate</v>
+
+00:02:23.622 --> 00:02:26.090 line:88%
+<v Rowan>evidence and record an identified</v>
+
+00:02:26.090 --> 00:02:27.585 line:88%
+<v Rowan>date and accountable</v>
+
+00:02:27.585 --> 00:02:28.025 line:88%
 <v Rowan>owner.</v>
 
-00:02:28.375 --> 00:02:33.150
-<v Maya>Maya: Monitoring stops on day three of a time-bound exception. What would you do?</v>
+00:02:28.375 --> 00:02:30.763 line:88%
+<v Maya>Maya: Monitoring stops on day three of a</v>
 
-00:02:33.500 --> 00:02:41.390
-<v Rowan>Rowan: Apply the pre-agreed hold or disable action, fix monitoring and reassess whether the original conditions</v>
+00:02:30.763 --> 00:02:33.150 line:88%
+<v Maya>time-bound exception. What would you do?</v>
 
-00:02:41.390 --> 00:02:42.300
+00:02:33.500 --> 00:02:36.612 line:88%
+<v Rowan>Rowan: Apply the pre-agreed hold or disable</v>
+
+00:02:36.612 --> 00:02:40.014 line:88%
+<v Rowan>action, fix monitoring and reassess whether the</v>
+
+00:02:40.014 --> 00:02:41.390 line:88%
+<v Rowan>original conditions</v>
+
+00:02:41.390 --> 00:02:42.300 line:88%
 <v Rowan>still apply.</v>
 
-00:02:42.650 --> 00:02:47.075
-<v Rowan>A risk exception limits who, what, where and when it covers.</v>
+00:02:42.650 --> 00:02:45.650 line:88%
+<v Rowan>A risk exception limits who, what, where</v>
 
-00:02:47.425 --> 00:02:53.783
-<v Maya>Maya: Explain an exception through requirement, scope, evidence, authority, expiry and what happens if</v>
+00:02:45.650 --> 00:02:47.075 line:88%
+<v Rowan>and when it covers.</v>
 
-00:02:53.783 --> 00:02:54.975
+00:02:47.425 --> 00:02:50.413 line:88%
+<v Maya>Maya: Explain an exception through requirement,</v>
+
+00:02:50.413 --> 00:02:52.575 line:88%
+<v Maya>scope, evidence, authority, expiry</v>
+
+00:02:52.575 --> 00:02:53.783 line:88%
+<v Maya>and what happens if</v>
+
+00:02:53.783 --> 00:02:54.975 line:88%
 <v Maya>replacement slips.</v>

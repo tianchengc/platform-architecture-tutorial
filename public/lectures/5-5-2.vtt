@@ -1,70 +1,163 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.950
-<v Maya>Maya: Design measures that separate use, consumer results, operator effort and compliance.</v>
+00:00:00.000 --> 00:00:02.705 line:88%
+<v Maya>Maya: Design measures that separate use,</v>
 
-00:00:06.300 --> 00:00:14.276
-<v Rowan>Rowan: Rising portal usage and fewer tickets can mask support requests shifted elsewhere or unmeasured blocked</v>
+00:00:02.705 --> 00:00:04.463 line:88%
+<v Maya>consumer results, operator</v>
 
-00:00:14.276 --> 00:00:15.050
+00:00:04.463 --> 00:00:05.950 line:88%
+<v Maya>effort and compliance.</v>
+
+00:00:06.300 --> 00:00:09.845 line:88%
+<v Rowan>Rowan: Rising portal usage and fewer tickets can</v>
+
+00:00:09.845 --> 00:00:12.946 line:88%
+<v Rowan>mask support requests shifted elsewhere or</v>
+
+00:00:12.946 --> 00:00:14.276 line:88%
+<v Rowan>unmeasured blocked</v>
+
+00:00:14.276 --> 00:00:15.050 line:88%
 <v Rowan>workloads.</v>
 
-00:00:15.400 --> 00:00:21.625
-<v Rowan>Adoption. Use within the eligible population, with a denominator and period.</v>
+00:00:15.400 --> 00:00:19.135 line:88%
+<v Rowan>Adoption. Use within the eligible population,</v>
 
-00:00:21.975 --> 00:00:29.495
-<v Rowan>Compare a month with 4 uses out of 10 eligible requests to another with 7 out of 10. Show numerator,</v>
+00:00:19.135 --> 00:00:21.625 line:88%
+<v Rowan>with a denominator and period.</v>
 
-00:00:29.495 --> 00:00:36.940
-<v Rowan>denominator, comparability and period. Pair with elapsed handoff and its variation, active help and</v>
+00:00:21.975 --> 00:00:25.505 line:88%
+<v Rowan>Compare a month with 4 uses out of 10 eligible</v>
 
-00:00:36.940 --> 00:00:40.775
-<v Rowan>guard actions. Keep changes in staffing and request</v>
+00:00:25.505 --> 00:00:28.037 line:88%
+<v Rowan>requests to another with 7 out of</v>
 
-00:00:40.775 --> 00:00:45.525
-<v Rowan>mix visible before attributing movement to a platform feature.</v>
+00:00:28.037 --> 00:00:29.495 line:88%
+<v Rowan>10. Show numerator,</v>
 
-00:00:45.875 --> 00:00:49.050
-<v Maya>Maya: What measures guard against speed-only incentives?</v>
+00:00:29.495 --> 00:00:33.179 line:88%
+<v Rowan>denominator, comparability and period. Pair with</v>
 
-00:00:49.400 --> 00:00:57.182
-<v Rowan>Rowan: Handoff and effort metrics. Reflect actual consumer and operator jobs. Here's the trade-off. Depend on</v>
+00:00:33.179 --> 00:00:34.944 line:88%
+<v Rowan>elapsed handoff and its</v>
 
-00:00:57.182 --> 00:01:04.125
-<v Rowan>consistent eligibility and timestamps. When does it fit? For platform product improvements.</v>
+00:00:34.944 --> 00:00:36.940 line:88%
+<v Rowan>variation, active help and</v>
 
-00:01:04.475 --> 00:01:11.957
-<v Rowan>Software delivery metrics. Show broader service delivery outcomes. Here's the trade-off. Can move for</v>
+00:00:36.940 --> 00:00:39.241 line:88%
+<v Rowan>guard actions. Keep changes in</v>
 
-00:01:11.957 --> 00:01:18.550
-<v Rowan>reasons unrelated to the platform. When does it fit? For longer-term contextual evidence.</v>
+00:00:39.241 --> 00:00:40.775 line:88%
+<v Rowan>staffing and request</v>
 
-00:01:18.900 --> 00:01:26.652
-<v Rowan>Observed active operator time fell from 25 to 14 minutes for a sampled standard request type. State</v>
+00:00:40.775 --> 00:00:44.045 line:88%
+<v Rowan>mix visible before attributing movement to</v>
 
-00:01:26.652 --> 00:01:34.325
-<v Rowan>effort timing conditions and count separately any access requests redirected outside the platform.</v>
+00:00:44.045 --> 00:00:45.525 line:88%
+<v Rowan>a platform feature.</v>
 
-00:01:34.875 --> 00:01:38.875
-<v Maya>Maya: A report calls nine gate blocks nine avoided incidents.</v>
+00:00:45.875 --> 00:00:47.780 line:88%
+<v Maya>Maya: What measures guard against</v>
 
-00:01:39.225 --> 00:01:46.173
-<v Maya>What would you do? State nine observed blocks, audit the policy reason, and keep counterfactual incident</v>
+00:00:47.780 --> 00:00:49.050 line:88%
+<v Maya>speed-only incentives?</v>
 
-00:01:46.173 --> 00:01:47.175
-<v Maya>reduction open.</v>
+00:00:49.400 --> 00:00:52.455 line:88%
+<v Rowan>Rowan: Handoff and effort metrics. Reflect</v>
 
-00:01:51.675 --> 00:01:58.175
-<v Rowan>Rowan: Leadership gets a measured indicator and can compare it with outcome and incident evidence.</v>
+00:00:52.455 --> 00:00:55.728 line:88%
+<v Rowan>actual consumer and operator jobs. Here's the</v>
 
-00:01:58.525 --> 00:02:02.975
-<v Maya>Maya: Does one blocked policy proposal establish an incident avoided?</v>
+00:00:55.728 --> 00:00:57.182 line:88%
+<v Rowan>trade-off. Depend on</v>
 
-00:02:03.325 --> 00:02:10.975
-<v Rowan>Rowan: It shows a control acted. Evidence of what would otherwise happen is needed to support a causal claim.</v>
+00:00:57.182 --> 00:01:00.885 line:88%
+<v Rowan>consistent eligibility and timestamps. When does</v>
 
-00:02:11.325 --> 00:02:15.075
+00:01:00.885 --> 00:01:04.125 line:88%
+<v Rowan>it fit? For platform product improvements.</v>
+
+00:01:04.475 --> 00:01:08.027 line:88%
+<v Rowan>Software delivery metrics. Show broader service</v>
+
+00:01:08.027 --> 00:01:10.219 line:88%
+<v Rowan>delivery outcomes. Here's the</v>
+
+00:01:10.219 --> 00:01:11.957 line:88%
+<v Rowan>trade-off. Can move for</v>
+
+00:01:11.957 --> 00:01:15.478 line:88%
+<v Rowan>reasons unrelated to the platform. When does it</v>
+
+00:01:15.478 --> 00:01:18.550 line:88%
+<v Rowan>fit? For longer-term contextual evidence.</v>
+
+00:01:18.900 --> 00:01:22.736 line:88%
+<v Rowan>Observed active operator time fell from 25 to 14</v>
+
+00:01:22.736 --> 00:01:25.133 line:88%
+<v Rowan>minutes for a sampled standard</v>
+
+00:01:25.133 --> 00:01:26.652 line:88%
+<v Rowan>request type. State</v>
+
+00:01:26.652 --> 00:01:30.249 line:88%
+<v Rowan>effort timing conditions and count separately</v>
+
+00:01:30.249 --> 00:01:32.646 line:88%
+<v Rowan>any access requests redirected</v>
+
+00:01:32.646 --> 00:01:34.325 line:88%
+<v Rowan>outside the platform.</v>
+
+00:01:34.875 --> 00:01:37.675 line:88%
+<v Maya>Maya: A report calls nine gate blocks nine</v>
+
+00:01:37.675 --> 00:01:38.875 line:88%
+<v Maya>avoided incidents.</v>
+
+00:01:39.225 --> 00:01:41.529 line:88%
+<v Maya>What would you do next, and what evidence would</v>
+
+00:01:41.529 --> 00:01:42.607 line:88%
+<v Maya>justify your decision?</v>
+
+00:01:47.107 --> 00:01:49.731 line:88%
+<v Rowan>Rowan: State nine observed blocks, audit the</v>
+
+00:01:49.731 --> 00:01:51.998 line:88%
+<v Rowan>policy reason, and keep counterfactual</v>
+
+00:01:51.998 --> 00:01:53.430 line:88%
+<v Rowan>incident reduction open.</v>
+
+00:01:53.780 --> 00:01:56.957 line:88%
+<v Rowan>Leadership gets a measured indicator and can</v>
+
+00:01:56.957 --> 00:02:00.280 line:88%
+<v Rowan>compare it with outcome and incident evidence.</v>
+
+00:02:00.630 --> 00:02:03.771 line:88%
+<v Maya>Maya: Does one blocked policy proposal establish</v>
+
+00:02:03.771 --> 00:02:05.080 line:88%
+<v Maya>an incident avoided?</v>
+
+00:02:05.430 --> 00:02:08.575 line:88%
+<v Rowan>Rowan: It shows a control acted. Evidence of</v>
+
+00:02:08.575 --> 00:02:11.435 line:88%
+<v Rowan>what would otherwise happen is needed to</v>
+
+00:02:11.435 --> 00:02:13.080 line:88%
+<v Rowan>support a causal claim.</v>
+
+00:02:13.430 --> 00:02:17.180 line:88%
 <v Rowan>Count eligible requests and completed uses.</v>
 
-00:02:15.425 --> 00:02:20.725
-<v Maya>Maya: Give the unit, period, counts, and a limitation before drawing a conclusion.</v>
+00:02:17.530 --> 00:02:20.278 line:88%
+<v Maya>Maya: Give the unit, period, counts, and a</v>
+
+00:02:20.278 --> 00:02:22.830 line:88%
+<v Maya>limitation before drawing a conclusion.</v>

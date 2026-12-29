@@ -1,82 +1,178 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.625
-<v Maya>Maya: Turn business drivers into a governed cloud operating model.</v>
+00:00:00.000 --> 00:00:03.060 line:88%
+<v Maya>Maya: Turn business drivers into a governed</v>
 
-00:00:04.975 --> 00:00:12.775
-<v Rowan>Rowan: Workloads moved first and governed later can create duplicated controls and unexpected shared costs.</v>
+00:00:03.060 --> 00:00:04.625 line:88%
+<v Maya>cloud operating model.</v>
 
-00:00:13.125 --> 00:00:21.078
-<v Rowan>Platform landing zone. Shared identity, management or connectivity foundation that supports workloads in</v>
+00:00:04.975 --> 00:00:08.466 line:88%
+<v Rowan>Rowan: Workloads moved first and governed later</v>
 
-00:00:21.078 --> 00:00:22.225
+00:00:08.466 --> 00:00:10.992 line:88%
+<v Rowan>can create duplicated controls and</v>
+
+00:00:10.992 --> 00:00:12.775 line:88%
+<v Rowan>unexpected shared costs.</v>
+
+00:00:13.125 --> 00:00:16.166 line:88%
+<v Rowan>Platform landing zone. Shared identity,</v>
+
+00:00:16.166 --> 00:00:19.441 line:88%
+<v Rowan>management or connectivity foundation that</v>
+
+00:00:19.441 --> 00:00:21.078 line:88%
+<v Rowan>supports workloads in</v>
+
+00:00:21.078 --> 00:00:22.225 line:88%
 <v Rowan>Azure adoption.</v>
 
-00:00:22.575 --> 00:00:30.331
-<v Rowan>Choose adoption drivers first: agility, facility exit, resilience or other measurable result. Establish</v>
+00:00:22.575 --> 00:00:26.261 line:88%
+<v Rowan>Choose adoption drivers first: agility, facility</v>
 
-00:00:30.331 --> 00:00:38.012
-<v Rowan>the operating model and decision rights. Use landing-zone design areas to allocate shared and workload</v>
+00:00:26.261 --> 00:00:28.181 line:88%
+<v Rowan>exit, resilience or other</v>
 
-00:00:38.012 --> 00:00:41.400
+00:00:28.181 --> 00:00:30.331 line:88%
+<v Rowan>measurable result. Establish</v>
+
+00:00:30.331 --> 00:00:33.710 line:88%
+<v Rowan>the operating model and decision rights. Use</v>
+
+00:00:33.710 --> 00:00:36.552 line:88%
+<v Rowan>landing-zone design areas to allocate</v>
+
+00:00:36.552 --> 00:00:38.012 line:88%
+<v Rowan>shared and workload</v>
+
+00:00:38.012 --> 00:00:41.400 line:88%
 <v Rowan>responsibilities, then implement the smallest</v>
 
-00:00:41.400 --> 00:00:48.350
-<v Rowan>useful paved road. Track adoption and workload outcomes and periodically test exceptions.</v>
+00:00:41.400 --> 00:00:45.033 line:88%
+<v Rowan>useful paved road. Track adoption and workload</v>
 
-00:00:48.700 --> 00:00:52.725
-<v Maya>Maya: How would you phase cloud adoption for a fixed facility exit?</v>
+00:00:45.033 --> 00:00:48.350 line:88%
+<v Rowan>outcomes and periodically test exceptions.</v>
 
-00:00:53.075 --> 00:01:00.663
-<v Rowan>Rowan: Governed workload vending. Repeatable policy, connectivity and evidence. Here's the trade-off. Requires</v>
+00:00:48.700 --> 00:00:51.505 line:88%
+<v Maya>Maya: How would you phase cloud adoption for a</v>
 
-00:01:00.663 --> 00:01:08.325
-<v Rowan>shared platform investment and supported variation. When does it fit? Many teams need the same controls.</v>
+00:00:51.505 --> 00:00:52.725 line:88%
+<v Maya>fixed facility exit?</v>
 
-00:01:08.675 --> 00:01:15.902
-<v Rowan>Small centrally managed environment. Low initial complexity for a narrow bounded need. Here's the</v>
+00:00:53.075 --> 00:00:56.166 line:88%
+<v Rowan>Rowan: Governed workload vending. Repeatable</v>
 
-00:01:15.902 --> 00:01:23.575
-<v Rowan>trade-off. May require redesign as ownership, isolation or scale grows. When does it fit? Limited scope</v>
+00:00:56.166 --> 00:00:59.328 line:88%
+<v Rowan>policy, connectivity and evidence. Here's the</v>
 
-00:01:23.575 --> 00:01:27.300
-<v Rowan>and evidence that central operations can serve it.</v>
+00:00:59.328 --> 00:01:00.663 line:88%
+<v Rowan>trade-off. Requires</v>
 
-00:01:27.650 --> 00:01:34.404
-<v Rowan>Alder must leave a facility by June. Its first Azure environment requires controlled private</v>
+00:01:00.663 --> 00:01:03.668 line:88%
+<v Rowan>shared platform investment and supported</v>
 
-00:01:34.404 --> 00:01:41.819
-<v Rowan>connectivity, centralized logging and a tested workload approval path. It pilots a low-impact app and</v>
+00:01:03.668 --> 00:01:06.973 line:88%
+<v Rowan>variation. When does it fit? Many teams need</v>
 
-00:01:41.819 --> 00:01:46.150
-<v Rowan>preserves fallback while site and identity dependencies are</v>
+00:01:06.973 --> 00:01:08.325 line:88%
+<v Rowan>the same controls.</v>
 
-00:01:46.150 --> 00:01:47.425
+00:01:08.675 --> 00:01:12.288 line:88%
+<v Rowan>Small centrally managed environment. Low initial</v>
+
+00:01:12.288 --> 00:01:15.902 line:88%
+<v Rowan>complexity for a narrow bounded need. Here's the</v>
+
+00:01:15.902 --> 00:01:19.320 line:88%
+<v Rowan>trade-off. May require redesign as ownership,</v>
+
+00:01:19.320 --> 00:01:22.207 line:88%
+<v Rowan>isolation or scale grows. When does it</v>
+
+00:01:22.207 --> 00:01:23.575 line:88%
+<v Rowan>fit? Limited scope</v>
+
+00:01:23.575 --> 00:01:25.476 line:88%
+<v Rowan>and evidence that central</v>
+
+00:01:25.476 --> 00:01:27.300 line:88%
+<v Rowan>operations can serve it.</v>
+
+00:01:27.650 --> 00:01:31.064 line:88%
+<v Rowan>Alder must leave a facility by June. Its first</v>
+
+00:01:31.064 --> 00:01:34.404 line:88%
+<v Rowan>Azure environment requires controlled private</v>
+
+00:01:34.404 --> 00:01:37.849 line:88%
+<v Rowan>connectivity, centralized logging and a tested</v>
+
+00:01:37.849 --> 00:01:40.471 line:88%
+<v Rowan>workload approval path. It pilots a</v>
+
+00:01:40.471 --> 00:01:41.819 line:88%
+<v Rowan>low-impact app and</v>
+
+00:01:41.819 --> 00:01:44.283 line:88%
+<v Rowan>preserves fallback while site and</v>
+
+00:01:44.283 --> 00:01:46.150 line:88%
+<v Rowan>identity dependencies are</v>
+
+00:01:46.150 --> 00:01:47.425 line:88%
 <v Rowan>mapped.</v>
 
-00:01:47.975 --> 00:01:52.900
-<v Maya>Maya: The cloud program has a subscription count target and no service outcomes.</v>
+00:01:47.975 --> 00:01:50.967 line:88%
+<v Maya>Maya: The cloud program has a subscription count</v>
 
-00:01:53.250 --> 00:01:55.200
+00:01:50.967 --> 00:01:52.900 line:88%
+<v Maya>target and no service outcomes.</v>
+
+00:01:53.250 --> 00:01:55.200 line:88%
 <v Maya>What question would you ask?</v>
 
-00:01:59.700 --> 00:02:07.054
-<v Rowan>Rowan: Ask which business problem the move improves and name the metric and baseline, before choosing landing</v>
+00:01:59.700 --> 00:02:02.587 line:88%
+<v Rowan>Rowan: Ask which business problem the move</v>
 
-00:02:07.054 --> 00:02:09.650
+00:02:02.587 --> 00:02:05.474 line:88%
+<v Rowan>improves and name the metric and baseline,</v>
+
+00:02:05.474 --> 00:02:07.054 line:88%
+<v Rowan>before choosing landing</v>
+
+00:02:07.054 --> 00:02:09.650 line:88%
 <v Rowan>zone controls or scale of migration.</v>
 
-00:02:10.000 --> 00:02:13.875
-<v Maya>Maya: A workload needs an alternate control. How do you proceed?</v>
+00:02:10.000 --> 00:02:12.706 line:88%
+<v Maya>Maya: A workload needs an alternate control.</v>
 
-00:02:14.225 --> 00:02:21.450
-<v Rowan>Rowan: Evaluate requirement and risk, choose supported variation or a time-bound authorized exception.</v>
+00:02:12.706 --> 00:02:13.875 line:88%
+<v Maya>How do you proceed?</v>
 
-00:02:21.800 --> 00:02:27.550
-<v Rowan>A strategy explains the business outcome and criteria for adopting cloud.</v>
+00:02:14.225 --> 00:02:17.404 line:88%
+<v Rowan>Rowan: Evaluate requirement and risk, choose</v>
 
-00:02:27.900 --> 00:02:34.500
-<v Maya>Maya: Describe one cloud adoption driver, a shared platform control, a workload responsibility, and a</v>
+00:02:17.404 --> 00:02:19.933 line:88%
+<v Rowan>supported variation or a time-bound</v>
 
-00:02:34.500 --> 00:02:35.750
+00:02:19.933 --> 00:02:21.450 line:88%
+<v Rowan>authorized exception.</v>
+
+00:02:21.800 --> 00:02:25.314 line:88%
+<v Rowan>A strategy explains the business outcome and</v>
+
+00:02:25.314 --> 00:02:27.550 line:88%
+<v Rowan>criteria for adopting cloud.</v>
+
+00:02:27.900 --> 00:02:30.766 line:88%
+<v Maya>Maya: Describe one cloud adoption driver, a</v>
+
+00:02:30.766 --> 00:02:33.100 line:88%
+<v Maya>shared platform control, a workload</v>
+
+00:02:33.100 --> 00:02:34.500 line:88%
+<v Maya>responsibility, and a</v>
+
+00:02:34.500 --> 00:02:35.750 line:88%
 <v Maya>measurable result.</v>

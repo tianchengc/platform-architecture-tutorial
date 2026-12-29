@@ -1,94 +1,208 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.250
-<v Maya>Maya: Fix the actual cause and preserve a usable evidence trail.</v>
+00:00:00.000 --> 00:00:02.766 line:88%
+<v Maya>Maya: Fix the actual cause and preserve a</v>
 
-00:00:04.600 --> 00:00:11.598
-<v Rowan>Rowan: New committees and repeated paperwork can spend effort without changing exposure. A focused fix and</v>
+00:00:02.766 --> 00:00:04.250 line:88%
+<v Maya>usable evidence trail.</v>
 
-00:00:11.598 --> 00:00:16.900
-<v Rowan>repeatable check can close the gap without adding friction to routine work.</v>
+00:00:04.600 --> 00:00:07.830 line:88%
+<v Rowan>Rowan: New committees and repeated paperwork can</v>
 
-00:00:17.250 --> 00:00:22.925
-<v Rowan>Finding. An evidence-backed discrepancy between the requirement and observed state.</v>
+00:00:07.830 --> 00:00:09.781 line:88%
+<v Rowan>spend effort without changing</v>
 
-00:00:23.275 --> 00:00:30.276
-<v Rowan>Confirm the observation and criteria with the control owner. Name the affected services and choose</v>
+00:00:09.781 --> 00:00:11.598 line:88%
+<v Rowan>exposure. A focused fix and</v>
 
-00:00:30.276 --> 00:00:37.492
-<v Rowan>containment if exposure is active. Find why it happened and choose a fix that addresses the recurring</v>
+00:00:11.598 --> 00:00:14.607 line:88%
+<v Rowan>repeatable check can close the gap without</v>
 
-00:00:37.492 --> 00:00:41.350
-<v Rowan>cause, such as preventing future bad configurations or</v>
+00:00:14.607 --> 00:00:16.900 line:88%
+<v Rowan>adding friction to routine work.</v>
 
-00:00:41.350 --> 00:00:47.350
-<v Rowan>automatically reporting missed evidence. Retest success and denial paths.</v>
+00:00:17.250 --> 00:00:20.503 line:88%
+<v Rowan>Finding. An evidence-backed discrepancy between</v>
 
-00:00:47.700 --> 00:00:54.775
-<v Rowan>Record closure, owner and any future monitoring. Escalate when risk or authority demands it.</v>
+00:00:20.503 --> 00:00:22.925 line:88%
+<v Rowan>the requirement and observed state.</v>
 
-00:00:55.125 --> 00:00:59.000
-<v Maya>Maya: How do you avoid extra process for a recurring low-risk gap?</v>
+00:00:23.275 --> 00:00:26.557 line:88%
+<v Rowan>Confirm the observation and criteria with the</v>
 
-00:00:59.350 --> 00:01:06.378
-<v Rowan>Rowan: Fix the affected resource. Can quickly contain a single confirmed problem. Here's the trade-off. May</v>
+00:00:26.557 --> 00:00:28.891 line:88%
+<v Rowan>control owner. Name the affected</v>
 
-00:01:06.378 --> 00:01:13.547
-<v Rowan>recur if the baseline or provisioning workflow stays broken. When does it fit? The issue is urgent and</v>
+00:00:28.891 --> 00:00:30.276 line:88%
+<v Rowan>services and choose</v>
 
-00:01:13.547 --> 00:01:16.850
+00:00:30.276 --> 00:00:33.629 line:88%
+<v Rowan>containment if exposure is active. Find why it</v>
+
+00:00:33.629 --> 00:00:35.816 line:88%
+<v Rowan>happened and choose a fix that</v>
+
+00:00:35.816 --> 00:00:37.492 line:88%
+<v Rowan>addresses the recurring</v>
+
+00:00:37.492 --> 00:00:39.821 line:88%
+<v Rowan>cause, such as preventing future</v>
+
+00:00:39.821 --> 00:00:41.350 line:88%
+<v Rowan>bad configurations or</v>
+
+00:00:41.350 --> 00:00:45.267 line:88%
+<v Rowan>automatically reporting missed evidence. Retest</v>
+
+00:00:45.267 --> 00:00:47.350 line:88%
+<v Rowan>success and denial paths.</v>
+
+00:00:47.700 --> 00:00:51.432 line:88%
+<v Rowan>Record closure, owner and any future monitoring.</v>
+
+00:00:51.432 --> 00:00:54.775 line:88%
+<v Rowan>Escalate when risk or authority demands it.</v>
+
+00:00:55.125 --> 00:00:57.629 line:88%
+<v Maya>Maya: How do you avoid extra process for a</v>
+
+00:00:57.629 --> 00:00:59.000 line:88%
+<v Maya>recurring low-risk gap?</v>
+
+00:00:59.350 --> 00:01:02.362 line:88%
+<v Rowan>Rowan: Fix the affected resource. Can quickly</v>
+
+00:01:02.362 --> 00:01:05.173 line:88%
+<v Rowan>contain a single confirmed problem. Here's</v>
+
+00:01:05.173 --> 00:01:06.378 line:88%
+<v Rowan>the trade-off. May</v>
+
+00:01:06.378 --> 00:01:09.676 line:88%
+<v Rowan>recur if the baseline or provisioning workflow</v>
+
+00:01:09.676 --> 00:01:12.185 line:88%
+<v Rowan>stays broken. When does it fit? The</v>
+
+00:01:12.185 --> 00:01:13.547 line:88%
+<v Rowan>issue is urgent and</v>
+
+00:01:13.547 --> 00:01:16.850 line:88%
 <v Rowan>the owner can safely change the affected scope.</v>
 
-00:01:17.200 --> 00:01:24.682
-<v Rowan>Correct the shared baseline or workflow. Prevents or exposes recurrence across new changes. Here's the</v>
+00:01:17.200 --> 00:01:20.193 line:88%
+<v Rowan>Correct the shared baseline or workflow.</v>
 
-00:01:24.682 --> 00:01:32.017
-<v Rowan>trade-off. Wider rollout needs care and can interact with existing scope. When does it fit? The same</v>
+00:01:20.193 --> 00:01:23.261 line:88%
+<v Rowan>Prevents or exposes recurrence across new</v>
 
-00:01:32.017 --> 00:01:35.025
+00:01:23.261 --> 00:01:24.682 line:88%
+<v Rowan>changes. Here's the</v>
+
+00:01:24.682 --> 00:01:27.901 line:88%
+<v Rowan>trade-off. Wider rollout needs care and can</v>
+
+00:01:27.901 --> 00:01:30.446 line:88%
+<v Rowan>interact with existing scope. When</v>
+
+00:01:30.446 --> 00:01:32.017 line:88%
+<v Rowan>does it fit? The same</v>
+
+00:01:32.017 --> 00:01:35.025 line:88%
 <v Rowan>cause affects multiple resources or keeps</v>
 
-00:01:35.025 --> 00:01:36.575
+00:01:35.025 --> 00:01:36.575 line:88%
 <v Rowan>recurring.</v>
 
-00:01:36.925 --> 00:01:44.402
-<v Rowan>Alder finds new workload deployments omit forwarding a protected audit event. It corrects the relevant</v>
+00:01:36.925 --> 00:01:39.991 line:88%
+<v Rowan>Alder finds new workload deployments omit</v>
 
-00:01:44.402 --> 00:01:51.440
-<v Rowan>profile template, reconfigures the two affected targets, generates synthetic events and verifies</v>
+00:01:39.991 --> 00:01:42.832 line:88%
+<v Rowan>forwarding a protected audit event. It</v>
 
-00:01:51.440 --> 00:01:55.325
-<v Rowan>queryable evidence. The service owner closes only the</v>
+00:01:42.832 --> 00:01:44.402 line:88%
+<v Rowan>corrects the relevant</v>
 
-00:01:55.325 --> 00:01:59.475
-<v Rowan>named finding and sets a health alert for the signal.</v>
+00:01:44.402 --> 00:01:47.884 line:88%
+<v Rowan>profile template, reconfigures the two affected</v>
 
-00:02:00.025 --> 00:02:06.905
-<v Maya>Maya: A ticket marks the policy gap done after merging template code. The affected deployed workloads were</v>
+00:01:47.884 --> 00:01:51.440 line:88%
+<v Rowan>targets, generates synthetic events and verifies</v>
 
-00:02:06.905 --> 00:02:08.075
+00:01:51.440 --> 00:01:53.756 line:88%
+<v Rowan>queryable evidence. The service</v>
+
+00:01:53.756 --> 00:01:55.325 line:88%
+<v Rowan>owner closes only the</v>
+
+00:01:55.325 --> 00:01:57.799 line:88%
+<v Rowan>named finding and sets a health</v>
+
+00:01:57.799 --> 00:01:59.475 line:88%
+<v Rowan>alert for the signal.</v>
+
+00:02:00.025 --> 00:02:03.068 line:88%
+<v Maya>Maya: A ticket marks the policy gap done after</v>
+
+00:02:03.068 --> 00:02:05.384 line:88%
+<v Maya>merging template code. The affected</v>
+
+00:02:05.384 --> 00:02:06.905 line:88%
+<v Maya>deployed workloads were</v>
+
+00:02:06.905 --> 00:02:08.075 line:88%
 <v Maya>never remediated.</v>
 
-00:02:08.425 --> 00:02:10.925
+00:02:08.425 --> 00:02:10.925 line:88%
 <v Maya>What would you require before closure?</v>
 
-00:02:15.425 --> 00:02:22.398
-<v Rowan>Rowan: Run the correction for the affected workloads, verify the targeted runtime evidence, and check that a</v>
+00:02:15.425 --> 00:02:18.188 line:88%
+<v Rowan>Rowan: Run the correction for the affected</v>
 
-00:02:22.398 --> 00:02:29.025
-<v Rowan>new test deployment gets the baseline. Sign off on those findings and remaining exceptions only.</v>
+00:02:18.188 --> 00:02:20.687 line:88%
+<v Rowan>workloads, verify the targeted runtime</v>
 
-00:02:29.375 --> 00:02:35.625
-<v Maya>Maya: Retest fails because the allowed path no longer works after the fix. Should it still be closed?</v>
+00:02:20.687 --> 00:02:22.398 line:88%
+<v Rowan>evidence, and check that a</v>
 
-00:02:35.975 --> 00:02:44.100
-<v Rowan>Rowan: No. Confirm required permitted behavior as well as the prohibited behavior; repair or roll back safely.</v>
+00:02:22.398 --> 00:02:25.676 line:88%
+<v Rowan>new test deployment gets the baseline. Sign off</v>
 
-00:02:44.450 --> 00:02:49.950
-<v Rowan>A gap means observed evidence does not support a specific requirement.</v>
+00:02:25.676 --> 00:02:29.025 line:88%
+<v Rowan>on those findings and remaining exceptions only.</v>
 
-00:02:50.300 --> 00:02:56.813
-<v Maya>Maya: Describe a gap, one containment action, the lasting fix, and the test that would let an accountable</v>
+00:02:29.375 --> 00:02:32.279 line:88%
+<v Maya>Maya: Retest fails because the allowed path no</v>
 
-00:02:56.813 --> 00:02:57.800
+00:02:32.279 --> 00:02:34.426 line:88%
+<v Maya>longer works after the fix. Should</v>
+
+00:02:34.426 --> 00:02:35.625 line:88%
+<v Maya>it still be closed?</v>
+
+00:02:35.975 --> 00:02:39.436 line:88%
+<v Rowan>Rowan: No. Confirm required permitted behavior</v>
+
+00:02:39.436 --> 00:02:42.595 line:88%
+<v Rowan>as well as the prohibited behavior; repair</v>
+
+00:02:42.595 --> 00:02:44.100 line:88%
+<v Rowan>or roll back safely.</v>
+
+00:02:44.450 --> 00:02:48.276 line:88%
+<v Rowan>A gap means observed evidence does not support a</v>
+
+00:02:48.276 --> 00:02:49.950 line:88%
+<v Rowan>specific requirement.</v>
+
+00:02:50.300 --> 00:02:53.146 line:88%
+<v Maya>Maya: Describe a gap, one containment action,</v>
+
+00:02:53.146 --> 00:02:55.675 line:88%
+<v Maya>the lasting fix, and the test that would</v>
+
+00:02:55.675 --> 00:02:56.813 line:88%
+<v Maya>let an accountable</v>
+
+00:02:56.813 --> 00:02:57.800 line:88%
 <v Maya>owner close it.</v>

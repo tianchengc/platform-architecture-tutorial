@@ -1,88 +1,202 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.650
-<v Maya>Maya: Use a service outcome denominator to compare workload economics.</v>
+00:00:00.000 --> 00:00:02.830 line:88%
+<v Maya>Maya: Use a service outcome denominator to</v>
 
-00:00:05.000 --> 00:00:11.025
-<v Rowan>Rowan: A workload can be cheaper overall while becoming more expensive per useful outcome.</v>
+00:00:02.830 --> 00:00:04.650 line:88%
+<v Maya>compare workload economics.</v>
 
-00:00:11.375 --> 00:00:19.280
-<v Rowan>Non-functional requirement. A quality or operating constraint such as cost efficiency, recovery or</v>
+00:00:05.000 --> 00:00:08.114 line:88%
+<v Rowan>Rowan: A workload can be cheaper overall while</v>
 
-00:00:19.280 --> 00:00:19.925
+00:00:08.114 --> 00:00:11.025 line:88%
+<v Rowan>becoming more expensive per useful outcome.</v>
+
+00:00:11.375 --> 00:00:14.669 line:88%
+<v Rowan>Non-functional requirement. A quality or</v>
+
+00:00:14.669 --> 00:00:17.386 line:88%
+<v Rowan>operating constraint such as cost</v>
+
+00:00:17.386 --> 00:00:19.280 line:88%
+<v Rowan>efficiency, recovery or</v>
+
+00:00:19.280 --> 00:00:19.925 line:88%
 <v Rowan>latency.</v>
 
-00:00:20.275 --> 00:00:27.819
-<v Rowan>Define cost perimeter, amortisation, currency, time window, count policy and target. Evaluate base,</v>
+00:00:20.275 --> 00:00:23.852 line:88%
+<v Rowan>Define cost perimeter, amortisation, currency,</v>
 
-00:00:27.819 --> 00:00:35.439
-<v Rowan>growth and failure scenarios and check that performance, reliability and security requirements hold.</v>
+00:00:23.852 --> 00:00:26.108 line:88%
+<v Rowan>time window, count policy and</v>
 
-00:00:35.439 --> 00:00:39.325
-<v Rowan>Review both total and unit cost with product owners</v>
+00:00:26.108 --> 00:00:27.819 line:88%
+<v Rowan>target. Evaluate base,</v>
 
-00:00:39.325 --> 00:00:43.375
-<v Rowan>and monitor the cost drivers that threaten the threshold.</v>
+00:00:27.819 --> 00:00:31.162 line:88%
+<v Rowan>growth and failure scenarios and check that</v>
 
-00:00:43.725 --> 00:00:47.800
-<v Maya>Maya: What must a proposed cost NFR include before review?</v>
+00:00:31.162 --> 00:00:34.039 line:88%
+<v Rowan>performance, reliability and security</v>
 
-00:00:48.150 --> 00:00:55.729
-<v Rowan>Rowan: Per successful unique record. Links cost to useful output and ignores retries as volume. Here's the</v>
+00:00:34.039 --> 00:00:35.439 line:88%
+<v Rowan>requirements hold.</v>
 
-00:00:55.729 --> 00:01:03.461
-<v Rowan>trade-off. Needs application telemetry and identity semantics. When does it fit? When one record is a</v>
+00:00:35.439 --> 00:00:37.848 line:88%
+<v Rowan>Review both total and unit cost</v>
 
-00:01:03.461 --> 00:01:05.375
+00:00:37.848 --> 00:00:39.325 line:88%
+<v Rowan>with product owners</v>
+
+00:00:39.325 --> 00:00:41.712 line:88%
+<v Rowan>and monitor the cost drivers that</v>
+
+00:00:41.712 --> 00:00:43.375 line:88%
+<v Rowan>threaten the threshold.</v>
+
+00:00:43.725 --> 00:00:46.227 line:88%
+<v Maya>Maya: What must a proposed cost NFR</v>
+
+00:00:46.227 --> 00:00:47.800 line:88%
+<v Maya>include before review?</v>
+
+00:00:48.150 --> 00:00:51.575 line:88%
+<v Rowan>Rowan: Per successful unique record. Links cost</v>
+
+00:00:51.575 --> 00:00:54.417 line:88%
+<v Rowan>to useful output and ignores retries as</v>
+
+00:00:54.417 --> 00:00:55.729 line:88%
+<v Rowan>volume. Here's the</v>
+
+00:00:55.729 --> 00:00:59.009 line:88%
+<v Rowan>trade-off. Needs application telemetry and</v>
+
+00:00:59.009 --> 00:01:01.899 line:88%
+<v Rowan>identity semantics. When does it fit?</v>
+
+00:01:01.899 --> 00:01:03.461 line:88%
+<v Rowan>When one record is a</v>
+
+00:01:03.461 --> 00:01:05.375 line:88%
 <v Rowan>meaningful unit of value.</v>
 
-00:01:05.725 --> 00:01:13.439
-<v Rowan>Per infrastructure request. Easy to derive in some environments. Here's the trade-off. Retries inflate</v>
+00:01:05.725 --> 00:01:09.196 line:88%
+<v Rowan>Per infrastructure request. Easy to derive in</v>
 
-00:01:13.439 --> 00:01:20.850
-<v Rowan>apparent delivered volume. When does it fit? As a diagnostic metric with a separate value measure.</v>
+00:01:09.196 --> 00:01:11.433 line:88%
+<v Rowan>some environments. Here's the</v>
 
-00:01:21.200 --> 00:01:31.420
-<v Rowan>The synthetic cost limit is CAD $0.012 per successful unique record at 50,000 completed records/month,</v>
+00:01:11.433 --> 00:01:13.439 line:88%
+<v Rowan>trade-off. Retries inflate</v>
 
-00:01:31.420 --> 00:01:40.839
-<v Rowan>p95 under 300 ms, and the same recovery requirements. At $600 and 50,000, cost is $0.012. At a</v>
+00:01:13.439 --> 00:01:17.067 line:88%
+<v Rowan>apparent delivered volume. When does it fit? As</v>
 
-00:01:40.839 --> 00:01:46.450
-<v Rowan>low-volume month with $500 and 30,000 completed records,</v>
+00:01:17.067 --> 00:01:19.074 line:88%
+<v Rowan>a diagnostic metric with a</v>
 
-00:01:46.450 --> 00:01:52.700
-<v Rowan>the ratio rises to roughly $0.0167 despite lower spend.</v>
+00:01:19.074 --> 00:01:20.850 line:88%
+<v Rowan>separate value measure.</v>
 
-00:01:53.250 --> 00:02:00.236
-<v Maya>Maya: After an optimisation, the team counts extra retries in the denominator and reports a lower cost per</v>
+00:01:21.200 --> 00:01:25.493 line:88%
+<v Rowan>The synthetic cost limit is CAD $0.012 per</v>
 
-00:02:00.236 --> 00:02:00.725
+00:01:25.493 --> 00:01:28.967 line:88%
+<v Rowan>successful unique record at 50,000</v>
+
+00:01:28.967 --> 00:01:31.420 line:88%
+<v Rowan>completed records/month,</v>
+
+00:01:31.420 --> 00:01:35.413 line:88%
+<v Rowan>p95 under 300 ms, and the same recovery</v>
+
+00:01:35.413 --> 00:01:38.791 line:88%
+<v Rowan>requirements. At $600 and 50,000,</v>
+
+00:01:38.791 --> 00:01:40.839 line:88%
+<v Rowan>cost is $0.012. At a</v>
+
+00:01:40.839 --> 00:01:44.614 line:88%
+<v Rowan>low-volume month with $500 and 30,000</v>
+
+00:01:44.614 --> 00:01:46.450 line:88%
+<v Rowan>completed records,</v>
+
+00:01:46.450 --> 00:01:50.385 line:88%
+<v Rowan>the ratio rises to roughly $0.0167</v>
+
+00:01:50.385 --> 00:01:52.700 line:88%
+<v Rowan>despite lower spend.</v>
+
+00:01:53.250 --> 00:01:56.206 line:88%
+<v Maya>Maya: After an optimisation, the team counts</v>
+
+00:01:56.206 --> 00:01:58.624 line:88%
+<v Maya>extra retries in the denominator and</v>
+
+00:01:58.624 --> 00:02:00.236 line:88%
+<v Maya>reports a lower cost per</v>
+
+00:02:00.236 --> 00:02:00.725 line:88%
 <v Maya>record.</v>
 
-00:02:01.075 --> 00:02:07.955
-<v Maya>What would you do? Recompute from distinct successfully completed records using the same period and cost</v>
+00:02:01.075 --> 00:02:03.379 line:88%
+<v Maya>What would you do next, and what evidence would</v>
 
-00:02:07.955 --> 00:02:08.550
-<v Maya>boundary.</v>
+00:02:03.379 --> 00:02:04.457 line:88%
+<v Maya>justify your decision?</v>
 
-00:02:13.050 --> 00:02:20.668
-<v Rowan>Rowan: Investigate why retries rose and protect the existing recovery and quality gates before approving</v>
+00:02:08.957 --> 00:02:11.540 line:88%
+<v Rowan>Rowan: Recompute from distinct successfully</v>
 
-00:02:20.668 --> 00:02:21.925
+00:02:11.540 --> 00:02:13.882 line:88%
+<v Rowan>completed records using the same period</v>
+
+00:02:13.882 --> 00:02:14.964 line:88%
+<v Rowan>and cost boundary.</v>
+
+00:02:15.314 --> 00:02:18.842 line:88%
+<v Rowan>Investigate why retries rose and protect the</v>
+
+00:02:18.842 --> 00:02:21.168 line:88%
+<v Rowan>existing recovery and quality</v>
+
+00:02:21.168 --> 00:02:22.932 line:88%
+<v Rowan>gates before approving</v>
+
+00:02:22.932 --> 00:02:24.189 line:88%
 <v Rowan>further changes.</v>
 
-00:02:22.275 --> 00:02:28.100
-<v Maya>Maya: How much can you spend at the $0.012 target with 70,000 outcomes?</v>
+00:02:24.539 --> 00:02:28.034 line:88%
+<v Maya>Maya: How much can you spend at the $0.012</v>
 
-00:02:28.450 --> 00:02:36.450
-<v Rowan>Rowan: $840 for that stated scope and reporting period, provided all other acceptance gates hold.</v>
+00:02:28.034 --> 00:02:30.364 line:88%
+<v Maya>target with 70,000 outcomes?</v>
 
-00:02:36.800 --> 00:02:40.350
-<v Rowan>Choose a business unit with a clear counting rule.</v>
+00:02:30.714 --> 00:02:34.671 line:88%
+<v Rowan>Rowan: $840 for that stated scope and reporting</v>
 
-00:02:40.700 --> 00:02:48.467
-<v Maya>Maya: Explain why the $500 month is less efficient per completed record and what design alternatives deserve</v>
+00:02:34.671 --> 00:02:36.861 line:88%
+<v Rowan>period, provided all other</v>
 
-00:02:48.467 --> 00:02:49.000
+00:02:36.861 --> 00:02:38.714 line:88%
+<v Rowan>acceptance gates hold.</v>
+
+00:02:39.064 --> 00:02:41.165 line:88%
+<v Rowan>Choose a business unit with a</v>
+
+00:02:41.165 --> 00:02:42.614 line:88%
+<v Rowan>clear counting rule.</v>
+
+00:02:42.964 --> 00:02:45.894 line:88%
+<v Maya>Maya: Explain why the $500 month is less</v>
+
+00:02:45.894 --> 00:02:49.265 line:88%
+<v Maya>efficient per completed record and what design</v>
+
+00:02:49.265 --> 00:02:50.730 line:88%
+<v Maya>alternatives deserve</v>
+
+00:02:50.730 --> 00:02:51.264 line:88%
 <v Maya>review.</v>
