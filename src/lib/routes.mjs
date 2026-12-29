@@ -1,6 +1,8 @@
 export const curriculumSlug = 'curriculum';
 export const sessionSlug = (number) => `sessions/${number}`;
-export const lessonSlug = (id) => `lessons/${id.replaceAll('.', '-')}`;
+const lessonKey = (id) => id.replaceAll('.', '-');
+export const lessonSlug = (id) => `lessons/${lessonKey(id)}`;
+export const lessonPreviewPath = (id) => `lesson-previews/${lessonKey(id)}.png`;
 export const groupAnchor = (id) => `group-${id.replaceAll('.', '-')}`;
 
 export function siteHref(base, slug = '', anchor = '') {
