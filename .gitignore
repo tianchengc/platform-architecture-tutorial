@@ -3,5 +3,6 @@ dist/
 .astro/
 src/content/docs/lessons/
 src/content/docs/sessions/
+public/lesson-previews/
 .env*
 .DS_Store
