@@ -263,6 +263,7 @@
         "resolution": "Check the subscription's actual parent, applicable assignments and any exemptions. Check the change record for the move. Return the subscription to its intended parent only after assessing the inherited effects. Re-run one permitted and one prohibited deployment to verify the result."
       },
       "explain": "Name each scope, give an example of an assignment that inherits, and explain how you would reduce its reach.",
+      "explainAnswer": "Alder’s management groups organize subscriptions and apply inherited rules. Under Workloads and Internal, separate Records production and test subscriptions give independent environment boundaries. Each has resource groups for related resources and resources beneath them. An Internal private-access policy applies to the children in its assignment scope. If only one workload needs a tighter constraint, assign it there. Give the Records deployment identity writes at the app resource group and keep firewall writes in the Platform connectivity subscription.",
       "questions": [
         {
           "kind": "Concept",
@@ -304,7 +305,8 @@
         "caf",
         "rbac"
       ],
-      "exercise": "Run the session lab with the baseline request. Move scope to /alder/sandbox/records-prod, then explain each failed check and restore the original scope."
+      "exercise": "Run the session lab with the baseline request. Move scope to /alder/sandbox/records-prod, then explain each failed check and restore the original scope.",
+      "exerciseAnswer": "The valid production request passes all nine checks. Moving records-prod to /alder/sandbox/records-prod breaks the Internal placement check, the app-scoped write check and the Internal policy check in this model. The simulator builds the app authorization path from that synthetic scope, so the existing test assignment no longer matches. Restore /alder/workloads/internal/records-prod and expect READY. An Azure management-group move changes inherited assignments. Check direct resource-group assignments and effective access separately rather than assuming the move removes app rights."
     },
     {
       "id": "4.1.2",
@@ -364,6 +366,7 @@
         "resolution": "Capture the exact action, target scope, error and correlation ID. Check current effective permissions, including any inactive eligible assignment. If the error identifies policy denial, examine assignment and matching conditions before changing permissions."
       },
       "explain": "Explain whether a caller can make a given request, whether the requested state can exist, and when limited-time elevation is appropriate.",
+      "explainAnswer": "First check whether the principal has the required action at the target scope. Then check whether policy allows the proposed property even for that permitted caller. Alder’s app identity can deploy to its resource group, but the inherited rule denies public ingress. A human investigator who is eligible for a platform role must activate it under the approval and time settings before using the privilege. Give that activation a scoped reason and record the expiry.",
       "questions": [
         {
           "kind": "Concept",
@@ -406,7 +409,8 @@
         "pim",
         "policy"
       ],
-      "exercise": "In the session lab, enable public ingress. Compare the independent role and policy output. Restore the setting and verify the handoff."
+      "exercise": "In the session lab, enable public ingress. Compare the independent role and policy output. Restore the setting and verify the handoff.",
+      "exerciseAnswer": "Set candidate.publicIngress to true and rerun. records-deployer still has the application.write action at the Records production app scope. The request fails the separate Internal resource-policy check and the handoff is BLOCKED. Restore false and rerun for READY. In Azure keep the role assignment and the deny response with its policy assignment ID as separate evidence."
     },
     {
       "id": "4.2.1",
@@ -466,6 +470,7 @@
         "resolution": "Use the demo as proof that code deploys. Hold production handoff until the subscription has an owner and governance, a representative log arrives, and the recovery owner shows the required evidence."
       },
       "explain": "Define landing zone in one sentence, draw platform and workload boundaries, then give two pieces of handoff evidence.",
+      "explainAnswer": "A landing zone is an environment prepared with agreed governance and operating services so a workload team can deploy and run an application. Draw Alder’s platform side with the hub, gateway, firewall, private name resolution and diagnostics destination. Draw production and test spokes with their own Records application releases and service owners. For handoff, show an authorized campus client resolving the production private address and completing HTTPS through the intended inspected path, and match one generated application event to the approved destination.",
       "questions": [
         {
           "kind": "Concept",
@@ -570,6 +575,7 @@
         "resolution": "Check the listener and a capture or workload connection record, the effective return route, and the firewall's flow state. Use matching timestamps and endpoints to identify the first missing event. Keep private DNS settings unchanged unless the lookup evidence changes."
       },
       "explain": "Redraw the campus, hub and two spokes. Name the evidence you would collect for DNS resolution, the forward route, and the return route. Point to the team that owns each checkpoint.",
+      "explainAnswer": "Draw campus through the hybrid gateway and inspection hub into production 10.42.16.0/24 and test 10.42.17.0/24. The DNS owner tests the campus resolution of records.alder.example to 10.42.16.20. Platform networking checks the forward next hop from campus to the production address and the effective route back to the campus prefix from the workload. Compare the firewall's records in both directions for the same connection. Records operations verifies the listener and the expected authorized HTTPS response.",
       "questions": [
         {
           "kind": "Concept",
@@ -612,7 +618,8 @@
         "hub",
         "caf"
       ],
-      "exercise": "In the lab, preserve the private name answer and set routePresent or responseReceived to false. Compare what the lab tells you with the real Azure evidence you would collect. Reset the probe to pass again."
+      "exercise": "In the lab, preserve the private name answer and set routePresent or responseReceived to false. Compare what the lab tells you with the real Azure evidence you would collect. Reset the probe to pass again.",
+      "exerciseAnswer": "Keep records.alder.example resolving to 10.42.16.20. Set routePresent to false, then restore it and set responseReceived to false on a separate run. Both fail the combined HTTPS probe and block the handoff. The model cannot locate the cause. In Azure inspect the effective forward route and firewall connection evidence for the first case. For the second, check whether the listener sends a reply and inspect the return next hop. Correlate firewall flow state or a packet capture at the inspection point using the same addresses, ports and timestamp to establish whether the reply crossed it. Reset both flags and expect READY.\n\nFor the peering variant, trace the test source to the production destination in each direction. Test-to-production peering alone does not prove that the proposed path traverses inspection or that the traffic is authorized. Check effective next hops, subnet or firewall policy, and a scoped deny probe before accepting the intended boundary."
     },
     {
       "id": "4.2.3",
@@ -667,12 +674,14 @@
       ],
       "example": "Alder request alder-002 asks for a production internal subscription for the Records team. The platform workflow chooses an Internal scope, reserves 10.42.16.0/24, grants an app-scoped deployment role, and checks network and diagnostics. It records the ready state alongside the scope and verification evidence.",
       "exercise": "On paper, replay request alder-002 after the subscription exists and before diagnostics verification finishes. Sketch what the workflow reads, what it can safely reuse and what remains blocked. Use the same request ID and write one check that would prevent a second address reservation.",
+      "exerciseAnswer": "Replay alder-002 with the same owner, production profile and request inputs. Read its durable request record, subscription ID, app role assignment and existing reservation. Reuse the subscription and 10.42.16.0/24, then resume diagnostics verification. Keep the handoff pending until its event and other gates pass. Enforce a unique reservation keyed by the request ID within the address allocator and check the stored range before allocating. If the same ID arrives with different inputs, stop for reconciliation.",
       "failure": {
         "scenario": "The workflow created a subscription, then the connectivity API timed out. The requester sees no ready environment and resubmits.",
         "decision": "How should the next run distinguish an unknown outcome from a request that needs a fresh subscription?",
         "resolution": "Look up the original request state and find the Azure resource IDs it recorded or discover the tagged existing resources. Reconcile the peering status before retrying the missing step. If ownership or outcomes are unclear, keep the request on hold and escalate with evidence."
       },
       "explain": "Explain the request contract, the profile, the proof of readiness, and what a safe retry does.",
+      "explainAnswer": "The request records owner, environment, classification and a stable ID. The internal profile determines scope, address allocation, policy and role shape. Alder’s workflow provisions private connectivity and publishes readiness after scope, role, policy, name, round-trip, diagnostics and restoration checks pass. A retry reads the saved outcome or reconciles in-flight state from the same request record. It does not reserve another range or create another subscription for identical inputs.",
       "questions": [
         {
           "kind": "Concept",
@@ -772,12 +781,14 @@
       ],
       "example": "Alder requires private access, logs arriving in the management subscription, and a workload recovery rehearsal. A valid app deployment succeeds, a public mutation is blocked, a synthetic diagnostic event is found at the destination, and the team records a sample restore with time and owner before handoff.",
       "exercise": "Draw three columns for deployment, runtime and recovery evidence. An internal app passes policy, a synthetic log never reaches the approved destination, and the recovery team has a backup job record. Put each observation in its column and name the missing verification before handoff.",
+      "exerciseAnswer": "Deployment evidence is the scoped private configuration result under the policy assignment. Runtime evidence records a failed diagnostic-event probe, so trace the source, configured destination and ingestion before demanding a successful query for that event. The backup job record belongs under recovery and shows the job outcome only. Restore a representative copy, check its elapsed time and verify usable data and an authorized read. Keep handoff blocked until runtime and restore evidence both pass.",
       "failure": {
         "scenario": "A diagnostic-setting template reports success. The monitoring team cannot find the sample application event.",
         "decision": "What would you inspect before waiving the diagnostic gate?",
         "resolution": "Confirm the exact resource and supported log category, expected destination, workload emission, ingestion delay and query time range. Isolate routing, identity or permissions if required for that path. Keep the handoff blocked until evidence arrives or an accountable scoped exception is approved."
       },
       "explain": "Explain one preventive rule, one detection or remediation mechanism, and one probe that proves an actual operational outcome.",
+      "explainAnswer": "Apply a supported private-access deny assignment where Records resources are placed and run a permitted deployment and denied public mutation. Use an audit result to find existing drift, then give an owner a remediation task and retest at scope. Separately generate a uniquely identified Records event and query for its receipt in the approved central destination. The event probe establishes delivery for that test. A configured policy or diagnostic setting alone cannot establish receipt.",
       "questions": [
         {
           "kind": "Concept",
@@ -1020,6 +1031,7 @@
   },
   "teachback": {
     "prompt": "Record a three- to five-minute closed-book briefing for the Alder platform lead. Redraw the governance scope tree and the campus–hub–production path from memory. Explain why Records production and test receive separate subscriptions, then name who can write to the application and what happens if the deployment asks for public ingress. Describe the difference between human role eligibility and active privilege. Walk request alder-002 from intake to handoff, including one safe retry. In the failure case, private DNS returns the correct address and the workload sends a reply, but the reply misses the firewall. Name the next check, the repair, and the evidence you would require for connectivity, diagnostics and recovery.",
+    "answer": "Draw Workloads > Internal > records-prod and records-test, with the app resource groups below their separate subscriptions. This bounds ownership and reduces the reach of mistakes. Draw Platform’s connectivity subscription separately, with the campus connection, hub gateway and firewall on the private route into the production spoke. records-deployer writes to the production app scope. The inherited supported deny rule blocks public ingress. A person eligible for platform privileges must explicitly activate the role before using it and loses that active access at expiry.\n\nFor alder-002, record the owner, internal production profile and stable ID. Reserve 10.42.16.0/24, place the subscription, apply the scope and role, set up private connectivity and check name resolution, HTTPS, diagnostics and a representative restore. If the worker restarts after subscription creation, look up the existing allocation and resume the missing gates.\n\nCorrect DNS and a reply at the workload shift the investigation to the return route. Check the production subnet’s effective route to the campus prefix and compare the matching firewall flow in both directions. Repair the intended return next hop, then rerun HTTPS from campus, confirm on-call visibility with a generated event at the central destination and have the recovery owner verify a timed, usable restore. A shared hub simplifies control and concentrates a failure dependency, so test the hub’s surviving path before relying on it.",
     "criteria": [
       {
         "label": "Accuracy",
@@ -1114,6 +1126,7 @@
   "resourceNote": "The video is an optional conceptual walkthrough. It uses older platform terminology. Use current Microsoft Learn guidance for implementation decisions.",
   "lab": {
     "title": "Break and repair a landing-zone handoff",
+    "answer": "Run node landing-zone.mjs request.json. Nine PASS lines include accountable request, Internal placement, app-scoped write, policy, reserved address range, private name, HTTPS route and reply, diagnostic delivery and restore. Expect Handoff: READY and Replay: reused the request result. The local replay cache only lives within one process. A real workflow would retain the reservation and prior outcome across runs. Collect the owner, placement and role records, policy decision, reserved range, private DNS result, effective routes and firewall evidence, query receipt and timed restore result.\n\nWith publicIngress true, role authorization passes and policy blocks. With DNS set to 203.0.113.20, the name check fails while the routing and firewall flags still pass. With /alder/sandbox/records-prod, the simulator fails Internal placement, app authorization and policy. In Azure a management-group move changes inherited access and policy. Inspect direct role assignments separately. The read-only records-auditor fails the write check, and a false diagnosticEventReceived fails delivery. Restore publicIngress false, DNS 10.42.16.20, /alder/workloads/internal/records-prod, records-deployer and the original diagnostic flag. Rerun for all nine checks and READY.",
     "setup": [
       "Download the simulator and starting request below into the same temporary directory. Open a terminal in that directory with Node.js installed.",
       "Read the scope, resource-property flags, and probes in request.json. Predict which check would block the handoff if the request selected a different management group."

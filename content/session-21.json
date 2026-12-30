@@ -223,6 +223,7 @@
         "resolution": "Check the line item’s resource identifier, tag and usage metadata, configured inheritance and ingestion window, then test the allocation path with finance."
       },
       "explain": "Explain where names, tags and billing rules are separately applied and observed.",
+      "explainAnswer": "Use a stable name to recognise a resource, controlled owner and cost-centre tags for management metadata, and an explicit finance rule to allocate charges. Check the exported resource ID and tag or usage fields for the billed period, including any approved inheritance. Hold unresolved costs in an unallocated category with a finance and service owner until they can substantiate a mapping.",
       "questions": [
         {
           "kind": "Concept",
@@ -263,7 +264,8 @@
       "references": [
         "tags"
       ],
-      "exercise": "A resource has the expected cost-centre tag. Explain how you would match its resource ID to a billed-period export and investigate an unallocated line."
+      "exercise": "A resource has the expected cost-centre tag. Explain how you would match its resource ID to a billed-period export and investigate an unallocated line.",
+      "exerciseAnswer": "Join the exported billed-period line to the exact resource ID and inspect its usage dates, billed scope and export tag fields. Compare these with dated tag history and any configured inheritance or allocation rule. A missing ID or unsupported tag may need service-level attribution. Show the 33 synthetic units as unallocated and ask finance and platform ownership to trace them."
     },
     {
       "id": "4.3.1",
@@ -319,6 +321,7 @@
         "resolution": "Measure app dependencies, plan saturation, scale behavior and state placement. Evaluate whether the actual bottleneck or ownership model changes with a move."
       },
       "explain": "Recommend one compute option and name the next smaller option you considered, the failure mechanism and operational owner.",
+      "explainAnswer": "Use managed App Service for the stateless API after confirming compatible runtime, networking and scale. The app team owns dependencies, configuration and verification, while the platform handles the managed host. Test losing one instance with representative client requests. The importer’s guest driver requires a VM. Keep VM ownership explicit and test whether a job can resume without double-processing when the worker is replaced.",
       "questions": [
         {
           "kind": "Concept",
@@ -359,7 +362,8 @@
       "references": [
         "compute"
       ],
-      "exercise": "Choose hosting for a stateless API and an importer that needs a specialized driver. Give the support boundary and a recovery proof for each."
+      "exercise": "Choose hosting for a stateless API and an importer that needs a specialized driver. Give the support boundary and a recovery proof for each.",
+      "exerciseAnswer": "Place the API on a supported App Service plan and prove a healthy instance handles private authorised requests after one instance is removed or rebuilt. Record the app team’s response and evidence. Give the importer a VM for the driver and SMB access, with an operator for guest updates. Rebuild a replacement using the same supported driver and prove a synthetic import resumes without duplicate completion."
     },
     {
       "id": "4.3.2",
@@ -415,6 +419,7 @@
         "resolution": "Replication can carry deletions or corrupt writes. Retain suitable versions or backups with a distinct recovery pathway and test a point-in-time restoration."
       },
       "explain": "Compare three data interfaces and name one retention control independent of live redundancy.",
+      "explainAnswer": "Use Blob for named scanned objects, Azure Files for the importer’s supported SMB share and managed disks for VM guest block volumes. Match each service’s in-region redundancy to its tolerated failure domains. Preserve versions or backups through a separate recovery workflow. Time restoration of a known prior version to an authorised test location and verify content integrity and usability.",
       "questions": [
         {
           "kind": "Concept",
@@ -456,7 +461,8 @@
         "redundancy",
         "datastore"
       ],
-      "exercise": "Identify the object, mounted share and guest block volume in the Records case. State a restore test and its time limit for one of them."
+      "exercise": "Identify the object, mounted share and guest block volume in the Records case. State a restore test and its time limit for one of them.",
+      "exerciseAnswer": "Label each interface in the design. For Blob, select one generated document, delete the active test copy, and recover the approved earlier version in the primary region. Time from the restore decision to a successful authorised retrieval and integrity check. The example target is one hour. If the archive tier needs more time, choose a faster approved recovery tier or revise the design."
     },
     {
       "id": "4.3.3",
@@ -516,6 +522,7 @@
         "resolution": "Check the branch resolver, private-zone linking or forwarding and the effective answer before debugging TCP, service permission or endpoint state."
       },
       "explain": "Explain where each Azure control sits and which test will see its effect.",
+      "explainAnswer": "Public clients reach a separate status origin through Front Door. Staff clients use the approved hybrid route and private regional listener. The service team checks the intended host response and app role. On a separate outbound path the API uses approved VNet integration where needed, appropriate DNS and a private endpoint to reach a dependency. Route and filter policy govern reachability, and data-plane permissions govern actions after connection.",
       "questions": [
         {
           "kind": "Concept",
@@ -556,7 +563,8 @@
       "references": [
         "app-delivery"
       ],
-      "exercise": "Draw the public status page and the private Records path on separate lines. Mark which client tests DNS, routing, and the service response on each."
+      "exercise": "Draw the public status page and the private Records path on separate lines. Mark which client tests DNS, routing, and the service response on each.",
+      "exerciseAnswer": "On the public path, an external client resolves the public status name and tests Front Door, the intended origin and status content. On the staff path, both approved branches resolve the Records name privately, check the intended hybrid route and test the same authorised record read. An unapproved source checks public exposure. From the API runtime separately verify the database’s private answer, route, listener and data-plane access."
     },
     {
       "id": "4.3.4",
@@ -606,6 +614,7 @@
         "resolution": "Look at key distribution, hot partitions, throttling, cross-partition queries and data size with representative requests before changing service tiers."
       },
       "explain": "Describe one invariant and one query that could select different primary and derived stores.",
+      "explainAnswer": "Use Azure SQL for authoritative approvals that update both a case and its decision record in one transaction and preserve their relationship. A branch lookup projection may use Cosmos DB for NoSQL if the read patterns, partition key and freshness budget justify it. Test 95th-percentile response time, request unit use, cross-partition queries, skew and update lag. Keep SQL as the only approval writer.",
       "questions": [
         {
           "kind": "Concept",
@@ -646,7 +655,8 @@
       "references": [
         "datastore"
       ],
-      "exercise": "Choose a primary store for a multi-record approval and a derived store for branch lookups. Name the invariant and the query measurements you would take."
+      "exercise": "Choose a primary store for a multi-record approval and a derived store for branch lookups. Name the invariant and the query measurements you would take.",
+      "exerciseAnswer": "Keep the two approval writes in one Azure SQL transaction and force one part to fail to verify the whole update rolls back. Project a derived read model only if branch-volume and lookup evidence justify it. Test representative point reads, common filtered queries, skew at the busiest branch, 95th-percentile latency, request unit consumption, throttling and projection freshness."
     },
     {
       "id": "4.3.5",
@@ -696,6 +706,7 @@
         "resolution": "Confirm the App Service runtime identity, vault permission model, exact data-plane permission and caller evidence, then confirm required networking and DNS."
       },
       "explain": "Explain how the network path, principal and secret version each affect the observed result.",
+      "explainAnswer": "Trace the runtime’s vault hostname, private answer and next hop first when connection evidence is missing. Identify its managed identity principal and check the vault’s configured data-plane permission model and exact scope. For a rotation issue, compare the configured secret version with the enabled version and evidence of runtime refresh. Retest the authorised read, denied identity and downstream operation without including any secret value in logs.",
       "questions": [
         {
           "kind": "Concept",
@@ -736,7 +747,8 @@
       "references": [
         "keyvault"
       ],
-      "exercise": "For a failed secret read after rotation, list evidence for resolver and next hop, workload principal, permission scope, and requested version."
+      "exercise": "For a failed secret read after rotation, list evidence for resolver and next hop, workload principal, permission scope, and requested version.",
+      "exerciseAnswer": "From the runtime record the vault name, expected private resolution, selected route and connection result. Check the observed managed identity and its intended vault data-plane role or access policy. Compare the pinned request version or latest-reference behavior with the enabled replacement and runtime refresh. Use request status and audit metadata for the authorised read and denied control. Also test a real dependency call without emitting the credential."
     }
   ],
   "quiz": [
@@ -935,6 +947,7 @@
   },
   "teachback": {
     "prompt": "Give a four-minute review of Alder’s compute, storage, private delivery and database choices. Start with branch staff getting an authorized record and trace the path. Name three choices with their simpler alternatives, prove one denied condition, and assign an operational and cost owner.",
+    "answer": "I’d trace an authorised staff request from either branch through private DNS and the approved hybrid path to the private regional listener, and separate that from the public status page and origin on Front Door. Check the intended private address, TLS host response, app role and denial for a persona outside the role. The API’s database and vault paths each get a separate runtime DNS, reachability and identity check.\n\nUse App Service for the compatible API. Its managed host avoids maintaining a VM guest. A managed job runner would simplify the importer too if it supported the required driver. Today the importer needs a VM, an approved SMB share, and its own guest-volume and recovery checks. Keep scans in Blob. Use an Azure SQL transaction for both approval writes and start with SQL reads. Add a Cosmos DB projection only if measured branch workload or recovery requirements justify the added service. Operations owns the regional private workflow, recovery and a one-hour verified document restore. Finance and platform operations own allocation. Records receives 290 units, Library 60 and 33 stay unallocated pending trace.",
     "criteria": [
       {
         "label": "Accuracy",
@@ -1034,6 +1047,7 @@
       "Shared gateway costs are split by a disclosed basis and the unallocated line remains visible until an owner resolves it.",
       "The design proves separate app data permission and historical restore."
     ],
+    "answer": "Use a compatible App Service plan for the private API and a controlled VM for the legacy guest driver and SMB importer. Keep its shared files in Azure Files, scanned objects in Blob, guest volumes on managed disks and both approval records in one Azure SQL transaction. Confirm permitted in-region redundancy and rehearse recovery of a retained generated scan within one hour, including readable content and accepted location. Test deleting the active copy far enough to show protected historical recovery. A failed recovery test leaves the requirement unmet even if storage availability is healthy.\n\nSeparate the public status origin and customer path from private staff reachability. From both branches verify approved private DNS, selected path and the named API request. From the API verify database and vault names, routes and separate runtime permissions. In the break case, a successful client connection to the private IP establishes reachability from that client at that time. Endpoint approval is a separate status, and the API’s denial still needs an authorization check. App ownership checks the staff role for the record, and the database or vault owner checks the runtime identity, grants and audit result, using a permitted/denied comparison. Repeat a synthetic availability test with one app instance unavailable and verify the independent app and authorization probes.\n\nThe shared gateway contributes 90 units to Records and 60 to Library. Adding Records’ 120 API and 80 importer units gives 290. Keep the 33-unit line visible until finance and the platform owner map its usage and verify the allocation rule.",
     "breakFix": [
       "Assume a user connects to a private endpoint but is denied a record. Trace network and data permissions and name the owner of each check."
     ],

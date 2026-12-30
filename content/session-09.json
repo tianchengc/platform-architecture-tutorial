@@ -147,6 +147,7 @@
       "diagramFocus": "Follow each outgoing artifact and identify the person receiving it.",
       "example": "Alder’s branch owner sets the intake target, the delivery lead confirms the outage budget, and the architect publishes the routing and identity assumptions. Engineering and service owners test retrieval from a branch. The change authority signs the go decision and operations owns the result after handoff.",
       "explain": "Retell the lifecycle using the outgoing decision, owner, and next receiving team at three handoffs.",
+      "explainAnswer": "At design handoff, the branch service owner gives delivery a measured intake target and change window, and the architect records route, identity and dependency assumptions. Delivery passes a rehearsed plan and authenticated retrieval results to the change authority for the go decision. After the pilot, the operations lead demonstrates paging and recovery before the service owner transfers support responsibility.",
       "references": [
         "discover",
         "launch"
@@ -228,6 +229,7 @@
       "diagramFocus": "Trace how outcome definition becomes operating evidence.",
       "example": "The service owner requires a 95th-percentile submission time at or below 2 seconds throughout a staffed two-hour pilot, at least 100 eligible synthetic attempts, all sample IDs retrievable, and unauthorized test roles denied. Low volume stops the test from establishing acceptance.",
       "explain": "Turn an unmeasurable stakeholder phrase into a test with threshold, window, population, owner and decision.",
+      "explainAnswer": "Turn ‘fast and available for branches’ into an acceptance test. During the two-hour staffed pilot, exercise at least 100 eligible synthetic submissions from the intended branches. Require p95 at most two seconds, retrieval for every accepted sample ID and denial for the unauthorized role. The service owner signs only if the agreed population and all thresholds are met.",
       "references": [
         "discover",
         "launch"
@@ -309,6 +311,7 @@
       "diagramFocus": "Check what a moved readiness milestone does to the next wave.",
       "example": "Private name resolution must pass on Thursday to rehearse Friday. The DNS team changes availability to Friday afternoon, inside the rehearsal cutoff. Alder can use an approved staffing swap or move the cutover. The sponsor rejects the option of treating rehearsal as optional.",
       "explain": "Describe one dependency, its owner and proof, then explain how a scope change affects the date or accepted risk.",
+      "explainAnswer": "The DNS owner must demonstrate private resolution from the intended branch clients by Thursday for Friday’s rehearsal. A Friday-afternoon staffing change breaks that dependency. Use an approved staffing swap with the same verified output, or move the cutover and record the new sponsor decision and dates. Keep the rehearsal as a release gate.",
       "references": [
         "discover",
         "launch"
@@ -390,7 +393,9 @@
       "diagramFocus": "Find the last point when routing back is safe without reconciling new writes.",
       "example": "Alder has 40 minutes of outage. Returning and verifying the source takes 12 minutes in rehearsal, and the team sets aside 3 minutes of margin. At 25 minutes the cutover authority must either have successful pre-promotion checks or start the approved return procedure.",
       "exercise": "Given a 40-minute window, a 12-minute rehearsed return and three minutes of margin, write the latest start time for reversal. Then add a three-minute validation step to the return and recompute the gate. Identify the decision owner and where you would record the new threshold.",
+      "exerciseAnswer": "The original reversal gate is minute 25: 40 − 12 − 3. The additional validation makes return take 15 minutes, moving the gate to minute 22: 40 − 15 − 3. The cutover authority signs the updated threshold in the change record and dated cutover runbook and makes sure the people coordinating the release and restoration understand it before starting.",
       "explain": "Calculate the decision deadline and explain how rollback changes once target writes start.",
+      "explainAnswer": "Subtract the 12-minute rehearsed return and three-minute margin from the 40-minute outage budget. Minute 25 is the latest safe reversal decision. Before promotion the source is still authoritative. Once the target accepts new writes, fence both write paths, preserve target writes, and verify reconciliation or use approved forward recovery. The change authority owns the resulting decision.",
       "references": [
         "execute",
         "canary"
@@ -472,7 +477,9 @@
       "diagramFocus": "In the final handoff, accept evidence a responder can reproduce.",
       "example": "Before Alder’s pilot ends, a synthetic dependency failure pages the intake operator. They locate the service dashboard, check queue age, use a scoped account and confirm a known replay. The development team observes, and the service owner signs once the escalation is independently demonstrated.",
       "exercise": "Hand one colleague a mock alert, a dashboard identifier and the intended rollback condition. Ask them to name or perform the next safe observation from the handoff materials alone. Record the missing dependency, access path or authority if they need to call the project team.",
+      "exerciseAnswer": "Give the receiving operator the synthetic page and the service dashboard reference. Ask them to identify the affected branch and make one authorized check of queue age or the failed request trace using the runbook. If they cannot access the portal or locate the rollback authority, log the exact dependency and owner and repeat the exercise after fixing it. A working project-team workaround is insufficient evidence of independent ownership.",
       "explain": "Define an operational acceptance check with a trigger, responder, evidence and escalation threshold.",
+      "explainAnswer": "Inject a synthetic dependency failure during the handoff drill. The on-call operator receives the page, compares queue age to the documented guardrail, and traces a test replay with their normal permissions. If diagnosis or escalation exceeds the agreed time, the operator contacts the named service owner and handoff stays open. Collect receipt, actions, elapsed time and the authorized response decision.",
       "references": [
         "launch",
         "execute"
@@ -554,6 +561,7 @@
       "diagramFocus": "Use the exit stage to compare actual user and operational outcomes.",
       "example": "Alder’s new branch path returns 98.6% eligible success vs a 99.5% threshold across 1,000 attempts. Only 986 succeeded, so the permitted five failures were exceeded by nine. Compare errors by route and role and investigate before increasing the pilot.",
       "explain": "Explain how you distinguish first checks from whether the promised outcome actually held.",
+      "explainAnswer": "A successful smoke test proves a narrow path at one moment. Measure authenticated submission and retrieval across the entire planned branch population and observation window. Here 986 of 1,000 succeed, so the 99.5% target is missed and the wave stays contained. Examine errors by branch and role before expanding.",
       "references": [
         "execute",
         "canary"
@@ -635,6 +643,7 @@
       "diagramFocus": "Trace a newly observed pilot issue back into wave readiness.",
       "example": "Alder chooses a small branch with federated identity and attachment uploads. The pilot reveals a DNS latency threshold breached during resolver failover. The next wave waits on resolver readiness, a new smoke test and proof of the existing operations escalation.",
       "explain": "Draw two waves, their shared dependency, and the fixed condition that blocks the second.",
+      "explainAnswer": "Wave 1 uses a small branch that exercises federated sign-in and attachment upload. Wave 2 expands to the rest of the intended cohort. Both use the private resolver and operational escalation. Hold Wave 2 if resolver failover breaches the agreed latency limit or the receiving team cannot independently handle a drill. Repeat the affected path before expansion.",
       "references": [
         "discover",
         "canary"
@@ -716,7 +725,9 @@
       "diagramFocus": "Mark when write authority and retirement readiness actually change.",
       "example": "Alder keeps the old attachment store read-only for two weeks while verifying download parity and scheduler logs. The storage owner confirms retention approvals, access removal and a recoverable archive before deleting the serving copy. Cost savings start after these dependencies actually clear.",
       "exercise": "After a pilot moves to the target, list the authoritative write owner and expected read path for the first pilot cohort and for everyone else. Add an overnight reader that still queries the source. Write one exact piece of evidence that would allow that dependency to be retired.",
+      "exerciseAnswer": "Route pilot reads to the target and keep all writes for the moved dataset there. Other authorised readers may use the source read-only while its approved feed from the target meets the agreed lag limit. The overnight job still reads the source. Clear its block with a scheduled end-to-end run using the new target path that produces the expected report and reads the same eligible record and attachment set, then confirm a full job cycle has no use of the old endpoint.",
       "explain": "Draw a transition state with current writer, read routes, sync direction, data invariant and retirement gate.",
+      "explainAnswer": "After target writes begin, it becomes the only authoritative writer for the migrated records. Pilot readers use the target. Remaining readers may use a tested read-only source view fed by approved target-to-source replication during overlap, with a named lag limit and parity checks. Retire after the overnight reader is moved and tested and approved retention and access checks pass.",
       "references": [
         "execute",
         "discover"
@@ -851,7 +862,8 @@
     ],
     "teardown": [
       "Keep the decision record and strip any incidental personal identifiers you wrote during practice."
-    ]
+    ],
+    "answer": "The service owner accepts the customer outcome, the cutover lead runs the go or return decision, the duty operator verifies the affected branch and the data owner authorizes write ownership. Before promotion record the private DNS answer, authenticated submit and retrieve, attachment integrity, a denied test account and an acknowledged synthetic page. The reversal deadline is 40 − 12 − 3 = minute 25. At minute 24 a ten-minute DNS repair cannot complete before that gate. Start the approved source return while it still owns writes and tell the service owner which check failed and when branch lookup will be revalidated.\n\nIn the second round, stop new writes while the data owner identifies the six target commitments. Preserve them, reconcile each into any intended recovery copy and test retrieval before transferring authority. An endpoint change alone could abandon those records. At 986/1,000 the wave succeeds on 98.6% versus a 99.5% requirement, so hold wider rollout and diagnose by cohort. If a scheduled job still uses the old route, migrate it and prove one full expected operating cycle without old-path calls. If the first branch’s identity path differs, add a pilot using federated sign-in and the expected attachment path before generalizing."
   },
   "quiz": [
     {
@@ -1029,6 +1041,7 @@
         "label": "Concrete example",
         "standard": "Use 40 minus 12 minus 3 and a realistic Alder workflow with a named acceptor and test."
       }
-    ]
+    ],
+    "answer": "I would draw source → isolated target and mark one live writer at every point. The 40-minute outage budget minus 12 minutes for the independently verified return and three minutes of margin leaves minute 25. The cutover lead must start the approved return at that boundary if the gate is unproven. Before promotion the source owns writes, so a rehearsed traffic reversal can restore service. After a new target write, fence writers and have the data owner reconcile every accepted target record or choose forward recovery under the incident plan.\n\nI would pilot a small branch that actually uses federated authentication and attachments. Run private DNS, authenticated submit and retrieve, attachment integrity, an unauthorized role denial, and a timed alert rehearsal under the receiving operator’s own access. Expand only with measured cohort results, passed recovery and an accepted operational handoff. Keep the old path read-only until the overnight consumer is migrated and completes a full schedule on the target, parity and retention are verified, and the service and data owners approve retirement."
   }
 }

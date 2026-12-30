@@ -72,7 +72,10 @@ for (const file of manifestFiles) {
   for (const node of nodes) {
     requireCheck(byId.has(node.id) && !uniqueCoverage.has(node.id), `${file} has unknown or duplicate lesson ${node.id}.`);
     uniqueCoverage.add(node.id);
-    fields(node, ['title', 'description', 'why', 'mechanism', 'example', 'explain', 'diagramFocus'], node.id);
+    fields(node, ['title', 'description', 'why', 'mechanism', 'example', 'explain', 'explainAnswer', 'diagramFocus'], node.id);
+    if (node.exercise !== undefined || node.exerciseAnswer !== undefined) {
+      fields(node, ['exercise', 'exerciseAnswer'], node.id);
+    }
     requireCheck(textList(node.tldr) && node.tldr.length === 3, `${node.id} needs three TL;DR sentences.`);
     requireCheck(listOfRecords(node.concepts) && node.concepts.length > 0 && node.concepts.every((entry) => nonempty(entry.term) && nonempty(entry.meaning)), `${node.id} needs concept definitions.`);
     const validTradeoffs = listOfRecords(node.tradeoffs) && node.tradeoffs.length >= 2;
@@ -101,9 +104,10 @@ for (const file of manifestFiles) {
   const words = audio.sections.map(({ text }) => text).join(' ').trim().split(/\s+/).length;
   requireCheck(words >= 1100, `${file} audio script looks too short even with recall pauses.`);
   requireCheck(nonempty(teachback.prompt) && teachback.criteria?.length === 4, `${file} needs the 3–5 minute teach-back and four criteria.`);
+  fields(teachback, ['answer'], file);
   for (const criterion of teachback.criteria) fields(criterion, ['label', 'standard'], file);
   if (lab) {
-    fields(lab, ['title', 'cost'], file);
+    fields(lab, ['title', 'cost', 'answer'], file);
     for (const key of ['setup', 'steps', 'expected', 'breakFix', 'teardown']) {
       requireCheck(textList(lab[key]), `${file} lab needs ${key}.`);
     }

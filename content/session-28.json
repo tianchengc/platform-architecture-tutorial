@@ -195,7 +195,9 @@
         "nice",
         "applied"
       ],
-      "exercise": "Choose one failed capstone observation. Write a dated practice task and the output a reviewer will accept as evidence of transfer."
+      "exercise": "Choose one failed capstone observation. Write a dated practice task and the output a reviewer will accept as evidence of transfer.",
+      "exerciseAnswer": "Baseline: my capstone showed a healthy data-centre response while the affected branch had no comparable evidence. By day 7, spend an hour collecting the same synthetic DNS and application checks from affected and healthy branches, then book 30 minutes for review. The artifact is a timestamped comparison and an owned next check. The reviewer supplies a new branch with healthy DNS but an authorization denial; I pass by choosing evidence at that new boundary.",
+      "explainAnswer": "My target is deciding whether a failed Records request should go to the resolver or service owner. My baseline diagram has the right topology and lacks a failing-source observation. This week I’ll produce a matched branch comparison for review. I’ll prove transfer on a changed case by tracing a healthy private connection with an access denial and naming the application owner’s next check."
     },
     {
       "id": "10.3.2",
@@ -298,7 +300,9 @@
         "finance-study",
         "service-study"
       ],
-      "exercise": "Compare one official credential outline with a role outcome. Attach a work sample the credential alone cannot provide and name the review date."
+      "exercise": "Compare one official credential outline with a role outcome. Attach a work sample the credential alone cannot provide and name the review date.",
+      "exerciseAnswer": "Use Microsoft’s Azure solutions architect outline to check coverage of hybrid network and security design decisions. Pair it with a reviewed rollout diagram and a synthetic branch failover rehearsal that records allowed access, denied access and the rollback criterion. Review on day 30 and change the learning sequence if cost allocation or service handoff becomes the next assigned outcome.",
+      "explainAnswer": "First produce and review a private-access design and retest an altered failure. Then compare current Azure architecture study objectives with the job decisions still missing. An exam can verify syllabus knowledge; the work sample shows I can apply and defend it in scope. Revisit on day 30, moving cost allocation or handover first if the role changes."
     }
   ],
   "quiz": [
@@ -476,7 +480,8 @@
         "label": "Concrete example",
         "standard": "Uses a concrete Alder or synthetic personal example, with a dated artifact, reviewer and next measurable action."
       }
-    ]
+    ],
+    "answer": "I want to diagnose a staff failure reaching the Records API and assign the next observation to the right owner. At baseline I can draw the intended path, but my evidence comes from a healthy data-centre test. I’m prioritizing a comparison of affected and healthy branch requests with the same name, endpoint and timestamps. The resolver owner reviews the first artifact on day 7.\n\nAfter fixing any evidence gaps, a reviewer gives me a different branch with healthy DNS and transport but failing authorization. I’ll pass by naming the affected boundary and an approved owner and test. On day 30 I’ll rescore the artifact and choose which study is still useful. An Azure architecture credential is optional support for the design gap. Budget ownership moves reconciled allocation and unit cost up first. Service readiness moves the alert, access and recovery handover drill up first."
   },
   "resourceNote": "Use the live issuer pages as the primary credential references. The narrated walkthrough and practical plan replace a video on exam details that may change.",
   "references": [
@@ -568,6 +573,7 @@
         "name": "30-day architecture skill worksheet",
         "path": "labs/session-28/growth-plan.md"
       }
-    ]
+    ],
+    "answer": "Score the starting attempt: path drawing passes, comparison across relevant sources is missing, separating transport and authorization is partial, and a next check with a named owner is missing. First repair the affected-source evidence. By day 7, record matched synthetic queries and requests with timestamps and ask the resolver owner to review. In week 2 fix the weak observation. In week 3 try a branch with healthy connection and a permission denial. In week 4 score again and agree the next gap or close the tested criterion.\n\nFor Azure design, match the official learning outline to the reviewed rollout and transfer exercise, and decide at day 30 if study supports remaining gaps. If the job changes to spending, keep the packet path evidence and prioritize a reconciled allocation and guarded unit cost. If handoff becomes urgent, prioritize a monitored journey with confirmed responder, access and recovery authority."
   }
 }

@@ -180,7 +180,9 @@
       "checklist": [
         "Show the numerator, denominator, normalization and service guardrail. Explain what result changes the decision."
       ],
-      "exercise": "Recalculate the pilot after adding the missing shared egress. Keep the workload denominator fixed and write one sentence explaining the expansion decision under the latency guardrail."
+      "exercise": "Recalculate the pilot after adding the missing shared egress. Keep the workload denominator fixed and write one sentence explaining the expansion decision under the latency guardrail.",
+      "exerciseAnswer": "At 200,000 unique completions, add $300 to the candidate’s $4,700 for $5,000 total or $0.0250 per case. The same-volume baseline is $5,600, so the recurring gap is $600 per month and $1,800 divided by $600 gives three-month simple payback. Hold expansion because the candidate’s p95 is 560 ms against a 500 ms ceiling, and repeat a matched latency test after revision.",
+      "explainAnswer": "Observed units are $5,400 divided by 180,000, or $0.0300, and $4,700 divided by 200,000, or $0.0235. At 200,000 unique cases, the baseline is $5,600 and the adjusted candidate is $5,000 after shared egress, yielding $600 per month and three months simple payback. Expand only if a comparable retest meets the 500 ms p95 limit and the adjusted cost remains favorable."
     }
   ],
   "references": [
@@ -248,7 +250,8 @@
     ],
     "teardown": [
       "Store the calculation with its sensitivity and operating decision. All inputs are synthetic."
-    ]
+    ],
+    "answer": "Observed baseline is $5,400 ÷ 180,000 = $0.0300. Observed candidate is $4,700 ÷ 200,000 = $0.0235. At matched 200,000-case volume, the baseline model is $5,600. With the $300 of egress attributed to the candidate, the candidate totals $5,000, or $0.0250 per unique case. The modeled gap is $600 a month and simple payback on $1,800 is three months.\n\nHold expansion at 560 ms p95 against the 500 ms limit. Compare removing avoidable cross-boundary data movement and tuning candidate capacity. Both can change the numerator. The service owner schedules a representative peak retest at matched unique case volume and reviews completion rate, latency and allocated cost before deciding.\n\nIf 10% of the candidate’s 200,000 apparent completions are retries, reconcile the 20,000 duplicates by stable case ID and keep 180,000 unique completed cases. With the same $5,000 of incurred costs, that is about $0.02778 per unique case. Rebuild the demand-matched comparison using unique completions and comparable case mix and load before claiming savings or updating payback.\n\nFor the separate allocation check, retain the original matched demand of 200,000 unique cases. The $300 is one shared monthly charge. If metered billable egress supports an even usage split, allocate $150 to each. The resulting baseline is $5,750 and the candidate is $4,850. The modeled gap is $900 per month and simple payback is two months. Record the billing measure and the split. If attribution is unavailable, label the even split an assumption and report its sensitivity. Across the possible full $300 allocations, monthly modeled savings range from $600 with all egress charged to the candidate to $1,200 with all egress charged to the baseline, giving payback of three months to one and a half months respectively. The latency hold applies in every case."
   },
   "quiz": [
     {
@@ -404,6 +407,7 @@
         "label": "Concrete example",
         "standard": "Use the full numeric case and state one observable test and decision owner."
       }
-    ]
+    ],
+    "answer": "Our question is whether Alder can lower cost per uniquely completed case at the same service level. Observed baseline cost is $5,400 for 180,000 cases, or $0.0300. Observed candidate cost is $4,700 for 200,000, or $0.0235. For a fairer demand comparison, the baseline model at 200,000 is $5,600. Adding the missing $300 candidate egress raises its numerator to $5,000, so normalized savings are $600 per month and simple payback on $1,800 is three months.\n\nI recommend holding expansion because p95 is 560 ms and our ceiling is 500 ms. The service owner should stage one change, such as reducing unnecessary egress or adding capacity, and rerun the representative peak workload. Reconcile retries by case ID and recheck both latency and allocated cost. If the retest passes the guardrail and maintains the modeled benefit under measured conditions, bring the scoped expansion back for decision."
   }
 }

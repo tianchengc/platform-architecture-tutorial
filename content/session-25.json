@@ -184,7 +184,9 @@
       "checklist": [
         "Describe which hop a client’s TLS connection protects and why rotation needs a separate backup question."
       ],
-      "exercise": "Draw each encrypted connection for the Records service. Mark its termination, who rotates each certificate or key, and the first check after a restore."
+      "exercise": "Draw each encrypted connection for the Records service. Mark its termination, who rotates each certificate or key, and the first check after a restore.",
+      "exerciseAnswer": "Draw client → ingress TLS and ingress → Records API as a second TLS hop. Mark termination at the ingress and API respectively. The ingress owner rotates its public-facing or internal client-trusted certificate, the application team rotates the API certificate, and the data-platform owner manages the at-rest key lifecycle. After a restore, decrypt and read an older record under the intended identity, then verify the served hostname and both handshakes.",
+      "explainAnswer": "Client TLS protects its connection to the ingress where the session terminates. The ingress opens and validates a second TLS session to the app. Certificate replacement can keep traffic healthy while backup recovery still fails if the old data key is unavailable. Rehearse an authorized restore and verify that a historical record can be decrypted."
     },
     {
       "id": "6.1.4",
@@ -270,7 +272,9 @@
       "checklist": [
         "Explain how a name resolution result, public access setting and workload identity each influence the same data request."
       ],
-      "exercise": "Write one positive and one negative probe to prove a workload-only private data path. Record source identity, name, route, and policy verdict."
+      "exercise": "Write one positive and one negative probe to prove a workload-only private data path. Record source identity, name, route, and policy verdict.",
+      "exerciseAnswer": "From the Records API subnet, resolve the usual storage name to its expected private IP and record the selected route. Use the API’s authorized test identity for a synthetic read and verify the allowed verdict in the audit record. For the network denial, run a controlled probe from an approved test host outside the permitted network with a principal that would have read permission on the private path. Record the name, address, route and network denial. To isolate the identity check, repeat on the reachable private path with a principal that lacks read permission and verify the service’s denial. Use disposable test identities and data for both probes.",
+      "explainAnswer": "DNS selects which address the workload attempts. The route and service’s public-access setting determine whether it can connect to that address. After reaching the private endpoint, the workload identity still needs permission for the requested data operation. Show the DNS answer, network or exposure verdict, and authorized service result as separate evidence."
     },
     {
       "id": "6.3.2",
@@ -357,7 +361,9 @@
       "checklist": [
         "Specify evidence you would accept to close a network exposure finding and identify who judges it."
       ],
-      "exercise": "Write a closure test for the exposed support endpoint. Identify the original source, known-good control, actual denial record, and independent reviewer."
+      "exercise": "Write a closure test for the exposed support endpoint. Identify the original source, known-good control, actual denial record, and independent reviewer.",
+      "exerciseAnswer": "Repeat the exposed support endpoint request from each original scoped origin after the access change. Show a known-good authorized private request and record the denied public attempts with matching source, target, time and policy or service evidence. The independent reviewer compares those results with the original finding scope and records whether closure is justified.",
+      "explainAnswer": "An independent reviewer needs the original exposures and the exact corrected endpoint, timestamps, denials from the affected sources, and an allowed private control test. The service owner carries out the change and supplies the proof. The reviewer closes only the scope the observations cover."
     },
     {
       "id": "6.3.3",
@@ -444,7 +450,9 @@
       "checklist": [
         "Connect an approved control objective to the topology and explain how a reviewer can retrieve evidence a year later."
       ],
-      "exercise": "Turn one scoped data location requirement into a testable control. Name the topology boundary, evidence retention, and review owner."
+      "exercise": "Turn one scoped data location requirement into a testable control. Name the topology boundary, evidence retention, and review owner.",
+      "exerciseAnswer": "For the synthetic data location rule, require approved Records exports to stay on the permitted region and approved private path. Verify the storage location and outbound destination for a tagged synthetic record, then record a denied attempt to an unapproved destination. File the versioned diagram, test output, time, ticket and reviewer in the approved evidence store under the applicable retention schedule. The data owner reviews the result.",
+      "explainAnswer": "Start with the approved objective and scoped Records workloads. Mark the controlled storage and egress boundary in the versioned diagram. Record the allowed flow and an unauthorized probe with source, destination, timestamp, change ticket and owner. Link them from the control record into the approved retained evidence store so a reviewer can retrieve the exact test later."
     }
   ],
   "references": [
@@ -530,7 +538,8 @@
     ],
     "teardown": [
       "Save only your synthetic diagram, tests and closure decision. No running resources were created."
-    ]
+    ],
+    "answer": "Scope the Records API, its ingress and backend TLS endpoints, the permitted data location, the authorized workload identity and the approved update mirror. From the workload, verify the service name and private storage IP, expected route, and an allowed synthetic read. Verify the mirror separately. Run approved negative checks for public storage and an unapproved destination, and record the actual denied boundary, source, destination and time.\n\nThe service owner restricts public exposure and records the scoped change. Capture both allowed controls and denials, the affected topology version, the retention reference and an independent reviewer. If the second region lacks a public-access denial, reopen that region’s finding and repeat the original unauthorized probe there. Close only when the independent reviewer can match the evidence to every affected region."
   },
   "quiz": [
     {
@@ -696,6 +705,7 @@
         "label": "Concrete example",
         "standard": "Give one reproducible synthetic closure test with owner, scope and decision."
       }
-    ]
+    ],
+    "answer": "Alder’s client uses TLS to the ingress and the ingress uses its own validated TLS connection to Records. The app uses a scoped identity to read from private storage. The storage owner governs key rotation and keeps the recovery capability available for historical data within its approved lifecycle. A restore test must prove an older synthetic record can actually be read.\n\nAt the network boundary I check the intended private answer, route and an authorized workload read. A separate authorized test verifies that an unauthorised public request is denied, and another checks that outbound traffic cannot use an unapproved destination. Each log and test is tied to a specific source, destination and time.\n\nFor the audit finding, the service owner changes the exposure and gathers repeated observations from the original paths. The independent reviewer checks the allowed private control, the relevant denials and retention record. If one affected region lacks proof, its finding remains open."
   }
 }

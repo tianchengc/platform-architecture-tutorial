@@ -194,7 +194,9 @@
       "checklist": [
         "Explain the incident, change, problem and service-level decisions for the same login failure."
       ],
-      "exercise": "Put restoration, root-cause review and permanent repair on one timeline. Assign an owner and observable completion to each decision."
+      "exercise": "Put restoration, root-cause review and permanent repair on one timeline. Assign an owner and observable completion to each decision.",
+      "exerciseAnswer": "At detection, the incident lead scopes the 87% success result and coordinates restoration. The delegated emergency change approver authorizes the scoped rollback; the incident lead verifies the same customer probes return within the agreed threshold. The problem owner investigates the dependency credential and confirms the cause with matching evidence. The change owner tests renewal and alerting with an injected expiry before a controlled rollout.",
+      "explainAnswer": "Incident management restores login and confirms it from the customer observer. An authorized emergency change records and controls rollback. The problem owner checks whether the dependency credential caused the failure and how to prevent recurrence. Service-level management compares the observed impact and recovery with the agreed user-visible objectives."
     },
     {
       "id": "7.3.6",
@@ -281,7 +283,9 @@
       "checklist": [
         "Give the proof you require before accepting on-call ownership from the delivery team."
       ],
-      "exercise": "Write three handover checks the receiving operator must perform. Cover a service alert, approved diagnostics access and a provider escalation."
+      "exercise": "Write three handover checks the receiving operator must perform. Cover a service alert, approved diagnostics access and a provider escalation.",
+      "exerciseAnswer": "Inject an export error and confirm the right on-call operator gets the alert and acknowledges it. Have that operator open the runbook and retrieve the permitted log for a synthetic request ID using approved access. Then rehearse provider escalation with timestamps, resource scope and request ID, record receipt and show the fallback or restore route.",
+      "explainAnswer": "I’d accept on-call after the receiving operator independently handles a synthetic alert, retrieves scoped diagnostics, and opens an appropriate provider escalation with evidence and a local fallback. The handover record names the on-call owner, recovery authority and support response path. A representative restore or replay shows the workflow can recover."
     }
   ],
   "references": [
@@ -357,7 +361,8 @@
     ],
     "teardown": [
       "Keep the mock packet and decisions locally. No real change or support case was executed."
-    ]
+    ],
+    "answer": "Record the connector change, first 87% customer observation, affected scope, delegated emergency rollback decision and time of recovery. Replay the same observed login journey after rollback and require a sustained result within the approved threshold. Track the suspected credential issue separately. The problem owner corroborates it with auth logs and timing, and the change owner rehearses expiry, rotation and alert delivery before a staged fix.\n\nFor the export alert, the receiving operator locates the runbook, correlates an approved synthetic request ID and prepares provider escalation with resource scope, timestamps and expected versus observed behavior. They identify the local restore or replay fallback. If approved log access is missing, route diagnosis through the current authorized responder, hold on-call acceptance, grant narrowly scoped access through the approved process, and rerun the drill independently."
   },
   "quiz": [
     {
@@ -523,6 +528,7 @@
         "label": "Concrete example",
         "standard": "State a specific operational test and give the result needed for acceptance."
       }
-    ]
+    ],
+    "answer": "The incident lead uses the 87% result from the approved customer observer to establish degraded login. A delegated approver authorizes the smallest reversible connector rollback. We retest the same customer journey and compare it with the agreed service threshold over the acceptance window. The suspected credential fault goes to problem management, and any permanent rotation or alerting change gets its own owner and verification.\n\nFor the managed export service I would ask the new operator to demonstrate receipt and acknowledgement of a test alert, approved diagnostic access, a workable provider escalation, and a known local restore or replay option. I would record scope, responder, restoration authority and proof. If diagnostics or recovery authority are missing, the current operator retains ownership until the new team repeats a successful drill."
   }
 }

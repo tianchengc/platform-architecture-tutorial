@@ -151,6 +151,7 @@
       "diagramFocus": "Use the first three nodes to identify the Layer 2 domain and the first routed hop.",
       "example": "Alder branch client 10.11.10.23/24 sends a packet to 10.42.16.20. Its Ethernet first hop is 10.11.10.1’s MAC, while the packet destination remains 10.42.16.20 in this no-NAT example. The cloud does not learn the client’s LAN MAC through routing.",
       "explain": "Say which address changes at the next router and which identifies the original destination.",
+      "explainAnswer": "The Alder branch client at 10.11.10.23/24 chooses the default gateway at 10.11.10.1 for 10.42.16.20. If needed it uses ARP for the gateway MAC. The first frame carrying the IP packet has the client MAC as source and gateway MAC as destination. At each Ethernet-routed hop the router replaces both frame addresses for that link. The destination IP remains 10.42.16.20 in this no-NAT case.",
       "references": [
         "campus",
         "trust"
@@ -220,7 +221,8 @@
       "checklist": [
         "Say which address changes at the next router and which identifies the original destination."
       ],
-      "exercise": "Draw the first Ethernet header for a branch client sending to an off-subnet service. Label the remote destination IP, the local gateway MAC, and where that MAC changes."
+      "exercise": "Draw the first Ethernet header for a branch client sending to an off-subnet service. Label the remote destination IP, the local gateway MAC, and where that MAC changes.",
+      "exerciseAnswer": "Draw Ethernet source as the branch client MAC and Ethernet destination as the MAC of 10.11.10.1. Inside the frame, label the destination IP 10.42.16.20. At the first router’s outbound Ethernet interface, draw a new frame containing the local outgoing-interface MAC and the next-hop MAC, with the same destination IP in this case. The switch forwards within the VLAN without doing that rewrite."
     },
     {
       "id": "3.3.2",
@@ -237,6 +239,7 @@
       "diagramFocus": "Trace the two paths and identify the common Azure hub and inspection dependencies.",
       "example": "Synthetic targets for Alder: 30 ms p95 round trip on the primary path and 70 ms on backup, with vital traffic retained during failover. Measure from the branch to the actual application front door. Healthy BGP alone does not prove the inspected return path.",
       "explain": "Explain what dual connectivity buys and identify one dependency both paths may still share.",
+      "explainAnswer": "Alder can keep its vital workflow running after the primary route is withdrawn if the backup advertises the needed prefixes and can carry the load. ExpressRoute and the site-to-site VPN use separate Azure gateways in the same virtual network. They can still depend on one hub firewall, customer edge or branch power supply. After a controlled withdrawal, check selected routes and stateful inspection in both directions, then measure application recovery and p95 round-trip latency under representative backup load.",
       "references": [
         "hybrid",
         "trust"
@@ -306,7 +309,8 @@
       "checklist": [
         "Explain what dual connectivity buys and identify one dependency both paths may still share."
       ],
-      "exercise": "Create a two-row comparison for the primary circuit and VPN fallback. Give each a success threshold and one observation for the forward path and the reply."
+      "exercise": "Create a two-row comparison for the primary circuit and VPN fallback. Give each a success threshold and one observation for the forward path and the reply.",
+      "exerciseAnswer": "On the primary, target p95 application round-trip at most 30 ms. Check the branch selects the intended private circuit and observe its app reply on the expected inspected return. For backup testing, withdraw the primary, keep vital traffic flowing and target p95 at most 70 ms. Verify outbound traffic on the VPN and the reply follows an allowed, usable return path. Use customer-side probes to gather this evidence."
     },
     {
       "id": "3.3.3",
@@ -323,6 +327,7 @@
       "diagramFocus": "The DNS query and the application request are separate branches starting from the gateway.",
       "example": "The corporate resolver returns 10.42.16.20 for records.alder.example. The application front end can still return an error if its configured backend health checks fail or the application rejects identity.",
       "explain": "Name four evidence checks between a correct DNS reply and a user successfully opening a record.",
+      "explainAnswer": "From the actual branch, resolve records.alder.example to 10.42.16.20. Check the forward and return traffic selects permitted routes and reaches the listener. Confirm TLS and listener health, then link the request to backend response and application identity policy. A positive health probe verifies its own sampled path. Use the same client operation and timestamps to identify the first missing stage.",
       "references": [
         "hybrid",
         "trust"
@@ -392,7 +397,8 @@
       "checklist": [
         "Name four evidence checks between a correct DNS reply and a user successfully opening a record."
       ],
-      "exercise": "Create four observations for one failed HTTPS request: resolver answer, selected path, listener result, and backend result. Mark the boundary where evidence first diverges."
+      "exercise": "Create four observations for one failed HTTPS request: resolver answer, selected path, listener result, and backend result. Mark the boundary where evidence first diverges.",
+      "exerciseAnswer": "In this example the branch resolver returns expected 10.42.16.20, the intended private route carries and receives packets, and the named listener completes TLS but returns a 502 for the test request. The backend health check shows the selected pool unhealthy. The first failing boundary shown is listener-to-backend. Compare the listener’s target and probe with backend logs and permissions, then repeat the real staff read."
     },
     {
       "id": "3.3.4",
@@ -409,6 +415,7 @@
       "diagramFocus": "Follow rendered diff → pilot → verification. A clean parser alone never opens the next wave.",
       "example": "The rendered ACL change for B01 should allow the corporate resolver and preserve the isolated guest boundary. A selector set to all sites would widen impact. Compare expected device count and diff, run a B01 pilot and test both allowed and rejected flows.",
       "explain": "Explain why a successful config command does not prove correct packet forwarding.",
+      "explainAnswer": "A successful commit proves the device accepted a configuration transaction. First check that the rendered change and target list match the branch pilot. Then from the intended VLANs verify the customer path, the denied guest boundary, and retained monitoring. If traffic diverges, stop broader deployment, use separate management to restore the known-good state, repeat the probes, and reconcile running configuration with intent.",
       "references": [
         "config",
         "campus"
@@ -478,7 +485,8 @@
       "checklist": [
         "Explain why a successful config command does not prove correct packet forwarding."
       ],
-      "exercise": "Write a pilot plan for one trunk change with a versioned diff, an independent management path, and an exact client probe that triggers a stop."
+      "exercise": "Write a pilot plan for one trunk change with a versioned diff, an independent management path, and an exact client probe that triggers a stop.",
+      "exerciseAnswer": "Limit the approved trunk change to one B01 device and one intended VLAN, then compare allowed VLANs and both ends in the versioned diff. Capture the known-good configuration and prove separate management before touching the trunk. Stop if a staff host cannot query the approved resolver and retrieve a synthetic record or if a guest host gains prohibited access. Restore the previous trunk state, repeat both probes and confirm telemetry."
     },
     {
       "id": "3.4.1",
@@ -495,6 +503,7 @@
       "diagramFocus": "Compare the top directory flow to the verification and resource branches. Work out which failure can break only one.",
       "example": "New Alder employee Sam appears in Active Directory but no cloud account is available after normal propagation time. Existing employees using cloud password verification still sign in. Compare sync health and the new object’s scope and errors before blaming the sign-in path.",
       "explain": "Name the different evidence you would collect for a stale user object and a service-wide sign-in failure.",
+      "explainAnswer": "For Sam, confirm source group membership, the connector or provisioning scope, last successful sync and object-level errors. A service-wide sign-in failure requires sign-in logs and evidence from the configured authentication method. Check cloud password verification, pass-through agents or federation as applicable. After authentication, check the application’s role decision and token claims separately. A filtered source object needs an approved scoping correction.",
       "references": [
         "identity",
         "trust"
@@ -564,7 +573,8 @@
       "checklist": [
         "Name the different evidence you would collect for a stale user object and a service-wide sign-in failure."
       ],
-      "exercise": "Separate a missing new group membership from a failed sign-in by listing one observation for sync, authentication, and app authorization."
+      "exercise": "Separate a missing new group membership from a failed sign-in by listing one observation for sync, authentication, and app authorization.",
+      "exerciseAnswer": "For sync, compare Sam’s source membership with the cloud object or group and inspect any provisioning error. For authentication, check a sign-in event and the configured verifier’s result. For authorization, use the role or group claim from a fresh token and the app’s access log for the requested record. Sam can sign in successfully and still be denied while a membership change is still waiting to propagate."
     },
     {
       "id": "3.4.3",
@@ -581,6 +591,7 @@
       "diagramFocus": "At the verification gate, attach measured latency and evidence of where each relevant data class is handled.",
       "example": "Alder’s synthetic constraint requires record payloads and backups to stay inside approved locations. Logging may include record identifiers, so classify telemetry too. Measure p95 user-to-service latency across both approved connectivity paths and require the policy owner to verify permitted backup and diagnostics handling.",
       "explain": "Map three copies of the record and explain where latency and approved handling need separate evidence.",
+      "explainAnswer": "Map the primary record, authorised backup or replica, and telemetry that may include identifiers. The data owner approves allowed locations and risk or privacy authority reviews exceptions for each class. Verify actual replication, backup, log export and recovery location. Independently measure p95 user-to-service latency across normal and failover paths using the same operation. Faster transport alone leaves handling proof open.",
       "references": [
         "residency",
         "hybrid"
@@ -650,7 +661,8 @@
       "checklist": [
         "Map three copies of the record and explain where latency and approved handling need separate evidence."
       ],
-      "exercise": "Sketch where primary data, copies and logs can land. Add the approved jurisdictions, one boundary measurement and the owner who must approve each exception."
+      "exercise": "Sketch where primary data, copies and logs can land. Add the approved jurisdictions, one boundary measurement and the owner who must approve each exception.",
+      "exerciseAnswer": "For the example, approve the primary and backups in Alder’s named permitted jurisdiction, and send sanitised telemetry to the approved operations workspace. Record the primary, backup/restore target and telemetry location as distinct rows. Compare p95 branch-to-Records latency against 30 ms primary and 70 ms backup. Ask the data owner and delegated privacy/risk authority to review any new replica, restore destination or identifier-bearing log export."
     }
   ],
   "references": [
@@ -732,6 +744,7 @@
       "Find the earliest point missing the return traffic. Inspect cloud effective routes, inspection state, backend/listener status and return path selection. A healthy tunnel does not locate the failure alone.",
       "Check configuration for the sync scope, last successful sync and object-level errors before assuming there is a sign-in failure."
     ],
+    "answer": "Use 10.11.10.23/24 as the client. For DNS, send to 10.24.0.53 through gateway 10.11.10.1. For the app, the first Ethernet frame carrying the SYN also uses the gateway MAC while the IP destination is 10.42.16.20. After primary withdrawal, scope the VPN’s outbound SYN and missing return to the same attempt. Check for the SYN at the cloud inspection boundary and listener, prove the SYN-ACK was emitted, and compare cloud effective routes and policy for the reply. Then rehearse rollback and repeat the staff probe. For Sam’s missing cloud account, check sync scope, last successful pass and object-specific errors before opening sign-in investigation.\n\nIn the break case, the first discrepancy is the public address in the resolver answer. Verify Cedar’s branch view, expected private zone or forwarding path and conditional cache or upstream data. Repeat resolution before interpreting backup transport evidence. Keep the trace and the next check for each independent symptom.",
     "breakFix": [
       "Change the synthetic lookup so the resolver returns a public address. Reorder your observations and explain what to check before testing backup routing."
     ],
@@ -904,6 +917,7 @@
   },
   "teachback": {
     "prompt": "Explain a branch app outage, then propose a reversible change and its evidence gates for traffic, authentication, latency and data handling.",
+    "answer": "For the branch outage I first verify that 10.11.10.23 resolves Records to 10.42.16.20. Off subnet, its first Ethernet frame uses 10.11.10.1’s gateway MAC and the packet keeps the remote IP. When the primary route is withdrawn, the VPN sees the outbound SYN, but the branch sees no return. I would inspect the cloud listener, security and route evidence, locate the earliest missing SYN-ACK and verify the selected inspected return route before changing it.\n\nI’d pilot one scoped routing correction with independent management, rollback and approved staff/guest probes. The target is p95 at most 30 ms normally and 70 ms on backup with vital traffic passing in both directions. If Sam is the only missing account and others sign in, inspect sync scope and object errors. Separately verify the actual sign-in method and app authorization. Check that failover keeps record payloads, backups and sensitive telemetry in approved locations.",
     "criteria": [
       {
         "label": "Accuracy",

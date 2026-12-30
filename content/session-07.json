@@ -221,12 +221,14 @@
       ],
       "example": "Alder wants staff to search only assigned cases. An authenticated search with a separately permitted record identifier is the allowed path. Check that the same caller receives a denial for a record outside the assignment, and confirm that the data access is attributable.",
       "exercise": "Draw the branch user, Records API, store and supplier support role. Mark one trust crossing that affects record access. Write one allowed request and one denied request from a representative role, then name the observation that identifies which control made each decision.",
+      "exerciseAnswer": "Draw branch staff through the Records API to the store. Separately draw the supplier role into the approved diagnostics workspace with no customer-record access. Mark the transition from an authenticated staff session to authorization for a particular record. Use the same staff account for an assigned case and an unassigned but otherwise valid case. Expect the first query to return the record and the second to be denied. Look for the principal, case ID, decision and correlated store operation in the authorization and read evidence. An authentication success cannot establish either record decision.",
       "failure": {
         "scenario": "A design protects the staff login, but supplier diagnostics include full record content.",
         "decision": "Which trust boundary and control verification are missing?",
         "resolution": "Add the support boundary and remove restricted fields from logs. Replay a representative event, then confirm that a support account can read the approved fields without reading record content."
       },
       "explain": "Redraw the normal access and support flows and identify one distinct control and test at each crossing.",
+      "explainAnswer": "A branch staff member crosses the identity boundary to the Records API. Verify that an assigned authenticated user can read an owned case and that the same user is denied an unassigned case. The API crosses to the store using its scoped data identity. Verify allowed service access and an attributable log. Vendor support crosses a separate role boundary into sanitized diagnostics. Test a permitted diagnostic event, denied customer records and enforced expiry for the intended support role.",
       "questions": [
         {
           "kind": "Concept",
@@ -320,6 +322,7 @@
         "resolution": "No. End eligibility and group membership where applicable, account for tokens and active sessions under the documented procedure, and verify a subsequent access check and owner receipt."
       },
       "explain": "Name the principal, role, scope, duration and review evidence for a maintenance request.",
+      "explainAnswer": "For a maintenance window, the named Records operator activates a role restricted to application maintenance in the production app resource group for the approved window. Record the approver, purpose, scoped role and expiry. Verify the eligible assignment had no active access before the window and that a fresh token cannot perform the write after expiry. Keep the deployment identity separate from the running API’s record-read identity and test that the deployer cannot read customer data.",
       "questions": [
         {
           "kind": "Concept",
@@ -407,12 +410,14 @@
       ],
       "example": "Alder denies supported configurations that expose the Records endpoint publicly. A private build must pass from the release identity, a public mutation must fail, and only approved branch traffic should complete a live request. The platform owns the rule. The service owner tests record authorization separately.",
       "exercise": "For a private endpoint requirement, separate checks on the proposed resource properties, deployed network path and the user’s access to an individual record. For each check, identify the owner, one positive or negative result and the evidence you would retain.",
+      "exerciseAnswer": "At design and deployment, the platform policy owner verifies the private-only properties. Keep the plan and policy result for an allowed private configuration and a denied public mutation. At runtime, networking proves an approved branch request resolves the private address and completes on the inspected path. Keep the DNS result, effective path and flow evidence. Separately the Records owner tests an authorized staff read and the same account denied access to an unassigned case. Keep the request and decision logs with their scope and time.",
       "failure": {
         "scenario": "A new Azure resource type is absent from the current policy rule and is needed for a service launch.",
         "decision": "Who decides how to cover the gap and when to hold the launch?",
         "resolution": "The policy owner checks applicability and the platform owner selects an available enforcement pattern. The workload owner provides evidence; route residual risk to the authorised approver only when policy permits an exception."
       },
       "explain": "Explain one control from standard to actual deployment and runtime verification, including who may sign an exception.",
+      "explainAnswer": "Translate the private endpoint standard into a supported deny policy assigned at the Records workload scope. The platform team tests permitted private deployment and denied public mutation and records the policy decision for each. Then a branch client verifies private DNS, the expected inspected path and authorized HTTPS. Records checks access to a particular record separately. Any permitted exception needs delegated risk approval, documented safeguards, expiry and a named closure owner.",
       "questions": [
         {
           "kind": "Concept",
@@ -507,6 +512,7 @@
         "resolution": "Ask which actor or event, which resource, which assumption and which consequence. Write the action, owner and way to observe whether the proposed control works."
       },
       "explain": "Turn a vague concern into a scenario, baseline, residual exposure and decision owner.",
+      "explainAnswer": "A stale supplier entitlement might still give the supplier diagnostic access after contract handoff and expose restricted information. On Alder’s illustrative scale the unrestricted baseline is likelihood 4 and impact 4. A narrowly scoped role and successful removal exercise reduce likelihood to 2, while impact stays 4 if access is abused. Document the uncertainty of a single test. The access owner implements and verifies scope and removal, and the delegated risk owner decides whether the remaining exposure is acceptable and for how long.",
       "questions": [
         {
           "kind": "Concept",
@@ -600,6 +606,7 @@
         "resolution": "Check the original expiry terms and enforce the safe fallback unless a newly scoped and authorised decision approves fresh conditions. Revalidate evidence and record an identified date and accountable owner."
       },
       "explain": "Explain an exception through requirement, scope, evidence, authority, expiry and what happens if replacement slips.",
+      "explainAnswer": "The requirement confines supplier access to approved diagnostics with a recorded end time and denies customer records. If the delegated risk authority approves a 14-day bridge, grant only the named supplier role to the sanitized diagnostic workspace. Test both a permitted event and denied restricted record, set the exact expiry and verify a new request no longer succeeds at that point. Delayed removal or misclassified log fields remain risks. If the replacement slips, remove access as scheduled and use the approved internal support fallback unless a fresh decision is authorized.",
       "questions": [
         {
           "kind": "Concept",
@@ -684,12 +691,14 @@
       ],
       "example": "Alder needs a representative export and restore within four business hours for a synthetic batch interface. The supplier provides an export test for the used service tier and involvement of the upstream operator. Alder independently tests that the export works without the production credentials being permanently shared.",
       "exercise": "A supplier presents a four-hour recovery result from staging after withdrawing one app node. Your service must recover from losing a site. List two differences that affect the claim and specify one joint test with the workload, fault, timing and acceptance evidence held constant.",
+      "exerciseAnswer": "The staging result used a different environment or tier and removed one node, whereas the requirement covers site loss with dependencies and routing affected. Agree on a production-equivalent tier, realistic dataset, identities and dependency layout. Declare a simulated site outage and start the business-hours clock. The supplier and Alder jointly export, re-import and have an authorized user retrieve the expected records in the recovery environment within four business hours. Record timing, data integrity and any remaining dependencies. The staged one-node result cannot establish that outcome.",
       "failure": {
         "scenario": "The supplier offers a 99.99 percent uptime statement, but no recovery test for Alder’s data path.",
         "decision": "Can you accept the four-hour recovery objective from that statement?",
         "resolution": "No. Check service scope and planned versus observed downtime definitions. Ask for actual recovery data and run or agree a scoped test. Record the remaining uncertainty before any risk decision."
       },
       "explain": "Distinguish the contractual measure, actual resilience test, who owns recovery, and a real exit path.",
+      "explainAnswer": "The written four-business-hour requirement defines the obligation. A timed export and re-import with representative service tier, test data and an authenticated lookup measures whether the requirement is met under the agreed failure. Name who declares the event, which supplier and upstream operators handle export and restore, and who accepts results at Alder. A usable exit path includes a portable export, reviewed rights and keys, and a rehearsal proving Alder can reconstruct the service without permanently sharing production credentials.",
       "questions": [
         {
           "kind": "Concept",
@@ -784,6 +793,7 @@
         "resolution": "State what was observed in staging and what remains unknown for production. Obtain production configuration and suitable test evidence or mark the claim incomplete."
       },
       "explain": "State one requirement, the control it maps to, a passing and failing test, and the precise conclusion.",
+      "explainAnswer": "Alder’s requirement limits production support diagnostics to authorized roles. Map it to the scoped diagnostic workspace permission and restricted-field handling. With the intended role, retrieve a known permitted diagnostic event. With that same identity, attempt a denied customer record or restricted field. Record role and policy version, environment, two tested production instances, execution date and attributable outcomes. Close only the dated access claim for those tested instances and roles.",
       "questions": [
         {
           "kind": "Concept",
@@ -873,6 +883,7 @@
         "resolution": "Run the correction for the affected workloads, verify the targeted runtime evidence, and check that a new test deployment gets the baseline. Sign off on those findings and remaining exceptions only."
       },
       "explain": "Describe a gap, one containment action, the lasting fix, and the test that would let an accountable owner close it.",
+      "explainAnswer": "New deployments omitted forwarding a required protected audit event. First identify the two affected targets and restore their forwarding under an approved containment change. Fix the profile template so future deployments get the setting automatically. Emit a known synthetic event on both targets and query the approved destination for its correlation ID and timing. The service owner closes the named finding against that retained evidence, with a health alert for missing delivery.",
       "questions": [
         {
           "kind": "Concept",
@@ -1097,6 +1108,7 @@
   },
   "teachback": {
     "prompt": "Give a four-minute briefing to Alder’s workload lead. Draw the staff path and supplier support path with their trust boundaries. Explain a scoped role and a configured policy, and give a permitted and denied test. Write the supplier support risk as an event and consequence, name the exposure remaining, and recommend a decision with authority and expiry. Map one finding to a requirement, correction, retest and precise closure statement.",
+    "answer": "Draw staff authenticating to the Records API, which checks role and case assignment before its own identity reads from the store. The correct staff account reads an assigned case and is denied an unassigned one. Draw supplier support through a separate time-bound role to a workspace containing sanitized diagnostics. The role determines what principal can act at that scope, while the approved configuration confines what the workspace and the private path expose. Test that the intended supplier can read an allowed event and cannot read a customer record.\n\nIf a supplier assignment remains active at handoff, the supplier could read diagnostics after authorization ends and expose restricted information. Even with a narrow role, delayed expiry or an unfiltered event remains possible. Staging evidence does not prove production behavior. I would hold the extension until the intended production role passes allowed, denied and timed removal tests. Only the delegated risk owner can authorize the 14-day bridge. Keep a named access owner and route support to the approved internal team at expiry.\n\nAlder requires production diagnostics access to end on schedule. The current assignment has no expiry. Add a fixed end time, verify it on the role, and prove fresh requests are denied after expiry. Close that finding for the named production assignment only. Keep the separate four-business-hour recovery claim open until a representative export, timed re-import and authenticated read succeed.",
     "criteria": [
       {
         "label": "Accuracy",
@@ -1190,6 +1202,7 @@
   ],
   "lab": {
     "title": "Review the evidence and decide whether an exception is supportable",
+    "answer": "E01 shows a permitted diagnostic read and denied table read in staging only. E02 shows the production role assignment with no expiry. It does not demonstrate production data isolation or removal. E03 advertises uptime without a tested recovery time or applicable tier. E04 establishes a 40-minute development export without a re-import or authorized read. Keep both production access isolation and timed recovery open.\n\nIf a stale supplier role survives handoff, a support user could retain access to restricted diagnostics after the approved period. On the five-band illustrative scale I would rate likelihood 4 without expiry and impact 4 for disclosure. I would support a residual likelihood of 2 only after a scoped role, sanitized sink, production denials and timed removal are verified. Impact stays 4 if those protections fail. The access owner adds a fixed expiry to a named role, verifies an allowed diagnostic event and a denied customer record, and proves a fresh request after expiry fails. The recovery owner tests complete export, re-import and authenticated verification on the relevant tier within four business hours.\n\nHold the extension while applicable evidence or authorization is missing. If all gates pass, the delegated risk owner may approve a 14-day bridge within the tested scope. If it expires before the replacement is ready, disable the supplier role and use the approved internal support route. Any new request needs fresh production checks, a tested fallback and a new decision with its own expiry.",
     "setup": [
       "Open the downloadable Alder evidence sheet as plain text or Markdown. No account is required."
     ],

@@ -209,6 +209,7 @@
         "resolution": "Read alert scope and time, then check the configured action group, applicable processing rules, receiver integration and delivery or acknowledgement history. Separately verify raw telemetry where another group has no samples."
       },
       "explain": "Explain the collection-to-action sequence with one scope mistake, one no-data condition, and a known firing that did not reach its responder.",
+      "explainAnswer": "The request log records branch and status, enters its configured workspace, and is queried in Log Analytics for the actual evaluation window. A platform metric may show aggregate health, while the branch log supplies the required split. Use a resource diagnostic setting for applicable provider logs, and a data collection rule for an agent-supported collection path. East met the rule but lacks acknowledgement. Track action group, processing and delivery separately, and investigate North’s missing signal and West’s observed successful sample separately.",
       "questions": [
         {
           "kind": "Concept",
@@ -255,7 +256,8 @@
         "queries",
         "alerts"
       ],
-      "exercise": "Run the downloadable synthetic five-minute replay. Locate failure, healthy data and missing evidence on different branches."
+      "exercise": "Run the downloadable synthetic five-minute replay. Locate failure, healthy data and missing evidence on different branches.",
+      "exerciseAnswer": "In the five-minute replay East has 3 errors in 5 observed requests and meets both thresholds at 60%. West has 0 of 4 and observed healthy data. North has no observations or error rate. The East event at exactly 10:05 is outside scope. East requires delivery investigation after confirmed firing. North requires source cadence, scope, destination and ingestion checks."
     }
   ],
   "quiz": [
@@ -416,6 +418,7 @@
   },
   "teachback": {
     "prompt": "Explain Alder’s Azure Monitor setup in four minutes. Follow one branch request through its source, collection, query, rule and on-call delivery. Explain the East, West and North replay outcomes, propose a permitted controlled test and identify an operating cost or access decision.",
+    "answer": "Alder instruments the Records API so request logs carry branch and status, and sends them to the intended workspace. Platform metrics are a separate aggregate signal. Use diagnostic settings for applicable provider logs and a data collection rule for a supported agent flow, then query the correct workspace and evaluation window through Log Analytics.\n\nIn the simulated five-minute window East met the rule at 3/5 and 60%, West measured 0/4, and North had no rows. For North, have the collection owner check probe cadence, query scope and ingestion lag. East’s supplied firing evidence leads to the action group and applicable processing rules, then to the receiver owner for delivery and actual acknowledgement. Stage an approved test against the intended on-call receiver, check the runbook handoff and have operations verify a known acknowledgement. Use a lower-cost aggregate metric for general availability and collect only permitted branch fields and necessary retention for targeted diagnosis.",
     "criteria": [
       {
         "label": "Accuracy",
@@ -512,6 +515,7 @@
       "The 10:05 East event belongs to a later window; it must not alter these counts.",
       "East’s simulated fired rule and unacknowledged delivery require separate investigation."
     ],
+    "answer": "Predict the three outcomes, then run the supplied replay against the fixed interval including 10:00 UTC and excluding 10:05 UTC on May 1, 2025. East is 3/5 or 60%, meeting at least three errors and at least 20%. West is 0/4 and below threshold with evidence. North has no samples and no computed rate. The 10:05 East event is excluded. In the workbook’s Kusto query filter the timestamps, group by branch, count requests and 500–599 responses, then apply both thresholds. Compare observed branches with an expected roster for missing data.\n\nFor East distinguish a supplied fired alert from unconfirmed receipt. Verify rule scope and firing, assigned action group and applicable suppression, then follow receiver delivery and acknowledgement with the named owners. For North check the expected source or probe, route to the right workspace, evaluation scope and ingestion age. Add one in-window North success. North becomes 0/1 and below threshold with observed data. This establishes a successful sample in the local model. An actual monitoring pipeline needs independent delivery and freshness proof. Restore the original CSV when done.",
     "breakFix": [
       "Add a successful North row between 10:00 and 10:05 using the supplied CSV format, run again, and distinguish new evidence from a verified monitoring pipeline."
     ],

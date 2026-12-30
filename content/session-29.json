@@ -263,7 +263,9 @@
         "adr",
         "framework"
       ],
-      "exercise": "Write ADR-29 in one page and give the strongest case for an eligible alternate."
+      "exercise": "Write ADR-29 in one page and give the strongest case for an eligible alternate.",
+      "exerciseAnswer": "ADR-29 proposes a week-three East staging demo with generated records and the live source unchanged, subject to Product confirming that milestone. E1 supports the synthetic read path, E2 and E3 cover the staging denial and limited return rehearsal, and E5 leaves the supported private adapter unproven. Waiting for the private adapter is viable if a synthetic milestone has little value; it avoids duplicate work and delays learner evidence. The delegated architecture decision owner records the scoped decision and reopens it when supported delivery and joint rehearsal evidence are available.",
+      "explainAnswer": "Approve, within delegated authority, only a week-three synthetic East demo. Waiting for the supported private adapter saves duplicate effort but delays the milestone. E1–E3 support the synthetic run and E5 keeps production open. Revisit when Product confirms the milestone and Operations and the supplier can demonstrate the supported private path."
     },
     {
       "id": "11.2.2",
@@ -353,7 +355,9 @@
         "framework",
         "exempt"
       ],
-      "exercise": "Write two numbered must statements and a test matrix with source, identity, expected result and evidence."
+      "exercise": "Write two numbered must statements and a test matrix with source, identity, expected result and evidence.",
+      "exerciseAnswer": "P-01. In-scope live Records traffic must use the approved private endpoint and permitted application identity. P-02. The scoped endpoint must reject an unauthorized identity and the public route. In the test matrix, an approved East source and permitted identity must return the expected record with name, route and service evidence. A disallowed identity from the same branch must return denial with an authorization record. An approved public negative-test source must be denied with boundary evidence. The platform standard owner records outcomes and any eligible exception.",
+      "explainAnswer": "The standard applies to the scoped live Records endpoint. An approved caller must resolve and use the private path, while a disallowed identity and the public path must fail. Capture the timestamp, source, identity and verdict in the acceptance evidence. The platform standard owner reviews the control, and the production data owner retains authority over the private-data boundary."
     },
     {
       "id": "11.2.3",
@@ -443,7 +447,9 @@
         "adr",
         "waves"
       ],
-      "exercise": "Trace good and denied traffic using the reference diagram and mark what would trigger a hold."
+      "exercise": "Trace good and denied traffic using the reference diagram and mark what would trigger a hold.",
+      "exerciseAnswer": "Trace East staff → branch resolver → approved private listener → authorization → read-only staging store. E1 proves the two synthetic East runs only. At the same listener, exercise the unapproved identity and record an explicit denial; test the public path separately under approval. If the authorized path fails or either expected denial lacks proof, hold promotion. Page network operations for a wrong private answer or path and the service owner for authorization or application failures.",
+      "explainAnswer": "An authorized East client resolves the expected private address and reaches the Records listener. The service authorizes its identity and returns a synthetic record. A denied identity exercises authorization, and a denied public path exercises exposure separately. Compare name, route and service evidence by timestamp. Page the network or application owner at the first divergence; hold live promotion while scope is unproven."
     },
     {
       "id": "11.2.4",
@@ -533,7 +539,9 @@
         "waves",
         "retire"
       ],
-      "exercise": "Draw the four main transition states and fill in owner, writer, pass condition, hold and source retirement evidence."
+      "exercise": "Draw the four main transition states and fill in owner, writer, pass condition, hold and source retirement evidence.",
+      "exerciseAnswer": "Current production is owned by the service owner. The source serves reads, owns writes, and runs nightly and month-end jobs. Establish the baseline before migration work advances.\n\nFor the week-three synthetic East demonstration, Delivery owns the generated-record rehearsal and checks authenticated reads, denied paths and telemetry. Production stays on the source as sole writer. If the demonstration fails, stop it, retain the evidence and leave production serving on the source.\n\nFor the later approved private live read-only pilot, Operations verifies the supplier-supported adapter, required branches, allow and deny cases, and a return to source reads within 30 minutes. The source stays writer. Hold writer cutover if a pilot gate fails.\n\nFor writer transition and retirement, freeze source writes and let the data owner accept reconciliation before making the target the sole writer. Once the target acknowledges writes, reconcile those writes through an approved recovery plan before changing writer authority again. Verify the nightly export, month-end replay and retained archive restore before the service owner accepts source retirement.",
+      "explainAnswer": "The week-three cohort is synthetic and the source remains the live writer. A later approved private read-only pilot needs authorized branch tests and evidence for the 30-minute restore target. The data owner must accept write freeze and reconciliation before switching the writer. After acknowledged target writes, treat reversal as a data recovery decision. Hold retirement until both jobs and the retained archive have been verified."
     },
     {
       "id": "11.3.1",
@@ -623,7 +631,9 @@
         "exempt",
         "framework"
       ],
-      "exercise": "Write one approve and one refuse decision using the evidence bundle. Include the reason, impact and next step for each."
+      "exercise": "Write one approve and one refuse decision using the evidence bundle. Include the reason, impact and next step for each.",
+      "exerciseAnswer": "Approve only the generated-data sandbox for the named exercise team. The delegated platform standard owner records example approval at 16:00 UTC on 3 March 2031 and expiry at 16:00 UTC on 5 March 2031. The sandbox owner removes access and proves deletion by expiry. Refuse the public route for live Records; the production data owner’s private boundary applies, and the board lacks waiver authority. Keep the existing source and schedule the supported private option for rehearsal.",
+      "explainAnswer": "Approve the eligible 48-hour retention exception for one generated-data sandbox with recorded expiry and deletion evidence. The delegated standard owner signs it; the sandbox owner verifies closure. Refuse the public path for live Records under the data owner’s requirement. Keep the private source while the supplier proves the approved adapter."
     },
     {
       "id": "11.3.2",
@@ -713,7 +723,9 @@
         "supplier",
         "framework"
       ],
-      "exercise": "Draft a short supplier meeting record with owners, next proof, date, held decisions and escalation."
+      "exercise": "Draft a short supplier meeting record with owners, next proof, date, held decisions and escalation.",
+      "exerciseAnswer": "Supplier meeting note: Product requests a week-three milestone, and the supplier offers a week-three public bridge or a week-five supported private package. The public live route is ineligible. Product confirms the synthetic East demo by week three. The supplier provides the private package, supported versions and escalation contact by week five. Operations and the supplier jointly rehearse private resolution, allow/deny behavior and restore. Hold production promotion until the service/data owners accept the evidence. The commercial lead escalates a missed delivery date; the current private source stays live.",
+      "explainAnswer": "Product wants a usable milestone and the supplier wants a supported delivery path. Live data stays on the approved private route. By week five, the supplier owns version and package proof; operations owns the paired branch tests and restore measurement. Architecture and the service owner review fitness. If it slips, the commercial lead handles the delay, and Product can still accept the synthetic demo while live traffic stays on the source."
     }
   ],
   "quiz": [
@@ -876,7 +888,8 @@
         "label": "Concrete example",
         "standard": "Use specific packet evidence, decision owners, an expiry and closure check, and measurable supplier pass and fallback."
       }
-    ]
+    ],
+    "answer": "I’m asking the board to support the synthetic East milestone in week three, conditional on Product agreeing what it demonstrates. The existing source remains live and authoritative. E1 gives us two staging batches of 20 successful authenticated reads, E2 gives staged denial evidence, and E3 gives an eight-minute source return in one East rehearsal. These observations justify staging; West, production access and full restore remain open.\n\nFor a later private read-only pilot I need the supplier’s supported package and version statement by week five, and joint evidence for approved and denied paths and the 30-minute return. The source remains writer until a separately approved freeze and reconciliation. If target writes are acknowledged, returning traffic does not account for those records; the data owner must approve reconciliation and recovery. Keep the source until nightly export, month-end replay and retained archive restoration are accepted.\n\nI would grant the 48-hour exception only for the generated sandbox under the delegated standard owner, with explicit expiry and deletion proof. I would refuse the public bridge for live data and retain the existing private source. If the supplier misses the proof date, Product can still accept the synthetic demonstration, while the sponsor decides whether to fund longer overlap."
   },
   "references": [
     {
@@ -976,7 +989,8 @@
         "name": "case-packet.md",
         "path": "/labs/session-29/case-packet.md"
       }
-    ]
+    ],
+    "answer": "ADR: propose a generated-data East demo for week three, pending Product confirming that milestone. Source remains the only live writer. Waiting for the private package is the eligible alternate. E1 supports two synthetic East runs, E2 shows staged denials, E3 shows an eight-minute simulated DNS return in staging, and E5 leaves the week-five private package unproved. Require a separate live decision after the joint rehearsal.\n\nP-01 requires approved private paths and permitted identities for live Records. P-02 requires denial from a scoped public source and for an unapproved identity. Build the matrix with approved East and West sources, resolved address and route, expected success or denial, timestamp and matching policy or service evidence. The platform standard owner maintains it. The production data owner retains the private-path decision. In the diagram show branch resolver, private listener, app authorization, read-only replica, authoritative source and telemetry owners.\n\nKeep the source writer through staging and the later approved private read-only pilot. Stop a failed synthetic demo without changing production traffic. In the live read-only pilot, Operations rehearses a return and checks the 30-minute limit from required locations. For a writer transition, freeze source writes and let the data owner accept reconciliation before moving writer authority. Two acknowledged target writes mean a redirect alone leaves data unaccounted for. Reconcile first. Hold source retirement until nightly and month-end jobs, retained archive restore and sign-off are proven.\n\nThe delegated platform standard owner approves a single staging sandbox for the named exercise team, using generated records. For approval at 16:00 UTC on 3 March 2031, record expiry at 16:00 UTC on 5 March 2031. By expiry, the sandbox owner removes the exception access, verifies the purge with its timestamp and a zero count of the tagged exercise records, and restores the 24-hour setting. Refuse the public live bridge and keep the approved private source.\n\nThe supplier owns the supported package and version evidence. Operations owns joint allow and deny checks and restoration tests in week five. If E2 lacks the public denial, hold promotion and run that test. If the private adapter moves to week seven, have the sponsor decide funding for overlap beyond the staffed two weeks. The synthetic demonstration can proceed under its separate scope."
   },
   "resourceNote": "Use the stepped diagrams and local lab for a visual walkthrough. No video is assigned because the diagrams and local lab cover the visual examples in this session."
 }

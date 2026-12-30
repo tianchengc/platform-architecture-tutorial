@@ -264,12 +264,14 @@
       ],
       "example": "Alder Public Services runs a synthetic branch intake service. The workload lead can select a supported audit client for a single branch. Changing the shared collector to accept a new ingestion protocol changes support, monitoring and security assumptions for other workloads, so the decision goes to the architecture review board. Platform operations owns the collector after deployment.",
       "exercise": "Draw three decision boxes for a routine app change, a shared DNS change and a temporary departure from a mandatory control. Give each an owner, the scope of their authority and one piece of evidence they would need. Then move the app change onto the shared path and identify which decision changes hands.",
+      "exerciseAnswer": "Put the routine app change with the workload lead. The existing delegation covers a supported audit client in one branch. Keep the compatibility check and a reversible pilot result. Put the shared DNS change with the architecture review board under its cross-team charter. Include the resolver owners’ affected-consumer list and a resolution test from each affected network. Put a temporary departure from a mandatory control with the delegated risk owner only if the rule allows an exception. Show the scope, expiry and proof that the compensating control works. If the audit change now requires a different listener on the shared collector, the cross-team design decision moves to the board. The workload lead still owns the app implementation and platform operations verifies the shared path.",
       "failure": {
         "scenario": "The collector supplier emails support for a new ingestion protocol and the workload lead wants to enable it for all tenants that afternoon.",
         "decision": "Who decides, and what facts do you collect before the decision moves?",
         "resolution": "Use the cross-team route. Ask platform operations which tenants and dashboards would be affected, how to isolate one pilot, and how to reverse the change. Record who approves and who will verify those facts. The supplier's email is compatibility evidence only."
       },
       "explain": "Use one compliant decision and one escalation to explain the authority boundary, the accountable role and the evidence you would retain.",
+      "explainAnswer": "The workload lead can select a supported audit client for one branch when the charter covers that workload and the change is compliant and reversible. I would save the delegated scope, a pilot outcome and the rollback check. If the app requires a new ingestion protocol on the shared collector, the architecture review board owns the cross-team design decision. I would attach the affected tenant list and pilot isolation and reversal evidence from platform operations. A permitted deviation would require a separate risk decision by the authorized risk owner.",
       "questions": [
         {
           "kind": "Concept",
@@ -370,6 +372,7 @@
         "resolution": "Keep the archive reader path until the records owner validates accessible retained data and the weekly report from the replacement path. Distinguish export shutdown from archive deletion. Record the dependency and get signed retirement evidence."
       },
       "explain": "Draw the three states and name the write path, a gate and the last safe rollback point.",
+      "explainAnswer": "Draw the live exporter writing to the local archive, then an isolated generated-data stream writing through the collector to the central store while the live writer stays unchanged, then production routed to the central store. Before switching the live writer, require all 100 generated IDs after replay and an alert received by on-call. Before the first authoritative live write to the central store, reverting is a routing change with no new production records to reconcile. After that write, reconcile or replay new IDs into the legacy path before returning authority to it.",
       "questions": [
         {
           "kind": "Concept",
@@ -410,7 +413,8 @@
         "migration-readiness",
         "operating-model"
       ],
-      "exercise": "Sketch three states for Alder. Add the weekly archive reader and trace what changes for that consumer."
+      "exercise": "Sketch three states for Alder. Add the weekly archive reader and trace what changes for that consumer.",
+      "exerciseAnswer": "In the current state, branch audit events go through the 30-minute exporter to the local archive. The weekly report reads that archive. During transition, real records and the report stay on that path while 100 known generated IDs go through the new collector to the central store. Rehearse an interruption and verify exact replay and alert delivery. In the target state, the live source writes through the collector after release approval. Keep the archive readable until the records owner verifies old retained data and a full weekly report from the replacement path. Export shutdown and archive retirement require separate evidence."
     },
     {
       "id": "2.1.5",
@@ -470,6 +474,7 @@
         "resolution": "Attach the observed replay failure to a proposed superseding ADR. Keep the old rationale readable, mark the new decision as proposed until authorized, and record the scope and rollout implications when accepted."
       },
       "explain": "Explain what the ADR decides, why the rejected option lost, what remains costly and what evidence would send it back to review.",
+      "explainAnswer": "ADR-012 decides whether one synthetic branch may pilot the shared collector while production stays on the existing exporter. Waiting for the patch defers evidence about replay and operations, so the board approved the bounded pilot. The team still pays for a parallel path and platform operations must monitor the shared queue. A failed exact-ID replay or a request to include production changes the decision. Attach the result to a proposed superseding ADR and keep the original rationale available.",
       "questions": [
         {
           "kind": "Concept",
@@ -511,7 +516,8 @@
         "decision-levels",
         "devoxx-adr"
       ],
-      "exercise": "Write six lines for ADR-012: context, alternatives, decision, evidence, consequence and revisit trigger."
+      "exercise": "Write six lines for ADR-012: context, alternatives, decision, evidence, consequence and revisit trigger.",
+      "exerciseAnswer": "Alder needs reliable audit replay and an operator who can own it.\nWe can pilot the shared collector in one synthetic branch or wait for the legacy connector patch.\nThe board conditionally approves the synthetic pilot only.\nAttach the outage, exact-ID replay and on-call alert results.\nWe get earlier evidence and take on shared queue monitoring and a temporary parallel path.\nPropose a superseding ADR if replay cannot meet the expected-ID gate or the approved scope needs to include production.\n\nPut the decision, its scope, rationale and gates in the ADR. Link the timestamped raw replay output, ID comparison and alert receipt so a reviewer can inspect the evidence without making the working decision depend on copied logs."
     },
     {
       "id": "2.2.1",
@@ -571,6 +577,7 @@
         "resolution": "Keep the configuration signal and add a runtime probe with emitted and searchable timestamps, unique IDs and a known expected set. Assign a verification owner and use the probe result for the rollout gate."
       },
       "explain": "Start with one outcome, turn it into a measured requirement, identify the decision owner and say what happens on failure.",
+      "explainAnswer": "Alder needs operators to find branch audit records soon enough to act. Under normal pilot conditions, at least 99 of 100 unique generated events must become searchable within five minutes. In a separate outage rehearsal, all 100 expected IDs must be searchable within 15 minutes of reconnection. The service release owner decides whether to cut over from emitted and searchable timestamps and matched IDs that platform operations verifies. A failed threshold blocks release and goes back to the pilot owner for repair and retest.",
       "questions": [
         {
           "kind": "Concept",
@@ -670,6 +677,7 @@
         "resolution": "Define the expected IDs, the timing thresholds and the test failure. Assign a pilot owner to run the rehearsal and platform operations to verify the results. Attach the expected-to-observed ID comparison and alert receipt. Block the cutover until the condition is verified."
       },
       "explain": "Describe a board decision, one measurable condition and the evidence and owner that close it.",
+      "explainAnswer": "The board conditionally approves one synthetic pilot. Before production cutover, all 100 expected IDs must be searchable within 15 minutes of reconnection with no retained duplicates or unexpected IDs. On-call must receive the interruption alert within ten minutes. The pilot owner runs the rehearsal and platform operations verifies the exact ID comparison and alert receipt. The service release owner checks that evidence before authorizing the cutover.",
       "questions": [
         {
           "kind": "Concept",
@@ -770,6 +778,7 @@
         "resolution": "The current scope includes generated records and a lab only. Keep production on the approved path. If actual intake is necessary, present a new scoped proposal to the authorized decision owner, assess obligations and require applicable production evidence. Disable the temporary lab route at expiry."
       },
       "explain": "State the deviation, compensating safeguards, residual risk, approver, expiry action and closure evidence for the Alder pilot.",
+      "explainAnswer": "The legacy connector exports every 15 minutes, outside Alder’s applicable timing rule. The delegated risk owner may allow seven days in one isolated branch lab with generated events. Keep it off the production path, run daily ID reconciliation and stop if an ID is missing. An event can still be visible late in the lab. At expiry the workload lead disables the lab route. The closure record shows the route was removed, production still uses its approved path and the replacement passed or has a separate approved decision.",
       "questions": [
         {
           "kind": "Concept",
@@ -869,6 +878,7 @@
         "resolution": "Publish the versioned rule and effective date, update the probe and tests, communicate the migration window, and identify the version in recorded evidence. Route any eligible variance through its explicit process."
       },
       "explain": "Replace a vague rule with an observable requirement, then describe ownership from first draft through deprecation.",
+      "explainAnswer": "Replace ‘logging works’ with exact-ID and timing requirements. Sample 100 known IDs, prove at least 99 are searchable in five minutes normally, and prove the full clean set returns within 15 minutes after reconnect with an on-call alert in ten minutes. Platform reliability drafts a passing and failing fixture with implementers, publishes the version and effective date, and reviews results quarterly. During an update it names consumers, measures migration and retires the old rule after evidence shows teams have changed versions.",
       "questions": [
         {
           "kind": "Concept",
@@ -909,7 +919,8 @@
         "govern",
         "operating-model"
       ],
-      "exercise": "Write v1 in four lines: scope, required behavior, evidence contract and owner. Add a late-but-present fixture and a missing-ID fixture."
+      "exercise": "Write v1 in four lines: scope, required behavior, evidence contract and owner. Add a late-but-present fixture and a missing-ID fixture.",
+      "exerciseAnswer": "Version 1 covers new production intake paths.\nRequire 99 of 100 unique generated IDs to be searchable within five minutes normally. A 10-minute outage must trigger the correct on-call queue within ten minutes, and all expected IDs must be searchable within 15 minutes after reconnect with no duplicates or unexpected IDs.\nRetain rule version, expected and observed ID sets, emission and search timestamps on synchronized clocks, and on-call receipt.\nPlatform reliability maintains fixtures and reviews the rule quarterly.\n\nOne late ID at minute six still meets the normal threshold when 99 others are on time. One missing ID after the outage fails replay even if duplication brings the row count back to 100."
     }
   ],
   "quiz": [
@@ -1087,6 +1098,7 @@
   },
   "teachback": {
     "prompt": "Close the tabs and redraw the three architecture states from memory. In three to five minutes, brief Alder's service owner. State the decision and its authorized approver, compare the shared pilot with waiting for the patch, and show which path handles real versus generated records. Explain why 100 rows with 98 unique matching IDs fails the release gate. State the evidence and owner that could close the condition. Give one bounded exception and what happens at expiry. End with the trigger that requires a superseding decision record.",
+    "answer": "Currently the 30-minute exporter feeds the local archive used for the weekly report. During transition that path still receives real records while the shared collector, queue and central store handle only generated IDs. In the target state, real records use the new path after release approval. Retire the archive only when the records owner verifies retained data and the weekly report from the replacement.\n\nI recommend one synthetic pilot, authorized conditionally by the architecture review board in ADR-012. Waiting for the legacy patch saves parallel operation but delays replay evidence. The shared pilot gives us earlier evidence and needs queue monitoring. We stop cutover because 100 rows contain only 98 expected IDs. Two expected IDs are missing and two others are duplicated. The pilot owner rehearses again. Platform operations verifies the full clean ID set within 15 minutes of reconnection and on-call receipt within ten minutes of interruption. The service release owner controls cutover.\n\nThe delegated risk owner can separately permit one seven-day isolated lab with generated events and daily reconciliation. A missing ID stops the trial. At expiry the workload lead removes the route and verifies production remained on its approved path. A failed replay gate or expanded data scope sends a superseding decision record back for review.",
     "criteria": [
       {
         "label": "Accuracy",
@@ -1170,6 +1182,7 @@
   ],
   "lab": {
     "title": "Run a fifteen-minute architecture review tabletop",
+    "answer": "On the drawing, keep the branch exporter and weekly archive reader live in current and pilot. Put only generated IDs through the shared collector and queue during the pilot. Put the production write switch in the target after the release decision. In ADR-012, recommend that the board approve only the one-branch synthetic pilot. Compared with waiting for the patch, the pilot gets replay evidence sooner and adds parallel operation and queue monitoring. The pilot owner runs the outage rehearsal and platform operations verifies it. Before cutover, all 100 expected IDs must be searchable within 15 minutes of reconnection with zero duplicates and no unexpected IDs. Confirm receipt in the on-call queue within ten minutes of interruption.\n\nAs release owner, hold the cutover. Of 100 rows, 98 are unique expected IDs. Two expected IDs are missing and two are duplicated. In a different fixture two unexpected IDs could also hide the two missing IDs. Restore a set comparison for missing and unexpected IDs plus a per-ID occurrence count. Add a late-but-present fixture using observed timestamps. The one-line standard is to block release unless the documented exact-ID and alert checks meet their thresholds.\n\nRecord a separate seven-day, one-branch exception for the delayed connector with generated records only, daily reconciliation and a stop on a missing ID. The delegated risk owner approves it and the workload lead removes the lab route at expiry. A request for live data needs a new authorized decision and production evidence.",
     "setup": [
       "Open a plain-text editor and draw three boxes for current, pilot and target.",
       "Use this synthetic case: branch audit exports run every 30 minutes. The test fixture expects 100 distinct IDs. After replay, the store has 100 rows containing 98 of those IDs, with two of the matched IDs appearing twice and no unexpected IDs."

@@ -182,6 +182,7 @@
         "resolution": "The approver can identify the request, evidence boundary, and scope before the chair moves on."
       },
       "explain": "Keep the facts stable. Expand the explanation to address the extra decisions or evidence the audience requests.",
+      "explainAnswer": "Begin at every depth with approval for one additional staged branch trial. In thirty seconds give the 0/2 versus 2/2 East result, six minutes added per run and the hold on production. In two minutes show accountability and acceptance conditions. In five minutes trace the current, staged and candidate production diagrams, compare the alternatives and follow the reversal. Keep private path, pager receipt and rollback evidence consistent.",
       "questions": [
         {
           "kind": "Concept",
@@ -222,7 +223,8 @@
         "adr",
         "analysis"
       ],
-      "exercise": "Record thirty-second and two-minute versions, then speak a five-minute version from the diagram."
+      "exercise": "Record thirty-second and two-minute versions, then speak a five-minute version from the diagram.",
+      "exerciseAnswer": "Thirty seconds: ‘Approve one additional representative branch in staging. In East staging, the app-only gate caught 0/2 injected resolver faults; the workflow gate caught 2/2 and added six minutes in each run. Hold production until the staged branch proves the private workflow, pager receipt and reversal.’\n\nTwo minutes: Add the exact evidence boundary and the owner of each gate. Ask for one delivery engineer and one operations contact, a staged cohort chosen with product, and security confirmation of the private path. Require an authenticated lookup, acknowledged page, rehearsed reversal and at most ten minutes added. Hold if any condition fails.\n\nFive minutes: Use the diagram to trace the private dependency and healthy control, show the failure and page, compare app-only, staged trial and wider adoption, then walk the authorized hold and rollback. Close on the same staging request and independent production decision."
     },
     {
       "id": "0.3.1",
@@ -272,6 +274,7 @@
         "resolution": "The program can prepare the trial while holding anything gated by other approvals."
       },
       "explain": "Given a role, say which action you need, the evidence that matters to that role, and where their decision is captured.",
+      "explainAnswer": "For operations, ask the receiving lead to accept support only after the intended duty operator acknowledges a staged page and performs the scoped reversal. Record the acceptance, evidence links and unresolved conditions in the trial decision log before the release owner considers promotion. An executive’s staffing decision covers a different responsibility.",
       "questions": [
         {
           "kind": "Concept",
@@ -312,7 +315,8 @@
         "framework",
         "adr"
       ],
-      "exercise": "Write five one-line asks, each with proof and a decision deadline."
+      "exercise": "Write five one-line asks, each with proof and a decision deadline.",
+      "exerciseAnswer": "Executive: authorize one delivery engineer and an operations contact by Friday using the scoped East evidence and trial effort. Product: choose a low-impact representative cohort and approve fallback communications before kickoff. Security: confirm expected private resolution and a denied access check before the trial. Operations: acknowledge the test page and sign the reversal evidence before staged exit. Delivery: commit sequencing, the evidence record and a ≤10-minute delay check before requesting promotion."
     },
     {
       "id": "0.3.2",
@@ -362,6 +366,7 @@
         "resolution": "The team can proceed with the authorized trial and knows what remains pending."
       },
       "explain": "Lead with the action, state why that option now, and make implementation start and stop conditions explicit.",
+      "explainAnswer": "Ask the sponsor to authorize one week of staging and nominate delivery and operations roles by Friday. East caught both injected faults and added six minutes in each run, enough evidence to test a second branch. Start when representative staging and private access are approved. Hold or revert the trial if its guard fails or extra delay exceeds ten minutes. Only the release owner can approve production.",
       "questions": [
         {
           "kind": "Concept",
@@ -403,7 +408,8 @@
         "framework",
         "process"
       ],
-      "exercise": "Write a one-page decision memo with a separate paragraph for the most consequential assumption."
+      "exercise": "Write a one-page decision memo with a separate paragraph for the most consequential assumption.",
+      "exerciseAnswer": "Decision by Friday: approve one week of trial work for a delivery engineer and an operating contact in one representative staged branch. Retaining app-only checks has low delay but missed both East faults. Immediate rollout generalizes beyond the evidence. The staged trial tests additional coverage with limited exposure; East’s workflow gate caught 2/2 versus 0/2 and added six minutes each time.\n\nMost consequential assumption: the staged branch represents the intended private resolver, identity and receiving rota. Have networking and operations verify this at kickoff. Require an authenticated private workflow, fault detection before promotion, real alert acknowledgement, a rehearsed reversal and ≤10 minutes added. Hold on any missed gate; approval expires after the staged window and production requires a separate release owner decision."
     },
     {
       "id": "0.3.3",
@@ -453,6 +459,7 @@
         "resolution": "Leadership can approve near-term work and assess what evidence or resources would be required to firm up later phases."
       },
       "explain": "Explain one measurable outcome per stage, what can stop it, and who decides whether to move.",
+      "explainAnswer": "Current: measure app-only behavior and retain the East comparison. Stage: delivery moves one representative branch into trial when staging access, private policy and operators are ready. Candidate production: the release owner may decide only after verified fault detection, acknowledged pager, rehearsed reversal and delay within ten minutes. A failed condition holds the stage; confirmed results make wider adoption a candidate pending approval.",
       "questions": [
         {
           "kind": "Concept",
@@ -494,7 +501,8 @@
         "metrics",
         "analysis"
       ],
-      "exercise": "Draw a roadmap with two stage gates. Then move one dependency and adjust the plan."
+      "exercise": "Draw a roadmap with two stage gates. Then move one dependency and adjust the plan.",
+      "exerciseAnswer": "Draw current app-only → one additional staged branch → conditional production candidate → broader target. Gate one needs a representative environment, approved private path, fallback and assigned operator before delivery begins the trial. Gate two needs both injected faults caught, a healthy control, acknowledged paging, rehearsed reversal and at most ten extra minutes, confirmed by the release owner. If staging access moves back two weeks, move the trial and dependent production decision accordingly. Continue writing the runbook, arranging the rota and preparing approved synthetic data."
     }
   ],
   "quiz": [
@@ -657,7 +665,8 @@
         "label": "Concrete example",
         "standard": "Use one exact ask for each audience and show a named decision owner, condition, and deadline in the memo."
       }
-    ]
+    ],
+    "answer": "Executive request: Approve one additional representative staged branch trial this week, with a delivery engineer and a nominated operations contact. East staging detected two of two injected private resolver faults versus zero for app-only, and added six minutes each time. East’s queue acknowledged one alert. The cost is the named staff time and measured release overhead. That result warrants staging, and production approval remains with the release owner.\n\nOperations briefing: Trace the staged private lookup from the selected branch, inject the approved fault and keep the healthy control visible. Confirm the receiving shift acknowledges a page and can run the approved reversal. Gate one is readiness to run with the private environment, fallback and owners verified. Gate two needs a correct private user workflow, both fault and healthy control observations, an acknowledged page, demonstrated reversal and ≤10 minutes added. A wrong private answer, missed page or excess delay holds the candidate.\n\nIf representative staging slips two weeks, reschedule the trial and the downstream release decision. Reconfirm who can support the new dates. Prepare the runbook, evidence sheet and synthetic scenario while waiting. Share the revised dates with the sponsor and keep the authorization explicitly scoped to staging."
   },
   "references": [
     {
@@ -748,7 +757,8 @@
     "teardown": [
       "Keep or remove the local practice notes and recording. The lab creates no service, cloud resource, or external record."
     ],
-    "cost": "Free. Local rehearsal, note taking, and drawing."
+    "cost": "Free. Local rehearsal, note taking, and drawing.",
+    "answer": "For the 30-second version, ask for one additional staged branch and give the East 0/2 versus 2/2 result with six minutes added in each run. For two minutes, add the delivery and operations resource ask, what the staged branch should prove and what would hold it. For five minutes, draw current, staged, candidate production and target, including expected private path, healthy control, alert handoff, reversal and decision authority. Keep the East staging evidence and proposed scope the same across all three versions.\n\nThe executive funds and scopes the trial. Product selects a representative low-impact cohort and approves fallback. Security checks private access and denial. Operations accepts alert receipt and demonstrates reversal. Delivery owns implementation, timing and the evidence package. Compare the app-only baseline, limited further staging and wider adoption in the memo. Request one delivery engineer and a named operations contact by Friday. App-only had low overhead and missed both faults. Wider adoption exceeds the evidence. Enter staging only with representation, approved private path and accountable staff. Candidate production requires a healthy authorized workflow, fault-triggered pause, acknowledged alert, rehearsed reversal, ≤10 minutes extra and an explicit decision by the release owner.\n\nIf staging access moves two weeks, shift the trial and conditional production decision and tell the sponsor what can proceed now: prepare scripts, approvals, synthetic records and the receiving rota. A delivered page with twelve minutes added misses the delay gate. Record the measured delay, hold progression and propose a scoped retest. If executive approval is being read as production authorization, quote the written staging-only scope and link the required security, operating acceptance and release owner decisions."
   },
   "resourceNote": "Use the stepped diagrams and local lab for a visual walkthrough. No video is assigned because the diagrams and local lab cover the visual examples in this session."
 }

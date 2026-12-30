@@ -112,6 +112,7 @@
       "diagramFocus": "Follow the approval and evidence loop from the service owner to the pilot and back.",
       "example": "Alder’s partner Cedar Delivery proposes refreshing three branches. The owner permits read-only initial checks and an approved pilot at branch B01. The partner executes. Alder sees endpoint evidence and can pause further branches if session setup fails.",
       "explain": "Name who can propose, approve, run and stop the change. Point to where the real user evidence comes from.",
+      "explainAnswer": "Cedar Delivery proposes and executes the work order at B01 using named, time-limited access. The Alder service or change owner approves the pilot and owns expansion or a stop. An independent Alder operator observes a branch login and permitted and denied service requests from the actual client segment. Keep the rollback and evidence in Alder’s hands and revoke temporary access after verification.",
       "references": [
         "sourcing",
         "plan"
@@ -181,7 +182,8 @@
       "checklist": [
         "Name who can propose, approve, run and stop the change. Point to where the real user evidence comes from."
       ],
-      "exercise": "Sketch an approved partner pilot with one target device, temporary access, and an independent service check. Identify who can authorize expanding the scope."
+      "exercise": "Sketch an approved partner pilot with one target device, temporary access, and an independent service check. Identify who can authorize expanding the scope.",
+      "exerciseAnswer": "Select one B01 device, named partner operator, approved window and least-privilege grant expiring at the end. Verify separate management and preserve the configuration before the change. Have Alder operations check a representative login, allowed traffic and a denied case. Stop and recover on missing proof. The delegated Alder change owner can authorise any increase in scope and hands the operator a new approved work order."
     },
     {
       "id": "2.3.1",
@@ -198,6 +200,7 @@
       "diagramFocus": "Start at the prerequisite and pilot nodes. The decision milestone controls which wave can launch.",
       "example": "Alder can inventory branches and confirm commercial terms in parallel. Out-of-band access and independent monitoring are hard prerequisites for the router pilot. Funding for the remaining branches is released only after the pilot completes initial checks, rollback and successful client traffic.",
       "explain": "Sketch a three-wave roadmap and explain which checks are hard gates and why.",
+      "explainAnswer": "Inventory the estate and settle reversible preparation in parallel. Wave 1 covers B01 and starts only when out-of-band recovery and independent monitoring are proved. Wave 2 covers a representative small cohort after B01 passes route, user traffic, denial and recovery checks. Wave 3 covers the remainder after actual wave-two results support the capacity and approval decision. Commit wider funding after the evidence gate.",
       "references": [
         "plan",
         "case"
@@ -267,7 +270,8 @@
       "checklist": [
         "Sketch a three-wave roadmap and explain which checks are hard gates and why."
       ],
-      "exercise": "Place inventory, a recovery rehearsal, contract commitment and the first rollout wave on a dependency diagram. Circle the evidence gate before an irreversible decision."
+      "exercise": "Place inventory, a recovery rehearsal, contract commitment and the first rollout wave on a dependency diagram. Circle the evidence gate before an irreversible decision.",
+      "exerciseAnswer": "Draw inventory and access preparation → independent control and rollback rehearsal → first-wave go or hold. Commercial terms can be explored alongside inventory. A limited pilot order may follow authorisation, while commitment for the rest depends on the pilot proving client traffic, safe denial, and verified reversal. Put the decision gate between pilot results and funding the wider contract."
     },
     {
       "id": "2.3.2",
@@ -284,6 +288,7 @@
       "diagramFocus": "The baseline and pilot update are what make a range decision-ready.",
       "example": "Synthetic three-year without discounting options: maintain current at $25k initial and $50k/year = $175k. Phased refresh at $70k initial and $34k/year = $172k, including planned overlap in initial cost. An additional $15k of overlap makes refresh $187k. Refresh also removes an unsupported device exposure. Request a $15k pilot tranche included within the $70k estimate.",
       "explain": "In one minute, give a decision request and name the assumption most likely to reverse the cost-only ranking.",
+      "explainAnswer": "Approve a $15k pilot tranche inside the $70k refresh setup. Keeping the estate totals $25k plus three years at $50k, or $175k. Refresh totals $70k plus three years at $34k, or $172k, with planned overlap. A further $15k of overlap makes refresh $187k. Revisit the wider decision after pilot and verified overlap cost, and present the unsupported-device exposure separately.",
       "references": [
         "case",
         "plan"
@@ -353,7 +358,8 @@
       "checklist": [
         "In one minute, give a decision request and name the assumption most likely to reverse the cost-only ranking."
       ],
-      "exercise": "Sketch a three-year comparison for keeping or replacing 24 devices. Give both options the same boundary and mark one uncertain cost that could reverse your decision."
+      "exercise": "Sketch a three-year comparison for keeping or replacing 24 devices. Give both options the same boundary and mark one uncertain cost that could reverse your decision.",
+      "exerciseAnswer": "For the same 24 branches and three years, compare capital/setup, subscriptions and support, shared staffing and overlap on consistent assumptions. Keeping the estate totals $25k + 3 × $50k = $175k. Refresh totals $70k + 3 × $34k = $172k, including planned overlap in setup. Another $15k of overlap raises refresh to $187k, reversing the cost-only ranking. The pilot is included in the $70k setup."
     },
     {
       "id": "2.3.3",
@@ -370,6 +376,7 @@
       "diagramFocus": "At the debt node, feed measured operational friction into the next roadmap decision.",
       "example": "Alder’s 24 legacy branch ACLs need manual customer exemption edits. Last quarter this consumed nine engineering hours. Replacing the pattern takes an estimated 25 hours plus validation. The network owner records a review upon the third deviation or before the next wave, and closes only after rendered rules and probes agree.",
       "explain": "Describe the evidence that makes a debt entry worth putting on a roadmap.",
+      "explainAnswer": "Manual access-control exceptions on Alder’s 24 legacy branch devices consumed nine engineering hours last quarter. The network owner records affected policies, support status and observed effort, estimates 25 hours plus validation to repay it, and reviews at the third deviation or before the next wave. Close when rendered rules match approved intent, representative allowed and denied flows pass, and effort is measured again.",
       "references": [
         "debt",
         "plan"
@@ -439,7 +446,8 @@
       "checklist": [
         "Describe the evidence that makes a debt entry worth putting on a roadmap."
       ],
-      "exercise": "Write one debt item for an unsupported edge device. Include observed service impact, the owner, a retirement trigger and the evidence that would close the item."
+      "exercise": "Write one debt item for an unsupported edge device. Include observed service impact, the owner, a retirement trigger and the evidence that would close the item.",
+      "exerciseAnswer": "Log the unsupported B01 edge device and its manual access-policy changes. Cite a synthetic failed remote change or repeat operator intervention and give the measured service impact, such as a 12-minute interruption to branch login during one staged transfer. Network operations owns the debt. Escalate before the next wave or when another deviation occurs. Close after the approved replacement passes client access, denial and recovery checks, and the device leaves inventory."
     }
   ],
   "references": [
@@ -501,6 +509,7 @@
       "The team keeps a controlled fallback if customer traffic fails. Commission a later wave only when pilot verification passes.",
       "Base totals are $175k and $172k. Refresh becomes $187k with additional overlap. The pilot is part of the refresh total."
     ],
+    "answer": "Inventory all 24 branches and prepare scoped partner access and independent recovery. Use B01 for one controlled pilot. Before the second wave, Alder’s operations lead proves first-wave login, intended denial, return traffic and rollback, and the change owner signs the next work order. Use a small representative second wave, then require its timing and support evidence before funding the balance.\n\nKeeping the estate totals $25k + 3 × $50k = $175k. Refresh totals $70k + 3 × $34k = $172k, or $187k with $15k extra overlap. Ask for the $15k pilot inside the $70k refresh setup. Record the ACL exception debt under the network owner. Replacement takes an estimated 25 hours plus validation, and last quarter consumed nine observed hours. Close after rule comparisons and permitted and denied probes. When link status is green and login fails, Alder holds the next wave and recovers using the independent path. Keep the cost and verification record.",
     "breakFix": [
       "Give the delivery partner a fictional link-level “green” while login fails and identify the stop decision from the operational evidence."
     ],
@@ -655,6 +664,7 @@
   },
   "teachback": {
     "prompt": "Ask leadership to approve a pilot tranche, then explain the investment sensitivity, the production stop rule and one governed debt item.",
+    "answer": "I’m asking for a $15k B01 pilot within the proposed $70k setup. Cedar Delivery executes the approved work order using time-limited access. Alder’s delegated change owner approves scope and holds the next wave. Alder operations independently checks staff login, allowed and denied traffic, telemetry, and recovery through independent management. A green interface with a failed client login is a hold and recovery call.\n\nThe three-year comparison for 24 branches is $175k to keep versus $172k to refresh. Another $15k of overlap lifts refresh to $187k. The narrow pilot buys evidence about commissioning and overlap while leadership can still choose on cost and the separate unsupported-device exposure.\n\nThe network owner tracks the legacy access-control debt. It took nine hours of repeated manual changes last quarter and will take about 25 hours plus validation to replace. Close it when the rendered policy and actual client probes agree and repeat maintenance effort drops.",
     "criteria": [
       {
         "label": "Accuracy",

@@ -1,5 +1,6 @@
 ---
 import { createHash } from 'node:crypto';
+import Answer from './Answer.astro';
 import ProgressCheck from './ProgressCheck.astro';
 import { assetHref } from '../lib/routes.mjs';
 
@@ -39,6 +40,7 @@ function stepId(group: string, step: string) {
     </section>
   ))}
   {lab.files?.length > 0 && <ul>{lab.files.map((file) => <li><a href={assetHref(base, file.path)} download>{file.name}</a></li>)}</ul>}
+  <Answer label="Reveal a worked lab walkthrough" answer={lab.answer} />
 </section>
 
 <style>

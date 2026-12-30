@@ -210,6 +210,7 @@
         "resolution": "Compare the expected assignment and destination with live diagnostic configuration. Generate a known event and check receipt in the destination. Keep handoff pending and give the platform owner a scoped case to resolve."
       },
       "explain": "Walk a standard request and an exception through the same operating model. Include identity, evidence and work after handoff.",
+      "explainAnswer": "Alder’s Record Lookup owner requests an internal test environment. An approved profile gives the scoped runner permission to apply a known baseline, records its version and owner, and exercises a diagnostic probe before handoff. Afterwards the service owner handles workload health and platform operations follows settings and drift. A request for an external route is outside the private profile. Keep the standard flow private, route the proposal through design review, and require an authorized scope, evidence and ownership before changing or extending the profile.",
       "questions": [
         {
           "kind": "Concept",
@@ -300,12 +301,14 @@
       ],
       "example": "In a synthetic drill the rebuilt network is ready at minute 12. The oldest required key is restored at minute 24 and the first authorized request succeeds at minute 37, against a 45-minute RTO. Restored records are 31 minutes old against a 15-minute RPO. The time target passes; the data target fails.",
       "exercise": "In the tabletop, the new service starts in a fenced environment but returns only 97 of 100 expected record IDs. Write down what the successful deployment proves, the evidence that blocks recovery acceptance and the check that would verify a controlled backfill.",
+      "exerciseAnswer": "The successful deployment proves the network and workload can be created and started in isolation. The required dataset is incomplete because three known IDs are missing. Keep the environment fenced and compare the observed and expected sets. If the data owner can authorize a controlled backfill from verified sources, replay the three missing IDs without duplicating the 97 present. Verify all 100 authorized reads with the correct contents, and separately check restoration time and data-loss objectives before accepting recovery.",
       "failure": {
         "scenario": "A team calls the regional rebuild complete when its deployment job is green. Test callers cannot resolve the private endpoint.",
         "decision": "Should you report the service as recovered?",
         "resolution": "Keep recovery open. Verify that the resolver links the correct private zone, that traffic reaches the endpoint, and that an authorized request returns restored data. The platform deployment is only one milestone."
       },
       "explain": "Explain why code, backup and an operating probe provide three different kinds of recovery evidence.",
+      "explainAnswer": "Code recreates the intended infrastructure and configuration. Backup evidence establishes which clean records and keys we can retrieve. An operating probe verifies that an authorized user can complete the workflow from the isolated rebuild. Alder’s first authorized read at minute 37 passes the 45-minute recovery-time goal. Records 31 minutes old fail the 15-minute data-loss goal. Report both results and keep recovery unaccepted until data is restored within the agreed limit.",
       "questions": [
         {
           "kind": "Concept",
@@ -395,6 +398,7 @@
         "resolution": "The accountable risk and service owners evaluate the business reason and the current control. Preserve the evidence, then codify the authorized replacement or schedule a verified revert under normal ownership."
       },
       "explain": "Contrast a script that deploys an object with the process that can account for it six months later.",
+      "explainAnswer": "A one-time script can provision Alder’s audit workspace. To explain it six months later, the approved retention and owner live in reviewed environment inputs, the correct workspace is bound or inventoried, and releases record the reviewer, target and service verification. Platform operations follows independent drift reads and keeps a monthly restore receipt. The result is an auditable chain from intended configuration to the observed service, with a named owner for correction.",
       "questions": [
         {
           "kind": "Concept",
@@ -488,6 +492,7 @@
         "resolution": "The input changes each time, so the intended name is not stable. Use a stable identity and express any desired rolling resource creation as a deliberate lifecycle change."
       },
       "explain": "Contrast the retention declaration with an ordered runbook that drains an endpoint, changes it and restores traffic.",
+      "explainAnswer": "Declare ‘retain 30 days’ and let the planner compare that target with a fresh 14-day observation for the bound audit workspace. A converged object needs no update. Draining an endpoint, changing it and returning traffic is ordered work. Put those steps and their checks in a controlled runbook or orchestrator. The declared retention does not say when to stop serving traffic or prove safe restoration.",
       "questions": [
         {
           "kind": "Concept",
@@ -528,7 +533,8 @@
         "terraform-intro",
         "bicep-overview"
       ],
-      "exercise": "Run the Session 3 local baseline and drift cases. Predict which plan represents an already converged object."
+      "exercise": "Run the Session 3 local baseline and drift cases. Predict which plan represents an already converged object.",
+      "exerciseAnswer": "Predict NO-OP for baseline. workspace-alpha in alder-test is already bound and observed at the declared 30 days. Drift has the same binding but an observed 14 days, so expect UPDATE from 14 to 30. The simulator does not apply it. In an actual workflow, a successful authorized change followed by a fresh read should show 30 and produce no change on the next plan."
     },
     {
       "id": "5.2.2",
@@ -588,6 +594,7 @@
         "resolution": "Assign ownership, remove overlapping authority, and verify a clean plan or what-if on both sides. Reordering leaves two conflicting declarations in place."
       },
       "explain": "Recommend one tool for a given Azure or multi-service boundary and name its operating cost.",
+      "explainAnswer": "For Azure management groups and resource deployments owned entirely by Alder’s platform team, Bicep uses Azure Resource Manager without maintaining Terraform state. The team still verifies live properties and coordinates deployment scope. For a supported Azure service plus a supported external service under one data-team owner, Terraform can unify review and state for the two providers. Plan for provider version changes and secure state and write locks. Publish stable outputs between those boundaries so both tools do not manage the same object.",
       "questions": [
         {
           "kind": "Concept",
@@ -688,6 +695,7 @@
         "resolution": "Check job history and real worker state, match its identifier and scope, and stop further runs. Use the supported recovery path only after confirming no active writer owns the lock. Then validate a fresh plan."
       },
       "explain": "Explain why state can be lost while the workload still runs, and how to restore certainty before the next write.",
+      "explainAnswer": "Losing or pointing away from the state entry does not remove the live workspace. It removes confidence about which object a configuration address manages. A production object can keep serving while a plan against an empty test backend proposes CREATE. Stop. Confirm intended backend and environment, find the full production resource ID and its owner, reconcile or restore the right binding under a single writer, then review a fresh plan before any apply.",
       "questions": [
         {
           "kind": "Concept",
@@ -728,7 +736,8 @@
         "terraform-state",
         "terraform-intro"
       ],
-      "exercise": "Compare missing-state, wrong-state and locked lab cases. Record what you would verify before each next action."
+      "exercise": "Compare missing-state, wrong-state and locked lab cases. Record what you would verify before each next action.",
+      "exerciseAnswer": "Missing-state means workspace-alpha is visible but the intended address is unbound. Check the backend, its environment and the object’s existing ownership before an approved recovery or import. Wrong-state binds workspace-beta in production even though desired scope is alder-test. Hold while verifying the full resource identifier, provider context and backend, without altering the visible object. Locked means job-218 holds this state. Verify whether the job is running or can resume and follow documented recovery only after confirming no active writer."
     },
     {
       "id": "5.2.4",
@@ -788,6 +797,7 @@
         "resolution": "Publish immutable release versions and pin consumers. Reproduce the old and new plan in a canary environment, investigate the replacement and document the address migration before promotion."
       },
       "explain": "Describe a module’s stable contract and a method for releasing a change that affects existing callers.",
+      "explainAnswer": "A module’s contract covers its accepted inputs, outputs, defaults and managed resource addresses. Alder’s change makes a destination input required and renames an address, so version it as a breaking release. Publish migration instructions and the address move, keep existing callers pinned while one pilot updates, and review the pilot plan for replacement or changed access. Verify runtime evidence after application, then move other callers in waves.",
       "questions": [
         {
           "kind": "Concept",
@@ -829,7 +839,8 @@
         "terraform-state",
         "cloud-platform-iac"
       ],
-      "exercise": "Copy the local fixture, change the pinned version or a required property, and predict which input would change in a consumer deployment."
+      "exercise": "Copy the local fixture, change the pinned version or a required property, and predict which input would change in a consumer deployment.",
+      "exerciseAnswer": "The fixture contains a retention property and no module version. Copy cases.json, set drift.desired.retention to 45, and run node reconcile.mjs drift with the copy as the second argument. Expect UPDATE for workspace-alpha from its observed 14 days to 45. In a real pinned release the consumer supplies that retention input. If a new module instead changes a required destination input, update the consumer deliberately and inspect the plan for unintended replacements before rollout."
     }
   ],
   "quiz": [
@@ -999,6 +1010,7 @@
   },
   "teachback": {
     "prompt": "In three to five minutes, explain to a platform owner how Alder takes a private test request to a ready, repeatable service. Sketch the desired configuration, provider observation and state binding. Predict what a missing state entry could do to a plan. Compare Terraform and Bicep for one concrete ownership boundary, and describe the two checks that establish a successful recovery rehearsal.",
+    "answer": "Take Alder’s private test request through the internal profile. Record identity, owner, intended version and scope, apply through a reviewed job and verify an authorized lookup and diagnostic event before handoff. Draw three inputs to Terraform planning: configuration declares 30 days, live observation reports 14, and state binds the address to workspace-alpha in alder-test. A missing binding could produce a CREATE despite the object already existing. Verify environment, backend, full object ID and single-writer lock before any apply. Keep 30 days as input and require a fresh no-op plan after the update.\n\nI would use Bicep for the platform team’s Azure-only management scopes and Terraform for the data team’s supported Azure and external services. Publish resource identifiers across the ownership boundary. Bicep still needs drift detection and a Terraform runner needs secured state and controlled provider updates. Pin the baseline interface and test any breaking move first.\n\nFor a fenced rebuild, check both the time from disruption to an authorized successful lookup and the age and completeness of the clean data. In the drill, 37 minutes meets a 45-minute recovery-time objective, but a 31-minute data gap misses the 15-minute objective. Keep the rehearsal unaccepted until both checks pass.",
     "criteria": [
       {
         "label": "Accuracy",
@@ -1082,6 +1094,7 @@
   ],
   "lab": {
     "title": "Reconcile a synthetic workspace without touching Azure",
+    "answer": "Run node reconcile.mjs baseline for NO-OP on workspace-alpha at 30 days, then drift for UPDATE from 14 to 30. missing-state prints HOLD for the unbound address. wrong-state prints HOLD because workspace-beta in alder-production does not satisfy alder-test, so compare full scope and ID before binding an object. locked prints HOLD for job-218. Confirm the job’s status and exclusive state ownership before following a lock recovery procedure. These observations are read-only.\n\nCopy cases.json. Change drift.binding from workspace-alpha to workspace-beta, leaving the observed ID workspace-alpha unchanged. Run node reconcile.mjs drift with the copy path as its second argument. Expect HOLD for the mismatched binding. Restore workspace-alpha and expect UPDATE for that same object from 14 to 30 days. A live plan review would verify the actual identity, scope and lock, then gather fresh post-apply evidence.",
     "setup": [
       "Download the two lab files into a fresh local folder. Use Node.js 20 or newer and a terminal in that folder.",
       "This is an intentionally small planner model. It uses local JSON fixtures and never contacts an infrastructure provider."

@@ -124,6 +124,7 @@
       "diagramFocus": "Trace the attachment use case from intent to route and evidence.",
       "example": "Alder logically accepts a case, stores metadata and transfers a copy for review. In deployment, branch DNS resolves the private endpoint address. The network routes the connection through the governed path. A separate worker exports accepted IDs with idempotent handling and measures queue age.",
       "explain": "Walk one request and one failure through the logical and deployment views, naming who observes each.",
+      "explainAnswer": "Logically a staff member submits a record, intake durably accepts it, and a worker delivers a copy for reporting. In deployment branch DNS resolves the front end’s private endpoint, routing carries the request and the application checks role and record access. If a case is accepted but reporting has no copy, the app owner checks the accepted ID and integration checks queue age, replay and the matching receipt.",
       "references": [
         "views",
         "framework"
@@ -189,7 +190,8 @@
       "checklist": [
         "Walk one request and one failure through the logical and deployment views, naming who observes each."
       ],
-      "exercise": "Draw the same Records request twice. Show the workflow and trust boundaries in the logical view, then place the resolver, private endpoint, and policy in the deployed view."
+      "exercise": "Draw the same Records request twice. Show the workflow and trust boundaries in the logical view, then place the resolver, private endpoint, and policy in the deployed view.",
+      "exerciseAnswer": "In the logical view, draw authorised staff → accept case → store metadata → queue transfer → reporting receipt. Put a trust crossing at staff identity and a separate one at the worker’s reporting credentials. In the deployment view, draw branch resolver → private name answer → approved routed path → private endpoint → app role check. Label the queue and idempotent worker, and give application and integration owners the matching accepted ID and receipt."
     },
     {
       "id": "2.1.3",
@@ -206,6 +208,7 @@
       "diagramFocus": "Follow the requirement to the client probe, the network boundary and an operational test.",
       "example": "Alder accepts 500 eligible branch submissions in 30 minutes at p95 under two seconds, retrieves all accepted IDs and denies a test persona absent an allowed role. Alert verification checks that sustained failures reach the on-call contact within five minutes.",
       "explain": "Write a testable latency, access or recovery requirement with a failure signal and acceptance owner.",
+      "explainAnswer": "For a synthetic acceptance run of 500 eligible branch submissions over 30 minutes, measure client request-to-durable acknowledgement from representative users. Require p95 under two seconds and retrieval of every accepted ID. A test persona without the required role is denied. A sustained failure reaches the named on-call destination within five minutes. The service owner signs off using the timestamps, correlated IDs and acknowledgement.",
       "references": [
         "framework",
         "objectives"
@@ -271,7 +274,8 @@
       "checklist": [
         "Write a testable latency, access or recovery requirement with a failure signal and acceptance owner."
       ],
-      "exercise": "Rewrite “recovery should be fast” as an acceptance check for a failed branch link. State the affected workflows, measurement start and end, and evidence owner."
+      "exercise": "Rewrite “recovery should be fast” as an acceptance check for a failed branch link. State the affected workflows, measurement start and end, and evidence owner.",
+      "exerciseAnswer": "For the selected branch, start the clock when operations withdraws the primary link during an approved drill. Within two minutes restore authorised intake and retrieval through the backup from a representative staff client, with accepted IDs still retrievable and the denied test role still blocked. Record the failure time and first successful synthetic completion. The service owner accepts the result with operations supplying route and application evidence."
     },
     {
       "id": "2.1.4",
@@ -288,6 +292,7 @@
       "diagramFocus": "Follow the same need from requirement to proof, implementation and feedback.",
       "example": "Alder requires access to intake to be authenticated and observable with one tested non-authorized role. The reference uses a private endpoint and a specific access chain. A second product proves the same external outcome on an approved path using different infrastructure.",
       "explain": "Choose one requirement and illustrate it as a standard, reference diagram and supported block.",
+      "explainAnswer": "The standard requires staff authentication, a denied-role result and observable private access from approved branches. The reference explains a private endpoint, managed DNS and routed connectivity with the app enforcing role decisions. The supported building block implements the endpoint and DNS settings and ships versioned checks. A different approved operating model can use another pattern and prove the same standard outcomes.",
       "references": [
         "framework",
         "views",
@@ -358,7 +363,8 @@
       "checklist": [
         "Choose one requirement and illustrate it as a standard, reference diagram and supported block."
       ],
-      "exercise": "Draft a private-access standard, a preferred implementation pattern, and a reusable template check. Identify which artifact a team would change if its operating model differs."
+      "exercise": "Draft a private-access standard, a preferred implementation pattern, and a reusable template check. Identify which artifact a team would change if its operating model differs.",
+      "exerciseAnswer": "The standard requires the release owner to prove approved private access and denied unauthorised access before promotion. The pattern routes approved branches to a private endpoint with managed name resolution and app role checks. The building block is a versioned module that checks its expected private exposure property and DNS link. Change the pattern or module variant for a different operating model and retain the outcome-based test."
     },
     {
       "id": "2.2.3",
@@ -375,6 +381,7 @@
       "diagramFocus": "Classify before choosing automated checks or a full design decision.",
       "example": "Alder approves standard namespace deployment on lint and planned policy proof. A new shared egress design triggers a staffed review for identity, inspection throughput and failure boundary. Both processes are recorded, with different evidence and authority.",
       "explain": "Classify a design’s blast radius and explain what evidence and authority it needs.",
+      "explainAnswer": "A compliant service-only change using the supported pattern can pass automated policy and a scoped implementation review. Removing fallback from a shared gateway affects multiple teams, so the service, operations and design authority review cumulative impact, recovery and alternatives. An independent rehearsal must show remaining fallback serves representative clients during the combined change before authorising it.",
       "references": [
         "launch",
         "policy"
@@ -440,7 +447,8 @@
       "checklist": [
         "Classify a design’s blast radius and explain what evidence and authority it needs."
       ],
-      "exercise": "Two releases each remove half of a shared fallback. Decide who reviews them together and name one outcome the combined rehearsal must prove."
+      "exercise": "Two releases each remove half of a shared fallback. Decide who reviews them together and name one outcome the combined rehearsal must prove.",
+      "exerciseAnswer": "Send both releases to the owner of the shared fallback and the delegated design authority as one cumulative change. Rehearse both modifications together while withdrawing the normal path. Require the remaining route and staff lookup to work with the expected denied access and independent rollback. Separate green component checks leave combined survivability unproven."
     },
     {
       "id": "2.2.6",
@@ -457,6 +465,7 @@
       "diagramFocus": "See how field feedback improves the reference and supported implementation.",
       "example": "Alder’s platform community notices three teams copying custom resolver rules. It compares diagram and configuration evidence, drafts a supportable pattern, tests it with one branch, and asks the design authority to approve the changed guardrail.",
       "explain": "Describe how you would turn a recurring issue into a tested pattern and an approved change.",
+      "explainAnswer": "Collect three teams’ resolver drift examples with private hostnames replaced by synthetic ones. The community and network owner isolate the missing forwarding or link check, then trial a versioned reusable example in one branch. Share the observed successful lookup and mismatch detection. The delegated design authority approves a guardrail change and records the scope, owner and upgrade plan.",
       "references": [
         "communities",
         "launch"
@@ -522,7 +531,8 @@
       "checklist": [
         "Describe how you would turn a recurring issue into a tested pattern and an approved change."
       ],
-      "exercise": "Turn one office-hours finding about DNS drift into a reusable example. Identify the reviewer, how to test the proposed standard, and where to record the decision."
+      "exercise": "Turn one office-hours finding about DNS drift into a reusable example. Identify the reviewer, how to test the proposed standard, and where to record the decision.",
+      "exerciseAnswer": "Bring an intake example where configured DNS resolves a public address through an unintended path. A resolver operator reviews the synthetic diagram and diff. Reproduce the wrong answer, apply the proposed approved private-zone/forwarding pattern and replay a correct answer from the branch and a denied out-of-scope case. Record the standard change and test evidence in the decision register and link it from the reusable example."
     },
     {
       "id": "2.2.7",
@@ -539,6 +549,7 @@
       "diagramFocus": "Trace the branch where machine evidence is sufficient and the branch where a person decides.",
       "example": "Alder rejects new covered resources with an unapproved exposure property. Existing resources are separately reviewed and remediated. A migration request for a bounded path that matches an exception needs explicit risk approval and expiration; the team verifies actual routing and identity independently.",
       "explain": "Contrast what the automated check proves with which risk remains for a delegated reviewer.",
+      "explainAnswer": "A pipeline can reject a covered new resource declaring public exposure or an unapproved subnet. That proves the submitted properties meet the specific rule at evaluation. Operations independently inspects the real route and the allowed and denied request evidence. The delegated risk owner decides a bounded exception and records scope, compensating control, expiry and closure verification.",
       "references": [
         "policy",
         "launch"
@@ -604,7 +615,8 @@
       "checklist": [
         "Contrast what the automated check proves with which risk remains for a delegated reviewer."
       ],
-      "exercise": "Draft one control a pipeline can evaluate from a request and one that needs a reviewer to inspect runtime evidence. Name the owner for failures in each case."
+      "exercise": "Draft one control a pipeline can evaluate from a request and one that needs a reviewer to inspect runtime evidence. Name the owner for failures in each case.",
+      "exerciseAnswer": "Automate rejection of a new resource with an unapproved public-access setting and send failed policy evidence to delivery. Service and security owners inspect branch reachability, the denied role and rollback proof before promoting the workflow. Route any eligible exception to the delegated risk owner with an expiry and retest."
     }
   ],
   "references": [
@@ -687,6 +699,7 @@
       "The review label matches the actual impact and evidence.",
       "The design identifies the trust and data boundary and names the observed test result."
     ],
+    "answer": "In the context view, staff use intake and a reporting worker has its own role to read accepted IDs. In deployment, trace approved branch resolution and routing → private endpoint → intake role check → queue → reporting worker. Both services depend on the shared identity provider. Run 500 eligible requests in 30 minutes. Require p95 under two seconds, representative retrieval and denial for a test user without the role. A standards-compliant single-service change supplies planned configuration and probe results. A shared identity migration needs combined impact evidence, fallback proof and delegated review.\n\nRequire staff reads through the approved private path and record signed evidence for permitted and denied cases. Use the reference private-endpoint pattern and record any delegated emergency exception’s expiry and closure test. If the pilot used a different identity provider, add normal branch identity to the sample and hold expansion until both cases pass. If an exemption is requested, obtain named approval, record exact scope, expiry and compensating control, then retest baseline before closing.",
     "breakFix": [
       "The pilot uses a different identity provider from normal branches. Extend the sample.",
       "Add an explicit exemption and show the manual approval and expiry it needs."
@@ -840,6 +853,7 @@
   },
   "teachback": {
     "prompt": "In 3–5 minutes, draw both views of an intake attachment, write a testable non-functional requirement, and explain how a supported building block and a proportionate review prove it. Include one hypothetical exception.",
+    "answer": "Start logically with an authorised staff member submitting an attachment, a durable acceptance boundary, and a queued copy for reporting. In deployment, branch DNS returns the intended private endpoint. Routing permits the branch path, the application checks the staff role, and a separately authorised worker sends and deduplicates accepted IDs. Operators compare queue age and receipt for the same ID.\n\nMy example acceptance run is 500 eligible requests in 30 minutes, p95 under two seconds to durable acceptance, and successful retrieval of every accepted ID. Include a denied persona and notification acknowledgement. A versioned private-endpoint module provides the supported starting point. Its automated properties produce evidence for routine changes, while an identity migration invokes cross-team review of outages and fallback. For a bounded emergency variance, the delegated owner signs scope and expiry, requires a compensating check and verifies the baseline afterwards.",
     "criteria": [
       {
         "label": "Accuracy",

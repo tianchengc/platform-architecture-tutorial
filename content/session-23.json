@@ -258,7 +258,9 @@
         "plan",
         "state"
       ],
-      "exercise": "Name one intentional per-environment difference and one shared control check."
+      "exercise": "Name one intentional per-environment difference and one shared control check.",
+      "exerciseAnswer": "The production slice uses its own address range and service identity. Both environments must pass a policy check that public access is disabled and the private zone links to the intended network. The same policy runs against each environment’s own plan.",
+      "explainAnswer": "Promote slice-v4’s reviewed code and control checks. Keep state bindings, credentials and addresses independent. The production pipeline makes a fresh plan for its own binding, gets that exact plan approved, and checks the private workflow from a production-approved source after the apply."
     },
     {
       "id": "5.5.1",
@@ -348,7 +350,9 @@
         "cncf",
         "azure"
       ],
-      "exercise": "Sketch an intake and handoff for the Alder test slice."
+      "exercise": "Sketch an intake and handoff for the Alder test slice.",
+      "exerciseAnswer": "Intake records the workload owner, test target, data tier and destination. The pipeline checks those inputs, plans the private slice and holds any exception for the control owner. Handoff gives the team its endpoint and limits, the source and result of an acceptance check, and the support queue that owns follow-up.",
+      "explainAnswer": "The customer is the application team asking for a private test slice. The default is a catalog request and a scoped pipeline. The policy check blocks public access, and an unusual DNS dependency goes to the platform control owner for a time-bound decision. The team gets its tested access path, named service owner, and a support route."
     },
     {
       "id": "5.5.2",
@@ -438,7 +442,9 @@
         "cncf",
         "dora"
       ],
-      "exercise": "Draft monthly adoption, median handoff and support measures, with a comparable-sample rule."
+      "exercise": "Draft monthly adoption, median handoff and support measures, with a comparable-sample rule.",
+      "exerciseAnswer": "In a synthetic month, 18 of 24 eligible private-slice requests used the standard path, so adoption was 75%. Measure median elapsed request-to-verified-access time for completed requests and record six of the 18 that needed manual support. Compare the same request type, region, risk tier and measurement window; count redirected or incomplete requests separately.",
+      "explainAnswer": "For one synthetic month, ten comparable standard requests in each period showed median active operator effort of 25 minutes before and 14 after. Measure time spent by operators, count redirected cases separately, and check elapsed time to usable handoff as another metric. The result suggests lower hands-on effort for that cohort; it leaves other request types and queue time open."
     },
     {
       "id": "5.5.3",
@@ -528,7 +534,9 @@
         "azure",
         "cncf"
       ],
-      "exercise": "Map five Alder tooling capabilities and a missing readiness step."
+      "exercise": "Map five Alder tooling capabilities and a missing readiness step.",
+      "exerciseAnswer": "The catalog records ownership and request inputs. Templates turn the request into reviewed intent. A pipeline plans and deploys with scoped permission. Policy checks enforce exposure and environment rules. Inventory and telemetry record resources and their owners. The missing readiness step is a private name and application request from the intended source before the catalog marks it ready.",
+      "explainAnswer": "The application team starts a request through the catalog. The deployment pipeline checks the policy against the planned changes and applies with scoped credentials after approval. The handoff adds a timestamped private-path test from the intended source and the name of the support owner, so the consumer can tell the endpoint is usable."
     },
     {
       "id": "5.6.1",
@@ -619,7 +627,9 @@
         "data",
         "azure"
       ],
-      "exercise": "Run the local pipeline and record the baseline and one held scenario."
+      "exercise": "Run the local pipeline and record the baseline and one held scenario.",
+      "exerciseAnswer": "In the disposable lab, node exercise.mjs baseline prints BEFORE: PASS | verification. The policy scenario prints BEFORE: HOLD | policy and exits 2 because the proposal enables public access. A reviewed correction keeps the private setting false; the fixture’s --recover run prints AFTER: PASS. The evidence covers the modeled check.",
+      "explainAnswer": "Declared intent is the reviewed input for the private slice. The Terraform plan shows which local changes would implement that intent, and state binds the resource address to the tracked object. Attached runtime evidence reports what a selected caller observed. The fixture can report a missing private answer even when the local plan passes."
     },
     {
       "id": "5.6.2",
@@ -710,7 +720,9 @@
         "plan",
         "azure"
       ],
-      "exercise": "Record before, action and after output from policy, state and network drills."
+      "exercise": "Record before, action and after output from policy, state and network drills.",
+      "exerciseAnswer": "Policy: HOLD at policy because the proposal has public access enabled; reject it and review the corrected private proposal, then repeat for PASS. State: HOLD at ownership because the binding points at a different object; verify identity and the trusted snapshot before the modeled binding recovery and repeat for PASS. Network: DRIFT at runtime because the link and address are wrong; review and restore the modeled link, then repeat the private lookup and route checks for PASS.",
+      "explainAnswer": "The first divergence is at runtime: the observed link is net-other-synthetic and there is no approved private answer. The network owner reviews the scoped difference and restores the intended link in the drill. Rerun the same check and confirm net-alder-test, 10.23.17.9 and the modeled route. Release approval still needs real evidence from the intended caller when the work moves beyond the fixture."
     }
   ],
   "quiz": [
@@ -873,7 +885,8 @@
         "label": "Concrete example",
         "standard": "Use a specific fixture output and a bounded platform measurement."
       }
-    ]
+    ],
+    "answer": "The app team requests a private slice with an owner, intended caller, region and data tier. We promote the reviewed release and controls across environments. Each environment uses its own identity, addresses and state, with a fresh plan, approval and source-specific acceptance. I would measure median request-to-verified-access time for a comparable group of requests and also record how many needed manual support.\n\nThe disposable lab plans one local Terraform data resource. It proves the plan structure and policy gate. The private lookup and route come from a modeled observation. A wrong object binding holds at ownership, a public proposal holds at policy, and a changed link and missing private answer appear as runtime drift. The stale approval holds at the newer state serial. Each fix targets that boundary and the same check repeats.\n\nA separate identity and plan per environment costs review time and limits cross-environment impact. An unusual request goes to a named control owner with a review date. The handoff is complete when the workload owner can show the approved path and response, and operations accepts the support route."
   },
   "references": [
     {
@@ -982,7 +995,8 @@
         "name": "exercise.mjs",
         "path": "/labs/session-23/exercise.mjs"
       }
-    ]
+    ],
+    "answer": "Baseline prints PASS. In the disposable directory, formatting and validation precede a saved plan. The plan JSON contains one terraform_data.landing_zone_slice change and the local policy gate reports PASS. If you optionally apply it, a subsequent unchanged plan returns exit 0 with -detailed-exitcode. The public-access override fails the precondition before an eligible plan exists.\n\nThe state and policy drills both exit 2 with HOLD, at ownership and policy respectively. The network drill exits 2 with DRIFT at runtime. Verify the independently observed object before restoring a binding, reject and review a new private proposal for policy, and restore the scoped modeled link and address for network. Each --recover run then prints AFTER: PASS. The stale run holds at approval because serial 4 was approved and state is now serial 5; review a fresh plan for serial 5 and rerun.\n\nThe Terraform plan and optional local resource are real. The DNS, route and recovery outputs are fixtures. A real acceptance run would need the intended source, private address and actual application response."
   },
   "resourceNote": "Use the stepped diagrams and local lab for a visual walkthrough. No video is assigned because the diagrams and local lab cover the visual examples in this session."
 }
