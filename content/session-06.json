@@ -232,6 +232,7 @@
         "resolution": "Check the old and new volume mounts and the export job receipt. Add durable storage with explicit permissions, and replace another replica to prove the state persists."
       },
       "explain": "Draw host, VM guest, container runtime and separate data. Explain what is replaced in each model.",
+      "explainAnswer": "Draw the host and hypervisor with a VM above it. The VM has its own guest kernel, guest operating system and runtime. Draw the container runtime on a host operating system with worker containers sharing that host kernel. Replace a VM through a tested guest image or deliberately patch its guest. Replace containers with replicas of a promoted image and patch their host separately. Keep authoritative Records data in managed storage outside either disposable compute instance.",
       "questions": [
         {
           "kind": "Concept",
@@ -321,12 +322,14 @@
       ],
       "example": "At peak demand of 180 requests per second, three tested replicas do 90 each under the p95 goal. One unavailable replica leaves exactly 180 capacity and no margin. Four leave three available and 270 tested capacity, if the database also copes.",
       "exercise": "Use the Session 6 readiness case. Compare capacity and required reserve with one failed replica at 180 requests per second. Name one measurement that would support adding a replica and one that would instead send you to the database or storage team.",
+      "exerciseAnswer": "Three replicas at 90 requests per second with one failed leave two, or 180 requests per second. They can just meet observed peak, but the 10 percent reserve requires 198. A failure rehearsal with API CPU or concurrency saturated and the database healthy supports another replica. Database query waits or slow storage during the same run tell me to investigate that shared dependency before scaling API compute. If four replicas are installed, test that the three survivors actually sustain 270 under the latency target.",
       "failure": {
         "scenario": "p95 doubles while average CPU stays low. Storage queue time rises only on the writer.",
         "decision": "Do you add a faster CPU or inspect I/O and write batching first?",
         "resolution": "Inspect operation size and volume caps alongside transaction backlog. Change one candidate factor and rerun the same representative workload. Verify that both latency and errors improve."
       },
       "explain": "Explain the per-instance test, worst available capacity, shared dependency and one scaling limit.",
+      "explainAnswer": "Replay representative requests, data mix and concurrency at one replica until latency or error limits are reached. Alder observed 90 requests per second per replica under its p95 goal. After one of three fails, plan for at most 180 before dependency limits. Four replicas give a tested-rate estimate of 270 across three survivors, but only if the shared database and storage sustain the combined load. Check queue depth and drain time as scaling limits rather than assuming linear throughput.",
       "questions": [
         {
           "kind": "Concept",
@@ -415,6 +418,7 @@
         "resolution": "No. Use a backwards-compatible expansion then cleanup if feasible. Rehearse data repair or forward recovery, and document the point where rollback requires more than replacing software."
       },
       "explain": "State who patches each layer, what promotion checks prove, and when rollback becomes unsafe.",
+      "explainAnswer": "Platform operations patches hypervisor and host layers. The image owner maintains the VM base image or container base and runtime dependencies, and the application team validates releases. Promote a canary after successful startup, representative requests, logs and a reversal test against the current database schema. Rolling the image back becomes unsafe if its old code cannot read writes made under the new schema. Keep a compatible migration window or use a separately tested recovery procedure.",
       "questions": [
         {
           "kind": "Concept",
@@ -508,12 +512,14 @@
       ],
       "example": "Use disks for a Windows guest, an SMB share for existing operator workflows, and object storage for the API’s generated exports. A cold archive tier is for infrequent access after you verify retrieval time against the need.",
       "exercise": "Choose an interface for a database that expects a disk, a workflow whose users share and lock files, and a service that retrieves immutable exports by key. For each one name the access operation that drives the choice, then choose a small workload sample that would test the decision.",
+      "exerciseAnswer": "Use block storage for the database’s disk reads and writes. Replay representative random I/O and the durability-sensitive commit pattern while observing latency. Use a file share for the shared workflow’s path names, permissions and concurrent file locks. Test two users editing or locking a file with their real role model. Use object storage for immutable exports retrieved by key. Verify upload, retrieval by key, access policy, retention and an integrity check with representative small and large exports.",
       "failure": {
         "scenario": "A file-copy job succeeded, but two operators now overwrite one another’s changes.",
         "decision": "Did the destination preserve the application’s file-locking and share semantics?",
         "resolution": "Rehearse concurrent edits with real client protocols and identities. Use an appropriate file service when the workflow expects shared file semantics, or change the application to use supported object concurrency controls."
       },
       "explain": "Explain what a client asks for on each interface and one failure from choosing the wrong one.",
+      "explainAnswer": "On block storage the guest or database requests reads and writes to a device and owns its filesystem or data layout. On an SMB share clients open paths and depend on server-side file permissions and locking. An object client puts and retrieves an object through an API using a key. Treating object storage as an unchanged network drive can break a workflow that expects concurrent file locks, rename behavior or random in-place writes.",
       "questions": [
         {
           "kind": "Concept",
@@ -603,6 +609,7 @@
         "resolution": "Preserve evidence, select a known clean point, restore on an isolated target, and reconcile valid later transactions if feasible. Record actual recovery time and data loss."
       },
       "explain": "Pick a mechanism for site loss and another for shared corruption. Explain how RPO and RTO are measured.",
+      "explainAnswer": "For site loss, use a replica in an independent site or region plus tested promotion and client redirection. Replication can copy corruption, so keep independently controlled backups and restore a clean point into isolation when corruption is shared. Measure the data gap from the most recent clean usable point to disruption. Measure recovery time from disruption to verified service availability. Alder’s example loses ten minutes and takes 95 minutes to accept, inside its 30- and 120-minute objectives.",
       "questions": [
         {
           "kind": "Concept",
@@ -642,7 +649,8 @@
       "references": [
         "backup"
       ],
-      "exercise": "Use the recovery worksheet. Set the latest clean recovery point farther back and observe which objective fails. Explain what the tool cannot infer about data usability."
+      "exercise": "Use the recovery worksheet. Set the latest clean recovery point farther back and observe which objective fails. Explain what the tool cannot infer about data usability.",
+      "exerciseAnswer": "In a copy of the worksheet set cleanPoint to 07:30 UTC on the same date and leave disruption at 08:10 and acceptance at 09:45. The gap grows to 40 minutes, failing the 30-minute recovery point objective. Elapsed recovery remains 95 minutes and passes the 120-minute recovery time objective. The timestamp check does not prove record consistency, current permissions, working keys or that Records can complete an authorized lookup on the restored data."
     },
     {
       "id": "3.2.3",
@@ -692,6 +700,7 @@
         "resolution": "Keep the source authoritative, inspect protocol and identity mapping and correct the permissions. Rerun representative reads and writes as real roles before switching."
       },
       "explain": "Calculate final transfer plus validation time and name two non-byte checks.",
+      "explainAnswer": "At the measured 80 MiB per second, 120 GiB is about 25.6 minutes. Add 18 minutes for validation and the total is 43.6, so it does not fit a 40-minute example window. Reduce delta and leave contingency, then compare expected file or record integrity and test representative read, write and permission behavior before promoting the target.",
       "questions": [
         {
           "kind": "Concept",
@@ -732,7 +741,8 @@
         "storage",
         "migration"
       ],
-      "exercise": "Change the worksheet delta from 150 GiB to 90 GiB. Compare both calculated durations with the 45-minute total including contingency. Explain why an unverified share still cannot switch."
+      "exercise": "Change the worksheet delta from 150 GiB to 90 GiB. Compare both calculated durations with the 45-minute total including contingency. Explain why an unverified share still cannot switch.",
+      "exerciseAnswer": "At 80 MiB per second, 150 GiB takes 32 minutes. With 18 minutes of validation and five of contingency that is 55 minutes against 45, so it fails. At 90 GiB the copy takes 19.2 minutes and the total is 42.2 minutes, leaving 2.8 minutes headroom. Before switching, reconcile the final changes, check access and file locks from a representative client and verify how new writes can be preserved if the target must be reversed."
     },
     {
       "id": "3.5.5",
@@ -786,6 +796,7 @@
         "resolution": "Check physical and virtual storage adapters, fabric login, zone membership, target presentation and the configured boot path. Verify the other adapter path as well."
       },
       "explain": "Explain profile, physical host, fabric interconnect, upstream switch and datastore responsibilities.",
+      "explainAnswer": "The UCS service profile carries desired server identity, adapter and boot policy. The compatible physical server supplies compute. The fabric interconnect presents server networking and storage paths toward the upstream switches, which carry the traffic to the right network or storage fabric. The hypervisor consumes the presented datastore. Before putting workloads on Alder’s spare, verify profile association, adapter enumeration, both fabrics, datastore visibility and cluster admission.",
       "questions": [
         {
           "kind": "Concept",
@@ -879,6 +890,7 @@
         "resolution": "Check Fabric B link and login, zoning, target volume mapping, then multipath state and an approved I/O test. Restore service within the change procedure before investigating shared dependencies."
       },
       "explain": "Describe a block write from host through the selected FC path and explain how path failure is handled.",
+      "explainAnswer": "The host multipath driver selects an available path for a block write. A host adapter carries it through the UCS fabric interconnect and MDS Fibre Channel fabric to a zoned array port. The array must separately map the intended logical unit to the host group. If one path fails, verify that multipathing continues through the other qualified fabric, and check I/O errors and latency during the change. Inspect both port identities, active zones and array mappings. Two host ports can still share hardware or configuration.",
       "questions": [
         {
           "kind": "Concept",
@@ -977,6 +989,7 @@
         "resolution": "Have the accountable policy or data owner interpret the documented requirement. Verify backups and related telemetry locations for the exact configuration, then redesign or obtain a formal exception before moving data."
       },
       "explain": "Choose and defend placement for three tiers. Name an observation that would change each choice.",
+      "explainAnswer": "Retain the unsupported local indexing appliance while it is the only supported path, and schedule review when a supported replacement passes index compatibility. Rehost the compatible batch VM if rehearsal shows latency, integration and recovery fit. Keep it at source if the dependency path or license cannot be satisfied. Move new immutable export writes to object storage after access, retention and retrieval tests. Keep the former output if a required consumer needs file semantics or a tighter retrieval objective.",
       "questions": [
         {
           "kind": "Concept",
@@ -1066,6 +1079,7 @@
         "resolution": "Include a full business cycle and scheduled dependencies; corroborate network observations with job schedules, records and owner interviews. Add Monday reconciliation acceptance to the wave."
       },
       "explain": "Describe discovery inputs, observed dependencies, a pilot, and the go or no-go evidence.",
+      "explainAnswer": "Inventory hosts, services, owners, identities and storage. Compare documentation to observed flows and business cycles so a monthly consumer is not missed. Keep the operator share and its authentication dependency in one wave because permission behavior must work at promotion. Pilot a representative test group and verify authorized read and write, monitoring, recovery and a timed reversal. The service owner holds the production wave if a critical dependency, workload probe or rollback rehearsal fails.",
       "questions": [
         {
           "kind": "Concept",
@@ -1153,12 +1167,14 @@
       ],
       "example": "Alder migrates a supported VMware batch VM for a rehearsal into an isolated Azure network. It performs a dry batch run with outbound integrations disabled, verifies a sample output and leaves source production authority untouched.",
       "exercise": "Sketch the active writer before rehearsal, at the promotion gate and after the first confirmed target write. At each point mark what data a return procedure must preserve and who can authorize it. Compare the recovery steps before and after target writes begin.",
+      "exerciseAnswer": "Before and during isolated rehearsal, the source remains the only production writer. The target test uses a controlled copy with outbound integrations disabled. At the promotion gate, the release owner authorizes freezing source writes; reconcile the last delta and verify the target before permitting writes there. Until the target commits authoritative writes, a failed gate can return traffic to the intact source and unfreeze it. After the first target write, the service owner and data owner must verify that every new write can be reconciled or replayed into the source before authorizing return. Otherwise hold writes and use the agreed recovery path.",
       "failure": {
         "scenario": "Final migration to Azure succeeded, and orders were accepted at the target before the source was considered for rollback.",
         "decision": "Can you turn the old VM back on and redirect writes?",
         "resolution": "Avoid dual writers. Fence one side, preserve target changes and invoke a rehearsed reconciliation or forward-recovery plan. Record any business decisions about data kept or lost."
       },
       "explain": "Name the steps from supported discovery to test, guarded cutover and post-write recovery.",
+      "explainAnswer": "Discover the supported VMware source and its dependencies, replicate to Azure and run a dry batch in an isolated target network with outbound integrations disabled. Confirm the expected output and keep the source authoritative during testing. Freeze or drain source writes at cutover, reconcile the final delta, verify identity and monitoring, then switch the writer under explicit approval. If target writes have begun, protect and reconcile them before any fallback. A successful isolated rehearsal by itself does not authorize production promotion.",
       "questions": [
         {
           "kind": "Concept",
@@ -1249,6 +1265,7 @@
         "resolution": "No. Verify or migrate the remaining dependency and observe its successful cycle. Update rollback, retention and owner evidence before removal."
       },
       "explain": "Explain the acceptance boundary, the operational metrics and the minimum evidence for retirement.",
+      "explainAnswer": "The Records owner accepts the target after a representative business cycle, including the month-end reconciliation and a usable restore. Operations checks request latency and errors, capacity, cost, monitoring and backups against the agreed envelope. Before retiring the source, retain required data and evidence, prove no remaining consumers or scheduled jobs use it, and obtain owner sign-off. Remove old credentials, replication and entries from inventory and monitoring in an ordered change.",
       "questions": [
         {
           "kind": "Concept",
@@ -1497,6 +1514,7 @@
   },
   "teachback": {
     "prompt": "Give a four-minute briefing to the Alder migration lead. Draw one compute boundary and both block-storage paths. Explain your capacity reserve, choice of storage interface and independent recovery method. Choose which workload tier to retain or move and why. Use the 120 GiB example to make a go or no-go decision, then explain test isolation, the write switch, fallback after new writes and operational acceptance.",
+    "answer": "For Alder, keep the vendor runtime in a VM with its own guest kernel and use replaceable container replicas for the HTTP workers. Keep data outside those instances. At 180 requests per second, three replicas with one failed provide 180 at the tested rate, below 198 with a 10 percent reserve. Test a fourth replica with the database at representative load. Draw block storage from the host adapter through UCS fabric interconnect A and MDS A to an array port, and an independent B path. The host multipath driver needs active paths, correct zones and array mappings. Use a replica to cover site loss and independently controlled backups and a fenced restore to recover from shared corruption.\n\nKeep the unsupported indexing appliance at its current site, rehearse a compatible batch VM in isolated Azure and move new immutable export writes after object access and retention checks. At 80 MiB per second, 120 GiB takes 25.6 minutes. With 18 minutes of validation, the 40-minute window fails before contingency. Hold and lower the final delta. Test in isolation with outbound integrations disabled and keep the source authoritative.\n\nAt promotion freeze the source and reconcile the final delta before permitting target writes. Once target writes occur, preserve or replay them before any return. Accept with the workload owner only after representative requests, monitoring, month-end reconciliation and a usable restore pass. Check consumers and retention before decommissioning the source.",
     "criteria": [
       {
         "label": "Accuracy",
@@ -1590,6 +1608,7 @@
   ],
   "lab": {
     "title": "Rehearse compute capacity, cutover and recovery locally",
+    "answer": "Run node readiness.mjs case.json. Surviving capacity is 180.0 requests per second versus 198.0 required, and cutover is 55.0 minutes versus 45. Both fail. Data loss is 10.0 minutes against 30 and recovery is 95.0 against 120. Those pass, but the worksheet prints HOLD. Set deltaGiB to 90 and rerun. The cutover becomes 42.2 minutes. Raise replicas to four, keeping one unavailable, for 270.0 estimated requests per second and MEETS ESTIMATED LIMITS if the original recovery timestamps remain. A workload replay, permissions, data checks and an authorized application probe are still needed.\n\nSet cleanPoint to 07:30 on the same date for 40.0 minutes of loss and RPO failure. A clean point equal to disruption is accepted as zero calculated loss, and an accepted timestamp equal to disruption is accepted as zero calculated elapsed time. Establish actual recovery evidence before making either claim. A clean point after disruption or service acceptance before disruption is invalid. Restore the original timestamps and use the baseline comparison to explain the result.",
     "setup": [
       "Download the worksheet and starting case into the same temporary folder. Open a terminal in that folder with Node.js installed."
     ],

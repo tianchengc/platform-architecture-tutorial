@@ -126,11 +126,13 @@
       "diagramFocus": "Start at the acceptance test. The same evidence should survive bid selection and go-live.",
       "example": "Alder Records asks the supplier to withdraw either application site during a 200 requests/second synthetic test. Independent probes must show five consecutive one-minute bins with at least 99.9% eligible requests succeeding, with the recovered period beginning within 15 minutes of withdrawal. Acknowledged writes more than five minutes before withdrawal must reconcile after recovery.",
       "explain": "Turn “it must recover quickly” into a pass or fail clause with one test witness.",
+      "explainAnswer": "Contract the observed outcome at Alder’s service boundary. During a synthetic load of 200 requests per second, withdraw either application site. Require a sustained run of five one-minute bins at or above 99.9% eligible success beginning by minute 15, and reconcile all writes acknowledged more than five minutes before withdrawal. An independent observer records fault time, probe results and matching record IDs for the acceptance owner.",
       "references": [
         "sourcing",
         "commercial"
       ],
       "exercise": "Take “service must be resilient” and write a clause with a tested failure domain, representative load, 15-minute RTO, five-minute RPO, pass evidence and acceptance owner. Exchange the clause with a peer and ask them to locate every measurement point.",
+      "exerciseAnswer": "At 200 representative synthetic requests per second, remove one named application site and keep the test load running. RTO passes if the qualifying five-bin run of at least 99.9% eligible success begins within 15 minutes. RPO passes only if every acknowledged write older than five minutes at the fault is recovered. The service owner witnesses a shared clock, request counts per bin and timestamped committed-ID reconciliation, then signs an independent result.",
       "concepts": [
         {
           "term": "RFP",
@@ -212,7 +214,9 @@
       "diagramFocus": "At bid proof, follow each dependency needed for recovery and identify who can supply the evidence.",
       "example": "Supplier A has two application sites with a shared data dependency untested during site withdrawal. Supplier B provides timestamped probe evidence from a trial and reconciles writes. Ask B whether the trial used representative data volume and require A to close the shared data evidence gap before any approval.",
       "exercise": "Use the two sample suppliers. Write what each has proven about the shared data dependency, then propose a comparable failover observation for both. Score only the acceptance evidence after both runs and keep any remaining uncertainty visible.",
+      "exerciseAnswer": "Supplier A has shown two application sites, with the common storage dependency unproven during withdrawal. Supplier B has a measured trial and write reconciliation, though its tested data size and load must be confirmed. Withdraw the same type of site at the same workload and sample size, then score qualifying recovery bins and replayed acknowledged writes against one rubric. Keep gaps marked unproven until both provide comparable evidence.",
       "explain": "Explain why the data dependency can dominate the recovery result for duplicated compute.",
+      "explainAnswer": "Two compute sites can both depend on one data service. If the recovery site cannot read and write the right records, a spare application instance can respond to health checks while the service remains unusable. Look for evidence from site withdrawal, representative load and recoverable write reconciliation on the proposed architecture. Those observations decide the resilience score.",
       "references": [
         "sourcing",
         "commercial"
@@ -294,6 +298,7 @@
       "diagramFocus": "The independently measured service checkpoint joins contract language to the evidence used in reviews.",
       "example": "Alder sees 498,900 successes in 500,000 eligible March requests. The ratio is 99.78%, below a synthetic 99.9% monthly commitment. Partition evidence by site and customer cohort, open an improvement action and apply the agreed remedy process using the actual contract.",
       "explain": "Explain the 99.78% result and what you would ask for in a review.",
+      "explainAnswer": "498,900 successful requests divided by 500,000 eligible requests is 99.78%, below 99.9%. There were 1,100 failures against 500 allowed. Ask for the exact eligible population, site and user breakdown, exclusion rationale and timestamps. Open a technical action to reproduce the affected result and apply the actual contractual remedy separately.",
       "references": [
         "sourcing",
         "commercial"
@@ -379,6 +384,7 @@
       "diagramFocus": "The change checkpoint changes the measured baseline only after approval and verification.",
       "example": "A partner proposes replacing the independent probe with its own telemetry for a synthetic $14,000 change. The contract owner keeps the required measurement boundary and requests a capped discovery trial for a data integration that preserves independent verification.",
       "explain": "Describe the smallest safe commercial and technical change you could authorise or escalate.",
+      "explainAnswer": "Ask the incident lead to choose a bounded reversible action already authorized for recovery. Send the proposed recurring fee, affected controls and new acceptance evidence to the contract owner for an explicit decision. Keep the independent probe in scope. A capped trial can test the proposal before either cost or service baseline changes.",
       "references": [
         "sourcing",
         "commercial"
@@ -460,6 +466,7 @@
       "diagramFocus": "Follow the exit arrow back to the next requirement. Improve the contract with real observations from the rehearsal.",
       "example": "Alder tests a synthetic records export, configuration repository, schema and runbook. A receiving team imports the data in a clean environment and completes a read/write and restore check without the outgoing partner operating the new service.",
       "explain": "Say what makes an exit rehearsal convincing to a receiving service owner.",
+      "explainAnswer": "The receiving team restores a representative export in a clean environment, using the schema, identity mapping, configuration and runbook expected at exit. It reconciles business IDs, verifies permitted and denied access, and runs a read, write and recovery check without the supplier operating the service. Record elapsed time, residual ownership and the conditions for revoking outgoing access.",
       "references": [
         "sourcing",
         "commercial"
@@ -541,7 +548,9 @@
       "diagramFocus": "At the meter, check that the quantities and rates are in compatible units before adding costs.",
       "example": "Synthetic CAD monthly model for Alder: 1,000 compute hours × $0.30 = $300, 2,000 GB-month × $0.04 = $80, 500 outbound GB × $0.08 = $40, $120 fixed licensing and $60 standby, total $600. All quantities, rates and line allocations are invented.",
       "exercise": "Starting from the $600 example, double outbound data and keep the rate and other quantities fixed. Recalculate the total and identify the line that changed. Then name a separate observation that would prove standby capacity can serve the required load during a failover.",
+      "exerciseAnswer": "Doubling outbound data from 500 to 1,000 GB at $0.08/GB changes egress from $40 to $80. The new total is $640. Independently withdraw a site during a representative 200-request-per-second test and record eligible success, tail latency and reconciled writes on the standby path. Compare the observation with the defined recovery and load gates.",
       "explain": "Explain what drove the $600 synthetic total and which payment protects recovery.",
+      "explainAnswer": "The $600 monthly model is $300 compute, $80 storage, $40 egress, $120 licensing and $60 standby. The standby line buys failover capacity. Confirm by removing the chosen failure domain and exercising the measured recovery and service load. The cost line alone does not demonstrate that capacity is usable.",
       "references": [
         "model",
         "rates"
@@ -627,6 +636,7 @@
       "diagramFocus": "The allocation checkpoint turns a total bill into an auditable workload view.",
       "example": "A shared $300 bill is split by monitored data volume at 60/40, adding $180 to Alder and $120 to Cedar. Alder has another $420 of direct charges, yielding $600 attributed. A separate $20 with missing ownership stays in the unallocated bucket until reconciled.",
       "explain": "Explain how to reconcile the shared split and why the unallocated balance needs an owner.",
+      "explainAnswer": "Split the $300 shared line by the agreed 60/40 usage driver, $180 to Alder and $120 to Cedar. Alder’s $420 direct cost makes its attributed total $600. Keep the separate $20 unresolved, reconcile the model to the invoice and assign a named cost owner to verify the missing usage record before attribution.",
       "references": [
         "allocation",
         "model"
@@ -712,6 +722,7 @@
       "diagramFocus": "The decision checkpoint separates quantity changes from rate changes. Verify results before increasing commitment.",
       "example": "Alder sees little load outside office hours in test, pays for overnight compute and retains very old logs. Trial scheduling in test first, use supported storage tiering only after a representative restoration and compare recurring compute savings to any additional retrieval costs.",
       "explain": "Pick one usage lever and one pricing lever for the synthetic workload and state how you would measure the result.",
+      "explainAnswer": "Trial an overnight shutdown schedule for idle non-production compute and measure hours, net cost and restoration or startup delay. For the stable minimum usage, compare a pricing commitment against on-demand charges and utilization on the matched workload. Keep migrating capacity flexible and verify realised savings without harming retrieval latency or recovery.",
       "references": [
         "rates",
         "model"
@@ -797,7 +808,9 @@
       "diagramFocus": "Follow from attributed cost to the denominator and verify that changed outcomes still meet the service guardrails.",
       "example": "The synthetic cost limit is CAD $0.012 per successful unique record at 50,000 completed records/month, p95 under 300 ms, and the same recovery requirements. At $600 and 50,000, cost is $0.012. At a low-volume month with $500 and 30,000 completed records, the ratio rises to roughly $0.0167 despite lower spend.",
       "exercise": "Compare two equal-duration months with the same currency and cost scope. Month A costs $600 for 50,000 unique completions. Month B costs $500 for 30,000 completions and records 4,000 retries. Calculate comparable unit costs, explain the effect of counting retries and name one service-quality gate an optimization must still meet.",
+      "exerciseAnswer": "Month A is $600 ÷ 50,000 = $0.012 per record. Month B is $500 ÷ 30,000 ≈ $0.01667. Counting the 4,000 retries makes B appear to be $500 ÷ 34,000 ≈ $0.01471, even though those attempts created no new records. Use the unique successful record count and require the agreed p95 lookup latency under 300 ms, plus the existing recovery objectives.",
       "explain": "Explain why the $500 month is less efficient per completed record and what design alternatives deserve review.",
+      "explainAnswer": "$500 divided by 30,000 completed records is about $0.0167 per unique record, compared with $0.012 at $600 for 50,000. Lower spend can coexist with worse unit cost. Check whether demand changed, throughput fell, or too much fixed capacity remained for the useful work. Test usage and pricing changes at matched volume and retain the existing performance and recovery gates.",
       "references": [
         "units",
         "model",
@@ -950,7 +963,8 @@
     ],
     "teardown": [
       "Retain the clause, measurements and your decision rationale in your own notes. No resources were created."
-    ]
+    ],
+    "answer": "At 200 representative requests per second withdraw a named application site. The service owner accepts only if five consecutive one-minute bins with at least 99.9% eligible success start by minute 15 and all writes acknowledged more than five minutes before the fault appear in the recovered set. Retain generator and probe logs, clock evidence and a write-ID comparison.\n\nSupplier A’s minute-13 bin is 99.80% and fails. Minutes 14 through 18 are five qualifying bins and the write check passes, so A meets both gates. B meets the time gate with the run starting at minute 10 but loses a write acknowledged seven minutes before failure, outside the five-minute allowance. Do not accept B on RTO alone. Rounding 99.80% to 100% before comparison falsely moves A’s qualifying start to minute 13 and can change decisions near the deadline.\n\n$600/50,000 is $0.012 and $500/30,000 is about $0.0167. Counting 4,000 retries misstates B’s denominator and yields about $0.0147, understating cost per useful result. Investigate demand, reliable completion and fixed costs before changing the standby. Require the same recovery and customer experience tests in any optimization pilot."
   },
   "quiz": [
     {
@@ -1156,6 +1170,7 @@
         "label": "Concrete example",
         "standard": "Use one synthetic acceptance or billing calculation and state what evidence would change your decision."
       }
-    ]
+    ],
+    "answer": "I would compare both suppliers on the same synthetic withdrawal test. A representative 200-request-per-second load must produce five consecutive one-minute bins at or above 99.9%, starting within 15 minutes. Reconcile every write acknowledged outside the five-minute loss window. The service owner needs a shared fault clock, eligible request denominators, branch results, write IDs and independent acceptance. A normal-operation demo or a design slide establishes no withdrawal result.\n\nAfter launch I would use the same outcome and show scope. 498,900 of 500,000 is 99.78%, below 99.9%. Diagnose impacted site and role and apply the actual contract’s remedy through its owner. Compare costs per unique successful record at matched demand. $600 at 50,000 is $0.012; $500 at 30,000 is roughly $0.0167. Investigate use and price separately, reconcile shared charges and retain the recovery and quality gates before considering a smaller standby. Recommend a measured pilot with a retest and clear stop condition."
   }
 }

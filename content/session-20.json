@@ -112,6 +112,7 @@
       "diagramFocus": "Start with serialised product inventory, then decide which milestone matters to security and maintenance coverage.",
       "example": "Synthetic plan date 2030-01-01. Alder access cohort A has 272 days to its chosen support milestone and needs 180 days with buffer. Its LAB-A1 → LAB-A2 → LAB-A3 path was rehearsed. Branch cohort B has 120 days remaining but needs 140. Rehearsal began at LAB-B2 even though devices run LAB-B1, with entitlement and restore evidence outstanding. Hold B and bring the 20-day minimum schedule gap and access needs to the owner.",
       "explain": "Explain why a valid vendor image, a licensing dashboard and a Git diff still do not prove that one cohort can be changed safely.",
+      "explainAnswer": "An image checksum proves the artifact matches its published digest. A licensing dashboard may show broad entitlement data. Git records desired configuration. For the exact cohort, separately prove the supported path from installed release to target, feature entitlement, protected backup, supported recovery and independent access. Approve one pilot only after route exchange, bidirectional client traffic, allowed and denied policy and monitoring have measurable stop and recovery checks.",
       "references": [
         "policy",
         "software",
@@ -120,6 +121,7 @@
         "ansible"
       ],
       "exercise": "Run the synthetic lifecycle checker. Compare both cohorts, change the planning date and find the remaining decision blockers after entering evidence for branch cohort B.",
+      "exerciseAnswer": "On January 1, A’s 272 days minus its 180-day requirement leaves 92 days. B’s 120 minus 140 leaves a 20-day deficit. On June 1 A has 121 days remaining, 59 below its requirement, and B is 31 days past its milestone. Reset January 1 and record a rehearsal starting at LAB-B1 plus entitlement and restore proof. B still needs a schedule, support or risk decision because its 20-day deficit remains.",
       "concepts": [
         {
           "term": "End of sale",
@@ -270,6 +272,7 @@
       "On 2030-06-01, B is beyond its support milestone and A has less lead time than required.",
       "B still needs a schedule, support or approved exception decision after technical evidence is entered."
     ],
+    "answer": "Run the original sample. A is ready for pilot review with 272 days and a 92-day margin. B is held because its schedule is 20 days short, its rehearsal omitted LAB-B1, and entitlement and restoration evidence are incomplete. Changing the planning date to June 1 gives A 121 days left and a 59-day deficit, and B is 31 days past its selected milestone. Restore the original date. Enter a supplied rehearsal from LAB-B1 through the supported sequence, entitlement and successful restoration. B keeps the schedule hold.\n\nIf A loses confirmed independent recovery access, hold it even though restore was rehearsed. A correct backup or procedure is usable only if operators can reach the device after the changed path fails. Retain both decisions and the next evidence request in local notes.",
     "breakFix": [
       "Set A’s recoveryAccessConfirmed to false and explain why successful simulated restore alone cannot remove the hold."
     ],
@@ -438,6 +441,7 @@
   },
   "teachback": {
     "prompt": "Give a three- to five-minute leadership update on the two cohorts. Explain which evidence authorises pilot review and how you would decide when to stop or recover.",
+    "answer": "Alder tracks the exact device product, installed release and support agreement as separate lifecycle facts. A has 272 days to its selected milestone and needs 180 with buffer, giving 92 days of headroom. Its LAB-A1 → LAB-A2 → LAB-A3 rehearsal, entitlement, protected restore and independent access justify pilot review. Operators must still approve and observe the pilot.\n\nB has 120 days and needs 140. Its rehearsal began at LAB-B2 while production runs LAB-B1, and entitlement and restoration were unconfirmed. Even when those gaps close, approve schedule acceleration, confirm suitable support, or seek a scoped time-limited risk decision. Keep recovery separate from a valid download or Git diff.\n\nI would stop the pilot if WAN routes, bidirectional user requests, required denials or telemetry fail. Use independent access and the tested compatibility procedure to restore or repair. Retest the same signals before opening the next wave.",
     "criteria": [
       {
         "label": "Accuracy",

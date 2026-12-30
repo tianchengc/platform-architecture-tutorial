@@ -159,7 +159,9 @@
       "checklist": [
         "Name one human dependency, a development or sourcing choice, and a result that proves true coverage."
       ],
-      "exercise": "Choose a critical network recovery action with a single operator. Define the smallest supervised exercise and the evidence that proves a second operator can recover it."
+      "exercise": "Choose a critical network recovery action with a single operator. Define the smallest supervised exercise and the evidence that proves a second operator can recover it.",
+      "exerciseAnswer": "Pair a second operator on one synthetic resolver failover, give them scoped recovery access and document the healthy and denied probes. Then have them independently restore the private answer and application reachability. A 17-minute recovery against the 20-minute criterion, with the expected denial still in place, supports backup coverage for that scenario. Repeat after a resolver upgrade.",
+      "explainAnswer": "Alder depends on one operator to restore branch private DNS. I’d pair a second operator and assign them independent scoped access and a written runbook. They must complete a supervised then independent rehearsal with the expected private answer and service response within 20 minutes, while unauthorized access stays denied."
     },
     {
       "id": "9.3.4",
@@ -241,7 +243,9 @@
       "checklist": [
         "Summarize one decision and its alternatives in four sentences a sponsor can act on."
       ],
-      "exercise": "Write a four-sentence request for a scoped DNS pilot. Lead with the requested decision, and include an alternative, a measured acceptance condition and an owner."
+      "exercise": "Write a four-sentence request for a scoped DNS pilot. Lead with the requested decision, and include an alternative, a measured acceptance condition and an owner.",
+      "exerciseAnswer": "Approve a two-week pilot for one staffed branch on Alder’s supported DNS path. Keeping the existing supported resolver avoids change effort while leaving the single-operator dependency in place. Accept the pilot only if a backup operator independently restores the intended private name and application response within 20 minutes and the denial control still works. The network operations lead owns the drill and returns the evidence to the delegated sponsor.",
+      "explainAnswer": "Approve one two-week branch DNS pilot with the operations lead accountable for the test. Continuing with the current resolver avoids immediate rollout work while retaining the staffing dependency. Expand only if a second operator independently restores the approved workflow within 20 minutes and verifies the deny test. Bring the measured result to the sponsor at the end of the pilot."
     }
   ],
   "references": [
@@ -309,7 +313,8 @@
     ],
     "teardown": [
       "Retain only synthetic examples for later recall."
-    ]
+    ],
+    "answer": "Choose a paired pilot for one branch. A provider might add out-of-hours coverage, subject to support rights and response evidence; automation could make repeatable steps easier but still needs safe recovery access and a human escalation. The independent drill asks the second operator to use the runbook, restore private DNS and the application within 20 minutes and demonstrate the denied case. A synthetic 17-minute result supports the limited scope.\n\nAsk the sponsor for two weeks and named operator time. Record the pairing decision, comparison options, expected effort, acceptance observations, ops owner and review date. If both responders are unavailable together, redesign the rota and verify coverage before acceptance. At 24 minutes hold expansion, identify the slow step, revise access, handoff or tooling as appropriate, and repeat the original drill."
   },
   "quiz": [
     {
@@ -455,6 +460,7 @@
         "label": "Concrete example",
         "standard": "Use the 17-minute drill result against the 20-minute criterion and a credible decision request."
       }
-    ]
+    ],
+    "answer": "Only one operator can restore Alder’s branch private DNS today, so a written runbook alone leaves a coverage risk. I’m asking for a two-week pilot with a second operator and an operations lead accountable for training, permissions and coverage. Pairing is the smallest intervention; provider coverage needs an agreed scope, and automation needs clear recovery ownership.\n\nThe independent drill restores the expected private address and application workflow while the deny test stays in place. One synthetic 17-minute run meets the 20-minute criterion, and it warrants only the tested scope. A 24-minute run or overlapping schedules means hold and retest. The decision record should show options, scope, cost assumptions, owner, observed evidence, acceptance outcome and when to reopen, such as a resolver change."
   }
 }

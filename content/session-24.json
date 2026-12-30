@@ -190,7 +190,9 @@
         "postmortem",
         "state"
       ],
-      "exercise": "Choose one Session 23 failure and write the obstacle, evidence, verification and reflection in under 250 words."
+      "exercise": "Choose one Session 23 failure and write the obstacle, evidence, verification and reflection in under 250 words.",
+      "exerciseAnswer": "Obstacle: In the Session 23 network drill, the synthetic source should resolve Records to 10.23.17.9. Run node exercise.mjs baseline, then node exercise.mjs network in the same fixture directory. Baseline passes; the network case exits 2 with DRIFT at runtime after binding and policy checks. Review the link with the resolver owner and simulate restoring only the expected link with node exercise.mjs network --recover. The same source, address and modeled route then pass. Before a real release, the resolver owner repeats an approved staging query and application check from the affected branch and attaches timestamps and the observed result.",
+      "explainAnswer": "I reproduced the missing private answer with the network fixture after a passing baseline. It reported DRIFT at runtime, so the resolver owner restored the modeled link within scope. The same fixture then returned PASS with the expected address and route. In staging I would add a real approved branch lookup and application request, with timestamps and an assigned verifier."
     }
   ],
   "quiz": [
@@ -349,7 +351,8 @@
         "label": "Concrete example",
         "standard": "Link before and after evidence and specify who owns the next test and how it will pass."
       }
-    ]
+    ],
+    "answer": "In the Session 23 fixture, the approved source should resolve Records to 10.23.17.9 and reach the modeled route. I ran the passing baseline first, then the same lab’s network fault. The result was DRIFT at runtime, while earlier checks for ownership, approval and policy passed. The observed link pointed elsewhere and the expected address disappeared.\n\nI held the release and kept the intended private policy. In the drill the resolver owner checks the scoped difference, restores the modeled link, and repeats the original test. The after result returns PASS because the expected answer and route are both present. That proves the fixture’s behavior. For the next pilot review I want the resolver owner to attach a real query and application response from the affected branch, with a known-good comparison. A missing private answer or failed response holds the handoff."
   },
   "references": [
     {
@@ -429,7 +432,8 @@
     "teardown": [
       "Keep or delete the synthetic notes. If you reran Terraform as part of Session 23, use that lab’s local teardown for its disposable directory."
     ],
-    "cost": "Free. Local notes and optional reuse of the Session 23 fixture."
+    "cost": "Free. Local notes and optional reuse of the Session 23 fixture.",
+    "answer": "Report the network drill. In the disposable fixture directory, run node exercise.mjs baseline, then node exercise.mjs network. Baseline passes; the network command exits 2 and prints DRIFT at runtime. The first wrong observation is the link/address after scope, binding and proposed policy have passed. Hold release and keep the desired private policy. The resolver owner reviews the difference and is responsible for any authorized runtime correction.\n\nUse node exercise.mjs network --recover in the drill. It compares the same modeled source and parameters, restores net-alder-test and its expected 10.23.17.9 answer, and prints AFTER: PASS. A format check or another destination cannot confirm the affected path; repeat the original case and compare before/after.\n\nBy the next pilot review, the resolver owner runs a real approved affected-source test with time, private answer and expected response. The change remains held if any is absent or off scope."
   },
   "resourceNote": "Use the stepped diagrams and local lab for a visual walkthrough. No video is assigned because the diagrams and local lab cover the visual examples in this session."
 }

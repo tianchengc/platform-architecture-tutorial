@@ -94,6 +94,7 @@
       "diagramFocus": "Locate staffing, solution design and exception decisions in the diagram.",
       "example": "Alder has redundant access patterns. The principal proposes an enterprise direction and shared proof; the senior leads the pilot for intake; the engineering manager commits operator time. A delegated risk owner decides whether to retain a temporary gap.",
       "explain": "Explain the scope and decision rights for each role with one cross-team example.",
+      "explainAnswer": "The principal proposes the cross-team device baseline and evidence and routes approval to the delegated design authority. The senior owns the intake pilot design and proves compatibility at the branch. The engineering manager commits operator time and supports handover. The delegated risk owner alone can accept a bounded temporary security gap. The agreed authority and acceptance appear in the change and exception records.",
       "references": [
         "roles",
         "delivery"
@@ -159,7 +160,8 @@
       "checklist": [
         "Explain the scope and decision rights for each role with one cross-team example."
       ],
-      "exercise": "Draft a four-row decision table for one proposed device standard. Name who proposes, who implements, who can accept the risk, and which record proves that authority."
+      "exercise": "Draft a four-row decision table for one proposed device standard. Name who proposes, who implements, who can accept the risk, and which record proves that authority.",
+      "exerciseAnswer": "Give each role its own row. The principal proposes the device baseline and records the decision. The senior leads branch implementation and retains test and rollback evidence. The engineering manager records the decision to commit one network operator. The delegated risk owner reviews the temporary gap and signs a dated exception with scope and expiry. Record any locally delegated baseline approver by name or role."
     },
     {
       "id": "1.3.3",
@@ -176,6 +178,7 @@
       "diagramFocus": "Follow the dated evidence from observations to the next investment decision.",
       "example": "Days 1–30: Alder selects intake and measures 10 comparable team requests. Days 31–60: agree approved private resolution and an owning team. Days 61–90: pilot one template, test a denied case, measure comparable readiness time and decide whether to broaden use.",
       "explain": "Describe the first three milestones with an owner and one decision you would delay pending evidence.",
+      "explainAnswer": "By day 30 the intake owner and I measure ten comparable requests from submission to usable private access. By day 60 the network owner agrees the supported resolver path and a denied-access check. By day 90 the platform owner pilots one reversible template and compares the same outcome with the baseline. Expanding deployment waits for representative branch identity, rollback, and a staffed handoff.",
       "references": [
         "discovery",
         "platform"
@@ -241,7 +244,8 @@
       "checklist": [
         "Describe the first three milestones with an owner and one decision you would delay pending evidence."
       ],
-      "exercise": "Choose one service to study in the first month. Write the baseline you need, one reversible change to propose next, and an observation that would make you stop the change."
+      "exercise": "Choose one service to study in the first month. Write the baseline you need, one reversible change to propose next, and an observation that would make you stop the change.",
+      "exerciseAnswer": "Select intake onboarding and measure ten comparable requests from acceptance to verified private resolution and authorised use. Try one branch with an approved template and preserve the old route for rollback. Stop if the branch resolves a public address, the denied persona can read a record, or reversal needs the path being changed. Compare with the same baseline after repair."
     },
     {
       "id": "1.3.4",
@@ -258,6 +262,7 @@
       "diagramFocus": "Use a baseline, supported practice and measured feedback as a learning loop.",
       "example": "Alder’s engineer needs more proof of hybrid troubleshooting and architecture influence. In four weeks they diagram a synthetic path, rehearse two faults, propose two operating choices, and defend a recommendation in front of an operator and reviewer.",
       "explain": "Choose one target capability, work sample, feedback owner, and result that will show improvement.",
+      "explainAnswer": "I need convincing evidence of hybrid troubleshooting. In week one I map a private request and the identity boundary. In weeks two and three I replay a wrong DNS answer and a lost return route, record each discriminator, and rehearse the reversal. In week four the network operator and service architect review the result. I pass when I locate the first missing observation in both cases and improve the written recommendation after feedback.",
       "references": [
         "roles",
         "platform"
@@ -323,7 +328,8 @@
       "checklist": [
         "Choose one target capability, work sample, feedback owner, and result that will show improvement."
       ],
-      "exercise": "Pick one skill that your current evidence cannot establish. Design a 30-minute demonstration, name the reviewer, and define a pass condition you can observe."
+      "exercise": "Pick one skill that your current evidence cannot establish. Design a 30-minute demonstration, name the reviewer, and define a pass condition you can observe.",
+      "exerciseAnswer": "Use a 30-minute reviewed lab with a synthetic branch request. Spend five minutes drawing the path, fifteen locating a wrong resolver answer and a lost return path, and ten comparing mitigations and proving recovery. An operator witnesses the first divergence and the recovery probe. Pass when both root hypotheses respond to the evidence, the safe decision is justified, and the reviewer can reproduce each check."
     }
   ],
   "references": [
@@ -385,6 +391,7 @@
       "Authority matches the kind of decision.",
       "The final milestone has objective evidence and a next investment decision."
     ],
+    "answer": "Use the intake team as solution owner, shared DNS operator as resolver owner, principal to propose the cross-team guideline and the delegated design authority to approve it, engineering manager for allocation and delegated risk owner for exceptions. Resolve pressure for an early cutover by asking the service owner to accept one staffed branch pilot and its stop rule after private resolution, denied access and fallback are rehearsed.\n\nBy day 30, capture ten comparable requests with elapsed readiness and branch identity coverage. By day 60, agree the resolver and policy path, prove denial and assign response. By day 90, compare one bounded pilot on the same measure and decide whether to widen it. Separately rehearse two hybrid faults over four weeks with operator feedback. If on-call cannot support it, reduce to one staffed branch or reschedule. If the initial sample missed a branch identity path, record the omission, replay it and revise the baseline before wider approval.",
     "breakFix": [
       "An engineering team cannot accept more on-call work. Offer a reduced scope or later window.",
       "Find that the baseline missed a branch identity path. Record limits and resample."
@@ -524,6 +531,7 @@
   },
   "teachback": {
     "prompt": "For Alder, explain in 3–5 minutes who can decide shared guidance, solution design, staffing and risk. Outline the 90-day evidence sequence and propose a four-week work sample to improve one competency.",
+    "answer": "For Alder intake, the principal proposes a shared device guideline and takes it to the delegated design authority. The senior owns the solution design and pilot evidence. The engineering manager commits people and on-call capacity. A designated risk owner reviews any bounded exception. If staffing is tight, I would compare one staffed branch with a later wider window and record the affected dates and stop conditions.\n\nIn the first month I would listen to branch operators and establish ten comparable intake-onboarding observations. By day 60 we agree a private resolver path and positive and negative checks with the network owner. By day 90 one template pilot must meet the same readiness measurement, survive a recovery exercise and reach the actual responder. Broader adoption waits on that evidence. My four-week work sample is a diagnosed DNS fault and return-path fault, revised after review by an operator and architecture peer.",
     "criteria": [
       {
         "label": "Accuracy",

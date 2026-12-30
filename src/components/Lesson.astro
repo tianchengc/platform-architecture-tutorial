@@ -25,7 +25,9 @@ const sections = [
   ...(lecture ? [{ id: 'lecture', title: 'Lecture' }] : []),
   { id: 'mechanism', title: 'Mechanism' },
   { id: 'example', title: 'Worked example' },
+  ...(node.exercise ? [{ id: 'exercise', title: 'Apply it' }] : []),
   { id: 'failure', title: 'Failure scenario' },
+  { id: 'sixty-seconds', title: '60-second explanation' },
   { id: 'questions', title: 'Review questions' },
 ];
 ---
@@ -51,7 +53,11 @@ const sections = [
 </div>
 <h2 id="example">Worked example</h2>
 <p>{node.example}</p>
-{node.exercise && <><h2 id="exercise">Apply it</h2><p>{node.exercise}</p></>}
+{node.exercise && <>
+  <h2 id="exercise">Apply it</h2>
+  <p>{node.exercise}</p>
+  <Answer label="Reveal worked answer" answer={node.exerciseAnswer} />
+</>}
 {networkLab && <p class="fw-callout"><a href={siteHref(base, `${networkingSlug}/${networkLab.slug}`)}>{networkLab.title} field lab</a> · {networkLab.minutes} min</p>}
 <h2 id="failure">Failure scenario</h2>
 <p>{node.failure.scenario}</p>
@@ -62,6 +68,7 @@ const sections = [
 </Answer>
 <h2 id="sixty-seconds">Explain this in 60 seconds</h2>
 <p>{node.explain}</p>
+<Answer label="Reveal a 60-second example" answer={node.explainAnswer} />
 <h2 id="questions">Review questions</h2>
 {node.questions.map(({ kind, question, answer }) => <div class="fw-question">
   <p><span class="fw-eyebrow">{kind}</span><br />{question}</p>

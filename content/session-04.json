@@ -236,6 +236,7 @@
         "resolution": "Stop. Find why the action changed, preserve the earlier evidence, and obtain approval for a new proposal in the right scope. Use a canary or a separate recovery plan if replacement is intended."
       },
       "explain": "Explain to an auditor how to trace one release from approved inputs to runtime evidence.",
+      "explainAnswer": "Trace the proposed retention update from the reviewed version and environment inputs to the planned change and recorded reviewer. Tie approval to the test or production scope and the observed state version, then use the protected identity for that scope to run exactly that effect. Retain the execution ID and provider result. After apply, compare the live settings and the receipt of a uniquely identified diagnostic event to the acceptance criteria. Production has its own approval and service evidence.",
       "questions": [
         {
           "kind": "Concept",
@@ -276,7 +277,8 @@
         "plan",
         "what-if"
       ],
-      "exercise": "Use the local release exercise to compare a current approval with a stale plan."
+      "exercise": "Use the local release exercise to compare a current approval with a stale plan.",
+      "exerciseAnswer": "Run node release.mjs ready and stale. Both use revision-a and alder-test. ready matches approved state-218 and prints PASS. stale observes state-219 and prints HOLD because the effects reviewed against state-218 may no longer apply. Generate a fresh preview at the intended scope, inspect it and obtain current approval before running an apply. PASS here does not apply anything."
     },
     {
       "id": "5.3.2",
@@ -336,6 +338,7 @@
         "resolution": "Deploy into a limited test scope and produce a uniquely marked event. Verify receipt at the actual destination and measure the expected delay. Keep the static checks for the different faults they catch."
       },
       "explain": "Explain where to test a malformed input, a destructive plan and a service that does not receive events.",
+      "explainAnswer": "Reject malformed inputs with the module schema and a test before planning. Detect an unexpected replacement or deletion when reviewing the provider plan for the specific object and scope. To detect missing event delivery, deploy into a suitable environment, emit a known event and search for it at the intended destination within the allowed time. That live probe can fail even when the inputs and plan are valid.",
       "questions": [
         {
           "kind": "Concept",
@@ -377,7 +380,8 @@
         "plan",
         "what-if"
       ],
-      "exercise": "Use the approve and verify stages in the local lab to identify tests that do and do not observe runtime behavior."
+      "exercise": "Use the approve and verify stages in the local lab to identify tests that do and do not observe runtime behavior.",
+      "exerciseAnswer": "At approval, read the revision, scope, state version and expected operations, then use the ready, stale or public-access case to check the decision. None contacts a deployed service. At verification after a real apply, emit a uniquely identified Records event, query its expected destination and record its arrival time. A successful lint, plan or simulator PASS never observes that delivery."
     },
     {
       "id": "5.3.3",
@@ -437,6 +441,7 @@
         "resolution": "Check the effective assignment, parameters and exclusions at that scope. Verify which effect applies and observe the result in compliance evidence. Tighten scope or assign a supported rule where necessary."
       },
       "explain": "Explain how organizational policy, pipeline evaluation and provider enforcement cooperate.",
+      "explainAnswer": "Alder’s standard defines the private exposure baseline and who owns an eligible exception. The pipeline checks proposed properties and explains failing changes before approval. Azure Policy denies supported changes at the assignment scope when they violate that baseline, including requests from authorized callers. A separate inventory check finds existing deviations, assigns owners and verifies corrective changes.",
       "questions": [
         {
           "kind": "Concept",
@@ -477,7 +482,8 @@
         "azure-policy",
         "plan"
       ],
-      "exercise": "Run the public-access lab case and explain why plan and provider checks serve different purposes."
+      "exercise": "Run the public-access lab case and explain why plan and provider checks serve different purposes.",
+      "exerciseAnswer": "public-access prints HOLD even though revision-a, state-218 and alder-test match. The rule requires publicAccess to be explicitly false. A pipeline preview catches the proposal before approval and explains the offending property. A supported Azure deny policy enforces the requirement within its assignment scope even for changes bypassing the pipeline. Inventory or audit existing resources and remediate them separately."
     },
     {
       "id": "5.3.4",
@@ -532,12 +538,14 @@
       ],
       "example": "Alder’s public contributor validation does not request an Azure token. Its protected production apply job requests an assertion limited to the approved environment. The deployment identity receives resource-specific writes and no authority to assign roles.",
       "exercise": "Sketch separate validation and production apply jobs. Write which one can request a workload token, the intended issuer, audience and subject conditions, and the Azure actions it may perform. Then change the job’s environment on paper and identify what should refuse the request.",
+      "exerciseAnswer": "Give contributor validation no Azure token permission. Only the protected production job may request an OpenID Connect token. For a synthetic GitHub Actions example, match issuer https://token.actions.githubusercontent.com, audience api://AzureADTokenExchange and subject repo:alder-example/records-iac:environment:production. Exchange it for the scoped deployment identity. Give that identity the specific writes for the production app resources and no permission to assign roles. Changing the job to test changes the subject, so it cannot match the production federation trust. Verify separately that the production job also cannot write to another subscription.",
       "failure": {
         "scenario": "An identity exchange succeeds, but a resource update returns authorization denied.",
         "decision": "Which two decisions should you inspect separately?",
         "resolution": "Inspect whether the accepted identity is the intended principal. Then check its Azure role assignment and effective scope, along with applicable policy and the denied operation. Token exchange alone does not prove authorization."
       },
       "explain": "Trace how a trusted job obtains identity, and explain what prevents it from writing to an unrelated subscription.",
+      "explainAnswer": "An approved job in Alder’s protected production environment requests a short-lived assertion from its CI issuer. The identity provider checks issuer, audience and the exact trusted subject before exchanging it for an Azure token. Azure then checks the token’s identity against role actions at the target resource scope. The federation trust controls which jobs can act as the identity. The role’s scope and actions prevent writes to an unrelated subscription or role assignment.",
       "questions": [
         {
           "kind": "Concept",
@@ -632,12 +640,14 @@
       ],
       "example": "Alder’s private-access profile expected disabled public access. A successful read shows it enabled. The operator correlates the activity record, determines the change was an incident action and opens a scoped review. A failed read on another workspace becomes a separate task instead of zero drift.",
       "exercise": "Use the release lab’s drift and observation-error cases. Record the value observed, the object and scope, or why the observer has no result. Write the next check for each case before deciding whether any configuration needs a change.",
+      "exerciseAnswer": "drift successfully observes 60 days against intended 30 and prints REVIEW for the simulated audit workspace. The fixture lacks a full Azure object ID, so join its owner, resource ID, scope and activity record before deciding whether the longer retention was justified. observation-error prints UNKNOWN because the read failed. Check the intended scope and the observer’s permissions or response before retrying. Record that scope as unobserved until a read succeeds.",
       "failure": {
         "scenario": "A dashboard reports zero differences, but half the subscriptions now deny the read role.",
         "decision": "What should the status say?",
         "resolution": "Mark the affected scope unknown. Record the read error and owner, restore minimum read coverage, and verify a successful comparison before claiming no drift."
       },
       "explain": "Explain how to detect a meaningful deviation and how to report a blind spot.",
+      "explainAnswer": "Compare the reviewed baseline to a successful live read for a stable resource ID and scope. Disabled public access expected but enabled observed is a meaningful deviation. Correlate change history, assess urgency and assign the service owner a review. If the read failed, log the missing scope, reason and owner to restore visibility. Report unknown coverage separately from objects confirmed to match.",
       "questions": [
         {
           "kind": "Concept",
@@ -733,6 +743,7 @@
         "resolution": "Refresh-only reconciles Terraform’s recorded observations. It does not change the desired configuration or authorize the behavior. Decide whether to codify, revert or record an exception and verify the result independently."
       },
       "explain": "Explain why knowing what changed is different from agreeing that it should stay.",
+      "explainAnswer": "The live retention change is an observation. The incident and data owners must decide the intended duration against evidence needs, retention obligations and cost. Codify an authorized long-term setting. Revert a temporary increase after preserving required evidence in an approved protected export. If extra retention must continue temporarily, get a bounded exception with a named closer and expiry. Review the plan and confirm the selected live behavior.",
       "questions": [
         {
           "kind": "Concept",
@@ -828,6 +839,7 @@
         "resolution": "Stop and agree on the surviving owner, mapping and handoff. Confirm other writers are stopped and use a reviewed state transfer or release of ownership, then verify the destination plan."
       },
       "explain": "Describe how you adopt one manually created object without unexpectedly modifying its workload.",
+      "explainAnswer": "Inventory the manually created audit workspace with its Azure resource ID, test or production scope, current settings and accountable owner. Agree which module address owns it, then align the declaration with observed properties. Review an import-only plan that binds the correct workspace without changing service behavior. Verify the binding, a subsequent no-op plan and diagnostic delivery before planning a tag change separately.",
       "questions": [
         {
           "kind": "Concept",
@@ -868,7 +880,8 @@
         "import",
         "plan"
       ],
-      "exercise": "Run the import and import-mismatch scenarios. Describe the significance of any proposed update along with the association."
+      "exercise": "Run the import and import-mismatch scenarios. Describe the significance of any proposed update along with the association.",
+      "exerciseAnswer": "import prints PASS for binding workspace-alpha under the intended test scope and revision without another owner or effect. import-mismatch adds update to the same proposed import and prints HOLD. Inspect what would change and align the initial declarations to the live settings or explicitly exclude unsupported properties from ownership. Rerun until the review shows only adoption, then plan the operational change separately."
     },
     {
       "id": "5.4.4",
@@ -928,6 +941,7 @@
         "resolution": "Report 20 configured out of 24 in inventory and distinguish which have approved ownership, clean or understood previews and operating evidence. Give the other four a named disposition and an owner. A governed claim includes incident and recovery controls."
       },
       "explain": "Present an adoption plan that works if your first preview shows three unexpected replacements.",
+      "explainAnswer": "Stop the first wave when its preview shows three unexpected replacements. For each object compare full resource ID, module address, existing owner and provider behavior with the actual declared defaults. Correct unintended differences and produce an import-only or no-op result where the wave is adoption-only. If any replacement is necessary, take it to a separate authorized change with outage, migration and recovery evidence. Resume with the test workspace and require route, lookup and ownership evidence at each gate before production.",
       "questions": [
         {
           "kind": "Concept",
@@ -970,7 +984,8 @@
         "what-if",
         "plan"
       ],
-      "exercise": "Use the local drift and import cases to propose a wave order and what proof should close each wave."
+      "exercise": "Use the local drift and import cases to propose a wave order and what proof should close each wave.",
+      "exerciseAnswer": "Inventory the 24 objects and their dependencies. Start with import-only adoption of the test log workspace, which closes with the correct binding, no-op plan and a delivered log event. Follow with test private networking after checking DNS and both route directions, then production counterparts in two dependency-ordered, owner-approved waves. Rehearse reversal and require an authorized real lookup and diagnostic evidence before handing each wave back to operations. Triage the 60-versus-30 retention drift independently with its owner. A failed observation remains an open coverage item."
     }
   ],
   "quiz": [
@@ -1140,6 +1155,7 @@
   },
   "teachback": {
     "prompt": "In three to five minutes, explain how Alder brings a portal-created Azure estate into governed infrastructure as code. Sketch one preview-to-apply path and one small import wave. Name the reason an approved plan becomes stale and how identity and policy affect the apply. Choose a response to an emergency retention edit and state what recovery evidence proves the service works.",
+    "answer": "Start with an inventory of Alder’s 24 portal-created objects with scope, owner and runtime dependencies. Take a small wave with the test audit workspace, align declared values to the actual resource and preview an import-only binding. Review its exact ID, state and owner, then verify a no-op plan and a diagnostic event. Adopt the network and production scopes in later waves after DNS, route and reversal checks.\n\nDraw versioned inputs, preview at intended scope, review, protected apply and runtime verification. If state-218 becomes state-219, the old approval is stale even when revision-a matches. Refresh and approve the preview. The protected job gets a short-lived identity scoped to the app and Azure rejects supported properties that violate its assigned policy.\n\nFor an emergency retention change from 30 to 60 days, preserve required evidence and ask the incident and service owners whether the new setting is needed long term. If it was temporary, protect the necessary export and approve a return to 30. Retain authorization, observed scope and the new plan. Recovery is accepted only after a representative authorized lookup returns the expected data within the agreed time and loss limits, and operations can observe a real diagnostic event.",
     "criteria": [
       {
         "label": "Accuracy",
@@ -1223,6 +1239,7 @@
   ],
   "lab": {
     "title": "Review a release, drift event and adoption decision",
+    "answer": "Run ready and stale with node release.mjs. ready is PASS for alder-test, revision-a and state-218. stale is HOLD with observed state-219. public-access is HOLD because the proposed property violates the private baseline. wrong-scope is HOLD because the test identity is used against a production approval. drift is REVIEW from the fixture observation of 60 days versus 30, while observation-error is UNKNOWN because the read failed. import is PASS for binding workspace-alpha only. import-mismatch is HOLD for the extra update. The simulator prints decisions and makes no cloud changes.\n\nIn a copy of cases.json, change ready.observed.stateVersion to state-219 and run node release.mjs ready with the copy path as the second argument. Expect HOLD and a fresh-preview message. Restore state-218 to get PASS. In a real release, compare the approved revision, scope and state identifier with a fresh pre-apply observation, then regenerate and reapprove if any differs. Exercise the authorized service and verify the diagnostic event after applying.",
     "setup": [
       "Download the script and JSON cases into a fresh local folder. Use Node.js 20 or newer.",
       "All workflow, approval, policy and provider inputs are synthetic. The program prints decisions and never writes files or calls Azure."

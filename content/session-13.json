@@ -183,6 +183,7 @@
         "resolution": "A listener can now identify what changed, what was shown, and which uncertainty remains."
       },
       "explain": "In a review, use one clear clause for each move and stop after the lesson unless the reviewer asks to go deeper.",
+      "explainAnswer": "We needed private Record Lookup to work through a forwarding change. The architecture owner chose an East user-workflow gate over app health alone. Delivery implemented it and I reproduced two staged resolver faults. The new gate caught both before promotion, versus none for app health, and added six minutes in each run. A second branch still needs private workflow and on-call validation.",
       "questions": [
         {
           "kind": "Concept",
@@ -223,7 +224,8 @@
         "adr",
         "analysis"
       ],
-      "exercise": "Draft five sentences using the lab evidence. Time the reading and revise for clarity."
+      "exercise": "Draft five sentences using the lab evidence. Time the reading and revise for clarity.",
+      "exerciseAnswer": "East staff needed reliable private lookup during changes. The architecture owner approved a staged workflow gate in addition to app health. I designed and ran the two resolver fault injections and checked the timestamps. The new gate caught 2/2 before promotion versus 0/2 for app health, with six minutes added in each run. I would now verify the same behavior and alert handoff in one other staged branch."
     },
     {
       "id": "0.1.2",
@@ -273,6 +275,7 @@
         "resolution": "The evidence can now be traced to the responsible roles without undercutting the candidate’s real work."
       },
       "explain": "Name who decided, who did the engineering work, who runs it, and the exact part you verified.",
+      "explainAnswer": "The architecture owner approved the East pilot. Delivery built the workflow gate. East operations owns the page and response playbook after an acknowledged staged alert. I designed and reproduced the two staged faults and verified the gate timestamps.",
       "questions": [
         {
           "kind": "Concept",
@@ -313,7 +316,8 @@
         "framework",
         "process"
       ],
-      "exercise": "Rewrite the statement “we built it and it works” with four distinct ownership clauses."
+      "exercise": "Rewrite the statement “we built it and it works” with four distinct ownership clauses.",
+      "exerciseAnswer": "The architecture owner decided to run the East pilot. Delivery implemented the gate. East operations acknowledged the staged alert and owns the response. I designed the two fault injections and verified the detection timestamps. Those roles and observations support the East staging result."
     },
     {
       "id": "0.1.3",
@@ -363,6 +367,7 @@
         "resolution": "Reviewers can take a decision based on the actual sample, while a production plan sets a measured target separately."
       },
       "explain": "Give metric, unit, comparison, time, and scope in one sentence, then state the implication or the next measurement.",
+      "explainAnswer": "In two paired Tuesday East staging fault runs, the app-only gate caught 0/2 injected resolver faults before promotion, versus 2/2 for the workflow gate, which added six minutes in each run. Measure the same behavior, staging delay and responder receipt at another representative branch before projecting impact.",
       "questions": [
         {
           "kind": "Concept",
@@ -403,7 +408,8 @@
         "metrics",
         "analysis"
       ],
-      "exercise": "Correct the deck claim “100% better reliability” using the lab metrics, including an open measurement."
+      "exercise": "Correct the deck claim “100% better reliability” using the lab metrics, including an open measurement.",
+      "exerciseAnswer": "Replace ‘100% better reliability’ with: In the two paired East staging fault injections on Tuesday, the workflow gate detected 2/2 before promotion and the app-only gate detected 0/2. The workflow gate added six minutes in each run. This is a staged detection count rather than a production availability result. Measure production outcome separately after an authorized representative pilot."
     },
     {
       "id": "0.1.4",
@@ -453,6 +459,7 @@
         "resolution": "Stakeholders can approve current scope and see exactly what wider approval depends on."
       },
       "explain": "Say what is observed, what premise you are using for planning, and which evidence would turn the next gap into a verified statement.",
+      "explainAnswer": "Observed: the East staged guard caught both injected faults and the East queue acknowledged one page. Planning premise: the next staged branch can reproduce the same private dependencies. Unknown: its duty operator can receive and act on an alert. Confirm the path with networking and the notification with the receiving operator before approving broader access.",
       "questions": [
         {
           "kind": "Concept",
@@ -493,7 +500,8 @@
         "analysis",
         "metrics"
       ],
-      "exercise": "Make three ledger entries and add one explicit hold for a safety-critical unknown."
+      "exercise": "Make three ledger entries and add one explicit hold for a safety-critical unknown.",
+      "exerciseAnswer": "Known: the time-stamped East record shows 2/2 faults caught before promotion and one acknowledged page. Assumption: networking expects the proposed second branch to exercise equivalent private resolution; compare both controlled DNS and authenticated workflow traces. Unknown: the second branch’s duty operator can acknowledge the notification; operations runs a test on the intended rota by the sign-off meeting. Hold expansion if either the private path or receiver proof remains missing."
     },
     {
       "id": "0.2.1",
@@ -543,6 +551,7 @@
         "resolution": "The review surfaces a case-specific mechanism, and the owner can approve the next pause condition."
       },
       "explain": "Lead with an observation or bounded action, then add the trade-off and evidence only as far as the question requires.",
+      "explainAnswer": "The app-only gate stayed green during each reproduced East private lookup failure; see the matched staging timeline. Approve at most one further staged branch with a healthy control, a confirmed responder and a verified reversal. If it misses a fault or stops healthy traffic, hold and investigate the placement.",
       "questions": [
         {
           "kind": "Concept",
@@ -583,7 +592,8 @@
         "analysis",
         "troubleshooting"
       ],
-      "exercise": "Answer each of the four reviewer questions in two sentences and add an evidence pointer."
+      "exercise": "Answer each of the four reviewer questions in two sentences and add an evidence pointer.",
+      "exerciseAnswer": "What I verified: I reproduced two East resolver faults and checked the promotion timestamps. The paired staging trace shows 2/2 detections for the workflow gate.\n\nWhat changed my view: The app-health check stayed healthy while the private user workflow timed out. Read the app-only result alongside the affected request trace in the same time window.\n\nSmallest next step: Use one approved representative branch in staging, with known reversal and promotion disabled for the trial. The trial plan holds if any private route or rollback prerequisite is unverified.\n\nHow I would measure it: Record pre-promotion fault detection, a healthy private control, responder acknowledgement, reversal and added gate time in the evidence log. If a required check fails, stop before requesting wider approval."
     },
     {
       "id": "0.2.2",
@@ -633,6 +643,7 @@
         "resolution": "The immediate decision has a bounded scope, and the record shows how coverage claims will grow."
       },
       "explain": "Use known scope, open question, evidence plan, and a decision you can support in the meantime.",
+      "explainAnswer": "I verified one acknowledged page for East staging. West’s rota and escalation were not exercised. I’ll ask West operations to send an approved synthetic page to the intended duty shift and attach receipt and response evidence by Friday. I can support the East result while holding wider approval.",
       "questions": [
         {
           "kind": "Concept",
@@ -673,7 +684,8 @@
         "adr",
         "framework"
       ],
-      "exercise": "Practise saying the known, open check, responsible role, and next update in under 30 seconds."
+      "exercise": "Practise saying the known, open check, responsible role, and next update in under 30 seconds.",
+      "exerciseAnswer": "The East staging queue acknowledged one test page. We have no night-shift receipt evidence for West. Ask West operations to run a scheduled synthetic alert, record acknowledgement and escalate if the route fails. I’ll report the result before Friday sign-off; wider operating acceptance stays open until then."
     }
   ],
   "quiz": [
@@ -836,7 +848,8 @@
         "label": "Concrete example",
         "standard": "Give a personal verification detail, role ownership, and a West check with named owner and deadline."
       }
-    ]
+    ],
+    "answer": "I’m asking to stage one more representative branch using the private workflow gate. The reason is scoped: in two paired East fault runs on Tuesday, the app-only gate detected 0/2 injected resolver faults before promotion; the workflow gate detected 2/2. It added six minutes in each run, and the East queue acknowledged one staged alert. This demonstrates behavior in the sampled East staging path; production reliability still needs measurement. The architecture owner approved the pilot, delivery built the gate, East operations confirmed receipt and owns response, and I designed the synthetic injections and verified their timestamps.\n\nFor a second branch I would run a healthy control, inject the agreed fault within staging, record pre-promotion detection, and verify the responder can acknowledge and run the rehearsed reversal. If the private answer differs, detection misses the fault or the page is unacknowledged, hold expansion. On West on-call receipt, I can support the East evidence only. Ask West operations to exercise the correct duty shift and attach acknowledgement and response evidence before Friday sign-off. Keep the release decision with its designated owner."
   },
   "references": [
     {
@@ -927,7 +940,8 @@
     "teardown": [
       "Keep or delete the personal drafts or recording. No external resources were created."
     ],
-    "cost": "Free. Local writing and optional personal rehearsal."
+    "cost": "Free. Local writing and optional personal rehearsal.",
+    "answer": "Five-part answer: East lookup depends on private resolution during rollout. The architecture owner approved adding a workflow gate in East staging. Delivery built it and I designed the fault runs and checked the timestamps. The app-only gate caught 0/2 and the workflow gate caught 2/2 before promotion in paired Tuesday staging runs, with six minutes added in each. Repeat the staged test in one representative branch before requesting expansion. Replace ‘we built it’ with the architecture, delivery, personal verification and operations responsibilities above, and replace ‘100 percent better reliability’ with the observed 0/2-to-2/2 detection comparison.\n\nLedger: Known, the East result and one acknowledged alert. Assumed, the next branch exercises comparable private dependencies; networking will verify the actual path. Unknown, West on-call receipt; the receiving lead will run an authorized synthetic alert on the target shift and attach evidence by Friday. Review challenges: point to the two fault and timestamp checks you performed, explain why green app health did not protect the private workflow, propose one additional staged branch with reversal, and show how detection, healthy control, receipt, reversal and delay would be measured. For the night-shift question, report only observed East receipt and keep wider approval held until the receiving team’s test passes.\n\nA baseline from another branch and week no longer supports a paired comparison. Repeat both gates with the same site, fault, request, and time window. If the East alert was emitted but nobody acknowledged it, keep the detection result and reopen operations acceptance. Assign the receiving owner to correct delivery ownership and retest acknowledgement before closing."
   },
   "resourceNote": "Use the stepped diagrams and local lab for a visual walkthrough. No video is assigned because the diagrams and local lab cover the visual examples in this session."
 }

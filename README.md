@@ -43,6 +43,8 @@ Run `npm run check` to build and validate the site, then `npm run preview` to se
 
 Copy the structure of an existing file in `content/`. Each session lists its lessons in teaching order. Each lesson includes its own mechanism, diagram focus, worked example, failure decision, five review questions, sources and checklist. Use stable curriculum IDs from `content/curriculum.json`. Use the diagram component for text-based flows and provide a readable text equivalent. The site builds session and lesson routes from the JSON.
 
+Write a model response for each 60-second explanation, each Apply it exercise, and each session lab and teach-back. Address the specific evidence and decisions in the prompt so learners can compare their own attempt with a worked answer.
+
 Verify source pages directly and verify each cited video’s identity, duration and excerpt before adding it. Keep case studies synthetic. Put runnable lab files in `public/labs/` and include the run, expected result, break-and-fix, teardown and cost details in the session.
 
 CI checks curriculum coverage, instructional gates, Mermaid syntax and focus steps, media coverage, external references, spelling, generated links, public-tree exclusions, known secret patterns and the production build. Run `npm run check:references` to probe the published curriculum references before a change. The check prints the sources that restrict automated access and have a recorded human-readable verification.

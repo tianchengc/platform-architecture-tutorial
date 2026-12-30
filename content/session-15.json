@@ -122,6 +122,7 @@
       "diagramFocus": "Trace one constraint to a control owner and a retained test result.",
       "example": "Alder’s records owners select an evidence retention requirement for case access. Engineering enables audit events and access restrictions, security checks a synthetic retrieval and denial, and the accountable manager reviews any gap at a dated checkpoint.",
       "explain": "Name an applicable constraint, describe the test and state who can accept remaining risk.",
+      "explainAnswer": "Alder’s records owner identifies an applicable retention requirement for case-access evidence and defines the systems and period in scope. Engineering generates a synthetic access event and attempts retrieval as an authorised auditor and as an ordinary user. Security verifies the event and the denial and records the test. If preservation or access fails, the delegated risk authority decides whether a temporary variance is within policy and records the conditions and expiry.",
       "references": [
         "risk"
       ],
@@ -202,7 +203,9 @@
       "diagramFocus": "Draw the connection from a user step to two distinct infrastructure dependencies.",
       "example": "Alder takes six hours from intake acceptance to downstream availability. The application takes seconds. An export queues until a nightly transfer and one file is rejected silently. Tracking queue time and rejected IDs provides a better investment case than changing the application compute tier.",
       "exercise": "Draw intake approval, queued export, transfer and successful downstream receipt. Mark processing time and waiting time separately. Write which two timestamps and which record identifier you would compare before recommending more compute.",
+      "exerciseAnswer": "Draw approval and durable acceptance → export queue → transfer → acknowledged receipt. Mark approval-to-export and sent-to-accepted as separate waits, then mark active transfer duration. Compare the intake accepted-at and downstream accepted-at timestamps for the same canonical case ID. Check job start and rejected IDs to explain the gap. Six hours elapsed and seconds of compute justify testing a shorter queue window or fixing failed transfers first.",
       "explain": "Map an outcome to steps, dependencies, owners, and one measure that would change the decision.",
+      "explainAnswer": "Branch staff need accepted cases available for downstream review. The intake owner records acceptance, integration owns the export queue and transfer, and reporting verifies receipt using the same case identifier. Compare accepted-to-received elapsed time with active processing. If most of the six hours is spent waiting for the scheduled export or retrying a rejected file, fund queue scheduling and rejection handling first.",
       "references": [
         "delivery",
         "strategy"
@@ -284,6 +287,7 @@
       "diagramFocus": "Identify conflict points before allowing broad shared access.",
       "example": "Alder merges with Briar. Both advertise 10.42.0.0/16 internally. Two attachments services also use distinct directories. Keep paths segmented, identify the exact permitted application exchange, and choose a reviewed application boundary or renumbering wave before extending routing.",
       "explain": "Show one integration dependency, a viable temporary boundary and the evidence that removes it.",
+      "explainAnswer": "Alder and Briar both use 10.42.0.0/16 and their attachment services recognise different identities. Keep routing domains separate and permit one reviewed application exchange between approved identities while the teams resolve addressing and trust. Check a synthetic attachment and a denied identity in the intended direction, including the reply. Retire the temporary path after the migrated application works, old consumers clear, and both operators sign off the replacement.",
       "references": [
         "strategy",
         "risk"
@@ -365,6 +369,7 @@
       "diagramFocus": "Label the entities and owners at each transition stage.",
       "example": "Alder chooses one case identifier and an auditable owner for each case update. During transition, a legacy system maps old IDs to the canonical key and may still read attachments. A roadmap stage retires the mapping only after lookups, exports and retained artifacts validate across all migrated waves.",
       "explain": "Describe current, transition, and target states and an evidence milestone for a data or service boundary.",
+      "explainAnswer": "Today Alder and Briar use different case identifiers. In transition Alder owns updates under a canonical key and the legacy service maps historical IDs for approved reads and exports. The target retains one write authority and a confirmed approved archive. Keep the mapping until representative lookups and exports, including retained consumers, reconcile to the canonical key and both the data owner and operations accept the retirement evidence.",
       "references": [
         "strategy",
         "delivery"
@@ -446,7 +451,9 @@
       "diagramFocus": "Follow feedback from operators back to an engineering investment.",
       "example": "Alder offers an approved intake environment with network and audit defaults. The team owns subscription vending and escalation. The intake developers still own application authorization and acceptance. Review monthly time to first approved deployment and no-override success.",
       "exercise": "Write a first consumer request for Alder’s approved intake environment. Assign an owner for the shared capability, an owner for application authorization, and a time or outcome that proves the handoff is usable. Add one deviation your review path must handle.",
+      "exerciseAnswer": "Request one non-production intake environment for generated records with private access and audit retention. The platform service owner supplies the approved environment and resolver path. The intake team authorises app roles and signs off a permitted and denied read. Measure elapsed time from accepted request to that first usable deployment. A need to import legacy records crosses the trial data boundary and goes to the data and risk owners for an explicit decision.",
       "explain": "State the platform contract, workload team boundary, and one metric connecting the product to consumer outcomes.",
+      "explainAnswer": "Offer an approved intake environment with a versioned request, private networking, audit defaults, capacity bounds, and an escalation route. Platform owns environment provisioning and shared controls. Intake owns application roles, release acceptance, and operations within the app. Track time from an eligible request to the first approved deployment that reaches its dependencies and passes the denied-role check. Review failures or exceptions with both owners each month.",
       "references": [
         "product",
         "landing"
@@ -528,7 +535,9 @@
       "diagramFocus": "Find the shared capability and show where application-level ownership remains.",
       "example": "Alder must leave a facility by June. Its first Azure environment requires controlled private connectivity, centralized logging and a tested workload approval path. It pilots a low-impact app and preserves fallback while site and identity dependencies are mapped.",
       "exercise": "Work backward from Alder’s facility exit date. Identify one dependency that constrains timing, one landing-zone capability it needs and one small test that can prove the dependency. Draw the pilot decision gate and state what evidence would keep the legacy path active.",
+      "exerciseAnswer": "Work back from June to a cutover that requires a proved branch resolver and an approved app identity path. Ask platform for private connectivity and forwarding, then pilot one non-critical workload from an approved branch. Check the private answer, authorised read, denied identity, and recorded application event. Open the next wave only after those checks and fallback pass. Keep the legacy path active if the branch view or identity mapping still fails.",
       "explain": "Describe one cloud adoption driver, a shared platform control, a workload responsibility, and a measurable result.",
+      "explainAnswer": "Alder’s June facility exit sets the planning window. Platform supplies the approved private connectivity and central logging. The workload owner validates one representative branch request, the app’s role decisions, and the return path before cutover. Record end-to-end completion and whether the fallback was rehearsed. Keep the old route available if an identity or facility dependency remains unconfirmed.",
       "references": [
         "landing",
         "strategy",
@@ -666,6 +675,7 @@
       "The bridge resolves one business need without broadly merging the ranges.",
       "The platform service has a named owner and measurable consumer outcome."
     ],
+    "answer": "Draw branch intake → authoritative Alder case key and write store → queued export → downstream acknowledgement. Label the hypothetical audit retention requirement and have security compare an authorised retrieval with a denied ordinary user. Mark the isolated Briar attachment service as a separate routing and identity domain. Allow one monitored, time-bounded app exchange through an approved service identity, with an expiry and a deny test. Agree a private branch-path pilot before June, then a tested retirement decision. Platform owns the approved environment and audit defaults. Intake owns app roles and first successful authorised deployment.\n\nWithout accepted identity trust, the authenticated attachment bridge probe fails, so keep source service and stop rollout. Adding a reporter that reads old IDs keeps the mapping and exchange available until that reporter accepts the canonical identifiers, reconciles output, and signs off. Keep the dated decisions beside the drawing.",
     "breakFix": [
       "Remove approved identity trust and name the bridge check that now blocks a rollout.",
       "Add a reporting client using old IDs and revise retirement criteria."
@@ -823,6 +833,7 @@
   },
   "teachback": {
     "prompt": "In 3–5 minutes, trace a branch intake mandate to a control and evidence. Then draw the earliest usable merger transition, name the authoritative data owner, and explain what the platform team will offer repeatedly.",
+    "answer": "Alder needs intake evidence that an authorised reviewer can retrieve while ordinary access is denied. I would ask the records owner to confirm the requirement and scope. Engineering records an access event for a synthetic case, and security checks retrieval and denial. The delegated risk owner owns any temporary variance.\n\nDuring merger transition, Alder remains authoritative for the canonical case key and writes. Both estates advertise 10.42.0.0/16 and have different attachment identities. Keep them routed separately, with a logged, time-bounded application bridge for one approved attachment flow. Compare the permitted exchange and denied identity and keep reporting mapped until its historical IDs and exports reconcile.\n\nThe platform will offer a repeatable approved environment, private DNS path, audit defaults and support. The intake team retains application roles and acceptance. Measure elapsed request-to-usable deployment and accepted-to-received case time. If the six-hour gap sits in export waiting, test a shorter schedule before buying compute.",
     "criteria": [
       {
         "label": "Accuracy",

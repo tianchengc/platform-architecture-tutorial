@@ -66,6 +66,7 @@ const cardsUrl = 'data:text/tab-separated-values;charset=utf-8,' + encodeURIComp
 <h2 id="teach-back">Teach back in 3–5 minutes</h2>
 <p class="fw-callout">{session.teachback.prompt}</p>
 <DefinitionList entries={session.teachback.criteria.map(({ label, standard }) => ({ term: label, meaning: standard }))} />
+<Answer label="Reveal a model teach-back" answer={session.teachback.answer} />
 <h2 id="references">Watch and read</h2>
 <References references={session.references} resourceNote={session.resourceNote} />
 <StudyNav label="Session navigation"

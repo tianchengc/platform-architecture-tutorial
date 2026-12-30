@@ -1,10 +1,20 @@
 ---
 interface Props {
   label?: string;
+  answer?: string;
 }
-const { label = 'Reveal model answer' } = Astro.props;
+const { label = 'Reveal model answer', answer } = Astro.props;
 ---
 <details>
   <summary>{label}</summary>
-  <div data-pagefind-ignore><slot /></div>
+  <div data-pagefind-ignore>
+    {answer?.split('\n\n').map((paragraph) => <p class="model-answer-text">{paragraph}</p>)}
+    <slot />
+  </div>
 </details>
+
+<style>
+  .model-answer-text {
+    white-space: pre-line;
+  }
+</style>
