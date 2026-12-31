@@ -10,6 +10,37 @@ import { networkLabs, networkingSlug } from '../../../lib/networking.mjs';
 import { lessonSlug, siteHref } from '../../../lib/routes.mjs';
 import Answer from '../../../components/Answer.astro';
 
+export const branchDesign = {
+  title: 'Branch to private Records service',
+  alt: 'The staff laptop enters through the branch access switch and gateway. ExpressRoute is primary and the site-to-site VPN is the fallback. Both paths reach the private endpoint through the hub firewall. Replies traverse the same firewall and the selected gateway to return to the staff subnet.',
+  mermaid: `flowchart TB
+    Laptop["Staff laptop<br/>10.64.10.23"] <--> Staff["Access switch<br/>Staff admission"]
+    Staff <--> Edge["Branch gateway and WAN edge"]
+    Edge <-->|"Primary"| ER["ExpressRoute<br/>Azure ExpressRoute gateway"]
+    Edge <-->|"Fallback"| VPN["Site-to-site VPN<br/>Azure VPN gateway"]
+    ER <--> Firewall["Hub firewall<br/>Stateful inspection"]
+    VPN <--> Firewall
+    Firewall <--> Records["Records private endpoint<br/>10.80.20.14"]`,
+  steps: [
+    { title: 'Trace a request over the primary path', detail: 'Read down from the laptop to the access switch and branch edge. From there, follow ExpressRoute and its Azure gateway through the hub firewall to the private endpoint.', focusNodes: ['Laptop', 'Staff', 'Edge', 'ER', 'Firewall', 'Records'] },
+    { title: 'Rehearse loss of the primary route', detail: 'Verify that a fresh request uses both VPN endpoints and crosses the firewall. Trace the reply back up through the firewall and the selected VPN route to staff subnet 10.64.10.0/24.', focusNodes: ['Records', 'Firewall', 'VPN', 'Edge', 'Staff', 'Laptop'] },
+  ],
+};
+
+export const branchEvidence = {
+  caption: 'Evidence for one branch HTTPS transaction',
+  columns: ['Boundary', 'Observation to keep'],
+  rows: [
+    ['Laptop and access switch', 'Staff admission verdict for this port and the assigned staff network.'],
+    ['Branch resolver', 'The normal Records name resolves to 10.80.20.14 from this branch.'],
+    ['Branch gateway and WAN edge', 'The selected route to the service points at the intended transport.'],
+    ['ExpressRoute and its Azure gateway', 'Before withdrawal, the primary path carries both required prefixes.'],
+    ['VPN and its Azure gateway', 'After withdrawal, both sides select the VPN for the relevant prefixes.'],
+    ['Hub firewall', 'The same connection is observed in both directions with the intended policy and state.'],
+    ['Records endpoint and app', 'The authorized HTTPS request succeeds with the expected TLS hostname. The same path returns an authorization denial for the unauthorized identity.'],
+  ],
+};
+
 Start here if you can design the application but want more confidence tracing the network underneath it. Use one lab at a time. Draw the path, predict the evidence at the next boundary, then compare your reasoning with the worked answer.
 
 <dl>
@@ -31,11 +62,10 @@ The <a href={siteHref(import.meta.env.BASE_URL, lessonSlug('3.5.1'))}>campus-to-
 
 Sketch one proposed branch connection to a private service. Label the primary and fallback paths, access and inspection boundaries, forward and return routes, and one supported observation per hop. Then choose one failure to rehearse and name the measurement that would justify accepting the design. Use synthetic addresses, hostnames, traffic, and costs.
 
-<Answer label="Reveal an example branch design">
+<Answer label="Reveal an example branch design" diagram={branchDesign} table={branchEvidence}>
 
-- **Access and DNS.** Use the synthetic addresses from the Azure field lab. A managed laptop at `10.64.10.23` joins the staff network. Verify its approved access session and gateway. Query the configured branch resolver for `records.alder.example` and check that it returns `10.80.20.14` through the intended private DNS path.
-- **Forward path.** The primary path is branch edge → ExpressRoute private peering → Azure ExpressRoute gateway → hub firewall → private endpoint at `10.80.20.14`. The fallback replaces the transport and cloud gateway with a site-to-site VPN and Azure VPN gateway. Verify the selected next hop at each routing boundary and correlate the allowed connection in the firewall log. At the private service, verify the expected TLS hostname and authorized application response. [Azure guidance for coexisting gateways](https://learn.microsoft.com/en-us/azure/vpn-gateway/design#site-to-site-and-expressroute-coexisting-connections)
-- **Return path.** For staff prefix `10.64.10.0/24`, the reply goes from the private endpoint side through the same hub firewall, then uses the selected ExpressRoute or VPN gateway to reach the branch edge and laptop. Verify the effective next hop and matching firewall evidence. Test denial for an unauthorized identity separately at the application.
-- **Recovery trial.** Withdraw the primary route in the synthetic rehearsal. Confirm the branch and Azure select their backup routes, then measure how long a new authorized HTTPS transaction takes to succeed. Accept the design when the workflow recovers within its agreed 60-second target, both directions still pass through the firewall, and the unauthorized request is denied.
+Use the Azure field lab’s synthetic addresses and the name `records.alder.example`. The forward route targets the private service. The return route targets the staff prefix `10.64.10.0/24` through the same stateful inspection boundary. ExpressRoute and the VPN have separate Azure gateways in this design. [Azure guidance for coexisting gateways](https://learn.microsoft.com/en-us/azure/vpn-gateway/design#site-to-site-and-expressroute-coexisting-connections)
+
+Withdraw the primary route and time a fresh authorized request. The synthetic acceptance target is recovery within 60 seconds with inspection in both directions and the expected unauthorized denial. For a cost discussion, model the primary circuit at 900 units per month and the independently provisioned fallback at another 250. These are scenario assumptions.
 
 </Answer>

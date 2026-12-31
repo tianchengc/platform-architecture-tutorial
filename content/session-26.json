@@ -196,7 +196,32 @@
       ],
       "exercise": "Put restoration, root-cause review and permanent repair on one timeline. Assign an owner and observable completion to each decision.",
       "exerciseAnswer": "At detection, the incident lead scopes the 87% success result and coordinates restoration. The delegated emergency change approver authorizes the scoped rollback; the incident lead verifies the same customer probes return within the agreed threshold. The problem owner investigates the dependency credential and confirms the cause with matching evidence. The change owner tests renewal and alerting with an injected expiry before a controlled rollout.",
-      "explainAnswer": "Incident management restores login and confirms it from the customer observer. An authorized emergency change records and controls rollback. The problem owner checks whether the dependency credential caused the failure and how to prevent recurrence. Service-level management compares the observed impact and recovery with the agreed user-visible objectives."
+      "explainAnswer": "Incident management restores login and confirms it from the customer observer. An authorized emergency change records and controls rollback. The problem owner checks whether the dependency credential caused the failure and how to prevent recurrence. Service-level management compares the observed impact and recovery with the agreed user-visible objectives.",
+      "exerciseDiagram": {
+        "title": "Restore first and verify the durable fix separately",
+        "alt": "The on-call lead records 87% login success, an emergency approver authorizes rollback, and the same customer probe verifies recovery. Problem ownership and a staged permanent change continue after restoration.",
+        "mermaid": "flowchart TB\nImpact[\"Incident lead: Degraded sign-in<br/>87% success from customer observer\"] --> Rollback[\"Emergency change approver<br/>Authorizes scoped connector rollback\"]\n    Rollback --> Recovery[\"Incident lead: Restore<br/>Same probe meets agreed threshold and window\"]\n    Recovery --> Problem[\"Problem owner: Explain recurrence<br/>Correlate credential expiry with failure\"]\n    Problem --> Repair[\"Change owner: Stage durable repair<br/>Expiry, renewal and alert tests pass\"]\n    Repair --> Review[\"Service owner: Review<br/>Compare sustained customer outcome and impact\"]",
+        "steps": [
+          {
+            "title": "Establish service restoration",
+            "detail": "The lead records impact and chooses the safest approved rollback. The same customer observer needs a sustained measured recovery before restoration is accepted.",
+            "focusNodes": [
+              "Impact",
+              "Rollback",
+              "Recovery"
+            ]
+          },
+          {
+            "title": "Prove or reject the durable repair",
+            "detail": "Treat credential expiry as a hypothesis until corroborated. Verify renewal and alert behavior before staged change, then review customer outcomes again.",
+            "focusNodes": [
+              "Problem",
+              "Repair",
+              "Review"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "7.3.6",
@@ -362,7 +387,32 @@
     "teardown": [
       "Keep the mock packet and decisions locally. No real change or support case was executed."
     ],
-    "answer": "Record the connector change, first 87% customer observation, affected scope, delegated emergency rollback decision and time of recovery. Replay the same observed login journey after rollback and require a sustained result within the approved threshold. Track the suspected credential issue separately. The problem owner corroborates it with auth logs and timing, and the change owner rehearses expiry, rotation and alert delivery before a staged fix.\n\nFor the export alert, the receiving operator locates the runbook, correlates an approved synthetic request ID and prepares provider escalation with resource scope, timestamps and expected versus observed behavior. They identify the local restore or replay fallback. If approved log access is missing, route diagnosis through the current authorized responder, hold on-call acceptance, grant narrowly scoped access through the approved process, and rerun the drill independently."
+    "answer": "For the first tabletop, record the new connector, the first 87% login result from the approved customer observer, and the affected scope. Ask the delegated emergency change approver for a scoped reversal. The incident lead records recovery only when the same observed login journey meets the agreed threshold for its acceptance window. The problem owner compares the suspected credential expiry to authentication and change evidence. The change owner stages expiry, rotation, alert delivery and healthy login checks before rolling out a permanent repair.\n\nFor the managed export, the receiving operator acknowledges the test alert, locates the runbook, and correlates the synthetic request. A mock provider packet can read: ALDER-EXPORT-04, 14:06 UTC, test export worker and managed database, expected completed export, observed authentication failure, approved correlation ID, provider status checked, next update due 14:30 UTC, current service owner as contact. Use synthetic metadata only. Record provider acknowledgement separately from customer recovery. The receiving operator identifies the approved local restore or replay and verifies that its output is usable.\n\nIf approved access is missing, the current authorised responder performs diagnosis and the service owner holds on-call acceptance. An identity owner grants narrowly scoped access through the approved process. The receiving operator reruns alert, diagnosis, escalation and fallback without the builder performing their work.",
+    "answerDiagram": {
+      "title": "Restore first and verify the durable fix separately",
+      "alt": "The on-call lead records 87% login success, an emergency approver authorizes rollback, and the same customer probe verifies recovery. Problem ownership and a staged permanent change continue after restoration.",
+      "mermaid": "flowchart TB\nImpact[\"Incident lead: Degraded sign-in<br/>87% success from customer observer\"] --> Rollback[\"Emergency change approver<br/>Authorizes scoped connector rollback\"]\n    Rollback --> Recovery[\"Incident lead: Restore<br/>Same probe meets agreed threshold and window\"]\n    Recovery --> Problem[\"Problem owner: Explain recurrence<br/>Correlate credential expiry with failure\"]\n    Problem --> Repair[\"Change owner: Stage durable repair<br/>Expiry, renewal and alert tests pass\"]\n    Repair --> Review[\"Service owner: Review<br/>Compare sustained customer outcome and impact\"]",
+      "steps": [
+        {
+          "title": "Establish service restoration",
+          "detail": "The lead records impact and chooses the safest approved rollback. The same customer observer needs a sustained measured recovery before restoration is accepted.",
+          "focusNodes": [
+            "Impact",
+            "Rollback",
+            "Recovery"
+          ]
+        },
+        {
+          "title": "Prove or reject the durable repair",
+          "detail": "Treat credential expiry as a hypothesis until corroborated. Verify renewal and alert behavior before staged change, then review customer outcomes again.",
+          "focusNodes": [
+            "Problem",
+            "Repair",
+            "Review"
+          ]
+        }
+      ]
+    }
   },
   "quiz": [
     {
@@ -529,6 +579,6 @@
         "standard": "State a specific operational test and give the result needed for acceptance."
       }
     ],
-    "answer": "The incident lead uses the 87% result from the approved customer observer to establish degraded login. A delegated approver authorizes the smallest reversible connector rollback. We retest the same customer journey and compare it with the agreed service threshold over the acceptance window. The suspected credential fault goes to problem management, and any permanent rotation or alerting change gets its own owner and verification.\n\nFor the managed export service I would ask the new operator to demonstrate receipt and acknowledgement of a test alert, approved diagnostic access, a workable provider escalation, and a known local restore or replay option. I would record scope, responder, restoration authority and proof. If diagnostics or recovery authority are missing, the current operator retains ownership until the new team repeats a successful drill."
+    "answer": "Incident management scopes the 87% customer sign-in result and assigns the immediate response. Change enablement controls the scoped connector rollback under delegated emergency authority. Verify the same customer journey against the agreed threshold and acceptance window before declaring restored service. Problem management owns the credential hypothesis and evidence. The permanent rotation or alerting change has its own test and rollout. Service-level management reviews eligible login successes, the impact window, and sustained recovery against the customer objective.\n\nFor the managed export, the new operator must independently acknowledge a test alert, open the runbook, retrieve permitted diagnostics and prepare a synthetic provider escalation. The provider handles its contracted dependency. The service owner still owns workload identity, user communication, recovery authority and a tested restore or replay. Accept the handover only when the receiving team can produce an intact export and demonstrate the necessary access and alert path. Otherwise keep the current owner and repeat the failed portion after remediation."
   }
 }

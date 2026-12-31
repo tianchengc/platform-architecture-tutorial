@@ -13,6 +13,36 @@ const positiveNumber = (value) => Number.isFinite(value) && value > 0;
 const listOfRecords = (value) => Array.isArray(value) && value.every((item) =>
   item && typeof item === 'object' && !Array.isArray(item));
 const fields = (record, keys, where) => keys.forEach((key) => requireCheck(nonempty(record?.[key]), `${where} requires ${key}`));
+
+function checkDiagram(diagram, label) {
+  fields(diagram, ['title', 'alt', 'mermaid'], label);
+  const steps = diagram?.steps;
+  const validSteps = listOfRecords(steps);
+  requireCheck(validSteps && steps.length >= 2, `${label} needs at least two steps.`);
+  if (!validSteps) return;
+  const highlighted = steps.some((step) => step.focusNodes !== undefined);
+  for (const step of steps) {
+    fields(step, ['title', 'detail'], label);
+    if (highlighted) {
+      requireCheck(textList(step.focusNodes) && distinctText(step.focusNodes), `${label} step "${step.title}" needs distinct focus node IDs.`);
+    }
+  }
+}
+
+function checkAnswerArtifacts(diagram, table, label) {
+  if (diagram !== undefined) checkDiagram(diagram, `${label} diagram`);
+  if (table === undefined) return;
+  fields(table, ['caption'], `${label} table`);
+  const { columns, rows, rowHeaders } = table ?? {};
+  const validColumns = textList(columns, 2) && distinctText(columns);
+  requireCheck(validColumns, `${label} table needs at least two distinct column headings.`);
+  requireCheck(validColumns && Array.isArray(rows) && rows.length > 0
+    && rows.every((row) => textList(row, columns.length) && row.length === columns.length),
+  `${label} table needs nonempty rows matching the column count.`);
+  requireCheck(rowHeaders === undefined || typeof rowHeaders === 'boolean',
+    `${label} table rowHeaders must be a boolean when set.`);
+}
+
 requireCheck(curriculum.categories.length === 12 && leaves.length === 173 && byId.size === 173, 'Curriculum must have 12 categories and 173 unique leaves.');
 const manifestFiles = fs.readdirSync('content').filter((file) => /^session-\d+\.json$/.test(file)).sort();
 const uniqueCoverage = new Set();
@@ -41,17 +71,10 @@ for (const file of manifestFiles) {
   requireCheck(diagrams.length >= 2 && diagrams.length <= 4, `${file} needs 2–4 session diagrams.`);
   const diagramIds = new Set();
   for (const diagram of diagrams) {
-    fields(diagram, ['id', 'title', 'alt', 'mermaid'], file);
-    requireCheck(!diagramIds.has(diagram.id) && listOfRecords(diagram.steps) && diagram.steps.length >= 2, `${file} diagram needs a unique ID and at least two steps.`);
+    fields(diagram, ['id'], file);
+    requireCheck(!diagramIds.has(diagram.id), `${file} diagram needs a unique ID.`);
     diagramIds.add(diagram.id);
-    if (!listOfRecords(diagram.steps)) continue;
-    const highlighted = diagram.steps.some((step) => step.focusNodes !== undefined);
-    for (const step of diagram.steps) {
-      fields(step, ['title', 'detail'], diagram.id);
-      if (highlighted) {
-        requireCheck(textList(step.focusNodes) && distinctText(step.focusNodes), `${diagram.id} step "${step.title}" needs distinct focus node IDs.`);
-      }
-    }
+    checkDiagram(diagram, `${file} diagram "${diagram.id}"`);
   }
   const referenceIds = new Set();
   for (const reference of references) {
@@ -73,8 +96,14 @@ for (const file of manifestFiles) {
     requireCheck(byId.has(node.id) && !uniqueCoverage.has(node.id), `${file} has unknown or duplicate lesson ${node.id}.`);
     uniqueCoverage.add(node.id);
     fields(node, ['title', 'description', 'why', 'mechanism', 'example', 'explain', 'explainAnswer', 'diagramFocus'], node.id);
-    if (node.exercise !== undefined || node.exerciseAnswer !== undefined) {
+    if ([node.exercise, node.exerciseAnswer, node.exerciseDiagram, node.exerciseAnswerTable].some((value) => value !== undefined)) {
       fields(node, ['exercise', 'exerciseAnswer'], node.id);
+    }
+    checkAnswerArtifacts(node.exerciseDiagram, node.exerciseAnswerTable, `${node.id} worked exercise`);
+    if (node.explainDiagram === 'exercise') {
+      requireCheck(!!node.exerciseDiagram, `${node.id} short explanation points to a missing exercise diagram.`);
+    } else if (node.explainDiagram !== 'lesson') {
+      checkAnswerArtifacts(node.explainDiagram, undefined, `${node.id} short explanation`);
     }
     requireCheck(textList(node.tldr) && node.tldr.length === 3, `${node.id} needs three TL;DR sentences.`);
     requireCheck(listOfRecords(node.concepts) && node.concepts.length > 0 && node.concepts.every((entry) => nonempty(entry.term) && nonempty(entry.meaning)), `${node.id} needs concept definitions.`);
@@ -82,10 +111,14 @@ for (const file of manifestFiles) {
     requireCheck(diagramIds.has(node.diagram) && validTradeoffs, `${node.id} needs a diagram and decision table.`);
     if (validTradeoffs) for (const choice of node.tradeoffs) fields(choice, ['option', 'benefit', 'cost', 'when'], node.id);
     fields(node.failure, ['scenario', 'decision', 'resolution'], node.id);
+    if (node.failure?.answer !== undefined) fields(node.failure, ['answer'], node.id);
     const validQuestions = listOfRecords(node.questions);
     const kinds = validQuestions && node.questions.map(({ kind }) => kind).sort().join(',');
     requireCheck(kinds === 'Concept,Concept,Design,Scenario,Scenario', `${node.id} needs 2 concept, 2 scenario, and 1 design question.`);
-    if (validQuestions) for (const question of node.questions) fields(question, ['question', 'answer'], node.id);
+    if (validQuestions) for (const question of node.questions) {
+      fields(question, ['question', 'answer'], node.id);
+      if (question.modelAnswer !== undefined) fields(question, ['modelAnswer'], node.id);
+    }
     requireCheck(positiveNumber(node.readingMinutes) && textList(node.prerequisites, 0) && textList(node.checklist), `${node.id} needs timing, prerequisites and checklist.`);
     requireCheck(textList(node.references) && distinctText(node.references) && node.references.every((id) => referenceIds.has(id)), `${node.id} needs distinct valid sources.`);
     if (byId.get(node.id)?.tags.includes('A')) requireCheck(nonempty(node.exercise) || !!lab, `${node.id} needs hands-on practice.`);
@@ -105,9 +138,11 @@ for (const file of manifestFiles) {
   requireCheck(words >= 1100, `${file} audio script looks too short even with recall pauses.`);
   requireCheck(nonempty(teachback.prompt) && teachback.criteria?.length === 4, `${file} needs the 3–5 minute teach-back and four criteria.`);
   fields(teachback, ['answer'], file);
+  checkAnswerArtifacts(teachback.answerDiagram, teachback.answerTable, `${file} teach-back`);
   for (const criterion of teachback.criteria) fields(criterion, ['label', 'standard'], file);
   if (lab) {
     fields(lab, ['title', 'cost', 'answer'], file);
+    checkAnswerArtifacts(lab.answerDiagram, lab.answerTable, `${file} lab`);
     for (const key of ['setup', 'steps', 'expected', 'breakFix', 'teardown']) {
       requireCheck(textList(lab[key]), `${file} lab needs ${key}.`);
     }

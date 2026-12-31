@@ -161,7 +161,37 @@
         "Explain the scope and decision rights for each role with one cross-team example."
       ],
       "exercise": "Draft a four-row decision table for one proposed device standard. Name who proposes, who implements, who can accept the risk, and which record proves that authority.",
-      "exerciseAnswer": "Give each role its own row. The principal proposes the device baseline and records the decision. The senior leads branch implementation and retains test and rollback evidence. The engineering manager records the decision to commit one network operator. The delegated risk owner reviews the temporary gap and signs a dated exception with scope and expiry. Record any locally delegated baseline approver by name or role."
+      "exerciseAnswer": "The principal proposes changes to the baseline. The delegated design authority signs adoption in the decision register. Authority for a specific pilot, staffing and residual risk follows the distinct records below.",
+      "exerciseAnswerTable": {
+        "caption": "Decision rights for Alder’s proposed access-device standard",
+        "columns": [
+          "Role",
+          "Decision or work",
+          "Evidence of authority"
+        ],
+        "rows": [
+          [
+            "Principal architect",
+            "Proposes the shared device baseline and comparative evidence. Seeks formal approval from the design authority.",
+            "Design authority charter and named proposal in the decision record."
+          ],
+          [
+            "Senior / solution architect",
+            "Leads the one-branch implementation, evidence and rollback under the service owner’s approved plan.",
+            "Pilot work order names the implementer, approved site and stop condition."
+          ],
+          [
+            "Engineering manager",
+            "Commits one network operator and defines on-call capacity for the pilot window.",
+            "Named staffing commitment and approved rota."
+          ],
+          [
+            "Delegated risk owner",
+            "Accepts an eligible, time-bounded deviation after checking its residual risk.",
+            "Delegation reference and signed exception with scope, safeguards and expiry."
+          ]
+        ]
+      }
     },
     {
       "id": "1.3.3",
@@ -294,7 +324,8 @@
       "failure": {
         "scenario": "The engineer finishes an architecture certification and adds it to a career plan. No applied work changes.",
         "decision": "What completes the demonstration?",
-        "resolution": "Add a relevant design or operations task with a reviewer, pass criteria, feedback and an improvement iteration."
+        "resolution": "Add a relevant design or operations task with a reviewer, pass criteria, feedback and an improvement iteration.",
+        "answer": "Use the certification to identify the next gap. For example, run the 30-minute branch fault demonstration with the network operator as reviewer. Pass when the learner identifies wrong DNS versus a failed return hop from matched observations and documents a repeatable safe correction. Review the artifact, correct the weakest step, then rerun the exercise against a different synthetic branch."
       },
       "questions": [
         {
@@ -329,7 +360,7 @@
         "Choose one target capability, work sample, feedback owner, and result that will show improvement."
       ],
       "exercise": "Pick one skill that your current evidence cannot establish. Design a 30-minute demonstration, name the reviewer, and define a pass condition you can observe.",
-      "exerciseAnswer": "Use a 30-minute reviewed lab with a synthetic branch request. Spend five minutes drawing the path, fifteen locating a wrong resolver answer and a lost return path, and ten comparing mitigations and proving recovery. An operator witnesses the first divergence and the recovery probe. Pass when both root hypotheses respond to the evidence, the safe decision is justified, and the reviewer can reproduce each check."
+      "exerciseAnswer": "Gap: I can draw the healthy path, and my existing evidence does not show that I can distinguish wrong DNS from a missing return route. Give me two synthetic faults. In five minutes I draw the baseline, in fifteen I choose and record the first discriminating observation for each fault, and in ten I defend one reversible correction and repeat the same authorized lookup. The branch network operator reviews. Pass if I identify each first failing boundary using the right observation, preserve the denied-role check, and produce a reproducible before/after result."
     }
   ],
   "references": [
@@ -391,7 +422,7 @@
       "Authority matches the kind of decision.",
       "The final milestone has objective evidence and a next investment decision."
     ],
-    "answer": "Use the intake team as solution owner, shared DNS operator as resolver owner, principal to propose the cross-team guideline and the delegated design authority to approve it, engineering manager for allocation and delegated risk owner for exceptions. Resolve pressure for an early cutover by asking the service owner to accept one staffed branch pilot and its stop rule after private resolution, denied access and fallback are rehearsed.\n\nBy day 30, capture ten comparable requests with elapsed readiness and branch identity coverage. By day 60, agree the resolver and policy path, prove denial and assign response. By day 90, compare one bounded pilot on the same measure and decide whether to widen it. Separately rehearse two hybrid faults over four weeks with operator feedback. If on-call cannot support it, reduce to one staffed branch or reschedule. If the initial sample missed a branch identity path, record the omission, replay it and revise the baseline before wider approval.",
+    "answer": "The intake service owner needs an earlier pilot. The shared DNS operator cannot staff the proposed window. The principal proposes a common resolver guard, the delegated design authority decides shared guidance, the intake architect owns the solution and its fallback, the engineering manager commits operator capacity, and a delegated risk owner decides eligible exceptions. The intake service owner may approve one staffed branch only after a permitted request, denied test role and independent reversal pass. A smaller staffed site or a later window preserves support capacity.\n\nDay 30: baseline ten comparable requests, measured from approved intake to first verified private lookup. For example, median 48 minutes across ten synthetic requests. Day 60: agree the shared resolver guard, expected address, permitted and denied probes, receiving role and tested fallback. Day 90: use the same measurement and eligibility for ten synthetic requests in the bounded pilot. An illustrative median of 32 minutes with both access probes and the matched recovery rehearsal passing supports reviewing a next wave. Keep broader production approval separate.\n\nOver four weeks, document one resolver fault and one lost return path, rehearse both with the on-call operator and attach the timestamped observations. If the baseline missed branch identity, state that limit, include that path in both comparator and pilot, and rerun before claiming a benefit.",
     "breakFix": [
       "An engineering team cannot accept more on-call work. Offer a reduced scope or later window.",
       "Find that the baseline missed a branch identity path. Record limits and resample."

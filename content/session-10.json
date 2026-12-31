@@ -132,7 +132,7 @@
         "commercial"
       ],
       "exercise": "Take “service must be resilient” and write a clause with a tested failure domain, representative load, 15-minute RTO, five-minute RPO, pass evidence and acceptance owner. Exchange the clause with a peer and ask them to locate every measurement point.",
-      "exerciseAnswer": "At 200 representative synthetic requests per second, remove one named application site and keep the test load running. RTO passes if the qualifying five-bin run of at least 99.9% eligible success begins within 15 minutes. RPO passes only if every acknowledged write older than five minutes at the fault is recovered. The service owner witnesses a shared clock, request counts per bin and timestamped committed-ID reconciliation, then signs an independent result.",
+      "exerciseAnswer": "At 200 representative synthetic requests per second, remove one named application site and keep the test load running. RTO passes if the qualifying five-bin run of at least 99.9% eligible success begins within 15 minutes. RPO passes only if every acknowledged write older than five minutes at the fault is recovered. The service owner witnesses a shared clock, request counts per bin and timestamped committed-ID reconciliation, then signs an independent result. Have the peer point to the fault-injection record for the clock start, the load generator for the denominator, the customer probe for qualifying bins and the acknowledged-ID comparison for loss.",
       "concepts": [
         {
           "term": "RFP",
@@ -274,7 +274,8 @@
         {
           "kind": "Design",
           "question": "Draft two weighted discriminators for eligible suppliers.",
-          "answer": "Use measured restore performance and verified exit effort, define scoring bands and state evidence required before opening comparisons."
+          "answer": "Use measured restore performance and verified exit effort, define scoring bands and state evidence required before opening comparisons.",
+          "modelAnswer": "Apply these only after mandatory recovery and portability gates pass. Give recovery performance 60% of the score. Use the same fault, representative load and verified write reconciliation. Award 5 points if qualifying recovery starts within 10 minutes, 3 if it starts after 10 and by 13, or 1 if it starts after 13 and by 15. Give exit effort 40%. Time the receiving operator through a clean, usable export and re-import with verified identities and record IDs. Award 5 points for at most four operator-hours, 3 for more than four and up to eight, or 1 for a verified result taking more than eight. An unverified result receives no score pending evidence. Multiply each verified score by its weight and sum the two. Publish the bands and observe both tests before ranking."
         }
       ],
       "readingMinutes": 4,
@@ -964,7 +965,36 @@
     "teardown": [
       "Retain the clause, measurements and your decision rationale in your own notes. No resources were created."
     ],
-    "answer": "At 200 representative requests per second withdraw a named application site. The service owner accepts only if five consecutive one-minute bins with at least 99.9% eligible success start by minute 15 and all writes acknowledged more than five minutes before the fault appear in the recovered set. Retain generator and probe logs, clock evidence and a write-ID comparison.\n\nSupplier A’s minute-13 bin is 99.80% and fails. Minutes 14 through 18 are five qualifying bins and the write check passes, so A meets both gates. B meets the time gate with the run starting at minute 10 but loses a write acknowledged seven minutes before failure, outside the five-minute allowance. Do not accept B on RTO alone. Rounding 99.80% to 100% before comparison falsely moves A’s qualifying start to minute 13 and can change decisions near the deadline.\n\n$600/50,000 is $0.012 and $500/30,000 is about $0.0167. Counting 4,000 retries misstates B’s denominator and yields about $0.0147, understating cost per useful result. Investigate demand, reliable completion and fixed costs before changing the standby. Require the same recovery and customer experience tests in any optimization pilot."
+    "answer": "At 200 representative requests per second withdraw a named application site. The service owner accepts only if five consecutive one-minute bins with at least 99.9% eligible success start by minute 15 and all writes acknowledged more than five minutes before the fault appear in the recovered set. Retain generator and probe logs, clock evidence and a write-ID comparison.\n\nSupplier A’s minute-13 bin is 99.80% and fails. Minutes 14 through 18 are five qualifying bins and the write check passes, so A meets both gates. B meets the time gate with the run starting at minute 10 but loses a write acknowledged seven minutes before failure, outside the five-minute allowance. Do not accept B on RTO alone. Rounding 99.80% to 100% before comparison falsely moves A’s qualifying start to minute 13 and can change decisions near the deadline.\n\n$600/50,000 is $0.012 and $500/30,000 is about $0.0167. Counting 4,000 retries misstates B’s denominator and yields about $0.0147, understating cost per useful result. Investigate demand, reliable completion and fixed costs before changing the standby. Require the same recovery and customer experience tests in any optimization pilot.",
+    "answerTable": {
+      "caption": "Compare the recovery outcome and useful cost in one working note",
+      "columns": [
+        "Evidence",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Scope: 200 representative requests per second. Require five one-minute bins at 99.9% starting by minute 15 and recover all writes acknowledged more than five minutes before loss.",
+          "The service owner accepts on customer probes and reconciled write IDs. Retain the same gate for both suppliers."
+        ],
+        [
+          "Supplier A fails minute 13 at 99.80%. Five qualifying bins run from minute 14 through 18 and the write check passes.",
+          "A meets time and data gates. Keep the 99.80% bin unrounded to avoid moving the qualifying start."
+        ],
+        [
+          "Supplier B’s five qualifying bins start at minute 10. A lost write was acknowledged seven minutes before impact.",
+          "B meets time and misses the data gate. Hold acceptance and require a verified repeat."
+        ],
+        [
+          "Same cost scope, currency and comparison duration. $600 / 50,000 is $0.0120 and $500 / 30,000 is about $0.0167 per unique completion.",
+          "Inspect conditions that reduced useful completions. Keep quality and recovery requirements for any cost pilot."
+        ],
+        [
+          "Counting 4,000 retries in the denominator gives $500 / 34,000, about $0.0147.",
+          "Use unique successful records. Extra attempts cannot establish higher useful output."
+        ]
+      ]
+    }
   },
   "quiz": [
     {

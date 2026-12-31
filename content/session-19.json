@@ -222,7 +222,33 @@
         "Say which address changes at the next router and which identifies the original destination."
       ],
       "exercise": "Draw the first Ethernet header for a branch client sending to an off-subnet service. Label the remote destination IP, the local gateway MAC, and where that MAC changes.",
-      "exerciseAnswer": "Draw Ethernet source as the branch client MAC and Ethernet destination as the MAC of 10.11.10.1. Inside the frame, label the destination IP 10.42.16.20. At the first router’s outbound Ethernet interface, draw a new frame containing the local outgoing-interface MAC and the next-hop MAC, with the same destination IP in this case. The switch forwards within the VLAN without doing that rewrite."
+      "exerciseAnswer": "The branch switch forwards the original Ethernet frame within the VLAN. The gateway at 10.11.10.1 removes that frame and sends a new one on its outbound Ethernet link. The no-NAT IP destination remains 10.42.16.20.",
+      "exerciseDiagram": {
+        "title": "The gateway rewrites the Ethernet header at the first routed hop",
+        "alt": "The on-link frame has the branch client source MAC and first gateway MAC. The first router sends a new Ethernet frame with its egress MAC and the next hop's MAC while keeping the original remote IP destination.",
+        "mermaid": "flowchart TB\n  Client[\"Client 10.11.10.23/24\"]\n  First[\"First Ethernet header<br/>Source: client MAC<br/>Destination: gateway MAC 02:00:00:19:00:01<br/>EtherType: IPv4\"]\n  IP[\"Inside first frame: IPv4<br/>Destination 10.42.16.20\"]\n  Switch[\"Branch access switch: same VLAN\"]\n  Router[\"Gateway 10.11.10.1<br/>Routing and frame replacement\"]\n  Second[\"Outbound Ethernet header<br/>Source: router egress MAC<br/>Destination: next-hop MAC\"]\n  Same[\"Inside outbound frame: IPv4<br/>Destination still 10.42.16.20\"]\n  Client --> First --> Switch --> Router --> Second\n  First -.-> IP\n  Second -.-> Same\n",
+        "steps": [
+          {
+            "title": "Address the first link",
+            "detail": "ARP resolves the local gateway MAC when it is absent from cache. The remote address stays in the IP header. The access switch forwards both headers as received.",
+            "focusNodes": [
+              "Client",
+              "First",
+              "IP",
+              "Switch"
+            ]
+          },
+          {
+            "title": "Draw the next local link",
+            "detail": "At the router the Ethernet source and destination change to the next link’s endpoints. In this no-NAT model, the packet’s IP destination remains the service.",
+            "focusNodes": [
+              "Router",
+              "Second",
+              "Same"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "3.3.2",
@@ -310,7 +336,30 @@
         "Explain what dual connectivity buys and identify one dependency both paths may still share."
       ],
       "exercise": "Create a two-row comparison for the primary circuit and VPN fallback. Give each a success threshold and one observation for the forward path and the reply.",
-      "exerciseAnswer": "On the primary, target p95 application round-trip at most 30 ms. Check the branch selects the intended private circuit and observe its app reply on the expected inspected return. For backup testing, withdraw the primary, keep vital traffic flowing and target p95 at most 70 ms. Verify outbound traffic on the VPN and the reply follows an allowed, usable return path. Use customer-side probes to gather this evidence."
+      "exerciseAnswer": "Use the same application operation and time window for both rows. ExpressRoute and the native site-to-site VPN terminate on separate Azure gateway resources in Alder’s design. Both can depend on the same hub inspection, branch edge or power. The fallback trial has to test useful capacity rather than merely confirming tunnel status.",
+      "exerciseAnswerTable": {
+        "caption": "Matched branch application probes under primary and fallback",
+        "columns": [
+          "Path",
+          "Success threshold",
+          "Forward evidence",
+          "Reply evidence"
+        ],
+        "rows": [
+          [
+            "ExpressRoute primary",
+            "p95 no more than 30 ms on representative authorized requests.",
+            "The source-side next hop selects ExpressRoute; the matching SYN reaches shared inspection and the private listener.",
+            "The matching response crosses the intended inspected return path and reaches the branch client."
+          ],
+          [
+            "Site-to-site VPN fallback",
+            "p95 no more than 70 ms, with vital traffic passing under primary withdrawal.",
+            "After deliberate circuit withdrawal a matching SYN enters the VPN and reaches the private listener through Azure VPN Gateway.",
+            "The same flow returns over the approved VPN and inspection path and completes the client’s authorized operation."
+          ]
+        ]
+      }
     },
     {
       "id": "3.3.3",
@@ -398,7 +447,37 @@
         "Name four evidence checks between a correct DNS reply and a user successfully opening a record."
       ],
       "exercise": "Create four observations for one failed HTTPS request: resolver answer, selected path, listener result, and backend result. Mark the boundary where evidence first diverges.",
-      "exerciseAnswer": "In this example the branch resolver returns expected 10.42.16.20, the intended private route carries and receives packets, and the named listener completes TLS but returns a 502 for the test request. The backend health check shows the selected pool unhealthy. The first failing boundary shown is listener-to-backend. Compare the listener’s target and probe with backend logs and permissions, then repeat the real staff read."
+      "exerciseAnswer": "Correlate the same approved HTTPS attempt across all four observations. A successful TLS handshake and a 503 show that the front end was reachable for that attempt. The matching result for an unhealthy backend pool narrows the next check to target selection, probe settings and backend reachability or response. The status alone leaves the exact defect open.",
+      "exerciseAnswerTable": {
+        "caption": "Observations for one synthetic branch lookup",
+        "columns": [
+          "Observation",
+          "Observed evidence",
+          "Decision"
+        ],
+        "rows": [
+          [
+            "Resolver answer",
+            "records.alder.example resolves to expected 10.42.16.20 from the affected branch.",
+            "Proceed with that name."
+          ],
+          [
+            "Selected path",
+            "The request and reply traverse the approved route and inspected boundary.",
+            "The branch reaches the front end over the sampled path."
+          ],
+          [
+            "Listener result",
+            "Named listener completes TLS but returns HTTP 503.",
+            "First failed result. Correlate with selected backend."
+          ],
+          [
+            "Backend result",
+            "The gateway selected a pool with an unhealthy probe result for the same time window.",
+            "Inspect the listener-to-backend boundary before changing the branch route."
+          ]
+        ]
+      }
     },
     {
       "id": "3.3.4",
@@ -451,7 +530,8 @@
       "failure": {
         "scenario": "The network automation reports success but drops branch telemetry and users stop resolving records.",
         "decision": "Stop the rollout. Use a separate management path and restore the verified version for the pilot.",
-        "resolution": "Inspect the render and inventory, reproduce both positive and negative tests and resume only after approval."
+        "resolution": "Inspect the render and inventory, reproduce both positive and negative tests and resume only after approval.",
+        "answer": "Stop after the B01 pilot reports missing telemetry and a failed records lookup. Use the already-verified independent management path to restore the known-good version. Compare both sides’ intended and observed VLAN list, device selector and versioned diff. Rerun the same staff DNS and private lookup, the guest denial, and a known telemetry event. Ask the change owner to approve resumption only after all four results match their baseline."
       },
       "questions": [
         {
@@ -486,7 +566,7 @@
         "Explain why a successful config command does not prove correct packet forwarding."
       ],
       "exercise": "Write a pilot plan for one trunk change with a versioned diff, an independent management path, and an exact client probe that triggers a stop.",
-      "exerciseAnswer": "Limit the approved trunk change to one B01 device and one intended VLAN, then compare allowed VLANs and both ends in the versioned diff. Capture the known-good configuration and prove separate management before touching the trunk. Stop if a staff host cannot query the approved resolver and retrieve a synthetic record or if a guest host gains prohibited access. Restore the previous trunk state, repeat both probes and confirm telemetry."
+      "exerciseAnswer": "Scope the B01 change to one managed trunk interface Gi1/0/24. Reviewed synthetic diff B01-trunk-v4: expected allowed VLANs 10 and 20 → 10, 20 and 31. Check the far-end configuration and cabling, store the known-good change and prove separate console access before apply. From the approved staff client, query 10.24.0.53 for records.alder.example and require 10.42.16.20, then retrieve authorized synthetic record CASE-019 over HTTPS. From a guest client, repeat the controlled negative probe and require denial. Stop on the wrong DNS answer, failed authorized retrieval, unexpected guest access or lost telemetry. Restore the versioned pre-change list by the verified independent path and repeat both probes."
     },
     {
       "id": "3.4.1",
@@ -574,7 +654,7 @@
         "Name the different evidence you would collect for a stale user object and a service-wide sign-in failure."
       ],
       "exercise": "Separate a missing new group membership from a failed sign-in by listing one observation for sync, authentication, and app authorization.",
-      "exerciseAnswer": "For sync, compare Sam’s source membership with the cloud object or group and inspect any provisioning error. For authentication, check a sign-in event and the configured verifier’s result. For authorization, use the role or group claim from a fresh token and the app’s access log for the requested record. Sam can sign in successfully and still be denied while a membership change is still waiting to propagate."
+      "exerciseAnswer": "Synchronization: compare the group in Sam’s source directory with the cloud group and verify any object-specific provisioning result. Authentication: locate Sam’s sign-in event and the result for the configured verifier. Application authorization: use a fresh token or the app’s entitlement lookup and correlate the actual record decision. In the missing-membership example, sign-in succeeds but the cloud group is stale and the app refuses the record. If sign-in itself fails, start with the sign-in evidence rather than assuming group propagation is the cause."
     },
     {
       "id": "3.4.3",
@@ -662,7 +742,33 @@
         "Map three copies of the record and explain where latency and approved handling need separate evidence."
       ],
       "exercise": "Sketch where primary data, copies and logs can land. Add the approved jurisdictions, one boundary measurement and the owner who must approve each exception.",
-      "exerciseAnswer": "For the example, approve the primary and backups in Alder’s named permitted jurisdiction, and send sanitised telemetry to the approved operations workspace. Record the primary, backup/restore target and telemetry location as distinct rows. Compare p95 branch-to-Records latency against 30 ms primary and 70 ms backup. Ask the data owner and delegated privacy/risk authority to review any new replica, restore destination or identifier-bearing log export."
+      "exerciseAnswer": "In this synthetic policy, record payloads and recoverable copies stay in Jurisdiction A. Jurisdiction B can receive only telemetry stripped of record identifiers. Measure export destinations and prohibited identifier count during a normal and a failover replay. Separately measure end-to-end customer p95 against 30 ms primary and 70 ms fallback.",
+      "exerciseDiagram": {
+        "title": "Separate the placement of records, recovery copies and telemetry",
+        "alt": "The primary record and its backup and restore destinations stay in fictional Jurisdiction A. Filtered telemetry can reach a workspace in fictional Jurisdiction B. Each proposed exception has a named authority and an observed test.",
+        "mermaid": "flowchart TB\n  Primary[\"Primary record and processing<br/>Jurisdiction A\"]\n  Backup[\"Backup and verified restore target<br/>Jurisdiction A\"]\n  Filter[\"Telemetry filter and routing gate\"]\n  Logs[\"Sanitized operations telemetry<br/>Jurisdiction B\"]\n  POwner[\"Primary exception: data owner<br/>and delegated privacy authority\"]\n  BOwner[\"Replica or restore exception:<br/>data owner and delegated risk authority\"]\n  LOwner[\"Log export exception:<br/>delegated privacy authority\"]\n  Primary --> Backup\n  Primary --> Filter --> Logs\n  Primary -.-> POwner\n  Backup -.-> BOwner\n  Filter -.-> LOwner\n",
+        "steps": [
+          {
+            "title": "Place each recoverable copy",
+            "detail": "Inventory where primary records, backups and any temporary recovery copies are processed. Check that restore does not create data in an unapproved location.",
+            "focusNodes": [
+              "Primary",
+              "Backup",
+              "POwner",
+              "BOwner"
+            ]
+          },
+          {
+            "title": "Measure the telemetry boundary separately",
+            "detail": "Test the export destination and presence of record identifiers. Require none after filtering when exporting to the Jurisdiction B workspace, including during failover.",
+            "focusNodes": [
+              "Filter",
+              "Logs",
+              "LOwner"
+            ]
+          }
+        ]
+      }
     }
   ],
   "references": [
@@ -744,7 +850,46 @@
       "Find the earliest point missing the return traffic. Inspect cloud effective routes, inspection state, backend/listener status and return path selection. A healthy tunnel does not locate the failure alone.",
       "Check configuration for the sync scope, last successful sync and object-level errors before assuming there is a sign-in failure."
     ],
-    "answer": "Use 10.11.10.23/24 as the client. For DNS, send to 10.24.0.53 through gateway 10.11.10.1. For the app, the first Ethernet frame carrying the SYN also uses the gateway MAC while the IP destination is 10.42.16.20. After primary withdrawal, scope the VPN’s outbound SYN and missing return to the same attempt. Check for the SYN at the cloud inspection boundary and listener, prove the SYN-ACK was emitted, and compare cloud effective routes and policy for the reply. Then rehearse rollback and repeat the staff probe. For Sam’s missing cloud account, check sync scope, last successful pass and object-specific errors before opening sign-in investigation.\n\nIn the break case, the first discrepancy is the public address in the resolver answer. Verify Cedar’s branch view, expected private zone or forwarding path and conditional cache or upstream data. Repeat resolution before interpreting backup transport evidence. Keep the trace and the next check for each independent symptom.",
+    "answer": "Start at branch client 10.11.10.23/24. For DNS, use the gateway 10.11.10.1 to send a query to corporate resolver 10.24.0.53. For the app, require the expected private answer 10.42.16.20. The first Ethernet frame uses the gateway MAC; the application packet keeps the private service address. Draw ExpressRoute through its Azure gateway and VPN fallback through a separate Azure VPN Gateway. Both feed the shared hub inspection in this example.\n\nWith the primary withdrawn, match the VPN’s outbound SYN to the same flow at hub inspection and the listener. If no SYN arrives at the listener, locate the first missing forward observation. If the listener emits a SYN-ACK, capture or log that flow at the return inspection boundary and compare against the selected route to 10.11.10.0/24. Do not infer the return from tunnel status or route preferences. Rehearse the authorized correction and repeat the same workflow in both directions. For absent Sam, compare directory provisioning scope, last successful synchronization and the object-specific result before treating it as a sign-in outage.\n\nWith a public answer, record DNS as the first divergence. Check the affected resolver’s private zone or forwarding rule and cached answer against the approved private value. Repeat from the same client before drawing conclusions about the intended VPN data path. Retain distinct evidence for DNS, transport and identity.",
+    "answerDiagram": {
+      "title": "Separate name lookup from primary and backup packet paths",
+      "alt": "The branch client sends DNS through its gateway to a corporate resolver. Its application packet keeps the private destination across distinct ExpressRoute and site-to-site VPN gateways. Both paths enter the shared hub inspection before the listener.",
+      "mermaid": "flowchart TB\n  Client[\"Staff client<br/>10.11.10.23/24\"]\n  Gateway[\"VLAN gateway<br/>10.11.10.1\"]\n  Client -->|\"First frame: gateway MAC<br/>App packet: 10.42.16.20\"| Gateway\n  Gateway -.->|Separate DNS query| DNS[\"Corporate resolver<br/>10.24.0.53\"]\n  Gateway --> Edge[\"Branch WAN edge\"]\n  Edge -->|Preferred| ER[\"ExpressRoute private peering\"]\n  Edge -->|Fallback| VPN[\"Site-to-site VPN\"]\n  ER --> ERGW[\"Azure ExpressRoute gateway\"]\n  VPN --> VPNGW[\"Azure VPN Gateway\"]\n  ERGW --> Hub[\"Shared hub inspection\"]\n  VPNGW --> Hub\n  Hub --> Listener[\"Records private listener<br/>10.42.16.20:443\"]\n  Listener -.->|Search for the reply| Hub\n",
+      "steps": [
+        {
+          "title": "Draw the DNS exchange separately",
+          "detail": "The resolver is an off-subnet destination at 10.24.0.53. Its approved private answer supplies the application destination. A public answer stops this private-path test.",
+          "focusNodes": [
+            "Client",
+            "Gateway",
+            "DNS"
+          ]
+        },
+        {
+          "title": "Keep the packet destination and branch frame distinct",
+          "detail": "The first Ethernet destination is the gateway MAC. The app packet is addressed to 10.42.16.20. Each Azure transport has its own Azure gateway resource.",
+          "focusNodes": [
+            "Client",
+            "Gateway",
+            "Edge",
+            "ER",
+            "VPN",
+            "ERGW",
+            "VPNGW"
+          ]
+        },
+        {
+          "title": "Follow observed return traffic",
+          "detail": "On fallback, trace the SYN to the listener, then find whether and where its SYN-ACK disappears. Compare selected routes with observed state or flow evidence.",
+          "focusNodes": [
+            "Listener",
+            "Hub",
+            "VPNGW",
+            "Edge"
+          ]
+        }
+      ]
+    },
     "breakFix": [
       "Change the synthetic lookup so the resolver returns a public address. Reorder your observations and explain what to check before testing backup routing."
     ],
@@ -917,7 +1062,7 @@
   },
   "teachback": {
     "prompt": "Explain a branch app outage, then propose a reversible change and its evidence gates for traffic, authentication, latency and data handling.",
-    "answer": "For the branch outage I first verify that 10.11.10.23 resolves Records to 10.42.16.20. Off subnet, its first Ethernet frame uses 10.11.10.1’s gateway MAC and the packet keeps the remote IP. When the primary route is withdrawn, the VPN sees the outbound SYN, but the branch sees no return. I would inspect the cloud listener, security and route evidence, locate the earliest missing SYN-ACK and verify the selected inspected return route before changing it.\n\nI’d pilot one scoped routing correction with independent management, rollback and approved staff/guest probes. The target is p95 at most 30 ms normally and 70 ms on backup with vital traffic passing in both directions. If Sam is the only missing account and others sign in, inspect sync scope and object errors. Separately verify the actual sign-in method and app authorization. Check that failover keeps record payloads, backups and sensitive telemetry in approved locations.",
+    "answer": "Start at 10.11.10.23. The off-subnet app packet keeps destination 10.42.16.20, while its first frame addresses the MAC of local gateway 10.11.10.1. First verify the same client receives the expected private DNS answer; the DNS transaction goes to a separate resolver. When primary ExpressRoute is withdrawn, the VPN sees an outbound SYN but the branch sees no reply. Match the flow across the Azure VPN Gateway, shared inspection and the private listener. A listener reply shifts the next check to return next hop and observed inspection state. No reply shifts it to the inbound path or listener.\n\nPilot a scoped routing correction with independent management and a saved reversal. Stop if the approved client cannot retrieve the synthetic record, a prohibited guest flow succeeds or return traffic misses the intended inspection. Verify authorized login with the configured Entra authentication mode, using cloud verification, on-premises agents or federation as applicable. When Sam alone is absent, first check sync scope, last successful sync and object errors. When Sam signs in but record access fails, inspect fresh entitlements and the app decision.\n\nRequire end-to-end p95 at most 30 ms on primary and 70 ms on backup under representative vital traffic. The VPN carries a smaller workload in this exercise, and shared inspection remains a dependency. Check that failover preserves the approved placement of record payloads, recoverable copies and sensitive logs. Escalate any exception to the named data and privacy owners.",
     "criteria": [
       {
         "label": "Accuracy",

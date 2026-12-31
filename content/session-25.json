@@ -171,7 +171,8 @@
         {
           "kind": "Scenario",
           "question": "A valid certificate for an unexpected host is served. What should the client do?",
-          "answer": "Reject identity validation unless the configured expected name and certificate bind the intended peer."
+          "answer": "Reject identity validation unless the configured expected name and certificate bind the intended peer.",
+          "modelAnswer": "Terminate the connection and report a hostname mismatch. A trusted issuer alone cannot establish the identity of the service the client intended to reach. Check the configured hostname and certificate presented by the intended listener before repeating the connection with hostname and issuer validation enabled."
         },
         {
           "kind": "Design",
@@ -185,8 +186,36 @@
         "Describe which hop a client’s TLS connection protects and why rotation needs a separate backup question."
       ],
       "exercise": "Draw each encrypted connection for the Records service. Mark its termination, who rotates each certificate or key, and the first check after a restore.",
-      "exerciseAnswer": "Draw client → ingress TLS and ingress → Records API as a second TLS hop. Mark termination at the ingress and API respectively. The ingress owner rotates its public-facing or internal client-trusted certificate, the application team rotates the API certificate, and the data-platform owner manages the at-rest key lifecycle. After a restore, decrypt and read an older record under the intended identity, then verify the served hostname and both handshakes.",
-      "explainAnswer": "Client TLS protects its connection to the ingress where the session terminates. The ingress opens and validates a second TLS session to the app. Certificate replacement can keep traffic healthy while backup recovery still fails if the old data key is unavailable. Rehearse an authorized restore and verify that a historical record can be decrypted."
+      "exerciseAnswer": "For this worked design, require TLS from the client to ingress, ingress to Records API, and Records API to the private storage service. The ingress owner rotates the client-facing certificate, the app owner rotates the backend certificate, and the storage provider manages its service certificate under this managed endpoint choice. Records uses its scoped identity for data access. The data platform owner manages the at-rest key lifecycle and proves that earlier versions remain recoverable. After restoration, first read and verify an older synthetic record using its authorised identity. Then check the name and trust on each TLS hop before reopening the path.",
+      "explainAnswer": "Client TLS protects its connection to the ingress where the session terminates. The ingress opens and validates a second TLS session to the app. Certificate replacement can keep traffic healthy while backup recovery still fails if the old data key is unavailable. Rehearse an authorized restore and verify that a historical record can be decrypted.",
+      "exerciseDiagram": {
+        "title": "Verify three TLS peers and historical data recovery",
+        "alt": "Client TLS ends at ingress. A second TLS hop ends at Records. A third HTTPS hop ends at the storage service and uses Records workload identity. Earlier stored data needs its own verified key access.",
+        "mermaid": "flowchart TB\nClient[\"Branch client\"] -->|\"TLS. Ingress owns certificate.\"| Ingress[\"Ingress terminates client TLS\"]\n            Ingress -->|\"TLS. App team owns certificate.\"| Api[\"Records API terminates backend TLS\"]\n            Api -->|\"HTTPS with scoped workload identity\"| Store[\"Private storage service terminates TLS<br/>Provider manages service certificate\"]\n            Store --> Primary[\"Encrypted primary data\"]\n            Store --> Backup[\"Encrypted retained backup\"]\n            Keys[\"Data platform owner<br/>Manages key versions and recovery\"] --> Primary\n            Keys --> Backup\n            Backup --> Restore[\"First data check<br/>Read and verify older record\"]",
+        "steps": [
+          {
+            "title": "Identify all TLS peers",
+            "detail": "Each caller validates the expected name and issuer at its own connection. This example uses the managed storage service hostname and certificate, reached over its private endpoint.",
+            "focusNodes": [
+              "Client",
+              "Ingress",
+              "Api",
+              "Store"
+            ]
+          },
+          {
+            "title": "Check the recovered content",
+            "detail": "The data platform owner verifies recovery with the key version needed for retained data. Read a known older synthetic record with the authorised identity and match its expected content before reopening service.",
+            "focusNodes": [
+              "Store",
+              "Primary",
+              "Backup",
+              "Keys",
+              "Restore"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "6.1.4",
@@ -539,7 +568,37 @@
     "teardown": [
       "Save only your synthetic diagram, tests and closure decision. No running resources were created."
     ],
-    "answer": "Scope the Records API, its ingress and backend TLS endpoints, the permitted data location, the authorized workload identity and the approved update mirror. From the workload, verify the service name and private storage IP, expected route, and an allowed synthetic read. Verify the mirror separately. Run approved negative checks for public storage and an unapproved destination, and record the actual denied boundary, source, destination and time.\n\nThe service owner restricts public exposure and records the scoped change. Capture both allowed controls and denials, the affected topology version, the retention reference and an independent reviewer. If the second region lacks a public-access denial, reopen that region’s finding and repeat the original unauthorized probe there. Close only when the independent reviewer can match the evidence to every affected region."
+    "answer": "Scope the Records API and its three TLS destinations. Allow the workload identity to reach private storage in the authorised data location and use the approved update mirror. Test a permitted synthetic read at the storage name, checking private address, selected route, identity and service audit verdict. Test a permitted fetch from the mirror. Run separate authorised probes of public storage and an unapproved destination. Observe denials at the control in each path and include a known-good positive control.\n\nExample change record ALDER-25 closes public storage access and updates egress enforcement for the approved mirror. The service owner links the revised topology, the source and destination of every trial, timestamp, expected and observed verdicts, and the configured evidence retention reference. An independent reviewer compares each result with the scope. If the second region lacks a public-access denial, keep the exposure finding open for that region. Run the missing probe from its original scoped public test source, collect the enforcement record, then have the reviewer decide whether it can close.",
+    "answerTable": {
+      "caption": "Required observations for the Alder exposure finding",
+      "columns": [
+        "Test",
+        "Source and destination",
+        "Required evidence"
+      ],
+      "rows": [
+        [
+          "Allowed storage",
+          "Records runtime identity to private storage hostname",
+          "Expected private address and route. Synthetic read succeeds. Storage audit records the allowed caller."
+        ],
+        [
+          "Allowed mirror",
+          "Records workload to approved mirror",
+          "Approved route. Fetch succeeds. Egress evidence identifies the allowed destination."
+        ],
+        [
+          "Denied public storage",
+          "Scoped public test origin to storage public interface",
+          "Replicate in each affected region. Capture denied reachability at the documented boundary."
+        ],
+        [
+          "Denied external egress",
+          "Records workload to designated unapproved destination",
+          "Policy denial at the actual enforcement point, matched by source, target and time."
+        ]
+      ]
+    }
   },
   "quiz": [
     {
@@ -706,6 +765,6 @@
         "standard": "Give one reproducible synthetic closure test with owner, scope and decision."
       }
     ],
-    "answer": "Alder’s client uses TLS to the ingress and the ingress uses its own validated TLS connection to Records. The app uses a scoped identity to read from private storage. The storage owner governs key rotation and keeps the recovery capability available for historical data within its approved lifecycle. A restore test must prove an older synthetic record can actually be read.\n\nAt the network boundary I check the intended private answer, route and an authorized workload read. A separate authorized test verifies that an unauthorised public request is denied, and another checks that outbound traffic cannot use an unapproved destination. Each log and test is tied to a specific source, destination and time.\n\nFor the audit finding, the service owner changes the exposure and gathers repeated observations from the original paths. The independent reviewer checks the allowed private control, the relevant denials and retention record. If one affected region lacks proof, its finding remains open."
+    "answer": "The branch client uses TLS to the ingress. The ingress opens its own validated connection to Records. For this design, Records uses HTTPS with its scoped identity to reach the storage service over the private path. The ingress and app owners maintain their certificates, and the managed storage provider maintains its service certificate. The data platform owner maintains decryption access for retained copies through the approved key lifecycle. An authorised read of an older synthetic record proves that part of recovery.\n\nCheck the expected private answer, route, and authorised workload read. Run separate authorised tests for public storage denial and blocked outbound access to an unapproved destination. A successful fetch from the mirror proves permitted egress still works. Link exact sources, destinations, and times to the observations.\n\nThe service owner changes the exposure and repeats tests from the original paths. The independent reviewer checks the working private control, every required denial, and the retention record. If the second affected region lacks its observation, keep that part of the finding open."
   }
 }

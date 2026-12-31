@@ -5,9 +5,17 @@ const { available } = loadCatalog();
 const errors = [];
 let count = 0;
 for (const session of available) {
-  for (const diagram of session.diagrams) {
+  const diagrams = [
+    ...session.diagrams.map((diagram) => ({ diagram, label: `Session ${session.number}, ${diagram.id}` })),
+    { diagram: session.lab?.answerDiagram, label: `Session ${session.number} worked lab` },
+    { diagram: session.teachback.answerDiagram, label: `Session ${session.number} teach-back` },
+    ...session.nodes.filter((node) => node.exerciseDiagram)
+      .map((node) => ({ diagram: node.exerciseDiagram, label: `Lesson ${node.id} worked exercise` })),
+    ...session.nodes.filter((node) => node.explainDiagram && typeof node.explainDiagram !== 'string')
+      .map((node) => ({ diagram: node.explainDiagram, label: `Lesson ${node.id} short explanation` })),
+  ];
+  for (const { diagram, label } of diagrams.filter((entry) => entry.diagram)) {
     count++;
-    const label = `Session ${session.number}, ${diagram.id}`;
     try {
       const { nodes } = await diagramModel(diagram.mermaid);
       const ids = new Set(nodes.map(({ id }) => id));

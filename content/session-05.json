@@ -272,6 +272,34 @@
       "example": "At Alder, laptop 10.10.10.23 reaches the Records DC front end at 10.40.16.20. Its first frame goes to the distribution gateway at 10.10.10.1. The expected intranet path then crosses the campus core and DC firewall, enters a border leaf, and takes a fabric path to the workload leaf. The firewall rule admits TCP 443 from staff networks. The front end can still reject a connection or have all backends unhealthy.",
       "exercise": "On the diagram, label the owner and one verification output for each boundary. Include a switch MAC table, route output, firewall connection log and service listener evidence.",
       "exerciseAnswer": "Access operations checks the campus switch’s MAC table for the laptop’s MAC, port and VLAN. Campus routing checks that the distribution gateway resolves the client and the core selects the route for 10.40.16.20 through DC inspection. Security operations checks the DC firewall connection log for the same source, destination and TCP 443, including reply state. Fabric operations verifies the external route at the border leaf, the path to the workload leaf and its local forwarding entry toward the front end. Records operations captures the listener accepting TCP 443 and separately checks the backend connection and health when the front end returns a gateway error.",
+      "exerciseDiagram": {
+        "title": "Owners and evidence along the Alder request",
+        "alt": "A wired laptop reaches the Records workload through access, distribution, core, firewall, border leaf, fabric spine and workload leaf. The local switch has MAC evidence, network teams have route and forwarding output, security has connection records, and Records has service evidence.",
+        "mermaid": "flowchart TB\nLaptop[\"Wired laptop<br/>10.10.10.23\"] --> Access[\"Campus access · Access ops<br/>Client MAC, port and VLAN\"]\nAccess --> Gateway[\"Distribution gateway · Campus routing<br/>Client neighbor entry, local subnet\"]\nGateway --> Core[\"Campus core · Campus routing<br/>Selected route to 10.40.16.20\"]\nCore --> Firewall[\"DC firewall · Security operations<br/>TCP 443 flow log and reply state\"]\nFirewall --> Border[\"Border leaf · Fabric operations<br/>External route and fabric next hop\"]\nBorder --> Spine[\"Fabric spine · Fabric operations<br/>Selected leaf-to-leaf path\"]\nSpine --> Leaf[\"Workload leaf · Fabric operations<br/>Forwarding toward the front end\"]\nLeaf --> Listener[\"Records front end · Records operations<br/>Listener and backend health evidence\"]",
+        "steps": [
+          {
+            "title": "Trace the first campus decision",
+            "detail": "The access switch forwards an Ethernet frame. The distribution gateway performs the first routing decision in this design.",
+            "focusNodes": [
+              "Laptop",
+              "Access",
+              "Gateway",
+              "Core"
+            ]
+          },
+          {
+            "title": "Verify the handoff to the listener",
+            "detail": "Follow matching route and flow records through inspection and the fabric. Check the listener and its backend connection separately.",
+            "focusNodes": [
+              "Firewall",
+              "Border",
+              "Spine",
+              "Leaf",
+              "Listener"
+            ]
+          }
+        ]
+      },
       "failure": {
         "scenario": "Alder's staff can reach the Records front end, but it returns a gateway error. The campus core and firewall can see a live TCP connection.",
         "decision": "Do you change the campus uplinks or move the investigation to the listener and backends?",
@@ -481,6 +509,48 @@
       "example": "During a migration Alder keeps branch-to-DC Records on its overlay. Campus traffic for the new Records Azure listener uses ExpressRoute via the customer and Microsoft edges. A small branch pilot reaches the same private listener over a separate Azure VPN gateway. Operations records one expected forward route and one return route for each scenario. It tests latency, loss, path preference and application response on the surviving path after removing each intended transport in the pilot.",
       "exercise": "Draw two transport-underlay links under one branch overlay. Then redraw the upward connection for direct VPN and ExpressRoute and mark every service owner and handoff.",
       "exerciseAnswer": "Draw branch edge over two provider transports into the SD-WAN overlay to the DC WAN edge. Branch networking owns the edge and path selection, carriers own their underlays, and DC networking owns the overlay exit and handoff to security. For Azure VPN, draw branch edge to Azure VPN Gateway over the selected IP transport with the branch WAN and Azure platform teams owning the tunnel ends. For ExpressRoute, draw campus route to customer edge, provider circuit, Microsoft edge and Azure ExpressRoute gateway. Record campus networking, circuit provider, Microsoft and cloud platform handoffs. For either Azure design show hub firewall, production spoke and Records ownership. Name the exchanged prefixes and verify selected forward and return paths at each handoff.",
+      "exerciseDiagram": {
+        "title": "Three private WAN paths and their owners",
+        "alt": "The branch and data-centre edges terminate an SD-WAN overlay carried by two possible transport providers. The branch VPN terminates at Azure VPN Gateway. Campus ExpressRoute passes through a customer edge, provider circuit, Microsoft edge and Azure ExpressRoute gateway. Inspection and service ownership remain separate.",
+        "mermaid": "flowchart TB\nBranch[\"Branch edge<br/>Branch networking\"] -. \"SD-WAN overlay\" .-> DCEdge[\"DC WAN edge<br/>DC networking\"]\nBranch --> Fibre[\"Fibre underlay · Carrier A\"] --> DCEdge\nBranch --> Broadband[\"Broadband underlay · Carrier B\"] --> DCEdge\nDCEdge --> DC[\"DC firewall · Security operations\"] --> DCRecords[\"DC listener · Records owner\"]\nBranch --> VPN[\"Site-to-site VPN\"] --> VPNGate[\"Azure VPN Gateway<br/>Azure platform team\"]\nCampus[\"Campus and customer edge<br/>Campus networking\"] --> Circuit[\"ExpressRoute circuit<br/>Connectivity provider\"]\nCircuit --> MS[\"Microsoft edge · Microsoft\"] --> ERGate[\"Azure ExpressRoute gateway<br/>Azure platform team\"]\nVPNGate --> Hub[\"Azure hub firewall · Security operations\"]\nERGate --> Hub\nHub --> AzureRecords[\"Production listener · Records owner\"]",
+        "steps": [
+          {
+            "title": "Locate overlay and underlays",
+            "detail": "The logical tunnel joins branch and DC edges. Either physical transport carries the outer traffic. Check the route handed off to DC inspection.",
+            "focusNodes": [
+              "Branch",
+              "Fibre",
+              "Broadband",
+              "DCEdge",
+              "DC",
+              "DCRecords"
+            ]
+          },
+          {
+            "title": "Locate the direct VPN endpoints",
+            "detail": "Branch networking and the Azure platform team own opposite ends of the VPN. Inspect return routes and flow evidence downstream.",
+            "focusNodes": [
+              "Branch",
+              "VPN",
+              "VPNGate",
+              "Hub",
+              "AzureRecords"
+            ]
+          },
+          {
+            "title": "Locate the ExpressRoute handoffs",
+            "detail": "Campus networking hands off at the customer edge. The provider circuit crosses to the Microsoft edge and into Azure routing.",
+            "focusNodes": [
+              "Campus",
+              "Circuit",
+              "MS",
+              "ERGate",
+              "Hub",
+              "AzureRecords"
+            ]
+          }
+        ]
+      },
       "failure": {
         "scenario": "The broadband line and the site-to-site tunnel both show as up. The branch cannot open the private Records listener after a routing policy change.",
         "decision": "Should operations declare a healthy WAN, change tunnel settings, or check selected routes and policy at both ends?",
@@ -587,6 +657,31 @@
       "example": "An Alder contractor connects in a restricted network role. The switch records the authorization result after consulting ISE. The routed firewall permits the full staff client network to the private Records listener but denies TCP 443 from the contractor network by design. The help desk explains why successful admission and correct DNS are compatible with the firewall deny. If contractor access is a requirement, the owner first decides a scoped service and identity policy.",
       "exercise": "For a remote maintenance client, label the tunnel endpoint, route boundary, firewall rule and application account check. Mark which system owns each decision and where logs join by timestamp and flow.",
       "exerciseAnswer": "Draw the remote client terminating on the VPN gateway owned by remote-access operations. That team verifies the session identity, assigned source and tunnel status. Network routing verifies the route from the VPN client prefix to the target subnet and the reverse route. Security operations checks inspection for the permitted maintenance destination and port with connection state. The application owner verifies a separately authorized maintenance account against an allowed and denied operation. Tie together synchronized timestamps, VPN identity and assigned IP, firewall flow endpoints and the application request identifier.",
+      "exerciseDiagram": {
+        "title": "Remote maintenance crosses four decisions",
+        "alt": "Remote access operates the VPN gateway. Network routing selects the target and return routes. Security operations evaluates firewall policy and connection state. The application owner verifies account permissions. Correlate timestamps, assigned client address, flow and request ID.",
+        "mermaid": "flowchart TB\nClient[\"Remote maintenance client\"] --> VPN[\"VPN gateway · Remote access<br/>Session identity and assigned source\"]\nVPN --> Routes[\"Route boundary · Network routing<br/>Target route and return route\"]\nRoutes --> Firewall[\"Firewall · Security operations<br/>Maintenance port and connection state\"]\nFirewall --> App[\"Application · Records owner<br/>Allowed and denied account operations\"]\nApp -.-> Correlate[\"Join evidence<br/>Time, assigned IP, flow, request ID\"]\nVPN -.-> Correlate\nFirewall -.-> Correlate",
+        "steps": [
+          {
+            "title": "Verify the tunnel and routing",
+            "detail": "Use the VPN session to tie a named client to its assigned address, then verify reachability in both directions.",
+            "focusNodes": [
+              "Client",
+              "VPN",
+              "Routes"
+            ]
+          },
+          {
+            "title": "Separate flow and account policy",
+            "detail": "A permitted connection gives the app a request. Verify its separate authorization decision using correlated logs.",
+            "focusNodes": [
+              "Firewall",
+              "App",
+              "Correlate"
+            ]
+          }
+        ]
+      },
       "failure": {
         "scenario": "After a route change, firewall A logs allowed new TCP connections. The server sees those requests and replies, yet the client times out. Firewall B records packets without state.",
         "decision": "Should you request a wider permit rule or restore the intended return path first?",
@@ -701,6 +796,33 @@
       },
       "explain": "Without reading, sketch the local link, first router, firewall and listener. Describe the destination IP and destination MAC in the Ethernet frame carrying the application's TCP SYN, and what would differ for an on-link peer.",
       "explainAnswer": "On the campus client VLAN, 10.10.10.23 sends the first SYN to the remote listener at IPv4 address 10.40.16.20. The Ethernet destination is gateway MAC 02:00:00:10:00:01, resolved for 10.10.10.1. The gateway routes toward the core, inspection and workload fabric, replacing the Ethernet framing for each routed link. With an on-link peer in the same subnet the client resolves that peer’s MAC directly and the first frame does not use the default gateway.",
+      "explainDiagram": {
+        "title": "First Ethernet hop and the remote listener",
+        "alt": "The first frame from the campus laptop goes to the distribution gateway MAC. Its IP packet targets the remote Records front end. The gateway routes through security and the fabric; an on-link peer would instead supply its own destination MAC.",
+        "mermaid": "flowchart TB\nClient[\"Campus laptop<br/>10.10.10.23\"] -->|\"Local Ethernet and access switch\"| Gateway[\"Distribution gateway<br/>02:00:00:10:00:01\"]\nGateway --> Core[\"Campus core\"] --> Firewall[\"DC firewall\"] --> Fabric[\"Workload fabric\"] --> Listen[\"Records TCP listener<br/>10.40.16.20:443\"]",
+        "steps": [
+          {
+            "title": "Name the first frame’s two destinations",
+            "detail": "The first Ethernet destination is the gateway MAC. The enclosed SYN’s IPv4 destination is the Records listener.",
+            "focusNodes": [
+              "Client",
+              "Gateway",
+              "Listen"
+            ]
+          },
+          {
+            "title": "Explain where headers change",
+            "detail": "The link-layer header changes at a routed hop. An on-link peer instead gets a frame addressed to the peer’s own MAC.",
+            "focusNodes": [
+              "Gateway",
+              "Core",
+              "Firewall",
+              "Fabric",
+              "Listen"
+            ]
+          }
+        ]
+      },
       "questions": [
         {
           "kind": "Concept",
@@ -1047,6 +1169,54 @@
   "lab": {
     "title": "Break and repair one private Records connection attempt",
     "answer": "Run campus-dc, branch-dc, campus-azure and branch-azure with node packet-walk.mjs. All print PASS for a SYN and returned SYN-ACK. With an empty ARP cache and DNS resolver 10.24.0.53 off subnet, the client needs the gateway MAC first and reuses it for the service SYN. The destination in the IP packet is the approved listener. Observe how the DC firewall and fabric path differ from the Azure hub and spoke, and how SD-WAN, ExpressRoute or VPN moves the transport boundary. Record the separate client-prefix route and matching inspection state for each return.\n\nFor campus-dc, join-denied stops at access and neighbor-missing stops on an unanswered gateway ARP before DNS. dns-wrong reaches a resolver but yields 192.0.2.99. For campus-azure, specific-route-missing drops the 10.42.16.0/24 entry and selects 10.0.0.0/8 Generic private transit. For branch-dc, policy-deny stops at DC firewall A and listener-unavailable reaches the endpoint without a response from TCP 443. For branch-azure, return-route-missing leaves the listener without a route to 10.11.10.0/24. asymmetric-return sends the reply through Azure hub firewall B while only firewall A recorded the SYN. Confirm with admission, capture, DNS, forwarding, listener and firewall outputs at the relevant boundary.\n\nRemove each fault and rerun the matching case. In a live acceptance check separately verify completion of the TCP handshake, TLS name and certificate validation, and the expected authorized HTTP outcome.",
+    "answerDiagram": {
+      "title": "Four modeled paths to private Records",
+      "alt": "The campus DC path reaches DC inspection directly. Branch DC adds the SD-WAN tunnel and DC WAN edge. Campus Azure uses ExpressRoute. Branch Azure uses a site-to-site VPN. The Azure paths share hub inspection and the production spoke.",
+      "mermaid": "flowchart TB\nCampus[\"Campus laptop\"] --> Access[\"Campus access\"] --> Distribution[\"Distribution gateway\"] --> Core[\"Campus core\"]\nBranch[\"Branch laptop\"] --> BranchAccess[\"Branch access\"] --> Edge[\"Branch edge gateway\"]\nCore -->|\"campus-dc\"| DC[\"DC firewall A\"]\nEdge -->|\"branch-dc\"| Overlay[\"SD-WAN over selected underlay\"] --> WANEgress[\"DC WAN edge\"] --> DC\nDC --> Fabric[\"Border leaf, spine, workload leaf\"] --> DCRecords[\"Records DC front end\"]\nCore -->|\"campus-azure\"| Circuit[\"Customer edge, ExpressRoute<br/>Microsoft edge, ExpressRoute gateway\"] --> Hub[\"Azure hub firewall A\"]\nEdge -->|\"branch-azure\"| Tunnel[\"Site-to-site VPN<br/>Terminates at Azure VPN Gateway\"] --> Hub\nHub --> Spoke[\"Production spoke\"] --> AzureRecords[\"Records private listener\"]",
+      "steps": [
+        {
+          "title": "Compare the two paths to the DC",
+          "detail": "Both end at the DC front end through DC firewall A. Only the branch path crosses the SD-WAN fabric and WAN edge.",
+          "focusNodes": [
+            "Campus",
+            "Access",
+            "Distribution",
+            "Core",
+            "Branch",
+            "BranchAccess",
+            "Edge",
+            "Overlay",
+            "WANEgress",
+            "DC",
+            "Fabric",
+            "DCRecords"
+          ]
+        },
+        {
+          "title": "Compare the two paths to Azure",
+          "detail": "The campus path uses the circuit and ExpressRoute gateway. The branch path uses the site-to-site tunnel and Azure VPN Gateway.",
+          "focusNodes": [
+            "Core",
+            "Edge",
+            "Circuit",
+            "Tunnel",
+            "Hub",
+            "Spoke",
+            "AzureRecords"
+          ]
+        },
+        {
+          "title": "Trace the reply independently",
+          "detail": "Look up the source prefix from the listener side and check matching TCP state at the appropriate firewall.",
+          "focusNodes": [
+            "DCRecords",
+            "DC",
+            "AzureRecords",
+            "Hub"
+          ]
+        }
+      ]
+    },
     "setup": [
       "Download the simulator below and open a terminal with Node.js 22 or later. The script runs entirely on your device.",
       "Sketch the four possible paths. Mark where each tunnel, circuit or inspection boundary belongs before running the examples."
@@ -1085,6 +1255,37 @@
   "teachback": {
     "prompt": "In 3–5 minutes redraw the campus-to-DC Records request from memory and label the access policy conversation, resolver, gateway, firewall and workload fabric. Explain the IP and Ethernet destinations on the first link, then move the caller to the branch or the service to Azure and name the changed handoffs. Diagnose the lost reply using paired observations. Finish with one degraded-capacity or shared-fate test and a concrete rollback criterion.",
     "answer": "From campus, the access port and identity service admit the endpoint to its network. DHCP supplies the IP, gateway and resolver. In Alder’s cold-cache model the laptop resolves the gateway MAC before sending a DNS query to the off-subnet resolver. The IPv4 destination on the service SYN stays 10.40.16.20 while the first Ethernet destination is the distribution gateway’s 02:00:00:10:00:01. The campus core routes the packet to DC inspection, then the border and spine carry it to the workload leaf and Records front end. A normal routed hop changes the link-layer header. An overlay adds outer headers that are removed at its exit.\n\nA branch-to-DC flow adds its branch edge, SD-WAN tunnel and DC WAN edge. Campus-to-Azure replaces the DC handoff with ExpressRoute and hub inspection. In the branch-to-Azure pilot, the site-to-site VPN terminates at Azure VPN Gateway.\n\nIf the listener replies but the client times out, have Records operations capture the SYN and SYN-ACK and network operations verify the separate route back to the client prefix. Security checks whether the return firewall owns or shares the state for the same flow. An explicit return-path or state defect gives a better next action than opening a wider rule. Run a representative busy-period test on one surviving uplink and correlate service results with queue drops. Revert the migration route if the agreed HTTPS target fails or the required inspection path is lost.",
+    "answerDiagram": {
+      "title": "Campus-to-DC Records request and branch variation",
+      "alt": "The campus laptop attaches to a switch that checks policy through the identity service. DHCP supplies a gateway and resolver. The off-subnet DNS query leaves through the gateway. The campus HTTPS path crosses the core, DC firewall and workload fabric. A branch uses SD-WAN and the DC WAN edge before the same inspection.",
+      "mermaid": "flowchart TB\nLaptop[\"Campus laptop\"] --> Access[\"Access switch\"]\nAccess -. \"Admission request and result\" .-> ISE[\"Identity policy service\"]\nAccess --> Gateway[\"Distribution gateway\"]\nGateway -. \"DNS query and reply\" .-> DNS[\"Off-subnet resolver<br/>10.24.0.53\"]\nGateway --> Core[\"Campus core\"] --> Firewall[\"DC firewall A\"]\nBranch[\"Branch laptop and edge\"] --> Overlay[\"SD-WAN tunnel\"] --> WAN[\"DC WAN edge\"] --> Firewall\nFirewall --> Fabric[\"Border leaf, spine, workload leaf\"] --> Listener[\"Records DC front end<br/>10.40.16.20\"]",
+      "steps": [
+        {
+          "title": "Explain admission and the first hop",
+          "detail": "The gateway is the first frame destination for DNS and the service SYN. The service IP remains the destination of the SYN.",
+          "focusNodes": [
+            "Laptop",
+            "Access",
+            "ISE",
+            "Gateway",
+            "DNS",
+            "Core"
+          ]
+        },
+        {
+          "title": "Show what moves at a branch",
+          "detail": "The branch edge uses SD-WAN to reach the DC WAN edge. The firewall and listener still need matching request and reply evidence.",
+          "focusNodes": [
+            "Branch",
+            "Overlay",
+            "WAN",
+            "Firewall",
+            "Fabric",
+            "Listener"
+          ]
+        }
+      ]
+    },
     "criteria": [
       {
         "label": "Accuracy",

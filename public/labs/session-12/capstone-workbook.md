@@ -55,6 +55,9 @@ or role who owns it, and the evidence that will show it is resolved.
 
 Open this section after drafting your own decision.
 
+Compare your sketch with the topology under **Reveal a worked lab walkthrough**
+in [Session 12](https://tianchengc.github.io/platform-architecture-tutorial/sessions/12/#lab).
+
 Hold wave 2. Validate the same name from both branch A resolvers and a healthy
 branch, identifying which resolver supplies each answer. Verify identical
 application scope and expected identity while testing the intended endpoint.

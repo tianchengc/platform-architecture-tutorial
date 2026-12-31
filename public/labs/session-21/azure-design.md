@@ -29,6 +29,9 @@ region only. A retained version must be usable within one hour.
 
 ## Worked direction
 
+Compare your drawing with the staff and public paths under **Reveal a worked lab
+walkthrough** in [Session 21](https://tianchengc.github.io/platform-architecture-tutorial/sessions/21/#lab).
+
 A private regional HTTP listener on the allowed hybrid route fits the staff
 API. The global public status page can use Azure Front Door and a separate
 origin. An NSG filters assigned transport flows. Chosen egress routes can

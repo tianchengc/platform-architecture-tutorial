@@ -1011,6 +1011,32 @@
   "teachback": {
     "prompt": "In three to five minutes, explain to a platform owner how Alder takes a private test request to a ready, repeatable service. Sketch the desired configuration, provider observation and state binding. Predict what a missing state entry could do to a plan. Compare Terraform and Bicep for one concrete ownership boundary, and describe the two checks that establish a successful recovery rehearsal.",
     "answer": "Take Alder’s private test request through the internal profile. Record identity, owner, intended version and scope, apply through a reviewed job and verify an authorized lookup and diagnostic event before handoff. Draw three inputs to Terraform planning: configuration declares 30 days, live observation reports 14, and state binds the address to workspace-alpha in alder-test. A missing binding could produce a CREATE despite the object already existing. Verify environment, backend, full object ID and single-writer lock before any apply. Keep 30 days as input and require a fresh no-op plan after the update.\n\nI would use Bicep for the platform team’s Azure-only management scopes and Terraform for the data team’s supported Azure and external services. Publish resource identifiers across the ownership boundary. Bicep still needs drift detection and a Terraform runner needs secured state and controlled provider updates. Pin the baseline interface and test any breaking move first.\n\nFor a fenced rebuild, check both the time from disruption to an authorized successful lookup and the age and completeness of the clean data. In the drill, 37 minutes meets a 45-minute recovery-time objective, but a 31-minute data gap misses the 15-minute objective. Keep the rehearsal unaccepted until both checks pass.",
+    "answerDiagram": {
+      "title": "Three inputs to the retention plan",
+      "alt": "Alder’s desired retention, live provider observation and state binding meet in an environment-scoped review. With the correct binding the plan can propose 14 to 30 days. With no binding the safe action is to hold and reconcile.",
+      "mermaid": "flowchart TB\nDesired[\"Configuration<br/>alder-test retention 30 days\"] --> Review[\"Compare resource and scope\"]\nObserved[\"Provider read<br/>workspace-alpha retains 14 days\"] --> Review\nBound[\"State binds declared address<br/>to workspace-alpha\"] --> Review\nReview -->|\"Binding and scope match\"| Apply[\"Preview 14 to 30 days\"]\nReview -->|\"Binding missing or wrong\"| Hold[\"Hold, verify owner and scope\"]",
+      "steps": [
+        {
+          "title": "Identify what each input contributes",
+          "detail": "Desired describes intent, observation supplies the live value and state ties the declaration to a remote object.",
+          "focusNodes": [
+            "Desired",
+            "Observed",
+            "Bound",
+            "Review"
+          ]
+        },
+        {
+          "title": "Keep unsafe writes out",
+          "detail": "An empty or wrong backend can lead to a create or an incorrect target. Verify backend, binding and state writer first.",
+          "focusNodes": [
+            "Review",
+            "Apply",
+            "Hold"
+          ]
+        }
+      ]
+    },
     "criteria": [
       {
         "label": "Accuracy",

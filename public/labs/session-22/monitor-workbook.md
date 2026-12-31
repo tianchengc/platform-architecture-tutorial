@@ -53,9 +53,16 @@ give a different diagnostic action for North.
 - West has 0 out of 4 errors. Its condition is below threshold with data.
 - North has no row in the interval. Verify source instrumentation or probe
   cadence, its data route, query scope and ingest age.
-- For East, verify the fired instance and intended action group. Compare
-  applicable processing rules. Ask the receiver owner to examine delivery
-  history and replay a controlled action if appropriate. Confirm
-  acknowledgement with the live response owner.
-- Write how the receiving team will reach the correct regional runbook and
-  who will retest when routing, credential or schedule changes.
+- The East 503 at 10:05 is outside the window. Adding a North 200 at
+  `2025-05-01T10:03:00Z` gives North one request and zero errors, so it moves
+  from missing data to below threshold with data. East and West stay unchanged.
+
+| East check | Owner and expected evidence |
+| --- | --- |
+| Confirm the fired instance and its linked action group. | Monitoring owner records the fired rule, scope and evaluation time. |
+| Check the selected route and any suppression rule. | Monitoring routing owner confirms whether East should notify the intended receiver during the interval. |
+| Trace delivery through acknowledgment. | Receiver owner checks the delivery record. The on-call response owner confirms acknowledgment and access to the East runbook. |
+
+The monitoring owner coordinates a controlled retest whenever routing, the
+receiver credential or coverage schedule changes. For North, the instrumentation
+owner checks probe freshness and data receipt before investigating notification.

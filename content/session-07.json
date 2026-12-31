@@ -221,7 +221,34 @@
       ],
       "example": "Alder wants staff to search only assigned cases. An authenticated search with a separately permitted record identifier is the allowed path. Check that the same caller receives a denial for a record outside the assignment, and confirm that the data access is attributable.",
       "exercise": "Draw the branch user, Records API, store and supplier support role. Mark one trust crossing that affects record access. Write one allowed request and one denied request from a representative role, then name the observation that identifies which control made each decision.",
-      "exerciseAnswer": "Draw branch staff through the Records API to the store. Separately draw the supplier role into the approved diagnostics workspace with no customer-record access. Mark the transition from an authenticated staff session to authorization for a particular record. Use the same staff account for an assigned case and an unassigned but otherwise valid case. Expect the first query to return the record and the second to be denied. Look for the principal, case ID, decision and correlated store operation in the authorization and read evidence. An authentication success cannot establish either record decision.",
+      "exerciseAnswer": "Draw branch staff through the Records API to the store. Separately draw the supplier role into the approved diagnostics workspace with no customer-record access. Mark the transition from an authenticated staff session to authorization for a particular record. For staff account alder-staff-a, call GET /records/ALD-017 for its assigned case and GET /records/ALD-042 for an unassigned but otherwise valid case. Expect the first query to return the record and the second to be denied. Look for the principal, case ID, decision and correlated store operation in the authorization and read evidence. An authentication success cannot establish either record decision.",
+      "exerciseDiagram": {
+        "title": "Staff records and supplier diagnostics cross different boundaries",
+        "alt": "Branch staff authenticate to the Records API. A case-authorization decision separates staff identity from permission to use the API’s data path. Supplier support receives access only to sanitized diagnostics and is denied the customer-record path.",
+        "mermaid": "flowchart TB\nStaff[\"Branch staff\"] -->|\"Authenticated session\"| Api[\"Records API\"]\nApi --> Gate{\"Case assigned to this staff member?\"}\nGate -->|\"Yes · scoped API identity\"| Records[\"Customer record store\"]\nGate -->|\"No\"| Deny[\"Deny and record decision\"]\nSupport[\"Supplier support\"] -->|\"Scoped support role\"| Logs[\"Sanitized diagnostic workspace\"]\nSupport -. \"Customer records denied\" .-> Deny",
+        "steps": [
+          {
+            "title": "Test both sides of the record decision",
+            "detail": "Use the same staff identity and valid record IDs. Confirm that assignment changes the result while authentication stays the same.",
+            "focusNodes": [
+              "Staff",
+              "Api",
+              "Gate",
+              "Records",
+              "Deny"
+            ]
+          },
+          {
+            "title": "Check supplier scope separately",
+            "detail": "Trace a known allowed diagnostic event and verify a customer-record attempt is denied.",
+            "focusNodes": [
+              "Support",
+              "Logs",
+              "Deny"
+            ]
+          }
+        ]
+      },
       "failure": {
         "scenario": "A design protects the staff login, but supplier diagnostics include full record content.",
         "decision": "Which trust boundary and control verification are missing?",
@@ -229,6 +256,7 @@
       },
       "explain": "Redraw the normal access and support flows and identify one distinct control and test at each crossing.",
       "explainAnswer": "A branch staff member crosses the identity boundary to the Records API. Verify that an assigned authenticated user can read an owned case and that the same user is denied an unassigned case. The API crosses to the store using its scoped data identity. Verify allowed service access and an attributable log. Vendor support crosses a separate role boundary into sanitized diagnostics. Test a permitted diagnostic event, denied customer records and enforced expiry for the intended support role.",
+      "explainDiagram": "exercise",
       "questions": [
         {
           "kind": "Concept",
@@ -1109,6 +1137,34 @@
   "teachback": {
     "prompt": "Give a four-minute briefing to Alder’s workload lead. Draw the staff path and supplier support path with their trust boundaries. Explain a scoped role and a configured policy, and give a permitted and denied test. Write the supplier support risk as an event and consequence, name the exposure remaining, and recommend a decision with authority and expiry. Map one finding to a requirement, correction, retest and precise closure statement.",
     "answer": "Draw staff authenticating to the Records API, which checks role and case assignment before its own identity reads from the store. The correct staff account reads an assigned case and is denied an unassigned one. Draw supplier support through a separate time-bound role to a workspace containing sanitized diagnostics. The role determines what principal can act at that scope, while the approved configuration confines what the workspace and the private path expose. Test that the intended supplier can read an allowed event and cannot read a customer record.\n\nIf a supplier assignment remains active at handoff, the supplier could read diagnostics after authorization ends and expose restricted information. Even with a narrow role, delayed expiry or an unfiltered event remains possible. Staging evidence does not prove production behavior. I would hold the extension until the intended production role passes allowed, denied and timed removal tests. Only the delegated risk owner can authorize the 14-day bridge. Keep a named access owner and route support to the approved internal team at expiry.\n\nAlder requires production diagnostics access to end on schedule. The current assignment has no expiry. Add a fixed end time, verify it on the role, and prove fresh requests are denied after expiry. Close that finding for the named production assignment only. Keep the separate four-business-hour recovery claim open until a representative export, timed re-import and authenticated read succeed.",
+    "answerDiagram": {
+      "title": "Two access paths and their trust boundaries",
+      "alt": "The staff path crosses authentication, case authorization and the API’s data scope. The supplier path crosses support identity, an expiring role and the restricted diagnostic configuration. Supplier credentials do not grant record access.",
+      "mermaid": "flowchart TB\nStaff[\"Branch staff\"] -->|\"Staff identity\"| Api[\"Records API\"]\nApi -->|\"Assigned case verified\"| Identity[\"Scoped API data identity\"] --> Store[\"Record store\"]\nApi -->|\"Unassigned case\"| Denied[\"Denied request evidence\"]\nSupplier[\"Supplier support identity\"] -->|\"Time-bound role\"| Role[\"Recorded production assignment\"]\nRole -->|\"Sanitized diagnostic scope\"| Logs[\"Approved diagnostic event\"]\nRole -->|\"Expired or restricted data\"| Denied",
+      "steps": [
+        {
+          "title": "Name two control boundaries",
+          "detail": "Staff identity enables a session. The API checks whether each object is permitted before it uses its own data identity.",
+          "focusNodes": [
+            "Staff",
+            "Api",
+            "Identity",
+            "Store",
+            "Denied"
+          ]
+        },
+        {
+          "title": "Give the supplier a bounded role",
+          "detail": "Test allowed diagnostics, denied records and enforced expiry using the intended production role.",
+          "focusNodes": [
+            "Supplier",
+            "Role",
+            "Logs",
+            "Denied"
+          ]
+        }
+      ]
+    },
     "criteria": [
       {
         "label": "Accuracy",
@@ -1203,6 +1259,36 @@
   "lab": {
     "title": "Review the evidence and decide whether an exception is supportable",
     "answer": "E01 shows a permitted diagnostic read and denied table read in staging only. E02 shows the production role assignment with no expiry. It does not demonstrate production data isolation or removal. E03 advertises uptime without a tested recovery time or applicable tier. E04 establishes a 40-minute development export without a re-import or authorized read. Keep both production access isolation and timed recovery open.\n\nIf a stale supplier role survives handoff, a support user could retain access to restricted diagnostics after the approved period. On the five-band illustrative scale I would rate likelihood 4 without expiry and impact 4 for disclosure. I would support a residual likelihood of 2 only after a scoped role, sanitized sink, production denials and timed removal are verified. Impact stays 4 if those protections fail. The access owner adds a fixed expiry to a named role, verifies an allowed diagnostic event and a denied customer record, and proves a fresh request after expiry fails. The recovery owner tests complete export, re-import and authenticated verification on the relevant tier within four business hours.\n\nHold the extension while applicable evidence or authorization is missing. If all gates pass, the delegated risk owner may approve a 14-day bridge within the tested scope. If it expires before the replacement is ready, disable the supplier role and use the approved internal support route. Any new request needs fresh production checks, a tested fallback and a new decision with its own expiry.",
+    "answerTable": {
+      "caption": "Alder supplier evidence against production requirements",
+      "columns": [
+        "Observation",
+        "What it establishes",
+        "What remains open"
+      ],
+      "rows": [
+        [
+          "E01 · Staging",
+          "Permitted diagnostics and denied table read for that staging operator.",
+          "Same permitted and denied operations with the real production support role."
+        ],
+        [
+          "E02 · Production",
+          "The workspace role assignment exists and has no expiry.",
+          "Test date-bound access, removal and isolation under the intended role."
+        ],
+        [
+          "E03 · Advertisement",
+          "A supplier states an uptime claim.",
+          "Recovery timing and test scope for Alder’s service tier."
+        ],
+        [
+          "E04 · Development",
+          "A representative export finished in 40 minutes.",
+          "A timed end-to-end re-import, authenticated record check and intact data on the applicable tier."
+        ]
+      ]
+    },
     "setup": [
       "Open the downloadable Alder evidence sheet as plain text or Markdown. No account is required."
     ],

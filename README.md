@@ -43,7 +43,7 @@ Run `npm run check` to build and validate the site, then `npm run preview` to se
 
 Copy the structure of an existing file in `content/`. Each session lists its lessons in teaching order. Each lesson includes its own mechanism, diagram focus, worked example, failure decision, five review questions, sources and checklist. Use stable curriculum IDs from `content/curriculum.json`. Use the diagram component for text-based flows and provide a readable text equivalent. The site builds session and lesson routes from the JSON.
 
-Write a model response for each 60-second explanation, each Apply it exercise, and each session lab and teach-back. Address the specific evidence and decisions in the prompt so learners can compare their own attempt with a worked answer.
+Write a model response for each 60-second explanation, each Apply it exercise, and each session lab and teach-back. Answer each requested decision and evidence check. If the task asks for a drawing or a table, include the worked artifact. Use `exerciseDiagram` and `exerciseAnswerTable` for Apply it exercises. Use `explainDiagram` for short explanations or set it to `lesson` or `exercise` to reuse the corresponding diagram. Use `answerDiagram` and `answerTable` for labs and teach-backs. Diagrams follow the existing Mermaid walkthrough format. Tables specify a `caption`, `columns` and `rows`.
 
 Verify source pages directly and verify each cited video’s identity, duration and excerpt before adding it. Keep case studies synthetic. Put runnable lab files in `public/labs/` and include the run, expected result, break-and-fix, teardown and cost details in the session.
 

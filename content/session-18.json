@@ -183,7 +183,34 @@
         "Name who can propose, approve, run and stop the change. Point to where the real user evidence comes from."
       ],
       "exercise": "Sketch an approved partner pilot with one target device, temporary access, and an independent service check. Identify who can authorize expanding the scope.",
-      "exerciseAnswer": "Select one B01 device, named partner operator, approved window and least-privilege grant expiring at the end. Verify separate management and preserve the configuration before the change. Have Alder operations check a representative login, allowed traffic and a denied case. Stop and recover on missing proof. The delegated Alder change owner can authorise any increase in scope and hands the operator a new approved work order."
+      "exerciseAnswer": "Approve one B01 target, one named Cedar Delivery operator and one change window. Use scoped rights that expire at the end of the window and validate Alder’s independent recovery access before work. Alder operations checks branch login, allowed and denied traffic, and reversal. A failed login while the interface is green holds the next wave. The delegated Alder change owner can authorize a fresh work order for any wider scope.",
+      "exerciseDiagram": {
+        "title": "One-device partner pilot and scope authority",
+        "alt": "Alder approves the work order and expiring access for one B01 device. Cedar Delivery executes. Alder operations independently verifies login and enforcement. Only the delegated Alder change owner can authorize increased scope.",
+        "mermaid": "flowchart TB\n  Owner[\"Alder delegated change owner\"] --> Order[\"Approved work order<br/>B01 only, one window\"]\n  Order --> Access[\"Named time-limited access<br/>Expires at window end\"]\n  Access --> Cedar[\"Cedar Delivery changes B01\"]\n  Cedar --> Ops[\"Alder operations<br/>Independent recovery and service check\"]\n  Ops --> Gate{\"Staff login, deny and<br/>recovery proof pass?\"}\n  Gate -->|Yes: request new work order| Owner\n  Gate -->|No: hold scope| Hold[\"Recover via independent access\"]\n",
+        "steps": [
+          {
+            "title": "Constrain the delivery permission",
+            "detail": "Grant one named operator the minimum rights for one device in the approved window. Alder retains an independently tested recovery path.",
+            "focusNodes": [
+              "Owner",
+              "Order",
+              "Access",
+              "Cedar"
+            ]
+          },
+          {
+            "title": "Make Alder verify and decide",
+            "detail": "Alder operations observes staff login, policy denial and reversal. The delegated change owner decides any expansion. A failed test stops the next wave.",
+            "focusNodes": [
+              "Ops",
+              "Gate",
+              "Owner",
+              "Hold"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "2.3.1",
@@ -201,6 +228,7 @@
       "example": "Alder can inventory branches and confirm commercial terms in parallel. Out-of-band access and independent monitoring are hard prerequisites for the router pilot. Funding for the remaining branches is released only after the pilot completes initial checks, rollback and successful client traffic.",
       "explain": "Sketch a three-wave roadmap and explain which checks are hard gates and why.",
       "explainAnswer": "Inventory the estate and settle reversible preparation in parallel. Wave 1 covers B01 and starts only when out-of-band recovery and independent monitoring are proved. Wave 2 covers a representative small cohort after B01 passes route, user traffic, denial and recovery checks. Wave 3 covers the remainder after actual wave-two results support the capacity and approval decision. Commit wider funding after the evidence gate.",
+      "explainDiagram": "exercise",
       "references": [
         "plan",
         "case"
@@ -271,7 +299,46 @@
         "Sketch a three-wave roadmap and explain which checks are hard gates and why."
       ],
       "exercise": "Place inventory, a recovery rehearsal, contract commitment and the first rollout wave on a dependency diagram. Circle the evidence gate before an irreversible decision.",
-      "exerciseAnswer": "Draw inventory and access preparation → independent control and rollback rehearsal → first-wave go or hold. Commercial terms can be explored alongside inventory. A limited pilot order may follow authorisation, while commitment for the rest depends on the pilot proving client traffic, safe denial, and verified reversal. Put the decision gate between pilot results and funding the wider contract."
+      "exerciseAnswer": "Inventory and commercial terms can progress in parallel. Independent management, recovery rehearsal and monitoring are hard prerequisites for the scoped B01 pilot. Ask only for the pilot order at that point. Verify its customer and rollback evidence before a representative second wave. The circled gate blocks commitment for the remaining branches until that wave proves service, staffing and recovery.",
+      "exerciseDiagram": {
+        "title": "The three rollout waves depend on observed gates",
+        "alt": "Inventory and commercial preparation proceed independently before the B01 pilot. Independent access and restore are hard preconditions. Tested service and recovery gate a limited second wave; its results gate the wider contract and final wave.",
+        "mermaid": "flowchart TB\n  Inventory[\"Inventory 24 branches and dependencies\"] --> Prep{\"Independent access, monitoring<br/>and recovery rehearsal complete?\"}\n  Terms[\"Review commercial terms\"] --> PilotOrder[\"Approve only the pilot order\"]\n  Prep -->|Yes| PilotOrder\n  PilotOrder --> W1[\"Wave 1: B01 pilot\"]\n  W1 --> G1{\"Staff requests, denials and reversal verified?\"}\n  G1 -->|Yes, new approval| W2[\"Wave 2: small representative cohort\"]\n  W2 --> G2((\"Evidence gate<br/>Service, timing, support and reversal\"))\n  G2 -->|Pass and sponsor approves| Commit[\"Commit remaining funding and contract\"]\n  Commit --> W3[\"Wave 3: remaining branches\"]\n  Prep -->|Missing proof| Hold[\"Hold or recover\"]\n  G1 -->|Fail| Hold\n  G2 -->|Fail| Hold\n",
+        "steps": [
+          {
+            "title": "Prepare in parallel, prove recovery first",
+            "detail": "Inventory and contract discovery can run in parallel. Alder needs validated recovery access, independent observations and a scoped approval before touching B01.",
+            "focusNodes": [
+              "Inventory",
+              "Terms",
+              "Prep",
+              "PilotOrder",
+              "W1"
+            ]
+          },
+          {
+            "title": "Use the pilot to earn the next scope",
+            "detail": "Verify actual permitted and denied requests and rehearse reversal before approving the representative second cohort.",
+            "focusNodes": [
+              "W1",
+              "G1",
+              "W2",
+              "Hold"
+            ]
+          },
+          {
+            "title": "Stop before committing the wider contract",
+            "detail": "The circled gate requires matched wave-two service, timing, staffing and recovery evidence. The sponsor decides remaining funding only after that proof.",
+            "focusNodes": [
+              "W2",
+              "G2",
+              "Commit",
+              "W3",
+              "Hold"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "2.3.2",
@@ -359,7 +426,40 @@
         "In one minute, give a decision request and name the assumption most likely to reverse the cost-only ranking."
       ],
       "exercise": "Sketch a three-year comparison for keeping or replacing 24 devices. Give both options the same boundary and mark one uncertain cost that could reverse your decision.",
-      "exerciseAnswer": "For the same 24 branches and three years, compare capital/setup, subscriptions and support, shared staffing and overlap on consistent assumptions. Keeping the estate totals $25k + 3 × $50k = $175k. Refresh totals $70k + 3 × $34k = $172k, including planned overlap in setup. Another $15k of overlap raises refresh to $187k, reversing the cost-only ranking. The pilot is included in the $70k setup."
+      "exerciseAnswer": "Compare the same 24 sites and support boundary over three years before discounting. The $15k pilot is included in refresh setup, which also includes planned overlap. Additional overlap above $3k makes refresh more expensive on these assumptions. The $15k delay sensitivity reverses the base cost ranking. Keep unsupported-device exposure in the decision as a separate operational factor.",
+      "exerciseAnswerTable": {
+        "caption": "Three-year totals for the same 24 branches before discounting",
+        "columns": [
+          "Option",
+          "Setup",
+          "Annual recurring",
+          "Extra overlap",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Keep current",
+            "$25k",
+            "$50k",
+            "$0",
+            "$175k"
+          ],
+          [
+            "Phased refresh",
+            "$70k",
+            "$34k",
+            "$0",
+            "$172k"
+          ],
+          [
+            "Refresh with extra overlap",
+            "$70k",
+            "$34k",
+            "$15k",
+            "$187k"
+          ]
+        ]
+      }
     },
     {
       "id": "2.3.3",
@@ -412,7 +512,8 @@
       "failure": {
         "scenario": "A quarter passes and the entry still says “legacy network needs cleanup.”",
         "decision": "Link each concrete item to inventory, incident or versioned config, with a decision owner and repayment trigger.",
-        "resolution": "Track lower manual effort and confirm traffic protection after the change. Keep unresolved exceptions visible."
+        "resolution": "Track lower manual effort and confirm traffic protection after the change. Keep unresolved exceptions visible.",
+        "answer": "Replace the vague entry with TD-ACL, tied to the affected device inventory and the versioned rule diff for 24 branches. Record nine repeat-edit hours in the past quarter, the estimated 25-hour replacement plus validation, the network owner and a review on the third deviation or before the next wave. Close after rendered policy and permitted/denied branch observations agree and measured manual effort falls."
       },
       "questions": [
         {
@@ -447,7 +548,7 @@
         "Describe the evidence that makes a debt entry worth putting on a roadmap."
       ],
       "exercise": "Write one debt item for an unsupported edge device. Include observed service impact, the owner, a retirement trigger and the evidence that would close the item.",
-      "exerciseAnswer": "Log the unsupported B01 edge device and its manual access-policy changes. Cite a synthetic failed remote change or repeat operator intervention and give the measured service impact, such as a 12-minute interruption to branch login during one staged transfer. Network operations owns the debt. Escalate before the next wave or when another deviation occurs. Close after the approved replacement passes client access, denial and recovery checks, and the device leaves inventory."
+      "exerciseAnswer": "Debt TD-B01: the unsupported edge device needs manual ACL exceptions. The synthetic quarter records nine hours of repeat edits. In a separately labelled exercise observation, one staged change caused a 12-minute branch login interruption. Network operations owns the item. Trigger review by the third deviation or before the next branch wave, whichever comes first. Close when the supported replacement passes rendered rule comparison, permitted login, denied access and the rehearsed reversal, the old device is removed from inventory and a repeat period shows lower manual effort."
     }
   ],
   "references": [
@@ -509,7 +610,67 @@
       "The team keeps a controlled fallback if customer traffic fails. Commission a later wave only when pilot verification passes.",
       "Base totals are $175k and $172k. Refresh becomes $187k with additional overlap. The pilot is part of the refresh total."
     ],
-    "answer": "Inventory all 24 branches and prepare scoped partner access and independent recovery. Use B01 for one controlled pilot. Before the second wave, Alder’s operations lead proves first-wave login, intended denial, return traffic and rollback, and the change owner signs the next work order. Use a small representative second wave, then require its timing and support evidence before funding the balance.\n\nKeeping the estate totals $25k + 3 × $50k = $175k. Refresh totals $70k + 3 × $34k = $172k, or $187k with $15k extra overlap. Ask for the $15k pilot inside the $70k refresh setup. Record the ACL exception debt under the network owner. Replacement takes an estimated 25 hours plus validation, and last quarter consumed nine observed hours. Close after rule comparisons and permitted and denied probes. When link status is green and login fails, Alder holds the next wave and recovers using the independent path. Keep the cost and verification record.",
+    "answer": "Inventory all 24 branches and confirm ownership before provisioning named, expiring partner access. The change owner authorizes B01 only. Before Wave 1, Alder proves independent management, saved config, recovery and monitoring; after the scoped change, Alder observes a representative staff login and denied flow. Wave 2 requires documented B01 pass and a new approval. Run a small representative cohort and record bidirectional workflow and reversal timing. Wave 3 requires that sample’s service, staffing and recovery evidence plus release of the remaining funds. Observe the same workflow and alert path after each broader tranche.\n\nRequest only the $15k pilot now. It is inside $70k refresh setup, leaving $55k of setup uncommitted until owners review results. Keep costs on the three-year, 24-branch boundary: keep $175k, base refresh $172k, extra-overlap refresh $187k. The added $15k changes the cost ranking. Item TD-ACL has an estimated principal of 25 engineering hours plus validation and observed interest of nine repeat-edit hours last quarter. The network owner closes only after rule comparison, permitted and denied checks and measured reduction in repeat manual effort.\n\nWhen the link remains green but login fails, Alder operations documents the failed approved login and the Alder change owner holds expansion. Restore through independent access using the approved procedure and repeat the client probe before reopening scope. End the partner grant at the approved window.",
+    "answerDiagram": {
+      "title": "One-device partner pilot and scope authority",
+      "alt": "Alder approves the work order and expiring access for one B01 device. Cedar Delivery executes. Alder operations independently verifies login and enforcement. Only the delegated Alder change owner can authorize increased scope.",
+      "mermaid": "flowchart TB\n  Owner[\"Alder delegated change owner\"] --> Order[\"Approved work order<br/>B01 only, one window\"]\n  Order --> Access[\"Named time-limited access<br/>Expires at window end\"]\n  Access --> Cedar[\"Cedar Delivery changes B01\"]\n  Cedar --> Ops[\"Alder operations<br/>Independent recovery and service check\"]\n  Ops --> Gate{\"Staff login, deny and<br/>recovery proof pass?\"}\n  Gate -->|Yes: request new work order| Owner\n  Gate -->|No: hold scope| Hold[\"Recover via independent access\"]\n",
+      "steps": [
+        {
+          "title": "Constrain the delivery permission",
+          "detail": "Grant one named operator the minimum rights for one device in the approved window. Alder retains an independently tested recovery path.",
+          "focusNodes": [
+            "Owner",
+            "Order",
+            "Access",
+            "Cedar"
+          ]
+        },
+        {
+          "title": "Make Alder verify and decide",
+          "detail": "Alder operations observes staff login, policy denial and reversal. The delegated change owner decides any expansion. A failed test stops the next wave.",
+          "focusNodes": [
+            "Ops",
+            "Gate",
+            "Owner",
+            "Hold"
+          ]
+        }
+      ]
+    },
+    "answerTable": {
+      "caption": "Three-year totals for the same 24 branches before discounting",
+      "columns": [
+        "Option",
+        "Setup",
+        "Annual recurring",
+        "Extra overlap",
+        "Total"
+      ],
+      "rows": [
+        [
+          "Keep current",
+          "$25k",
+          "$50k",
+          "$0",
+          "$175k"
+        ],
+        [
+          "Phased refresh",
+          "$70k",
+          "$34k",
+          "$0",
+          "$172k"
+        ],
+        [
+          "Refresh with extra overlap",
+          "$70k",
+          "$34k",
+          "$15k",
+          "$187k"
+        ]
+      ]
+    },
     "breakFix": [
       "Give the delivery partner a fictional link-level “green” while login fails and identify the stop decision from the operational evidence."
     ],

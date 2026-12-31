@@ -477,7 +477,7 @@
       "diagramFocus": "In the final handoff, accept evidence a responder can reproduce.",
       "example": "Before Alder’s pilot ends, a synthetic dependency failure pages the intake operator. They locate the service dashboard, check queue age, use a scoped account and confirm a known replay. The development team observes, and the service owner signs once the escalation is independently demonstrated.",
       "exercise": "Hand one colleague a mock alert, a dashboard identifier and the intended rollback condition. Ask them to name or perform the next safe observation from the handoff materials alone. Record the missing dependency, access path or authority if they need to call the project team.",
-      "exerciseAnswer": "Give the receiving operator the synthetic page and the service dashboard reference. Ask them to identify the affected branch and make one authorized check of queue age or the failed request trace using the runbook. If they cannot access the portal or locate the rollback authority, log the exact dependency and owner and repeat the exercise after fixing it. A working project-team workaround is insufficient evidence of independent ownership.",
+      "exerciseAnswer": "Give the colleague a synthetic page: ALDER-PILOT-01, East Branch, oldest queued intake 160 seconds for five minutes and repeated failures on authenticated lookups. Point them to the Alder Intake / East Branch dashboard, panel Oldest eligible request age, and provide the scoped dashboard access route. The rehearsed guardrail tells the duty operator to stop expansion and page the cutover authority when queue age exceeds 120 seconds for five minutes. The cutover authority starts approved source return only while the source still owns writes. After target writes, keep writers fenced and follow the data-owner reconciliation decision.\n\nAsk the colleague to locate the East Branch queue panel from the page and compare its age with authenticated lookup results before changing anything. For a mock result, record: operations identity lacks the dashboard role, dashboard access owner to provision read access, then repeat the drill under the receiving operator’s own identity. A project-team workaround leaves the handoff open.",
       "explain": "Define an operational acceptance check with a trigger, responder, evidence and escalation threshold.",
       "explainAnswer": "Inject a synthetic dependency failure during the handoff drill. The on-call operator receives the page, compares queue age to the documented guardrail, and traces a test replay with their normal permissions. If diagnosis or escalation exceeds the agreed time, the operator contacts the named service owner and handoff stays open. Collect receipt, actions, elapsed time and the authorized response decision.",
       "references": [
@@ -644,6 +644,31 @@
       "example": "Alder chooses a small branch with federated identity and attachment uploads. The pilot reveals a DNS latency threshold breached during resolver failover. The next wave waits on resolver readiness, a new smoke test and proof of the existing operations escalation.",
       "explain": "Draw two waves, their shared dependency, and the fixed condition that blocks the second.",
       "explainAnswer": "Wave 1 uses a small branch that exercises federated sign-in and attachment upload. Wave 2 expands to the rest of the intended cohort. Both use the private resolver and operational escalation. Hold Wave 2 if resolver failover breaches the agreed latency limit or the receiving team cannot independently handle a drill. Repeat the affected path before expansion.",
+      "explainDiagram": {
+        "title": "Two rollout waves share a dependency",
+        "alt": "Wave 1 is a representative pilot using federated identity and attachments. Both waves use the same private resolver. Wave 2 waits for proof that resolver failover and the receiving team meet the agreed acceptance checks.",
+        "mermaid": "flowchart TB\nPilot[\"Wave 1 · Representative pilot\"] --> Gate{\"Resolver failover and on-call drill pass?\"}\nResolver[\"Shared private resolver\"] --> Pilot\nResolver --> Wave[\"Wave 2 · Remaining cohort\"]\nGate -->|\"Pass\"| Wave\nGate -->|\"Fail\"| Hold[\"Hold and repeat the affected path\"]",
+        "steps": [
+          {
+            "title": "Use a genuinely representative pilot",
+            "detail": "The first cohort exercises the shared resolver, federated sign-in and attachment workflow.",
+            "focusNodes": [
+              "Resolver",
+              "Pilot",
+              "Gate"
+            ]
+          },
+          {
+            "title": "Keep the second wave gated",
+            "detail": "Hold if measured failover latency exceeds the fixed target or the receiving team cannot act independently.",
+            "focusNodes": [
+              "Gate",
+              "Wave",
+              "Hold"
+            ]
+          }
+        ]
+      },
       "references": [
         "discover",
         "canary"
@@ -725,9 +750,36 @@
       "diagramFocus": "Mark when write authority and retirement readiness actually change.",
       "example": "Alder keeps the old attachment store read-only for two weeks while verifying download parity and scheduler logs. The storage owner confirms retention approvals, access removal and a recoverable archive before deleting the serving copy. Cost savings start after these dependencies actually clear.",
       "exercise": "After a pilot moves to the target, list the authoritative write owner and expected read path for the first pilot cohort and for everyone else. Add an overnight reader that still queries the source. Write one exact piece of evidence that would allow that dependency to be retired.",
-      "exerciseAnswer": "Route pilot reads to the target and keep all writes for the moved dataset there. Other authorised readers may use the source read-only while its approved feed from the target meets the agreed lag limit. The overnight job still reads the source. Clear its block with a scheduled end-to-end run using the new target path that produces the expected report and reads the same eligible record and attachment set, then confirm a full job cycle has no use of the old endpoint.",
+      "exerciseAnswer": "For this shared migrated dataset, the target is now the only authoritative writer. The pilot cohort reads from the target. Everyone else also writes to the target for that dataset, but can read the approved read-only source view fed from the target within the stated lag limit. The overnight job still reads the source. Clear its block with a scheduled end-to-end run using the target that produces the expected report and reconciles the eligible record and attachment set. Verify a full job cycle with no old-path calls before retirement.",
       "explain": "Draw a transition state with current writer, read routes, sync direction, data invariant and retirement gate.",
       "explainAnswer": "After target writes begin, it becomes the only authoritative writer for the migrated records. Pilot readers use the target. Remaining readers may use a tested read-only source view fed by approved target-to-source replication during overlap, with a named lag limit and parity checks. Retire after the overnight reader is moved and tested and approved retention and access checks pass.",
+      "explainDiagram": {
+        "title": "Coexistence after write authority moves",
+        "alt": "All writes for the migrated dataset go to the target. Pilot reads use the target; the remaining readers and overnight job can use the approved read-only source replica while reconciliation and lag checks hold. Retirement requires proving the scheduled job on the replacement path.",
+        "mermaid": "flowchart TB\nWriters[\"All writers for migrated records\"] --> Target[\"Target · single authoritative writer\"]\nPilot[\"Pilot readers\"] --> Target\nTarget -->|\"Approved replication and parity checks\"| Source[\"Former source · read-only\"]\nRemaining[\"Remaining readers and overnight job\"] --> Source\nRemaining -. \"Prove replacement reads\" .-> Target\nSource --> Retire[\"Retirement gate<br/>Full scheduled cycle, retention and no old calls\"]",
+        "steps": [
+          {
+            "title": "Name the invariant",
+            "detail": "There is one authoritative writer. Keep the source read-only even while readers still use it.",
+            "focusNodes": [
+              "Writers",
+              "Target",
+              "Pilot",
+              "Source"
+            ]
+          },
+          {
+            "title": "Prove the last dependency moved",
+            "detail": "Compare the expected report and records on the new path, and observe a full schedule before removing the former route.",
+            "focusNodes": [
+              "Remaining",
+              "Target",
+              "Source",
+              "Retire"
+            ]
+          }
+        ]
+      },
       "references": [
         "execute",
         "discover"
@@ -863,7 +915,34 @@
     "teardown": [
       "Keep the decision record and strip any incidental personal identifiers you wrote during practice."
     ],
-    "answer": "The service owner accepts the customer outcome, the cutover lead runs the go or return decision, the duty operator verifies the affected branch and the data owner authorizes write ownership. Before promotion record the private DNS answer, authenticated submit and retrieve, attachment integrity, a denied test account and an acknowledged synthetic page. The reversal deadline is 40 − 12 − 3 = minute 25. At minute 24 a ten-minute DNS repair cannot complete before that gate. Start the approved source return while it still owns writes and tell the service owner which check failed and when branch lookup will be revalidated.\n\nIn the second round, stop new writes while the data owner identifies the six target commitments. Preserve them, reconcile each into any intended recovery copy and test retrieval before transferring authority. An endpoint change alone could abandon those records. At 986/1,000 the wave succeeds on 98.6% versus a 99.5% requirement, so hold wider rollout and diagnose by cohort. If a scheduled job still uses the old route, migrate it and prove one full expected operating cycle without old-path calls. If the first branch’s identity path differs, add a pilot using federated sign-in and the expected attachment path before generalizing."
+    "answer": "The service owner accepts the customer outcome, the cutover lead runs the go or return decision, the duty operator verifies the affected branch and the data owner authorizes write ownership. Before promotion the duty operator records the branch private DNS answer and page receipt. The data owner checks attachment integrity and the submitted and retrieved record IDs. The service owner signs the authenticated workflow and denied test account. The cutover lead records their outcomes in the change record. The reversal deadline is 40 − 12 − 3 = minute 25. At minute 24 a ten-minute DNS repair cannot complete before that gate. Start the approved source return while it still owns writes and tell the service owner which check failed and when branch lookup will be revalidated.\n\nIn the second round, stop new writes while the data owner identifies the six target commitments. Preserve them, reconcile each into any intended recovery copy and test retrieval before transferring authority. An endpoint change alone could abandon those records. At 986/1,000 the wave succeeds on 98.6% versus a 99.5% requirement, so hold wider rollout and diagnose by cohort. If a scheduled job still uses the old route, migrate it and prove one full expected operating cycle without old-path calls. If the first branch’s identity path differs, add a pilot using federated sign-in and the expected attachment path before generalizing.",
+    "answerDiagram": {
+      "title": "Source return before and after target writes",
+      "alt": "The source remains authoritative before promotion. A minute-24 failed probe with ten minutes projected repair triggers the approved source return. After six target commits, fence writes and reconcile or recover forward under the data owner before any change to write authority.",
+      "mermaid": "flowchart TB\nSource[\"Source · active writer\"] --> Gate{\"Decision by minute 25\"}\nGate -->|\"DNS still failing at minute 24\"| Return[\"Confirm the source writer<br/>Restore client traffic\"]\nGate -->|\"Pre-promotion checks pass\"| Target[\"Target · single new writer\"]\nTarget -->|\"Six commits, then retrieval failure\"| Fence[\"Fence both write paths<br/>Identify and preserve six IDs\"]\nFence --> Choice{\"Data owner verifies reconciliation\"}\nChoice -->|\"Verified and approved\"| Return\nChoice -->|\"Return unsafe\"| Forward[\"Approved forward recovery\"]",
+      "steps": [
+        {
+          "title": "Keep the pre-promotion route reversible",
+          "detail": "At minute 24, a ten-minute fix cannot pass before the minute-25 gate. The source is still the safe writer.",
+          "focusNodes": [
+            "Source",
+            "Gate",
+            "Return"
+          ]
+        },
+        {
+          "title": "Protect post-promotion records",
+          "detail": "The second round requires reconciliation of all six committed IDs and verified retrieval before transferring authority.",
+          "focusNodes": [
+            "Target",
+            "Fence",
+            "Choice",
+            "Return",
+            "Forward"
+          ]
+        }
+      ]
+    }
   },
   "quiz": [
     {
@@ -1042,6 +1121,30 @@
         "standard": "Use 40 minus 12 minus 3 and a realistic Alder workflow with a named acceptor and test."
       }
     ],
-    "answer": "I would draw source → isolated target and mark one live writer at every point. The 40-minute outage budget minus 12 minutes for the independently verified return and three minutes of margin leaves minute 25. The cutover lead must start the approved return at that boundary if the gate is unproven. Before promotion the source owns writes, so a rehearsed traffic reversal can restore service. After a new target write, fence writers and have the data owner reconcile every accepted target record or choose forward recovery under the incident plan.\n\nI would pilot a small branch that actually uses federated authentication and attachments. Run private DNS, authenticated submit and retrieve, attachment integrity, an unauthorized role denial, and a timed alert rehearsal under the receiving operator’s own access. Expand only with measured cohort results, passed recovery and an accepted operational handoff. Keep the old path read-only until the overnight consumer is migrated and completes a full schedule on the target, parity and retention are verified, and the service and data owners approve retirement."
+    "answer": "I would draw source → isolated target and mark one live writer at every point. The 40-minute outage budget minus 12 minutes for the independently verified return and three minutes of margin leaves minute 25. The cutover lead must start the approved return at that boundary if the gate is unproven. Before promotion the source owns writes, so a rehearsed traffic reversal can restore service. After a new target write, fence writers and have the data owner reconcile every accepted target record or choose forward recovery under the incident plan.\n\nI would pilot a small branch that actually uses federated authentication and attachments. Run private DNS, authenticated submit and retrieve, attachment integrity, an unauthorized role denial, and a timed alert rehearsal under the receiving operator’s own access. Expand only with measured cohort results, passed recovery and an accepted operational handoff. Keep the old path read-only until the overnight consumer is migrated and completes a full schedule on the target, parity and retention are verified, and the service and data owners approve retirement.",
+    "answerDiagram": {
+      "title": "A single writer through Alder’s migration",
+      "alt": "The source writes while the target is isolated. At minute 25 failed acceptance triggers return to the source only if the target has not taken writes. After promotion, preserving committed records is required before any return.",
+      "mermaid": "flowchart TB\nSource[\"Source writer · target isolated\"] --> Review{\"Gate closes at minute 25\"}\nReview -->|\"Failed gate before promotion\"| Source\nReview -->|\"Approved switch\"| Target[\"Target is sole writer<br/>Source remains read-only\"]\nTarget -->|\"New target write and failure\"| Hold[\"Fence, preserve and reconcile\"]\nHold --> Authorize[\"Data owner approves recovery choice\"]",
+      "steps": [
+        {
+          "title": "Explain the last reversible point",
+          "detail": "Subtract 12 minutes of verified return and three minutes of margin from the 40-minute budget.",
+          "focusNodes": [
+            "Source",
+            "Review"
+          ]
+        },
+        {
+          "title": "Name what changes after promotion",
+          "detail": "An endpoint change cannot recover accepted records. Keep both paths fenced while the data owner verifies reversal or forward recovery.",
+          "focusNodes": [
+            "Target",
+            "Hold",
+            "Authorize"
+          ]
+        }
+      ]
+    }
   }
 }

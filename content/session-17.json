@@ -156,7 +156,8 @@
       "failure": {
         "scenario": "The reference diagram says transfer but has no success boundary.",
         "decision": "What would you ask the author?",
-        "resolution": "Clarify whether acceptance means durable enqueue or completed retrieval, and define data ownership, replay, deduplication and evidence."
+        "resolution": "Clarify whether acceptance means durable enqueue or completed retrieval, and define data ownership, replay, deduplication and evidence.",
+        "answer": "Define durable intake acceptance as a successful response with a stable case ID written by the intake service. Define reporting completion as a separate acknowledgement for that same ID. An integration worker retries with an idempotency key and owns mismatch or replay investigation. Have intake and reporting owners reconcile the paired timestamps and IDs before calling the transfer complete."
       },
       "questions": [
         {
@@ -191,7 +192,50 @@
         "Walk one request and one failure through the logical and deployment views, naming who observes each."
       ],
       "exercise": "Draw the same Records request twice. Show the workflow and trust boundaries in the logical view, then place the resolver, private endpoint, and policy in the deployed view.",
-      "exerciseAnswer": "In the logical view, draw authorised staff → accept case → store metadata → queue transfer → reporting receipt. Put a trust crossing at staff identity and a separate one at the worker’s reporting credentials. In the deployment view, draw branch resolver → private name answer → approved routed path → private endpoint → app role check. Label the queue and idempotent worker, and give application and integration owners the matching accepted ID and receipt."
+      "exerciseAnswer": "The views follow the same attachment and accepted ID. The logical view emphasizes the workflow and the staff and worker trust crossings. The deployed view puts the staff-role check on intake and the worker-role check at reporting. DNS supplies an address; the HTTPS request travels over the approved route. Have application and integration owners verify the same accepted ID and downstream receipt.",
+      "exerciseDiagram": {
+        "title": "One intake request in a logical view and a deployed view",
+        "alt": "The logical view places staff and reporting trust boundaries around an intake workflow. The deployed view separates DNS resolution from the private connection and identifies where staff and reporting permissions are enforced.",
+        "mermaid": "flowchart TB\n  subgraph L[\"Logical view: workflow and trust\"]\n    LStaff[\"Staff submits attachment\"] --> LRole{\"Staff role allowed?\"}\n    LRole --> LIntake[\"Accept case and store metadata\"]\n    LIntake --> LQueue[\"Queue accepted case ID\"]\n    LQueue --> LWorker{\"Reporting worker<br/>credential accepted?\"}\n    LWorker --> LReport[\"Confirm downstream receipt\"]\n  end\n  subgraph D[\"Deployed view: active dependencies\"]\n    Branch[\"Approved branch client\"] -.->|DNS query| Resolver[\"Branch resolver\"]\n    Resolver -.->|Private answer| Branch\n    Branch -->|HTTPS over approved route| PE[\"Private endpoint\"]\n    PE --> App[\"Intake API enforces staff role\"]\n    App --> Queue[\"Reporting queue\"]\n    Queue --> Worker[\"Worker deduplicates accepted ID\"]\n    Worker --> Report[\"Reporting enforces worker role\"]\n    IdP[\"Shared identity provider<br/>Assumption to prove\"] -.-> App\n    IdP -.-> Report\n  end\n",
+        "steps": [
+          {
+            "title": "Follow the workflow independent of deployment",
+            "detail": "The staff authorization check precedes acceptance. The reporting worker crosses a separate trust boundary and needs its own authorized credential.",
+            "focusNodes": [
+              "LStaff",
+              "LRole",
+              "LIntake",
+              "LQueue",
+              "LWorker",
+              "LReport"
+            ]
+          },
+          {
+            "title": "Place the real enforcement points",
+            "detail": "Branch DNS returns the intended private address. HTTPS follows its own routed path. Intake validates staff access, while reporting verifies the worker’s identity.",
+            "focusNodes": [
+              "Branch",
+              "Resolver",
+              "PE",
+              "App",
+              "Worker",
+              "Report",
+              "IdP"
+            ]
+          },
+          {
+            "title": "Verify the same accepted ID across the queue",
+            "detail": "Compare the intake acknowledgement, queue age, worker attempt and downstream receipt. Check normal branch identity before widening the pilot.",
+            "focusNodes": [
+              "App",
+              "Queue",
+              "Worker",
+              "Report",
+              "IdP"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "2.1.3",
@@ -275,7 +319,7 @@
         "Write a testable latency, access or recovery requirement with a failure signal and acceptance owner."
       ],
       "exercise": "Rewrite “recovery should be fast” as an acceptance check for a failed branch link. State the affected workflows, measurement start and end, and evidence owner.",
-      "exerciseAnswer": "For the selected branch, start the clock when operations withdraws the primary link during an approved drill. Within two minutes restore authorised intake and retrieval through the backup from a representative staff client, with accepted IDs still retrievable and the denied test role still blocked. Record the failure time and first successful synthetic completion. The service owner accepts the result with operations supplying route and application evidence."
+      "exerciseAnswer": "In an approved outage rehearsal, withdraw the primary branch link and start the clock at the recorded fault time. Stop it when a representative authorized branch user successfully submits and retrieves the same synthetic case over the surviving path. Require at most two minutes elapsed, retrieval of all acknowledged test IDs, and continued denial for the unauthorized role. Branch operations supplies link, route and client observations; the service owner signs the result. A restored link alone leaves the user outcome unverified."
     },
     {
       "id": "2.1.4",
@@ -293,6 +337,7 @@
       "example": "Alder requires access to intake to be authenticated and observable with one tested non-authorized role. The reference uses a private endpoint and a specific access chain. A second product proves the same external outcome on an approved path using different infrastructure.",
       "explain": "Choose one requirement and illustrate it as a standard, reference diagram and supported block.",
       "explainAnswer": "The standard requires staff authentication, a denied-role result and observable private access from approved branches. The reference explains a private endpoint, managed DNS and routed connectivity with the app enforcing role decisions. The supported building block implements the endpoint and DNS settings and ships versioned checks. A different approved operating model can use another pattern and prove the same standard outcomes.",
+      "explainDiagram": "exercise",
       "references": [
         "framework",
         "views",
@@ -364,7 +409,33 @@
         "Choose one requirement and illustrate it as a standard, reference diagram and supported block."
       ],
       "exercise": "Draft a private-access standard, a preferred implementation pattern, and a reusable template check. Identify which artifact a team would change if its operating model differs.",
-      "exerciseAnswer": "The standard requires the release owner to prove approved private access and denied unauthorised access before promotion. The pattern routes approved branches to a private endpoint with managed name resolution and app role checks. The building block is a versioned module that checks its expected private exposure property and DNS link. Change the pattern or module variant for a different operating model and retain the outcome-based test."
+      "exerciseAnswer": "S-17: before promotion, a permitted staff identity must retrieve a record from an approved private branch path, and an unauthorized identity from that same path must be denied. The preferred pattern combines private resolution, a routed private endpoint and app role checks. The versioned module can check that public exposure is disabled for the supported resource and the private zone links to the intended network. An eligible alternate operating model changes the reference pattern or module variant. Keep the standard’s demonstrated outcomes and confirm them from the actual branch.",
+      "exerciseDiagram": {
+        "title": "Private-access outcome, pattern and module check",
+        "alt": "A private-access standard defines allowed and denied outcomes. The reference pattern shows DNS, routing, a private endpoint and app policy. A versioned module checks private exposure and the intended zone link.",
+        "mermaid": "flowchart TB\n  Standard[\"Standard: approved private read succeeds<br/>Unauthorized identity is denied\"]\n  Standard --> Reference[\"Reference: approved branch DNS and path\"]\n  Reference --> Endpoint[\"Private endpoint\"]\n  Endpoint --> Roles[\"API enforces record role\"]\n  Standard --> Module[\"Versioned module check\"]\n  Module --> Check[\"Public exposure disabled<br/>Intended private zone linked\"]\n  Roles --> Runtime[\"Retest via real approved caller\"]\n  Check -.-> Runtime\n",
+        "steps": [
+          {
+            "title": "Start with the acceptance requirement",
+            "detail": "The owner needs a permitted private request and a denied identity. Keep this outcome stable across eligible implementation patterns.",
+            "focusNodes": [
+              "Standard",
+              "Reference",
+              "Endpoint",
+              "Roles"
+            ]
+          },
+          {
+            "title": "Separate module checks from observed service",
+            "detail": "Check supported planned properties in the versioned module, then verify the actual route and application result from the consumer.",
+            "focusNodes": [
+              "Module",
+              "Check",
+              "Runtime"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "2.2.3",
@@ -448,7 +519,7 @@
         "Classify a design’s blast radius and explain what evidence and authority it needs."
       ],
       "exercise": "Two releases each remove half of a shared fallback. Decide who reviews them together and name one outcome the combined rehearsal must prove.",
-      "exerciseAnswer": "Send both releases to the owner of the shared fallback and the delegated design authority as one cumulative change. Rehearse both modifications together while withdrawing the normal path. Require the remaining route and staff lookup to work with the expected denied access and independent rollback. Separate green component checks leave combined survivability unproven."
+      "exerciseAnswer": "The shared fallback owner produces a combined dependency diff, and the delegated design authority reviews the two releases as one change to a common risk boundary. With both modifications present, remove the normal path and require an authorized branch lookup to succeed through the surviving fallback within its agreed threshold, with the denied role still blocked. If the combined rehearsal fails, hold both releases or stage them separately with a proved replacement path."
     },
     {
       "id": "2.2.6",
@@ -532,7 +603,7 @@
         "Describe how you would turn a recurring issue into a tested pattern and an approved change."
       ],
       "exercise": "Turn one office-hours finding about DNS drift into a reusable example. Identify the reviewer, how to test the proposed standard, and where to record the decision.",
-      "exerciseAnswer": "Bring an intake example where configured DNS resolves a public address through an unintended path. A resolver operator reviews the synthetic diagram and diff. Reproduce the wrong answer, apply the proposed approved private-zone/forwarding pattern and replay a correct answer from the branch and a denied out-of-scope case. Record the standard change and test evidence in the decision register and link it from the reusable example."
+      "exerciseAnswer": "Publish a versioned synthetic branch example with a wrong resolver rule, expected private answer, proposed forwarding diff and instructions for the permitted and denied probes. A resolver operator reviews the rendered change and verifies the repeatable wrong answer, correct private resolution and successful staff request after the corrected rule, and a still-denied test persona. The delegated design authority approves any change to the standard. Record the decision, scope and tests in the decision register and link it from the example."
     },
     {
       "id": "2.2.7",
@@ -616,7 +687,7 @@
         "Contrast what the automated check proves with which risk remains for a delegated reviewer."
       ],
       "exercise": "Draft one control a pipeline can evaluate from a request and one that needs a reviewer to inspect runtime evidence. Name the owner for failures in each case.",
-      "exerciseAnswer": "Automate rejection of a new resource with an unapproved public-access setting and send failed policy evidence to delivery. Service and security owners inspect branch reachability, the denied role and rollback proof before promoting the workflow. Route any eligible exception to the delegated risk owner with an expiry and retest."
+      "exerciseAnswer": "Pipeline rule: reject a covered resource when the request explicitly enables public access or omits the required private control. Send the property and rule result to the delivery owner. Runtime rule: require a timestamped authorized private lookup, explicit denied-role result and successful reversal before promotion. The service owner holds release and works with security and routing owners to explain any missing evidence."
     }
   ],
   "references": [
@@ -699,7 +770,50 @@
       "The review label matches the actual impact and evidence.",
       "The design identifies the trust and data boundary and names the observed test result."
     ],
-    "answer": "In the context view, staff use intake and a reporting worker has its own role to read accepted IDs. In deployment, trace approved branch resolution and routing → private endpoint → intake role check → queue → reporting worker. Both services depend on the shared identity provider. Run 500 eligible requests in 30 minutes. Require p95 under two seconds, representative retrieval and denial for a test user without the role. A standards-compliant single-service change supplies planned configuration and probe results. A shared identity migration needs combined impact evidence, fallback proof and delegated review.\n\nRequire staff reads through the approved private path and record signed evidence for permitted and denied cases. Use the reference private-endpoint pattern and record any delegated emergency exception’s expiry and closure test. If the pilot used a different identity provider, add normal branch identity to the sample and hold expansion until both cases pass. If an exemption is requested, obtain named approval, record exact scope, expiry and compensating control, then retest baseline before closing.",
+    "answer": "Use the context view for staff submission and the reporting trust crossing. In deployment, check the branch’s private DNS and route independently, then the intake app’s staff role, the reporting queue and the worker’s separate role. The shared identity provider is a hypothesis for both services. Verify it from their actual configuration and token acceptance.\n\nRun 500 eligible submissions in 30 minutes from representative branches. Require client-to-durable acceptance p95 under two seconds and retrieval of each accepted synthetic ID. Attempt the same record read with a test identity missing the required role and attach the explicit denial. A routine change in one service under the existing standard needs its planned properties and permitted/denied probes. A shared identity migration needs cross-team review, combined dependencies and a tested fallback. The standard requires permitted staff reads via the approved private path and denied unauthorized reads. The private-endpoint reference and versioned module implement that outcome for the supported path.\n\nExample exception: allow one named operator to use an approved isolated support path for generated data from 14:00 to 16:00 UTC on the trial date, under the delegated risk owner. Review audit records during the window and verify that the route and grant are removed at expiry. If the pilot used a different identity provider, include normal branch identities, including the denied case, and hold promotion until that sample passes. An exemption needs the approving delegation, exact scope, expiry, safeguard and tested closure.",
+    "answerDiagram": {
+      "title": "One intake request in a logical view and a deployed view",
+      "alt": "The logical view places staff and reporting trust boundaries around an intake workflow. The deployed view separates DNS resolution from the private connection and identifies where staff and reporting permissions are enforced.",
+      "mermaid": "flowchart TB\n  subgraph L[\"Logical view: workflow and trust\"]\n    LStaff[\"Staff submits attachment\"] --> LRole{\"Staff role allowed?\"}\n    LRole --> LIntake[\"Accept case and store metadata\"]\n    LIntake --> LQueue[\"Queue accepted case ID\"]\n    LQueue --> LWorker{\"Reporting worker<br/>credential accepted?\"}\n    LWorker --> LReport[\"Confirm downstream receipt\"]\n  end\n  subgraph D[\"Deployed view: active dependencies\"]\n    Branch[\"Approved branch client\"] -.->|DNS query| Resolver[\"Branch resolver\"]\n    Resolver -.->|Private answer| Branch\n    Branch -->|HTTPS over approved route| PE[\"Private endpoint\"]\n    PE --> App[\"Intake API enforces staff role\"]\n    App --> Queue[\"Reporting queue\"]\n    Queue --> Worker[\"Worker deduplicates accepted ID\"]\n    Worker --> Report[\"Reporting enforces worker role\"]\n    IdP[\"Shared identity provider<br/>Assumption to prove\"] -.-> App\n    IdP -.-> Report\n  end\n",
+      "steps": [
+        {
+          "title": "Follow the workflow independent of deployment",
+          "detail": "The staff authorization check precedes acceptance. The reporting worker crosses a separate trust boundary and needs its own authorized credential.",
+          "focusNodes": [
+            "LStaff",
+            "LRole",
+            "LIntake",
+            "LQueue",
+            "LWorker",
+            "LReport"
+          ]
+        },
+        {
+          "title": "Place the real enforcement points",
+          "detail": "Branch DNS returns the intended private address. HTTPS follows its own routed path. Intake validates staff access, while reporting verifies the worker’s identity.",
+          "focusNodes": [
+            "Branch",
+            "Resolver",
+            "PE",
+            "App",
+            "Worker",
+            "Report",
+            "IdP"
+          ]
+        },
+        {
+          "title": "Verify the same accepted ID across the queue",
+          "detail": "Compare the intake acknowledgement, queue age, worker attempt and downstream receipt. Check normal branch identity before widening the pilot.",
+          "focusNodes": [
+            "App",
+            "Queue",
+            "Worker",
+            "Report",
+            "IdP"
+          ]
+        }
+      ]
+    },
     "breakFix": [
       "The pilot uses a different identity provider from normal branches. Extend the sample.",
       "Add an explicit exemption and show the manual approval and expiry it needs."
@@ -854,6 +968,49 @@
   "teachback": {
     "prompt": "In 3–5 minutes, draw both views of an intake attachment, write a testable non-functional requirement, and explain how a supported building block and a proportionate review prove it. Include one hypothetical exception.",
     "answer": "Start logically with an authorised staff member submitting an attachment, a durable acceptance boundary, and a queued copy for reporting. In deployment, branch DNS returns the intended private endpoint. Routing permits the branch path, the application checks the staff role, and a separately authorised worker sends and deduplicates accepted IDs. Operators compare queue age and receipt for the same ID.\n\nMy example acceptance run is 500 eligible requests in 30 minutes, p95 under two seconds to durable acceptance, and successful retrieval of every accepted ID. Include a denied persona and notification acknowledgement. A versioned private-endpoint module provides the supported starting point. Its automated properties produce evidence for routine changes, while an identity migration invokes cross-team review of outages and fallback. For a bounded emergency variance, the delegated owner signs scope and expiry, requires a compensating check and verifies the baseline afterwards.",
+    "answerDiagram": {
+      "title": "One intake request in a logical view and a deployed view",
+      "alt": "The logical view places staff and reporting trust boundaries around an intake workflow. The deployed view separates DNS resolution from the private connection and identifies where staff and reporting permissions are enforced.",
+      "mermaid": "flowchart TB\n  subgraph L[\"Logical view: workflow and trust\"]\n    LStaff[\"Staff submits attachment\"] --> LRole{\"Staff role allowed?\"}\n    LRole --> LIntake[\"Accept case and store metadata\"]\n    LIntake --> LQueue[\"Queue accepted case ID\"]\n    LQueue --> LWorker{\"Reporting worker<br/>credential accepted?\"}\n    LWorker --> LReport[\"Confirm downstream receipt\"]\n  end\n  subgraph D[\"Deployed view: active dependencies\"]\n    Branch[\"Approved branch client\"] -.->|DNS query| Resolver[\"Branch resolver\"]\n    Resolver -.->|Private answer| Branch\n    Branch -->|HTTPS over approved route| PE[\"Private endpoint\"]\n    PE --> App[\"Intake API enforces staff role\"]\n    App --> Queue[\"Reporting queue\"]\n    Queue --> Worker[\"Worker deduplicates accepted ID\"]\n    Worker --> Report[\"Reporting enforces worker role\"]\n    IdP[\"Shared identity provider<br/>Assumption to prove\"] -.-> App\n    IdP -.-> Report\n  end\n",
+      "steps": [
+        {
+          "title": "Follow the workflow independent of deployment",
+          "detail": "The staff authorization check precedes acceptance. The reporting worker crosses a separate trust boundary and needs its own authorized credential.",
+          "focusNodes": [
+            "LStaff",
+            "LRole",
+            "LIntake",
+            "LQueue",
+            "LWorker",
+            "LReport"
+          ]
+        },
+        {
+          "title": "Place the real enforcement points",
+          "detail": "Branch DNS returns the intended private address. HTTPS follows its own routed path. Intake validates staff access, while reporting verifies the worker’s identity.",
+          "focusNodes": [
+            "Branch",
+            "Resolver",
+            "PE",
+            "App",
+            "Worker",
+            "Report",
+            "IdP"
+          ]
+        },
+        {
+          "title": "Verify the same accepted ID across the queue",
+          "detail": "Compare the intake acknowledgement, queue age, worker attempt and downstream receipt. Check normal branch identity before widening the pilot.",
+          "focusNodes": [
+            "App",
+            "Queue",
+            "Worker",
+            "Report",
+            "IdP"
+          ]
+        }
+      ]
+    },
     "criteria": [
       {
         "label": "Accuracy",

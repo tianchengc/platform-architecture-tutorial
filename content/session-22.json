@@ -257,7 +257,7 @@
         "alerts"
       ],
       "exercise": "Run the downloadable synthetic five-minute replay. Locate failure, healthy data and missing evidence on different branches.",
-      "exerciseAnswer": "In the five-minute replay East has 3 errors in 5 observed requests and meets both thresholds at 60%. West has 0 of 4 and observed healthy data. North has no observations or error rate. The East event at exactly 10:05 is outside scope. East requires delivery investigation after confirmed firing. North requires source cadence, scope, destination and ingestion checks."
+      "exerciseAnswer": "In the download folder, run node replay.mjs using Node.js 18 or newer. East is 3 errors in 5 requests and meets both thresholds at 60%. West is 0 of 4 and below threshold with observed traffic. North has no samples or computed error rate. The East event at 10:05 UTC is outside the window. For East, compare known firing with delivery and receiver acknowledgement. For North, check expected probe cadence, workspace, scope and ingestion freshness."
     }
   ],
   "quiz": [
@@ -536,6 +536,35 @@
         "name": "Local replay script",
         "path": "labs/session-22/replay.mjs"
       }
-    ]
+    ],
+    "answerTable": {
+      "caption": "Observed one-window replay before adding the North sample",
+      "columns": [
+        "Branch",
+        "In scope",
+        "Rule result",
+        "First missing evidence"
+      ],
+      "rows": [
+        [
+          "East",
+          "3 errors / 5 requests (60%)",
+          "Condition met. Firing supplied.",
+          "Delivery and on-call acknowledgement"
+        ],
+        [
+          "West",
+          "0 / 4 (0%)",
+          "Below threshold with observed traffic.",
+          "None needed for this window"
+        ],
+        [
+          "North",
+          "No samples",
+          "No rate or threshold conclusion.",
+          "Expected probe and ingestion freshness"
+        ]
+      ]
+    }
   }
 }

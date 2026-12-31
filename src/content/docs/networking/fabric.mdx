@@ -52,7 +52,7 @@ Which evidence would distinguish stale overlay reachability from a filter that i
 
 <Answer>
 
-Record the source, destination, tenant context and test time. Compare the workload’s local attachment with the border’s EVPN record and forwarding entry. A record pointing to the former leaf predicts traffic encapsulated to the former VTEP. Check a fresh capture or counter at the border and receiving leaf. If traffic arrives at the new leaf in the correct context, check the relevant policy and return path. Re-run the same client test after an approved correction so the verification exercises the original boundary.
+Record the source, destination, tenant context and test time. Compare the workload’s local attachment with the border’s EVPN record and forwarding entry. A record pointing to the former leaf, corroborated by a capture showing encapsulation to the former VTEP, supports stale overlay reachability. If the same flow reaches the new leaf in the correct tenant context, look for a matching deny log or a controlled increase on the applicable policy counter. If neither observation explains the loss, trace the reply independently. Repeat the same campus test after an approved correction.
 
 </Answer>
 

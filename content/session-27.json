@@ -314,7 +314,59 @@
     "teardown": [
       "Retain only synthetic examples for later recall."
     ],
-    "answer": "Choose a paired pilot for one branch. A provider might add out-of-hours coverage, subject to support rights and response evidence; automation could make repeatable steps easier but still needs safe recovery access and a human escalation. The independent drill asks the second operator to use the runbook, restore private DNS and the application within 20 minutes and demonstrate the denied case. A synthetic 17-minute result supports the limited scope.\n\nAsk the sponsor for two weeks and named operator time. Record the pairing decision, comparison options, expected effort, acceptance observations, ops owner and review date. If both responders are unavailable together, redesign the rota and verify coverage before acceptance. At 24 minutes hold expansion, identify the slow step, revise access, handoff or tooling as appropriate, and repeat the original drill."
+    "answer": "Approve a two-week pilot for one staffed branch on Alder’s supported DNS path. Keeping the existing supported resolver avoids change effort while leaving the single-operator dependency in place. Accept the pilot only if a backup operator independently restores the intended private name and application response within 20 minutes and the denial control still works. The network operations lead owns the drill and returns the evidence to the delegated sponsor.\n\nDecision record ALDER-27. Proposed one-branch pairing with scheduled primary and backup effort. Compare provider coverage and automation using the named access boundaries. Expected benefit is one more available qualified responder for the pilot, with no cash saving claimed. Record the independent synthetic 17-minute result, the successful denial control and the tested branch and duty window. Revisit at pilot close or after a resolver change.\n\nIf the two responders are unavailable together, assign a separately available backup or adjust the duty schedule, then verify rota and access. At 24 minutes, hold expansion. Find the step that exceeded the limit, assign a scoped access, runbook or tool change, and rerun the same independent drill.",
+    "answerDiagram": {
+      "title": "Move from one responder to tested backup coverage",
+      "alt": "The operations manager proposes pairing after identifying a primary-only DNS recovery dependency. An independent reviewer verifies a second operator and sends measured evidence to the sponsor.",
+      "mermaid": "flowchart TB\nGap[\"Records private DNS<br/>One authorized recovery operator\"] --> Options[\"Operations manager<br/>Compare pairing, provider and automation\"]\n    Options --> Ask[\"Sponsor<br/>Approve two-week scoped pilot and staffed time\"]\n    Ask --> Prepare[\"Primary and backup<br/>Practice with scoped recovery access\"]\n    Prepare --> Proof{\"Independent reviewer<br/>Private answer, app lookup and denial in 20 minutes?\"}\n    Proof -->|\"17 minutes, all checks pass\"| Accept[\"Record tested branch and shift coverage\"]\n    Proof -->|\"24 minutes or missing evidence\"| Hold[\"Hold and fix access, handoff or tooling\"]",
+      "steps": [
+        {
+          "title": "Make the coverage gap actionable",
+          "detail": "The operations manager scopes the gap and proposes a bounded pilot. The sponsor decides the staff time and the operations lead owns the new backup assignment.",
+          "focusNodes": [
+            "Gap",
+            "Options",
+            "Ask",
+            "Prepare"
+          ]
+        },
+        {
+          "title": "Distinguish a trained backup from verified coverage",
+          "detail": "The reviewer checks access, availability, timing and the measured allowed and denied behavior. A successful drill supports the tested scope.",
+          "focusNodes": [
+            "Prepare",
+            "Proof",
+            "Accept",
+            "Hold"
+          ]
+        }
+      ]
+    },
+    "answerTable": {
+      "caption": "Compare three ways to cover Alder’s DNS recovery",
+      "columns": [
+        "Option",
+        "Staff effort",
+        "Rights and time"
+      ],
+      "rows": [
+        [
+          "Pair a backup",
+          "Primary coaches for two weeks with named backup time.",
+          "Grant the backup independent scoped access. Prove branch restore within 20 minutes."
+        ],
+        [
+          "Contract provider coverage",
+          "Internal owner prepares escalation and manages contract.",
+          "Confirm allowed operation, contracted shift and measured time to actual recovery."
+        ],
+        [
+          "Automate the tested steps",
+          "Build and maintain the repeatable recovery workflow.",
+          "Constrain the automation identity. Test failure and escalation under the same time budget."
+        ]
+      ]
+    }
   },
   "quiz": [
     {
@@ -461,6 +513,33 @@
         "standard": "Use the 17-minute drill result against the 20-minute criterion and a credible decision request."
       }
     ],
-    "answer": "Only one operator can restore Alder’s branch private DNS today, so a written runbook alone leaves a coverage risk. I’m asking for a two-week pilot with a second operator and an operations lead accountable for training, permissions and coverage. Pairing is the smallest intervention; provider coverage needs an agreed scope, and automation needs clear recovery ownership.\n\nThe independent drill restores the expected private address and application workflow while the deny test stays in place. One synthetic 17-minute run meets the 20-minute criterion, and it warrants only the tested scope. A 24-minute run or overlapping schedules means hold and retest. The decision record should show options, scope, cost assumptions, owner, observed evidence, acceptance outcome and when to reopen, such as a resolver change."
+    "answer": "Only one operator can restore Alder’s branch private DNS today, so a written runbook alone leaves a coverage risk. I’m asking for a two-week pilot with a second operator and an operations lead accountable for training, permissions and coverage. Pairing is the smallest intervention; provider coverage needs an agreed scope, and automation needs clear recovery ownership.\n\nThe independent drill restores the expected private address and application workflow while the deny test stays in place. One synthetic 17-minute run meets the 20-minute criterion, and it warrants only the tested scope. A 24-minute run or overlapping schedules means hold and retest. The decision record should show options, scope, cost assumptions, owner, observed evidence, acceptance outcome and when to reopen, such as a resolver change.",
+    "answerDiagram": {
+      "title": "Move from one responder to tested backup coverage",
+      "alt": "The operations manager proposes pairing after identifying a primary-only DNS recovery dependency. An independent reviewer verifies a second operator and sends measured evidence to the sponsor.",
+      "mermaid": "flowchart TB\nGap[\"Records private DNS<br/>One authorized recovery operator\"] --> Options[\"Operations manager<br/>Compare pairing, provider and automation\"]\n    Options --> Ask[\"Sponsor<br/>Approve two-week scoped pilot and staffed time\"]\n    Ask --> Prepare[\"Primary and backup<br/>Practice with scoped recovery access\"]\n    Prepare --> Proof{\"Independent reviewer<br/>Private answer, app lookup and denial in 20 minutes?\"}\n    Proof -->|\"17 minutes, all checks pass\"| Accept[\"Record tested branch and shift coverage\"]\n    Proof -->|\"24 minutes or missing evidence\"| Hold[\"Hold and fix access, handoff or tooling\"]",
+      "steps": [
+        {
+          "title": "Make the coverage gap actionable",
+          "detail": "The operations manager scopes the gap and proposes a bounded pilot. The sponsor decides the staff time and the operations lead owns the new backup assignment.",
+          "focusNodes": [
+            "Gap",
+            "Options",
+            "Ask",
+            "Prepare"
+          ]
+        },
+        {
+          "title": "Distinguish a trained backup from verified coverage",
+          "detail": "The reviewer checks access, availability, timing and the measured allowed and denied behavior. A successful drill supports the tested scope.",
+          "focusNodes": [
+            "Prepare",
+            "Proof",
+            "Accept",
+            "Hold"
+          ]
+        }
+      ]
+    }
   }
 }
