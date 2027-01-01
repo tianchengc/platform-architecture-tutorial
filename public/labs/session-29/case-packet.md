@@ -35,3 +35,7 @@ The existing approved helper can supply a read-only staging replica using synthe
 3. Reference architecture diagram with current source, intended private target, identity decisions, telemetry scope, ownership and alternate recovery route. Label current and proposed flows.
 4. Transition table with read-only and write steps distinguished. Include restore evidence, source retirement checks and accountable decision roles.
 5. Two written exception decisions and a supplier review note. Give test inputs, deliverables, owners, due dates and the fallback if private readiness is unproven.
+
+After drafting, compare the topology, acceptance checks and transition
+states under **Reveal a worked lab walkthrough** in
+[Session 29](https://tianchengc.github.io/platform-architecture-tutorial/sessions/29/#lab).

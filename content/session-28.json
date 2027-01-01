@@ -196,7 +196,7 @@
         "applied"
       ],
       "exercise": "Choose one failed capstone observation. Write a dated practice task and the output a reviewer will accept as evidence of transfer.",
-      "exerciseAnswer": "Baseline: my capstone showed a healthy data-centre response while the affected branch had no comparable evidence. By day 7, spend an hour collecting the same synthetic DNS and application checks from affected and healthy branches, then book 30 minutes for review. The artifact is a timestamped comparison and an owned next check. The reviewer supplies a new branch with healthy DNS but an authorization denial; I pass by choosing evidence at that new boundary.",
+      "exerciseAnswer": "The capstone showed a healthy data-centre observation but no tests from the affected branch. On 7 November 2031, spend an hour gathering the same synthetic DNS and application checks from affected and healthy branches. Book a 30-minute review with the resolver owner. Attach timestamped results, the first divergent boundary and an owned next check. For transfer, diagnose a changed case where name resolution and transport succeed but authorization fails. The reviewer expects you to hand the case to the service owner with evidence of the application’s access verdict.",
       "explainAnswer": "My target is deciding whether a failed Records request should go to the resolver or service owner. My baseline diagram has the right topology and lacks a failing-source observation. This week I’ll produce a matched branch comparison for review. I’ll prove transfer on a changed case by tracing a healthy private connection with an access denial and naming the application owner’s next check."
     },
     {
@@ -301,7 +301,7 @@
         "service-study"
       ],
       "exercise": "Compare one official credential outline with a role outcome. Attach a work sample the credential alone cannot provide and name the review date.",
-      "exerciseAnswer": "Use Microsoft’s Azure solutions architect outline to check coverage of hybrid network and security design decisions. Pair it with a reviewed rollout diagram and a synthetic branch failover rehearsal that records allowed access, denied access and the rollback criterion. Review on day 30 and change the learning sequence if cost allocation or service handoff becomes the next assigned outcome.",
+      "exerciseAnswer": "Compare Microsoft Certified: Azure Solutions Architect Expert’s published network, security and business continuity design scope with Alder’s need to design and defend a private branch rollout. It covers design knowledge. Attach a reviewed rollout diagram and branch failover rehearsal with named callers, authorised and denied results, and the rollback threshold. The rehearsal also demonstrates operating judgment on this specific workload. Review the evidence and current Microsoft requirements on 30 November 2031. Move reconciled unit cost or service handover ahead if either becomes the next assigned outcome.",
       "explainAnswer": "First produce and review a private-access design and retest an altered failure. Then compare current Azure architecture study objectives with the job decisions still missing. An exam can verify syllabus knowledge; the work sample shows I can apply and defend it in scope. Revisit on day 30, moving cost allocation or handover first if the role changes."
     }
   ],
@@ -481,7 +481,7 @@
         "standard": "Uses a concrete Alder or synthetic personal example, with a dated artifact, reviewer and next measurable action."
       }
     ],
-    "answer": "I want to diagnose a staff failure reaching the Records API and assign the next observation to the right owner. At baseline I can draw the intended path, but my evidence comes from a healthy data-centre test. I’m prioritizing a comparison of affected and healthy branch requests with the same name, endpoint and timestamps. The resolver owner reviews the first artifact on day 7.\n\nAfter fixing any evidence gaps, a reviewer gives me a different branch with healthy DNS and transport but failing authorization. I’ll pass by naming the affected boundary and an approved owner and test. On day 30 I’ll rescore the artifact and choose which study is still useful. An Azure architecture credential is optional support for the design gap. Budget ownership moves reconciled allocation and unit cost up first. Service readiness moves the alert, access and recovery handover drill up first."
+    "answer": "I want to diagnose a staff failure reaching Records and assign the next observation to the right owner. I can draw the intended path. My only observed result came from a healthy data-centre source. By 7 November 2031, I will produce a timestamped comparison of affected and healthy branch requests using the same name and expected outcome. The resolver owner reviews that first artifact.\n\nAfter feedback, a reviewer gives me a different branch with healthy DNS and transport but a denied record. I pass when I can show why the application owner takes the next check and identify the relevant permission evidence. On 30 November I rescore the rubric. For the design role, Microsoft Certified: Azure Solutions Architect Expert is optional study after the work sample. Budget ownership moves reconciliation and unit cost first, with FinOps Certified Practitioner a relevant study option. Service readiness moves an owned alert, access and recovery drill first, supported by ITIL Foundation (Version 5) study if useful."
   },
   "resourceNote": "Use the live issuer pages as the primary credential references. The narrated walkthrough and practical plan replace a video on exam details that may change.",
   "references": [
@@ -574,6 +574,36 @@
         "path": "labs/session-28/growth-plan.md"
       }
     ],
-    "answer": "Score the starting attempt: path drawing passes, comparison across relevant sources is missing, separating transport and authorization is partial, and a next check with a named owner is missing. First repair the affected-source evidence. By day 7, record matched synthetic queries and requests with timestamps and ask the resolver owner to review. In week 2 fix the weak observation. In week 3 try a branch with healthy connection and a permission denial. In week 4 score again and agree the next gap or close the tested criterion.\n\nFor Azure design, match the official learning outline to the reviewed rollout and transfer exercise, and decide at day 30 if study supports remaining gaps. If the job changes to spending, keep the packet path evidence and prioritize a reconciled allocation and guarded unit cost. If handoff becomes urgent, prioritize a monitored journey with confirmed responder, access and recovery authority."
+    "answer": "The baseline detects a gap at the affected branch. Make that the first priority. By 7 November 2031, collect matched synthetic DNS and application requests from affected and healthy branches, with timestamps and an assigned next check. Ask the resolver owner for a 30-minute review. In week two, correct the weak evidence. In week three, repeat on a new branch with a private answer and working transport but a denied request. Name the service owner and cite the service authorization verdict as the next evidence. On 30 November, rescore the rubric and decide whether to close that criterion or set a new task.\n\nCompare the current official Azure Solutions Architect Expert outline with the design task. It is useful study for Azure infrastructure choices. The reviewed rollout and changed-case exercise provide local evidence the credential alone cannot. If the job changes to budget ownership, keep the tested paths and prioritize a reconciled allocation and a cost per unique success compared under consistent service targets. If service handoff comes first, prioritize a monitored journey with confirmed responder, access and recovery authority and repeat it with the receiving operator.",
+    "answerTable": {
+      "caption": "Baseline score from the supplied Alder worksheet",
+      "columns": [
+        "Criterion",
+        "Score",
+        "Observed evidence"
+      ],
+      "rows": [
+        [
+          "Draw intended path",
+          "Pass",
+          "Both branches and private endpoint are shown."
+        ],
+        [
+          "Compare actual sources",
+          "Missing",
+          "Only a healthy data-centre test exists."
+        ],
+        [
+          "Distinguish transport and permission",
+          "Partial",
+          "The attempt names both but tests neither from the affected caller."
+        ],
+        [
+          "Choose remaining check and owner",
+          "Missing",
+          "The network team is asked to investigate without an assigned first test."
+        ]
+      ]
+    }
   }
 }

@@ -17,6 +17,8 @@ const decision = decisionPrompt(node.failure.decision);
 const lecture = getLessonLecture(node.id);
 const networkLab = getRelatedNetworkLab(node.id);
 const diagram = session.diagrams.find(({ id }) => id === node.diagram);
+const explainDiagram = node.explainDiagram === 'exercise' ? node.exerciseDiagram
+  : node.explainDiagram === 'lesson' ? diagram : node.explainDiagram;
 const previous = session.nodes[index - 1];
 const next = session.nodes[index + 1];
 const base = import.meta.env.BASE_URL;
@@ -56,23 +58,23 @@ const sections = [
 {node.exercise && <>
   <h2 id="exercise">Apply it</h2>
   <p>{node.exercise}</p>
-  <Answer label="Reveal worked answer" answer={node.exerciseAnswer} />
+  <Answer label="Reveal worked answer" answer={node.exerciseAnswer}
+    diagram={node.exerciseDiagram} table={node.exerciseAnswerTable} />
 </>}
 {networkLab && <p class="fw-callout"><a href={siteHref(base, `${networkingSlug}/${networkLab.slug}`)}>{networkLab.title} field lab</a> · {networkLab.minutes} min</p>}
 <h2 id="failure">Failure scenario</h2>
 <p>{node.failure.scenario}</p>
 <p class="fw-callout"><strong>Make a decision:</strong> {decision.question}</p>
-<Answer label="Reveal the resolution">
+<Answer label="Reveal the resolution" answer={node.failure.answer ?? node.failure.resolution}>
   {decision.action && <p>{decision.action}</p>}
-  <p>{node.failure.resolution}</p>
 </Answer>
 <h2 id="sixty-seconds">Explain this in 60 seconds</h2>
 <p>{node.explain}</p>
-<Answer label="Reveal a 60-second example" answer={node.explainAnswer} />
+<Answer label="Reveal a 60-second example" answer={node.explainAnswer} diagram={explainDiagram} />
 <h2 id="questions">Review questions</h2>
-{node.questions.map(({ kind, question, answer }) => <div class="fw-question">
+{node.questions.map(({ kind, question, answer, modelAnswer }) => <div class="fw-question">
   <p><span class="fw-eyebrow">{kind}</span><br />{question}</p>
-  <Answer><p>{answer}</p></Answer>
+  <Answer answer={modelAnswer ?? answer} />
 </div>)}
 <h2 id="checklist">Check your explanation</h2>
 <ul>{node.checklist.map((item) => <li>{item}</li>)}</ul>

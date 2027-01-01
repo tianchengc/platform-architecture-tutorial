@@ -264,11 +264,29 @@
       ],
       "example": "Alder Public Services runs a synthetic branch intake service. The workload lead can select a supported audit client for a single branch. Changing the shared collector to accept a new ingestion protocol changes support, monitoring and security assumptions for other workloads, so the decision goes to the architecture review board. Platform operations owns the collector after deployment.",
       "exercise": "Draw three decision boxes for a routine app change, a shared DNS change and a temporary departure from a mandatory control. Give each an owner, the scope of their authority and one piece of evidence they would need. Then move the app change onto the shared path and identify which decision changes hands.",
-      "exerciseAnswer": "Put the routine app change with the workload lead. The existing delegation covers a supported audit client in one branch. Keep the compatibility check and a reversible pilot result. Put the shared DNS change with the architecture review board under its cross-team charter. Include the resolver owners’ affected-consumer list and a resolution test from each affected network. Put a temporary departure from a mandatory control with the delegated risk owner only if the rule allows an exception. Show the scope, expiry and proof that the compensating control works. If the audit change now requires a different listener on the shared collector, the cross-team design decision moves to the board. The workload lead still owns the app implementation and platform operations verifies the shared path.",
+      "exerciseAnswer": "The workload lead approves a supported audit client for one branch and retains the reversible pilot result. The architecture review board approves the shared DNS design under its cross-team charter and needs a resolution test from each affected network. The delegated risk owner can approve a bounded, expiring exception only when the control permits it and a test shows the safeguard works.\n\nIf the audit client now needs a new listener on the shared collector, approval of the shared design moves to the board. The workload lead still owns the app implementation, and platform operations verifies the shared path.",
+      "exerciseDiagram": {
+        "title": "Three decision boxes and one approval handoff",
+        "alt": "A routine app change moves from the workload lead to the architecture review board when it requires a change to the shared collector. A temporary control exception follows a separate approval path.",
+        "mermaid": "flowchart TB\n    Local[\"Routine app change<br/>Owner: Workload lead<br/>Scope: Supported client in one branch<br/>Evidence: Reversible pilot result\"]\n    Local -->|\"App now changes the<br/>shared collector listener\"| Shared[\"Shared design, such as DNS<br/>Owner: Architecture review board<br/>Scope: Design affecting multiple teams<br/>Evidence: DNS test from each affected network\"]\n    Shared ~~~ Risk[\"Separate decision: Temporary control exception<br/>Owner: Delegated risk owner<br/>Scope: Permitted exception with an expiry<br/>Evidence: Test of the compensating control\"]",
+        "steps": [
+          {
+            "title": "Compare the three decisions",
+            "detail": "Give each box a decision owner, the limit of their authority and evidence they can review.",
+            "focusNodes": ["Local", "Shared", "Risk"]
+          },
+          {
+            "title": "Move shared design approval",
+            "detail": "Changing the shared collector crosses the workload lead’s delegation. The board decides the shared design and the workload lead continues to own app implementation.",
+            "focusNodes": ["Local", "Shared"]
+          }
+        ]
+      },
       "failure": {
         "scenario": "The collector supplier emails support for a new ingestion protocol and the workload lead wants to enable it for all tenants that afternoon.",
         "decision": "Who decides, and what facts do you collect before the decision moves?",
-        "resolution": "Use the cross-team route. Ask platform operations which tenants and dashboards would be affected, how to isolate one pilot, and how to reverse the change. Record who approves and who will verify those facts. The supplier's email is compatibility evidence only."
+        "resolution": "Use the cross-team route. Ask platform operations which tenants and dashboards would be affected, how to isolate one pilot, and how to reverse the change. Record who approves and who will verify those facts. The supplier's email is compatibility evidence only.",
+        "answer": "The architecture review board owns the proposed shared-collector design because enabling a new listener for all tenants crosses the workload lead’s delegation. Keep the current configuration until the board can review which tenants, dashboards and support teams would be affected. Ask platform operations to identify a reversible one-tenant or synthetic test, the expected replay and alert evidence, and the last point at which the test can safely be reversed. Record the decision scope, accountable approver, implementer and verifier. The supplier’s email supports compatibility only. A release owner still controls any later live cutover."
       },
       "explain": "Use one compliant decision and one escalation to explain the authority boundary, the accountable role and the evidence you would retain.",
       "explainAnswer": "The workload lead can select a supported audit client for one branch when the charter covers that workload and the change is compliant and reversible. I would save the delegated scope, a pilot outcome and the rollback check. If the app requires a new ingestion protocol on the shared collector, the architecture review board owns the cross-team design decision. I would attach the affected tenant list and pilot isolation and reversal evidence from platform operations. A permitted deviation would require a separate risk decision by the authorized risk owner.",
@@ -373,6 +391,7 @@
       },
       "explain": "Draw the three states and name the write path, a gate and the last safe rollback point.",
       "explainAnswer": "Draw the live exporter writing to the local archive, then an isolated generated-data stream writing through the collector to the central store while the live writer stays unchanged, then production routed to the central store. Before switching the live writer, require all 100 generated IDs after replay and an alert received by on-call. Before the first authoritative live write to the central store, reverting is a routing change with no new production records to reconcile. After that write, reconcile or replay new IDs into the legacy path before returning authority to it.",
+      "explainDiagram": "exercise",
       "questions": [
         {
           "kind": "Concept",
@@ -414,7 +433,41 @@
         "operating-model"
       ],
       "exercise": "Sketch three states for Alder. Add the weekly archive reader and trace what changes for that consumer.",
-      "exerciseAnswer": "In the current state, branch audit events go through the 30-minute exporter to the local archive. The weekly report reads that archive. During transition, real records and the report stay on that path while 100 known generated IDs go through the new collector to the central store. Rehearse an interruption and verify exact replay and alert delivery. In the target state, the live source writes through the collector after release approval. Keep the archive readable until the records owner verifies old retained data and a full weekly report from the replacement path. Export shutdown and archive retirement require separate evidence."
+      "exerciseAnswer": "In the current state, branch audit events go through the 30-minute exporter to the local archive. The weekly report reads that archive. During transition, real records and the report stay on that path while 100 known generated IDs go through the new collector to the central store. Rehearse an interruption and verify exact replay and alert delivery. In the target state, the live source writes through the collector after release approval. Keep the archive readable until the records owner verifies old retained data and a full weekly report from the replacement path. Export shutdown and archive retirement require separate evidence.",
+      "exerciseDiagram": {
+        "title": "Three states and the weekly archive reader",
+        "alt": "The current exporter sends real events to the local archive and weekly report. During the pilot that path stays live and generated events alone enter the shared collector, queue and central store. After release, real writes move to the collector. The report moves only after validation and the archive stays readable until sign-off.",
+        "mermaid": "flowchart TB\nsubgraph Current[\"1. Current\"]\nCurrentExporter[\"Branch exporter<br/>Real events every 30 minutes\"] --> Archive[\"Local archive\"] --> Weekly[\"Weekly report\"]\nend\nsubgraph Pilot[\"2. Isolated pilot\"]\nLive[\"Real events\"] --> PilotArchive[\"Local archive\"] --> PilotReader[\"Weekly report\"]\nGenerated[\"Generated IDs\"] --> Collector[\"Shared collector and queue\"] --> PilotStore[\"Central store\"]\nend\nsubgraph Target[\"3. Target after approval\"]\nTargetLive[\"Real events\"] --> TargetCollector[\"Shared collector\"] --> TargetStore[\"Central store\"] --> TargetReader[\"Weekly report after validation\"]\nRetain[\"Retained archive\"] -.->|\"Keep readable until sign-off\"| TargetReader\nend\nWeekly ~~~ Live\nPilotReader ~~~ TargetLive",
+        "steps": [
+          {
+            "title": "Keep the current report running",
+            "detail": "The weekly reader continues to depend on the local archive during the pilot.",
+            "focusNodes": [
+              "Weekly",
+              "Live",
+              "PilotReader"
+            ]
+          },
+          {
+            "title": "Test without moving live data",
+            "detail": "Send known generated IDs through the collector and queue to verify replay while the real source stays unchanged.",
+            "focusNodes": [
+              "Generated",
+              "Collector",
+              "PilotStore"
+            ]
+          },
+          {
+            "title": "Move the reader before retiring the archive",
+            "detail": "Verify the weekly report and access to retained records. Turning off exports does not retire historical data.",
+            "focusNodes": [
+              "TargetStore",
+              "TargetReader",
+              "Retain"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "2.1.5",
@@ -499,7 +552,8 @@
         {
           "kind": "Design",
           "question": "Draft the core of an ADR for the synthetic Alder pilot.",
-          "answer": "Propose a bounded pilot on the shared collector, compare a parallel pilot with waiting for the patch, state replay and ownership evidence, and define the condition that blocks production."
+          "answer": "Propose a bounded pilot on the shared collector, compare a parallel pilot with waiting for the patch, state replay and ownership evidence, and define the condition that blocks production.",
+          "modelAnswer": "ADR-012 authorizes a one-branch synthetic pilot of the shared audit collector because we need reliable replay and a clear operating owner. Waiting for the legacy patch would avoid a parallel service but delay that evidence. The architecture review board approves the pilot scope. Platform operations monitors the shared queue and verifies that all 100 expected IDs are searchable within 15 minutes of reconnecting, with no duplicates or unexpected IDs. On-call must receive the interruption alert within ten minutes. Real events stay on the current exporter until the release owner sees those results. A failed replay gate or a request to expand production scope triggers a superseding ADR."
         }
       ],
       "readingMinutes": 5,
@@ -803,7 +857,8 @@
         {
           "kind": "Design",
           "question": "Draft a minimum exception entry for Alder.",
-          "answer": "Include the rule and deviation, one lab and synthetic-only scope, reason, daily reconciliation, remaining delay, authorized risk owner, remediation owner, end date and route-removal evidence."
+          "answer": "Include the rule and deviation, one lab and synthetic-only scope, reason, daily reconciliation, remaining delay, authorized risk owner, remediation owner, end date and route-removal evidence.",
+          "modelAnswer": "The legacy connector exports every 15 minutes and cannot meet the applicable timing rule. Permit it only for generated events in one isolated branch lab, from 09:00 UTC on 14 July 2026 to 09:00 UTC on 21 July 2026. The workload lead checks the exact probe ID set daily and stops the trial if any ID is missing. Late event visibility remains possible inside that lab. The delegated risk owner signs the seven-day decision. The workload lead disables the lab route at expiry and records the removal and the continued availability of the original production path. Live intake needs separate approval."
         }
       ],
       "readingMinutes": 5,
@@ -1099,6 +1154,34 @@
   "teachback": {
     "prompt": "Close the tabs and redraw the three architecture states from memory. In three to five minutes, brief Alder's service owner. State the decision and its authorized approver, compare the shared pilot with waiting for the patch, and show which path handles real versus generated records. Explain why 100 rows with 98 unique matching IDs fails the release gate. State the evidence and owner that could close the condition. Give one bounded exception and what happens at expiry. End with the trigger that requires a superseding decision record.",
     "answer": "Currently the 30-minute exporter feeds the local archive used for the weekly report. During transition that path still receives real records while the shared collector, queue and central store handle only generated IDs. In the target state, real records use the new path after release approval. Retire the archive only when the records owner verifies retained data and the weekly report from the replacement.\n\nI recommend one synthetic pilot, authorized conditionally by the architecture review board in ADR-012. Waiting for the legacy patch saves parallel operation but delays replay evidence. The shared pilot gives us earlier evidence and needs queue monitoring. We stop cutover because 100 rows contain only 98 expected IDs. Two expected IDs are missing and two others are duplicated. The pilot owner rehearses again. Platform operations verifies the full clean ID set within 15 minutes of reconnection and on-call receipt within ten minutes of interruption. The service release owner controls cutover.\n\nThe delegated risk owner can separately permit one seven-day isolated lab with generated events and daily reconciliation. A missing ID stops the trial. At expiry the workload lead removes the route and verifies production remained on its approved path. A failed replay gate or expanded data scope sends a superseding decision record back for review.",
+    "answerDiagram": {
+      "title": "Alder audit flow before, during and after the pilot",
+      "alt": "The current exporter sends real events to the local archive and weekly report. During the pilot that path stays live and generated events alone enter the shared collector, queue and central store. After release, real writes move to the collector. The report moves only after validation and the archive stays readable until sign-off.",
+      "mermaid": "flowchart TB\nsubgraph Current[\"1. Current\"]\nCurrentExporter[\"Branch exporter<br/>Real events every 30 minutes\"] --> Archive[\"Local archive\"] --> Weekly[\"Weekly report\"]\nend\nsubgraph Pilot[\"2. Isolated pilot\"]\nLive[\"Real events\"] --> PilotArchive[\"Local archive\"] --> PilotReader[\"Weekly report\"]\nGenerated[\"Generated IDs\"] --> Collector[\"Shared collector and queue\"] --> PilotStore[\"Central store\"]\nend\nsubgraph Target[\"3. Target after approval\"]\nTargetLive[\"Real events\"] --> TargetCollector[\"Shared collector\"] --> TargetStore[\"Central store\"] --> TargetReader[\"Weekly report after validation\"]\nRetain[\"Retained archive\"] -.->|\"Keep readable until sign-off\"| TargetReader\nend\nWeekly ~~~ Live\nPilotReader ~~~ TargetLive",
+      "steps": [
+        {
+          "title": "Brief the current state and pilot",
+          "detail": "Point to the real and generated paths. The one-branch pilot does not authorize production traffic.",
+          "focusNodes": [
+            "CurrentExporter",
+            "Archive",
+            "Live",
+            "Generated",
+            "Collector"
+          ]
+        },
+        {
+          "title": "Explain the release and retirement gates",
+          "detail": "The pilot must prove exact replay before cutover. The records owner clears the weekly report and retained archive before retirement.",
+          "focusNodes": [
+            "PilotStore",
+            "TargetStore",
+            "TargetReader",
+            "Retain"
+          ]
+        }
+      ]
+    },
     "criteria": [
       {
         "label": "Accuracy",
@@ -1183,6 +1266,40 @@
   "lab": {
     "title": "Run a fifteen-minute architecture review tabletop",
     "answer": "On the drawing, keep the branch exporter and weekly archive reader live in current and pilot. Put only generated IDs through the shared collector and queue during the pilot. Put the production write switch in the target after the release decision. In ADR-012, recommend that the board approve only the one-branch synthetic pilot. Compared with waiting for the patch, the pilot gets replay evidence sooner and adds parallel operation and queue monitoring. The pilot owner runs the outage rehearsal and platform operations verifies it. Before cutover, all 100 expected IDs must be searchable within 15 minutes of reconnection with zero duplicates and no unexpected IDs. Confirm receipt in the on-call queue within ten minutes of interruption.\n\nAs release owner, hold the cutover. Of 100 rows, 98 are unique expected IDs. Two expected IDs are missing and two are duplicated. In a different fixture two unexpected IDs could also hide the two missing IDs. Restore a set comparison for missing and unexpected IDs plus a per-ID occurrence count. Add a late-but-present fixture using observed timestamps. The one-line standard is to block release unless the documented exact-ID and alert checks meet their thresholds.\n\nRecord a separate seven-day, one-branch exception for the delayed connector with generated records only, daily reconciliation and a stop on a missing ID. The delegated risk owner approves it and the workload lead removes the lab route at expiry. A request for live data needs a new authorized decision and production evidence.",
+    "answerDiagram": {
+      "title": "Current, pilot and target in the review tabletop",
+      "alt": "The current exporter sends real events to the local archive and weekly report. During the pilot that path stays live and generated events alone enter the shared collector, queue and central store. After release, real writes move to the collector. The report moves only after validation and the archive stays readable until sign-off.",
+      "mermaid": "flowchart TB\nsubgraph Current[\"1. Current\"]\nCurrentExporter[\"Branch exporter<br/>Real events every 30 minutes\"] --> Archive[\"Local archive\"] --> Weekly[\"Weekly report\"]\nend\nsubgraph Pilot[\"2. Isolated pilot\"]\nLive[\"Real events\"] --> PilotArchive[\"Local archive\"] --> PilotReader[\"Weekly report\"]\nGenerated[\"Generated IDs\"] --> Collector[\"Shared collector and queue\"] --> PilotStore[\"Central store\"]\nend\nsubgraph Target[\"3. Target after approval\"]\nTargetLive[\"Real events\"] --> TargetCollector[\"Shared collector\"] --> TargetStore[\"Central store\"] --> TargetReader[\"Weekly report after validation\"]\nRetain[\"Retained archive\"] -.->|\"Keep readable until sign-off\"| TargetReader\nend\nWeekly ~~~ Live\nPilotReader ~~~ TargetLive",
+      "steps": [
+        {
+          "title": "Scope the approval",
+          "detail": "The architecture review board can approve the generated-data pilot while the production release owner holds the write switch.",
+          "focusNodes": [
+            "Live",
+            "Generated",
+            "Collector"
+          ]
+        },
+        {
+          "title": "Show the blocking evidence",
+          "detail": "The pilot store’s 100 rows include only 98 unique expected IDs. Verify the exact ID set before any target write.",
+          "focusNodes": [
+            "PilotStore",
+            "TargetLive",
+            "TargetStore"
+          ]
+        },
+        {
+          "title": "Keep retirement a separate decision",
+          "detail": "The weekly report and retention obligations continue even after the export changes.",
+          "focusNodes": [
+            "PilotReader",
+            "Retain",
+            "TargetReader"
+          ]
+        }
+      ]
+    },
     "setup": [
       "Open a plain-text editor and draw three boxes for current, pilot and target.",
       "Use this synthetic case: branch audit exports run every 30 minutes. The test fixture expects 100 distinct IDs. After replay, the store has 100 rows containing 98 of those IDs, with two of the matched IDs appearing twice and no unexpected IDs."

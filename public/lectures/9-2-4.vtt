@@ -72,10 +72,10 @@ WEBVTT
 00:00:53.514 --> 00:00:56.402 line:88%
 <v Rowan>evidence and supported diagnostics. Here's</v>
 
-00:00:56.402 --> 00:00:57.641 line:88%
+00:00:56.402 --> 00:00:57.640 line:88%
 <v Rowan>the trade-off. Can</v>
 
-00:00:57.641 --> 00:01:01.175 line:88%
+00:00:57.640 --> 00:01:01.175 line:88%
 <v Rowan>overload specialists without a focused question.</v>
 
 00:01:01.175 --> 00:01:03.457 line:88%
@@ -108,83 +108,86 @@ WEBVTT
 00:01:21.720 --> 00:01:22.100 line:88%
 <v Rowan>risk.</v>
 
-00:01:22.450 --> 00:01:26.900 line:88%
-<v Rowan>“East has 18 timeouts in 60 checks since 09:00.</v>
+00:01:22.450 --> 00:01:26.191 line:88%
+<v Rowan>“East had 18 timeouts in 60 checks. By 09:17,</v>
 
-00:01:26.900 --> 00:01:29.930 line:88%
-<v Rowan>Please validate previous private</v>
+00:01:26.191 --> 00:01:29.351 line:88%
+<v Rowan>verify the previous private target and</v>
 
-00:01:29.930 --> 00:01:31.729 line:88%
-<v Rowan>resolver target and</v>
+00:01:29.351 --> 00:01:30.930 line:88%
+<v Rowan>the saved East-only</v>
 
-00:01:31.729 --> 00:01:36.083 line:88%
-<v Rowan>approve or reject East-only rollback by 09:17.</v>
+00:01:30.930 --> 00:01:34.924 line:88%
+<v Rowan>rollback. Post the evidence in the incident log.</v>
 
-00:01:36.083 --> 00:01:39.396 line:88%
-<v Rowan>Expansion is paused. Evidence is in</v>
+00:01:34.924 --> 00:01:37.254 line:88%
+<v Rowan>The authorized incident lead</v>
 
-00:01:39.396 --> 00:01:41.100 line:88%
-<v Rowan>the incident log.”</v>
+00:01:37.254 --> 00:01:39.084 line:88%
+<v Rowan>will decide whether to</v>
 
-00:01:41.650 --> 00:01:44.888 line:88%
+00:01:39.084 --> 00:01:41.775 line:88%
+<v Rowan>proceed. Expansion stays paused.”</v>
+
+00:01:42.325 --> 00:01:45.563 line:88%
 <v Maya>Maya: Operations posts “anyone help with DNS?”</v>
 
-00:01:44.888 --> 00:01:46.225 line:88%
+00:01:45.563 --> 00:01:46.900 line:88%
 <v Maya>in a broad channel.</v>
 
-00:01:46.575 --> 00:01:48.879 line:88%
+00:01:47.250 --> 00:01:50.128 line:88%
 <v Maya>What would you do next, and what evidence would</v>
 
-00:01:48.879 --> 00:01:49.957 line:88%
+00:01:50.128 --> 00:01:51.475 line:88%
 <v Maya>justify your decision?</v>
 
-00:01:54.457 --> 00:01:56.914 line:88%
+00:01:55.975 --> 00:01:59.018 line:88%
 <v Rowan>Rowan: Send a named owner the check, approved</v>
 
-00:01:56.914 --> 00:01:58.989 line:88%
+00:01:59.018 --> 00:02:01.588 line:88%
 <v Rowan>boundaries, expected output, and time.</v>
 
-00:01:58.989 --> 00:02:00.299 line:88%
+00:02:01.588 --> 00:02:03.211 line:88%
 <v Rowan>Publish where the result</v>
 
-00:02:00.299 --> 00:02:01.158 line:88%
+00:02:03.211 --> 00:02:04.275 line:88%
 <v Rowan>must be logged.</v>
 
-00:02:01.508 --> 00:02:04.587 line:88%
+00:02:04.625 --> 00:02:07.704 line:88%
 <v Rowan>Specialists can answer decisively while</v>
 
-00:02:04.587 --> 00:02:07.508 line:88%
+00:02:07.704 --> 00:02:10.625 line:88%
 <v Rowan>operational work remains coordinated.</v>
 
-00:02:07.858 --> 00:02:10.822 line:88%
+00:02:10.975 --> 00:02:13.939 line:88%
 <v Maya>Maya: A director requests public-path bypass.</v>
 
-00:02:10.822 --> 00:02:12.008 line:88%
+00:02:13.939 --> 00:02:15.125 line:88%
 <v Maya>Who can assess it?</v>
 
-00:02:12.358 --> 00:02:15.808 line:88%
+00:02:15.475 --> 00:02:18.925 line:88%
 <v Rowan>Rowan: Use the risk or security authority in the</v>
 
-00:02:15.808 --> 00:02:18.323 line:88%
+00:02:18.925 --> 00:02:21.440 line:88%
 <v Rowan>runbook. A leadership request alone</v>
 
-00:02:18.323 --> 00:02:19.616 line:88%
+00:02:21.440 --> 00:02:22.734 line:88%
 <v Rowan>does not establish</v>
 
-00:02:19.616 --> 00:02:21.658 line:88%
+00:02:22.734 --> 00:02:24.775 line:88%
 <v Rowan>delegated control approval.</v>
 
-00:02:22.008 --> 00:02:25.958 line:88%
+00:02:25.125 --> 00:02:29.075 line:88%
 <v Rowan>Escalate as soon as the dependency is material.</v>
 
-00:02:26.308 --> 00:02:28.948 line:88%
+00:02:29.425 --> 00:02:32.065 line:88%
 <v Maya>Maya: Give the escalation recipient enough</v>
 
-00:02:28.948 --> 00:02:31.462 line:88%
+00:02:32.065 --> 00:02:34.579 line:88%
 <v Maya>information to make one decision without</v>
 
-00:02:31.462 --> 00:02:32.845 line:88%
+00:02:34.579 --> 00:02:35.962 line:88%
 <v Maya>taking over the entire</v>
 
-00:02:32.845 --> 00:02:33.433 line:88%
+00:02:35.962 --> 00:02:36.550 line:88%
 <v Maya>incident.</v>

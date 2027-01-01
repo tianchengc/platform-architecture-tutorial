@@ -233,6 +233,7 @@
       },
       "explain": "Draw host, VM guest, container runtime and separate data. Explain what is replaced in each model.",
       "explainAnswer": "Draw the host and hypervisor with a VM above it. The VM has its own guest kernel, guest operating system and runtime. Draw the container runtime on a host operating system with worker containers sharing that host kernel. Replace a VM through a tested guest image or deliberately patch its guest. Replace containers with replicas of a promoted image and patch their host separately. Keep authoritative Records data in managed storage outside either disposable compute instance.",
+      "explainDiagram": "lesson",
       "questions": [
         {
           "kind": "Concept",
@@ -1168,6 +1169,32 @@
       "example": "Alder migrates a supported VMware batch VM for a rehearsal into an isolated Azure network. It performs a dry batch run with outbound integrations disabled, verifies a sample output and leaves source production authority untouched.",
       "exercise": "Sketch the active writer before rehearsal, at the promotion gate and after the first confirmed target write. At each point mark what data a return procedure must preserve and who can authorize it. Compare the recovery steps before and after target writes begin.",
       "exerciseAnswer": "Before and during isolated rehearsal, the source remains the only production writer. The target test uses a controlled copy with outbound integrations disabled. At the promotion gate, the release owner authorizes freezing source writes; reconcile the last delta and verify the target before permitting writes there. Until the target commits authoritative writes, a failed gate can return traffic to the intact source and unfreeze it. After the first target write, the service owner and data owner must verify that every new write can be reconciled or replayed into the source before authorizing return. Otherwise hold writes and use the agreed recovery path.",
+      "exerciseDiagram": {
+        "title": "One write authority through migration",
+        "alt": "The source owns production writes during the isolated test. The release owner authorizes a source freeze and final reconciliation. Only the target writes after promotion. A return after a target commit requires the service and data owners to verify preservation or replay.",
+        "mermaid": "flowchart TB\nRehearsal[\"1. Rehearsal<br/>Source is the only production writer\"] -. \"Isolated copy\" .-> Test[\"Target dry run<br/>Outbound integrations disabled\"]\nRehearsal --> Freeze[\"2. Promotion gate · Release owner<br/>Freeze source and verify final delta\"]\nFreeze -->|\"Gate fails before target writes\"| Return[\"Reopen intact source\"]\nFreeze -->|\"Gate passes\"| Writer[\"3. Target is the only writer<br/>First new commit confirmed\"]\nWriter -->|\"Fallback requested\"| Reconcile[\"Fence writers and preserve new commits<br/>Data and service owners verify replay\"]\nReconcile -->|\"Verified and authorized\"| Return",
+        "steps": [
+          {
+            "title": "Before the first target write",
+            "detail": "The isolated test does not change authority. An unmodified source can resume if the gate fails before target commits.",
+            "focusNodes": [
+              "Rehearsal",
+              "Test",
+              "Freeze",
+              "Return"
+            ]
+          },
+          {
+            "title": "After the first target write",
+            "detail": "Do not reopen the source from an earlier snapshot. Preserve target-only activity and verify the recovery plan first.",
+            "focusNodes": [
+              "Writer",
+              "Reconcile",
+              "Return"
+            ]
+          }
+        ]
+      },
       "failure": {
         "scenario": "Final migration to Azure succeeded, and orders were accepted at the target before the source was considered for rollback.",
         "decision": "Can you turn the old VM back on and redirect writes?",
@@ -1515,6 +1542,38 @@
   "teachback": {
     "prompt": "Give a four-minute briefing to the Alder migration lead. Draw one compute boundary and both block-storage paths. Explain your capacity reserve, choice of storage interface and independent recovery method. Choose which workload tier to retain or move and why. Use the 120 GiB example to make a go or no-go decision, then explain test isolation, the write switch, fallback after new writes and operational acceptance.",
     "answer": "For Alder, keep the vendor runtime in a VM with its own guest kernel and use replaceable container replicas for the HTTP workers. Keep data outside those instances. At 180 requests per second, three replicas with one failed provide 180 at the tested rate, below 198 with a 10 percent reserve. Test a fourth replica with the database at representative load. Draw block storage from the host adapter through UCS fabric interconnect A and MDS A to an array port, and an independent B path. The host multipath driver needs active paths, correct zones and array mappings. Use a replica to cover site loss and independently controlled backups and a fenced restore to recover from shared corruption.\n\nKeep the unsupported indexing appliance at its current site, rehearse a compatible batch VM in isolated Azure and move new immutable export writes after object access and retention checks. At 80 MiB per second, 120 GiB takes 25.6 minutes. With 18 minutes of validation, the 40-minute window fails before contingency. Hold and lower the final delta. Test in isolation with outbound integrations disabled and keep the source authoritative.\n\nAt promotion freeze the source and reconcile the final delta before permitting target writes. Once target writes occur, preserve or replay them before any return. Accept with the workload owner only after representative requests, monitoring, month-end reconciliation and a usable restore pass. Check consumers and retention before decommissioning the source.",
+    "answerDiagram": {
+      "title": "VM compute boundary and both block paths",
+      "alt": "The physical host runs a hypervisor and a VM with a separate guest kernel. A host multipath driver can reach the same mapped logical unit over the A or B adapter, UCS fabric interconnect, MDS fabric and array ports.",
+      "mermaid": "flowchart TB\nHost[\"Physical compute host\"] --> Hypervisor[\"Hypervisor\"] --> Guest[\"VM · separate guest kernel<br/>Vendor runtime\"]\nHypervisor --> Driver[\"Host multipath driver\"]\nDriver --> AdapterA[\"Adapter path A\"] --> Fia[\"UCS fabric interconnect A\"] --> Fca[\"MDS fabric A\"] --> PortA[\"Array port A\"]\nDriver --> AdapterB[\"Adapter path B\"] --> Fib[\"UCS fabric interconnect B\"] --> Fcb[\"MDS fabric B\"] --> PortB[\"Array port B\"]\nPortA --> Lun[\"Mapped logical unit\"]\nPortB --> Lun",
+      "steps": [
+        {
+          "title": "Identify the compute boundary",
+          "detail": "The hypervisor hosts guests with independent kernels. The application’s authoritative data is separate from the VM lifecycle.",
+          "focusNodes": [
+            "Host",
+            "Hypervisor",
+            "Guest"
+          ]
+        },
+        {
+          "title": "Verify both fabrics independently",
+          "detail": "Check adapter visibility, active zones and array mapping for each live path. Exercise failure and observe I/O continuity and latency.",
+          "focusNodes": [
+            "Driver",
+            "AdapterA",
+            "Fia",
+            "Fca",
+            "PortA",
+            "AdapterB",
+            "Fib",
+            "Fcb",
+            "PortB",
+            "Lun"
+          ]
+        }
+      ]
+    },
     "criteria": [
       {
         "label": "Accuracy",

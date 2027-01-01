@@ -179,7 +179,8 @@
       "failure": {
         "scenario": "A presenter spends the thirty seconds describing the full network path and never makes the ask.",
         "decision": "Open with the decision, one observation, and the guard. Save the detailed trace for a longer slot.",
-        "resolution": "The approver can identify the request, evidence boundary, and scope before the chair moves on."
+        "resolution": "The approver can identify the request, evidence boundary, and scope before the chair moves on.",
+        "answer": "Approve one more representative branch in staging. East workflow checks caught both injected resolver faults before promotion; app-only caught neither. The gate added six minutes each time. The new trial must prove the private workflow, receipt and reversal within ten minutes added. A separate release decision governs production."
       },
       "explain": "Keep the facts stable. Expand the explanation to address the extra decisions or evidence the audience requests.",
       "explainAnswer": "Begin at every depth with approval for one additional staged branch trial. In thirty seconds give the 0/2 versus 2/2 East result, six minutes added per run and the hold on production. In two minutes show accountability and acceptance conditions. In five minutes trace the current, staged and candidate production diagrams, compare the alternatives and follow the reversal. Keep private path, pager receipt and rollback evidence consistent.",
@@ -224,7 +225,44 @@
         "analysis"
       ],
       "exercise": "Record thirty-second and two-minute versions, then speak a five-minute version from the diagram.",
-      "exerciseAnswer": "Thirty seconds: ‘Approve one additional representative branch in staging. In East staging, the app-only gate caught 0/2 injected resolver faults; the workflow gate caught 2/2 and added six minutes in each run. Hold production until the staged branch proves the private workflow, pager receipt and reversal.’\n\nTwo minutes: Add the exact evidence boundary and the owner of each gate. Ask for one delivery engineer and one operations contact, a staged cohort chosen with product, and security confirmation of the private path. Require an authenticated lookup, acknowledged page, rehearsed reversal and at most ten minutes added. Hold if any condition fails.\n\nFive minutes: Use the diagram to trace the private dependency and healthy control, show the failure and page, compare app-only, staged trial and wider adoption, then walk the authorized hold and rollback. Close on the same staging request and independent production decision."
+      "exerciseAnswer": "Thirty-second opening: ‘Approve one additional representative branch in staging. In East staging, the app-only check caught none of two injected resolver faults before promotion. The workflow gate caught both and added six minutes each time. One East page was acknowledged. Give us a delivery engineer and an operations contact to repeat the trial. Production stays on hold until the release owner sees the required evidence.’\n\nTwo-minute brief: ‘We’re requesting one week of staged work in one representative branch. In comparable East staging, the current app-only gate stayed green for both scripted faults. The workflow gate caught both before promotion and added six minutes in each run. East operations acknowledged one page. The evidence ends at East staging. Product should choose a low-impact cohort with the same private dependency. Security verifies the expected private path and the denied role. Operations names the duty responder and proves rollback. Delivery records the result and added time. Hold if the normal workflow breaks, the fault does not pause promotion, the page is missed, reversal is unproven or the gate adds more than ten minutes. If every check passes, the release owner can consider a separate production decision. Please confirm one delivery engineer and an operations contact by Friday.’\n\nFive-minute walkthrough from the diagram: Spend the first minute tracing how both gates see a healthy app but only the workflow exercises private resolution. Use the second minute for the paired East evidence and untested West on-call path. Spend minute three comparing app-only checks, a limited trial and wider change. In minute four trace staging entry, fault and healthy controls, the receiving shift and rollback. Close at minute five with the ten-minute limit, the hold branch and each approval. If staging shifts by two weeks, move the trial and the earliest release decision and keep runbook, rota and synthetic data work moving.",
+      "exerciseDiagram": {
+        "title": "Two gates from app-only checks to a production candidate",
+        "alt": "Delivery starts staged work only when private access, staffing and reversal are ready. The release owner can consider candidate production only after the trial meets workflow, alert, rollback and delay gates. A two-week staging delay moves both candidate dates.",
+        "mermaid": "flowchart TB\n  Current[\"Current: app-only checks\"] --> Gate1{\"Gate 1: private staging,<br/>staff and fallback ready?\"}\n  Gate1 -->|Delivery starts trial| Trial[\"One staged branch<br/>Week 1, or week 3 if delayed\"]\n  Gate1 -->|Not ready| Hold1[\"Hold staging<br/>Prepare data, scripts and rota\"]\n  Trial --> Gate2{\"Gate 2: workflow, fault, page,<br/>reversal and delay at most 10 min?\"}\n  Gate2 -->|Pass| Candidate[\"Production candidate<br/>Week 2, or week 4 if delayed\"]\n  Gate2 -->|Fail| Hold2[\"Hold promotion<br/>Operations reverses staged change if needed\"]\n  Candidate -->|Separate approval by release owner| Target[\"Target: wider staged rollout\"]\n",
+        "steps": [
+          {
+            "title": "Authorize entry to staged work",
+            "detail": "Delivery starts only with a representative environment, approved private path, named receiving operator and known rollback. Prepare off-path work while staging is unavailable.",
+            "focusNodes": [
+              "Current",
+              "Gate1",
+              "Trial",
+              "Hold1"
+            ]
+          },
+          {
+            "title": "Separate evidence from authorization",
+            "detail": "Demonstrate the healthy workflow, fault-triggered pause, acknowledged page, rehearsed reversal and at most ten minutes of added gate time. Evidence earns a separate decision by the release owner.",
+            "focusNodes": [
+              "Trial",
+              "Gate2",
+              "Candidate",
+              "Target"
+            ]
+          },
+          {
+            "title": "Move dependent dates together",
+            "detail": "Two weeks of delayed staging moves the trial from week 1 to week 3 and the earliest candidate decision from week 2 to week 4. A failed test holds promotion even if approval or staffing is in place.",
+            "focusNodes": [
+              "Trial",
+              "Gate2",
+              "Hold2",
+              "Candidate"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "0.3.1",
@@ -316,7 +354,48 @@
         "adr"
       ],
       "exercise": "Write five one-line asks, each with proof and a decision deadline.",
-      "exerciseAnswer": "Executive: authorize one delivery engineer and an operations contact by Friday using the scoped East evidence and trial effort. Product: choose a low-impact representative cohort and approve fallback communications before kickoff. Security: confirm expected private resolution and a denied access check before the trial. Operations: acknowledge the test page and sign the reversal evidence before staged exit. Delivery: commit sequencing, the evidence record and a ≤10-minute delay check before requesting promotion."
+      "exerciseAnswer": "Each request has its own decision deadline. Keep the paired East staging count and six-minute overhead with the decision record.",
+      "exerciseAnswerTable": {
+        "caption": "One East staging result, five approval responsibilities",
+        "columns": [
+          "Stakeholder",
+          "Authority and next decision",
+          "Proof",
+          "Deadline"
+        ],
+        "rows": [
+          [
+            "Executive sponsor",
+            "Fund one delivery engineer and name an operations contact.",
+            "App-only 0/2 and workflow 2/2 in paired East staging; six minutes added each run.",
+            "Friday before kickoff"
+          ],
+          [
+            "Product owner",
+            "Select one low-impact representative staged cohort and communicate the fallback.",
+            "Compare the cohort’s required user task with the approved East workflow.",
+            "Before cohort invitations"
+          ],
+          [
+            "Security owner",
+            "Accept the proposed private path and scope the denied-role test.",
+            "Expected private answer from the staged source and documented rejected access.",
+            "Before staging is armed"
+          ],
+          [
+            "Operations owner",
+            "Take the staged response and confirm reversal can be executed.",
+            "Named operator acknowledgement and tested return to known-good behavior.",
+            "Before staged exit"
+          ],
+          [
+            "Delivery owner",
+            "Commit sequencing and submit the evidence for review.",
+            "Matched probe timestamps, addition of at most ten minutes, and complete evidence package.",
+            "Before requesting a release decision"
+          ]
+        ]
+      }
     },
     {
       "id": "0.3.2",
@@ -409,7 +488,7 @@
         "process"
       ],
       "exercise": "Write a one-page decision memo with a separate paragraph for the most consequential assumption.",
-      "exerciseAnswer": "Decision by Friday: approve one week of trial work for a delivery engineer and an operating contact in one representative staged branch. Retaining app-only checks has low delay but missed both East faults. Immediate rollout generalizes beyond the evidence. The staged trial tests additional coverage with limited exposure; East’s workflow gate caught 2/2 versus 0/2 and added six minutes each time.\n\nMost consequential assumption: the staged branch represents the intended private resolver, identity and receiving rota. Have networking and operations verify this at kickoff. Require an authenticated private workflow, fault detection before promotion, real alert acknowledgement, a rehearsed reversal and ≤10 minutes added. Hold on any missed gate; approval expires after the staged window and production requires a separate release owner decision."
+      "exerciseAnswer": "Decision requested by Friday: authorize one week of staged work at one representative branch, one delivery engineer and a named operating contact. The sponsor approves resources and scope. The approval ends with the staged trial.\n\nEvidence and options: East app-only checks caught 0/2 injected faults before promotion. The workflow gate caught 2/2 and added six minutes each time. East operations acknowledged one page. Keeping app-only checks avoids added time but leaves the observed failure undetected. One further staged branch tests generalization at limited cost. Wider adoption would require production approval and evidence this memo cannot provide. Reject any workaround that bypasses the approved private path.\n\nMost consequential assumption: the next branch has a representative private resolver, staff identity and on-call rota. Network and operations leads prove those at kickoff. If representation is missing, narrow the scope or defer rather than using the new site as a comparable test.\n\nStart only when delivery has approved data, an independent fallback and staffed support. Require healthy authenticated lookup, fault-triggered pause, acknowledgement by the intended duty shift, rehearsed reversal and at most ten extra minutes. Hold if any result misses its guard and use the agreed rollback if needed. Delivery attaches the timestamped results by staged exit. The release owner independently decides whether to schedule any production candidate."
     },
     {
       "id": "0.3.3",
@@ -502,7 +581,44 @@
         "analysis"
       ],
       "exercise": "Draw a roadmap with two stage gates. Then move one dependency and adjust the plan.",
-      "exerciseAnswer": "Draw current app-only → one additional staged branch → conditional production candidate → broader target. Gate one needs a representative environment, approved private path, fallback and assigned operator before delivery begins the trial. Gate two needs both injected faults caught, a healthy control, acknowledged paging, rehearsed reversal and at most ten extra minutes, confirmed by the release owner. If staging access moves back two weeks, move the trial and dependent production decision accordingly. Continue writing the runbook, arranging the rota and preparing approved synthetic data."
+      "exerciseAnswer": "Baseline: stage one branch in week 1 and consider production no earlier than week 2. If representative staging is unavailable for two more weeks, move those dates to weeks 3 and 4. Delivery can prepare synthetic data and scripts, and operations can arrange the rota and reversal rehearsal while waiting. The release owner considers production only after the second gate passes.",
+      "exerciseDiagram": {
+        "title": "Two gates from app-only checks to a production candidate",
+        "alt": "Delivery starts staged work only when private access, staffing and reversal are ready. The release owner can consider candidate production only after the trial meets workflow, alert, rollback and delay gates. A two-week staging delay moves both candidate dates.",
+        "mermaid": "flowchart TB\n  Current[\"Current: app-only checks\"] --> Gate1{\"Gate 1: private staging,<br/>staff and fallback ready?\"}\n  Gate1 -->|Delivery starts trial| Trial[\"One staged branch<br/>Week 1, or week 3 if delayed\"]\n  Gate1 -->|Not ready| Hold1[\"Hold staging<br/>Prepare data, scripts and rota\"]\n  Trial --> Gate2{\"Gate 2: workflow, fault, page,<br/>reversal and delay at most 10 min?\"}\n  Gate2 -->|Pass| Candidate[\"Production candidate<br/>Week 2, or week 4 if delayed\"]\n  Gate2 -->|Fail| Hold2[\"Hold promotion<br/>Operations reverses staged change if needed\"]\n  Candidate -->|Separate approval by release owner| Target[\"Target: wider staged rollout\"]\n",
+        "steps": [
+          {
+            "title": "Authorize entry to staged work",
+            "detail": "Delivery starts only with a representative environment, approved private path, named receiving operator and known rollback. Prepare off-path work while staging is unavailable.",
+            "focusNodes": [
+              "Current",
+              "Gate1",
+              "Trial",
+              "Hold1"
+            ]
+          },
+          {
+            "title": "Separate evidence from authorization",
+            "detail": "Demonstrate the healthy workflow, fault-triggered pause, acknowledged page, rehearsed reversal and at most ten minutes of added gate time. Evidence earns a separate decision by the release owner.",
+            "focusNodes": [
+              "Trial",
+              "Gate2",
+              "Candidate",
+              "Target"
+            ]
+          },
+          {
+            "title": "Move dependent dates together",
+            "detail": "Two weeks of delayed staging moves the trial from week 1 to week 3 and the earliest candidate decision from week 2 to week 4. A failed test holds promotion even if approval or staffing is in place.",
+            "focusNodes": [
+              "Trial",
+              "Gate2",
+              "Hold2",
+              "Candidate"
+            ]
+          }
+        ]
+      }
     }
   ],
   "quiz": [
@@ -666,7 +782,44 @@
         "standard": "Use one exact ask for each audience and show a named decision owner, condition, and deadline in the memo."
       }
     ],
-    "answer": "Executive request: Approve one additional representative staged branch trial this week, with a delivery engineer and a nominated operations contact. East staging detected two of two injected private resolver faults versus zero for app-only, and added six minutes each time. East’s queue acknowledged one alert. The cost is the named staff time and measured release overhead. That result warrants staging, and production approval remains with the release owner.\n\nOperations briefing: Trace the staged private lookup from the selected branch, inject the approved fault and keep the healthy control visible. Confirm the receiving shift acknowledges a page and can run the approved reversal. Gate one is readiness to run with the private environment, fallback and owners verified. Gate two needs a correct private user workflow, both fault and healthy control observations, an acknowledged page, demonstrated reversal and ≤10 minutes added. A wrong private answer, missed page or excess delay holds the candidate.\n\nIf representative staging slips two weeks, reschedule the trial and the downstream release decision. Reconfirm who can support the new dates. Prepare the runbook, evidence sheet and synthetic scenario while waiting. Share the revised dates with the sponsor and keep the authorization explicitly scoped to staging."
+    "answer": "Executive request: Approve one additional representative staged branch trial this week, with a delivery engineer and a nominated operations contact. East staging detected two of two injected private resolver faults versus zero for app-only, and added six minutes each time. East’s queue acknowledged one alert. The cost is the named staff time and measured release overhead. That result warrants staging, and production approval remains with the release owner.\n\nOperations briefing: Trace the staged private lookup from the selected branch, inject the approved fault and keep the healthy control visible. Confirm the receiving shift acknowledges a page and can run the approved reversal. Gate one is readiness to run with the private environment, fallback and owners verified. Gate two needs a correct private user workflow, both fault and healthy control observations, an acknowledged page, demonstrated reversal and ≤10 minutes added. A wrong private answer, missed page or excess delay holds the candidate.\n\nIf representative staging slips two weeks, reschedule the trial and the downstream release decision. Reconfirm who can support the new dates. Prepare the runbook, evidence sheet and synthetic scenario while waiting. Share the revised dates with the sponsor and keep the authorization explicitly scoped to staging.",
+    "answerDiagram": {
+      "title": "Two gates from app-only checks to a production candidate",
+      "alt": "Delivery starts staged work only when private access, staffing and reversal are ready. The release owner can consider candidate production only after the trial meets workflow, alert, rollback and delay gates. A two-week staging delay moves both candidate dates.",
+      "mermaid": "flowchart TB\n  Current[\"Current: app-only checks\"] --> Gate1{\"Gate 1: private staging,<br/>staff and fallback ready?\"}\n  Gate1 -->|Delivery starts trial| Trial[\"One staged branch<br/>Week 1, or week 3 if delayed\"]\n  Gate1 -->|Not ready| Hold1[\"Hold staging<br/>Prepare data, scripts and rota\"]\n  Trial --> Gate2{\"Gate 2: workflow, fault, page,<br/>reversal and delay at most 10 min?\"}\n  Gate2 -->|Pass| Candidate[\"Production candidate<br/>Week 2, or week 4 if delayed\"]\n  Gate2 -->|Fail| Hold2[\"Hold promotion<br/>Operations reverses staged change if needed\"]\n  Candidate -->|Separate approval by release owner| Target[\"Target: wider staged rollout\"]\n",
+      "steps": [
+        {
+          "title": "Authorize entry to staged work",
+          "detail": "Delivery starts only with a representative environment, approved private path, named receiving operator and known rollback. Prepare off-path work while staging is unavailable.",
+          "focusNodes": [
+            "Current",
+            "Gate1",
+            "Trial",
+            "Hold1"
+          ]
+        },
+        {
+          "title": "Separate evidence from authorization",
+          "detail": "Demonstrate the healthy workflow, fault-triggered pause, acknowledged page, rehearsed reversal and at most ten minutes of added gate time. Evidence earns a separate decision by the release owner.",
+          "focusNodes": [
+            "Trial",
+            "Gate2",
+            "Candidate",
+            "Target"
+          ]
+        },
+        {
+          "title": "Move dependent dates together",
+          "detail": "Two weeks of delayed staging moves the trial from week 1 to week 3 and the earliest candidate decision from week 2 to week 4. A failed test holds promotion even if approval or staffing is in place.",
+          "focusNodes": [
+            "Trial",
+            "Gate2",
+            "Hold2",
+            "Candidate"
+          ]
+        }
+      ]
+    }
   },
   "references": [
     {
@@ -758,7 +911,85 @@
       "Keep or remove the local practice notes and recording. The lab creates no service, cloud resource, or external record."
     ],
     "cost": "Free. Local rehearsal, note taking, and drawing.",
-    "answer": "For the 30-second version, ask for one additional staged branch and give the East 0/2 versus 2/2 result with six minutes added in each run. For two minutes, add the delivery and operations resource ask, what the staged branch should prove and what would hold it. For five minutes, draw current, staged, candidate production and target, including expected private path, healthy control, alert handoff, reversal and decision authority. Keep the East staging evidence and proposed scope the same across all three versions.\n\nThe executive funds and scopes the trial. Product selects a representative low-impact cohort and approves fallback. Security checks private access and denial. Operations accepts alert receipt and demonstrates reversal. Delivery owns implementation, timing and the evidence package. Compare the app-only baseline, limited further staging and wider adoption in the memo. Request one delivery engineer and a named operations contact by Friday. App-only had low overhead and missed both faults. Wider adoption exceeds the evidence. Enter staging only with representation, approved private path and accountable staff. Candidate production requires a healthy authorized workflow, fault-triggered pause, acknowledged alert, rehearsed reversal, ≤10 minutes extra and an explicit decision by the release owner.\n\nIf staging access moves two weeks, shift the trial and conditional production decision and tell the sponsor what can proceed now: prepare scripts, approvals, synthetic records and the receiving rota. A delivered page with twelve minutes added misses the delay gate. Record the measured delay, hold progression and propose a scoped retest. If executive approval is being read as production authorization, quote the written staging-only scope and link the required security, operating acceptance and release owner decisions."
+    "answer": "Sponsor, 30 seconds: ‘Approve one more representative staged branch and name one delivery engineer and an operations contact by Friday. East app-only caught 0/2 resolver faults, the staged workflow gate caught 2/2, and each run added six minutes. Wider change needs evidence and a separate release decision.’ For two minutes, explain the five role-specific requests and the trial exit checks. For five minutes, draw the four states and walk both gates, the hold branch and who can reverse.\n\nApproval request: keep app-only as the low-overhead baseline, choose one further staged trial for bounded evidence, and hold wider adoption while private access, alert receipt and reversibility remain unproven at more sites. Reject a public workaround under the stated private boundary. The sponsor funds the trial; delivery runs it only with an approved representative branch, private path, independent fallback and staffed duty shift. For candidate production, require the healthy authenticated lookup, detection before promotion, acknowledged page, tested reversal, and no more than ten added minutes. The release owner owns the separate production approval.\n\nWith a two-week staging access delay, shift the trial from week 1 to week 3 and the earliest candidate decision from week 2 to week 4. Prepare scripts, retained synthetic evidence, rollback steps and on-call coverage first. Decision record update: ‘Page acknowledged, 12 minutes added against a 10-minute limit. Hold progression. Delivery may propose a revised staged trial and repeat the same workload and fault.’ If the sponsor’s approval was misread, quote its staging-only scope and attach security clearance, operating acceptance and the release owner’s explicit decision path.",
+    "answerDiagram": {
+      "title": "Two gates from app-only checks to a production candidate",
+      "alt": "Delivery starts staged work only when private access, staffing and reversal are ready. The release owner can consider candidate production only after the trial meets workflow, alert, rollback and delay gates. A two-week staging delay moves both candidate dates.",
+      "mermaid": "flowchart TB\n  Current[\"Current: app-only checks\"] --> Gate1{\"Gate 1: private staging,<br/>staff and fallback ready?\"}\n  Gate1 -->|Delivery starts trial| Trial[\"One staged branch<br/>Week 1, or week 3 if delayed\"]\n  Gate1 -->|Not ready| Hold1[\"Hold staging<br/>Prepare data, scripts and rota\"]\n  Trial --> Gate2{\"Gate 2: workflow, fault, page,<br/>reversal and delay at most 10 min?\"}\n  Gate2 -->|Pass| Candidate[\"Production candidate<br/>Week 2, or week 4 if delayed\"]\n  Gate2 -->|Fail| Hold2[\"Hold promotion<br/>Operations reverses staged change if needed\"]\n  Candidate -->|Separate approval by release owner| Target[\"Target: wider staged rollout\"]\n",
+      "steps": [
+        {
+          "title": "Authorize entry to staged work",
+          "detail": "Delivery starts only with a representative environment, approved private path, named receiving operator and known rollback. Prepare off-path work while staging is unavailable.",
+          "focusNodes": [
+            "Current",
+            "Gate1",
+            "Trial",
+            "Hold1"
+          ]
+        },
+        {
+          "title": "Separate evidence from authorization",
+          "detail": "Demonstrate the healthy workflow, fault-triggered pause, acknowledged page, rehearsed reversal and at most ten minutes of added gate time. Evidence earns a separate decision by the release owner.",
+          "focusNodes": [
+            "Trial",
+            "Gate2",
+            "Candidate",
+            "Target"
+          ]
+        },
+        {
+          "title": "Move dependent dates together",
+          "detail": "Two weeks of delayed staging moves the trial from week 1 to week 3 and the earliest candidate decision from week 2 to week 4. A failed test holds promotion even if approval or staffing is in place.",
+          "focusNodes": [
+            "Trial",
+            "Gate2",
+            "Hold2",
+            "Candidate"
+          ]
+        }
+      ]
+    },
+    "answerTable": {
+      "caption": "One East staging result, five approval responsibilities",
+      "columns": [
+        "Stakeholder",
+        "Authority and next decision",
+        "Proof",
+        "Deadline"
+      ],
+      "rows": [
+        [
+          "Executive sponsor",
+          "Fund one delivery engineer and name an operations contact.",
+          "App-only 0/2 and workflow 2/2 in paired East staging; six minutes added each run.",
+          "Friday before kickoff"
+        ],
+        [
+          "Product owner",
+          "Select one low-impact representative staged cohort and communicate the fallback.",
+          "Compare the cohort’s required user task with the approved East workflow.",
+          "Before cohort invitations"
+        ],
+        [
+          "Security owner",
+          "Accept the proposed private path and scope the denied-role test.",
+          "Expected private answer from the staged source and documented rejected access.",
+          "Before staging is armed"
+        ],
+        [
+          "Operations owner",
+          "Take the staged response and confirm reversal can be executed.",
+          "Named operator acknowledgement and tested return to known-good behavior.",
+          "Before staged exit"
+        ],
+        [
+          "Delivery owner",
+          "Commit sequencing and submit the evidence for review.",
+          "Matched probe timestamps, addition of at most ten minutes, and complete evidence package.",
+          "Before requesting a release decision"
+        ]
+      ]
+    }
   },
   "resourceNote": "Use the stepped diagrams and local lab for a visual walkthrough. No video is assigned because the diagrams and local lab cover the visual examples in this session."
 }

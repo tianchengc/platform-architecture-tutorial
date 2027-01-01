@@ -121,7 +121,54 @@
         "ansible"
       ],
       "exercise": "Run the synthetic lifecycle checker. Compare both cohorts, change the planning date and find the remaining decision blockers after entering evidence for branch cohort B.",
-      "exerciseAnswer": "On January 1, A’s 272 days minus its 180-day requirement leaves 92 days. B’s 120 minus 140 leaves a 20-day deficit. On June 1 A has 121 days remaining, 59 below its requirement, and B is 31 days past its milestone. Reset January 1 and record a rehearsal starting at LAB-B1 plus entitlement and restore proof. B still needs a schedule, support or risk decision because its 20-day deficit remains.",
+      "exerciseAnswer": "Run node lifecycle.mjs. A’s verified path, entitlement, restore and independent access qualify it for pilot review. B has four findings: schedule shortfall, upgrade rehearsal starting from the wrong installed version, entitlement unresolved, and missing usable recovery evidence. Save a copy of estate.json as my-estate.json, set planDate to 2030-06-01 and rerun to see both schedules on hold. Reset to 2030-01-01. For B’s model only, record a reviewed LAB-B1 → LAB-B2 → LAB-B3 rehearsal and set featureEntitlementConfirmed and restoreRehearsed to true. With independent access retained, rerun. B still needs the named schedule, support or eligible risk decision; the 20-day deficit is unchanged.",
+      "exerciseAnswerTable": {
+        "caption": "Synthetic days-to-support decision by cohort and date",
+        "columns": [
+          "Plan date and cohort",
+          "Days to milestone",
+          "Days required",
+          "Margin",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Jan 1 · A",
+            "272",
+            "180",
+            "+92",
+            "Ready for pilot review"
+          ],
+          [
+            "Jan 1 · B",
+            "120",
+            "140",
+            "−20",
+            "Hold for schedule, path, entitlement and recovery proof"
+          ],
+          [
+            "Jun 1 · A",
+            "121",
+            "180",
+            "−59",
+            "Hold for schedule"
+          ],
+          [
+            "Jun 1 · B",
+            "−31",
+            "140",
+            "−171",
+            "Hold after milestone"
+          ],
+          [
+            "Jan 1 · B with technical proof",
+            "120",
+            "140",
+            "−20",
+            "Schedule hold remains"
+          ]
+        ]
+      },
       "concepts": [
         {
           "term": "End of sale",
@@ -167,7 +214,8 @@
       "failure": {
         "scenario": "A network team upgrades a branch device directly because the target image has current fixes. Interfaces forward locally but the WAN adjacency fails after activation, and the former syntax is missing from running configuration.",
         "decision": "Stop rollout. Use verified independent access and decide between the supported downgrade and forward repair based on compatibility and the tested runbook.",
-        "resolution": "Verify route exchange, bidirectional user traffic, ACL outcomes and monitoring before permitting the next wave. Capture the new known state and reconcile actual versus intended config."
+        "resolution": "Verify route exchange, bidirectional user traffic, ACL outcomes and monitoring before permitting the next wave. Capture the new known state and reconcile actual versus intended config.",
+        "answer": "Stop all remaining upgrades. Use independent management to record the running release, lost WAN adjacency and configuration diff. Compare supported downgrade and forward-fix paths from the actual state, including configuration compatibility, then choose the authorized rehearsed option. Verify route exchange, end-to-end synthetic traffic in each direction, expected ACL denial and monitoring receipt before asking the change owner to reopen the wave."
       },
       "questions": [
         {
@@ -272,7 +320,54 @@
       "On 2030-06-01, B is beyond its support milestone and A has less lead time than required.",
       "B still needs a schedule, support or approved exception decision after technical evidence is entered."
     ],
-    "answer": "Run the original sample. A is ready for pilot review with 272 days and a 92-day margin. B is held because its schedule is 20 days short, its rehearsal omitted LAB-B1, and entitlement and restoration evidence are incomplete. Changing the planning date to June 1 gives A 121 days left and a 59-day deficit, and B is 31 days past its selected milestone. Restore the original date. Enter a supplied rehearsal from LAB-B1 through the supported sequence, entitlement and successful restoration. B keeps the schedule hold.\n\nIf A loses confirmed independent recovery access, hold it even though restore was rehearsed. A correct backup or procedure is usable only if operators can reach the device after the changed path fails. Retain both decisions and the next evidence request in local notes.",
+    "answer": "Download lifecycle.mjs and estate.json together. Run node lifecycle.mjs. A prints READY FOR PILOT REVIEW with 272 days left. B prints HOLD with 120 days left and four findings: schedule, exact-release rehearsal, entitlement and recovery proof. Copy the fixture to my-estate.json and set planDate to 2030-06-01. Run node lifecycle.mjs my-estate.json to compare both held cohorts. The table shows each calculation against lead time plus buffer.\n\nReset the copy to 2030-01-01. Record the simulated B rehearsal array as LAB-B1, LAB-B2, LAB-B3, set featureEntitlementConfirmed and restoreRehearsed true, and keep recoveryAccessConfirmed true. Rerun: B still prints HOLD for the calendar. Escalate a schedule adjustment, verified support extension or eligible scoped exception. The fixture models the approval decision. It does not establish a supported real-image chain.\n\nWith A’s recoveryAccessConfirmed false, A prints HOLD even though restoreRehearsed stays true. Arrange separate access that works with the affected path down, verify the operator can enter the recovery workflow and repeat the same pilot checks before submitting A for review.",
+    "answerTable": {
+      "caption": "Synthetic days-to-support decision by cohort and date",
+      "columns": [
+        "Plan date and cohort",
+        "Days to milestone",
+        "Days required",
+        "Margin",
+        "Result"
+      ],
+      "rows": [
+        [
+          "Jan 1 · A",
+          "272",
+          "180",
+          "+92",
+          "Ready for pilot review"
+        ],
+        [
+          "Jan 1 · B",
+          "120",
+          "140",
+          "−20",
+          "Hold for schedule, path, entitlement and recovery proof"
+        ],
+        [
+          "Jun 1 · A",
+          "121",
+          "180",
+          "−59",
+          "Hold for schedule"
+        ],
+        [
+          "Jun 1 · B",
+          "−31",
+          "140",
+          "−171",
+          "Hold after milestone"
+        ],
+        [
+          "Jan 1 · B with technical proof",
+          "120",
+          "140",
+          "−20",
+          "Schedule hold remains"
+        ]
+      ]
+    },
     "breakFix": [
       "Set A’s recoveryAccessConfirmed to false and explain why successful simulated restore alone cannot remove the hold."
     ],

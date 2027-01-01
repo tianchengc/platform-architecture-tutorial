@@ -352,7 +352,33 @@
       ],
       "exercise": "Sketch an intake and handoff for the Alder test slice.",
       "exerciseAnswer": "Intake records the workload owner, test target, data tier and destination. The pipeline checks those inputs, plans the private slice and holds any exception for the control owner. Handoff gives the team its endpoint and limits, the source and result of an acceptance check, and the support queue that owns follow-up.",
-      "explainAnswer": "The customer is the application team asking for a private test slice. The default is a catalog request and a scoped pipeline. The policy check blocks public access, and an unusual DNS dependency goes to the platform control owner for a time-bound decision. The team gets its tested access path, named service owner, and a support route."
+      "explainAnswer": "The customer is the application team asking for a private test slice. The default is a catalog request and a scoped pipeline. The policy check blocks public access, and an unusual DNS dependency goes to the platform control owner for a time-bound decision. The team gets its tested access path, named service owner, and a support route.",
+      "exerciseDiagram": {
+        "title": "Request a private slice and prove the handoff",
+        "alt": "A workload team submits its owner and scope. The platform checks the proposal, sends exceptions to the control owner, and tests private access before handing off.",
+        "mermaid": "flowchart TB\nTeam[\"Workload owner<br/>Target, caller, data tier and destination\"] --> Review{\"Platform pipeline<br/>Scope and policy pass?\"}\n            Review -->|\"Standard request\"| Provision[\"Scoped plan and deployment\"]\n            Review -->|\"Out of scope\"| Exception[\"Hold with control owner<br/>Approved option or exception\"]\n            Provision --> Check{\"Private name, path and app response pass?\"}\n            Check -->|\"Yes\"| Ready[\"Usable handoff<br/>Endpoint, limits, evidence and support queue\"]\n            Check -->|\"No\"| Repair[\"Keep handoff open<br/>Assign the failed check\"]",
+        "steps": [
+          {
+            "title": "Check the request",
+            "detail": "The workload owner supplies the intended scope. A control owner handles any departure from the standard path before it proceeds.",
+            "focusNodes": [
+              "Team",
+              "Review",
+              "Exception"
+            ]
+          },
+          {
+            "title": "Accept usable output",
+            "detail": "The pipeline provisions only the approved slice. A test from the intended caller establishes usable private access before support takes it on.",
+            "focusNodes": [
+              "Provision",
+              "Check",
+              "Ready",
+              "Repair"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "5.5.2",
@@ -406,7 +432,8 @@
         {
           "kind": "Concept",
           "question": "How does request lead time differ from DORA change lead time?",
-          "answer": "The metrics use different events. This request starts at acceptance and ends at usable handoff. DORA change lead time concerns code commit through deployment."
+          "answer": "The metrics use different events. This request starts at acceptance and ends at usable handoff. DORA change lead time concerns code commit through deployment.",
+          "modelAnswer": "Alder measures accepted intake through verified usable handoff to the requesting team. DORA change lead time measures a software change from its commit in version control through deployment to production. Use each clock for its own workflow and keep the start, finish and population explicit."
         },
         {
           "kind": "Concept",
@@ -443,7 +470,7 @@
         "dora"
       ],
       "exercise": "Draft monthly adoption, median handoff and support measures, with a comparable-sample rule.",
-      "exerciseAnswer": "In a synthetic month, 18 of 24 eligible private-slice requests used the standard path, so adoption was 75%. Measure median elapsed request-to-verified-access time for completed requests and record six of the 18 that needed manual support. Compare the same request type, region, risk tier and measurement window; count redirected or incomplete requests separately.",
+      "exerciseAnswer": "For one calendar month, 18 of 24 eligible private-slice requests completed through the standard path, so adoption was 75%. The median among those 18 was two business days from accepted intake to verified access. Six of 18 completed standard-path requests required manual support, or 33.3%. Track the age and disposition of the other six eligible requests separately. Compare cohorts from the same request type, region, risk tier and measurement window with the same timing and support definitions.",
       "explainAnswer": "For one synthetic month, ten comparable standard requests in each period showed median active operator effort of 25 minutes before and 14 after. Measure time spent by operators, count redirected cases separately, and check elapsed time to usable handoff as another metric. The result suggests lower hands-on effort for that cohort; it leaves other request types and queue time open."
     },
     {
@@ -535,7 +562,7 @@
         "cncf"
       ],
       "exercise": "Map five Alder tooling capabilities and a missing readiness step.",
-      "exerciseAnswer": "The catalog records ownership and request inputs. Templates turn the request into reviewed intent. A pipeline plans and deploys with scoped permission. Policy checks enforce exposure and environment rules. Inventory and telemetry record resources and their owners. The missing readiness step is a private name and application request from the intended source before the catalog marks it ready.",
+      "exerciseAnswer": "The catalog captures the owner, caller and scope. Templates produce reviewable configuration. The pipeline creates the plan and applies with scoped permission. A policy check blocks public access and invalid environment settings. Inventory and telemetry record the provisioned resource and its owner. Before the catalog says ready, the consumer needs a passing private-name and application request from the intended source.",
       "explainAnswer": "The application team starts a request through the catalog. The deployment pipeline checks the policy against the planned changes and applies with scoped credentials after approval. The handoff adds a timestamped private-path test from the intended source and the name of the support owner, so the consumer can tell the endpoint is usable."
     },
     {
@@ -721,8 +748,37 @@
         "azure"
       ],
       "exercise": "Record before, action and after output from policy, state and network drills.",
-      "exerciseAnswer": "Policy: HOLD at policy because the proposal has public access enabled; reject it and review the corrected private proposal, then repeat for PASS. State: HOLD at ownership because the binding points at a different object; verify identity and the trusted snapshot before the modeled binding recovery and repeat for PASS. Network: DRIFT at runtime because the link and address are wrong; review and restore the modeled link, then repeat the private lookup and route checks for PASS.",
-      "explainAnswer": "The first divergence is at runtime: the observed link is net-other-synthetic and there is no approved private answer. The network owner reviews the scoped difference and restores the intended link in the drill. Rerun the same check and confirm net-alder-test, 10.23.17.9 and the modeled route. Release approval still needs real evidence from the intended caller when the work moves beyond the fixture."
+      "exerciseAnswer": "Run node exercise.mjs policy, state, and network as separate commands in the lab folder, once as-is and again with --recover. Each fault exits 2 without recovery. The worked record below keeps the first failing boundary, modeled action, and verified result together. All three recovered runs print AFTER: PASS | verification. A recovered policy or binding decision remains separate from actual cloud network evidence.",
+      "explainAnswer": "The first divergence is at runtime: the observed link is net-other-synthetic and there is no approved private answer. The network owner reviews the scoped difference and restores the intended link in the drill. Rerun the same check and confirm net-alder-test, 10.23.17.9 and the modeled route. Release approval still needs real evidence from the intended caller when the work moves beyond the fixture.",
+      "exerciseAnswerTable": {
+        "caption": "Session 23 recovery drill output",
+        "columns": [
+          "Case",
+          "Before",
+          "Action",
+          "After"
+        ],
+        "rows": [
+          [
+            "Policy",
+            "HOLD | policy",
+            "Reject public access. Review a new private proposal.",
+            "PASS | verification"
+          ],
+          [
+            "State",
+            "HOLD | ownership",
+            "Check observed object and trusted snapshot. Restore only the verified binding.",
+            "PASS | verification"
+          ],
+          [
+            "Network",
+            "DRIFT | runtime",
+            "Review the scoped difference. Revert the modeled link and repeat the original private check.",
+            "PASS | verification"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

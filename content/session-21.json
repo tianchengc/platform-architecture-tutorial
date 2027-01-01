@@ -321,7 +321,7 @@
         "resolution": "Measure app dependencies, plan saturation, scale behavior and state placement. Evaluate whether the actual bottleneck or ownership model changes with a move."
       },
       "explain": "Recommend one compute option and name the next smaller option you considered, the failure mechanism and operational owner.",
-      "explainAnswer": "Use managed App Service for the stateless API after confirming compatible runtime, networking and scale. The app team owns dependencies, configuration and verification, while the platform handles the managed host. Test losing one instance with representative client requests. The importer’s guest driver requires a VM. Keep VM ownership explicit and test whether a job can resume without double-processing when the worker is replaced.",
+      "explainAnswer": "Use App Service for the stateless API if the runtime, private connectivity, availability and rollout fit. The App Service platform manages the host. The app team owns dependencies, configuration, capacity settings and user-path verification. Consider running a single managed instance as the simpler capacity model, then reject it if losing that instance interrupts the required service. In the resilient design, verify the same authorised lookup while one instance is unavailable.",
       "questions": [
         {
           "kind": "Concept",
@@ -462,7 +462,7 @@
         "datastore"
       ],
       "exercise": "Identify the object, mounted share and guest block volume in the Records case. State a restore test and its time limit for one of them.",
-      "exerciseAnswer": "Label each interface in the design. For Blob, select one generated document, delete the active test copy, and recover the approved earlier version in the primary region. Time from the restore decision to a successful authorised retrieval and integrity check. The example target is one hour. If the archive tier needs more time, choose a faster approved recovery tier or revise the design."
+      "exerciseAnswer": "The scanned documents are Blob objects. The importer mounts its SMB share from Azure Files. Its VM guest uses a managed disk as a block volume. For recovery, delete the active copy of a generated Blob object in an isolated test, then recover an approved retained version in the permitted primary region. Start the one-hour clock at the restore decision and stop it after an authorised lookup retrieves a readable document with the expected checksum. If the access tier cannot meet that time, select a faster approved recovery tier and repeat the test."
     },
     {
       "id": "4.3.3",
@@ -519,7 +519,8 @@
       "failure": {
         "scenario": "The application VNet can reach a database private endpoint, but the branch sees a public answer.",
         "decision": "Which check comes first?",
-        "resolution": "Check the branch resolver, private-zone linking or forwarding and the effective answer before debugging TCP, service permission or endpoint state."
+        "resolution": "Check the branch resolver, private-zone linking or forwarding and the effective answer before debugging TCP, service permission or endpoint state.",
+        "answer": "First confirm the hostname and intended client. In this design, branch staff need a private answer for the Records API. Azure SQL is an API dependency and should be tested from the API runtime. If the branch sees a public answer for Records, compare the affected branch resolver, zone or forwarding path, and answer to a working branch before debugging TCP and application access. Separately verify the SQL private answer, public access setting and database connection from the API. Keep direct branch access to the database outside the design."
       },
       "explain": "Explain where each Azure control sits and which test will see its effect.",
       "explainAnswer": "Public clients reach a separate status origin through Front Door. Staff clients use the approved hybrid route and private regional listener. The service team checks the intended host response and app role. On a separate outbound path the API uses approved VNet integration where needed, appropriate DNS and a private endpoint to reach a dependency. Route and filter policy govern reachability, and data-plane permissions govern actions after connection.",
@@ -564,7 +565,43 @@
         "app-delivery"
       ],
       "exercise": "Draw the public status page and the private Records path on separate lines. Mark which client tests DNS, routing, and the service response on each.",
-      "exerciseAnswer": "On the public path, an external client resolves the public status name and tests Front Door, the intended origin and status content. On the staff path, both approved branches resolve the Records name privately, check the intended hybrid route and test the same authorised record read. An unapproved source checks public exposure. From the API runtime separately verify the database’s private answer, route, listener and data-plane access."
+      "exerciseAnswer": "Use an external status probe to verify the public name, Front Door response and expected content. The status owner separately checks the intended origin. From both approved branches, test the Records name, hybrid route and authorised lookup. A scoped public test checks that the staff path is not exposed. Test the database and vault as distinct outbound dependencies from the API runtime, with separate name, route and data-permission checks.",
+      "exerciseDiagram": {
+        "title": "Separate the public, staff, and dependency paths",
+        "alt": "Public users reach Front Door and the status origin. East and West staff resolve Records privately and reach its Application Gateway. The API resolves Azure SQL separately and connects to its private endpoint.",
+        "mermaid": "flowchart TB\nPublic[\"External status probe\"] -. \"Public DNS\" .-> PublicDns[\"Public status name\"]\n    Public -->|\"HTTPS\"| Edge[\"Azure Front Door\"]\n    Edge -->|\"Origin request\"| Status[\"Separate status origin\"]\n    Branch[\"East and West staff probes\"] -. \"DNS query\" .-> Resolver[\"Branch resolver<br/>Private Records address\"]\n    Branch -->|\"HTTPS over approved hybrid route\"| Gateway[\"Private Application Gateway\"]\n    Gateway -->|\"Backend HTTPS\"| Api[\"Records API<br/>Application access check\"]\n    Api -. \"DNS query from runtime\" .-> SqlDns[\"SQL service name resolves privately\"]\n    Api -->|\"Database connection and runtime identity\"| Sql[\"Azure SQL private endpoint and database\"]",
+        "steps": [
+          {
+            "title": "Test the public status path",
+            "detail": "The external probe records the public answer and expected HTTPS response. The status owner checks Front Door origin health separately.",
+            "focusNodes": [
+              "Public",
+              "PublicDns",
+              "Edge",
+              "Status"
+            ]
+          },
+          {
+            "title": "Test the staff path",
+            "detail": "From East and West verify the private Records address, selected hybrid route, and allowed application response. Use a scoped denied identity for the permission check.",
+            "focusNodes": [
+              "Branch",
+              "Resolver",
+              "Gateway",
+              "Api"
+            ]
+          },
+          {
+            "title": "Test the dependency from the API",
+            "detail": "The API runtime is the SQL client. It verifies the database hostname, private endpoint address, selected route, and the real database permission.",
+            "focusNodes": [
+              "Api",
+              "SqlDns",
+              "Sql"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "4.3.4",
@@ -656,7 +693,7 @@
         "datastore"
       ],
       "exercise": "Choose a primary store for a multi-record approval and a derived store for branch lookups. Name the invariant and the query measurements you would take.",
-      "exerciseAnswer": "Keep the two approval writes in one Azure SQL transaction and force one part to fail to verify the whole update rolls back. Project a derived read model only if branch-volume and lookup evidence justify it. Test representative point reads, common filtered queries, skew at the busiest branch, 95th-percentile latency, request unit consumption, throttling and projection freshness."
+      "exerciseAnswer": "Keep the approval status and its matching decision record in one Azure SQL transaction. The invariant is that the two updates commit together or neither commits. Inject a failure between them and verify the original state remains. If measurements justify a separate branch read model, use a derived Cosmos DB for NoSQL projection and keep SQL authoritative. Try point reads by record ID and partition key and representative filtered searches. Compare p95 latency, request units per lookup, hotspot throttling and the time from a SQL commit to a visible projection."
     },
     {
       "id": "4.3.5",
@@ -947,7 +984,7 @@
   },
   "teachback": {
     "prompt": "Give a four-minute review of Alder’s compute, storage, private delivery and database choices. Start with branch staff getting an authorized record and trace the path. Name three choices with their simpler alternatives, prove one denied condition, and assign an operational and cost owner.",
-    "answer": "I’d trace an authorised staff request from either branch through private DNS and the approved hybrid path to the private regional listener, and separate that from the public status page and origin on Front Door. Check the intended private address, TLS host response, app role and denial for a persona outside the role. The API’s database and vault paths each get a separate runtime DNS, reachability and identity check.\n\nUse App Service for the compatible API. Its managed host avoids maintaining a VM guest. A managed job runner would simplify the importer too if it supported the required driver. Today the importer needs a VM, an approved SMB share, and its own guest-volume and recovery checks. Keep scans in Blob. Use an Azure SQL transaction for both approval writes and start with SQL reads. Add a Cosmos DB projection only if measured branch workload or recovery requirements justify the added service. Operations owns the regional private workflow, recovery and a one-hour verified document restore. Finance and platform operations own allocation. Records receives 290 units, Library 60 and 33 stay unallocated pending trace.",
+    "answer": "Trace a staff lookup from either branch through private name resolution and the approved hybrid path to the private Application Gateway. Verify the address, route, TLS hostname and authorised application result. An unapproved test identity should be denied at the reachable listener, with the decision recorded. From the API, separately verify private SQL and vault names, reachability and runtime permissions. The external status page takes its own public Front Door path.\n\nUse App Service for the compatible API. It removes guest maintenance compared with a dedicated VM. The importer needs a VM and approved SMB share today. A managed job runner would simplify it if the driver requirement disappears. Put two related approval updates in a SQL transaction. Start by serving branch reads from SQL and add a derived Cosmos DB model only if the SQL read measurements and freshness budget warrant it. Keep generated scan objects in Blob and have operations prove an in-region, one-hour verified restore. Finance and platform operations reconcile 290 units for Records, 60 for Library and 33 unallocated.",
     "criteria": [
       {
         "label": "Accuracy",
@@ -1047,7 +1084,7 @@
       "Shared gateway costs are split by a disclosed basis and the unallocated line remains visible until an owner resolves it.",
       "The design proves separate app data permission and historical restore."
     ],
-    "answer": "Use a compatible App Service plan for the private API and a controlled VM for the legacy guest driver and SMB importer. Keep its shared files in Azure Files, scanned objects in Blob, guest volumes on managed disks and both approval records in one Azure SQL transaction. Confirm permitted in-region redundancy and rehearse recovery of a retained generated scan within one hour, including readable content and accepted location. Test deleting the active copy far enough to show protected historical recovery. A failed recovery test leaves the requirement unmet even if storage availability is healthy.\n\nSeparate the public status origin and customer path from private staff reachability. From both branches verify approved private DNS, selected path and the named API request. From the API verify database and vault names, routes and separate runtime permissions. In the break case, a successful client connection to the private IP establishes reachability from that client at that time. Endpoint approval is a separate status, and the API’s denial still needs an authorization check. App ownership checks the staff role for the record, and the database or vault owner checks the runtime identity, grants and audit result, using a permitted/denied comparison. Repeat a synthetic availability test with one app instance unavailable and verify the independent app and authorization probes.\n\nThe shared gateway contributes 90 units to Records and 60 to Library. Adding Records’ 120 API and 80 importer units gives 290. Keep the 33-unit line visible until finance and the platform owner map its usage and verify the allocation rule.",
+    "answer": "Use a compatible App Service plan for the API. The app team owns application releases, autoscale settings, and alerts for failed requests. The managed host runs the guest platform. The legacy import worker needs a VM and an approved SMB share. Its operator owns guest updates, the driver and import restart. Consider a managed job runner if the supported driver constraint can be removed. Keep scans in Blob, the SMB share in Azure Files, guest volumes on managed disks and both approval updates in one SQL transaction. Choose supported in-region redundancy and time a recovery of an earlier generated scan. The recovered scan must be readable, match its checksum and remain within the approved region within one hour. Hold the recovery requirement if the protected copy cannot survive a delete test.\n\nUse the diagram to test public status, branch Records and API dependencies independently. From both branches require the expected private answer, hybrid route and a successful permitted synthetic record lookup. Repeat from the same reachable listener with an unapproved test identity and capture the application denial. Simulate removing one API instance from service and verify the same authorised lookup still succeeds within the agreed acceptance limit.\n\nIf staff can connect but a record is denied, network operations verifies the intended source, address and listener. App ownership checks the staff role and app decision. If the workstation succeeds but the API's managed identity fails against a dependency, the runtime owner tests DNS and connectivity from the API and the data or vault owner tests the actual runtime identity's scoped grant and audit verdict. The successful workstation call proves a separate path.\n\nAllocate 90 gateway units to Records and 60 to Library. Together with the API and importer, Records totals 290, and Library totals 60. Leave 33 unallocated. Finance and the platform owner jointly trace its usage and review the allocation rule before assigning it.",
     "breakFix": [
       "Assume a user connects to a private endpoint but is denied a record. Trace network and data permissions and name the owner of each check."
     ],
@@ -1060,6 +1097,83 @@
         "name": "Alder Azure workload selection worksheet",
         "path": "labs/session-21/azure-design.md"
       }
-    ]
+    ],
+    "answerDiagram": {
+      "title": "Separate the public, staff, and dependency paths",
+      "alt": "Public users reach Front Door and the status origin. East and West staff resolve Records privately and reach its Application Gateway. The API resolves Azure SQL separately and connects to its private endpoint.",
+      "mermaid": "flowchart TB\nPublic[\"External status probe\"] -. \"Public DNS\" .-> PublicDns[\"Public status name\"]\n    Public -->|\"HTTPS\"| Edge[\"Azure Front Door\"]\n    Edge -->|\"Origin request\"| Status[\"Separate status origin\"]\n    Branch[\"East and West staff probes\"] -. \"DNS query\" .-> Resolver[\"Branch resolver<br/>Private Records address\"]\n    Branch -->|\"HTTPS over approved hybrid route\"| Gateway[\"Private Application Gateway\"]\n    Gateway -->|\"Backend HTTPS\"| Api[\"Records API<br/>Application access check\"]\n    Api -. \"DNS query from runtime\" .-> SqlDns[\"SQL service name resolves privately\"]\n    Api -->|\"Database connection and runtime identity\"| Sql[\"Azure SQL private endpoint and database\"]",
+      "steps": [
+        {
+          "title": "Test the public status path",
+          "detail": "The external probe records the public answer and expected HTTPS response. The status owner checks Front Door origin health separately.",
+          "focusNodes": [
+            "Public",
+            "PublicDns",
+            "Edge",
+            "Status"
+          ]
+        },
+        {
+          "title": "Test the staff path",
+          "detail": "From East and West verify the private Records address, selected hybrid route, and allowed application response. Use a scoped denied identity for the permission check.",
+          "focusNodes": [
+            "Branch",
+            "Resolver",
+            "Gateway",
+            "Api"
+          ]
+        },
+        {
+          "title": "Test the dependency from the API",
+          "detail": "The API runtime is the SQL client. It verifies the database hostname, private endpoint address, selected route, and the real database permission.",
+          "focusNodes": [
+            "Api",
+            "SqlDns",
+            "Sql"
+          ]
+        }
+      ]
+    },
+    "answerTable": {
+      "caption": "Reconcile 383 synthetic monthly units",
+      "columns": [
+        "Charge",
+        "Records",
+        "Library",
+        "Unallocated"
+      ],
+      "rows": [
+        [
+          "Records API",
+          "120",
+          "0",
+          "0"
+        ],
+        [
+          "Import worker",
+          "80",
+          "0",
+          "0"
+        ],
+        [
+          "Shared gateway",
+          "90",
+          "60",
+          "0"
+        ],
+        [
+          "Untagged service",
+          "0",
+          "0",
+          "33"
+        ],
+        [
+          "Total",
+          "290",
+          "60",
+          "33"
+        ]
+      ]
+    }
   }
 }

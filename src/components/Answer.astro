@@ -1,20 +1,54 @@
 ---
+import Diagram from './Diagram.astro';
+
 interface Props {
   label?: string;
   answer?: string;
+  diagram?: {
+    title: string;
+    alt: string;
+    mermaid: string;
+    steps: { title: string; detail: string; focusNodes?: string[] }[];
+  };
+  table?: {
+    caption: string;
+    columns: string[];
+    rows: string[][];
+    rowHeaders?: boolean;
+  };
 }
-const { label = 'Reveal model answer', answer } = Astro.props;
+const { label = 'Reveal model answer', answer, diagram, table } = Astro.props;
 ---
 <details>
   <summary>{label}</summary>
   <div data-pagefind-ignore>
-    {answer?.split('\n\n').map((paragraph) => <p class="model-answer-text">{paragraph}</p>)}
+    {diagram && <Diagram diagram={diagram} />}
+    {table && (
+      <div class="fw-table" tabindex="0" role="region" aria-label={table.caption}>
+        <table>
+          <caption>{table.caption}</caption>
+          <thead><tr>{table.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+          <tbody>{table.rows.map((row) => (
+            <tr>{row.map((cell, column) => column === 0 && table.rowHeaders !== false
+              ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>
+          ))}</tbody>
+        </table>
+      </div>
+    )}
     <slot />
+    {answer?.split('\n\n').map((paragraph) => <p class="model-answer-text">{paragraph}</p>)}
   </div>
 </details>
 
 <style>
   .model-answer-text {
     white-space: pre-line;
+  }
+
+  caption {
+    caption-side: top;
+    font-weight: 600;
+    padding-block: 0.5rem;
+    text-align: start;
   }
 </style>

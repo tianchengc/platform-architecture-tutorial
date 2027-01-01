@@ -371,6 +371,30 @@
       },
       "explain": "Redraw the order of bootstrap, infrastructure, state restore, validation, and traffic promotion.",
       "explainAnswer": "Bootstrap approved recovery access and retrieve versioned code and artifacts. Recreate the infrastructure in isolation, restore data from a known usable point, and validate identity, dependencies, intact records, and expected access from a branch. Obtain the service and data owners’ acceptance before routing requests and transferring the single write authority.",
+      "explainDiagram": {
+        "title": "Bootstrap, rebuild, restore, verify, promote",
+        "alt": "Recover approved access and artifacts, rebuild in isolation, restore data, check identity and service from a client, then enable one write path after approval.",
+        "mermaid": "flowchart TB\nBootstrap[\"Approved recovery access and artifacts\"] --> Build[\"Rebuild isolated infrastructure\"] --> Restore[\"Restore the approved data point\"] --> Validate[\"Verify records, identity and branch path\"] --> Promote[\"Approve traffic and one write authority\"]",
+        "steps": [
+          {
+            "title": "Prepare the recovery tooling",
+            "detail": "Recover credentials, versions, images and the applicable infrastructure state before using the isolated configuration.",
+            "focusNodes": [
+              "Bootstrap",
+              "Build"
+            ]
+          },
+          {
+            "title": "Keep writes gated",
+            "detail": "A data restore is one step. The branch workflow and intact data must pass before transfer.",
+            "focusNodes": [
+              "Restore",
+              "Validate",
+              "Promote"
+            ]
+          }
+        ]
+      },
       "questions": [
         {
           "kind": "Concept",
@@ -410,7 +434,52 @@
         "recovery"
       ],
       "exercise": "Write a recovery manifest that identifies each input, owner and verification command. Run the paper drill in the session lab.",
-      "exerciseAnswer": "For the paper drill, write the commands and the evidence you would expect from an isolated recovery. If you want to try the file checks, use local synthetic copies and trusted expected files prepared separately. These examples assume Git, shasum with SHA-256 support, diff and ripgrep. Checks use local files and redacted evidence exports. Record the artifact owner, approved version or scope, and outcome beside each entry.\n\nRelease coordinator owns the reviewed source. In the recovery checkout, run git rev-parse HEAD and match the returned commit to the approved release record. Platform operations owns the pinned modules, image bundle, environment parameters, and approved recovery state snapshot if one is required. Run shasum -a 256 -c approved-platform.sha256 to match each file to the separately approved digest list. Check that the parameters describe the isolated site. Validate the Terraform configuration with terraform validate -no-color only if the disposable workspace is already initialized and Terraform is available. This verifies configuration consistency before deployment. Check the deployed dependency paths separately.\n\nIdentity operations owns the scoped recovery identity and recorded tenant, environment and role. Run diff -u expected-access.tsv recovery-access.tsv on redacted access exports sorted by principal, scope and role. Hold if permissions are missing or exceed the approved scope. Network operations owns the recovered gateway and resolver configuration. Run diff -u expected-network.txt recovered-network.txt on the same ordered fields from approved and recovery exports, then check the branch path. The monitoring owner checks alert routing and a test receipt. Run diff -u expected-alerting.txt recovered-alerting.txt on the normalized settings and rg -F -- ALDER-DRILL-01 alert-receipts.txt for the matching synthetic acknowledgement from the expected destination.\n\nThe data owner verifies the approved 09:01 backup and restored attachments with shasum -a 256 -c approved-backup.sha256 and shasum -a 256 -c expected-attachments.sha256 in the relevant local directories. Run diff -u expected-ids.sorted restored-ids.sorted on sorted stable IDs and use the acknowledgment ledger to identify intake IDs still unconfirmed. The branch operator owns the application checks. Run diff -u expected-branch-probes.tsv observed-branch-probes.tsv on matching fields for the authorised lookup, intact attachment, and denied caller. These files represent probe evidence from the isolated recovery.\n\nRecord the 09:26 accepted read and attachment result, 21 minutes after impact and a four-minute recovery point age. The incident commander records the service and data owners’ approval before transferring the single writer. Keep traffic and writes on hold if an acceptance check fails."
+      "exerciseAnswer": "For the paper drill, write the commands and the evidence you would expect from an isolated recovery. If you want to try the file checks, use local synthetic copies and trusted expected files prepared separately. These examples assume Git, shasum with SHA-256 support, diff and ripgrep. Checks use local files and redacted evidence exports. Record the artifact owner, approved version or scope, and outcome beside each entry.\n\nRelease coordinator owns the reviewed source. In the recovery checkout, run git rev-parse HEAD and match the returned commit to the approved release record. Platform operations owns the pinned modules, image bundle, environment parameters, and approved recovery state snapshot if one is required. Run shasum -a 256 -c approved-platform.sha256 to match each file to the separately approved digest list. Check that the parameters describe the isolated site. Validate the Terraform configuration with terraform validate -no-color only if the disposable workspace is already initialized and Terraform is available. This verifies configuration consistency before deployment. Check the deployed dependency paths separately.\n\nIdentity operations owns the scoped recovery identity and recorded tenant, environment and role. Run diff -u expected-access.tsv recovery-access.tsv on redacted access exports sorted by principal, scope and role. Hold if permissions are missing or exceed the approved scope. Network operations owns the recovered gateway and resolver configuration. Run diff -u expected-network.txt recovered-network.txt on the same ordered fields from approved and recovery exports, then check the branch path. The monitoring owner checks alert routing and a test receipt. Run diff -u expected-alerting.txt recovered-alerting.txt on the normalized settings and rg -F -- ALDER-DRILL-01 alert-receipts.txt for the matching synthetic acknowledgement from the expected destination.\n\nThe data owner verifies the approved 09:01 backup and restored attachments with shasum -a 256 -c approved-backup.sha256 and shasum -a 256 -c expected-attachments.sha256 in the relevant local directories. Run diff -u expected-ids.sorted restored-ids.sorted on sorted stable IDs and use the acknowledgment ledger to identify intake IDs still unconfirmed. The branch operator owns the application checks. Run diff -u expected-branch-probes.tsv observed-branch-probes.tsv on matching fields for the authorised lookup, intact attachment, and denied caller. These files represent probe evidence from the isolated recovery.\n\nRecord the 09:26 accepted read and attachment result, 21 minutes after impact and a four-minute recovery point age. The incident commander records the service and data owners’ approval before transferring the single writer. Keep traffic and writes on hold if an acceptance check fails.",
+      "exerciseAnswerTable": {
+        "caption": "Recovery manifest for Alder’s isolated rehearsal",
+        "columns": [
+          "Approved input",
+          "Accountable owner",
+          "Verification command or evidence"
+        ],
+        "rows": [
+          [
+            "Reviewed release checkout",
+            "Release coordinator",
+            "git rev-parse HEAD. Compare with the approved commit."
+          ],
+          [
+            "Pinned modules, image bundle, parameters and recovery state if needed",
+            "Platform operations",
+            "shasum -a 256 -c approved-platform.sha256. Verify isolated scope."
+          ],
+          [
+            "Scoped recovery identity",
+            "Identity operations",
+            "diff -u expected-access.tsv recovery-access.tsv. Compare principal, scope and role."
+          ],
+          [
+            "Gateway and resolver settings",
+            "Network operations",
+            "diff -u expected-network.txt recovered-network.txt. Then verify the branch path."
+          ],
+          [
+            "Alert routing and receipt",
+            "Monitoring owner",
+            "diff -u expected-alerting.txt recovered-alerting.txt and rg -F -- ALDER-DRILL-01 alert-receipts.txt."
+          ],
+          [
+            "09:01 backup, attachments and expected records",
+            "Data owner",
+            "Verify approved-backup.sha256 and expected-attachments.sha256 with shasum. Compare sorted IDs and reconcile acknowledgments."
+          ],
+          [
+            "Allowed lookup, intact attachment and denied caller",
+            "Branch operator",
+            "diff -u expected-branch-probes.tsv observed-branch-probes.tsv. Attach the independent branch results."
+          ]
+        ]
+      }
     },
     {
       "id": "6.4.4",
@@ -456,6 +525,34 @@
       "example": "A client can attempt up to three times and a gateway can attempt each of those up to three times, creating up to nine downstream attempts per original request. Removing one retry layer and adding a per-tenant queue bound cuts the worst-case load and stops one tenant from consuming every worker.",
       "exercise": "Draw a loop from downstream delay to queued work to more delay. If a client makes at most two total attempts and the gateway makes up to three per client attempt, calculate the maximum downstream attempts per original request. Pick a bound and use queue depth and user success to test whether it helps under the same load.",
       "exerciseAnswer": "Two client attempts multiplied by up to three gateway attempts gives at most six downstream attempts for one original request. Keep one gateway attempt per client try for the drill, reducing the upper bound to two. With the same offered load, record queue depth and oldest-item age, successful unique requests, and any increase in deliberate rejections or timeout. Keep the bound only if it improves the observed outcome.",
+      "exerciseDiagram": {
+        "title": "Delay and retries reinforce each other",
+        "alt": "A slow dependency holds workers, queues grow, longer waits cause retries, and retries add more downstream work. Capping gateway attempts limits how many calls each client attempt can generate.",
+        "mermaid": "flowchart TB\nSlow[\"Downstream delay\"] --> Busy[\"More in-flight work\"] --> Queue[\"Queue depth and age grow\"] --> Wait[\"User requests wait longer\"] --> Retry[\"Client and gateway retries\"] --> Busy\nLimit[\"Bound gateway attempts\"] -.-> Retry",
+        "steps": [
+          {
+            "title": "Follow the feedback",
+            "detail": "Every retry adds work during the shortage. More queued work lengthens the time for the next request.",
+            "focusNodes": [
+              "Slow",
+              "Busy",
+              "Queue",
+              "Wait",
+              "Retry"
+            ]
+          },
+          {
+            "title": "Compare the same offered load",
+            "detail": "Two client attempts and three gateway attempts allow six calls. A one-attempt gateway cap reduces the bound to two. Check queue age and unique successful requests.",
+            "focusNodes": [
+              "Limit",
+              "Retry",
+              "Queue",
+              "Wait"
+            ]
+          }
+        ]
+      },
       "failure": {
         "scenario": "A storage dependency slows after regional failover. Operators propose doubling every timeout.",
         "decision": "Does that contain the incident?",
@@ -463,6 +560,7 @@
       },
       "explain": "Draw latency, retry load and queue growth as a loop, then name one lever and its user cost.",
       "explainAnswer": "A slow dependency extends in-flight work. Client and gateway retries add more requests, the queue grows, and workers spend longer on each outcome. Cap retry attempts at one layer and bound the queue. Some requests then fail or need explicit later retry, so check branch completion, backlog age, and duplicate-write handling under the same load.",
+      "explainDiagram": "exercise",
       "questions": [
         {
           "kind": "Concept",
@@ -1039,7 +1137,33 @@
         "standard": "Calculate the 21 minute interruption and four minute recovery point age, then name two client recovery checks and one follow-up test."
       }
     ],
-    "answer": "I would draw client → gateway → intake API → storage, including the recovery environment and its separate attachment store. At 09:05 the branch lost service, so the duty operator raises the alert and an incident commander takes ownership at the 09:07 declaration. The technical lead contains the feedback loop: a slow dependency holds workers, client and gateway retries add downstream calls, and the resulting queue adds more delay. Freeze additional change, apply one authorized reversible containment and record queue age and completion by branch. Communications gives a timed update with verified impact.\n\nThe recovery lead rebuilds from reviewed artifacts in isolation and restores the 09:01 point. Recovery verified at 09:26 gives 21 minutes against a 30-minute RTO. The recovery point is four minutes before impact, inside the five-minute RPO. Compare acknowledged IDs with the restored set and reconcile any uncertain results. An authenticated affected-branch lookup and intact attachment, a denied unauthorized read, stable queue evidence and one confirmed write authority support the incident and data owners’ decision to resume writes. The service owner assigns a follow-up retry and visibility test and retains the replay evidence."
+    "answer": "I would draw client → gateway → intake API → storage, including the recovery environment and its separate attachment store. At 09:05 the branch lost service, so the duty operator raises the alert and an incident commander takes ownership at the 09:07 declaration. The technical lead contains the feedback loop: a slow dependency holds workers, client and gateway retries add downstream calls, and the resulting queue adds more delay. Freeze additional change, apply one authorized reversible containment and record queue age and completion by branch. Communications gives a timed update with verified impact.\n\nThe recovery lead rebuilds from reviewed artifacts in isolation and restores the 09:01 point. Recovery verified at 09:26 gives 21 minutes against a 30-minute RTO. The recovery point is four minutes before impact, inside the five-minute RPO. Compare acknowledged IDs with the restored set and reconcile any uncertain results. An authenticated affected-branch lookup and intact attachment, a denied unauthorized read, stable queue evidence and one confirmed write authority support the incident and data owners’ decision to resume writes. The service owner assigns a follow-up retry and visibility test and retains the replay evidence.",
+    "answerDiagram": {
+      "title": "Alder’s incident handoffs and recovery checks",
+      "alt": "The duty operator raises the alert at 09:05. Incident command is established at 09:07, followed by containment, isolated recovery, and verified branch function at 09:26. The service owner follows up on retry behavior and observation.",
+      "mermaid": "flowchart TB\nAlert[\"09:05 · Alert and verified impact<br/>Duty operator\"] --> Command[\"09:07 · Incident command<br/>Named incident commander\"]\nCommand --> Contain[\"Contain retry and queue growth<br/>Technical lead\"]\nContain --> Recover[\"Recovery from 09:01<br/>Recovery lead\"]\nRecover --> Verify[\"09:26 · Verified branch lookup<br/>Branch operator\"]\nVerify --> Resume[\"Approve one write authority<br/>Service and data owners\"]\nResume --> Review[\"Verified improvement<br/>Service owner tests new limits\"]",
+      "steps": [
+        {
+          "title": "Separate command from the fix",
+          "detail": "Name the commander and a technical lead. Contain retry load and show a customer-relevant signal.",
+          "focusNodes": [
+            "Alert",
+            "Command",
+            "Contain"
+          ]
+        },
+        {
+          "title": "Verify improvement after recovery",
+          "detail": "Measure time from impact, reconcile acknowledged IDs and prove the affected workflow before approving writes.",
+          "focusNodes": [
+            "Recover",
+            "Verify",
+            "Resume",
+            "Review"
+          ]
+        }
+      ]
+    }
   },
   "references": [
     {
@@ -1127,6 +1251,37 @@
     "teardown": [
       "Reuse the diagram as a closed-book teach-back. Keep copies synthetic."
     ],
-    "answer": "Draw the branch client, gateway, intake API and data dependencies into separate production and recovery paths. The duty operator reports service loss at 09:05, the incident commander is named by 09:07, and a branch operator independently verifies recovery at 09:26. Recover approved code and module versions, the authorized break-glass identity, network and endpoint settings, and the 09:01 data and attachment copies. Use the trusted acknowledgment ledger to name any unconfirmed intake IDs rather than inventing their count. The confirmed read and attachment yield 21 minutes to recover and a four-minute recovery point age. The service and data owners approve transferring the single write authority after validation.\n\nChanging the point to 08:52 gives 13 minutes of potential loss at 09:05. The elapsed recovery stays 21 minutes and meets RTO, but the five-minute RPO fails. Hold acceptance, find a newer trusted point or reconcile under the approved authority. If the recovery role cannot read the attachments, hold writes, repair its scoped permission and repeat an authenticated affected-branch request that retrieves an intact test attachment. Also verify that an unapproved caller is denied."
+    "answer": "Draw the branch client, gateway, intake API and data dependencies into separate production and recovery paths. The duty operator reports service loss at 09:05, the incident commander is named by 09:07, and a branch operator independently verifies recovery at 09:26. Recover approved code and module versions, the authorized break-glass identity, network and endpoint settings, and the 09:01 data and attachment copies. Use the trusted acknowledgment ledger to name any unconfirmed intake IDs rather than inventing their count. The confirmed read and attachment yield 21 minutes to recover and a four-minute recovery point age. The service and data owners approve transferring the single write authority after validation.\n\nChanging the point to 08:52 gives 13 minutes of potential loss at 09:05. The elapsed recovery stays 21 minutes and meets RTO, but the five-minute RPO fails. Hold acceptance, find a newer trusted point or reconcile under the approved authority. If the recovery role cannot read the attachments, hold writes, repair its scoped permission and repeat an authenticated affected-branch request that retrieves an intact test attachment. Also verify that an unapproved caller is denied.",
+    "answerDiagram": {
+      "title": "Production and isolated recovery paths",
+      "alt": "The production path fails at 09:05. The separate recovery site builds from approved artifacts and the 09:01 copy. A branch operator validates the recovery lookup and attachment at 09:26 before write authority can move.",
+      "mermaid": "flowchart TB\nClient[\"Branch client\"]\nsubgraph SiteA[\"Production site · impact 09:05\"]\nGateA[\"Production gateway\"] --> ApiA[\"Intake API\"] --> RecordA[\"Record database\"]\nApiA --> AttachA[\"Attachment store\"]\nend\nsubgraph SiteB[\"Isolated recovery site\"]\nGateB[\"Recovery gateway\"] --> ApiB[\"Rebuilt intake API\"] --> RecordB[\"Restored records · 09:01\"]\nApiB --> AttachB[\"Restored attachments\"]\nend\nClient --> GateA\nClient -. \"Authorized test path\" .-> GateB\nApiB --> Prove[\"09:26 · Lookup and attachment verified\"] --> Writes[\"One writer after approval\"]",
+      "steps": [
+        {
+          "title": "Keep the two sites separate",
+          "detail": "The incident commander coordinates the isolated restore. The duty operator and branch verifier record different times and facts.",
+          "focusNodes": [
+            "GateA",
+            "ApiA",
+            "RecordA",
+            "AttachA",
+            "GateB",
+            "ApiB",
+            "RecordB",
+            "AttachB"
+          ]
+        },
+        {
+          "title": "Count from impact and prove usability",
+          "detail": "Use 09:05 for elapsed recovery and recovery-point age. The branch checks both record access and attachment integrity before writes.",
+          "focusNodes": [
+            "Client",
+            "ApiB",
+            "Prove",
+            "Writes"
+          ]
+        }
+      ]
+    }
   }
 }

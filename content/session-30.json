@@ -251,7 +251,75 @@
     "teardown": [
       "Store the calculation with its sensitivity and operating decision. All inputs are synthetic."
     ],
-    "answer": "Observed baseline is $5,400 ÷ 180,000 = $0.0300. Observed candidate is $4,700 ÷ 200,000 = $0.0235. At matched 200,000-case volume, the baseline model is $5,600. With the $300 of egress attributed to the candidate, the candidate totals $5,000, or $0.0250 per unique case. The modeled gap is $600 a month and simple payback on $1,800 is three months.\n\nHold expansion at 560 ms p95 against the 500 ms limit. Compare removing avoidable cross-boundary data movement and tuning candidate capacity. Both can change the numerator. The service owner schedules a representative peak retest at matched unique case volume and reviews completion rate, latency and allocated cost before deciding.\n\nIf 10% of the candidate’s 200,000 apparent completions are retries, reconcile the 20,000 duplicates by stable case ID and keep 180,000 unique completed cases. With the same $5,000 of incurred costs, that is about $0.02778 per unique case. Rebuild the demand-matched comparison using unique completions and comparable case mix and load before claiming savings or updating payback.\n\nFor the separate allocation check, retain the original matched demand of 200,000 unique cases. The $300 is one shared monthly charge. If metered billable egress supports an even usage split, allocate $150 to each. The resulting baseline is $5,750 and the candidate is $4,850. The modeled gap is $900 per month and simple payback is two months. Record the billing measure and the split. If attribution is unavailable, label the even split an assumption and report its sensitivity. Across the possible full $300 allocations, monthly modeled savings range from $600 with all egress charged to the candidate to $1,200 with all egress charged to the baseline, giving payback of three months to one and a half months respectively. The latency hold applies in every case."
+    "answer": "Observed baseline is $5,400 ÷ 180,000 = $0.0300. Observed candidate is $4,700 ÷ 200,000 = $0.0235. At matched 200,000-case volume, the baseline model is $5,600. With the $300 of egress attributed to the candidate, the candidate totals $5,000, or $0.0250 per unique case. The modeled gap is $600 a month and simple payback on $1,800 is three months.\n\nHold expansion at 560 ms p95 against the 500 ms limit. Compare removing avoidable cross-boundary data movement and tuning candidate capacity. Both can change the numerator. The service owner schedules a representative peak retest at matched unique case volume and reviews completion rate, latency and allocated cost before deciding.\n\nIf 10% of the candidate’s 200,000 apparent completions are retries, reconcile the 20,000 duplicates by stable case ID and keep 180,000 unique completed cases. With the same $5,000 of incurred costs, that is about $0.02778 per unique case. Rebuild the demand-matched comparison using unique completions and comparable case mix and load before claiming savings or updating payback.\n\nFor the separate allocation check, retain the original matched demand of 200,000 unique cases. The $300 is one shared monthly charge. If metered billable egress supports an even usage split, allocate $150 to each. The resulting baseline is $5,750 and the candidate is $4,850. The modeled gap is $900 per month and simple payback is two months. Record the billing measure and the split. If attribution is unavailable, label the even split an assumption and report its sensitivity. Across the possible full $300 allocations, monthly modeled savings range from $600 with all egress charged to the candidate to $1,200 with all egress charged to the baseline, giving payback of three months to one and a half months respectively. The latency hold applies in every case.",
+    "answerTable": {
+      "caption": "Observed and matched-demand cost record before the retry sensitivity",
+      "columns": [
+        "Measure",
+        "Observed baseline",
+        "Observed candidate",
+        "Matched baseline",
+        "Matched candidate"
+      ],
+      "rows": [
+        [
+          "Unique completions",
+          "180,000",
+          "200,000",
+          "200,000",
+          "200,000"
+        ],
+        [
+          "Fixed monthly cost",
+          "$3,600",
+          "$3,100",
+          "$3,600",
+          "$3,100"
+        ],
+        [
+          "Variable cost at workload",
+          "$1,800",
+          "$1,600",
+          "$2,000",
+          "$1,600"
+        ],
+        [
+          "Newly attributed monthly egress",
+          "Outside initial report",
+          "Outside initial report",
+          "$0",
+          "$300"
+        ],
+        [
+          "Monthly total",
+          "$5,400",
+          "$4,700",
+          "$5,600",
+          "$5,000"
+        ],
+        [
+          "Cost per unique case",
+          "$0.0300",
+          "$0.0235",
+          "$0.0280",
+          "$0.0250"
+        ],
+        [
+          "One-time rollout",
+          "Separate from monthly cost",
+          "Separate from monthly cost",
+          "No modeled change cost",
+          "$1,800"
+        ],
+        [
+          "Peak latency",
+          "No baseline value supplied",
+          "Pilot replay p95 is 560 ms",
+          "Needs matched evidence",
+          "Hold against 500 ms limit"
+        ]
+      ]
+    }
   },
   "quiz": [
     {
@@ -408,6 +476,32 @@
         "standard": "Use the full numeric case and state one observable test and decision owner."
       }
     ],
-    "answer": "Our question is whether Alder can lower cost per uniquely completed case at the same service level. Observed baseline cost is $5,400 for 180,000 cases, or $0.0300. Observed candidate cost is $4,700 for 200,000, or $0.0235. For a fairer demand comparison, the baseline model at 200,000 is $5,600. Adding the missing $300 candidate egress raises its numerator to $5,000, so normalized savings are $600 per month and simple payback on $1,800 is three months.\n\nI recommend holding expansion because p95 is 560 ms and our ceiling is 500 ms. The service owner should stage one change, such as reducing unnecessary egress or adding capacity, and rerun the representative peak workload. Reconcile retries by case ID and recheck both latency and allocated cost. If the retest passes the guardrail and maintains the modeled benefit under measured conditions, bring the scoped expansion back for decision."
+    "answer": "Our question is whether Alder can lower cost per uniquely completed case at the same service level. Observed baseline cost is $5,400 for 180,000 cases, or $0.0300. Observed candidate cost is $4,700 for 200,000, or $0.0235. For a fairer demand comparison, the baseline model at 200,000 is $5,600. Adding the missing $300 candidate egress raises its numerator to $5,000, so normalized savings are $600 per month and simple payback on $1,800 is three months.\n\nI recommend holding expansion because p95 is 560 ms and our ceiling is 500 ms. The service owner should stage one change, such as reducing unnecessary egress or adding capacity, and rerun the representative peak workload. Reconcile retries by case ID and recheck both latency and allocated cost. If the retest passes the guardrail and maintains the modeled benefit under measured conditions, bring the scoped expansion back for decision.",
+    "answerDiagram": {
+      "title": "Compare like demand and keep the latency decision visible",
+      "alt": "The two observed unit prices use their own completion counts. The adjusted comparison uses 200,000 unique cases for each option. The $600 monthly gap gives three months of simple payback, but the 560 ms p95 blocks expansion.",
+      "mermaid": "flowchart TB\nBaseline[\"Observed baseline<br/>$3,600 fixed plus $1,800 variable<br/>$5,400 / 180,000 cases = $0.0300\"] --> Matched[\"Model both at 200,000 unique completed cases<br/>Baseline $5,600. Candidate $4,700.\"]\n            Candidate[\"Observed candidate<br/>$3,100 fixed plus $1,600 variable<br/>$4,700 / 200,000 cases = $0.0235\"] --> Matched\n            Matched --> Adjustment[\"Add $300 candidate egress<br/>$5,600 versus $5,000\"]\n            Adjustment --> Payback[\"$600 per month modelled gap<br/>$1,800 one-time cost gives three months\"]\n            Payback --> Guard{\"Pilot p95 <= 500 ms?\"}\n            Guard -->|\"560 ms. Fails.\"| Hold[\"Hold expansion<br/>Retest one reversible change\"]",
+      "steps": [
+        {
+          "title": "Separate actual rates and the matched model",
+          "detail": "Use each observed eligible count for the initial rates. For the decision, compare the same 200,000 unique cases and include the attributed egress.",
+          "focusNodes": [
+            "Baseline",
+            "Candidate",
+            "Matched",
+            "Adjustment"
+          ]
+        },
+        {
+          "title": "Give the sponsor a hold and a proof condition",
+          "detail": "Three months of simple payback assumes the measured monthly gap persists. The service owner must retest comparable peak demand and meet the 500 ms p95 guardrail before seeking an expansion decision.",
+          "focusNodes": [
+            "Payback",
+            "Guard",
+            "Hold"
+          ]
+        }
+      ]
+    }
   }
 }

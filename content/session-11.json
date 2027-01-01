@@ -218,7 +218,8 @@
       "failure": {
         "scenario": "An operator declares the Records app down from a browser message.",
         "decision": "Write which task failed, where, when, and how often. Assign a separate hypothesis line.",
-        "resolution": "The incident record distinguishes user impact from resolver attribution, allowing a tighter check."
+        "resolution": "The incident record distinguishes user impact from resolver attribution, allowing a tighter check.",
+        "answer": "Impact: Between 09:00 and 09:10 Toronto time, East Record Lookup timed out in 18 of 60 synthetic attempts, compared with 1 of 60 in West. Hypothesis: the East forwarding change interrupted approved private name resolution. Compare fresh name queries and an approved private-target probe that preserves hostname, certificate verification and identity."
       },
       "explain": "In a briefing, give the affected task, comparator, window, and planned discriminator in that order.",
       "explainAnswer": "East staff could not complete Record Lookup in 18 of 60 synthetic attempts, versus one of 60 in West. Both used comparable workflow checks in the ten minutes to 09:10. To isolate the cause, compare the real configured resolver with an approved private-target probe that keeps the intended hostname, certificate verification and identity intact.",
@@ -355,7 +356,48 @@
         "governance"
       ],
       "exercise": "Make a five-row table with one question, source, and constraint per group.",
-      "exerciseAnswer": "Branch supervisor → Which workflows fail? Provide affected tasks and counts under the permitted data scope. Operations lead → Which resolver and upstream path show timeouts? Supply matched East and West evidence within diagnostic authority. Security owner → Is any alternate access permitted? Maintain the private and identity boundaries. Delivery owner → Can we reverse only East? Provide the approved diff and rollback dependency. Supplier support → Which counters distinguish upstream loss from refusal? Provide supported diagnostics and leave live change authority with Alder."
+      "exerciseAnswer": "The delegated incident lead decides mitigation. Each group supplies a distinct observation or constraint.",
+      "exerciseAnswerTable": {
+        "caption": "Inputs for the 09:17 East-only rollback decision",
+        "columns": [
+          "Group",
+          "Question",
+          "Evidence source",
+          "Constraint"
+        ],
+        "rows": [
+          [
+            "Branch supervision",
+            "Which East workflows fail, and is manual intake usable?",
+            "Affected task count and sampled user reports",
+            "Use redacted reports and approved manual intake."
+          ],
+          [
+            "Operations",
+            "Which resolver and upstream path show timeouts?",
+            "Matched East/West observations and resolver logs",
+            "Validate the former private target before rollback."
+          ],
+          [
+            "Security",
+            "What fallback stays within the approved private and identity boundaries?",
+            "Network and access policy; approved fallback record",
+            "Keep private access and scoped identity enforcement."
+          ],
+          [
+            "Delivery",
+            "Can the change be reversed for East alone?",
+            "Versioned diff, saved config and dependency record",
+            "Keep West untouched while comparing evidence."
+          ],
+          [
+            "Supplier support",
+            "Which supported observations distinguish upstream timeout from refusal?",
+            "Supported diagnostic guidance and counters",
+            "The supplier advises. Alder retains change authority."
+          ]
+        ]
+      }
     },
     {
       "id": "9.1.3",
@@ -637,7 +679,7 @@
         "incident"
       ],
       "exercise": "Write two closure lines. One for incident recovery and one for the canary action.",
-      "exerciseAnswer": "Recovery: close the sampled restoration after two 10-minute East windows show one and zero timeouts out of 60, with the approved private address and an authenticated result. Improvement: keep the canary open until a staged forwarding fault creates two consecutive failures, pauses promotion and reaches the named on-call operator for acknowledgement."
+      "exerciseAnswer": "Incident recovery: the incident lead closes sampled restoration after two comparable 10-minute East windows show 1/60 and 0/60 timeouts, with the approved private answer and authenticated access.\nCanary improvement: operations closes the staged action after two consecutive failures pause promotion and the intended on-call operator acknowledges the resulting page."
     },
     {
       "id": "9.2.1",
@@ -874,7 +916,8 @@
       "failure": {
         "scenario": "A first update says “resolved in five minutes” because a change took five minutes in staging.",
         "decision": "Replace the estimate with the next evidence milestone and the next update time.",
-        "resolution": "Stakeholders can act without treating a change execution estimate as a recovery guarantee."
+        "resolution": "Stakeholders can act without treating a change execution estimate as a recovery guarantee.",
+        "answer": "Some East staff cannot complete Record Lookup. We paused the next rollout wave. Operations is checking whether the previous private resolver target still works. Use approved manual intake for urgent cases. Next update at 09:25 Toronto time."
       },
       "explain": "Write for the reader who needs one decision now. Share evidence and unknowns without burying the action.",
       "explainAnswer": "At 09:15 Toronto time, some East staff cannot complete Record Lookup. We have paused expansion and are checking the private DNS path. Use approved manual intake for urgent cases until we confirm recovery. Next update at 09:25 or earlier if scope changes.",
@@ -919,7 +962,7 @@
         "governance"
       ],
       "exercise": "Draft initial, no-change, and recovery updates in no more than five lines each.",
-      "exerciseAnswer": "Initial, 09:15 Toronto: Some East staff cannot complete Record Lookup. Expansion is paused. Use approved manual intake for urgent work. Next update 09:25.\n\nNo change, 09:25: East lookups are still affected. The previous private target is unverified, so we are holding the rollback and working with the resolver owner. Keep using approved manual intake. Next update 09:35.\n\nRecovery update after measurements: Two comparable East windows meet our restoration check for the expected private address and authenticated lookup. Service is restored for the observed scope; expansion remains paused while the change owner reviews the follow-up evidence."
+      "exerciseAnswer": "09:15 initial update: Some East staff cannot complete Record Lookup. We have paused the next release wave while we verify recovery. Use approved manual intake for urgent work. Next update 09:25 Toronto time.\n\n09:25 no-change update: Some East staff still cannot complete Record Lookup. The earlier private target has yet to be verified, so the rollback and expansion remain on hold. Keep using approved manual intake. Next update 09:35 Toronto time.\n\nRecovery update, after the measured recovery window: East Record Lookup met the recovery checks in two comparable windows. Normal lookup is available in the verified scope. Wider rollout stays paused while we review the follow-up. We will update the incident record after that review."
     },
     {
       "id": "9.2.4",
@@ -962,11 +1005,12 @@
           "when": "When action crosses delegated control or accepted risk"
         }
       ],
-      "example": "“East has 18 timeouts in 60 checks since 09:00. Please validate previous private resolver target and approve or reject East-only rollback by 09:17. Expansion is paused. Evidence is in the incident log.”",
+      "example": "“East had 18 timeouts in 60 checks. By 09:17, verify the previous private target and the saved East-only rollback. Post the evidence in the incident log. The authorized incident lead will decide whether to proceed. Expansion stays paused.”",
       "failure": {
         "scenario": "Operations posts “anyone help with DNS?” in a broad channel.",
         "decision": "Send a named owner the check, approved boundaries, expected output, and time. Publish where the result must be logged.",
-        "resolution": "Specialists can answer decisively while operational work remains coordinated."
+        "resolution": "Specialists can answer decisively while operational work remains coordinated.",
+        "answer": "Send to the resolver owner: East timed out on 18 of 60 lookups since 09:00 versus one of 60 in West. By 09:17 Toronto, verify the previous approved private target and that the saved change reverses East only. Post the observed checks in the incident log. The authorized incident lead decides whether to proceed. Keep expansion and reversal on hold if validation or approval is missing, and use the designated backup if there is no receipt."
       },
       "explain": "Give the escalation recipient enough information to make one decision without taking over the entire incident.",
       "explainAnswer": "Ask the resolver owner to confirm the former private target is responsive and the East-only rollback valid by 09:17. Include the 18/60 timeouts, the West comparator and affected time window, and point to the incident log. The resolver owner supplies the scoped evidence, while the incident lead decides the action.",
@@ -979,7 +1023,7 @@
         {
           "kind": "Concept",
           "question": "How does an information escalation differ from a change authorization?",
-          "answer": "Information escalation asks for evidence, while authorization changes who can approve an intervention."
+          "answer": "Information escalation asks a specialist for evidence. Change authorization is the delegated decision to permit a specific intervention within a defined scope."
         },
         {
           "kind": "Scenario",
@@ -994,7 +1038,8 @@
         {
           "kind": "Design",
           "question": "What would you include in a supplier escalation?",
-          "answer": "Version and supported context where permitted, timestamps, affected scope, scoped diagnostic output, and a question with a deadline and next contact."
+          "answer": "Version and supported context where permitted, timestamps, affected scope, scoped diagnostic output, and a question with a deadline and next contact.",
+          "modelAnswer": "Ask the named supplier contact for supported read-only diagnostics for the affected release. Include the exact product and version where approved, the East-only scope, 09:00–09:10 Toronto observation window, matched West control and redacted query results. Ask which counters distinguish an upstream timeout from an explicit refusal, set the response deadline and name your escalation contact. Alder owns changes and recovery."
         }
       ],
       "readingMinutes": 5,
@@ -1011,7 +1056,7 @@
         "governance"
       ],
       "exercise": "Write a request to the resolver owner and a separate plain-language briefing for leadership.",
-      "exerciseAnswer": "Resolver owner: From 09:00 to 09:10 East recorded 18/60 lookup timeouts and showed upstream DNS timeouts; West had 1/60. Can you verify the former private target and approve or reject the East-only reversal by 09:17? Expansion is paused.\n\nLeadership: East staff are seeing intermittent lookup failures. We stopped the next wave and are verifying one reversible recovery option. Use approved manual intake for urgent work. Expect the next update at 09:25 Toronto time."
+      "exerciseAnswer": "Resolver owner: East had 18/60 lookup timeouts between 09:00 and 09:10, versus 1/60 for West. The East resolver reported upstream timeouts. By 09:17 Toronto, can you verify the previous private target and confirm whether the saved change can safely be reversed for East only? Attach your evidence to the incident log so the authorized incident lead can decide. The 09:20 wave is paused.\n\nLeadership: Some East staff cannot look up records. We paused the next release wave and are checking whether we can safely restore East without affecting West. Use approved manual intake for urgent work. Next update at 09:25 Toronto time."
     },
     {
       "id": "9.2.5",
@@ -1288,7 +1333,7 @@
         "governance"
       ],
       "exercise": "Write an agreement with one unresolved concern and a credible revisit trigger.",
-      "exerciseAnswer": "Agreement: The service owner requires two consecutive affected-path checks before widening rollout. Delivery still expects extra release delay and will record elapsed time in the next two staged exercises. Reopen the choice if the added delay exceeds ten minutes, or an injected intermittent fault escapes the guard. Operations owns the drill and posts the comparable results."
+      "exerciseAnswer": "Agreement: the service owner adopts a promotion pause after two consecutive failed authenticated East-path probes. Delivery records its unresolved release-delay concern. Operations owns two staged rehearsals with a healthy comparison, an acknowledged page and measured elapsed gate time. Revisit after those rehearsals, or earlier if added delay exceeds ten minutes or a scripted intermittent fault escapes."
     }
   ],
   "quiz": [
@@ -1361,13 +1406,13 @@
     {
       "question": "Which escalation request can the resolver owner act on?",
       "options": [
-        "“Validate the former target and approve or reject East-only reversal by 09:17, while expansion stays paused.”",
+        "“By 09:17, verify the former private target and saved East-only reversal. Log the result for the incident lead’s authorization decision. Expansion stays paused.”",
         "“Can someone check DNS?”",
         "“Please take over the whole incident.”",
         "“The app is broken.”"
       ],
       "correct": 0,
-      "explanation": "The specialist has a bounded decision, deadline, and current fallback."
+      "explanation": "The resolver owner provides technical validation within the time box. The authorized incident lead decides whether to reverse, with expansion paused while proof is incomplete."
     },
     {
       "question": "East workflow checks now pass within the agreed guard. What evidence is needed to close a deferred canary action?",
@@ -1466,7 +1511,7 @@
       },
       {
         "title": "04:46 · Coordinate when the room is busy",
-        "text": "Picture the time at nine twelve. The next rollout wave is scheduled for nine twenty. Pause it now. Ask for verification of the last-known-good resolver configuration and its live dependency by nine seventeen. If that proof arrives and authorization is in place, one operator makes the scoped East change. If verification is still missing, hold the rollout and ask the resolver service owner to make a decision or produce a validated recovery path. Identify who can authorize the action. Time-boxing is a decision with a fallback, and the practical value comes from remembering to execute that fallback.\n\nLook at the coordination diagram. The incident lead manages priorities and decisions. The operations lead coordinates changes and evidence. The communications lead maintains an understandable rhythm for stakeholders. In a small incident one person can cover multiple roles, but explicitly assign each responsibility. Multiple independent config writers can invalidate the experiment and multiply risk. Keep one timestamped record so the specialist’s observations can change the next decision rather than disappear in private chat.\n\nHere is a status update to practice. Some East staff cannot complete Record Lookup. We paused rollout expansion while operations verifies the private resolver path. Recovery time is unknown. Use the approved manual intake for urgent work. The next update is at nine twenty-five Toronto time, or sooner if scope changes. It uses a time people can plan around. It gives users something they can do. It gives the operations team time to respond without inventing an estimate. Pause and try the same message for your own service with an approved fallback and a timed next update."
+        "text": "Picture the time at nine twelve. The next rollout wave is scheduled for nine twenty. Pause it now. Ask for verification of the last-known-good resolver configuration and its live dependency by nine seventeen. If that proof arrives and authorization is in place, one operator makes the scoped East change. If verification is still missing at nine seventeen, keep the rollout paused and hold the reversal. Ask the resolver service owner for technical validation or a verified recovery path. The authorized incident lead decides whether to proceed. Time-boxing is a decision with a fallback, and the practical value comes from remembering to execute that fallback.\n\nLook at the coordination diagram. The incident lead manages priorities and decisions. The operations lead coordinates changes and evidence. The communications lead maintains an understandable rhythm for stakeholders. In a small incident one person can cover multiple roles, but explicitly assign each responsibility. Multiple independent config writers can invalidate the experiment and multiply risk. Keep one timestamped record so the specialist’s observations can change the next decision rather than disappear in private chat.\n\nHere is a status update to practice. Some East staff cannot complete Record Lookup. We paused rollout expansion while operations verifies the private resolver path. Recovery time is unknown. Use the approved manual intake for urgent work. The next update is at nine twenty-five Toronto time, or sooner if scope changes. It uses a time people can plan around. It gives users something they can do. It gives the operations team time to respond without inventing an estimate. Pause and try the same message for your own service with an approved fallback and a timed next update."
       },
       {
         "title": "07:20 · Restore, verify, and close the loop",
@@ -1591,7 +1636,48 @@
       "Save the incident log or delete your local practice notes. The tabletop creates no infrastructure and needs no external teardown."
     ],
     "cost": "Free. Local tabletop, no cloud account or downloads.",
-    "answer": "At 09:10 Toronto, East has 18/60 lookup timeouts versus West 1/60 after an East change. The East-only forwarding hypothesis predicts upstream timeouts with a successful approved private-target probe. An application failure predicts that the same hostname and identity still fail at the intended target. The supplied evidence favours a resolver-path issue and leaves its detailed upstream cause open. Ask users for affected tasks, operations for matched observations, security for permitted fallback, delivery for exact rollback scope, and the supplier for supported diagnostics.\n\nAt 09:12 the incident lead pauses the 09:20 rollout and logs a 09:17 decision deadline. Branch one: at 09:16 validation and authority allow an East-only rollback. Stop and escalate if the answer is unexpected or authentic lookup still fails. Branch two: if evidence is absent by 09:17, keep expansion paused and ask the resolver owner to validate the private target or propose an authorized alternative. A 09:15 stakeholder update states that East lookups are intermittent, rollout is paused, approved manual intake is available and the next update is 09:25.\n\nEast 1/60 and 0/60 over consecutive 10-minute windows meet the timeouts guard when the expected private answers and authenticated outcomes also pass. West 0/60 and 1/60 supports the comparison. Close sampled restoration, leave the precise cause and improvement open, and give operations five business days to rehearse the two-failure canary. Record a ten-minute release-delay revisit trigger after two staged exercises. With an unexpected endpoint, do not declare recovery even at zero timeouts. If the canary fires without delivering a notification, repair the routing and accountable receiver, then repeat and obtain acknowledgement before closure."
+    "answer": "09:10 impact: East had 18/60 timeouts versus 1/60 in West during comparable synthetic lookup windows after East’s 09:00 forwarding change. A resolver-path fault predicts an upstream timeout with successful same-name, same-identity HTTPS to the approved private target. An app-path fault predicts failure despite using that target. The two successful scoped HTTPS probes and East resolver logs favour the resolver path. The detailed upstream failure remains open.\n\n09:12 decision log\nObservation: the next rollout is scheduled for 09:20. Pause it now.\nChoice: reverse East only with technical clearance, or hold for evidence while offering approved manual intake.\nOwner: the incident lead or named delegate authorizes the choice using operations’ evidence.\nDeadline: 09:17 Toronto. Without validated target and rollback, keep both changes on hold and escalate.\n\nAt 09:16, with the prior private target and saved configuration verified and the action authorized, reverse only East. Stop if the client gets an unexpected address or the authenticated lookup still fails. If the prerequisites are still open at 09:17, ask the resolver owner for proof of the prior target or a verified private alternative. Send this update for either branch at 09:15: ‘East lookup is intermittent. We paused expansion and are checking a scoped recovery. Use approved manual intake for urgent work. Next update 09:25 Toronto.’\n\nEast 1/60 and 0/60 timeouts in consecutive 10-minute windows, with expected private answers and authenticated results, meet sampled restoration. West’s 0/60 and 1/60 provides the comparison. Keep the cause and the canary action open. Operations has five business days to stage a fault, pause promotion after two consecutive failed probes and obtain acknowledgement. Review release delay after two staged exercises or as soon as it exceeds ten minutes. With a wrong endpoint, hold even at zero timeouts. If the detector fires with no recipient, fix alert routing and the receiving assignment, then repeat the drill.",
+    "answerTable": {
+      "caption": "Inputs for the 09:17 East-only rollback decision",
+      "columns": [
+        "Group",
+        "Question",
+        "Evidence source",
+        "Constraint"
+      ],
+      "rows": [
+        [
+          "Branch supervision",
+          "Which East workflows fail, and is manual intake usable?",
+          "Affected task count and sampled user reports",
+          "Use redacted reports and approved manual intake."
+        ],
+        [
+          "Operations",
+          "Which resolver and upstream path show timeouts?",
+          "Matched East/West observations and resolver logs",
+          "Validate the former private target before rollback."
+        ],
+        [
+          "Security",
+          "What fallback stays within the approved private and identity boundaries?",
+          "Network and access policy; approved fallback record",
+          "Keep private access and scoped identity enforcement."
+        ],
+        [
+          "Delivery",
+          "Can the change be reversed for East alone?",
+          "Versioned diff, saved config and dependency record",
+          "Keep West untouched while comparing evidence."
+        ],
+        [
+          "Supplier support",
+          "Which supported observations distinguish upstream timeout from refusal?",
+          "Supported diagnostic guidance and counters",
+          "The supplier advises. Alder retains change authority."
+        ]
+      ]
+    }
   },
   "resourceNote": "Use the stepped diagrams and local lab for a visual walkthrough. No video is assigned because the diagrams and local lab cover the visual examples in this session."
 }
